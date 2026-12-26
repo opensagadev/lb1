@@ -78,7 +78,7 @@ def stub_scores(orig_size, force=False):
 
 def measure(original, funcs, src, addr, name):
     """(score, class, idiom tags) of one function of a compiled file, funcs = match.functions_in_obj() of it;
-    LookupError when it is not there. original: decomp.Original()."""
+    LookupError when it is not there. original: annotated's game.Original()."""
     from vc8 import diffclass, idiomscan
     (code, relocs), _ = match.find(funcs, name, match.SIG.get((src, addr)))
     target, base, exact = original.sides(addr, code, relocs)
@@ -90,9 +90,10 @@ def measure(original, funcs, src, addr, name):
 
 
 def one(selector):
-    import decomp
-    original = decomp.Original()
-    for src, addr, name, _ in decomp.targets([selector]) or sys.exit(f"no annotated function matches {selector}"):
+    import decomp  # noqa: F401  (puts the shared tools on the path)
+    from annotated import game
+    original = game.Original()
+    for src, addr, name, _ in game.targets([selector]) or sys.exit(f"no annotated function matches {selector}"):
         try:
             pct, kind, tags = measure(original, match.functions_in_obj(match.compile_tu(src)), src, addr, name)
         except SystemExit:

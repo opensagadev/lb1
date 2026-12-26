@@ -12,7 +12,7 @@
     tools/lb.py end FILE...            manifest line, bad relocations, clang-format
 
 `row` shows saga-pc's most similar function once tools/twinmap.py has run, and
-our own once tools/siblings.py has. How to work with it: docs/agents.md.
+our own once tools/decomp.py siblings has. How to work with it: docs/agents.md.
 """
 from concurrent.futures import ThreadPoolExecutor
 import contextlib
@@ -149,7 +149,7 @@ class Rounds:
     def committed(self):
         """(-distance, score) of HEAD's body once the function reads otherwise, else None."""
         if "committed" not in self.known:
-            out = tool("loop/committed", f"{self.addr:#x}")
+            out = tool("decomp", "committed", f"{self.addr:#x}")
             if m := re.search(r"^committed (\d+) ([\d.]+)$", out, re.M):
                 self.known["committed"] = [int(m[1]), float(m[2])]
         if found := self.known.get("committed"):
@@ -420,7 +420,7 @@ def define(names):
 
 
 def siblings(addr):
-    """Our own matched function most like this one, from build/sib.json (tools/siblings.py)."""
+    """Our own matched function most like this one, from build/sib.json (tools/decomp.py siblings)."""
     path = ROOT / "build/sib.json"
     if not path.exists():
         return ""
@@ -496,7 +496,7 @@ def row(addr):
     if late := [f"{name} (line {n})" for name, n in at if name in named and n > line]:
         print(f"\nNamed above but defined BELOW where this row goes (line {line}): {', '.join(late)}")
     if r.get("ratio", "-") not in ("-", "") and float(r["ratio"]) >= 0.75:
-        print("\n## where the twin's own code differs from the original\n" + tool("twindiff", f"{addr:#x}", keep=10**6))
+        print("\n## where the twin's own code differs from the original\n" + tool("decomp", "twindiff", f"{addr:#x}", keep=10**6))
     if near := siblings(addr):
         print("\n## matched functions of ours with nearly the same code\n" + near)
     print("\n## original\n" + CODE.get(addr, "no code found"))
@@ -519,7 +519,7 @@ def permuted(addr):
                 print(f"All of them together break {' '.join(h['lost'])}, which matched: find out which one does, and leave it out.")
     patch = ROOT / f"build/permute/{addr:08x}.patch"
     if patch.exists() and not subprocess.run(["git", "apply", "--check", "-C1", patch], cwd=ROOT, capture_output=True).returncode:
-        print(f"\n## tools/permute.py's best edit: {patch}\n"
+        print(f"\n## tools/decomp.py permute's best edit: {patch}\n"
               "It may change what the code does (a condition that is never true, say). Then it is only a hint: work out what the "
               "original does there and write that.\n" + "\n".join(patch.read_text(errors="replace").splitlines()[2:])[:2500])
 
@@ -536,12 +536,12 @@ def puzzle(addr):
     for line in targets(addr):
         print(line)
     permuted(addr)
-    print("\n## matched functions with the original's instructions at those spots\n" + tool("like", f"{addr:#x}", keep=5000))
+    print("\n## matched functions with the original's instructions at those spots\n" + tool("decomp", "like", f"{addr:#x}", keep=5000))
     rounds = Rounds(addr)
     rounds.known["fine"] = fine(r.get("file", ""))
     rounds.known["scores"], rounds.known["distances"] = [], []
     rounds.known.pop("committed", None)
-    rounds.known["capped"] = False  # here the calls of spell.py count, not the rounds
+    rounds.known["capped"] = False  # here the calls of tools/decomp.py spell count, not the rounds
     rounds.save()
 
 

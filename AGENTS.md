@@ -38,8 +38,8 @@ thousand functions matched by agents: read it before your first change.
   frame. Registers and order last, most follow from the rest.
 - Read the card in `brain/vc8/` for your kind of diff. Cards are long: find
   the `##` section, don't load the whole file.
-- Only registers, stack slots or order differ? `tools/permute.py 0x...`,
-  `tools/spell.py 0x...` (many spellings in one call), `tools/statics.py
+- Only registers, stack slots or order differ? `tools/decomp.py permute 0x...`,
+  `tools/decomp.py spell 0x...` (many spellings in one call), `tools/decomp.py statics
   src/FILE` and `tools/decomp.py c2trace registers|slots|operands 0x...`.
 
 ## when you stop

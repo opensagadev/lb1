@@ -103,7 +103,7 @@ that differ. Usual causes: operation order, a field's type (`int` against
 - `tools/decomp.py fingerprint 0x...` lists what your code does that the original does
   not, whatever the registers: calls, branches, reads and writes, frame. Fix
   them in that order.
-- `tools/permute.py 0x...` tries source variations; see its header.
+- `tools/decomp.py permute 0x...` tries source variations; see its header.
 
 ## 4. send a PR
 

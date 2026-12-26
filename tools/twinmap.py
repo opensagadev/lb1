@@ -4,7 +4,7 @@ function whose mnemonic sequence is most similar. Never committed.
 
     tools/twinmap.py [MIN_SIZE=40]     once per clone, and again when the saga-pc pin moves
 
-Finds twins that no name pairs. tools/lb.py and tools/twindiff.py read it. A ratio
+Finds twins that no name pairs. tools/lb.py and tools/decomp.py twindiff read it. A ratio
 of 0.85 or more: port the twin's body. 0.7 to 0.85: only its structure.
 """
 import bisect, difflib, re, sys

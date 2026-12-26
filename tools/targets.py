@@ -17,9 +17,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import coff  # noqa: E402
-import decomp  # noqa: E402
+import decomp  # noqa: E402,F401  (puts the shared tools on the path)
 import match  # noqa: E402
 import reloccheck  # noqa: E402
+from annotated import game  # noqa: E402
 
 
 def wrong(ck, tu, addr, name, original):
@@ -105,8 +106,8 @@ def checker(more=()):
 
 
 def main(argv):
-    found = decomp.targets(argv)
-    (ck, tus), original, count = checker(f[0] for f in found), decomp.Original(), 0
+    found = game.targets(argv)
+    (ck, tus), original, count = checker(f[0] for f in found), game.Original(), 0
     for src, addr, name, _ in found:
         try:
             out = wrong(ck, tus[src], addr, name, original)

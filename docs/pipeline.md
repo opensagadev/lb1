@@ -197,7 +197,7 @@ already has its `exe` status.
   the same name appears in `src/` (it could be found first). `rm -r build`
   is always safe; CI never has one.
 - `build/sagapc-map.tsv` (`tools/twinmap.py`), `build/sib.json`
-  (`tools/siblings.py`), `build/statics.jsonl` (`tools/statics.py`) and
+  (`tools/decomp.py siblings`), `build/statics.jsonl` (`tools/decomp.py statics`) and
   `build/rows/`: what `tools/lb.py` shows about a function (`docs/agents.md`).
 - The site, `todo.md`, `data.json`, `badge.json`: CI builds them on every
   push to main (`.github/workflows/progress.yml`). `make progress` builds the
