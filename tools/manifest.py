@@ -369,7 +369,7 @@ def generate_gog(path):
     man = load()
     lines, targets = [], set()
     for a, steam in sorted(man.items()):
-        at = pe.gog(a)
+        at = pe.placed(a)
         lengths = [pe.table.differ[a]] if a in pe.table.differ else sorted(steam)
         out = {}
         for n in lengths if at is not None else ():
@@ -413,7 +413,7 @@ def constants(pe, base, targets):
     s/w = a NUL-terminated (narrow/wide) string, terminator included."""
     secs = [(base + s.VirtualAddress, base + s.VirtualAddress + s.Misc_VirtualSize) for s in pe.sections
             if s.Name.rstrip(b"\0") in (b".rdata", b"CONST")]
-    real = getattr(pe, "gog", lambda va: va)  # where a target is in pe's sections (a gog.View's are GOG's)
+    real = getattr(pe, "placed", lambda va: va)  # where a target is in pe's sections (a gog.View's are GOG's)
     out = {}
     for a in sorted(targets):
         at = real(a)
@@ -610,7 +610,7 @@ class Recording(reloccheck.Exe):
             runs[-1] = runs[-1][0], start + size
         else:
             runs.append((start + len(raw), start + size))
-        steam = self.image.steam
+        steam = self.image.annotated
         self.zeros = sorted((steam(a), steam(a) + b - a) for a, b in runs if steam(b - 1) - steam(a) == b - 1 - a)
 
     def original(self, va, size, ours, slots):

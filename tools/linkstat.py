@@ -196,7 +196,7 @@ class Data:
                 return None
             sym, addend = r.symbol, struct.unpack_from("<i", sec.content, r.address)[0]
             if r.type == coff.REL32:
-                target = self.img.steam((struct.unpack("<I", got)[0] + self.img.gog(base + off) + 4) & 0xffffffff)
+                target = self.img.annotated((struct.unpack("<I", got)[0] + self.img.placed(base + off) + 4) & 0xffffffff)
             else:
                 target = self.img.pointer(got, 0)
             target = (self.orig.thunk(target) - addend) & 0xffffffff
@@ -226,7 +226,7 @@ class Data:
         while self.todo:
             o, sym, va = self.todo.pop()
             size = o.extent(sym)
-            at = self.img.gog(va)
+            at = self.img.placed(va)
             section = None if at is None else self.img.section_of(at)
             if size <= 0 or section is None:
                 continue
@@ -404,7 +404,7 @@ def main():
     rows = ["# how far src/ is from linking into the whole original file (tools/linkstat.py, make refresh)",
             "# bytes\tsection\tarea\tsize\tdone  (done: bytes our objects produce at the original's address)"]
     total = 0
-    for section, area, size, spans in areas(img, game_bytes, data.img.gog):
+    for section, area, size, spans in areas(img, game_bytes, data.img.placed):
         n = overlap(spans, done)
         total += n if section != ".bss" else 0
         rows.append(f"bytes\t{section}\t{area}\t{size}\t{n}")

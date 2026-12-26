@@ -132,7 +132,7 @@ class Resolver:
     def __init__(self, tus, exe, matched, stubs):
         self.base, self.exe, self.matched = exe.base, exe, matched
         # where the exe being linked has Steam's address, or None: GOG's build moved (tools/gog.py)
-        self.there = getattr(exe.pe, "gog", lambda va: va)
+        self.there = getattr(exe.pe, "placed", lambda va: va)
         self.statics = {a for a, (_, _, fs) in matched.items() if fs.storage_class == coff.STATIC}
         for addr, (tu, name) in stubs.items():
             try:
