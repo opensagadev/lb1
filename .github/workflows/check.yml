@@ -111,7 +111,7 @@ jobs:
             toolchain/msvc8
             toolchain/msvc8-rtm
             toolchain/dxsdk
-          key: toolchain-${{ hashFiles('tools/decomp-tools/vc8/toolchain.json', 'tools/decomp-tools/vc8/setup.py', 'tools/casefold.py') }}
+          key: toolchain-${{ hashFiles('tools/decomp-tools/vc8/toolchain.json', 'tools/decomp-tools/vc8/setup.py', 'tools/decomp-tools/vc8/casefold.py') }}
 
       - name: fetch the compiler
         if: steps.toolchain.outputs.cache-hit != 'true'

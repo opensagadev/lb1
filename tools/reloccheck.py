@@ -44,8 +44,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import match  # noqa: E402,F401  (puts the shared tools on the path)
+import progress  # noqa: E402
 
-ILT_LO, ILT_HI = 0x401005, 0x402996  # the exe's 1309 incremental-link jmp thunks
+ILT_LO, ILT_HI = progress.THUNKS
 # The statically linked CRT functions our code calls, which src/ annotates
 # nowhere: where Steam's exe has them (its CRT is newer than the toolchain's
 # libraries; GOG's addresses come through gog.py). __exit is C's _exit, _exit

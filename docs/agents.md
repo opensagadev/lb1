@@ -15,12 +15,12 @@ output with `head` or a line range.
 
 ```
 make match                 # builds every object; without it call targets go unchecked
-tools/twinmap.py           # pairs every open function with its saga-pc twin (needs ref/saga-pc)
+tools/decomp.py twinmap           # pairs every open function with its saga-pc twin (needs ref/saga-pc)
 tools/decomp.py siblings          # pairs every stub with our own most similar matched function
 ```
 
 The results are in `build/`, never committed. Run `tools/decomp.py siblings` again after a
-pull, `twinmap.py` when the `ref/saga-pc` pin moves.
+pull, `twinmap` when the `ref/saga-pc` pin moves.
 
 In a git worktree the exe, the toolchain and the submodules are missing.
 `tools/lb.py` finds the main checkout's by itself; for the other tools:
@@ -129,7 +129,7 @@ is in another file:
 Nothing is left to match. The work is the cleanup in
 [#35](https://github.com/wasdhjklxyz/lb1/issues/35), [#55](https://github.com/wasdhjklxyz/lb1/issues/55),
 [#12](https://github.com/wasdhjklxyz/lb1/issues/12) and [#468](https://github.com/wasdhjklxyz/lb1/issues/468);
-`tools/protos.py` lists the functions with more than one prototype. Should a
+`tools/decomp.py protos` lists the functions with more than one prototype. Should a
 function be a stub again, `make next` lists it and `tools/decomp.py permute --batch
 --minutes 1` searches every stub at 95% or more by itself.
 

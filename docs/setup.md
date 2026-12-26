@@ -124,7 +124,7 @@ It needs `make vc8` first, and:
   `nix develop`, or point it at that clangd.
 - **Elsewhere:** a distro clangd works as is.
 - `make vc8` adds case-alias symlinks to the headers
-  (`tools/casefold.py`): the SDKs ship `Windows.h`, code says `<windows.h>`.
+  (`tools/decomp-tools/vc8/casefold.py`): the SDKs ship `Windows.h`, code says `<windows.h>`.
 
 clang is stricter than 2005 MSVC, so an occasional red squiggle in code that
 `make match` accepts is expected. If you moved the toolchain with
@@ -204,7 +204,7 @@ Never open the GUI while `make ghidra-import`, `make ghidra-sync` or
 ### what is matched, in Ghidra
 
 `make ghidra` also shows what `src/` matches, through a plugin it builds from
-`tools/ghidra-plugin/` into `build/`. There is nothing to configure, and the
+`tools/decomp-tools/annotated/ghidra/plugin/` into `build/`. There is nothing to configure, and the
 project is not changed. A bare `ghidra` does not load it. It compiles `src/`
 first, so it takes longer and needs VC8. On nix, enter `nix develop` again if
 your shell is from before the plugin.
@@ -232,7 +232,7 @@ exe's bytes at that address.
 | find work | click something of the kind you want (a function, a string, ...), then the panel's down arrow: the next one that is a stub or not matched |
 | see your edits or a pull | the panel's refresh button: compiles `src/` again and warns about files that don't compile |
 | see the whole exe at once | the ▾ menu in the listing's title bar, "Show LB1 status"; hover for the kind, click to jump |
-| change a colour | in the project window, Edit > Theme > Configure: the `color.lb1.*` entries |
+| change a colour | in the project window, Edit > Theme > Configure: the `color.decomp.*` entries |
 
 A global that `src/` only declares `extern` is red even with a `// GLOBAL`
 comment: nothing built from `src/` holds its bytes.
@@ -249,7 +249,7 @@ Extensions installed ≠ plugins enabled. After the first `make ghidra`:
 - ReVa listens on `localhost:8080`. `.mcp.json` points an MCP client at it;
   it only connects while the GUI is open.
 - Repo scripts: Window > Script Manager > Manage Script Directories > add
-  `<repo>/tools/ghidra`.
+  `<repo>/tools/decomp-tools/annotated/ghidra`.
 - Missed-function recovery: Window > **Random Forest Function Finder**, then
   `make fid-apply` to re-count.
 
@@ -258,7 +258,7 @@ Extensions installed ≠ plugins enabled. After the first `make ghidra`:
 `ref/saga` (opensagadev/saga, TCS for Android) and `ref/saga-pc`
 (opensagadev/saga-pc, TCS for PC) are git submodules, both GPL-3.0, pinned to
 a commit; `make hooks` keeps them in step on every pull and checkout.
-`tools/saga.py NAME|0xADDR` prints saga's body for a function, and `make new`
+`tools/decomp.py saga NAME|0xADDR` prints saga's body for a function, and `make new`
 pastes it for you. Copy, never symlink: our version has to diverge for VC8 and
 the 2008 layouts. Dependabot moves the pins. Other clones under `ref/` are
 local and gitignored.

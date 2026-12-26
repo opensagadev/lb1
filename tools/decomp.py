@@ -14,6 +14,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import match  # noqa: E402  (puts the shared tools on the path)
+import progress  # noqa: E402
 import annotated  # noqa: E402
 from annotated import game  # noqa: E402
 from vc8 import project  # noqa: E402
@@ -21,9 +22,10 @@ from vc8 import project  # noqa: E402
 
 class Lb1(game.Game):
     helpers = {0x73c990: "__ftol2_sse", 0x73ca3b: "@__security_check_cookie@4", 0x73cb80: "_memset", 0x73cc00: "__allshl"}
-    notes = match.ROOT / "brain/fn"
+    notes = progress.NOTES
     # ghidra's dump also names library code; without one, the committed game list
     listings = (match.ROOT / "ghidra/LEGOBatman.exe.stats.tsv", match.ROOT / "tools/symbols/functions.tsv")
+    first_build = "steam"
     function_tool = "tools/lb.py"
 
     def known(self):

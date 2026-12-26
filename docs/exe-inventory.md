@@ -263,7 +263,7 @@ In order.
 ## 6. GOG
 
 PE level, plus the CRT check of section 2; GOG's data coverage is in
-`tools/symbols/link-gog.tsv` (`tools/linkstat.py`). Both exes: linker 8.0, no overlay,
+`tools/symbols/link-gog.tsv` (`tools/decomp.py linkstat`). Both exes: linker 8.0, no overlay,
 no certificate, no `.reloc`, valid checksum. GOG's (2008) is linked against the
 toolchain's CRT, Steam's (2025) against a later one; both libraries are
 available, so the CRT is no reason to prefer either as the target.
