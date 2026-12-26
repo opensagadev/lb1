@@ -1016,9 +1016,9 @@ extern i32 BonusWinner;
 // GLOBAL: LEGOBATMAN 0x009cb0b0
 extern i32 g_unk009cb0b0;
 // GLOBAL: LEGOBATMAN 0x00942e4c
-extern f32 g_unk00942e4c;
+extern f32 CombatReactionHorizontalScale;
 // GLOBAL: LEGOBATMAN 0x00942e50
-extern f32 g_unk00942e50;
+extern f32 CombatReactionVerticalScale;
 // GLOBAL: LEGOBATMAN 0x00ab0854
 extern i32 g_unk00ab0854;
 // GLOBAL: LEGOBATMAN 0x00ab0874
@@ -1427,7 +1427,7 @@ i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage,
             angle = NuAtan2D(target->v80.x - attacker->v80.x,
                              target->v80.z - attacker->v80.z);
             speed = (qrand() * 1.5259021893143654e-05 * 0.2f + 0.9f) *
-                    g_unk00942e4c;
+                    CombatReactionHorizontalScale;
             *(f32 *)&target->pad8a0[0x94c - 0x8a0] = NuSinApprox(angle) * speed;
             *(f32 *)&target->pad954[0] = NuSinApprox(angle + 0x4000) * speed;
             *(u16 *)&target->facing_angle = angle + 0x8000;
@@ -1439,7 +1439,7 @@ i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage,
             target->flags9e4 &= ~0x200;
             target->velocity.y =
                 (qrand() * 1.5259021893143654e-05 * 0.3f + 0.2f) *
-                g_unk00942e50;
+                CombatReactionVerticalScale;
             *(f32 *)&target->pad8a0[0x94c - 0x8a0] *= 2.0;
             *(f32 *)&target->pad954[0] *= 2.0;
             ResetAnimPacket((ANIMPACKET_s *)target->pad08, -1);
@@ -6009,7 +6009,8 @@ public:
   static i32 IsDynamicMaterial(numtl_s *mtl);
 };
 
-struct VUFNT;
+struct vufnt_s;
+typedef struct vufnt_s VUFNT;
 extern VUFNT *InteractiveDisplayQFont3DZ;
 void Unk006c3d00(VUFNT *font, char *text, f32 a, f32 b, f32 c, f32 d, f32 e,
                  i32 f, u32 colour, numtx_s *mtx, i32 g);
@@ -6422,7 +6423,8 @@ i32 InteractiveDisplay::IsVisible() const {
   return 1;
 }
 
-struct VUFNT;
+struct vufnt_s;
+typedef struct vufnt_s VUFNT;
 VUFNT *NuQFntDuplicate(VUFNT *font, i32 flags, i32 render_plane, variptr_u *buf,
                        variptr_u *buf_end);
 
