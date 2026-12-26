@@ -102,19 +102,11 @@ u32 FUN_005f2a60(int idx);
 void FUN_00636f40(f32 *pos, f32 r);
 // GLOBAL: LEGOBATMAN 0x00851120
 extern f32 g_unk00851120;
-// GLOBAL: LEGOBATMAN 0x00851018
-extern f64 g_unk00851018;
-// GLOBAL: LEGOBATMAN 0x00851418
-extern f64 g_unk00851418;
-// GLOBAL: LEGOBATMAN 0x00851590
-extern f64 g_unk00851590;
 // GLOBAL: LEGOBATMAN 0x00ab364c
 extern char *g_unk00ab364c;
 
 #include "../nu2api/numath/numtx.h"
 #include "../nu2api/numath/numtx_api.h"
-// GLOBAL: LEGOBATMAN 0x00851ae8
-extern f64 g_unk00851ae8;
 // GLOBAL: LEGOBATMAN 0x00960894
 extern WORLDINFO_s *WORLD;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
@@ -149,7 +141,7 @@ void AddVariableShotDebrisEffect(i32 effect, nuvec_s *position, i32 count,
 
 struct AiAlertObj;
 struct GIZMOBLOWUP_s;
-void AiSetAlert(AiAlertObj *obj, nuvec_s *pos, int flag);
+void AlertSurroundingCreatures(AiAlertObj *obj, nuvec_s *pos, int flag);
 GIZMOBLOWUP_s *GizmoBlowUp_FindFromPlatID(WORLDINFO_s *world, i32 platform_id);
 i32 GizmoBlowupBlowup(GIZMOBLOWUP_s *blowup, i32 effects, i32 hit_type,
                       i32 damage, GameObject_s *object, i32 hit_context);
@@ -199,7 +191,7 @@ void FUN_004e29d0(Unk_004e29d0_Obj *obj) {
   AiAlertObj *alert = obj->alert;
   if ((obj->f21a & 8) != 0) {
     if (alert != NULL) {
-      AiSetAlert(alert, (nuvec_s *)obj->pos, 0);
+      AlertSurroundingCreatures(alert, (nuvec_s *)obj->pos, 0);
     }
     if (info != NULL) {
       if (obj->platform_id != -1) {
@@ -259,7 +251,7 @@ void FUN_004e2b10(char *owner, numtx_s *src, char *hit, f32 scale) {
   }
   u16 type = *(u16 *)(hit + 0xc8);
   if (type == 0x57) {
-    if (!(scale > 0.0f) || !(scale < g_unk00851ae8)) {
+    if (!(scale > 0.0f) || !(scale < 1e9)) {
       return;
     }
     m = *src;
@@ -337,8 +329,7 @@ void FUN_004e3060(char *actor, char *state, char *src, char *desc, f32 amount,
   amount = t;
   f32 scale;
   if (g_unk00851120 > amount) {
-    scale = NuSinApprox(
-        (i32)(amount * g_unk00851018 * g_unk00851418 + g_unk00851590) + 0x4000);
+    scale = NuSinApprox((i32)(amount * 0.5 * 16384.0 + 49152.0) + 0x4000);
   } else {
     scale = 1.0f;
   }

@@ -584,7 +584,7 @@ static void NuDebugUnk006fced0(...) {}
 // GLOBAL: LEGOBATMAN 0x009a6e90
 extern i32 g_nuTexAnimUsePakFile;
 // GLOBAL: LEGOBATMAN 0x029f3f54
-extern i32 g_unk029f3f54;
+i32 g_unk029f3f54;
 
 // FUNCTION: LEGOBATMAN 0x007121e0
 // from saga-pc nu2api/nu3d_includes.cpp (NuTexAnimProgReadCFG)
@@ -1020,7 +1020,7 @@ void NuTexAnimResetList(TEXTURE_ANIMATION *animation) {
 
 void NuTexAnimEnvProc(PC_TEXTURE_ANIM_ENV *environment);
 
-static i32 nutexanm_critical_section = -1;
+i32 nutexanm_critical_section = -1;
 
 extern u16 g_unk009a6dd8;
 
@@ -1317,7 +1317,7 @@ struct DwaWeightBlock {
   u32 unknown_00[2];
   f32 values[128];
 };
-extern void NuAnimDataCalcTimeV2(DwaAnim *anim, f32 frame, DwaTime *t);
+extern void NuAnimData2CalcTime(DwaAnim *anim, f32 frame, DwaTime *t);
 extern f32 NuAnimCurve2CalcValEx(void *cell, DwaTime *t, i32 type);
 extern void *NuRndrAllocDWABlock(i32 count);
 extern void **NuRndrCreateBlendShapeDWAPointers(i32 count);
@@ -1502,7 +1502,7 @@ void **NuHGobjEvalDwaBlend(i32 count, i16 *indices, DwaAnim *animation,
   void **result = NULL;
   i32 render;
   if (animation != NULL && count != 0) {
-    NuAnimDataCalcTimeV2(animation, frame, &time);
+    NuAnimData2CalcTime(animation, frame, &time);
     if (indices == NULL) {
       count = 1;
     }
@@ -1563,10 +1563,10 @@ void **NuHGobjEvalDwaBlend2(i32 count, i16 *indices, DwaAnim *animation_a,
   i32 render;
   if ((animation_a != NULL || animation_b != NULL) && count != 0) {
     if (animation_a != NULL) {
-      NuAnimDataCalcTimeV2(animation_a, frame_a, &time_a);
+      NuAnimData2CalcTime(animation_a, frame_a, &time_a);
     }
     if (animation_b != NULL) {
-      NuAnimDataCalcTimeV2(animation_b, frame_b, &time_b);
+      NuAnimData2CalcTime(animation_b, frame_b, &time_b);
     }
     if (indices == NULL) {
       count = 1;
@@ -1701,7 +1701,7 @@ void NuHGobjEvalAnimBlend(NUHGOBJ_EVAL *object,
 
 #include "nucamera.h"
 
-extern NUVEC NuRndrDebRangeInv;
+NUVEC NuRndrDebRangeInv;
 
 extern NUVEC NuRndrDebRange;
 
@@ -1711,7 +1711,7 @@ extern NUVEC debris_box_corners[8];
 
 extern "C" NUCAMERA CameraMtx;
 
-extern NUMTX debris_box_camera_cache;
+NUMTX debris_box_camera_cache;
 
 extern i32 NuRndrStopUpdate;
 
@@ -1824,7 +1824,7 @@ void NuRndrSetDebBox(NUVEC *range) {
 }
 
 // GLOBAL: LEGOBATMAN 0x029f3f90
-extern i32 g_nuRndrUnk029f3f90;
+i32 g_nuRndrUnk029f3f90;
 
 // FUNCTION: LEGOBATMAN 0x00713e40
 extern "C" void NuRndrStartReflectionRender(i32 value) {
@@ -1861,7 +1861,7 @@ static __inline f32 Unk00713f50Phase(u32 seed) {
 }
 
 // GLOBAL: LEGOBATMAN 0x029f3f88
-extern i32 g_unk029f3f88;
+i32 g_unk029f3f88;
 
 // FUNCTION: LEGOBATMAN 0x00713e80
 i32 Unk_00713e80(void) { return g_unk029f3f88; }
@@ -1870,7 +1870,7 @@ i32 Unk_00713e80(void) { return g_unk029f3f88; }
 i32 Unk_00713e90(void) { return g_nuRndrUnk029f3f90; }
 
 // GLOBAL: LEGOBATMAN 0x029f3f8c
-extern i32 g_unk029f3f8c;
+i32 g_unk029f3f8c;
 
 // FUNCTION: LEGOBATMAN 0x00713ea0
 void Unk_00713ea0(void) { g_unk029f3f8c = 1; }
@@ -2497,7 +2497,7 @@ void NuLightSpeedBlurOldCameraPos(NUMTX *camera) {
   NuMtxInv(&parameters->current, &parameters->current);
 }
 
-extern i32 g_unk029f2d88;
+i32 g_unk029f2d88;
 
 struct Unk714e50Params {
   i32 v[7];
@@ -2660,7 +2660,7 @@ struct Unk714f20Buf {
   Unk714f20Spot spot;
 };
 // GLOBAL: LEGOBATMAN 0x02a10a60
-extern Unk714f20Buf g_unk02a10a60;
+Unk714f20Buf g_unk02a10a60;
 
 // FUNCTION: LEGOBATMAN 0x00714f20
 void FUN_00714f20(i32 a, f32 *v) {

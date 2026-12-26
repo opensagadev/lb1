@@ -21,9 +21,9 @@ struct Unk595Vtbl {
 struct Unk595Obj {
   Unk595Vtbl *vtbl;
 };
-extern Unk595Obj *g_unk00a94728;
-extern Unk595Obj *g_unk00a9472c;
-extern Unk595Obj *g_unk00a94730;
+Unk595Obj *g_unk00a94728;
+Unk595Obj *g_unk00a9472c;
+Unk595Obj *g_unk00a94730;
 
 // FUNCTION: LEGOBATMAN 0x005953a0
 void Free_Bink_shaders(void) {
@@ -492,7 +492,6 @@ void FUN_00595a20(void *a1, char *obj, FMVBINK_s *rects_) {
   }
 }
 
-extern const double g_unk0085f330;
 extern f32 g_unk0095e97c;
 extern u8 g_unk0095e940[];
 
@@ -527,7 +526,7 @@ void FUN_00595ba0(IDirect3DDevice9 *d, char *obj, i32 a, i32 b, f32 x, f32 y,
     goto blend;
   }
   d->SetPixelShader((IDirect3DPixelShader9 *)g_unk00a94728);
-  if (level >= g_unk0085f330) {
+  if (level >= (f64)0.999f) {
     d->SetRenderState(D3DRS_ALPHABLENDENABLE, 0);
   } else {
   blend:

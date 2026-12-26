@@ -9,6 +9,8 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec.h"
 #include "gameapi_types.h"
+#include "gamemsg_unk.h"
+#include "timer_unk.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -24,38 +26,10 @@ static f32 NuCosApprox(i32 angle);
 // FUNCTION: LEGOBATMAN 0x005d31d0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
-typedef struct ADDGAMEMSG_s {
-  char *text;               // 0x00
-  nuvec_s *position;        // 0x04
-  nuvec_s *target_position; // 0x08
-  f32 scale;                // 0x0c
-  f32 target_scale;         // 0x10
-  u8 red;                   // 0x14
-  u8 green;                 // 0x15
-  u8 blue;                  // 0x16
-  u8 pad17;
-  u32 flags;    // 0x18
-  f32 duration; // 0x1c
-  f32 f20;
-  u16 pad24;
-  u16 icon;
-  u32 *special;
-  u32 score;
-  f32 c4;
-  f32 c8;
-  u32 w38, w3c, w40;
-  void *fn44;
-  void (*end_fn)(void *);
-  u8 player;
-  u8 allow_temp;
-  u8 b4e;
-  u8 b4f;
-} ADDGAMEMSG;
-
 // GLOBAL: LEGOBATMAN 0x00960c98
 extern ADDGAMEMSG AddGameMsg_Default;
 
-void *AddGameMsg(ADDGAMEMSG *message);
+struct GAMEMESSAGE_s *AddGameMsg(ADDGAMEMSG *message);
 
 struct Unk5d31f0Slot {
   u8 active;
@@ -109,12 +83,12 @@ typedef struct AGMSlot {
 
 struct GAMEMESSAGE_s;
 extern GAMEMESSAGE_s GameMsgs[];
-extern i32 GameMessageIndex;
+i32 GameMessageIndex;
 struct nuhspecial_s;
 i32 NuSpecialExistsFn(nuhspecial_s *sp);
 
 // FUNCTION: LEGOBATMAN 0x005d3210
-void *AddGameMsg(ADDGAMEMSG *message) {
+struct GAMEMESSAGE_s *AddGameMsg(ADDGAMEMSG *message) {
   AGMSlot *slot;
   AGMSlot fallback;
   i32 temporary = 0;
@@ -201,7 +175,7 @@ found:
   slot->red = message->red;
   slot->green = message->green;
   slot->blue = message->blue;
-  slot->alpha = slot->f8 = message->pad17;
+  slot->alpha = slot->f8 = message->alpha;
   slot->flags = message->flags;
   if (message->target_position != NULL) {
     slot->target_position = *message->target_position;
@@ -234,14 +208,14 @@ found:
   slot->e2 = 0;
   slot->e4 = 0;
   slot->pfa = 0;
-  slot->w104 = message->w38;
-  slot->w108 = message->w3c;
-  slot->w10c = message->w40;
-  slot->end_fn = message->end_fn;
-  slot->w110 = (u32)message->fn44;
+  slot->w104 = (u32)message->delay_fn;
+  slot->w108 = (u32)message->tick_fn;
+  slot->w10c = (u32)message->update_fn;
+  slot->end_fn = (void (*)(void *))message->end_fn;
+  slot->w110 = (u32)message->draw_fn;
   slot->b103 = message->allow_temp;
   slot->b102 = message->b4e;
-  slot->f_d0 = message->f20;
+  slot->f_d0 = message->delay;
   slot->scale_multiplier = 1.0f;
   if (temporary) {
     if (slot->end_fn != NULL) {
@@ -249,7 +223,7 @@ found:
     }
     return NULL;
   }
-  return slot;
+  return (GAMEMESSAGE_s *)slot;
 }
 
 // FUNCTION: LEGOBATMAN 0x005d3640
@@ -271,7 +245,7 @@ void *AddGameMessage(char *text, nuvec_s *position, float scale,
   return AddGameMsg(&message);
 }
 
-extern f32 g_unk00a95fe0;
+extern f32 FRAMETIME;
 
 // FUNCTION: LEGOBATMAN 0x005d36c0
 void UpdateGameMessages(void) {
@@ -297,7 +271,7 @@ void UpdateGameMessages(void) {
       message->elapsed = message->duration = 1.0f;
     }
     if (message->f_d0 > 0.0f) {
-      message->f_d0 -= g_unk00a95fe0;
+      message->f_d0 -= FRAMETIME;
       if (message->f_d0 <= 0.0f) {
         callback = (void (*)(void *))message->w104;
         if (callback != NULL) {
@@ -309,7 +283,7 @@ void UpdateGameMessages(void) {
     if (!(message->elapsed < message->duration)) {
       continue;
     }
-    message->elapsed = message->elapsed + g_unk00a95fe0;
+    message->elapsed = message->elapsed + FRAMETIME;
     if (message->elapsed >= message->duration) {
       callback = message->end_fn;
       message->elapsed = message->duration;
@@ -741,12 +715,15 @@ extern char *g_unk00a957fc;
 void FUN_005d4220(FancyView_005d4480 *v, nuvec_s *pos, f32 scale) {
   f32 size = g_unk00ab0578 != 0 && g_unk00ab0578->fc != 0 ? 0.85f : 1.0f;
   f32 width = size * 0.25;
-  i32 alpha = (i32)((NuSinApprox((i32)(u16)(i32)(NuFmod(g_unk00a96028, 0.25f) *
-                                                 4.0 * 65536.0)) *
-                         (f64)0.2f +
-                     (f64)0.8f) *
-                    (i32)v->f7);
-  f64 rise = scale * g_unk00851460;
+  i32 alpha =
+      (i32)((NuSinApprox(
+                 (i32)(u16)(i32)(NuFmod(GameTimer.time_elapsed_mod_seconds,
+                                        0.25f) *
+                                 4.0 * 65536.0)) *
+                 (f64)0.2f +
+             (f64)0.8f) *
+            (i32)v->f7);
+  f64 rise = scale * (f64)0.3f;
   Text3DEx(g_unk00a95800, pos->x, pos->y + rise, pos->z, scale, scale, scale,
            v->f100, v->f4, v->f5, v->f6, alpha);
   Text3DEx(g_unk00a957fc, pos->x, pos->y - rise, pos->z, scale, scale, scale,
@@ -759,11 +736,14 @@ void FUN_005d4220(FancyView_005d4480 *v, nuvec_s *pos, f32 scale) {
 
 // FUNCTION: LEGOBATMAN 0x005d4480
 void FUN_005d4480(FancyView_005d4480 *v, nuvec_s *pos, f32 scale) {
-  i32 alpha = (i32)((NuSinApprox((i32)(u16)(i32)(NuFmod(g_unk00a96028, 0.25f) *
-                                                 4.0 * 65536.0)) *
-                         (f64)0.2f +
-                     (f64)0.8f) *
-                    (i32)v->f7);
+  i32 alpha =
+      (i32)((NuSinApprox(
+                 (i32)(u16)(i32)(NuFmod(GameTimer.time_elapsed_mod_seconds,
+                                        0.25f) *
+                                 4.0 * 65536.0)) *
+                 (f64)0.2f +
+             (f64)0.8f) *
+            (i32)v->f7);
   u8 g = v->f5;
   u8 r = v->f4;
   u8 b = v->f6;
@@ -1222,7 +1202,7 @@ void PushAway(NUVEC *pos, f32 a, i32 b, i32 c, i32 d, i32 e, i32 f, f32 g,
 void *FindNearestGizmoBlowUpRadius(void *world, f32 *pos, f32 radius);
 void Hint_SetComplete(i32 id);
 // GLOBAL: LEGOBATMAN 0x00a95fe0
-extern f32 g_unk00a95fe0;
+extern f32 FRAMETIME;
 // GLOBAL: LEGOBATMAN 0x00960f94
 extern f32 g_unk00960f94;
 // GLOBAL: LEGOBATMAN 0x00961048
@@ -1253,7 +1233,7 @@ void FUN_005d6000(void *world) {
       if (d->flags & 1) {
         if (d->type > Detonator->bomb_count)
           continue;
-        d->timer = g_unk00a95fe0 + d->timer;
+        d->timer = FRAMETIME + d->timer;
         NuCameraTransformScreenClip((f32 *)&d->screen, (f32 *)&d->pos2, 1, 0);
         if (d->timer >= Detonator->bombs[d->type].f00 + (f64)0.7f) {
           Detonator_Explode((DETWORLD_s *)world, (DETONATOR_s *)d, 0);
@@ -1291,8 +1271,7 @@ void FUN_005d6000(void *world) {
                 }
                 if (d->spline != 0) {
                   MoveSplinePosition((SPLINEPOS_s *)&d->spline,
-                                     (d->flags & 8) ? -g_unk00a95fe0
-                                                    : g_unk00a95fe0);
+                                     (d->flags & 8) ? -FRAMETIME : FRAMETIME);
                   if (!(d->flags & 4)) {
                     i32 cur;
                     i32 next;
@@ -1614,12 +1593,12 @@ struct DynPathInfo;
 struct DynGroup;
 struct nugspline_s;
 struct PLAYERITEMTYPE_s;
-GameObject_s *FUN_00448f80(i32 model, nuvec_s *position, i32 angle,
-                           char *script_name, DynPathInfo *path_info,
-                           DynGroup *group, i32 set_on_surface,
-                           nugspline_s *spline, nuvec_s *spline_offset,
-                           i32 spline_mode, i32 creature_set,
-                           PLAYERITEMTYPE_s *item);
+GameObject_s *AddDynamicCreature(i32 model, nuvec_s *position, i32 angle,
+                                 char *script_name, DynPathInfo *path_info,
+                                 DynGroup *group, i32 set_on_surface,
+                                 nugspline_s *spline, nuvec_s *spline_offset,
+                                 i32 spline_mode, i32 creature_set,
+                                 PLAYERITEMTYPE_s *item);
 
 // GLOBAL: LEGOBATMAN 0x00960568
 extern i32 g_unk00960568;
@@ -1628,7 +1607,7 @@ extern u32 g_unk0095f730;
 // GLOBAL: LEGOBATMAN 0x0094176c
 extern CHARCONTEXTINFO *CInfo;
 // GLOBAL: LEGOBATMAN 0x00ac6f4c
-extern f32 g_unk00ac6f4c;
+f32 g_unk00ac6f4c;
 // GLOBAL: LEGOBATMAN 0x00960dbc
 extern i32 g_unk00960dbc;
 // GLOBAL: LEGOBATMAN 0x00960e68
@@ -1832,7 +1811,7 @@ void FUN_005d6d10(DETWORLD_s *world, Unk5d6d10Obj *o) {
           f32 *p = &o->hold;
           f64 h = *p;
           o->flags130c |= 0x20000;
-          t = (f32)(h + g_unk00a95fe0);
+          t = (f32)(h + FRAMETIME);
           *p = t;
           if (t >= g_unk00ac6f4c) {
             Detonator_Explode(world, oldest, 0);
@@ -1907,7 +1886,7 @@ void FUN_005d6d10(DETWORLD_s *world, Unk5d6d10Obj *o) {
     if (frame == 0)
       return;
   }
-  t = o->timer - g_unk00a95fe0;
+  t = o->timer - FRAMETIME;
   o->timer = t;
   if (t <= 0.0f) {
     o->ctx = -1;
@@ -1962,7 +1941,7 @@ void FUN_005d6d10(DETWORLD_s *world, Unk5d6d10Obj *o) {
       det->pos.y = o->floor;
       u16 ang = o->facing;
       det->ay = ang;
-      det->character = (Unk5d6000Chr *)FUN_00448f80(
+      det->character = (Unk5d6000Chr *)AddDynamicCreature(
           *(i16 *)((u8 *)Detonator + (det->type << 6) + 0x2c), &det->pos, ang,
           (char *)Detonator + (det->type << 6) + 0x30, 0, 0, 1, 0, 0, 0, 0, 0);
       if (det->character != 0) {

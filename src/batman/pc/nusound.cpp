@@ -26,9 +26,9 @@ int g_nuSoundUnk009e6e18;
 // GLOBAL: LEGOBATMAN 0x0094eabc
 extern int g_unk0094eabc;
 
-extern int g_nuSoundUnk009e7b48;
+int g_nuSoundUnk009e7b48;
 
-extern void *g_unk009e6e20;
+void *g_unk009e6e20;
 extern char g_unk029f3d20[];
 
 struct UnkNuSoundObjResume {
@@ -62,7 +62,7 @@ struct NuSoundVolIf {
 };
 
 // GLOBAL: LEGOBATMAN 0x009d6d98
-extern float g_nuSoundVolumeTable[0x4000];
+float g_nuSoundVolumeTable[0x4000];
 
 // Inlined wherever the table is indexed.
 // FUNCTION: LEGOBATMAN 0x00533cd0
@@ -160,9 +160,9 @@ void *Unk539b10Shut::dtor(unsigned flags) {
 #include <windows.h>
 
 // GLOBAL: LEGOBATMAN 0x009d6d78
-extern CRITICAL_SECTION g_unk009d6d78;
+CRITICAL_SECTION g_unk009d6d78;
 // GLOBAL: LEGOBATMAN 0x009e6df0
-extern int g_unk009e6df0;
+int g_unk009e6df0;
 
 struct Unk533e00Obj {
   char pad[0xda8];
@@ -268,8 +268,8 @@ struct NuSoundFormat {
   unsigned rate, avg;
   unsigned short align, bits, cb;
 };
-struct Unk53a170Obj {
-  Unk53a170Obj(int a, int b);
+struct SoundQueue {
+  SoundQueue(int a, int b);
   char data[0x400];
 };
 struct Unk535df0If;
@@ -278,7 +278,7 @@ extern "C" int __stdcall DirectSoundCreate(void *guid, NuDSound **ds,
 // GLOBAL: LEGOBATMAN 0x00ad31c4
 extern void *g_hwnd_0ad31c4;
 // GLOBAL: LEGOBATMAN 0x009e6e1c
-extern Unk535df0If *g_nuSoundUnk009e6e1c;
+Unk535df0If *g_nuSoundUnk009e6e1c;
 // GLOBAL: LEGOBATMAN 0x008a6ab4
 extern char g_unk008a6ab4[16];
 
@@ -334,10 +334,8 @@ void Unk533eb0Mgr::FUN_00533eb0(int a, unsigned char b, unsigned char c) {
       l->CommitDeferredSettings();
     }
     memset((char *)this + 0xc, 0, 0xd00);
-    g_nuSoundObjs[0] =
-        (UnkNuSoundObj *)new Unk53a170Obj(g_nuSoundUnk009e7b48, 6);
-    g_nuSoundObjs[1] =
-        (UnkNuSoundObj *)new Unk53a170Obj(g_nuSoundUnk009e7b48, 6);
+    g_nuSoundObjs[0] = (UnkNuSoundObj *)new SoundQueue(g_nuSoundUnk009e7b48, 6);
+    g_nuSoundObjs[1] = (UnkNuSoundObj *)new SoundQueue(g_nuSoundUnk009e7b48, 6);
   }
 }
 
@@ -615,7 +613,6 @@ struct Unk534ac0Mgr {
   void FUN_00534ac0(int i, float *pos, int flag);
 };
 extern const char g_unk008a6aa4[];
-extern const float g_unk00851344;
 
 struct Unk5346b0If;
 struct Unk5346b0Vt {
@@ -898,8 +895,8 @@ void Unk534ac0Mgr::FUN_00534ac0(int i, float *pos, int flag) {
     if (e->obj->vt->query(e->obj, g_unk008a6aa4, &e->obj3d) < 0) {
       return;
     }
-    e->obj3d->vt->f40(e->obj3d, g_unk00851344, imm);
-    e->obj3d->vt->f44(e->obj3d, g_unk00851344, imm);
+    e->obj3d->vt->f40(e->obj3d, 1e9f, imm);
+    e->obj3d->vt->f44(e->obj3d, 1e9f, imm);
     e->obj3d->vt->f48(e->obj3d, 1, imm);
   }
   e->obj3d->vt->f4c(e->obj3d, pos[0], pos[1], pos[2], imm);
@@ -1001,7 +998,7 @@ void Unk534bd0Mgr::FUN_00534bd0(int i, int v) {
 // FUNCTION: LEGOBATMAN 0x00534c60
 int NuSoundGetUnk009e7b48(void) { return g_nuSoundUnk009e7b48; }
 
-extern unsigned char g_unk009e7b44;
+unsigned char g_unk009e7b44;
 // FUNCTION: LEGOBATMAN 0x00534c70
 int NuSound3SetReverb(int v) {
   int old = g_unk009e7b44;
@@ -1066,21 +1063,21 @@ int NuSoundInitPS(UnkNuSoundInitParam *p) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00535660
-int NuSoundUnk00535660(int which) {
+int NuSound3StopStereoStream(int which) {
   if (which)
     which = 1;
   return g_nuSoundObjs[which]->Unk005398d0();
 }
 
 // FUNCTION: LEGOBATMAN 0x00535680
-int NuSoundUnk00535680(int which) {
+int NuSound3ResumeStereoStream(int which) {
   if (which)
     which = 1;
   return g_nuSoundObjs[which]->Unk00539910();
 }
 
 // FUNCTION: LEGOBATMAN 0x005356a0
-int NuSoundUnk005356a0(int which) {
+int NuSound3PauseStereoStream(int which) {
   if (which)
     which = 1;
   return g_nuSoundObjs[which]->Unk005398f0();
@@ -1240,7 +1237,7 @@ void NuSoundUnk00535470(int p1, int p2, int p3, int p4, int p5, float p6,
 }
 
 // FUNCTION: LEGOBATMAN 0x005356c0
-void NuSoundUnk005356c0(int which, int vol) {
+void NuSound3SetStreamVolume(int which, int vol) {
   if (which)
     which = 1;
   int value = (int)NuSoundVolume(vol) + g_unk0094eacc;
@@ -1388,7 +1385,7 @@ extern float g_nuSoundListenerPos[3];
 // GLOBAL: LEGOBATMAN 0x009e7be4
 extern float g_nuSoundUnk009e7be4[9];
 // GLOBAL: LEGOBATMAN 0x009e6df4
-extern int g_nuSoundUnk009e6df4;
+int g_nuSoundUnk009e6df4;
 
 // FUNCTION: LEGOBATMAN 0x00535360
 void NuSoundUnk00535360(const float *pos, int chan, int vol, int p4, int p5,
@@ -1427,8 +1424,8 @@ struct Unk5ctlEnt {
 // GLOBAL: LEGOBATMAN 0x009e6e50
 extern Unk5ctlEnt g_unk009e6e50[];
 extern int g_unk009e6e00;
-extern int g_unk009e6df8;
-extern int g_unk009e6dfc;
+int g_unk009e6df8;
+int g_unk009e6dfc;
 extern int g_unk0094ead8;
 
 static inline unsigned char Unk_00534e00Active(int i) {
@@ -1581,7 +1578,7 @@ void Unk_00535b80(f32 unused) {}
 // FUNCTION: LEGOBATMAN 0x00535b90
 void Unk_00535b90(void *unused0, void *unused1) {}
 
-extern int g_unk009e6e28;
+int g_unk009e6e28;
 
 // FUNCTION: LEGOBATMAN 0x00535ba0
 i32 Unk_00535ba0(void) { return 1; }

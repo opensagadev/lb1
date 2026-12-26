@@ -158,7 +158,7 @@ struct Unk_007993a0_SceneSlot {
 };
 
 // GLOBAL: LEGOBATMAN 0x02a126d8
-extern i32 g_unk02a126d8;
+i32 g_unk02a126d8;
 // GLOBAL: LEGOBATMAN 0x02a1277c
 extern Unk_007993a0_SceneSlot g_unk02a1277c[32];
 
@@ -1030,7 +1030,7 @@ extern f32 BezierLineTolerance;
 // GLOBAL: LEGOBATMAN 0x009a9230
 extern i32 BezierLineMaxDepth;
 // GLOBAL: LEGOBATMAN 0x02a12608
-extern i32 bezierline_depth;
+i32 bezierline_depth;
 
 f32 BezierLineLength(VuVec &start, VuVec &first_control, VuVec &end,
                      VuVec &second_control);
@@ -2897,7 +2897,7 @@ struct Unk_0079c7f0_s {
 Unk_0079c7f0_s::Unk_0079c7f0_s() {
   vtable = g_unk0090af44;
   unk_04 = 0;
-  led_file = g_Placeable_CurrentLedFile;
+  led_file = Placeable_CurrentLedFile;
   unk_08[0] = 0;
   unk_08[1] = 0;
   unk_08[2] = 0;
@@ -3068,7 +3068,7 @@ struct Unk_0079ca40_s {
 };
 
 // FUNCTION: LEGOBATMAN 0x0079ca40
-Unk_0079ca40_s::Unk_0079ca40_s() { led_file = (i8)g_Placeable_CurrentLedFile; }
+Unk_0079ca40_s::Unk_0079ca40_s() { led_file = (i8)Placeable_CurrentLedFile; }
 
 struct Unk_0079ca60_s {
   i32 field_00; // 0x0

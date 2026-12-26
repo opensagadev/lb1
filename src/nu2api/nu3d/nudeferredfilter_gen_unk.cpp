@@ -498,14 +498,14 @@ void DeferredItemList::FUN_00708a40(i32 a, i32 b, i32 c) {
   }
   f32 v = 0.0f;
   if (f->f3c > 0.0f) {
-    v = (f32)((f64)f->program - g_unk00851088);
+    v = (f32)((f64)f->program - 1.0);
   }
   Nu3dSetShaders(g_unk029f3e88);
   Unk_BindSampled(t0, 0);
   Unk_BindSampled(t2, 2);
   Unk_BindSampled(g_unk029dcc0c, 6);
   f32 data[4];
-  f32 x = (f32)(f->f3c * g_unk00851018);
+  f32 x = (f32)(f->f3c * 0.5);
   data[0] = x;
   data[1] = v;
   data[2] = f->f40;
@@ -672,9 +672,9 @@ static void Unk_WriteBody(i32 file, Unk708f60Data *d) {
 }
 
 // GLOBAL: LEGOBATMAN 0x029f3ea8
-extern i32 g_unk029f3ea8;
+i32 g_unk029f3ea8;
 // GLOBAL: LEGOBATMAN 0x029f3eac
-extern i32 g_unk029f3eac;
+i32 g_unk029f3eac;
 
 // FUNCTION: LEGOBATMAN 0x00709010
 static __declspec(noinline) void Unk_00709010(i32 file, i32 *value) {
@@ -693,11 +693,11 @@ extern i32 g_unk009a2358;
 // GLOBAL: LEGOBATMAN 0x009a2360
 extern char g_unk009a2360[];
 // GLOBAL: LEGOBATMAN 0x029f3ea0
-extern i32 g_unk029f3ea0;
+i32 g_unk029f3ea0;
 // GLOBAL: LEGOBATMAN 0x029f3ea4
-extern i32 g_unk029f3ea4;
+i32 g_unk029f3ea4;
 // GLOBAL: LEGOBATMAN 0x029f3eb0
-extern i32 g_unk029f3eb0;
+i32 g_unk029f3eb0;
 
 // FUNCTION: LEGOBATMAN 0x00709020
 void Unk_00709020(const char *name, i32 a, i32 unused1, i32 unused2, i32 b,
@@ -743,11 +743,11 @@ extern numoviegrabinfo_s g_unk029f1940;
 // GLOBAL: LEGOBATMAN 0x029f1898
 static i32 g_unk029f1898 = 0;
 // GLOBAL: LEGOBATMAN 0x029f3eb4
-extern i32 g_unk029f3eb4;
+i32 g_unk029f3eb4;
 // GLOBAL: LEGOBATMAN 0x029f3eb8
-extern i32 g_unk029f3eb8;
+i32 g_unk029f3eb8;
 // GLOBAL: LEGOBATMAN 0x029f3e9c
-extern i32 g_unk029f3e9c;
+i32 g_unk029f3e9c;
 // GLOBAL: LEGOBATMAN 0x009a2350
 extern i32 g_unk009a2350;
 // GLOBAL: LEGOBATMAN 0x009a2354
@@ -759,9 +759,9 @@ extern u32 g_unk009a234c;
 // GLOBAL: LEGOBATMAN 0x029e3ad0
 static i32 g_unk029e3ad0;
 // GLOBAL: LEGOBATMAN 0x029df928
-extern i32 g_unk029df928;
+i32 g_unk029df928;
 // GLOBAL: LEGOBATMAN 0x029df92c
-extern i32 g_unk029df92c;
+i32 g_unk029df92c;
 // GLOBAL: LEGOBATMAN 0x029ee86c
 extern i32 g_unk029ee86c;
 // GLOBAL: LEGOBATMAN 0x029f1a18

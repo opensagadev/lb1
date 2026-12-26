@@ -17,8 +17,8 @@
 struct SpecialSlot {
   u32 v[3];
 };
-extern void *g_unk009ccedc;
-extern SpecialSlot g_unk009ccee0[2];
+void *g_unk009ccedc;
+SpecialSlot g_unk009ccee0[2];
 extern char g_unk009440e8[2][0x20];
 extern "C" int NuSpecialFind(void *scene, SpecialSlot *out, char *name,
                              int flag);
@@ -40,8 +40,7 @@ struct SpecialInit {
       f544;
   SpecialInit();
 };
-extern f32 g_unk008515b0, g_unk00851108, g_unk0085d410, g_unk0085d418,
-    g_unk0085d41c, g_unk00859ad4, g_unk00944260;
+extern f32 g_unk008515b0, g_unk00944260;
 
 struct ClearView2 {
   i32 i0;
@@ -146,13 +145,13 @@ SpecialInit::SpecialInit() {
     p->f3c = one;
     p++;
   } while (--i >= 0);
-  f518 = g_unk0085d41c;
-  f51c = g_unk0085d418;
-  f520 = g_unk00851108;
-  f524 = g_unk0085d410;
+  f518 = 0.4f;
+  f51c = 0.5f;
+  f520 = 0.6f;
+  f524 = 0.75f;
   f514 = one;
   f528 = g_unk00944260;
-  f52c = g_unk00859ad4;
+  f52c = 1.6f;
   f530 = one;
   f540 = one;
   f534 = zero;
@@ -172,12 +171,12 @@ void ClearSpecialSlots(void) {
 }
 
 extern char g_unk0094409c[];
-extern "C" void *_NuGScnRead(u32 *p, i32 a, char *name);
+extern "C" void *NuGScnRead(u32 *p, i32 a, char *name);
 
 // FUNCTION: LEGOBATMAN 0x004f4680
 i32 FUN_004f4680(u32 *p, i32 a) {
   *p = (*p + 3) & ~3;
-  void *s = _NuGScnRead(p, a, g_unk0094409c);
+  void *s = NuGScnRead(p, a, g_unk0094409c);
   g_unk009ccedc = s;
   return s != 0;
 }
@@ -307,7 +306,7 @@ void FUN_004f4720(f32 t, f32 p) {
 struct SpecialMtx {
   u32 v[16];
 };
-extern void *g_unk009cd0c8;
+void *g_unk009cd0c8;
 // GLOBAL: LEGOBATMAN 0x00944058
 extern char g_unk00944058[];
 extern char g_unk00944078[];
@@ -472,18 +471,27 @@ struct BatIdentChar {
 extern int g_unk00944150;
 extern BatIdentChar g_unk00944158b[4];
 static int g_unk009cd0b8;
-extern void *g_unk009ccf08;
-extern void *g_unk009ccf0c;
-extern void *g_unk009ccefc;
-extern void *g_unk009ccf00;
-extern f32 g_unk009cd078, g_unk009cd07c, g_unk009cd080, g_unk009cd084;
-extern f32 g_unk009cd088, g_unk009cd08c, g_unk009cd090, g_unk009cd094;
-extern u8 g_unk009cd098, g_unk009cd099;
-extern f32 g_unk009ccf68, g_unk009ccf64, g_unk009ccf60;
+void *g_unk009ccf08;
+void *g_unk009ccf0c;
+void *g_unk009ccefc;
+void *g_unk009ccf00;
+f32 g_unk009cd078;
+f32 g_unk009cd07c;
+f32 g_unk009cd080;
+f32 g_unk009cd084;
+f32 g_unk009cd088;
+f32 g_unk009cd08c;
+f32 g_unk009cd090;
+f32 g_unk009cd094;
+u8 g_unk009cd098;
+u8 g_unk009cd099;
+f32 g_unk009ccf60;
+f32 g_unk009ccf64;
+f32 g_unk009ccf68;
 extern f32 g_unk00a95fe4;
-extern i32 g_unk009cd0a0;
-extern f32 g_unk009cd0bc;
-extern void *g_unk009ccef8;
+i32 g_unk009cd0a0;
+f32 g_unk009cd0bc;
+void *g_unk009ccef8;
 void *FUN_006ce9a0(char *name, variptr_u *p, variptr_u *end, i32 flag);
 void *NuGHGRead(char *name, u32 *p, void *end);
 void NuGCutSceneFixUp(void *asset, void *gscene, void *extra_scene, i32 page);
@@ -688,7 +696,7 @@ static void LoadPermData(u32 *p, i32 end) {
       g_unk009cd0b8 = 3;
       *p = (*p + 3) & ~3;
       void *scn =
-          _NuGScnRead(p, end, "levels\\ttbatident\\ttbatident\\ttbatident.gsc");
+          NuGScnRead(p, end, "levels\\ttbatident\\ttbatident\\ttbatident.gsc");
       g_unk009ccef8 = scn;
       NuGCutSceneFixUp(g_unk009ccf08, scn, 0, -1);
       g_unk009ccf0c = FUN_006ceef0(g_unk009ccf08, 0, 0, "ttbatident", p, 0, 0);
@@ -780,10 +788,10 @@ void FUN_004f5d40() {
 extern f32 g_unk00944148, g_unk0094414c, g_unk0094419c, g_unk00944198;
 extern volatile i32 g_unk009cced8; // set by the loading thread
 extern char *g_unk00944154;
-extern i32 g_unk009ccf04;
+i32 g_unk009ccf04;
 extern i32 g_unk00a28b4c, g_unk00a28b50;
 extern f32 FRAMETIME;
-extern f32 g_unk009cd0b4;
+f32 g_unk009cd0b4;
 #include "../gameapi/gamepads_unk.h"
 extern volatile i32 g_unk00944098;
 extern void Unk_006cf0c0(void *cutscene);
@@ -867,7 +875,6 @@ struct Cam4f5ae0 {
 extern SpecialMtx g_unk00ad7490;
 extern u8 g_unk00ad7555;
 extern f32 g_unk00ad755c;
-extern f32 g_unk008570a4, g_unk0085d59c, g_unk0085d410;
 extern i32 g_unk00a97cf0;
 extern f32 NuCameraFocalLenToFOV(f32 focal_length);
 extern void NuCameraSet(void *cam);
@@ -895,11 +902,11 @@ void Unk_004f5ae0(void) {
         ((Cam4f5ae0 *)pNuCam)->f40 = ((Cam4f5ae0 *)pNuCam)->f40 * 0.75;
       }
     } else {
-      ((Cam4f5ae0 *)pNuCam)->f40 = g_unk0085d410;
+      ((Cam4f5ae0 *)pNuCam)->f40 = 0.75f;
     }
     FUN_004f4ea0();
-    ((Cam4f5ae0 *)pNuCam)->f4c = g_unk008570a4;
-    ((Cam4f5ae0 *)pNuCam)->f50 = g_unk0085d59c;
+    ((Cam4f5ae0 *)pNuCam)->f4c = 0.01f;
+    ((Cam4f5ae0 *)pNuCam)->f50 = 2000.0f;
     NuCameraSet(pNuCam);
     FUN_0063e140(1.0f);
     NuGCutSceneSysRender(0);
@@ -933,9 +940,8 @@ extern i32 g_unk0095eb8c;
 extern i32 g_unk00a958d8;
 extern i32 g_unk00a958a0;
 extern void *g_unk009cd0c8;
-extern i32 g_unk009cd0c4;
+i32 g_unk009cd0c4;
 extern f32 g_unk009cd0d8;
-extern f32 g_unk0085ac48;
 
 // FUNCTION: LEGOBATMAN 0x004f5e40
 void Unk_004f5e40(void) {
@@ -957,20 +963,20 @@ void Unk_004f5e40(void) {
     NuStrCat(path, name);
     NuStrFixExt(path, path, "gsc", 0x80);
     cur = (cur + 3) & ~3u;
-    g_unk009cd0c0 = _NuGScnRead(&cur, end, path);
+    g_unk009cd0c0 = NuGScnRead(&cur, end, path);
     NuStrCpy(path, "stuff\\legal\\");
     NuStrCat(path, "PC");
     NuStrCat(path, "\\");
     NuStrCat(path, g_unk00944058);
     NuStrCat(path, ".gsc");
     cur = (cur + 3) & ~3u;
-    g_unk009cd0c8 = _NuGScnRead(&cur, end, path);
+    g_unk009cd0c8 = NuGScnRead(&cur, end, path);
     cur = (cur + 3) & ~3u;
-    g_unk009ccedc = _NuGScnRead(&cur, end, g_unk0094409c);
+    g_unk009ccedc = NuGScnRead(&cur, end, g_unk0094409c);
     if (g_unk009ccedc != 0) {
       FindSpecialSlots();
     } else {
-      g_unk009cd0d8 = g_unk0085ac48;
+      g_unk009cd0d8 = 999.999f;
     }
     g_unk009cd0c4 = 1;
     LoadPermData(&cur, end);
@@ -1068,7 +1074,7 @@ extern NUVEC g_unk029f3d50;
 // GLOBAL: LEGOBATMAN 0x00abe184
 extern i32 Grass_Available;
 // GLOBAL: LEGOBATMAN 0x009cd0cc
-extern UnkMtl4f6230 *g_unk009cd0cc;
+UnkMtl4f6230 *g_unk009cd0cc;
 // GLOBAL: LEGOBATMAN 0x009f79d4
 extern UnkMtl4f6230 *g_unk009f79d4;
 // GLOBAL: LEGOBATMAN 0x009665e4
@@ -1960,7 +1966,7 @@ extern UnkCollection4f7920 g_unk009c58a0;
 // GLOBAL: LEGOBATMAN 0x009c58b8
 extern UnkCollection4f7920 g_unk009c58b8;
 // GLOBAL: LEGOBATMAN 0x009c58d4
-extern UnkCollection4f7920 g_unk009c58d4;
+UnkCollection4f7920 g_unk009c58d4;
 // GLOBAL: LEGOBATMAN 0x009c58ec
 extern UnkCollection4f7920 g_unk009c58ec;
 // GLOBAL: LEGOBATMAN 0x009c5904
@@ -2003,7 +2009,7 @@ void Unk_004f7920() {
   g_unk00a94750 = g_unk00963fc4 == 0;
   APILoadCharacterModels((APICHARACTERMODELLIST_s *)g_unk00936570, 1,
                          &things_buffer, things_buffer_end, 1, 0, 0, 1);
-  g_unk0096595c = g_unk00850fa4;
+  g_unk0096595c = 0.8f;
   Collection_Init("All", NULL, (Unk640420View *)g_unk00ad0bd8, 0xf,
                   g_unk0096595c);
   FUN_006404a0("Characters", g_unk009cd804, &g_unk009c58b8, 0, 0x4002000, 0, 0,
@@ -2246,19 +2252,19 @@ extern i16 g_unk009363b4;
 // GLOBAL: LEGOBATMAN 0x009363b8
 extern i16 g_unk009363b8;
 // GLOBAL: LEGOBATMAN 0x009cd834
-extern i16 g_unk009cd834;
+i16 g_unk009cd834;
 // GLOBAL: LEGOBATMAN 0x009cd838
-extern i16 g_unk009cd838;
+i16 g_unk009cd838;
 // GLOBAL: LEGOBATMAN 0x009cd83c
-extern i16 g_unk009cd83c;
+i16 g_unk009cd83c;
 // GLOBAL: LEGOBATMAN 0x009cd840
-extern i16 g_unk009cd840;
+i16 g_unk009cd840;
 // GLOBAL: LEGOBATMAN 0x009cd844
-extern i16 g_unk009cd844;
+i16 g_unk009cd844;
 // GLOBAL: LEGOBATMAN 0x009cd848
-extern i16 g_unk009cd848;
+i16 g_unk009cd848;
 // GLOBAL: LEGOBATMAN 0x009cd84c
-extern i16 g_unk009cd84c;
+i16 g_unk009cd84c;
 // GLOBAL: LEGOBATMAN 0x00942cb0
 extern ACTIONINFO_s *g_unk00942cb0;
 // GLOBAL: LEGOBATMAN 0x00942cb8

@@ -50,7 +50,7 @@ typedef struct edpp_particle_s { // size 0x58
 
 void DebrisSetRoomID(i32, struct NUGSCN_s *);
 
-extern struct NUGSCN_s *EdppPageScenes[8];
+extern "C" struct NUGSCN_s *EdppPageScenes[8];
 
 void DebrisSetFacing(i32, u8, i16, i16);
 
@@ -76,7 +76,7 @@ extern EDPP_PARTICLE edpp_ptls[512];
 
 void edanimSoundPlace(i32 sound_index, NUVEC *position);
 
-extern i32 edanim_sound_type;
+i32 edanim_sound_type;
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc gameapi/gameliball.cpp
@@ -385,8 +385,8 @@ extern i32 DebrisSuspendDrawObjectSwitch;
 extern i32 freeDmaDebType;
 extern i32 EDPP_MAX_DMADEBTYPES;
 extern i32 *edbits_editor_enabled;
-extern i32 edbits_editmode;
-extern i32 g_renderingDebris;
+i32 edbits_editmode;
+i32 g_renderingDebris;
 extern f32 debris_render_scale;
 extern f32 debris_render_global_time;
 extern f32 debris_render_panel_time;
@@ -399,7 +399,7 @@ i32 NuPortalClipTest(struct NUGSCN_s *, NUVEC *, f32, i16);
 i32 NuCameraClipTestExtents(NUVEC *, NUVEC *, NUMTX *, f32, i32);
 void NuMtxTranslate(NUMTX *matrix, NUVEC *translation);
 void NuMtxMulVU0(NUMTX *result, NUMTX *left, NUMTX *right);
-NUMTX *NuCameraGetAxes2(void);
+NUMTX *NuCameraGetMtx(void);
 void Unk_SetGlobal_006ee540(NUMTX *);
 void NuMtxPreScaleX(NUMTX *matrix, f32 scale_x);
 void FUN_006fb1e0(void *, void *, DdMaterial *, f32, NUMTX *, i32, f32, f32,
@@ -517,7 +517,7 @@ void DebrisDraw(i32 unused, i32 pass) {
           drawn = 1;
           NuMtxTranslate(&matrix, &position);
           if (pass == 4) {
-            NuMtxMulVU0(&matrix, &matrix, NuCameraGetAxes2());
+            NuMtxMulVU0(&matrix, &matrix, NuCameraGetMtx());
             render_time = debris_render_panel_time;
             effect->last_render_time = panelglobaltime;
           } else {
@@ -1064,7 +1064,7 @@ i32 DebrisPreCheckCollisions(void *position, f32 radius) {
   return numspherecolldata + numtoruscolldata;
 }
 
-extern i32 g_unk00a28ce8;
+extern i32 DebrisGlassInitialized;
 extern i32 g_unk00a28ccc;
 extern i32 g_unk0095da8c;
 extern i32 g_unk00a0f9c4;
@@ -1077,7 +1077,7 @@ void NuRndrEndScene(void);
 
 // FUNCTION: LEGOBATMAN 0x0057f370
 void FUN_0057f370(i32 flicker) {
-  if (g_unk00a28ce8 != 0) {
+  if (DebrisGlassInitialized != 0) {
     int h = NuTexUnk006e6230(NuTexUnk006e6220(g_unk00a28ccc, 0));
     g_unk0095da8c = h;
     // Both arms are the same call: only a branch here keeps the argument pops
@@ -1098,7 +1098,7 @@ void FUN_0057f370(i32 flicker) {
 
 // FUNCTION: LEGOBATMAN 0x0057f3e0
 void FUN_0057f3e0(void) {
-  if (g_unk00a28ce8 != 0) {
+  if (DebrisGlassInitialized != 0) {
     int h = NuTexUnk006e6230(NuTexUnk006e6220(g_unk00a28ccc, 0));
     g_unk0095da8c = h;
     FUN_00713aa0(1, 2, 1);
@@ -1140,12 +1140,12 @@ i32 NuSpecialGetInstanceix(nuhspecial_s *special);
 i32 NuGScnFindSpecialByName(char *name, struct NUGSCN_s *scene);
 extern i32 edanim_params_used;
 extern i32 edanim_next_param;
-extern i32 edbits_anim_page;
+i32 edbits_anim_page;
 extern RiaScene *edanim_page_scene[8];
 extern void *edanim_page_terrain[8];
 extern i32 edanim_nearest;
 extern i32 edanim_nearest_param_id;
-extern i32 edanim_particle_mode;
+i32 edanim_particle_mode;
 extern "C" void EdFileReadNuVec(NUVEC *out);
 extern "C" i16 EdFileReadShort(void);
 extern "C" i32 EdFileReadInt(void);
@@ -1385,7 +1385,7 @@ extern "C" i32 FindPlatInst(i32 instance);
 extern "C" void PlatInstBounce(i32 index, f32 impulse, f32 spring, f32 damping);
 extern i32 edanim_params_used;
 extern i32 edanim_next_param;
-extern RiaScene *edbits_base_scene;
+extern void *unk_00a28d00;
 extern i32 edbits_anim_page;
 extern RiaScene *edanim_page_scene[8];
 
@@ -1415,9 +1415,9 @@ void NuMtxRotateY(numtx_s *m, i32 a);
 extern numtx_s numtx_identity;
 extern NUVEC nuvec_zero;
 // GLOBAL: LEGOBATMAN 0x009eaeac
-extern i32 edanim_sound_mode;
+i32 edanim_sound_mode;
 // GLOBAL: LEGOBATMAN 0x00a29588
-extern i32 g_unk00a29588;
+i32 g_unk00a29588;
 
 static f32 EdAnimFabs(f32 value) {
   f32 result;
@@ -1628,7 +1628,8 @@ i32 edanimParamCreate(i32 instance_id) {
   if (found != 0) {
     AnimParams[edanim_next_param].instance_id = instance_id;
     AnimParams[edanim_next_param].effect_count = 0;
-    NuGScnGetSpecial((PortalRefOut *)&special, edbits_base_scene, instance_id);
+    NuGScnGetSpecial((PortalRefOut *)&special, (RiaScene *)unk_00a28d00,
+                     instance_id);
     AnimParams[edanim_next_param].platform_id =
         FindPlatInst(NuSpecialGetInstanceix(&special));
     AnimParams[edanim_next_param].bounce_impulse = 0.0f;
@@ -1644,7 +1645,7 @@ i32 edanimParamCreate(i32 instance_id) {
     edanim_page_used[edbits_anim_page] = 1;
     edanim_page_on[edbits_anim_page] = 1;
     if (!edanim_page_scene[edbits_anim_page]) {
-      edanim_page_scene[edbits_anim_page] = edbits_base_scene;
+      edanim_page_scene[edbits_anim_page] = (RiaScene *)unk_00a28d00;
     }
     index = edanim_next_param++;
     ++edanim_params_used;
@@ -1669,15 +1670,15 @@ void edanimSoundCreate(NUVEC *position) {
 
 void edgraStartPage(i8 page);
 
-extern i32 edgra_page_vectors_valid[8];
+i32 edgra_page_vectors_valid[8];
 
-extern i32 edgra_page_calculate_done[8];
+i32 edgra_page_calculate_done[8];
 
 void NuFadeObjInit(void);
 
 void NuWindInit(void);
 
-extern i32 edgra_units_used;
+i32 edgra_units_used;
 
 struct EdgraClumpView { // size 0x50
   i32 special_index;    // 0x00
@@ -1728,7 +1729,7 @@ NuWNewGrp *NuWindCreateMtx(NuWSrc *source, NuWMtx *matrices, i16 count,
                            f32 value20, f32 value24, i32 flags,
                            f32 near_distance, f32 far_distance);
 void edgraCalculatePage(i8 page, i32 arg);
-extern void *edgra_page_terrain[8];
+void *edgra_page_terrain[8];
 
 // from saga-pc gameapi/gameliball.cpp
 // FUNCTION: LEGOBATMAN 0x00580330
@@ -1852,9 +1853,9 @@ void edgraInitAllClumps(void) {
 }
 
 extern i32 edbits_editmode;
-extern void *edgra_mtxbuffer;
-extern void *edgra_vecbuffer;
-extern void *edgra_free_vecbuffer;
+void *edgra_mtxbuffer;
+void *edgra_vecbuffer;
+void *edgra_free_vecbuffer;
 extern f32 edgra_global_fadein;
 extern f32 edgra_global_fadeout;
 extern i32 edgra_last_clump_in_buffer;
@@ -2166,17 +2167,17 @@ extern "C" char EdFileReadChar(void);
 extern "C" i32 LookupDebrisEffectPageOnly(char *name, char page);
 void FileLoadSingleEffectType(DEBRIS_INFO *destination, i32 version,
                               i8 category);
-extern i32 edpp_page_used[8];
+extern "C" i32 edpp_page_used[8];
 extern i32 edpp_instances_used;
 extern i32 EDPP_MAX_TYPES;
 // GLOBAL: LEGOBATMAN 0x00a2954c
-extern i32 EdppUseMemcard;
+i32 EdppUseMemcard;
 // GLOBAL: LEGOBATMAN 0x00a29558
 extern i32 edpp_types_used;
 // GLOBAL: LEGOBATMAN 0x00a29554
-extern i32 edpp_num_orphans;
+i32 edpp_num_orphans;
 // GLOBAL: LEGOBATMAN 0x00a28d10
-extern i32 EdppTypesError;
+i32 EdppTypesError;
 // GLOBAL: LEGOBATMAN 0x00a28cbc
 extern DEBRIS_INFO *effecttypes;
 
@@ -2602,7 +2603,7 @@ void edppPtlDestroy(i32 index) {
   }
 }
 
-extern i32 g_unk009eae90;
+i32 g_unk009eae90;
 extern i32 g_unk00a29558;
 void DebFreeOrphansInstantly(debris_info_s *effect);
 
@@ -2670,7 +2671,7 @@ struct PageFreeKey {
   i16 effect_index;
   char pad184[0x330 - 0x184];
 };
-extern i32 edpp_page_used[8];
+extern "C" i32 edpp_page_used[8];
 extern i32 g_unk00a28cb4;
 extern PageFreeEff **g_pf_debtab;
 extern PageFreeLock *g_pf_lock;
@@ -2956,9 +2957,9 @@ static i32 TerrShapeAdjCnt;
 // GLOBAL: LEGOBATMAN 0x00a0f874
 static f32 wallover;
 // GLOBAL: LEGOBATMAN 0x009e81b8
-extern NUVEC TerrImpactPos;
+NUVEC TerrImpactPos;
 // GLOBAL: LEGOBATMAN 0x00a0fa10
-extern NUVEC TerrImpactNormal;
+NUVEC TerrImpactNormal;
 
 extern "C" void *NuScratchAlloc32(i32 size);
 extern "C" void NuScratchRelease(void);
@@ -3309,9 +3310,9 @@ static inline SyTrackSlot *SyScanTerrId(void *id) {
 // GLOBAL: LEGOBATMAN 0x0095df74
 static f32 TerConTol = 0.1f;
 // GLOBAL: LEGOBATMAN 0x009f7a58
-extern NUMTX tertempmat;
+extern "C" NUMTX tertempmat;
 // GLOBAL: LEGOBATMAN 0x009e956c
-extern nuvec4_s tertempvec4;
+extern "C" nuvec4_s tertempvec4;
 
 extern "C" void FullDeflect(NUVEC *normal, NUVEC *movement, NUVEC *result);
 extern "C" i32 FullDeflectTest(NUVEC *normal, NUVEC *movement, NUVEC *result);
@@ -4170,7 +4171,8 @@ struct Unk5835b0Eff {
   i32 f424;
 };
 #define DT ((Unk5835b0Eff **)debtab)
-extern i32 g_unk0095e060, g_unk009eaeec, g_unk00a2958c, EDPP_MAX_TYPES;
+i32 g_unk00a2958c;
+extern i32 g_unk0095e060, g_unk009eaeec, EDPP_MAX_TYPES;
 extern i32 *g_unk00a28cac;
 void FUN_00581ca0(i32 a);
 

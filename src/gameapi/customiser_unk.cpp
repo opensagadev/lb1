@@ -11,6 +11,7 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec4.h"
 #include "gameapi_types.h"
+#include "timer_unk.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -67,7 +68,7 @@ extern u8 g_unk00aca830;
 // GLOBAL: LEGOBATMAN 0x00aca850
 extern f32 g_unk00aca850;
 // GLOBAL: LEGOBATMAN 0x00acad78
-extern i32 g_unk00acad78;
+i32 g_unk00acad78;
 
 // GLOBAL: LEGOBATMAN 0x009c59d0
 extern u8 *g_unk009c59d0; // the current character settings (0x78 bytes)
@@ -98,7 +99,7 @@ extern u32 g_unk00acaf88;
 extern u32 g_unk00acaf8c;
 extern u32 g_unk00acaf90;
 
-extern i32 g_unk00acacf4;
+i32 g_unk00acacf4;
 
 // FUNCTION: LEGOBATMAN 0x0060fb00
 static void CustomiserEulerToMtxUnk(f32 *m, i32 *angles) {
@@ -1145,7 +1146,7 @@ struct Mtl006111a0 {
 };
 
 // GLOBAL: LEGOBATMAN 0x00acacf0
-extern i32 g_unk00acacf0;
+i32 g_unk00acacf0;
 // GLOBAL: LEGOBATMAN 0x00963594
 extern i32 g_unk00963594;
 // GLOBAL: LEGOBATMAN 0x00acaf80
@@ -1649,10 +1650,8 @@ struct Hold00612dd0;
 extern Hold00612dd0 g_unk00acae30[2];
 // GLOBAL: LEGOBATMAN 0x00aca818
 extern u8 HubMissionActive0;
-// GLOBAL: LEGOBATMAN 0x00a96020
-extern f32 g_unk00a96020;
 // GLOBAL: LEGOBATMAN 0x00acadac
-extern i32 g_unk00acadac;
+i32 g_unk00acadac;
 f32 NuFmod(f32 a, f32 b);
 
 // FUNCTION: LEGOBATMAN 0x00611d20
@@ -1694,13 +1693,13 @@ void FUN_00611d20(nuvec_s *position, nuvec_s *target) {
       NuVecScaleInline(&diff.x, &step.x, 0.42f);
       NuVecAddInline(&cur.x, &cur.x, &diff.x);
     }
-    cur.x = cur.x + NuSinApprox((u16)(NuFmod(g_unk00a96020, 9.321f) /
+    cur.x = cur.x + NuSinApprox((u16)(NuFmod(GameTimer.time_elapsed, 9.321f) /
                                       (f64)9.321f * 65536.0)) *
                         0.03000000163912775;
-    cur.y = cur.y + NuSinApprox((u16)(NuFmod(g_unk00a96020, 5.792f) /
+    cur.y = cur.y + NuSinApprox((u16)(NuFmod(GameTimer.time_elapsed, 5.792f) /
                                       (f64)5.792f * 65536.0)) *
                         0.015000000819563875;
-    cur.z = cur.z + NuSinApprox((u16)(NuFmod(g_unk00a96020, 7.183f) /
+    cur.z = cur.z + NuSinApprox((u16)(NuFmod(GameTimer.time_elapsed, 7.183f) /
                                       (f64)7.183f * 65536.0)) *
                         0.015000000819563875;
     *position = cur;
@@ -2017,7 +2016,9 @@ extern AddPart00612960 Default_ADDPART;
 extern f32 FRAMETIME;
 extern char DAT_00ad05d8[];
 void SetKillPartMom(nuvec_s *v);
-void *AddPart(AddPart00612960 *p);
+struct PART_s;
+struct AddPartParams;
+PART_s *AddPart(AddPartParams *p);
 u64 Cheats_CheckFlags(u64 flags);
 void PartStop_Flickerer(void *);
 void PartImpact_Brick(void *);
@@ -2225,7 +2226,7 @@ void FUN_00612960(Obj00612960 *o, i32 a, i32 b, f32 off) {
             p.f50 = PartStop_Flickerer;
             p.f58 = PartDraw_Flickerer;
             p.f3c = PartImpact_Brick;
-            AddPart(&p);
+            AddPart((AddPartParams *)&p);
           }
         }
       }
@@ -2733,7 +2734,7 @@ extern f32 g_unk00acaef0[];
 // GLOBAL: LEGOBATMAN 0x00acaf10
 extern i32 g_unk00acaf10[];
 // GLOBAL: LEGOBATMAN 0x00acafa4
-extern i32 g_unk00acafa4;
+i32 g_unk00acafa4;
 // GLOBAL: LEGOBATMAN 0x00963640
 extern i32 g_unk00963640;
 // GLOBAL: LEGOBATMAN 0x00963644

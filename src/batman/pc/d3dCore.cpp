@@ -578,11 +578,11 @@ struct Unk_0052a270_s {
 // FUNCTION: LEGOBATMAN 0x0052a270
 void Unk_0052a270_s::Set(u8 v) { value = v; }
 
-struct PCSettingsView3 {
+struct PCSettingsView2 {
   void SetV(i32 v);
   void FUN_00524330();
 };
-extern PCSettingsView3 g_PCSettings;
+extern PCSettingsView2 g_PCSettings;
 extern i32 g_unk0094c070;
 extern i32 g_unkadf658;
 
@@ -1369,10 +1369,6 @@ struct Unk_VtObj2;
 void FUN_005314f0(i32 a, i32 b, i32 c, i32 d, Unk_VtObj2 *o);
 struct Unk_VtObj;
 i32 FUN_00531520(Unk_VtObj *o);
-// GLOBAL: LEGOBATMAN 0x00851018
-extern f64 g_unk00851018;
-// GLOBAL: LEGOBATMAN 0x00856f30
-extern f64 g_unk00856f30;
 
 // FUNCTION: LEGOBATMAN 0x0052b470
 void CD3DCore::FUN_0052b470(f32 *mtx, f32 fov, f32 width, f32 depth,
@@ -1388,8 +1384,8 @@ void CD3DCore::FUN_0052b470(f32 *mtx, f32 fov, f32 width, f32 depth,
   i32 n;
   i32 ang;
   if (flag == 0) {
-    half = (f32)(fov * g_unk00851018);
-    ang = (i32)(half * g_unk00856f30);
+    half = (f32)(fov * 0.5);
+    ang = (i32)(half * (f64)182.04445f);
     t = NuSinApprox(ang) * depth;
     half = (f32)(t / NuSinApprox(ang + 0x4000));
     w = half * width;
@@ -1477,7 +1473,7 @@ void CD3DCore::FUN_0052b7b0() {
   NuVpSubmit(&viewport);
 }
 
-struct Unk52b8b0Settings {
+struct PCSettingsView {
   void SetFlag(bool v);
 };
 struct Unk52b8b0View {
@@ -1523,7 +1519,7 @@ extern u8 g_unk0094c0bb;
 void CD3DCore::FUN_0052b8b0() {
   Unk52b8b0View *v = (Unk52b8b0View *)this;
   u32 n;
-  ((Unk52b8b0Settings *)&g_PCSettings)->SetFlag(true);
+  ((PCSettingsView *)&g_PCSettings)->SetFlag(true);
   g_unk0094c098 = 1;
   g_unk0094c099 = 1;
   g_unk0094c0a8 = g_unk0094c0ac;
@@ -2533,7 +2529,7 @@ extern u8 g_unk0094c078;
 // GLOBAL: LEGOBATMAN 0x0094d3a0
 extern i32 g_unk0094d3a0;
 // GLOBAL: LEGOBATMAN 0x009d596c
-extern void (*g_unk009d596c)(D3DPRESENT_PARAMETERS *parameters);
+void (*g_unk009d596c)(D3DPRESENT_PARAMETERS *parameters);
 // GLOBAL: LEGOBATMAN 0x009d6970
 extern i32 g_unk009d6970;
 

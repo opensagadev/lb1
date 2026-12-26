@@ -2,6 +2,7 @@
 // copies (the functions after them are not matched yet).
 
 #include "../gameapi/area_unk.h"
+#include "../gameapi/gizobstacle_unk.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 
@@ -166,7 +167,7 @@ void Episodes_CompleteAllSuperStories(void) {
   }
 }
 
-extern i32 g_unk009c5a64;
+i32 g_unk009c5a64;
 
 struct SplashWorldView;
 struct BLOWUPOBJ_s {
@@ -182,7 +183,8 @@ struct BLOWUPOBJ_s {
   char pad1530[0x1560 - 0x1530];
   f32 collision_scale_override;
 };
-extern SplashWorldView *WORLD;
+struct WORLDINFO_s;
+extern WORLDINFO_s *WORLD;
 struct AIPATHINFO;
 struct GameObject_s;
 extern i32 g_unk009ca8e4;
@@ -290,12 +292,6 @@ struct DynGroup;
 struct nugspline_s;
 struct PLAYERITEMTYPE_s;
 char *NuSpecialGetName(nuhspecial_s *sp);
-GameObject_s *FUN_00448f80(i32 model, nuvec_s *position, i32 angle,
-                           char *script_name, DynPathInfo *path_info,
-                           DynGroup *group, i32 set_on_surface,
-                           struct nugspline_s *spline, nuvec_s *spline_offset,
-                           i32 spline_mode, i32 creature_set,
-                           struct PLAYERITEMTYPE_s *item);
 extern i32 netclient;
 // GLOBAL: LEGOBATMAN 0x009ca904
 extern i32 g_unk009ca904;
@@ -315,21 +311,12 @@ void GameBlowUpBlownUpFn_Batman(GIZMOBLOWUP_s *blowup) {
       char *name = NuSpecialGetName(
           (nuhspecial_s *)(*(char **)((char *)blowup + 0xb0) + 0x30));
       if (name != 0 && NuStrIStr(name, "bin") != 0) {
-        FUN_00448f80(g_unk0093646c, (nuvec_s *)((char *)blowup + 0x30), 0,
-                     "rat", 0, 0, 1, 0, 0, 0, 0x10, 0);
+        AddDynamicCreature(g_unk0093646c, (nuvec_s *)((char *)blowup + 0x30), 0,
+                           "rat", 0, 0, 1, 0, 0, 0, 0x10, 0);
       }
     }
   }
 }
-
-struct GIZOBSTACLE_s {
-  u8 pad0[0x58];
-  f32 trigger_radius; // 0x58
-  u8 pad5c[0xc0 - 0x5c];
-  i16 start_sfx_id; // 0xc0
-  u8 padc2[0xc5 - 0xc2];
-  u8 mode; // 0xc5
-};
 
 i32 GetSfxId(const char *name);
 
@@ -337,7 +324,7 @@ i32 GetSfxId(const char *name);
 // FUNCTION: LEGOBATMAN 0x004373d0
 void GizObstacle_SetDefaultSFXFn_BATMAN(void *world, GIZOBSTACLE_s *obstacle) {
   if (obstacle->mode == 2 && obstacle->trigger_radius < 0.25f) {
-    obstacle->start_sfx_id = (i16)GetSfxId("SwPPad");
+    obstacle->sfx[0] = (i16)GetSfxId("SwPPad");
   }
 }
 
@@ -387,7 +374,7 @@ extern void *g_9c9fc0;
 // GLOBAL: LEGOBATMAN 0x009c59cc
 extern GAMESAVE_s *g_unk009c59cc;
 // GLOBAL: LEGOBATMAN 0x009cdaa0
-extern i16 g_unk009cdaa0;
+i16 g_unk009cdaa0;
 // GLOBAL: LEGOBATMAN 0x00a957f8
 extern char **TTab;
 
@@ -1332,7 +1319,7 @@ extern i16 g_unk009cd708;
 // GLOBAL: LEGOBATMAN 0x009cd710
 extern i16 g_unk009cd710;
 // GLOBAL: LEGOBATMAN 0x009cd71c
-extern i16 g_unk009cd71c;
+i16 g_unk009cd71c;
 // GLOBAL: LEGOBATMAN 0x009cd720
 extern i16 g_unk009cd720;
 // GLOBAL: LEGOBATMAN 0x009cd738
@@ -1340,9 +1327,9 @@ extern i16 g_unk009cd738;
 // GLOBAL: LEGOBATMAN 0x009cd74c
 extern i16 g_unk009cd74c;
 // GLOBAL: LEGOBATMAN 0x009cd758
-extern i16 g_unk009cd758;
+i16 g_unk009cd758;
 // GLOBAL: LEGOBATMAN 0x009cd760
-extern i16 g_unk009cd760;
+i16 g_unk009cd760;
 // GLOBAL: LEGOBATMAN 0x009cd768
 extern i16 g_unk009cd768;
 // GLOBAL: LEGOBATMAN 0x009cd770
@@ -1350,9 +1337,9 @@ extern i16 g_unk009cd770;
 // GLOBAL: LEGOBATMAN 0x009cd790
 extern i16 g_unk009cd790;
 // GLOBAL: LEGOBATMAN 0x009cd7b8
-extern i16 g_unk009cd7b8;
+i16 g_unk009cd7b8;
 // GLOBAL: LEGOBATMAN 0x009cd7bc
-extern i16 g_unk009cd7bc;
+i16 g_unk009cd7bc;
 // GLOBAL: LEGOBATMAN 0x009cd7ec
 extern i16 g_unk009cd7ec;
 // GLOBAL: LEGOBATMAN 0x009cd870
@@ -1368,7 +1355,7 @@ extern i16 g_unk009cd8dc;
 // GLOBAL: LEGOBATMAN 0x009cd904
 extern i16 g_unk009cd904;
 // GLOBAL: LEGOBATMAN 0x009cdaa8
-extern i16 g_unk009cdaa8;
+i16 g_unk009cdaa8;
 // GLOBAL: LEGOBATMAN 0x00a9473c
 extern void *g_unk00a9473c;
 // GLOBAL: LEGOBATMAN 0x00a9475c
@@ -1380,19 +1367,19 @@ extern char *g_unk00a957fc;
 // GLOBAL: LEGOBATMAN 0x00a95800
 extern char *g_unk00a95800;
 // GLOBAL: LEGOBATMAN 0x00a95804
-extern char *g_unk00a95804;
+char *g_unk00a95804;
 // GLOBAL: LEGOBATMAN 0x00a95808
-extern char *g_unk00a95808;
+char *g_unk00a95808;
 // GLOBAL: LEGOBATMAN 0x00a9580c
 extern char *LEGOASCII_BIGARROW;
 // GLOBAL: LEGOBATMAN 0x00a95818
-extern void *g_unk00a95818;
+void *g_unk00a95818;
 // GLOBAL: LEGOBATMAN 0x00a9581c
 extern i16 *g_unk00a9581c;
 // GLOBAL: LEGOBATMAN 0x00a95824
 extern i16 *g_unk00a95824;
 // GLOBAL: LEGOBATMAN 0x00a95828
-extern void *g_unk00a95828;
+void *g_unk00a95828;
 // GLOBAL: LEGOBATMAN 0x00a9582c
 extern i16 *g_unk00a9582c;
 // GLOBAL: LEGOBATMAN 0x00a95830
@@ -1402,7 +1389,7 @@ extern void *g_unk00a95834;
 // GLOBAL: LEGOBATMAN 0x00a95838
 extern i16 *g_unk00a95838;
 // GLOBAL: LEGOBATMAN 0x00a9583c
-extern void *g_unk00a9583c;
+void *g_unk00a9583c;
 // GLOBAL: LEGOBATMAN 0x00a95840
 extern i16 *g_unk00a95840;
 // GLOBAL: LEGOBATMAN 0x00a95844
@@ -1458,7 +1445,7 @@ extern void *g_unk00a97d68;
 // GLOBAL: LEGOBATMAN 0x00ab056c
 extern nuvec_s v000;
 // GLOBAL: LEGOBATMAN 0x00ab0580
-extern void *MatrixReflection_CanOverrideFn;
+extern i32 (*MatrixReflection_CanOverrideFn)(void);
 // GLOBAL: LEGOBATMAN 0x00ab06d4
 extern u32 g_unk00ab06d4;
 // GLOBAL: LEGOBATMAN 0x00ab06e8
@@ -2247,7 +2234,7 @@ void InitGameAfterConfig(void) {
   g_unk00abe2e4 = (void *)Unk_004332d0;
   g_unk00ac73b0 = (void *)Unk_00433570;
   g_unk00acd9cc = 0xf4240;
-  MatrixReflection_CanOverrideFn = (void *)Unk_004332e0;
+  MatrixReflection_CanOverrideFn = Unk_004332e0;
   g_unk00abe2d8 = (void *)Unk_00433300;
   g_unk00aca1fc = (void *)FUN_00433310;
   g_unk00ac6f44 = (void *)Unk_00433420;
@@ -2459,8 +2446,8 @@ void Unk_InlineUser_004395a0(f32 *v, f32 a, i32 i) {
 }
 
 // from saga-pc legogame/game_deb.cpp (exact there, same size)
-extern i16 temp_xrot;
-extern i16 temp_yrot;
+extern u16 temp_xrot;
+extern u16 temp_yrot;
 void FindAnglesXY(nuvec_s *direction, u16 *x_rotation, u16 *y_rotation);
 
 struct SplashPadView {
@@ -2486,7 +2473,7 @@ struct SplashWorldView {
   char pad2af0[0x5284 - 0x2af0];
   ShadowEd00439fd0 *shadow_editor;
 };
-extern SplashWorldView *WORLD;
+extern WORLDINFO_s *WORLD;
 extern i32 g_unk009665f0;
 i32 AddGameDebrisXYZ(APIDEBRISSYS_s *system, i32 type, f32 x, f32 y, f32 z);
 void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
@@ -2559,14 +2546,6 @@ void FUN_004396c0(void) {
   }
 }
 
-// GLOBAL: LEGOBATMAN 0x00851338
-extern const f64 g_unk00851338;
-// GLOBAL: LEGOBATMAN 0x00851018
-extern const f64 g_unk00851018;
-// GLOBAL: LEGOBATMAN 0x008539f8
-extern const f64 g_unk008539f8;
-// GLOBAL: LEGOBATMAN 0x008514b0
-extern const f64 g_unk008514b0;
 // GLOBAL: LEGOBATMAN 0x0096274c
 extern i32 g_unk0096274c[];
 extern f32 FRAMETIME;
@@ -2589,7 +2568,7 @@ void FUN_00439850(char *obj) {
   if (c != -1 && (g_unk0096274c[c * 7] & 1) != 0) {
     return;
   }
-  if (*(f32 *)(obj + 0x21c) == g_unk00851338 || c != 4 ||
+  if (*(f32 *)(obj + 0x21c) == 2000000.0 || c != 4 ||
       !(*(f32 *)(obj + 0x17c) < *(f32 *)(obj + 0x220))) {
     return;
   }
@@ -2598,8 +2577,7 @@ void FUN_00439850(char *obj) {
   f32 speed = AnimSpeedZ(*(CHARACTERMODEL_s **)(obj + 0x50), 0xe0);
   f32 zero = 0.0f;
   if (speed <= zero) {
-    speed = *(f32 *)(*(char **)(*(char **)(obj + 0x54) + 0x24) + 0xb0) *
-            g_unk00851018;
+    speed = *(f32 *)(*(char **)(*(char **)(obj + 0x54) + 0x24) + 0xb0) * 0.5;
   }
   f32 top = *(f32 *)(obj + 0x220);
   if (*(i32 *)(*(char **)(*(char **)(world + 0x138) + 8) + 0x71c) == -1) {
@@ -2607,12 +2585,12 @@ void FUN_00439850(char *obj) {
   }
   if (!(speed <= zero)) {
     f32 scale = 1.0f;
-    f32 rate = (amount / speed) * g_unk008539f8;
+    f32 rate = (amount / speed) * 50.0;
     if (rate < zero) {
       rate = zero;
     }
     rate *= scale;
-    if (g_unk00851338 != top) {
+    if (2000000.0 != top) {
       pos.x = *(f32 *)(obj + 0x5c);
       pos.y = *(f32 *)(obj + 0x220);
       pos.z = *(f32 *)(obj + 0x64);
@@ -2626,7 +2604,7 @@ void FUN_00439850(char *obj) {
     a.x = *(f32 *)(obj + 0x5c);
     a.y = *(f32 *)(obj + 0x21c);
     a.z = *(f32 *)(obj + 0x64);
-    if (*(f32 *)(obj + 0x218) != g_unk00851338) {
+    if (*(f32 *)(obj + 0x218) != 2000000.0) {
       b.x = *(f32 *)(obj + 0x8c);
       b.y = *(f32 *)(obj + 0x218);
       b.z = *(f32 *)(obj + 0x94);
@@ -2638,9 +2616,9 @@ void FUN_00439850(char *obj) {
       f64 dx = a.x - b.x;
       f64 dz = a.z - b.z;
       do {
-        f32 r = qrand() * g_unk008514b0;
+        f32 r = qrand() * (f64)(1.0f / 65535.0f);
         pos.x = dx * r + b.x;
-        if (top == g_unk00851338) {
+        if (top == 2000000.0) {
           pos.y = b.y + r * (a.y - b.y);
         } else {
           pos.y = top;
@@ -2661,8 +2639,8 @@ void FUN_00439bf0(SplashObjView *obj, nuvec_s *pos, i32 flag) {
   i32 c = diff >= 0.0f && diff < obj->f1e0 * 0.6666666865348816;
   i32 type = g_unk009665f0;
   i32 s2 = flag == 0 ? (c ? 0x63 : 0x61) : (c ? 0x64 : 0x62);
-  AddGameDebrisXYZ((APIDEBRISSYS_s *)WORLD->debris, type, pos->x, obj->f220,
-                   pos->z);
+  AddGameDebrisXYZ((APIDEBRISSYS_s *)((SplashWorldView *)WORLD)->debris, type,
+                   pos->x, obj->f220, pos->z);
   GameAudio_PlaySfx(s2, &obj->pos80, 0, 0);
   NewRumble((nupad_s *)obj->p112c->pad, 0.3f, 0);
   NewBuzzFrames((nupad_s *)obj->p112c->pad, 1, 0);
@@ -2725,8 +2703,7 @@ void NuMtlDestroy(MtlView439e00 *mtl);
 i32 NuTexRead(char *path, i32 *cursor, void *tex);
 
 // FUNCTION: LEGOBATMAN 0x00439e00
-void MaterialCreateFromName(char *name, MtlView439e00 **out, i32 *cursor,
-                            void **tex) {
+void InitRippleMtl(char *name, MtlView439e00 **out, i32 *cursor, void **tex) {
   char path[0x40] = "stuff\\";
   if (name != NULL) {
     *out = (MtlView439e00 *)NuMtlCreateEx3D(1, 1);
@@ -2755,8 +2732,8 @@ void MaterialCreateFromName(char *name, MtlView439e00 **out, i32 *cursor,
 void BuildRippleMtx(numtx_s *matrix, nuvec_s *normal, nuvec_s *position, u16,
                     u16) {
   FindAnglesXY(normal, NULL, NULL);
-  NuMtxSetRotationX(matrix, (u16)temp_xrot);
-  NuMtxRotateY(matrix, (u16)temp_yrot);
+  NuMtxSetRotationX(matrix, temp_xrot);
+  NuMtxRotateY(matrix, temp_yrot);
   NuMtxTranslate(matrix, position);
 }
 
@@ -2797,18 +2774,21 @@ void FUN_00439fd0(void *view) {
   parameters.enabled = 0;
   memset(&parameters.w1, 0, 0x50);
   if ((g_unk00acb71c == NULL || (g_unk00acb71c->flags & 0x80) == 0) &&
-      WORLD->burnset != NULL) {
-    edrtlCalculateBurnoutEx(WORLD->burnset, &parameters, g_unk029f3d50,
-                            FRAMETIME);
+      ((SplashWorldView *)WORLD)->burnset != NULL) {
+    edrtlCalculateBurnoutEx(((SplashWorldView *)WORLD)->burnset, &parameters,
+                            g_unk029f3d50, FRAMETIME);
   }
   if (parameters.intensity > 0.0f) {
     Unk_SetPostBlock(view, &parameters);
   }
   if ((Players_AveragePos(&average, NULL) != 0 || netclient != 0) &&
       PCShadowCurrentLight->enabled != 0) {
-    NuRndrSetShadowCoefficient(0, WORLD->shadow_editor->c0);
-    NuRndrSetShadowCoefficient(1, WORLD->shadow_editor->c1);
-    NuRndrSetShadowCoefficient(2, WORLD->shadow_editor->c2);
+    NuRndrSetShadowCoefficient(0,
+                               ((SplashWorldView *)WORLD)->shadow_editor->c0);
+    NuRndrSetShadowCoefficient(1,
+                               ((SplashWorldView *)WORLD)->shadow_editor->c1);
+    NuRndrSetShadowCoefficient(2,
+                               ((SplashWorldView *)WORLD)->shadow_editor->c2);
     UpdateShadowFlag();
   }
 }

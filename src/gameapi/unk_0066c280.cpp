@@ -92,8 +92,6 @@ extern "C" void EdFileReadNuVec(nuvec_s *out);
 extern "C" u16 EdFileReadUnsignedShort(void);
 i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *out, char *name);
 
-extern f32 g_unk00851344;
-
 static inline f32 TeleMin(f32 a, f32 b) {
   if (a <= b) {
     return a;
@@ -104,7 +102,7 @@ static inline f32 TeleMin(f32 a, f32 b) {
 // FUNCTION: LEGOBATMAN 0x0066c2c0
 TELEPORT *Teleport_FindNearest(char *world, nuvec_s *pos, f32 *out_dist,
                                nuvec_s *out_pos) {
-  f32 best = g_unk00851344;
+  f32 best = 1e9f;
   TELEPORT *found = NULL;
   TELEPORT *t = *(TELEPORT **)(world + 0x4790);
   i32 i;
@@ -314,7 +312,7 @@ extern nuvec_s g_unk00967f30;
 extern nuvec_s g_unkab056c;
 
 // FUNCTION: LEGOBATMAN 0x0066ca00
-void FUN_0066ca00(WORLDINFO_s *world) {
+void Teleports_Draw(WORLDINFO_s *world) {
   TELEPORT *t = world->teleports;
   numtx_s m;
   nuvec_s p;
@@ -470,9 +468,6 @@ static void FUN_0066ce30(Obj0066ce30 *o, i32 *a, i32 *b) {
 struct CHARACTERMODEL_s;
 f32 AnimSpeedZ(CHARACTERMODEL_s *model, i32 animation);
 
-// GLOBAL: LEGOBATMAN 0x00851400
-extern const f32 g_unk00851400;
-
 // FUNCTION: LEGOBATMAN 0x0066cec0
 static void FUN_0066cec0(char *o, i32 to, i32 from) {
   if ((*(i32 ***)(o + 0x50))[3][*(i16 *)(o + 0x9d0)] != 0) {
@@ -488,7 +483,7 @@ static void FUN_0066cec0(char *o, i32 to, i32 from) {
     }
   }
   if (*(u8 *)(*(char **)(o + 0x9bc) + 0xae) & 4)
-    *(f32 *)(o + 0x998) = g_unk00851400;
+    *(f32 *)(o + 0x998) = 3.0f;
   else
     *(f32 *)(o + 0x998) = 1.0f;
 }
@@ -584,7 +579,7 @@ void PlayGruntSfx(GameObject_s *object);
 bool IsUnk0062bf50Clear(Unk0062bf50 *p);
 Unk0062c540Target *FUN_0062c540(Unk0062c540Obj *o);
 void FUN_0062c880(char *obj, i32 item, i32 flag);
-void AiSetAlert(void *a, void *b, i32 c);
+void AlertSurroundingCreatures(void *a, void *b, i32 c);
 i32 NetCharMatches(void *obj, i32 context);
 i32 ObjLandReady(GameObject_s *obj);
 void Hint_SetComplete(i32 id);
@@ -692,7 +687,7 @@ void FUN_0066d190(GameObject_s *o_, i32 arg2) {
           O66D(f32, 0x98c) = 0.0f;
           O66D(i8, 0x9db) = (i8)0xff;
           done = 1;
-          AiSetAlert(o, o + 0x80, 0);
+          AlertSurroundingCreatures(o, o + 0x80, 0);
         }
       }
       blend = 1.0f - O66D(f32, 0x98c) / O66D(f32, 0x998);

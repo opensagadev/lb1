@@ -7,6 +7,7 @@
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gameapi_types.h"
+#include "timer_unk.h"
 
 // FUNCTION: LEGOBATMAN 0x005e23d0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -20,14 +21,18 @@ void Unk_InlineUser_005e23d0(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 #include <stddef.h>
 #include <stdlib.h>
 
+struct AIPATH_s;
+
+struct AIPATHCNX_s;
+
 // TCS layout, from saga-pc legoapi/actions/movement/climbing.h
-typedef struct climb_slot_s {   // size 0x20
-  NUVEC normal;                 // 0x00
-  f32 impact_x;                 // 0x0c
-  f32 impact_z;                 // 0x10
-  struct AIPATHCNX *connection; // 0x14
-  struct AIPATH *path;          // 0x18
-  u32 flags;                    // 0x1c
+typedef struct climb_slot_s { // size 0x20
+  NUVEC normal;               // 0x00
+  f32 impact_x;               // 0x0c
+  f32 impact_z;               // 0x10
+  AIPATHCNX_s *connection;    // 0x14
+  AIPATH_s *path;             // 0x18
+  u32 flags;                  // 0x1c
 } CLIMB_SLOT;
 
 // TCS layout, from saga-pc gameapi/ai/aisys/gameaiscript.h
@@ -86,7 +91,7 @@ f32 GameShadow(struct GameObject_s *object, nuvec_s *position, f32 probe_height,
 // GLOBAL: LEGOBATMAN 0x009623cc
 extern u32 g_unk009623cc[][7];
 // GLOBAL: LEGOBATMAN 0x009f7a44
-extern nuvec_s ShadNorm;
+extern "C" NUVEC ShadNorm;
 // GLOBAL: LEGOBATMAN 0x009ca98c
 extern f32 g_unk009ca98c;
 
@@ -507,11 +512,11 @@ extern i32 g_unk0096664c;
 // GLOBAL: LEGOBATMAN 0x00ad1fdc
 extern i32 g_unk00ad1fdc;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
-extern f32 g_unk00a95fe0;
+extern f32 FRAMETIME;
 
 // FUNCTION: LEGOBATMAN 0x005e2e90
 void FUN_005e2e90(Unk5e2e90World *w) {
-  f32 rate = g_unk00a95fe0 / (f64)(1.0f / 60.0f);
+  f32 rate = FRAMETIME / (f64)(1.0f / 60.0f);
   i32 i;
   for (i = 0; i < w->count; i++) {
     if (w->ents[i].id == g_unk00ad1fdc &&
@@ -550,8 +555,8 @@ void FUN_005e2e90(Unk5e2e90World *w) {
       } while (a < 0x1680000);
       if (bestd != 10.0f) {
         AddVariableShotDebrisEffectTimed1(w->p138->effects[g_unk0096664c * 5],
-                                          (f32 *)&best, 0x35, g_unk00a95fe0, 0,
-                                          0, 0);
+                                          (f32 *)&best, 0x35, FRAMETIME, 0, 0,
+                                          0);
       }
     }
   }
@@ -668,7 +673,7 @@ extern f32 g_unk0096172c;
 
 // FUNCTION: LEGOBATMAN 0x005e3410
 void FUN_005e3410(Unk5e30f0World *w) {
-  f32 rate = g_unk00a95fe0 / (1.0f / 60.0f);
+  f32 rate = FRAMETIME / (1.0f / 60.0f);
   nuvec_s tmp;
   if (g_unk00acb714 != 0)
     return;
@@ -680,7 +685,7 @@ void FUN_005e3410(Unk5e30f0World *w) {
       i32 k = (i32)(NuRandFloat() * w->tbl[i].n);
       AddVariableShotDebrisEffectTimed1(
           ((Unk5e2e90World *)w)->p138->effects[g_unk0096664c * 5],
-          (f32 *)&w->tbl[i].pts[k], 0x35, g_unk00a95fe0, 0, 0, 0);
+          (f32 *)&w->tbl[i].pts[k], 0x35, FRAMETIME, 0, 0, 0);
     }
   }
   for (i32 j = 0; j < 8; j++) {
@@ -863,7 +868,7 @@ extern i16 g_unk00961918;
 // GLOBAL: LEGOBATMAN 0x00961720
 extern f32 g_unk00961720;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
-extern f32 g_unk00a95fe0;
+extern f32 FRAMETIME;
 // GLOBAL: LEGOBATMAN 0x00960894
 struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
@@ -939,7 +944,7 @@ void FUN_005e3850(Unk5e3850Obj *o) {
         o->v958 = o->v8a8;
         FindAnglesXY(&o->v94c, &o->a9c8, 0);
       } else {
-        o->f998 -= g_unk00a95fe0;
+        o->f998 -= FRAMETIME;
         if (o->f998 <= 0.0f) {
           o->b9db = -1;
         }
@@ -1169,8 +1174,6 @@ struct Unk5e4080Obj {
 
 f32 PushingTowardsAngle(u16 input_angle, u16 direction);
 float NuFmod(float a, float b);
-// GLOBAL: LEGOBATMAN 0x00a96028
-extern f32 g_unk00a96028;
 
 // how hard the surface pulls: GOG's is a third of Steam's
 #ifdef LB1_GOG
@@ -1189,7 +1192,7 @@ i32 FUN_005e4080(Unk5e4080Obj *o, u16 input) {
   u32 bit7;
   nuvec_s *verts;
 
-  NuFmod(g_unk00a96028, 0.5f);
+  NuFmod(GameTimer.time_elapsed_mod_seconds, 0.5f);
   if (o->anim != 0xffff &&
       (o->anim == (u16)g_unk00961914 || o->anim == (u16)g_unk00961918 ||
        o->anim == (u16)g_unk0096191c || o->anim == (u16)g_unk00961920 ||
@@ -1342,7 +1345,7 @@ void FUN_005e4500(Unk5e4500Obj *o) {
       o->v94c = o->normal;
       return;
     }
-    o->f998 -= g_unk00a95fe0;
+    o->f998 -= FRAMETIME;
     if (o->f998 <= 0.0f)
       o->b9db = -1;
     return;
@@ -1429,7 +1432,7 @@ struct ClimbInfo005e4c60 {
   char pad14[4];
   f32 f18;
   i32 f1c;
-  struct AIPATH *f20;
+  AIPATH_s *f20;
 };
 
 struct World005e4c60 {
@@ -1445,7 +1448,7 @@ struct ClimbType_s {
 };
 extern ClimbType_s ClimbTypes[32];
 extern i32 g_unk00961730;
-extern nuvec_s ShadNorm;
+extern "C" NUVEC ShadNorm;
 
 // FUNCTION: LEGOBATMAN 0x005e49d0
 void ClimbObject_FindNormal(char *p) {
@@ -1536,7 +1539,7 @@ void FUN_005e4b30(Unk5e4b30World *w) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005e4c60
-void AddClimbHelper(World005e4c60 *world, AIPATHCNX *connection,
+void AddClimbHelper(World005e4c60 *world, AIPATHCNX_s *connection,
                     ClimbInfo005e4c60 *info) {
   if (world != 0 && world->f2bf8 != 0 && world->climb != 0) {
     if (connection != 0 && info != 0) {
@@ -1567,7 +1570,7 @@ void AddClimbHelper(World005e4c60 *world, AIPATHCNX *connection,
 
 // from saga-pc legoapi/climbing.cpp
 // FUNCTION: LEGOBATMAN 0x005e4d50
-CLIMB_SLOT *FindClimbObject(CLIMB_SYSTEM *system, AIPATHCNX *connection) {
+CLIMB_SLOT *FindClimbObject(CLIMB_SYSTEM *system, AIPATHCNX_s *connection) {
   i32 index;
   CLIMB_SLOT *object;
   if (system != NULL) {

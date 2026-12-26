@@ -61,11 +61,9 @@ f32 FUN_00684240(f32 x) {
   return y + term3 + term5 + term7 + term9;
 }
 
-extern const f64 g_unk00850f88;
-
 // FUNCTION: LEGOBATMAN 0x00684310
 f32 FUN_00684310(f32 x) {
-  f32 s = (f32)(x + g_unk00850f88);
+  f32 s = (f32)(x + (f64)1.5707964f);
   return FUN_00684240(s);
 }
 
@@ -576,7 +574,7 @@ void NuVec4MtxTransform(NUVEC4 *out, const NUVEC *v, const NUMTX *m) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006853e0
-void NuVec4Mtx4Transform(NUVEC4 *out, const NUVEC4 *v, const NUMTX *m) {
+void NuVec4MtxTransformH(NUVEC4 *out, const NUVEC4 *v, const NUMTX *m) {
   f32 y = m->m01 * v->x + m->m11 * v->y + m->m21 * v->z + m->m31 * v->w;
   f32 z = m->m02 * v->x + m->m12 * v->y + m->m22 * v->z + m->m32 * v->w;
   f32 w = m->m03 * v->x + m->m13 * v->y + m->m23 * v->z + m->m33 * v->w;
@@ -2032,15 +2030,11 @@ void NuMtxLookAtInverseD3D(NUMTX *mtx, NUVEC *eye, NUVEC *center, NUVEC *up) {
   mtx->m33 = 1.0f;
 }
 
-extern const f64 g_unk00851018;
-extern const f64 g_unk00856f30;
-extern const f64 g_unk0086a440;
-
 // FUNCTION: LEGOBATMAN 0x006889b0
 void FUN_006889b0(NUMTX *mtx, f32 fovy, f32 aspect, f32 zNear, f32 zFar) {
-  fovy = fovy * g_unk00851018;
-  f32 s = NuSinApprox((i32)(fovy * g_unk00856f30));
-  f32 t = s / NuSinApprox(0x4000 - (i32)(fovy * g_unk0086a440));
+  fovy = fovy * 0.5;
+  f32 s = NuSinApprox((i32)(fovy * (f64)182.04445f));
+  f32 t = s / NuSinApprox(0x4000 - (i32)(fovy * (f64)-182.04445f));
   mtx->m00 = 1.0f / (t * aspect);
   mtx->m01 = 0.0f;
   mtx->m02 = 0.0f;
@@ -2081,9 +2075,9 @@ void FUN_00688a70(NUMTX *mtx, f32 w, f32 h, f32 n, f32 f) {
 
 // FUNCTION: LEGOBATMAN 0x00688ae0
 void FUN_00688ae0(NUMTX *mtx, f32 fovy, f32 aspect, f32 zNear, f32 zFar) {
-  fovy = fovy * g_unk00851018;
-  f32 s = NuSinApprox((i32)(fovy * g_unk00856f30));
-  f32 t = s / NuSinApprox(0x4000 - (i32)(fovy * g_unk0086a440));
+  fovy = fovy * 0.5;
+  f32 s = NuSinApprox((i32)(fovy * (f64)182.04445f));
+  f32 t = s / NuSinApprox(0x4000 - (i32)(fovy * (f64)-182.04445f));
   mtx->m00 = 1.0f / (t * aspect);
   mtx->m01 = 0.0f;
   mtx->m02 = 0.0f;
@@ -2272,11 +2266,8 @@ extern "C" i32 NuEquiv(f32 a, f32 b) {
   return NumathIncludesFabs(a - b) < fetol;
 }
 
-// GLOBAL: LEGOBATMAN 0x00969628
-extern f32 g_unk00969628;
-
 // FUNCTION: LEGOBATMAN 0x00689050
-void Unk_00689050(f32 value) { g_unk00969628 = value; }
+void Unk_00689050(f32 value) { fetol = value; }
 
 // FUNCTION: LEGOBATMAN 0x00689060
 f32 NuFloorF(f32 x) {
@@ -4124,8 +4115,8 @@ extern "C" void nugraph_bspline(i32 segment_count, i32 degree,
 }
 
 // FUNCTION: LEGOBATMAN 0x0068e500
-void NuGraphCatmullSample(i32 segment_count, NUVEC *control_points, NUVEC *out,
-                          i32 n) {
+void nugraph_catmullrom(i32 segment_count, NUVEC *control_points, NUVEC *out,
+                        i32 n) {
   NUVEC p;
   i32 i;
   f32 step = 1.0f / (f32)(n - 1);
@@ -4143,8 +4134,8 @@ void NuGraphCatmullSample(i32 segment_count, NUVEC *control_points, NUVEC *out,
 }
 
 // FUNCTION: LEGOBATMAN 0x0068e5b0
-void NuGraphLinearSample(i32 segment_count, NUVEC *control_points, NUVEC *out,
-                         i32 n) {
+void nugraph_linear(i32 segment_count, NUVEC *control_points, NUVEC *out,
+                    i32 n) {
   NUVEC p;
   i32 i;
   f32 step = 1.0f / (f32)(n - 1);

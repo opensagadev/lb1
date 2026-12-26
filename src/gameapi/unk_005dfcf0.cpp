@@ -1376,15 +1376,10 @@ struct Unk5e22c0;
 typedef i32 (*Unk5e2220Cb)(Unk5e2220Entry *, Unk5e22c0 *, i32, u8, u8);
 Unk5e2220Entry *FUN_005e2220(Unk5e2220Table *t, Unk5e22c0 *p, i32 id, u8 a,
                              u8 b, Unk5e2220Cb cb);
-Unk5e2220Entry *FUN_005e2180(Unk5e2220Table *t, i32 id, u8 b, i32 c, u8 d);
+Unk5e2220Entry *AIPathCnxHelperSys_AddHelper(Unk5e2220Table *t, i32 id, u8 b,
+                                             i32 c, u8 d);
 i32 Ledge_AttachPoint(void *a, void *b, f32 *pos, f32 *dir, f32 *c, i32 *out,
                       i32 *d, i32 *e, i32 f);
-// GLOBAL: LEGOBATMAN 0x00851018
-extern const f64 g_unk00851018;
-// GLOBAL: LEGOBATMAN 0x008515ec
-extern const f32 g_unk008515ec;
-// GLOBAL: LEGOBATMAN 0x00851344
-extern const f32 g_unk00851344;
 // GLOBAL: LEGOBATMAN 0x00961664
 extern u8 g_unk00961664;
 
@@ -1400,15 +1395,15 @@ void AddLedgeHelper(WORLDINFO_s *world_, Unk5e1f10Link *link, i32 id, i32 a,
     nodes = world->ai->mid->tbl->nodes;
     n0 = &nodes[link->a10];
     n1 = &nodes[link->a11];
-    pos[0] = (n1->f4 + n0->f4) * g_unk00851018;
-    pos[1] = (n1->f8 + n0->f8) * g_unk00851018;
-    pos[2] = (n1->fc + n0->fc) * g_unk00851018;
-    dir[0] = g_unk008515ec;
-    dir[1] = (n1->f18 + n0->f18) * g_unk00851018;
-    dir[2] = g_unk008515ec;
-    c[0] = g_unk00851344;
-    c[1] = (n1->f20 + n0->f20) * g_unk00851018;
-    c[2] = g_unk00851344;
+    pos[0] = (n1->f4 + n0->f4) * 0.5;
+    pos[1] = (n1->f8 + n0->f8) * 0.5;
+    pos[2] = (n1->fc + n0->fc) * 0.5;
+    dir[0] = -1e9f;
+    dir[1] = (n1->f18 + n0->f18) * 0.5;
+    dir[2] = -1e9f;
+    c[0] = 1e9f;
+    c[1] = (n1->f20 + n0->f20) * 0.5;
+    c[2] = 1e9f;
     if (mode < 0 || mode > 1) {
       mode = 0;
       i32 hit;
@@ -1422,8 +1417,8 @@ void AddLedgeHelper(WORLDINFO_s *world_, Unk5e1f10Link *link, i32 id, i32 a,
         mode = 1;
     }
     e = FUN_005e2220(world->tbl4784, 0, (i32)link, id, g_unk00961664, 0);
-    if (e != 0 || (e = FUN_005e2180(world->tbl4784, (i32)link, id, a,
-                                    g_unk00961664)) != 0) {
+    if (e != 0 || (e = AIPathCnxHelperSys_AddHelper(
+                       world->tbl4784, (i32)link, id, a, g_unk00961664)) != 0) {
       e->b0e = (u8)mode;
       e->f4 = a;
       e->f8 = b;

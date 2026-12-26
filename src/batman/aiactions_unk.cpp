@@ -4,8 +4,11 @@
 #include "../gameapi/ai/ai_types.h"
 #include "../gameapi/ai/aisys_unk.h"
 #include "../gameapi/gameapi_types.h"
+#include "../gameapi/gamemsg_unk.h"
 #include "../gameapi/gizmo_unk.h"
 #include "../gameapi/gizmoblowup_unk.h"
+#include "../gameapi/gizobstacle_unk.h"
+#include "../gameapi/timer_unk.h"
 #include "../nu2api/nucore/nulist.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/numtx_api.h"
@@ -35,7 +38,7 @@ i32 StunGameObject(GameObject_s *target, GameObject_s *by, f32 time, i32 flags);
 // GetNamedGameObject at 0x44c930 instead.
 GameObject_s *GetNamedGameObject(AISYS_s *sys, char *name);
 static inline GameObject_s *GetNamedGameObjectInl(AISYS_s *sys, char *name) {
-  Unk_AIPacketObj *api;
+  APIOBJECT_s *api;
   if (GetNamedAPIObjectFn && (api = GetNamedAPIObjectFn(sys, name)))
     return api->obj;
   return 0;
@@ -80,11 +83,6 @@ extern u32 LEGO_AIPATHCNX_FORGOODIES;
 // GLOBAL: LEGOBATMAN 0x00ab081c
 extern u32 LEGO_AIPATHCNX_FORBADDIES;
 
-struct AISYS_s {
-  u8 pad0[0x224];
-  AICREATURE_s *creatures; // 0x224
-};
-
 // FUNCTION: LEGOBATMAN 0x004541f0
 i32 Action_SetSide(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
                    AIPACKET_s *packet, char **params, i32 param_4, i32 param_5,
@@ -112,9 +110,9 @@ i32 Action_SetSide(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
   type_count = 0;
   object = NULL;
   if (param_5 != 0) {
-    if (packet != NULL && packet->pd0 != NULL &&
-        (packet->pd0->flags1fc & 1) != 0 && packet->pd0->obj != NULL) {
-      object = packet->pd0->obj;
+    if (packet != NULL && packet->owner != NULL &&
+        (packet->owner->flags & 1) != 0 && packet->owner->obj != NULL) {
+      object = packet->owner->obj;
     }
 
     for (index = 0; index < param_4; ++index) {
@@ -186,7 +184,7 @@ i32 Action_SetSide(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
         }
 
         if ((old_side & object->flags1f8) == 0) {
-          ((AIPACKET_s *)object->process290)->pe4 = NULL;
+          ((AIPACKET_s *)object->process290)->opponent = NULL;
           object->flags480 &= ~0x800;
           object->alert_target = NULL;
           object->alert_target_timer = 0.0f;
@@ -250,7 +248,7 @@ i32 Action_SetSide(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
           }
 
           if ((old_side & candidate->flags1f8) == 0) {
-            ((AIPACKET_s *)candidate->process290)->pe4 = NULL;
+            ((AIPACKET_s *)candidate->process290)->opponent = NULL;
             candidate->flags480 &= ~0x800;
             candidate->alert_target = NULL;
             candidate->alert_target_timer = 0.0f;
@@ -297,8 +295,8 @@ i32 Action_SetStateArea(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       process->next_state = AIStateFind(state_name, process->script);
       return 1;
     }
-    if (packet != NULL && packet->pd0 != NULL && packet->pd0->obj != NULL) {
-      src = packet->pd0->obj;
+    if (packet != NULL && packet->owner != NULL && packet->owner->obj != NULL) {
+      src = packet->owner->obj;
       origin = src->v80;
     }
     for (i32 i = 0; i < HIGHGAMEOBJECT; i++) {
@@ -345,15 +343,16 @@ i32 Action_Explode(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
   } else {
     type = 0x27;
   }
-  if (packet && packet->pd0)
-    Detonate(&packet->pd0->pos5c, type, 1.0f);
+  if (packet && packet->owner)
+    Detonate(&packet->owner->position, type, 1.0f);
   return 1;
 }
 
 AISTATE *AIStateFind(char *name, AISCRIPT *script);
-void AIScriptProcessorInit(AISYS_s *sys, AISCRIPTPROCESS_s *ai,
-                           AISCRIPTPROCESS_s *process, void *a, void *b,
-                           void *c, i32 d, AISCRIPT *script, AISTATE *state);
+void AIScriptProcessorInit(AISYS_s *sys, AIPACKET_s *ai,
+                           AISCRIPTPROCESS_s *process, AICREATURE_s *a, char *b,
+                           char *c, i32 d, AISCRIPT_s *script,
+                           AISTATE_s *state);
 
 // FUNCTION: LEGOBATMAN 0x00455750
 i32 Action_SetScriptState(AISYS_s *sys, AISCRIPTPROCESS_s *process,
@@ -361,13 +360,13 @@ i32 Action_SetScriptState(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                           f32 time) {
   i32 set = 0;
   char *state_name = 0;
-  Unk_AIPacketObj *target = 0;
+  APIOBJECT_s *target = 0;
   AISTATE *state;
   char *s;
   i32 i;
   if (flags) {
-    if (packet && packet->pd0)
-      target = packet->pd0;
+    if (packet && packet->owner)
+      target = packet->owner;
     for (i = 0; i < argc; i++) {
       if ((s = NuStrIStr(args[i], "character="))) {
         if (GetNamedAPIObjectFn)
@@ -384,23 +383,23 @@ i32 Action_SetScriptState(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       if (set != 0) {
         GameObject_s *object = Obj;
         for (i = 0; i < HIGHGAMEOBJECT; i++, object++) {
-          Unk_AIPacketObj *obj = (Unk_AIPacketObj *)object;
+          APIOBJECT_s *obj = (APIOBJECT_s *)object;
           if ((object->flags1fc & 1) && (object->flags1fc & 0x1000) &&
               object->process290[0x344 - 0x290] == set) {
-            state = AIStateFind(state_name, obj->ai->base_script);
+            state = AIStateFind(state_name, obj->ai->process.base_script);
             if (state != 0) {
-              obj->ai->active_ref_count = 0;
-              AIScriptProcessorInit(sys, obj->ai, obj->ai, 0, 0, 0, 0,
-                                    obj->ai->base_script, state);
+              obj->ai->process.active_ref_count = 0;
+              AIScriptProcessorInit(sys, obj->ai, &obj->ai->process, 0, 0, 0, 0,
+                                    obj->ai->process.base_script, state);
             }
           }
         }
-      } else if (target && target->ai && target->ai->base_script) {
-        state = AIStateFind(state_name, target->ai->base_script);
+      } else if (target && target->ai && target->ai->process.base_script) {
+        state = AIStateFind(state_name, target->ai->process.base_script);
         if (state != 0) {
-          target->ai->active_ref_count = 0;
-          AIScriptProcessorInit(sys, target->ai, target->ai, 0, 0, 0, 0,
-                                target->ai->base_script, state);
+          target->ai->process.active_ref_count = 0;
+          AIScriptProcessorInit(sys, target->ai, &target->ai->process, 0, 0, 0,
+                                0, target->ai->process.base_script, state);
         }
       }
     }
@@ -423,15 +422,15 @@ i32 Batman_Action_SetLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   i32 indexed = 0;
   i32 nearest = 0;
   i32 random_count = 0;
-  Unk_AIPacketObj *target = NULL;
+  APIOBJECT_s *target = NULL;
   AILOCATOR_s *locator = NULL;
   AILOCATOR_s *best = NULL;
   char buf[64];
   nuvec_s d;
   if (!first_time)
     return 1;
-  if (packet != NULL && packet->pd0 != NULL)
-    target = packet->pd0;
+  if (packet != NULL && packet->owner != NULL)
+    target = packet->owner;
   if (param_count == 0)
     return 1;
   for (i32 index = 0; index < param_count; index++) {
@@ -458,8 +457,8 @@ i32 Batman_Action_SetLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         sprintf(buf, "%s_%d", name, i++);
         loc = AIPathFindLocator(sys, buf);
         if (loc != NULL) {
-          f32 dist =
-              NuVecDistSqr(&packet->pos14c, (nuvec_s *)((u8 *)loc + 0x10), &d);
+          f32 dist = NuVecDistSqr(&packet->terrain_origin,
+                                  (nuvec_s *)((u8 *)loc + 0x10), &d);
           if (dist < best_dist) {
             best_dist = dist;
             best = loc;
@@ -468,10 +467,10 @@ i32 Batman_Action_SetLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       } while (loc != NULL);
       locator = best;
     } else if (packet != NULL) {
-      if (indexed && packet->pd0->b24c != -1)
-        sprintf(buf, "%s_%d", name, (i8)packet->pd0->b24c);
-      else if (personal && packet->pd0->character != NULL)
-        sprintf(buf, "%s_%s", name, packet->pd0->character->file);
+      if (indexed && packet->owner->locator_name_index != -1)
+        sprintf(buf, "%s_%d", name, (i8)packet->owner->locator_name_index);
+      else if (personal && packet->owner->character != NULL)
+        sprintf(buf, "%s_%s", name, packet->owner->character->file);
       else if (random_count != 0)
         sprintf(buf, "%s_%d", name, NuRand(0) % random_count);
       else
@@ -480,7 +479,7 @@ i32 Batman_Action_SetLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     }
   }
   if (target != NULL)
-    ((AIPACKET_s *)target->ai)->locator = locator;
+    ((AIPACKET_s *)target->ai)->process.locator = locator;
   return 1;
 }
 
@@ -509,8 +508,8 @@ i32 Action_SnapToLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   char *name = NULL;
   char buf[64];
   if (first_time) {
-    if (packet != NULL && packet->pd0 != NULL && packet->pd0->obj != NULL)
-      obj = packet->pd0->obj;
+    if (packet != NULL && packet->owner != NULL && packet->owner->obj != NULL)
+      obj = packet->owner->obj;
     for (i32 i = 0; i < param_count; i++) {
       char *value;
       if ((value = NuStrIStr(params[i], "name")) != NULL) {
@@ -535,12 +534,12 @@ i32 Action_SnapToLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       }
     }
     if (obj == NULL) {
-      if (packet == NULL || packet->pd0 == NULL || packet->pd0->obj == NULL)
+      if (packet == NULL || packet->owner == NULL || packet->owner->obj == NULL)
         return 1;
-      obj = packet->pd0->obj;
+      obj = packet->owner->obj;
     }
     if (obj != NULL) {
-      AILOCATOR_s *loc = ((AIPACKET_s *)obj->process290)->locator;
+      AILOCATOR_s *loc = ((AIPACKET_s *)obj->process290)->process.locator;
       if (name != NULL) {
         if (indexed && obj->b24c != -1)
           sprintf(buf, "%s_%d", name, obj->b24c);
@@ -557,7 +556,7 @@ i32 Action_SnapToLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
           obj->position.y = ((nuvec_s *)((u8 *)loc + 0x10))->y;
         else
           obj->position = *(nuvec_s *)((u8 *)loc + 0x10);
-        ((AIPACKET_s *)obj->process290)->pos14c = obj->position;
+        ((AIPACKET_s *)obj->process290)->terrain_origin = obj->position;
         obj->u246 = *(u16 *)((u8 *)loc + 0x1c);
         obj->yaw58 = *(u16 *)((u8 *)loc + 0x1c);
         obj->facing_angle = *(u16 *)((u8 *)loc + 0x1c);
@@ -566,8 +565,8 @@ i32 Action_SnapToLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         obj->v98 = obj->position;
         plr_lastpos = obj->v80;
         obj->v8c = obj->v80;
-        ((Unk_AIPacketObj *)obj)->respawn_pos = obj->position;
-        ((Unk_AIPacketObj *)obj)->last_safe_pos = obj->position;
+        ((APIOBJECT_s *)obj)->respawn_position = obj->position;
+        ((APIOBJECT_s *)obj)->last_safe_position = obj->position;
         obj->saved_position = obj->position;
         obj->velocity = v000;
         InitSurfaceInfo(obj);
@@ -591,9 +590,9 @@ i32 Action_BigJumpToLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   char *name = NULL;
   char buf[64];
   GameObject_s *obj;
-  if (packet == NULL || packet->pd0 == NULL || packet->pd0->obj == NULL)
+  if (packet == NULL || packet->owner == NULL || packet->owner->obj == NULL)
     return 1;
-  obj = packet->pd0->obj;
+  obj = packet->owner->obj;
   if (first_time) {
     process->action_data_3 = process->locator;
     for (i32 index = 0; index < param_count; index++) {
@@ -648,8 +647,6 @@ extern u32 g_unk0095f72c;
 extern f32 direction_scale;
 
 i32 SuperCarry_Carrying(GameObject_s *object);
-// GLOBAL: LEGOBATMAN 0x00851344
-extern const f32 g_unk00851344; // nearest-player start distance
 
 // GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;
@@ -671,9 +668,9 @@ i32 Action_BigJump(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
   GameObject_s *target = NULL;
   i32 near_player = 0;
   nuvec_s dest = {1000000000.0f, 1000000000.0f, 1000000000.0f};
-  if (packet == NULL || packet->pd0 == NULL || packet->pd0->obj == NULL)
+  if (packet == NULL || packet->owner == NULL || packet->owner->obj == NULL)
     return 1;
-  obj = packet->pd0->obj;
+  obj = packet->owner->obj;
   if (flags != 0) {
     for (i32 i = 0; i < argc; i++) {
       char *value;
@@ -710,11 +707,11 @@ i32 Action_BigJump(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
     if (to_origin && (obj->flags1f8 & 0x400) && obj->b3c8 != 0xff) {
       AICREATURE_s *creature =
           &(*(AICREATURE_s **)((u8 *)sys + 0x224))[obj->b3c8];
-      StartBigJump(obj, &creature->pos, slam, jump_factor, 1.0f, 0, 0);
+      StartBigJump(obj, &creature->position, slam, jump_factor, 1.0f, 0, 0);
       *(AIPATHINFO *)((u8 *)obj + 0x3e8) = creature->path_info;
-      *(nuvec_s *)((u8 *)obj + 0x404) = creature->pos;
+      *(nuvec_s *)((u8 *)obj + 0x404) = creature->position;
     } else if (target != NULL) {
-      nuvec_s *safe = &((Unk_AIPacketObj *)target)->last_safe_pos;
+      nuvec_s *safe = &((APIOBJECT_s *)target)->last_safe_position;
       dest = *safe;
       if (near_player) {
         f32 radius = obj->p4->radius + target->p4->radius;
@@ -750,8 +747,8 @@ i32 Action_SnapToPosition(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   WORLDINFO_s *world = WorldInfo_CurrentlyActive();
   if (flags == 0)
     return 1;
-  if (packet != NULL && packet->pd0 != NULL && packet->pd0->obj != NULL)
-    obj = packet->pd0->obj;
+  if (packet != NULL && packet->owner != NULL && packet->owner->obj != NULL)
+    obj = packet->owner->obj;
   for (i32 i = 0; i < argc; i++) {
     char *value;
     if (NuStrIStr(args[i], "player1") != NULL ||
@@ -817,8 +814,8 @@ i32 Action_SnapToPosition(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   obj->facing_angle = rotation;
   plr_lastpos = obj->v80;
   obj->v8c = obj->v80;
-  ((Unk_AIPacketObj *)obj)->respawn_pos = obj->position;
-  ((Unk_AIPacketObj *)obj)->last_safe_pos = obj->position;
+  ((APIOBJECT_s *)obj)->respawn_position = obj->position;
+  ((APIOBJECT_s *)obj)->last_safe_position = obj->position;
   obj->saved_position = obj->position;
   obj->velocity = v000;
   InitSurfaceInfo(obj);
@@ -886,8 +883,8 @@ i32 Action_SnapToSockPosition(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   char *value;
 
   if (first_time != 0) {
-    if (packet != NULL && packet->pd0 != NULL && packet->pd0->obj != NULL)
-      object = packet->pd0->obj;
+    if (packet != NULL && packet->owner != NULL && packet->owner->obj != NULL)
+      object = packet->owner->obj;
     for (index = 0; index < count; ++index) {
       if (NuStrIStr(params[index], "player1") != NULL ||
           NuStrIStr(params[index], "player") != NULL) {
@@ -914,25 +911,22 @@ i32 Action_SnapToSockPosition(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     }
     if (from_end != 0) {
       sock_position.sock_index = -1;
-      if (g_unk00960894->sock_sys != NULL && (u32)sock_index <= 31u) {
-        SetSockPostion((SnapSockSys_s *)g_unk00960894->sock_sys, &sock_position,
-                       sock_index,
-                       ((SnapSockSys_s *)g_unk00960894->sock_sys)
-                               ->socks[sock_index]
-                               .length -
-                           1,
-                       1.0f);
+      if (WORLD->sock_sys != NULL && (u32)sock_index <= 31u) {
+        SetSockPostion(
+            (SnapSockSys_s *)WORLD->sock_sys, &sock_position, sock_index,
+            ((SnapSockSys_s *)WORLD->sock_sys)->socks[sock_index].length - 1,
+            1.0f);
       }
       if (sock_position.sock_index == -1)
         return 1;
     } else {
-      SetSockPostion((SnapSockSys_s *)g_unk00960894->sock_sys, &sock_position,
+      SetSockPostion((SnapSockSys_s *)WORLD->sock_sys, &sock_position,
                      sock_index, 0, 0.0f);
       if (sock_position.sock_index == -1)
         return 1;
     }
-    MoveSockPosition((SnapSockSys_s *)g_unk00960894->sock_sys, &sock_position,
-                     distance, &sock_position);
+    MoveSockPosition((SnapSockSys_s *)WORLD->sock_sys, &sock_position, distance,
+                     &sock_position);
     weighted_term = (1.0 - (f64)NuRandFloat()) * 0.0;
     base_dx = NuRandFloat() * 0.0 + weighted_term;
     weighted_term = (1.0 - (f64)NuRandFloat()) * 0.0;
@@ -974,8 +968,8 @@ i32 Action_SnapToSockPosition(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         object->facing_angle = heading;
         plr_lastpos = object->v80;
         object->v8c = object->v80;
-        ((Unk_AIPacketObj *)object)->respawn_pos = object->position;
-        ((Unk_AIPacketObj *)object)->last_safe_pos = object->position;
+        ((APIOBJECT_s *)object)->respawn_position = object->position;
+        ((APIOBJECT_s *)object)->last_safe_position = object->position;
         object->saved_position = object->position;
         object->velocity = v000;
         InitSurfaceInfo(object);
@@ -993,9 +987,9 @@ i32 Action_SetOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                        AIPACKET_s *packet, char **args, int argc, int flags,
                        f32 time) {
   GameObject_s *opponent = NULL;
-  if (packet == NULL || packet->pd0 == NULL || packet->pd0->obj == NULL)
+  if (packet == NULL || packet->owner == NULL || packet->owner->obj == NULL)
     return 1;
-  GameObject_s *obj = packet->pd0->obj;
+  GameObject_s *obj = packet->owner->obj;
   if (flags == 0)
     return 1;
   GameObject_s *droids[8];
@@ -1020,7 +1014,7 @@ i32 Action_SetOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     } else if (NuStrIStr(args[i], "opponent=nearest_enemy") != NULL) {
       obj->opponent = NULL;
     } else if (NuStrIStr(args[i], "opponent=nearest_player") != NULL) {
-      f32 best = g_unk00851344;
+      f32 best = 1e9f;
       GameObject_s *nearest = NULL;
       for (i32 j = 0; j < 8; j++) {
         GameObject_s *player = Player[j];
@@ -1039,8 +1033,8 @@ i32 Action_SetOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       if (nearest != NULL)
         opponent = nearest;
     } else if (NuStrICmp(args[i], "opponent=opponent") == 0) {
-      if (packet->pe4 != NULL && packet->pe4->ai != NULL)
-        opponent = packet->pe4->obj;
+      if (packet->opponent != NULL && packet->opponent->ai != NULL)
+        opponent = packet->opponent->obj;
     } else if ((value = NuStrIStr(args[i], "opponent=")) != NULL) {
       opponent = GetNamedGameObject(sys, value + 9);
     } else if (NuStrIStr(args[i], "super_carrying") != NULL) {
@@ -1107,17 +1101,19 @@ static i32 OpponentShouldntBeAttacked(GameObject_s *opponent) {
 i32 Action_AttackOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                           AIPACKET_s *packet, char **args, int argc, int flags,
                           f32 time) {
-  if (packet == NULL || packet->pd0 == NULL || packet->pd0->obj == NULL)
+  if (packet == NULL || packet->owner == NULL || packet->owner->obj == NULL)
     return 1;
-  GameObject_s *obj = packet->pd0->obj;
+  GameObject_s *obj = packet->owner->obj;
   ai_fighting = 1;
   if (flags != 0) {
     for (i32 i = 0; i < argc; i++) {
       char *value = NuStrIStr(args[i], "goalrange");
       if (value != NULL) {
-        packet->movement_param = AIParamToFloat(process, value + 10);
+        packet->movement_instruction_parameter =
+            AIParamToFloat(process, value + 10);
       } else if ((value = NuStrIStr(args[i], "range")) != NULL) {
-        packet->movement_param = AIParamToFloat(process, value + 6);
+        packet->movement_instruction_parameter =
+            AIParamToFloat(process, value + 6);
       } else if (NuStrICmp(args[i], "jediGoodie_attack") == 0) {
         process->action_data_2 = 1;
       } else if (NuStrICmp(args[i], "opponent=nearest_opponent") == 0) {
@@ -1147,38 +1143,41 @@ i32 Action_AttackOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 
   GameObject_s *opponent = NULL;
   if (process->action_data_1 & 0x40) {
-    if (packet->pd4 != NULL && packet->pd4->ai != NULL)
-      opponent = packet->pd4->obj;
+    if (packet->nearest_opponent != NULL &&
+        packet->nearest_opponent->ai != NULL)
+      opponent = packet->nearest_opponent->obj;
     obj->opponent = opponent;
   } else {
-    if (packet->pe4 == NULL || packet->pe4->ai == NULL)
+    if (packet->opponent == NULL || packet->opponent->ai == NULL)
       return 0;
-    opponent = packet->pe4->obj;
+    opponent = packet->opponent->obj;
   }
   if (opponent == NULL)
     return 0;
   obj->flags140c |= 0x200;
   if (OpponentShouldntBeAttacked(opponent)) {
     if ((opponent->flags1fc & 1) && (opponent->flags1fc & 0x1000))
-      packet->look_target = &opponent->position;
+      packet->movement_look_target = &opponent->position;
   } else if (MiniCutCam == 0 || g_unk009c61c4 != 0) {
 
     nuvec_s difference;
-    f32 dist =
-        NuVecDistSqr(&opponent->position, &packet->pd0->pos5c, &difference);
+    f32 dist = NuVecDistSqr(&opponent->position, &packet->owner->position,
+                            &difference);
     if (obj->use_one_at_once) {
-      if (oneAtOnce_CanAttack(obj, ((AIPACKET_s *)obj->process290)->pe4->obj)) {
+      if (oneAtOnce_CanAttack(obj,
+                              ((AIPACKET_s *)obj->process290)->opponent->obj)) {
         if (process->action_timer > 0.0f && (process->action_data_1 & 2)) {
           process->action_timer = process->action_timer - FRAMETIME;
         } else {
-          packet->movement_param = 0.0f;
+          packet->movement_instruction_parameter = 0.0f;
           process->action_data_1 &= ~2;
         }
       } else {
-        packet->movement_param = oneAtOnce_GetHoldRange(obj);
+        packet->movement_instruction_parameter = oneAtOnce_GetHoldRange(obj);
         process->action_data_1 |= 2;
-        if (GetUnk5f10f0(((AIPACKET_s *)obj->process290)->pe4->obj) & 4) {
-          packet->movement_param = packet->movement_param + 1.0;
+        if (GetUnk5f10f0(((AIPACKET_s *)obj->process290)->opponent->obj) & 4) {
+          packet->movement_instruction_parameter =
+              packet->movement_instruction_parameter + 1.0;
           process->action_timer = 2.0f;
         } else {
           process->action_timer = 0.0f;
@@ -1189,35 +1188,37 @@ i32 Action_AttackOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     AIPACKET_s *opp_packet = (AIPACKET_s *)opponent->process290;
     f32 range;
     if (process->action_data_1 & 2) {
-      if (dist <
-          (packet->movement_param - aitol) * (packet->movement_param - aitol)) {
+      if (dist < (packet->movement_instruction_parameter - aitol) *
+                     (packet->movement_instruction_parameter - aitol)) {
 
-        AIMoveInstruction(
-            packet, &opp_packet->last_path_position, packet->mover_height,
-            (AIPATHINFO *)&opp_packet->path_set, 2, packet->movement_param);
+        AIMoveInstruction(packet, &opp_packet->last_path_position,
+                          packet->mover_height,
+                          (AIPATHINFO *)&opp_packet->path_info.path, 2,
+                          packet->movement_instruction_parameter);
         packet->goal_speed_mode = 0;
-      } else if (dist > (packet->movement_param + aitol) *
-                            (packet->movement_param + aitol)) {
-        AIMoveInstruction(
-            packet, &opp_packet->last_path_position, packet->mover_height,
-            (AIPATHINFO *)&opp_packet->path_set, 1, packet->movement_param);
+      } else if (dist > (packet->movement_instruction_parameter + aitol) *
+                            (packet->movement_instruction_parameter + aitol)) {
+        AIMoveInstruction(packet, &opp_packet->last_path_position,
+                          packet->mover_height,
+                          (AIPATHINFO *)&opp_packet->path_info.path, 1,
+                          packet->movement_instruction_parameter);
         packet->goal_speed_mode = 0;
       } else {
-        packet->look_target = &opponent->position;
+        packet->movement_look_target = &opponent->position;
       }
     } else {
-      range = opp_packet->mover_height + packet->movement_param +
-              packet->mover_height;
+      range = opp_packet->mover_height +
+              packet->movement_instruction_parameter + packet->mover_height;
       AIMoveInstruction(packet, &opp_packet->last_path_position, 0.0f,
-                        (AIPATHINFO *)&opp_packet->path_set, 1, range);
+                        (AIPATHINFO *)&opp_packet->path_info.path, 1, range);
       packet->goal_speed_mode = 0;
     }
 
     if (process->action_data_4 > 0.0f) {
       if (opponent->b9db == 0x5a)
         return 0;
-      dist =
-          NuVecDistSqr(&opponent->position, &packet->pd0->pos5c, &difference);
+      dist = NuVecDistSqr(&opponent->position, &packet->owner->position,
+                          &difference);
       range = process->action_data_4;
       if (!(opponent->path_flags3f6 & 1)) {
         if (0.4f > range)
@@ -1261,7 +1262,7 @@ i32 Action_EngageOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
   i32 index;
   char *value;
   GameObject_s *opponent = NULL;
-  Unk_AIPacketObj *api_opponent;
+  APIOBJECT_s *api_opponent;
   nuvec_s difference;
   f32 distance_squared;
   f32 goal_range;
@@ -1269,15 +1270,15 @@ i32 Action_EngageOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
   f32 retreat_parameter;
   u32 character_flags_2;
 
-  if (packet == NULL || packet->pd0 == NULL || packet->pd0->obj == NULL) {
+  if (packet == NULL || packet->owner == NULL || packet->owner->obj == NULL) {
     return 1;
   }
 
-  object = packet->pd0->obj;
+  object = packet->owner->obj;
   ai_fighting = 1;
   if (param_5 != 0) {
     processor->action_data_5 = engagefiretime;
-    packet->movement_param = idealgoalrange;
+    packet->movement_instruction_parameter = idealgoalrange;
     initial_fire_fraction = NuRandFloat();
 
     for (index = 0; index < param_4; ++index) {
@@ -1286,12 +1287,14 @@ i32 Action_EngageOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
         processor->action_data_4 = AIParamToFloat(processor, value + 10);
         explicit_fire_range = 1;
       } else if ((value = NuStrIStr(params[index], "goalrange")) != NULL) {
-        packet->movement_param = AIParamToFloat(processor, value + 10);
+        packet->movement_instruction_parameter =
+            AIParamToFloat(processor, value + 10);
       } else if ((value = NuStrIStr(params[index], "minrange=")) != NULL) {
-        packet->movement_param = AIParamToFloat(processor, value + 9);
+        packet->movement_instruction_parameter =
+            AIParamToFloat(processor, value + 9);
         processor->action_data_1 |= 2;
       } else if (NuStrIStr(params[index], "static") != NULL) {
-        packet->movement_param = 0.0f;
+        packet->movement_instruction_parameter = 0.0f;
       } else if (NuStrIStr(params[index], "offscreen") != NULL) {
         processor->action_data_1 |= 1;
       } else if (NuStrIStr(params[index], "no_los_check") != NULL) {
@@ -1338,10 +1341,11 @@ i32 Action_EngageOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
     processor->action_timer =
         (f32)(initial_fire_fraction * processor->action_data_5 * 0.5);
     if (!explicit_fire_range) {
-      if (packet->movement_param == 0.0f) {
+      if (packet->movement_instruction_parameter == 0.0f) {
         processor->action_data_4 = 9999.9f;
       } else {
-        processor->action_data_4 = packet->movement_param + aitol;
+        processor->action_data_4 =
+            packet->movement_instruction_parameter + aitol;
       }
     }
   }
@@ -1357,8 +1361,8 @@ i32 Action_EngageOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
     }
   }
   if (opponent == NULL) {
-    api_opponent =
-        (processor->action_data_1 & 0x40) ? packet->pd4 : packet->pe4;
+    api_opponent = (processor->action_data_1 & 0x40) ? packet->nearest_opponent
+                                                     : packet->opponent;
     if (api_opponent == NULL || api_opponent->ai == NULL ||
         (opponent = api_opponent->obj) == NULL) {
       return 0;
@@ -1367,38 +1371,38 @@ i32 Action_EngageOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
   object->flags140c |= 0x200;
   if (OpponentShouldntBeAttacked(opponent)) {
     if ((opponent->flags1fc & 1) && (opponent->flags1fc & 0x1000)) {
-      packet->look_target = &opponent->position;
+      packet->movement_look_target = &opponent->position;
     }
   } else {
     if (opponent == NULL || (MiniCutCam != 0 && g_unk009c61c4 == 0)) {
       return 0;
     }
 
-    distance_squared =
-        NuVecDistSqr(&opponent->position, &packet->pd0->pos5c, &difference);
+    distance_squared = NuVecDistSqr(&opponent->position,
+                                    &packet->owner->position, &difference);
 
     if (object->use_one_at_once) {
-      if (oneAtOnce_CanAttack(object,
-                              ((AIPACKET_s *)object->process290)->pe4->obj)) {
+      if (oneAtOnce_CanAttack(
+              object, ((AIPACKET_s *)object->process290)->opponent->obj)) {
         processor->action_data_1 &= (u8)(~2);
         goal_range = 0.1f;
       } else {
         goal_range = oneAtOnce_GetHoldRange(object);
         processor->action_data_1 |= 2;
       }
-    } else if (packet->movement_param != 0.0f &&
+    } else if (packet->movement_instruction_parameter != 0.0f &&
                (((opponent->flags1fc & 0x80) != 0 && object->b254 == 0) ||
                 (((unsigned __int64)1 << opponent->b259) &
-                 g_unk00960894->api_object_sys
-                     ->line_of_sight[packet->pd0->b259]) == 0)) {
+                 WORLD->api_object_sys
+                     ->line_of_sight[packet->owner->object_id]) == 0)) {
       goal_range = 0.1f;
     } else {
-      goal_range = packet->movement_param;
+      goal_range = packet->movement_instruction_parameter;
     }
 
     if (goal_range == 0.0f) {
       if ((object->p54->p24->flags13c & 0x100) == 0) {
-        packet->look_target = &opponent->position;
+        packet->movement_look_target = &opponent->position;
       }
     } else {
       stopping_distance =
@@ -1422,16 +1426,18 @@ i32 Action_EngageOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
           AIMoveInstruction(
               packet, &((AIPACKET_s *)opponent->process290)->last_path_position,
               stopping_distance,
-              (AIPATHINFO *)&((AIPACKET_s *)opponent->process290)->path_set, 2,
-              goal_range);
+              (AIPATHINFO *)&((AIPACKET_s *)opponent->process290)
+                  ->path_info.path,
+              2, goal_range);
           packet->goal_speed_mode = 1;
           object->flags1410 |= 0x80000;
         } else {
           AIMoveInstruction(
               packet, &((AIPACKET_s *)opponent->process290)->last_path_position,
               0.0f,
-              (AIPATHINFO *)&((AIPACKET_s *)opponent->process290)->path_set, 1,
-              0.01f);
+              (AIPATHINFO *)&((AIPACKET_s *)opponent->process290)
+                  ->path_info.path,
+              1, 0.01f);
           packet->goal_speed_mode = 0;
         }
       } else if ((object->p54->p24->flags13c & 0x100) != 0 &&
@@ -1440,8 +1446,8 @@ i32 Action_EngageOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
         AIMoveInstruction(
             packet, &((AIPACKET_s *)opponent->process290)->last_path_position,
             stopping_distance,
-            (AIPATHINFO *)&((AIPACKET_s *)opponent->process290)->path_set, 2,
-            goal_range);
+            (AIPATHINFO *)&((AIPACKET_s *)opponent->process290)->path_info.path,
+            2, goal_range);
         packet->goal_speed_mode = 1;
         if ((object->p54->p24->flags13c & 0x100) != 0) {
           object->flags1410 |= 0x80000;
@@ -1452,19 +1458,19 @@ i32 Action_EngageOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
         AIMoveInstruction(
             packet, &((AIPACKET_s *)opponent->process290)->last_path_position,
             stopping_distance,
-            (AIPATHINFO *)&((AIPACKET_s *)opponent->process290)->path_set, 2,
-            goal_range);
+            (AIPATHINFO *)&((AIPACKET_s *)opponent->process290)->path_info.path,
+            2, goal_range);
         packet->goal_speed_mode = 1;
       } else if (g_unk009c5a04 == 0 && g_unk009c5a00 == 0 &&
                  distance_squared + distance_squared / 10.0 <
                      (goal_range + aitol) * (goal_range + aitol) &&
                  (processor->action_data_1 & 2) != 0) {
-        retreat_parameter = aitol + packet->movement_param;
+        retreat_parameter = aitol + packet->movement_instruction_parameter;
         AIMoveInstruction(
             packet, &((AIPACKET_s *)opponent->process290)->last_path_position,
             stopping_distance,
-            (AIPATHINFO *)&((AIPACKET_s *)opponent->process290)->path_set, 2,
-            retreat_parameter);
+            (AIPATHINFO *)&((AIPACKET_s *)opponent->process290)->path_info.path,
+            2, retreat_parameter);
         packet->goal_speed_mode = 0;
       } else if (g_unk009c5a04 == 0 &&
                  distance_squared >
@@ -1472,8 +1478,8 @@ i32 Action_EngageOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
         AIMoveInstruction(
             packet, &((AIPACKET_s *)opponent->process290)->last_path_position,
             stopping_distance,
-            (AIPATHINFO *)&((AIPACKET_s *)opponent->process290)->path_set, 1,
-            goal_range);
+            (AIPATHINFO *)&((AIPACKET_s *)opponent->process290)->path_info.path,
+            1, goal_range);
         packet->goal_speed_mode = 0;
       } else if (g_unk009c5a04 != 0 &&
                  distance_squared >
@@ -1482,18 +1488,18 @@ i32 Action_EngageOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
         AIMoveInstruction(
             packet, &((AIPACKET_s *)opponent->process290)->last_path_position,
             stopping_distance,
-            (AIPATHINFO *)&((AIPACKET_s *)opponent->process290)->path_set, 1,
-            goal_range);
+            (AIPATHINFO *)&((AIPACKET_s *)opponent->process290)->path_info.path,
+            1, goal_range);
         packet->goal_speed_mode = 0;
       } else if ((processor->action_data_1 & 8) != 0) {
         AIMoveInstruction(
             packet, &((AIPACKET_s *)opponent->process290)->last_path_position,
             stopping_distance,
-            (AIPATHINFO *)&((AIPACKET_s *)opponent->process290)->path_set, 3,
-            goal_range);
+            (AIPATHINFO *)&((AIPACKET_s *)opponent->process290)->path_info.path,
+            3, goal_range);
         packet->goal_speed_mode = 0;
       } else if ((object->p54->p24->flags13c & 0x100) == 0) {
-        packet->look_target = &opponent->position;
+        packet->movement_look_target = &opponent->position;
       }
     }
 
@@ -1504,7 +1510,7 @@ i32 Action_EngageOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
       processor->action_timer -= param_6;
     }
     if ((((unsigned __int64)1 << opponent->b259) &
-         g_unk00960894->api_object_sys->line_of_sight[object->b259]) == 0 &&
+         WORLD->api_object_sys->line_of_sight[object->b259]) == 0 &&
         (processor->action_data_1 & 0x80) == 0) {
       return 0;
     }
@@ -1520,7 +1526,7 @@ i32 Action_EngageOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
       return 0;
     }
     if (character_flags_2 == 0) {
-      packet->look_target = &opponent->position;
+      packet->movement_look_target = &opponent->position;
     }
     if (opponent->b257 == 0) {
       object->fire_target13b8 = opponent;
@@ -1564,10 +1570,10 @@ i32 Action_ShootAtOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
   nuvec_s relative;
 
   explicit_range = 0;
-  if (packet == NULL || packet->pd0 == NULL || packet->pd0->obj == NULL) {
+  if (packet == NULL || packet->owner == NULL || packet->owner->obj == NULL) {
     return 1;
   }
-  object = packet->pd0->obj;
+  object = packet->owner->obj;
   if (param_5 != 0) {
     processor->action_data_5 = engagefiretime;
     fraction = NuRandFloat();
@@ -1593,10 +1599,11 @@ i32 Action_ShootAtOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
     }
     processor->action_timer = fraction * processor->action_data_5;
     if (!explicit_range) {
-      if (packet->movement_param == 0.0f) {
+      if (packet->movement_instruction_parameter == 0.0f) {
         processor->action_data_4 = 9999.9f;
       } else {
-        processor->action_data_4 = packet->movement_param + aitol;
+        processor->action_data_4 =
+            packet->movement_instruction_parameter + aitol;
       }
     }
   }
@@ -1604,26 +1611,26 @@ i32 Action_ShootAtOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
   if (opponent == NULL || !(opponent->flags1fc & 1) ||
       !(opponent->flags1fc & 0x1000) ||
       (opponent->b257 != 0 && !(opponent->f1544 > 0.0f))) {
-    if (packet->pe4 == NULL || packet->pe4->ai == NULL ||
-        (opponent = packet->pe4->obj) == NULL) {
+    if (packet->opponent == NULL || packet->opponent->ai == NULL ||
+        (opponent = packet->opponent->obj) == NULL) {
       return 0;
     }
   }
 
   distance =
-      NuVecDistSqr(&packet->pd0->pos5c, &opponent->position, &difference);
+      NuVecDistSqr(&packet->owner->position, &opponent->position, &difference);
   object->flags140c |= 0x200;
   outside_arc = processor->action_data_2;
   if (outside_arc != 0) {
-    NuVecSub(&relative, &opponent->position, &packet->pd0->pos5c);
+    NuVecSub(&relative, &opponent->position, &packet->owner->position);
     NuVecRotateY(&relative, &relative,
-                 -(i32) * (u16 *)((char *)packet->pd0 + 0x246));
+                 -(i32) * (u16 *)((char *)packet->owner + 0x246));
     if (relative.z > 0.0f) {
       outside_arc = 0;
     }
   }
   if ((((unsigned __int64)1 << opponent->b259) &
-       g_unk00960894->api_object_sys->line_of_sight[object->b259]) == 0 &&
+       WORLD->api_object_sys->line_of_sight[object->b259]) == 0 &&
       !(processor->action_data_1 & 0x80)) {
     return 0;
   }
@@ -1639,7 +1646,7 @@ i32 Action_ShootAtOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
   if (outside_arc != 0) {
     return 0;
   }
-  packet->look_target = &opponent->position;
+  packet->movement_look_target = &opponent->position;
   if (MiniCutCam != 0 && (processor->action_data_1 & 4) != 0) {
     processor->action_timer =
         (f32)(NuRandFloat() * processor->action_data_5 + 2.0);
@@ -1667,15 +1674,15 @@ i32 Action_EngageObject(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
   GameObject_s *object;
   i32 nearest = 0;
   char *name = NULL;
-  if (packet == NULL || packet->pd0 == NULL || packet->pd0->obj == NULL) {
+  if (packet == NULL || packet->owner == NULL || packet->owner->obj == NULL) {
     return 1;
   }
 
-  object = packet->pd0->obj;
+  object = packet->owner->obj;
   if (param_5 != 0) {
     i32 index;
     nuhspecial_s special;
-    packet->movement_param = idealgoalrange;
+    packet->movement_instruction_parameter = idealgoalrange;
     processor->action_data_5 = engagefiretime;
 
     for (index = 0; index < param_4; ++index) {
@@ -1696,14 +1703,14 @@ i32 Action_EngageObject(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
       if (nearest != 0) {
         nuhspecial_s specials[50];
         i32 special_count =
-            NuSpecialFindSubstr(g_unk00960894->scn140, specials, name, 50, 0);
+            NuSpecialFindSubstr(WORLD->scn140, specials, name, 50, 0);
         if (special_count != 0) {
           f32 nearest_distance = 1.0e9f;
           nuvec_s difference;
           for (index = 0; index < special_count; ++index) {
             nuvec_s *position = NuSpecialGetDrawPos(&specials[index]);
             f32 distance =
-                NuVecDistSqr(&packet->pd0->pos5c, position, &difference);
+                NuVecDistSqr(&packet->owner->position, position, &difference);
             if (distance < nearest_distance) {
               nearest_distance = distance;
               processor->action_data_3 = position;
@@ -1711,7 +1718,7 @@ i32 Action_EngageObject(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
           }
         }
       } else {
-        if (NuSpecialFind(g_unk00960894->scn140, &special, name, 1) != 0) {
+        if (NuSpecialFind(WORLD->scn140, &special, name, 1) != 0) {
           processor->action_data_3 = NuSpecialGetDrawPos(&special);
         }
       }
@@ -1727,7 +1734,7 @@ i32 Action_EngageObject(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
     return 0;
   }
 
-  packet->look_target = (nuvec_s *)processor->action_data_3;
+  packet->movement_look_target = (nuvec_s *)processor->action_data_3;
   processor->action_timer -= param_6;
   object->aim_target = *(nuvec_s *)processor->action_data_3;
   object->flags140c |= 0x80000;
@@ -1751,9 +1758,9 @@ i32 Action_FollowDirection(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   f32 random;
   nuvec_s dest;
   nuvec_s diff;
-  if (packet == NULL || packet->pd0 == NULL || packet->pd0->obj == NULL)
+  if (packet == NULL || packet->owner == NULL || packet->owner->obj == NULL)
     return 1;
-  obj = packet->pd0->obj;
+  obj = packet->owner->obj;
   if (first_time) {
     process->action_pos.x = 0.0f;
     process->action_pos.y = 0.0f;
@@ -1783,22 +1790,23 @@ i32 Action_FollowDirection(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   NuVecAdd(&dest, &obj->position, &process->action_pos);
   AIMoveInstruction(packet, &dest, 0.0f, NULL, 1, 0.0f);
   if (process->follow_direction_fire_range > 0.0f) {
-    Unk_AIPacketObj *opp = packet->pe4;
+    APIOBJECT_s *opp = packet->opponent;
     if (opp != NULL && opp->ai != NULL && opp->obj != NULL) {
-      f32 dist = NuVecDistSqr(&packet->pd0->pos5c, &opp->pos5c, &diff);
-      if ((g_unk00960894->api_object_sys->line_of_sight[obj->b259] &
-           ((unsigned __int64)1 << packet->pe4->b259)) != 0 &&
+      f32 dist = NuVecDistSqr(&packet->owner->position, &opp->position, &diff);
+      if ((WORLD->api_object_sys->line_of_sight[obj->b259] &
+           ((unsigned __int64)1 << packet->opponent->object_id)) != 0 &&
           obj->b254 != 0 &&
           dist < process->follow_direction_fire_range *
                      process->follow_direction_fire_range) {
-        if (packet->pe4->b257 == 0 || packet->pe4->obj->f1544 > 0.0f) {
+        if (packet->opponent->dead == 0 ||
+            packet->opponent->obj->f1544 > 0.0f) {
           process->action_timer -= dt;
-          if (packet->pe4->b257 == 0 && process->action_timer <= 0.0f) {
+          if (packet->opponent->dead == 0 && process->action_timer <= 0.0f) {
             process->action_timer =
                 process->follow_direction_fire_interval * 0.5 +
                 NuRandFloat() * process->follow_direction_fire_interval;
             obj->p112c->buttons8 |= g_unk0095f72c;
-            obj->fire_target13b8 = packet->pe4->obj;
+            obj->fire_target13b8 = packet->opponent->obj;
           }
         }
       }
@@ -1815,12 +1823,12 @@ i32 Action_SetIgnorePlayerItemsTargetting(AISYS_s *sys,
   GameObject_s *obj = 0;
   u32 ignore = 0;
   i32 reset = 0;
-  Unk_AIPacketObj *api;
+  APIOBJECT_s *api;
   char *s;
   i32 i;
   if (flags) {
-    if (packet && packet->pd0 && packet->pd0->obj)
-      obj = packet->pd0->obj;
+    if (packet && packet->owner && packet->owner->obj)
+      obj = packet->owner->obj;
     for (i = 0; i < argc; i++) {
       if ((s = NuStrIStr(args[i], "character="))) {
         if (GetNamedAPIObjectFn && (api = GetNamedAPIObjectFn(sys, s + 10)))
@@ -1854,8 +1862,8 @@ i32 Action_SetInvulnerable(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   i32 types[10];
   if (flags == 0)
     return 1;
-  if (packet != NULL && packet->pd0 != NULL && packet->pd0->obj != NULL)
-    obj = packet->pd0->obj;
+  if (packet != NULL && packet->owner != NULL && packet->owner->obj != NULL)
+    obj = packet->owner->obj;
   for (i32 i = 0; i < argc; i++) {
     char *value = NuStrIStr(args[i], "type");
     if (value != NULL) {
@@ -1977,12 +1985,12 @@ i32 Action_DontAvoidCharacter(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   i32 enabled = 1;
   GameObject_s *dont_avoid = 0;
   GameObject_s *obj = 0;
-  Unk_AIPacketObj *api;
+  APIOBJECT_s *api;
   char *s;
   i32 i;
   if (flags) {
-    if (packet && packet->pd0 && packet->pd0->obj)
-      obj = packet->pd0->obj;
+    if (packet && packet->owner && packet->owner->obj)
+      obj = packet->owner->obj;
     for (i = 0; i < argc; i++) {
       if (NuStrIStr(args[i], "character=myself")) {
       } else if ((s = NuStrIStr(args[i], "character="))) {
@@ -2150,9 +2158,9 @@ i32 Action_SetRunSpeed(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   f32 maximum = 1000000000.0f;
   i32 multiply = 0;
   f32 minimum = 0.0f;
-  if (packet == NULL || packet->pd0 == NULL || packet->pd0->obj == NULL)
+  if (packet == NULL || packet->owner == NULL || packet->owner->obj == NULL)
     return 1;
-  GameObject_s *obj = packet->pd0->obj;
+  GameObject_s *obj = packet->owner->obj;
   if (flags != 0) {
     f32 speed = 1000000000.0f;
     if (argc != 0)
@@ -2245,13 +2253,13 @@ i32 Action_SetHitPoints(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   i32 max_hp = -1;
   if (!first_time)
     return 1;
-  if (packet != NULL && packet->pd0 != NULL)
-    obj = packet->pd0->obj;
+  if (packet != NULL && packet->owner != NULL)
+    obj = packet->owner->obj;
   for (i32 i = 0; i < param_count; i++) {
     char *value;
     if ((value = NuStrIStr(params[i], "character=")) != NULL) {
       value += NuStrLen("character=");
-      Unk_AIPacketObj *api;
+      APIOBJECT_s *api;
       if (GetNamedAPIObjectFn != NULL &&
           (api = GetNamedAPIObjectFn(sys, value)) != NULL)
         obj = api->obj;
@@ -2321,8 +2329,8 @@ i32 Action_SetMessage(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       if ((value = NuStrIStr(params[i], "name=")) != NULL) {
         name = value + NuStrLen("name=");
       } else if (NuStrICmp(params[i], "value=hitpoints") == 0) {
-        if (packet != NULL && packet->pd0 != NULL)
-          amount = packet->pd0->obj->current_hp;
+        if (packet != NULL && packet->owner != NULL)
+          amount = packet->owner->obj->current_hp;
       } else if ((value = NuStrIStr(params[i], "value=")) != NULL) {
         value += NuStrLen("value=");
         amount = AIParamToFloat(process, value);
@@ -2459,8 +2467,9 @@ i32 Action_AddPartDebris(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         if (obj != NULL)
           pos = obj->v80;
       } else if (NuStrIStr(params[i], "me") != NULL) {
-        if (packet != NULL && packet->pd0 != NULL && packet->pd0->obj != NULL)
-          obj = packet->pd0->obj;
+        if (packet != NULL && packet->owner != NULL &&
+            packet->owner->obj != NULL)
+          obj = packet->owner->obj;
         pos = obj->v80;
       } else if ((value = NuStrIStr(params[i], "locator=")) != NULL) {
         AILOCATOR_s *loc = AIPathFindLocator(sys, value + 8);
@@ -2576,7 +2585,7 @@ void GuidedMissile_Move(Unk0045ef10Part *part, f32 time) {
       momentum.x = -part->velocity.x;
       momentum.y = -part->velocity.y;
       momentum.z = -part->velocity.z;
-      AddGameDebrisMom((APIDEBRISSYS_s *)(*(void **)((u8 *)WORLD + 0x138)), 5,
+      AddGameDebrisMom((APIDEBRISSYS_s *)*(void **)((u8 *)WORLD + 0x138), 5,
                        &position, count, &momentum);
     }
   }
@@ -2632,7 +2641,9 @@ extern ADDPART_s Default_ADDPART;
 // GLOBAL: LEGOBATMAN 0x0093b130
 extern f32 test_missile_scale;
 
-PART_s *AddPart(ADDPART_s *part);
+struct PART_s;
+struct AddPartParams;
+PART_s *AddPart(AddPartParams *part);
 void PartCollide_3D(PART_s *part);
 void FUN_0045f340(Unk0045ef10Part *part);
 numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *special);
@@ -2651,7 +2662,7 @@ i32 Action_LaunchGuidedMissile(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
     for (index = 0; index < count; ++index) {
       value = NuStrIStr(params[index], "from=");
       if (value != NULL) {
-        NuSpecialFind(g_unk00960894->scn140, &source, value + 5, 1);
+        NuSpecialFind(WORLD->scn140, &source, value + 5, 1);
       } else if ((value = NuStrIStr(params[index], "dx=")) != NULL) {
         offset.x = AIParamToFloat(processor, value + 3);
       } else if ((value = NuStrIStr(params[index], "dy=")) != NULL) {
@@ -2680,12 +2691,11 @@ i32 Action_LaunchGuidedMissile(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
       part = Default_ADDPART;
       part.matrix = &matrix;
       part.velocity = &direction;
-      NuSpecialGetRadius(&g_unk00960894->lev_objs[0xcf].special, &centre,
-                         &part.f14);
+      NuSpecialGetRadius(&WORLD->lev_objs[0xcf].special, &centre, &part.f14);
       part.part_id = 0xcf;
       part.f14 *= test_missile_scale;
       part.f18 = part.f14;
-      part.special = &g_unk00960894->lev_objs[0xcf].special;
+      part.special = &WORLD->lev_objs[0xcf].special;
       part.time_step = FRAMETIME;
       part.gravity = 0.0f;
       part.flags = 0x831b;
@@ -2695,7 +2705,7 @@ i32 Action_LaunchGuidedMissile(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
       part.deflect = FUN_0045f340;
       part.collide = PartCollide_3D;
       part.recipient = player;
-      AddPart(&part);
+      AddPart((AddPartParams *)&part);
     }
   }
   return 1;
@@ -2732,8 +2742,8 @@ i32 Action_SetMaxMovementRange(AISYS_s *sys, AISCRIPTPROCESS_s *process,
             object->move_range_type = 0;
         }
       }
-    } else if (packet && packet->pd0 && packet->pd0->obj) {
-      GameObject_s *object = packet->pd0->obj;
+    } else if (packet && packet->owner && packet->owner->obj) {
+      GameObject_s *object = packet->owner->obj;
       object->move_range = range;
       if (range > 0.0f)
         object->move_range_type = range_type;
@@ -2759,7 +2769,7 @@ struct SetPathAISys_s {
   SetPathAIPathSys_s *path_sys; // 0x21c
 };
 
-void AISysCharacterSetPath(void *ai, SetPathAIPath_s *path);
+void AISysCharacterSetPath(AIPACKET_s *ai, AIPATH_s *path);
 void AISysGetCharacterPathPos(AISYS_s *sys, GameObject_s *obj, void *ai, i32 a,
                               i32 b);
 
@@ -2978,8 +2988,8 @@ i32 Action_CnxController(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
     }
 
     controller =
-        FUN_00447fb0((Ai447fb0System *)g_unk00960894->ai_path_cnx_control_sys,
-                     (Ai447fb0Ai *)g_unk00960894->aiSys2bf8, path, from, to,
+        FUN_00447fb0((Ai447fb0System *)WORLD->ai_path_cnx_control_sys,
+                     (Ai447fb0Ai *)WORLD->aiSys2bf8, path, from, to,
                      target_type, target_name, fake_animation_id, gizmo_output);
     if (controller != NULL) {
       controller->on_flags = on_flags;
@@ -3060,20 +3070,20 @@ i32 Action_CnxHelper(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       jump_off_dy = AIParamToFloat(process, value);
     } else if ((value = NuStrIStr(params[i], "grapple=")) != NULL) {
       value += NuStrLen("grapple=");
-      GIZMO_s *gizmo = GizmoFindByName(g_unk00960894->gizmoSys2b0c,
-                                       grapple_gizmotype_id, value);
+      GIZMO_s *gizmo =
+          GizmoFindByName(WORLD->gizmoSys2b0c, grapple_gizmotype_id, value);
       if (gizmo != NULL)
         grapple = gizmo->object;
     } else if ((value = NuStrIStr(params[i], "ledge1")) != NULL) {
       value += NuStrLen("ledge1") + 1;
-      GIZMO_s *gizmo = GizmoFindByName(g_unk00960894->gizmoSys2b0c,
-                                       ledge_gizmotype_id, value);
+      GIZMO_s *gizmo =
+          GizmoFindByName(WORLD->gizmoSys2b0c, ledge_gizmotype_id, value);
       if (gizmo != NULL)
         ledge1 = gizmo->object;
     } else if ((value = NuStrIStr(params[i], "ledge2")) != NULL) {
       value += NuStrLen("ledge2") + 1;
-      GIZMO_s *gizmo = GizmoFindByName(g_unk00960894->gizmoSys2b0c,
-                                       ledge_gizmotype_id, value);
+      GIZMO_s *gizmo =
+          GizmoFindByName(WORLD->gizmoSys2b0c, ledge_gizmotype_id, value);
       if (gizmo != NULL)
         ledge2 = gizmo->object;
     } else if ((value = NuStrIStr(params[i], "ledge_dir")) != NULL) {
@@ -3091,15 +3101,14 @@ i32 Action_CnxHelper(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         first_time = 0xff;
       if (grapple != NULL) {
         AIPATHCNXHELPER_s *helper = AIPathCnxHelperSys_AddHelper(
-            g_unk00960894->ai_path_cnx_helper_sys, cnx, first_time, grapple, 1);
+            WORLD->ai_path_cnx_helper_sys, cnx, first_time, grapple, 1);
         if (helper != NULL)
           helper->jump_off_dy = jump_off_dy;
       } else if (climb != NULL) {
-        AddClimbHelper(g_unk00960894, cnx, climb);
+        AddClimbHelper(WORLD, cnx, climb);
       } else if (ledge1 != NULL || ledge2 != NULL) {
         first_time = 0xff;
-        AddLedgeHelper(g_unk00960894, cnx, first_time, ledge1, ledge2,
-                       ledge_dir);
+        AddLedgeHelper(WORLD, cnx, first_time, ledge1, ledge2, ledge_dir);
       }
     }
   }
@@ -3146,7 +3155,7 @@ static Unk00461f70Node *Unk_00461f70(Unk00461f70Path *path, i32 index,
   }
   if (node != NULL && (node->flags & 1))
     return node;
-  *distance = g_unk00851344;
+  *distance = 1e9f;
   return NULL;
 }
 
@@ -3167,7 +3176,7 @@ i32 Action_SetPath(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
   GameObject_s *obj;
   SetPathAIPath_s *path;
   char *value;
-  Unk_AIPacketObj *named;
+  APIOBJECT_s *named;
   i32 index;
   i32 path_index;
 
@@ -3175,8 +3184,8 @@ i32 Action_SetPath(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
   obj = NULL;
   if (flags != 0 && sys != NULL && ((SetPathAISys_s *)sys)->path_sys != NULL) {
     path_sys = ((SetPathAISys_s *)sys)->path_sys;
-    if (packet != NULL && packet->pd0 != NULL) {
-      obj = packet->pd0->obj;
+    if (packet != NULL && packet->owner != NULL) {
+      obj = packet->owner->obj;
     }
     if (argc != 0) {
       for (index = 0; index < argc; ++index) {
@@ -3201,9 +3210,8 @@ i32 Action_SetPath(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
       }
     }
     if (obj != NULL && path != NULL) {
-      AISysCharacterSetPath(obj->process290, path);
-      AISysGetCharacterPathPos(g_unk00960894->aiSys2bf8, obj, obj->process290,
-                               0xff, 1);
+      AISysCharacterSetPath((AIPACKET_s *)obj->process290, (AIPATH_s *)path);
+      AISysGetCharacterPathPos(WORLD->aiSys2bf8, obj, obj->process290, 0xff, 1);
     }
   }
   return 1;
@@ -3224,8 +3232,8 @@ i32 Action_SetDoomedEscapeLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   i32 take_damage = 0;
   char *s;
   if (flags) {
-    if (packet && packet->pd0 && packet->pd0->obj)
-      obj = packet->pd0->obj;
+    if (packet && packet->owner && packet->owner->obj)
+      obj = packet->owner->obj;
     if (argc > 0) {
       for (i32 i = 0; i < argc; i++) {
         if ((s = NuStrIStr(args[i], "character=")))
@@ -3264,14 +3272,6 @@ i32 Action_SetDoomedEscapeLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   return 1;
 }
 
-struct GIZOBSTACLE_s {
-  u8 pad0[0xc8];
-  u32 flags_c8_lo : 13;
-  u32 stay_open : 1; // 0xc8 bit 13
-  u32 stay_shut : 1; // 0xc8 bit 14
-  u32 flags_c8_hi : 17;
-};
-
 // GLOBAL: LEGOBATMAN 0x0095ff24
 extern i32 obstacle_gizmotype_id;
 
@@ -3293,7 +3293,7 @@ i32 Action_PlayGizObstacle(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     for (i32 index = 0; index < argc; ++index) {
       char *value = NuStrIStr(args[index], "name=");
       if (value != 0) {
-        GIZMO_s *gizmo = GizmoFindByName(g_unk00960894->gizmoSys2b0c,
+        GIZMO_s *gizmo = GizmoFindByName(WORLD->gizmoSys2b0c,
                                          obstacle_gizmotype_id, value + 5);
         if (gizmo != 0)
           obstacle = (GIZOBSTACLE_s *)gizmo->object;
@@ -3352,7 +3352,7 @@ i32 Action_PlayGizSpecial(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     for (i32 index = 0; index < argc; ++index) {
       char *value = NuStrIStr(args[index], "name=");
       if (value != 0) {
-        GIZMO_s *gizmo = GizmoFindByName(g_unk00960894->gizmoSys2b0c,
+        GIZMO_s *gizmo = GizmoFindByName(WORLD->gizmoSys2b0c,
                                          gizspecial_gizmotype_id, value + 5);
         if (gizmo != 0)
           special = (GIZSPECIAL_s *)gizmo->object;
@@ -3397,9 +3397,9 @@ i32 Action_SetAnimSpeedMul(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   f32 minimum = 0.0f;
   f32 maximum = 1.0e9f;
   GameObject_s *object;
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  object = packet->pd0->obj;
+  object = packet->owner->obj;
   if (count != 0) {
     for (i32 i = 0; i < count; i++) {
       char *value = NuStrIStr(params[i], "value=");
@@ -3469,25 +3469,25 @@ i32 Action_Kill(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
   i32 terrain_parts = 1;
   AIAREA_s *area = NULL;
   if (flags != 0) {
-    if (packet != NULL && packet->pd0 != NULL && packet->pd0->obj != NULL)
-      obj = packet->pd0->obj;
+    if (packet != NULL && packet->owner != NULL && packet->owner->obj != NULL)
+      obj = packet->owner->obj;
     for (i32 i = 0; i < argc; i++) {
       char *value = NuStrIStr(args[i], "character");
       if (value != NULL) {
         obj = GetNamedGameObjectInl(sys, value + 10);
       } else if (NuStrIStr(args[i], "opponent") != NULL) {
-        if (packet->pe4 != NULL)
-          obj = packet->pe4->obj;
+        if (packet->opponent != NULL)
+          obj = packet->opponent->obj;
       } else if (NuStrIStr(args[i], "player1") != NULL ||
                  NuStrIStr(args[i], "player") != NULL) {
         if (sys != NULL) {
-          Unk_AIPacketObj *p = *(Unk_AIPacketObj **)((u8 *)sys + 0x1698);
+          APIOBJECT_s *p = *(APIOBJECT_s **)((u8 *)sys + 0x1698);
           if (p != NULL)
             obj = p->obj;
         }
       } else if (NuStrIStr(args[i], "player2") != NULL) {
         if (sys != NULL) {
-          Unk_AIPacketObj *p = *(Unk_AIPacketObj **)((u8 *)sys + 0x169c);
+          APIOBJECT_s *p = *(APIOBJECT_s **)((u8 *)sys + 0x169c);
           if (p != NULL)
             obj = p->obj;
         }
@@ -3513,13 +3513,13 @@ i32 Action_Kill(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
       } else if (NuStrICmp(args[i], "dont_terrain_parts") == 0) {
         terrain_parts = 0;
       } else if ((value = NuStrIStr(args[i], "explosion")) != NULL) {
-        explosion = GizmoBlowupTypeGetIndexFromName(g_unk00960894, value + 10);
+        explosion = GizmoBlowupTypeGetIndexFromName(WORLD, value + 10);
       } else if ((value = NuStrIStr(args[i], "set=")) != NULL) {
         creature_set = (i32)AIParamToFloat(process, value + 4);
         if (creature_set < 0 || creature_set > 16)
           creature_set = 0;
       } else if ((value = NuStrIStr(args[i], "area=")) != NULL) {
-        area = AISysFindArea(g_unk00960894->aiSys2bf8, value + 5);
+        area = AISysFindArea(WORLD->aiSys2bf8, value + 5);
       }
     }
     if (all_ai) {
@@ -3547,7 +3547,7 @@ i32 Action_Kill(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
       if (parts_on)
         KillParts(takeover, -1, -1, terrain_parts, 0.0f, 0, NULL, 0.0f);
       if (explosion)
-        GizmoBlowUpTypeBlowUp(g_unk00960894, explosion, &takeover->v80);
+        GizmoBlowUpTypeBlowUp(WORLD, explosion, &takeover->v80);
       KillGameObject(takeover, 5, 0);
     } else if (creature_set != 0) {
       GameObject_s *candidate = Obj;
@@ -3571,8 +3571,8 @@ i32 Action_Kill(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
       GameObject_s *candidate = Obj;
       for (i32 i = 0; i < HIGHGAMEOBJECT; i++, candidate++) {
         if (candidate != NULL && (candidate->flags1fc & 1) &&
-            (candidate->flags1fc & 0x1000) && area->owner == NULL &&
-            (candidate->area_mask & (1 << (area - area->owner->areas))) &&
+            (candidate->flags1fc & 0x1000) && area->system == NULL &&
+            (candidate->area_mask & (1 << (area - area->system->areas))) &&
             (!check_if_dead ||
              (candidate->b257 == 0 && candidate->f1544 <= 0.0f))) {
           candidate->respawnable = respawn;
@@ -3615,8 +3615,8 @@ i32 Action_TakeDamage(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   GameObject_s *obj = NULL;
   nuvec_s d;
   if (first_time) {
-    if (packet != NULL && packet->pd0 != NULL && packet->pd0->obj != NULL)
-      obj = packet->pd0->obj;
+    if (packet != NULL && packet->owner != NULL && packet->owner->obj != NULL)
+      obj = packet->owner->obj;
     if (param_count > 0) {
       for (i32 i = 0; i < param_count; i++) {
         char *value;
@@ -3628,15 +3628,15 @@ i32 Action_TakeDamage(AISYS_s *sys, AISCRIPTPROCESS_s *process,
           damage = (i32)AIParamToFloat(process, value + 7);
         } else if ((value = NuStrIStr(params[i], "PlayersInTriggerArea=")) !=
                    NULL) {
-          area = AISysFindArea(g_unk00960894->aiSys2bf8, value + 21);
+          area = AISysFindArea(WORLD->aiSys2bf8, value + 21);
         } else if ((value = NuStrIStr(params[i], "PlayersInRange=")) != NULL) {
           range = AIParamToFloat(process, value + 15);
         } else if (NuStrIStr(params[i], "opponent") != NULL) {
-          if (packet != NULL && packet->pe4 != NULL &&
-              packet->pe4->obj != NULL) {
-            obj = packet->pe4->obj;
-            if (packet->pd0 != NULL && packet->pd0->obj != NULL)
-              hitter = packet->pd0->obj;
+          if (packet != NULL && packet->opponent != NULL &&
+              packet->opponent->obj != NULL) {
+            obj = packet->opponent->obj;
+            if (packet->owner != NULL && packet->owner->obj != NULL)
+              hitter = packet->owner->obj;
           }
         } else if ((value = NuStrIStr(params[i], "set=")) != NULL) {
           set = (i32)AIParamToFloat(process, value + 4);
@@ -3657,7 +3657,7 @@ i32 Action_TakeDamage(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         if (p != NULL && (p->flags1fc & 1) && (p->flags1fc & 0x1000) &&
             p->b257 == 0 && (p->flags1fc & 0x80) &&
             (p->area_mask &
-             ((unsigned __int64)1 << (area - area->owner->areas))) != 0) {
+             ((unsigned __int64)1 << (area - area->system->areas))) != 0) {
           ObjHitObj(hitter, p, damage, 0, 0, 1);
           NewRumble(p->p112c->pad0, 0.5f, 0);
           NewBuzz(p->p112c->pad0, 0.1f, 0);
@@ -3668,7 +3668,7 @@ i32 Action_TakeDamage(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         GameObject_s *p = Player[i];
         if (p != NULL && (p->flags1fc & 1) && (p->flags1fc & 0x1000) &&
             p->b257 == 0 && (p->flags1fc & 0x80) &&
-            NuVecDistSqr(&p->position, &packet->pd0->pos5c, &d) < range)
+            NuVecDistSqr(&p->position, &packet->owner->position, &d) < range)
           ObjHitObj(hitter, p, damage, 0, 0, 1);
       }
     } else if (obj != NULL) {
@@ -3687,9 +3687,9 @@ i32 Action_UseForce(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   i32 candidate_count = 0;
   GIZFORCE_s *force;
 
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  object = packet->pd0->obj;
+  object = packet->owner->obj;
 
   if (first != 0) {
     process->action_data_3 = 0;
@@ -3709,8 +3709,8 @@ i32 Action_UseForce(AISYS_s *sys, AISCRIPTPROCESS_s *process,
           else
             name = params[i];
           if (name != 0 && candidate_count < 16) {
-            GIZMO_s *gizmo = GizmoFindByName(g_unk00960894->gizmoSys2b0c,
-                                             force_gizmotype_id, name);
+            GIZMO_s *gizmo =
+                GizmoFindByName(WORLD->gizmoSys2b0c, force_gizmotype_id, name);
             if (gizmo != 0 && gizmo->object != 0) {
               force = (GIZFORCE_s *)gizmo->object;
               candidates[candidate_count] = force;
@@ -3733,11 +3733,11 @@ i32 Action_UseForce(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     if (triggered_by_hit != 0) {
       force->flags |= 0x8000;
     } else {
-      packet->look_target = &force->position;
+      packet->movement_look_target = &force->position;
       object->p112c->flags5a |= 4;
       object->gizforce_target = force;
       if (process->action_data_1 != 0) {
-        if (packet->pd4 == 0) {
+        if (packet->nearest_opponent == 0) {
           object->p112c->flags5a &= ~4;
           object->gizforce_target = 0;
         }
@@ -3762,8 +3762,8 @@ i32 Action_SetForceBack(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   char *s;
   i32 i;
   if (flags) {
-    if (packet && packet->pd0 && packet->pd0->obj)
-      obj = packet->pd0->obj;
+    if (packet && packet->owner && packet->owner->obj)
+      obj = packet->owner->obj;
     for (i = 0; i < argc; i++) {
       if ((s = NuStrIStr(args[i], "character="))) {
         obj = GetNamedGameObjectInl(sys, s + 10);
@@ -3792,15 +3792,6 @@ i32 Action_SetForceBack(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   }
   return 1;
 }
-
-struct AILOCATOR_s {
-  char name[0x10];  // 0x00
-  nuvec_s position; // 0x10
-  u16 angle;        // 0x1c
-  u8 pad1e[2];
-  AIPATHINFO path_info; // 0x20
-  u8 pad3c[0x44 - 0x3c];
-};
 
 struct AISysPathSys_s {
   u8 pad0[8];
@@ -3843,7 +3834,7 @@ struct GFPObj {
 };
 extern f32 drop_back_in_timer;
 extern f32 party_follow_offsets[];
-void FollowAPIObject(Unk_AIPacketObj *api, void *target_, u8 flags,
+void FollowAPIObject(APIOBJECT_s *api, void *target_, u8 flags,
                      f32 movement_parameter);
 
 #define packet ((GFPPacket *)packet_)
@@ -3895,19 +3886,19 @@ i32 Action_GameFollowPlayer(AISYS_s *sys, AISCRIPTPROCESS_s *processor_,
     return 0;
   }
   if ((i8)packet->owner[0x24c] != -1 && drop_back_in_timer > 0.0f) {
-    FollowAPIObject((Unk_AIPacketObj *)packet->owner, player, processor->data1,
+    FollowAPIObject((APIOBJECT_s *)packet->owner, player, processor->data1,
                     0.01f);
   } else if ((i8)packet->owner[0x24c] != -1) {
     f32 distance =
         party_follow_offsets[(i8)packet->owner[0x24c]] + packet->param;
-    FollowAPIObject((Unk_AIPacketObj *)packet->owner, player, processor->data1,
+    FollowAPIObject((APIOBJECT_s *)packet->owner, player, processor->data1,
                     distance);
   } else if (*(f32 *)(object + 0x135c) > 0.0f) {
     f32 distance = packet->param + 0.5;
-    FollowAPIObject((Unk_AIPacketObj *)packet->owner, player, processor->data1,
+    FollowAPIObject((APIOBJECT_s *)packet->owner, player, processor->data1,
                     distance);
   } else {
-    FollowAPIObject((Unk_AIPacketObj *)packet->owner, player, processor->data1,
+    FollowAPIObject((APIOBJECT_s *)packet->owner, player, processor->data1,
                     packet->param);
   }
   if (processor->data2 != 0) {
@@ -3934,8 +3925,8 @@ i32 Action_MoveForward(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
   char *value;
   nuvec_s destination;
   if ((player != NULL) &&
-      (packet != NULL && packet->pd0 != NULL && packet->pd0->obj != NULL)) {
-    object = packet->pd0->obj;
+      (packet != NULL && packet->owner != NULL && packet->owner->obj != NULL)) {
+    object = packet->owner->obj;
     if (first_time != 0) {
       *(f32 *)((u8 *)processor + 0x70) = (f32) * (u16 *)((u8 *)object + 0x246);
       turn = 0;
@@ -4004,8 +3995,8 @@ i32 Action_AssignLocatorInSet(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   char *s;
   i32 i;
   if (flags) {
-    if (packet && packet->pd0) {
-      obj = packet->pd0->obj;
+    if (packet && packet->owner) {
+      obj = packet->owner->obj;
       assignment = obj->b259;
     }
     for (i = 0; i < argc; i++) {
@@ -4044,7 +4035,7 @@ i32 Action_AssignLocatorInSet(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 void AlertSurroundingCreatures(GameObject_s *obj, nuvec_s *pos, i32 a);
 
 // GLOBAL: LEGOBATMAN 0x00ad695c
-extern Unk_AIPacketObj *(*GetNamedAPIObjectFn)(AISYS_s *sys, char *name);
+extern APIOBJECT_s *(*GetNamedAPIObjectFn)(AISYS_s *sys, char *name);
 struct Unk6af250Obj;
 struct Unk6af250Arg;
 void AILocatorSet_CheckLocatorsStillAssigned(Unk6af250Obj *obj,
@@ -4052,7 +4043,7 @@ void AILocatorSet_CheckLocatorsStillAssigned(Unk6af250Obj *obj,
 
 // FUNCTION: LEGOBATMAN 0x0044cfb0
 // object arrives in edi (register convention: static with a same-TU caller)
-static void GizActionNextLocator(Unk_AIPacketObj *object, AISYS_s *sys,
+static void GizActionNextLocator(APIOBJECT_s *object, AISYS_s *sys,
                                  AILOCATORSET_s *set, i32 looping,
                                  i32 finish_at_end, i32 ignore_assigned) {
   i32 passed_start = 0;
@@ -4066,8 +4057,8 @@ static void GizActionNextLocator(Unk_AIPacketObj *object, AISYS_s *sys,
   if (ignore_assigned != 0)
     AILocatorSet_CheckLocatorsStillAssigned((Unk6af250Obj *)sys,
                                             (Unk6af250Arg *)set);
-  locator = ((AIPACKET_s *)object->ai)->locator;
-  direction = (object->flags1fc & 0x100000) == 0 ? 1 : -1;
+  locator = ((AIPACKET_s *)object->ai)->process.locator;
+  direction = (object->flags & 0x100000) == 0 ? 1 : -1;
   current = set->locator_count;
   if (locator != NULL) {
     i32 index;
@@ -4087,21 +4078,21 @@ static void GizActionNextLocator(Unk_AIPacketObj *object, AISYS_s *sys,
     candidate += direction;
     if (candidate >= count) {
       if (finish_at_end != 0) {
-        ((AIPACKET_s *)object->ai)->locator = NULL;
+        ((AIPACKET_s *)object->ai)->process.locator = NULL;
         return;
       }
       if (looping != 0) {
         candidate = 0;
       } else {
         direction = -1;
-        object->flags1fc |= 0x100000;
+        object->flags |= 0x100000;
         candidate = count - 2;
       }
     } else if (candidate < 0) {
       if (looping != 0) {
         candidate = count - 1;
       } else {
-        object->flags1fc &= ~0x100000;
+        object->flags &= ~0x100000;
         candidate = 1;
         direction = 1;
       }
@@ -4113,9 +4104,9 @@ static void GizActionNextLocator(Unk_AIPacketObj *object, AISYS_s *sys,
       break;
     }
   }
-  ((AIPACKET_s *)object->ai)->locator =
+  ((AIPACKET_s *)object->ai)->process.locator =
       &locators[set->locator_entries[candidate]];
-  set->assigned[candidate] = object->b259;
+  set->assigned[candidate] = object->object_id;
 #undef locators
 }
 void AILocatorSet_AssignNearestLocator(AISYS_s *sys, AILOCATORSET_s *set,
@@ -4140,7 +4131,7 @@ void AILocatorSet_AssignRandomLocator(AISYS_s *sys, AILOCATORSET_s *set,
 i32 Action_GetLocatorFromSet(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                              AIPACKET_s *packet, char **params, i32 param_count,
                              i32 first_time, f32 unused6) {
-  Unk_AIPacketObj *named;
+  APIOBJECT_s *named;
   AILOCATORSET_s *locator_set;
   i32 ignore_assigned;
   i32 next;
@@ -4178,8 +4169,8 @@ i32 Action_GetLocatorFromSet(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   if (first_time == 0)
     return 1;
 
-  if (packet != NULL && packet->pd0 != NULL && packet->pd0->obj != NULL)
-    object = packet->pd0->obj;
+  if (packet != NULL && packet->owner != NULL && packet->owner->obj != NULL)
+    object = packet->owner->obj;
   locator_set = process->locator_set;
 
   for (index = 0; index < param_count; ++index) {
@@ -4253,15 +4244,17 @@ i32 Action_GetLocatorFromSet(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   if (object == NULL)
     return 1;
   if (set_name != NULL)
-    locator_set = AIPathFindLocatorSet(g_unk00960894->aiSys2bf8, set_name);
+    locator_set = AIPathFindLocatorSet(WORLD->aiSys2bf8, set_name);
   if (locator_set == NULL)
     return 1;
 
   target = object;
   if (use_player) {
     reference_position = &player->position;
-  } else if (use_opponent && ((AIPACKET_s *)object->process290)->pe4 != NULL) {
-    reference_position = &((AIPACKET_s *)object->process290)->pe4->pos5c;
+  } else if (use_opponent &&
+             ((AIPACKET_s *)object->process290)->opponent != NULL) {
+    reference_position =
+        &((AIPACKET_s *)object->process290)->opponent->position;
   } else {
     reference_position = &target->position;
   }
@@ -4270,7 +4263,7 @@ i32 Action_GetLocatorFromSet(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 
   if (first) {
     if (locator_set->locator_count != 0) {
-      ((AIPACKET_s *)((Unk_AIPacketObj *)object)->ai)->locator =
+      ((AIPACKET_s *)((APIOBJECT_s *)object)->ai)->process.locator =
           &((AssignLocatorAISys_s *)sys)
                ->locators[locator_set->locator_entries[0]];
       locator_set->assigned[0] = target->b259;
@@ -4279,7 +4272,7 @@ i32 Action_GetLocatorFromSet(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   }
 
   if (next) {
-    GizActionNextLocator((Unk_AIPacketObj *)object, sys, locator_set, looping,
+    GizActionNextLocator((APIOBJECT_s *)object, sys, locator_set, looping,
                          finish_at_end, ignore_assigned);
   } else {
     if (random) {
@@ -4328,10 +4321,10 @@ i32 Action_ProbeDroid(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
   nuvec_s difference;
   f32 distance;
   char *engage_params[3];
-  if (packet == NULL || packet->pd0 == NULL || packet->pd0->obj == NULL) {
+  if (packet == NULL || packet->owner == NULL || packet->owner->obj == NULL) {
     return 1;
   }
-  object = packet->pd0->obj;
+  object = packet->owner->obj;
   if (player->cable157c != NULL && player->cable157c->target != NULL &&
       (player->cable157c->target->p54->p24->flags144 & 8)) {
     bomb = player->cable157c->target;
@@ -4366,20 +4359,22 @@ i32 Action_ProbeDroid(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
         AIPACKET_s *towing_packet = (AIPACKET_s *)towing_player->process290;
         AIMoveInstruction(packet, &towing_packet->last_path_position,
                           towing_packet->mover_height,
-                          (AIPATHINFO *)&towing_packet->path_set, 2, 99.0f);
+                          (AIPATHINFO *)&towing_packet->path_info.path, 2,
+                          99.0f);
       }
     } else {
       AIPACKET_s *bomb_packet = (AIPACKET_s *)bomb->process290;
       AIMoveInstruction(packet, &bomb_packet->last_path_position,
                         bomb_packet->mover_height,
-                        (AIPATHINFO *)&bomb_packet->path_set, 1, 0.0f);
+                        (AIPATHINFO *)&bomb_packet->path_info.path, 1, 0.0f);
     }
   } else {
     if (object->cable157c != NULL) {
       object->cable157c->source = NULL;
       object->cable157c = NULL;
     }
-    AIMoveInstruction(packet, NULL, 0.0f, NULL, 4, packet->movement_param);
+    AIMoveInstruction(packet, NULL, 0.0f, NULL, 4,
+                      packet->movement_instruction_parameter);
   }
   engage_params[0] = "goalrange 10";
   engage_params[1] = "firerange 15";
@@ -4396,8 +4391,8 @@ i32 Action_AlertCreatures(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   GameObject_s *obj = NULL;
   if (flags != 0) {
     i32 i;
-    if (packet != NULL && packet->pd0 != NULL && packet->pd0->obj != NULL)
-      obj = packet->pd0->obj;
+    if (packet != NULL && packet->owner != NULL && packet->owner->obj != NULL)
+      obj = packet->owner->obj;
     for (i = 0; i < argc; i++) {
       char *value = NuStrIStr(args[i], "character=");
       if (value != NULL)
@@ -4416,8 +4411,8 @@ i32 Action_CanBeCarried(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   GameObject_s *obj = NULL;
   i32 enabled = 1;
   if (flags != 0) {
-    if (packet != NULL && packet->pd0 != NULL)
-      obj = packet->pd0->obj;
+    if (packet != NULL && packet->owner != NULL)
+      obj = packet->owner->obj;
     if (argc != 0) {
       for (i32 i = 0; i < argc; i++) {
         if (NuStrICmp(args[i], "FALSE") == 0) {
@@ -4445,8 +4440,8 @@ i32 Action_CanBeTargettedByCable(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   GameObject_s *obj = NULL;
   i32 enabled = 1;
   if (flags != 0) {
-    if (packet != NULL && packet->pd0 != NULL)
-      obj = packet->pd0->obj;
+    if (packet != NULL && packet->owner != NULL)
+      obj = packet->owner->obj;
     if (argc != 0) {
       for (i32 i = 0; i < argc; i++) {
         if (NuStrICmp(args[i], "FALSE") == 0) {
@@ -4471,8 +4466,8 @@ i32 Action_IgnoreLastSafePathPos(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   GameObject_s *obj = NULL;
   i32 ignore = 1;
   if (flags != 0) {
-    if (packet != NULL && packet->pd0 != NULL)
-      obj = packet->pd0->obj;
+    if (packet != NULL && packet->owner != NULL)
+      obj = packet->owner->obj;
     if (argc != 0) {
       for (i32 i = 0; i < argc; i++) {
         if (NuStrICmp(args[i], "FALSE") == 0) {
@@ -4500,13 +4495,13 @@ i32 Action_AddMiscPickups(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   GameObject_s *obj = 0;
   i32 value = 0;
   i32 torpedo = 0;
-  Unk_AIPacketObj *api;
+  APIOBJECT_s *api;
   char *s;
   i32 i;
   if (!flags)
     return 1;
-  if (packet && packet->pd0 && packet->pd0->obj)
-    obj = packet->pd0->obj;
+  if (packet && packet->owner && packet->owner->obj)
+    obj = packet->owner->obj;
   for (i = 0; i < argc; i++) {
     if ((s = NuStrIStr(args[i], "character="))) {
       if (GetNamedAPIObjectFn && (api = GetNamedAPIObjectFn(sys, s + 10)))
@@ -4537,8 +4532,8 @@ i32 Action_SetLayer(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   i32 layer;
   i32 i;
   if (flags) {
-    if (packet && packet->pd0 && packet->pd0->obj)
-      obj = packet->pd0->obj;
+    if (packet && packet->owner && packet->owner->obj)
+      obj = packet->owner->obj;
     for (i = 0; i < argc; i++) {
       if ((s = NuStrIStr(args[i], "character="))) {
         obj = GetNamedGameObjectInl(sys, s + 10);
@@ -4637,8 +4632,8 @@ i32 Action_CreateRider(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   pos.x = 0.0f;
   pos.y = 0.0f;
   pos.z = 0.0f;
-  if (packet != NULL && packet->pd0 != NULL && packet->pd0->obj != NULL)
-    obj = packet->pd0->obj;
+  if (packet != NULL && packet->owner != NULL && packet->owner->obj != NULL)
+    obj = packet->owner->obj;
   if (first_time) {
     for (i32 i = 0; i < param_count; i++) {
       char *value;
@@ -4673,17 +4668,17 @@ i32 Action_CreateRider(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     pos = *(nuvec_s *)((u8 *)locator + 0x10);
     angle = *(u16 *)((u8 *)locator + 0x1c);
   } else {
-    if (packet != NULL && packet->pd0 != NULL)
-      pos = packet->pd0->pos5c;
+    if (packet != NULL && packet->owner != NULL)
+      pos = packet->owner->position;
   }
   if (takeover_type != -1) {
     obj = AddDynamicCreature(takeover_type, &pos, angle, takeover_script, NULL,
                              NULL, 0, NULL, NULL, 0, 0, NULL);
     if (obj != NULL) {
       if (locator_after != NULL)
-        ((AIPACKET_s *)obj->process290)->locator = locator_after;
+        ((AIPACKET_s *)obj->process290)->process.locator = locator_after;
       else if (locator != NULL)
-        ((AIPACKET_s *)obj->process290)->locator = locator;
+        ((AIPACKET_s *)obj->process290)->process.locator = locator;
     }
   }
   if (type != 0xff && obj != NULL && obj->p1158 == NULL) {
@@ -4691,9 +4686,9 @@ i32 Action_CreateRider(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                                              NULL, 0, NULL, NULL, 0, set, NULL);
     if (rider != NULL) {
       if (locator_after != NULL)
-        ((AIPACKET_s *)rider->process290)->locator = locator_after;
+        ((AIPACKET_s *)rider->process290)->process.locator = locator_after;
       else if (locator != NULL)
-        ((AIPACKET_s *)rider->process290)->locator = locator;
+        ((AIPACKET_s *)rider->process290)->process.locator = locator;
       if (keep == 1)
         rider->flags1580 |= 8;
       TakeOverGameObject(rider, obj, 0, 1);
@@ -4743,8 +4738,8 @@ i32 Action_CreateCoupled(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   set_on_surface = 1;
   locator_set = 0;
   locator = 0;
-  if (packet != 0 && packet->pd0 != 0 && packet->pd0->obj != 0)
-    obj = packet->pd0->obj;
+  if (packet != 0 && packet->owner != 0 && packet->owner->obj != 0)
+    obj = packet->owner->obj;
   if (flags != 0 && (i = 0, 0 < argc)) {
     do {
       if ((s = NuStrIStr(args[i], "mainbody")) != 0) {
@@ -4799,8 +4794,8 @@ i32 Action_CreateCoupled(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     }
   } else {
   owner_pos:
-    if (packet != 0 && packet->pd0 != 0)
-      pos = packet->pd0->pos5c;
+    if (packet != 0 && packet->owner != 0)
+      pos = packet->owner->position;
   }
   if (main_type != 0xffffffff &&
       (obj = AddDynamicCreature(main_type, &pos, 0, main_script, 0, 0,
@@ -4848,21 +4843,21 @@ i32 Action_ThrowDetonator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   i32 targettable = 1;
   GameObject_s *opponent = NULL;
   GameObject_s *obj;
-  if (packet == NULL || packet->pd0 == NULL || packet->pd0->obj == NULL)
+  if (packet == NULL || packet->owner == NULL || packet->owner->obj == NULL)
     return 1;
-  obj = packet->pd0->obj;
+  obj = packet->owner->obj;
   if (first_time) {
     for (i32 i = 0; i < param_count; i++) {
       char *value;
       if (NuStrIStr(params[i], "opponent=last_attacker") != NULL) {
         opponent = obj->last_attacker;
       } else if (NuStrIStr(params[i], "opponent=opponent") != NULL) {
-        if (((AIPACKET_s *)obj->process290)->pe4 != NULL)
-          opponent = ((AIPACKET_s *)obj->process290)->pe4->obj;
+        if (((AIPACKET_s *)obj->process290)->opponent != NULL)
+          opponent = ((AIPACKET_s *)obj->process290)->opponent->obj;
       } else if ((value = NuStrIStr(params[i], "opponent=")) != NULL) {
         opponent = GetNamedGameObject(sys, value + 9);
       } else if ((value = NuStrIStr(params[i], "blowup=")) != NULL) {
-        GIZMO_s *gizmo = GizmoFindByName(g_unk00960894->gizmoSys2b0c,
+        GIZMO_s *gizmo = GizmoFindByName(WORLD->gizmoSys2b0c,
                                          blowup_gizmotype_id, value + 7);
         if (gizmo != NULL)
           blowup = (BlowupTarget_s *)gizmo->object;
@@ -4915,8 +4910,8 @@ i32 Action_ForceLightning(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   nuvec_s target;
   nuvec_s dir;
   nuvec_s origin[2];
-  if (packet != NULL && packet->pd0 != NULL && packet->pd0->obj != NULL)
-    obj = packet->pd0->obj;
+  if (packet != NULL && packet->owner != NULL && packet->owner->obj != NULL)
+    obj = packet->owner->obj;
   if (first_time && param_count > 0) {
     for (i32 i = 0; i < param_count; i++) {
       char *value = NuStrIStr(params[i], "locator=");
@@ -4952,7 +4947,7 @@ i32 Action_ForceLightning(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       PlaySfx("ForceLightningLp", &process->action_pos);
     }
   }
-  packet->look_target = &process->action_pos;
+  packet->movement_look_target = &process->action_pos;
   return 0;
 }
 
@@ -4963,25 +4958,25 @@ i32 Action_SetTechnoComplete(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   i32 complete = 1;
   TECHNO_s *techno = 0;
   GameObject_s *obj = 0;
-  Unk_AIPacketObj *api;
+  APIOBJECT_s *api;
   char *s;
   i32 i;
-  if (packet && packet->pd0)
-    obj = packet->pd0->obj;
+  if (packet && packet->owner)
+    obj = packet->owner->obj;
   if (flags) {
     for (i = 0; i < argc; i++) {
       if ((s = NuStrIStr(args[i], "techno"))) {
         s = s + NuStrLen("techno") + 1;
         GIZMO_s *gizmo = GizmoFindByName(
-            g_unk00960894->gizmoSys2b0c,
-            GizmoGetTypeIDByName(g_unk00960894->gizmoSys2b0c, "Techno"), s);
+            WORLD->gizmoSys2b0c,
+            GizmoGetTypeIDByName(WORLD->gizmoSys2b0c, "Techno"), s);
         if (gizmo != 0 && gizmo->object != 0)
           techno = (TECHNO_s *)gizmo->object;
       } else if (!NuStrICmp(args[i], "FALSE")) {
         complete = 0;
       } else if ((s = NuStrIStr(args[i], "controlling"))) {
         s = s + NuStrLen("controlling") + 1;
-        obj = GetNamedGameObjectInl(g_unk00960894->aiSys2bf8, s);
+        obj = GetNamedGameObjectInl(WORLD->aiSys2bf8, s);
       }
     }
     if (obj)
@@ -5024,7 +5019,7 @@ i32 Action_CompleteLevel(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       }
     }
     if (FreePlay == 0 && cutscene != 0 &&
-        NewCutScene(0, g_unk00960894->cutscene_sys, cutscene, 0) != 0)
+        NewCutScene(0, WORLD->cutscene_sys, cutscene, 0) != 0)
       return 1;
     if (FreePlay != 0) {
       if (freeplay_level != 0) {
@@ -5032,12 +5027,12 @@ i32 Action_CompleteLevel(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         return 1;
       }
       if (level != 0 && (level->flags & 0xe0) != 0)
-        level = Area_FindStatusLevel(g_unk00960894->area, 0);
+        level = Area_FindStatusLevel(WORLD->area, 0);
     }
     if (level != 0)
       GoToNewLevel(level->index);
     else
-      CompleteLevel(g_unk00960894);
+      CompleteLevel(WORLD);
   }
   return 1;
 }
@@ -5067,8 +5062,8 @@ i32 Action_AddTorpedoPacket(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   i32 torpedo_count = 0;
   u8 packet_flags = 0;
   char *s;
-  if (packet && packet->pd0 && packet->pd0->obj)
-    obj = packet->pd0->obj;
+  if (packet && packet->owner && packet->owner->obj)
+    obj = packet->owner->obj;
   if (flags) {
     for (i32 i = 0; i < argc; i++) {
       if ((s = NuStrIStr(args[i], "torpedo"))) {
@@ -5146,8 +5141,8 @@ i32 Action_StunOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                         f32 time) {
   i32 stun_flags = 0;
   f32 stun_time = 5.0f;
-  GameObject_s *self = packet->pd0->obj;
-  GameObject_s *target = packet->pe4->obj;
+  GameObject_s *self = packet->owner->obj;
+  GameObject_s *target = packet->opponent->obj;
   char *s;
   i32 i;
   if (argc > 0)
@@ -5158,7 +5153,7 @@ i32 Action_StunOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       } else if (NuStrIStr(args[i], "stun_player"))
         stun_flags |= 0x80000;
       else if (NuStrIStr(args[i], "nearest"))
-        target = packet->pd4->obj;
+        target = packet->nearest_opponent->obj;
     }
   StunGameObject(target, self, stun_time, stun_flags);
   return 1;
@@ -5168,9 +5163,9 @@ i32 Action_StunOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 i32 Action_PrefersPlayers(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                           AIPACKET_s *packet, char **args, int argc, int flags,
                           f32 time) {
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *object = packet->pd0->obj;
+  GameObject_s *object = packet->owner->obj;
   *(u32 *)((u8 *)object + 0x1410) |= 4;
   if (argc != 0) {
     for (i32 i = 0; i < argc; i++) {
@@ -5186,9 +5181,9 @@ i32 Action_SetBoltsDontGetDeflectedBack(AISYS_s *sys,
                                         AISCRIPTPROCESS_s *process,
                                         AIPACKET_s *packet, char **args,
                                         int argc, int flags, f32 time) {
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *object = packet->pd0->obj;
+  GameObject_s *object = packet->owner->obj;
   *(u32 *)((u8 *)object + 0x1410) |= 0x80;
   if (argc != 0) {
     for (i32 i = 0; i < argc; i++) {
@@ -5203,9 +5198,9 @@ i32 Action_SetBoltsDontGetDeflectedBack(AISYS_s *sys,
 i32 Action_CanShootObstructions(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                                 AIPACKET_s *packet, char **args, int argc,
                                 int flags, f32 time) {
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *object = packet->pd0->obj;
+  GameObject_s *object = packet->owner->obj;
   *(u32 *)((u8 *)object + 0x1410) |= 0x1;
   if (argc != 0) {
     for (i32 i = 0; i < argc; i++) {
@@ -5220,9 +5215,9 @@ i32 Action_CanShootObstructions(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 i32 Action_UseBigJumpToJump(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                             AIPACKET_s *packet, char **args, int argc,
                             int flags, f32 time) {
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *object = packet->pd0->obj;
+  GameObject_s *object = packet->owner->obj;
   *(u32 *)((u8 *)object + 0x1418) |= 0x1;
   if (argc != 0) {
     for (i32 i = 0; i < argc; i++) {
@@ -5237,9 +5232,9 @@ i32 Action_UseBigJumpToJump(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 i32 Action_IgnoreTurnAroundSpline(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                                   AIPACKET_s *packet, char **args, int argc,
                                   int flags, f32 time) {
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *object = packet->pd0->obj;
+  GameObject_s *object = packet->owner->obj;
   *(u32 *)((u8 *)object + 0x1418) |= 0x2;
   if (argc != 0) {
     for (i32 i = 0; i < argc; i++) {
@@ -5254,9 +5249,9 @@ i32 Action_IgnoreTurnAroundSpline(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 i32 Action_CanMoveWhenDeactivated(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                                   AIPACKET_s *packet, char **args, int argc,
                                   int flags, f32 time) {
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *object = packet->pd0->obj;
+  GameObject_s *object = packet->owner->obj;
   *(u32 *)((u8 *)object + 0x1418) |= 0x4;
   if (argc != 0) {
     for (i32 i = 0; i < argc; i++) {
@@ -5271,9 +5266,9 @@ i32 Action_CanMoveWhenDeactivated(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 i32 Action_DontAttack(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                       AIPACKET_s *packet, char **args, int argc, int flags,
                       f32 time) {
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *object = packet->pd0->obj;
+  GameObject_s *object = packet->owner->obj;
   *(u32 *)((u8 *)object + 0x1418) |= 0x10;
   if (argc != 0) {
     for (i32 i = 0; i < argc; i++) {
@@ -5288,9 +5283,9 @@ i32 Action_DontAttack(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 i32 Action_CanPullLevers(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                          AIPACKET_s *packet, char **args, int argc, int flags,
                          f32 time) {
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *object = packet->pd0->obj;
+  GameObject_s *object = packet->owner->obj;
   *(u32 *)((u8 *)object + 0x1410) |= 0x8000000;
   if (argc != 0) {
     for (i32 i = 0; i < argc; i++) {
@@ -5305,9 +5300,9 @@ i32 Action_CanPullLevers(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 i32 Action_CanHitForceObjects(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                               AIPACKET_s *packet, char **args, int argc,
                               int flags, f32 time) {
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *object = packet->pd0->obj;
+  GameObject_s *object = packet->owner->obj;
   *(u32 *)((u8 *)object + 0x140c) |= 0x400;
   if (argc != 0) {
     for (i32 i = 0; i < argc; i++) {
@@ -5322,9 +5317,9 @@ i32 Action_CanHitForceObjects(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 i32 Action_AlwaysBackFlip(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                           AIPACKET_s *packet, char **args, int argc, int flags,
                           f32 time) {
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *object = packet->pd0->obj;
+  GameObject_s *object = packet->owner->obj;
   *(u32 *)((u8 *)object + 0x140c) |= 0x1000;
   if (argc != 0) {
     for (i32 i = 0; i < argc; i++) {
@@ -5339,9 +5334,9 @@ i32 Action_AlwaysBackFlip(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 i32 Action_PlayerSpeederHack(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                              AIPACKET_s *packet, char **args, int argc,
                              int flags, f32 time) {
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *object = packet->pd0->obj;
+  GameObject_s *object = packet->owner->obj;
   *(u32 *)((u8 *)object + 0x1418) |= 0x40;
   if (argc != 0) {
     for (i32 i = 0; i < argc; i++) {
@@ -5364,8 +5359,8 @@ i32 Action_Activate(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   GameObject_s *obj = NULL;
   if (flags == 0)
     return 1;
-  if (packet != NULL && packet->pd0 != NULL && packet->pd0->obj != NULL)
-    obj = packet->pd0->obj;
+  if (packet != NULL && packet->owner != NULL && packet->owner->obj != NULL)
+    obj = packet->owner->obj;
   for (i32 i = 0; i < argc; i++) {
     char *value = NuStrIStr(args[i], "character=");
     if (value != NULL) {
@@ -5416,9 +5411,9 @@ i32 Action_Activate(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 i32 Action_CanDefend(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                      AIPACKET_s *packet, char **args, int argc, int flags,
                      f32 time) {
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *object = packet->pd0->obj;
+  GameObject_s *object = packet->owner->obj;
   if (flags != 0) {
     *(u32 *)((u8 *)object + 0x140c) |= 0x20;
     for (i32 i = 0; i < argc; i++) {
@@ -5433,9 +5428,9 @@ i32 Action_CanDefend(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 i32 Action_DontAimAt(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                      AIPACKET_s *packet, char **args, int argc, int flags,
                      f32 time) {
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *object = packet->pd0->obj;
+  GameObject_s *object = packet->owner->obj;
   if (flags != 0) {
     *(u32 *)((u8 *)object + 0x1414) |= 0x8;
     for (i32 i = 0; i < argc; i++) {
@@ -5450,9 +5445,9 @@ i32 Action_DontAimAt(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 i32 Action_ImmuneToKillTerrain(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                                AIPACKET_s *packet, char **args, int argc,
                                int flags, f32 time) {
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *object = packet->pd0->obj;
+  GameObject_s *object = packet->owner->obj;
   if (flags != 0) {
     *(u32 *)((u8 *)object + 0x140c) |= 0x400000;
     for (i32 i = 0; i < argc; i++) {
@@ -5467,9 +5462,9 @@ i32 Action_ImmuneToKillTerrain(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 i32 Action_ImmuneToBolts(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                          AIPACKET_s *packet, char **args, int argc, int flags,
                          f32 time) {
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *object = packet->pd0->obj;
+  GameObject_s *object = packet->owner->obj;
   if (flags != 0) {
     *(u32 *)((u8 *)object + 0x140c) |= 0x800000;
     for (i32 i = 0; i < argc; i++) {
@@ -5484,9 +5479,9 @@ i32 Action_ImmuneToBolts(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 i32 Action_CanUseWeapon(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                         AIPACKET_s *packet, char **args, int argc, int flags,
                         f32 time) {
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *object = packet->pd0->obj;
+  GameObject_s *object = packet->owner->obj;
   if (flags != 0) {
     *(u32 *)((u8 *)object + 0x140c) |= 0x80;
     for (i32 i = 0; i < argc; i++) {
@@ -5500,9 +5495,9 @@ i32 Action_CanUseWeapon(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 // FUNCTION: LEGOBATMAN 0x00454160
 i32 Action_SetBoss(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
                    char **args, int argc, int flags, f32 time) {
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *object = packet->pd0->obj;
+  GameObject_s *object = packet->owner->obj;
   if (flags != 0) {
     *(u32 *)((u8 *)object + 0x140c) |= 0x80000000;
     for (i32 i = 0; i < argc; i++) {
@@ -5517,9 +5512,9 @@ i32 Action_SetBoss(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
 i32 Action_UpdateSockPos(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                          AIPACKET_s *packet, char **args, int argc, int flags,
                          f32 time) {
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *object = packet->pd0->obj;
+  GameObject_s *object = packet->owner->obj;
   if (flags != 0) {
     *(u32 *)((u8 *)object + 0x140c) |= 0x40000;
     for (i32 i = 0; i < argc; i++) {
@@ -5534,9 +5529,9 @@ i32 Action_UpdateSockPos(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 i32 Action_ApplyGravity(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                         AIPACKET_s *packet, char **args, int argc, int flags,
                         f32 time) {
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *object = packet->pd0->obj;
+  GameObject_s *object = packet->owner->obj;
   if (flags != 0) {
     *(u32 *)((u8 *)object + 0x1410) &= ~0x8;
     for (i32 i = 0; i < argc; i++) {
@@ -5551,9 +5546,9 @@ i32 Action_ApplyGravity(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 i32 Action_ConveyorOverride(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                             AIPACKET_s *packet, char **args, int argc,
                             int flags, f32 time) {
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *object = packet->pd0->obj;
+  GameObject_s *object = packet->owner->obj;
   if (flags != 0) {
     *(u32 *)((u8 *)object + 0x1418) |= 0x800000;
     for (i32 i = 0; i < argc; i++) {
@@ -5568,9 +5563,9 @@ i32 Action_ConveyorOverride(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 i32 Action_IgnoreShoveSystem(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                              AIPACKET_s *packet, char **args, int argc,
                              int flags, f32 time) {
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *object = packet->pd0->obj;
+  GameObject_s *object = packet->owner->obj;
   if (flags != 0) {
     *(u32 *)((u8 *)object + 0x1410) |= 0x10;
     for (i32 i = 0; i < argc; i++) {
@@ -5585,9 +5580,9 @@ i32 Action_IgnoreShoveSystem(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 i32 Action_CannotBeForcedBack(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                               AIPACKET_s *packet, char **args, int argc,
                               int flags, f32 time) {
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *object = packet->pd0->obj;
+  GameObject_s *object = packet->owner->obj;
   if (flags != 0) {
     *(u32 *)((u8 *)object + 0x1414) |= 0x1;
     for (i32 i = 0; i < argc; i++) {
@@ -5601,9 +5596,9 @@ i32 Action_CannotBeForcedBack(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 // FUNCTION: LEGOBATMAN 0x004603c0
 i32 Action_CanTurn(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
                    char **args, int argc, int flags, f32 time) {
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *object = packet->pd0->obj;
+  GameObject_s *object = packet->owner->obj;
   if (flags != 0) {
     *(u32 *)((u8 *)object + 0x1414) |= 0x2;
     for (i32 i = 0; i < argc; i++) {
@@ -5618,9 +5613,9 @@ i32 Action_CanTurn(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
 i32 Action_CannotBeSeen(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                         AIPACKET_s *packet, char **args, int argc, int flags,
                         f32 time) {
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *object = packet->pd0->obj;
+  GameObject_s *object = packet->owner->obj;
   if (flags != 0) {
     *(u32 *)((u8 *)object + 0x1410) |= 0x20;
     for (i32 i = 0; i < argc; i++) {
@@ -5635,9 +5630,9 @@ i32 Action_CannotBeSeen(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 i32 Action_OnlyActiveWhenTakenOver(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                                    AIPACKET_s *packet, char **args, int argc,
                                    int flags, f32 time) {
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *object = packet->pd0->obj;
+  GameObject_s *object = packet->owner->obj;
   if (flags != 0) {
     *(u32 *)((u8 *)object + 0x1580) |= 0x10;
     for (i32 i = 0; i < argc; i++) {
@@ -5652,9 +5647,9 @@ i32 Action_OnlyActiveWhenTakenOver(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 i32 Action_CanHelpWithTriggers(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                                AIPACKET_s *packet, char **args, int argc,
                                int flags, f32 time) {
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *object = packet->pd0->obj;
+  GameObject_s *object = packet->owner->obj;
   if (flags != 0) {
     *(u32 *)((u8 *)object + 0x1414) |= 0x100000;
     for (i32 i = 0; i < argc; i++) {
@@ -5669,9 +5664,9 @@ i32 Action_CanHelpWithTriggers(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 i32 Action_CanCollideWithObjects(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                                  AIPACKET_s *packet, char **args, int argc,
                                  int flags, f32 time) {
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *object = packet->pd0->obj;
+  GameObject_s *object = packet->owner->obj;
   if (flags != 0) {
     *(u32 *)((u8 *)object + 0x1414) &= ~0x200000;
     for (i32 i = 0; i < argc; i++) {
@@ -5686,9 +5681,9 @@ i32 Action_CanCollideWithObjects(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 i32 Action_SetShootOpponents(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                              AIPACKET_s *packet, char **args, int argc,
                              int flags, f32 time) {
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *object = packet->pd0->obj;
+  GameObject_s *object = packet->owner->obj;
   if (flags != 0) {
     *(u32 *)((u8 *)object + 0x140c) |= 0x800;
     for (i32 i = 0; i < argc; i++) {
@@ -5726,10 +5721,10 @@ i32 Action_AddToSet(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                     f32 time) {
   GameObject_s *obj;
   i32 i;
-  if (flags == 0 || packet == NULL || packet->pd0 == NULL ||
-      packet->pd0->obj == NULL)
+  if (flags == 0 || packet == NULL || packet->owner == NULL ||
+      packet->owner->obj == NULL)
     return 1;
-  obj = packet->pd0->obj;
+  obj = packet->owner->obj;
   if (obj != NULL) {
     for (i = 0; i < argc; i++) {
       if (NuStrICmp(args[i], "Reset") == 0) {
@@ -5774,8 +5769,8 @@ void StartLaunch(GameObject_s *object);
 i32 Action_LetGoOfBalloon(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                           AIPACKET_s *packet, char **args, int argc, int flags,
                           f32 time) {
-  if (packet != 0 && packet->pd0 != 0)
-    LetGoOfBalloon(packet->pd0->obj);
+  if (packet != 0 && packet->owner != 0)
+    LetGoOfBalloon(packet->owner->obj);
   return 1;
 }
 
@@ -5783,8 +5778,8 @@ i32 Action_LetGoOfBalloon(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 i32 Action_EatVictim(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                      AIPACKET_s *packet, char **args, int argc, int flags,
                      f32 time) {
-  if (packet != 0 && packet->pd0 != 0 && packet->pd0->obj != 0)
-    EatVictim(packet->pd0->obj);
+  if (packet != 0 && packet->owner != 0 && packet->owner->obj != 0)
+    EatVictim(packet->owner->obj);
   return 1;
 }
 
@@ -5792,16 +5787,17 @@ i32 Action_EatVictim(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 i32 Action_ReleaseVictim(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                          AIPACKET_s *packet, char **args, int argc, int flags,
                          f32 time) {
-  if (packet != 0 && packet->pd0 != 0 && packet->pd0->obj != 0)
-    ReleaseEat(packet->pd0->obj);
+  if (packet != 0 && packet->owner != 0 && packet->owner->obj != 0)
+    ReleaseEat(packet->owner->obj);
   return 1;
 }
 
 // FUNCTION: LEGOBATMAN 0x0045c530
 i32 Action_Launch(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
                   char **args, int argc, int flags, f32 time) {
-  if (flags != 0 && packet != 0 && packet->pd0 != 0 && packet->pd0->obj != 0)
-    StartLaunch(packet->pd0->obj);
+  if (flags != 0 && packet != 0 && packet->owner != 0 &&
+      packet->owner->obj != 0)
+    StartLaunch(packet->owner->obj);
   return 1;
 }
 
@@ -5809,8 +5805,8 @@ i32 Action_Launch(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
 i32 Action_UseWeapon(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                      AIPACKET_s *packet, char **args, int argc, int flags,
                      f32 time) {
-  if (packet != 0 && packet->pd0 != 0 && packet->pd0->obj != 0) {
-    GameObject_s *object = packet->pd0->obj;
+  if (packet != 0 && packet->owner != 0 && packet->owner->obj != 0) {
+    GameObject_s *object = packet->owner->obj;
     if (object != 0)
       *(u32 *)((u8 *)object + 0x1410) |= 2;
   }
@@ -5821,8 +5817,8 @@ i32 Action_UseWeapon(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 i32 Action_AIScriptAnimContextReset(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                                     AIPACKET_s *packet, char **args, int argc,
                                     int flags, f32 time) {
-  if (packet != 0 && packet->pd0 != 0 && packet->pd0->obj != 0) {
-    GameObject_s *object = packet->pd0->obj;
+  if (packet != 0 && packet->owner != 0 && packet->owner->obj != 0) {
+    GameObject_s *object = packet->owner->obj;
     if (object != 0)
       object->b9db = 0x73;
   }
@@ -5835,8 +5831,8 @@ extern "C" void SetAnimTimeRandom(void *anim, void *time);
 i32 Action_AnimTimeRandom(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                           AIPACKET_s *packet, char **args, int argc, int flags,
                           f32 time) {
-  if (packet != 0 && packet->pd0 != 0 && packet->pd0->obj != 0) {
-    GameObject_s *object = packet->pd0->obj;
+  if (packet != 0 && packet->owner != 0 && packet->owner->obj != 0) {
+    GameObject_s *object = packet->owner->obj;
     SetAnimTimeRandom(object->p50, (u8 *)object + 8);
   }
   return 1;
@@ -5852,8 +5848,8 @@ extern u32 g_unk0095f728;
 i32 Action_PressTagButton(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                           AIPACKET_s *packet, char **args, int argc, int flags,
                           f32 time) {
-  if (packet != 0 && packet->pd0 != 0 && packet->pd0->obj != 0) {
-    GameObject_s *object = packet->pd0->obj;
+  if (packet != 0 && packet->owner != 0 && packet->owner->obj != 0) {
+    GameObject_s *object = packet->owner->obj;
     if (object != 0)
       *(u32 *)((u8 *)object->p112c + 8) |= g_unk0095f734;
   }
@@ -5864,8 +5860,8 @@ i32 Action_PressTagButton(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 i32 Action_PressActionButton(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                              AIPACKET_s *packet, char **args, int argc,
                              int flags, f32 time) {
-  if (packet != 0 && packet->pd0 != 0 && packet->pd0->obj != 0) {
-    GameObject_s *object = packet->pd0->obj;
+  if (packet != 0 && packet->owner != 0 && packet->owner->obj != 0) {
+    GameObject_s *object = packet->owner->obj;
     if (object != 0) {
       *(u32 *)((u8 *)object->p112c + 8) |= g_unk0095f72c;
       object->flags140c |= 0x4200;
@@ -5878,8 +5874,8 @@ i32 Action_PressActionButton(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 i32 Action_PressJumpButton(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                            AIPACKET_s *packet, char **args, int argc, int flags,
                            f32 time) {
-  if (packet != 0 && packet->pd0 != 0 && packet->pd0->obj != 0) {
-    GameObject_s *object = packet->pd0->obj;
+  if (packet != 0 && packet->owner != 0 && packet->owner->obj != 0) {
+    GameObject_s *object = packet->owner->obj;
     if (object != 0)
       *(u32 *)((u8 *)object->p112c + 8) |= g_unk0095f728;
   }
@@ -5892,7 +5888,7 @@ i32 Action_ClearTakeOverTarget(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                                int flags, f32 time) {
   // 0x13bc: take-over target, linked both ways.
   if (flags != 0) {
-    GameObject_s *object = packet->pd0->obj;
+    GameObject_s *object = packet->owner->obj;
     if (object != 0) {
       GameObject_s *target = *(GameObject_s **)((u8 *)object + 0x13bc);
       if (target != 0) {
@@ -5908,8 +5904,9 @@ i32 Action_ClearTakeOverTarget(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 i32 Action_ResetContextAIAnimation(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                                    AIPACKET_s *packet, char **args, int argc,
                                    int flags, f32 time) {
-  if (flags != 0 && packet != 0 && packet->pd0 != 0 && packet->pd0->obj != 0) {
-    GameObject_s *object = packet->pd0->obj;
+  if (flags != 0 && packet != 0 && packet->owner != 0 &&
+      packet->owner->obj != 0) {
+    GameObject_s *object = packet->owner->obj;
     if (object != 0 && object->b9db == 0x73)
       object->b9db = -1;
   }
@@ -5956,8 +5953,8 @@ i32 Action_GetOutRideObject(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                             AIPACKET_s *packet, char **args, int argc,
                             int flags, f32 time) {
   GameObject_s *object = 0;
-  if (packet != 0 && packet->pd0 != 0 && packet->pd0->obj != 0)
-    object = packet->pd0->obj;
+  if (packet != 0 && packet->owner != 0 && packet->owner->obj != 0)
+    object = packet->owner->obj;
   if (object == 0)
     return 0;
   char context = g_unk00960594;
@@ -6062,9 +6059,9 @@ i32 Action_SetScaleOverride(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   char *value;
   i32 index;
 
-  if (packet == NULL || packet->pd0 == NULL || packet->pd0->obj == NULL)
+  if (packet == NULL || packet->owner == NULL || packet->owner->obj == NULL)
     return 1;
-  object = packet->pd0->obj;
+  object = packet->owner->obj;
   if (first_time) {
     for (index = 0; index < num_params; index++) {
       if (NuStrICmp(params[index], "reset") == 0) {
@@ -6166,7 +6163,7 @@ i32 Action_TriggerBlowUp(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     for (i = 0; i < argc; i++) {
       char *value = NuStrIStr(args[i], "name=");
       if (value != NULL) {
-        GIZMO_s *gizmo = GizmoFindByName(g_unk00960894->gizmoSys2b0c,
+        GIZMO_s *gizmo = GizmoFindByName(WORLD->gizmoSys2b0c,
                                          blowup_gizmotype_id, value + 5);
         if (gizmo != NULL)
           blowup = (GIZMOBLOWUP_s *)gizmo->object;
@@ -6180,7 +6177,7 @@ i32 Action_TriggerBlowUp(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 
 static inline GameObject_s *NamedGameObject(AISYS_s *sys, char *name) {
   if (GetNamedAPIObjectFn != NULL) {
-    Unk_AIPacketObj *named = GetNamedAPIObjectFn(sys, name);
+    APIOBJECT_s *named = GetNamedAPIObjectFn(sys, name);
     if (named != NULL)
       return named->obj;
   }
@@ -6203,19 +6200,19 @@ struct ForcePushFlags {
 i32 Action_ForcePush(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                      AIPACKET_s *packet, char **args, int argc, int flags,
                      f32 time) {
-  if (packet == NULL || packet->pd0 == NULL || packet->pd0->obj == NULL)
+  if (packet == NULL || packet->owner == NULL || packet->owner->obj == NULL)
     return 1;
-  GameObject_s *obj = packet->pd0->obj;
+  GameObject_s *obj = packet->owner->obj;
   if (flags) {
     process->action_data_3 = NULL;
     for (i32 i = 0; i < argc; i++) {
       if (NuStrICmp(args[i], "target=opponent") == 0) {
-        process->action_data_3 = packet->pe4;
+        process->action_data_3 = packet->opponent;
         if (process->action_data_3 == NULL)
           return 1;
       } else if (NuStrICmp(args[i], "target=nearestplayer") == 0) {
         GameObject_s *nearest = NULL;
-        f32 best = g_unk00851344;
+        f32 best = 1e9f;
         i32 j;
         for (j = 0; j < 2; j++) {
           if (Player[j] != NULL && (Player[j]->b1fc & 0x80)) {
@@ -6230,7 +6227,7 @@ i32 Action_ForcePush(AISYS_s *sys, AISCRIPTPROCESS_s *process,
           process->action_data_3 = nearest;
       } else if (NuStrICmp(args[i], "target=nearestparty") == 0) {
         GameObject_s *nearest = NULL;
-        f32 best = g_unk00851344;
+        f32 best = 1e9f;
         i32 j;
         for (j = 0; j < 8; j++) {
           if (Player[j] != NULL) {
@@ -6282,11 +6279,11 @@ i32 Action_ForcePush(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 i32 Action_ZapOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                        AIPACKET_s *packet, char **args, int argc, int flags,
                        f32 time) {
-  if (packet == NULL || packet->pd0 == NULL || packet->pd0->obj == NULL)
+  if (packet == NULL || packet->owner == NULL || packet->owner->obj == NULL)
     return 1;
-  GameObject_s *obj = packet->pd0->obj;
+  GameObject_s *obj = packet->owner->obj;
   if (flags != 0) {
-    process->action_data_3 = packet->pe4;
+    process->action_data_3 = packet->opponent;
     process->action_data_4 = 1.5f;
     for (i32 i = 0; i < argc; i++) {
       char *s;
@@ -6343,10 +6340,10 @@ i32 Action_ZapOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 i32 Action_DeflectPlayersPart(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                               AIPACKET_s *packet, char **args, int argc,
                               int flags, f32 time) {
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
   if (flags != 0) {
-    GameObject_s *obj = packet->pd0->obj;
+    GameObject_s *obj = packet->owner->obj;
     obj->flags1410_lo |= 0x1000;
     if (argc != 0) {
       for (i32 i = 0; i < argc; i++) {
@@ -6362,11 +6359,11 @@ i32 Action_DeflectPlayersPart(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 i32 Action_DontRaycastLOS(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                           AIPACKET_s *packet, char **args, int argc, int flags,
                           f32 time) {
-  if (flags != 0 && g_unk00960894->api_object_sys != 0) {
-    g_unk00960894->api_object_sys->flags210 |= 1;
+  if (flags != 0 && WORLD->api_object_sys != 0) {
+    WORLD->api_object_sys->flags210 |= 1;
     for (i32 i = 0; i < argc; i++) {
       if (NuStrICmp(args[i], "false") == 0)
-        g_unk00960894->api_object_sys->flags210 &= ~1;
+        WORLD->api_object_sys->flags210 &= ~1;
     }
   }
   return 1;
@@ -6379,8 +6376,8 @@ i32 Action_UseTimeBasedUpdate(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                               AIPACKET_s *packet, char **args, int argc,
                               int flags, f32 time) {
   i32 enabled = 0;
-  if (packet != NULL && packet->pd0 != NULL) {
-    GameObject_s *obj = packet->pd0->obj;
+  if (packet != NULL && packet->owner != NULL) {
+    GameObject_s *obj = packet->owner->obj;
     if (flags) {
       i32 i;
       for (i = 0; i < argc; i++) {
@@ -6402,19 +6399,21 @@ i32 Action_WalkBackwards(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   if (packet == NULL)
     return 1;
   if (flags != 0) {
-    packet->movement_param = 1.0f;
+    packet->movement_instruction_parameter = 1.0f;
     for (i32 i = 0; i < argc; i++) {
       if (AIActionParseSpeedFn == 0 ||
           AIActionParseSpeedFn(args[i], &packet->goal_speed_mode) == 0)
-        packet->movement_param = AIParamToFloatEx(packet, process, args[i]);
+        packet->movement_instruction_parameter =
+            AIParamToFloatEx(packet, process, args[i]);
     }
   }
-  if (packet->pe4 != NULL && packet->pe4->ai != NULL) {
-    GameObject_s *owner = packet->pd0->obj;
-#define OPPONENT ((u8 *)packet->pe4->ai) // the opponent's AIPACKET_s
-    AIMoveInstruction(
-        packet, (nuvec_s *)(OPPONENT + 0x174), *(f32 *)(OPPONENT + 0x120),
-        (AIPATHINFO *)(OPPONENT + 0x158), 2, packet->movement_param);
+  if (packet->opponent != NULL && packet->opponent->ai != NULL) {
+    GameObject_s *owner = packet->owner->obj;
+#define OPPONENT ((u8 *)packet->opponent->ai) // the opponent's AIPACKET_s
+    AIMoveInstruction(packet, (nuvec_s *)(OPPONENT + 0x174),
+                      *(f32 *)(OPPONENT + 0x120),
+                      (AIPATHINFO *)(OPPONENT + 0x158), 2,
+                      packet->movement_instruction_parameter);
 #undef OPPONENT
     *(u32 *)((u8 *)owner + 0x1410) |= 0x80000;
     owner->goal_speed_mode = 1; // WALK
@@ -6463,7 +6462,7 @@ i32 Action_AddScriptProcessor(AISYS_s *system, AISCRIPTPROCESS_s *processor,
     for (index = 0; index < count; ++index) {
       if ((value = NuStrIStr(params[index], "script=")) != NULL) {
         value += 7;
-        if (AIScriptFind(g_unk00960894->aiSys2bf8, value, 0, 1, 1) != NULL) {
+        if (AIScriptFind(WORLD->aiSys2bf8, value, 0, 1, 1) != NULL) {
           script_name = value;
         }
       } else if ((value = NuStrIStr(params[index], "name=")) != NULL) {
@@ -6480,7 +6479,7 @@ i32 Action_AddScriptProcessor(AISYS_s *system, AISCRIPTPROCESS_s *processor,
           set = 0;
         }
       } else if ((value = NuStrIStr(params[index], "spline=")) != NULL) {
-        spline = NuSplineFind(g_unk00960894->scn140, value + 7);
+        spline = NuSplineFind(WORLD->scn140, value + 7);
       } else if ((value = NuStrIStr(params[index], "param")) != NULL) {
         if (override_count < 4) {
           NuStrNCpy(override_names[override_count], value + 6,
@@ -6495,10 +6494,10 @@ i32 Action_AddScriptProcessor(AISYS_s *system, AISCRIPTPROCESS_s *processor,
         }
       }
     }
-    if (script_name != NULL && g_unk00960894->processor_count < 32) {
-      created = &((LEVELSCRIPTPROCESS_s *)
-                      g_unk00960894->processors)[g_unk00960894->processor_count]
-                     .processor;
+    if (script_name != NULL && WORLD->processor_count < 32) {
+      created =
+          &((LEVELSCRIPTPROCESS_s *)WORLD->processors)[WORLD->processor_count]
+               .processor;
       AIScriptProcessorInit(system, NULL, created, NULL, script_name, NULL, 0,
                             NULL, NULL);
       created->locator_set = locator_set;
@@ -6507,14 +6506,14 @@ i32 Action_AddScriptProcessor(AISYS_s *system, AISCRIPTPROCESS_s *processor,
       created->creature_set = (u8)set;
       created->unknown_ac = (NUGSPLINE *)spline;
       if (name != NULL) {
-        NuStrCpy(((LEVELSCRIPTPROCESS_s *)
-                      g_unk00960894->processors)[g_unk00960894->processor_count]
-                     .name,
-                 name);
+        NuStrCpy(
+            ((LEVELSCRIPTPROCESS_s *)WORLD->processors)[WORLD->processor_count]
+                .name,
+            name);
       }
       LevelScriptReStoreProgress(
-          g_unk00960894, &((LEVELSCRIPTPROCESS_s *)g_unk00960894
-                               ->processors)[g_unk00960894->processor_count]);
+          WORLD,
+          &((LEVELSCRIPTPROCESS_s *)WORLD->processors)[WORLD->processor_count]);
       if (override_count != 0 && created->script != NULL) {
         for (index = 0; index < override_count; ++index) {
           for (slot = 0; slot < 4; ++slot) {
@@ -6526,9 +6525,8 @@ i32 Action_AddScriptProcessor(AISYS_s *system, AISCRIPTPROCESS_s *processor,
           }
         }
       }
-      ++g_unk00960894->processor_count;
-      GizmoSysAddGizmos(g_unk00960894->gizmoSys2b0c,
-                        (GIZFLOW_s *)g_unk00960894->p2b10, g_unk00960894);
+      ++WORLD->processor_count;
+      GizmoSysAddGizmos(WORLD->gizmoSys2b0c, (GIZFLOW_s *)WORLD->p2b10, WORLD);
     }
   }
   return 1;
@@ -6542,16 +6540,16 @@ i32 Action_SetUseOneAtOnce(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   i32 enabled = 1;
   if (flags != 0) {
     if (packet != NULL)
-      obj = packet->pd0->obj;
+      obj = packet->owner->obj;
     if (argc != 0) {
       for (i32 i = 0; i < argc; i++) {
         char *value = NuStrIStr(args[i], "character");
         if (value != NULL) {
           value += 10;
           if (NuStrICmp(value, "myself") == 0 && packet != NULL)
-            obj = packet->pd0->obj;
+            obj = packet->owner->obj;
           else
-            obj = GetNamedGameObjectInl(g_unk00960894->aiSys2bf8, value);
+            obj = GetNamedGameObjectInl(WORLD->aiSys2bf8, value);
         } else if (NuStrICmp(args[i], "FALSE") == 0) {
           enabled = 0;
         }
@@ -6570,8 +6568,8 @@ i32 Action_CircleLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   u8 *locator;
   i32 index;
   char *value;
-  if (packet == NULL || packet->pd0 == NULL || packet->pd0->obj == NULL ||
-      packet->path_set == NULL || packet->path_node == NULL) {
+  if (packet == NULL || packet->owner == NULL || packet->owner->obj == NULL ||
+      packet->path_info.path == NULL || packet->path_info.connection == NULL) {
     return 1;
   }
   if (flags != 0) {
@@ -6590,7 +6588,8 @@ i32 Action_CircleLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
           process->action_data_3 = AIPathFindLocator(sys, value);
         } else if ((value = NuStrIStr(args[index], "goalrange")) != NULL) {
           value += NuStrLen("goalrange") + 1;
-          packet->movement_param = AIParamToFloatEx(packet, process, value);
+          packet->movement_instruction_parameter =
+              AIParamToFloatEx(packet, process, value);
         } else if (NuStrICmp(args[index], "reverse") == 0) {
           packet->circle_clockwise = !packet->circle_clockwise;
         } else if (NuStrICmp(args[index], "anticlockwise") == 0) {
@@ -6598,7 +6597,7 @@ i32 Action_CircleLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         } else if (NuStrICmp(args[index], "clockwise") == 0) {
           packet->circle_clockwise = 1;
         } else {
-          packet->movement_param =
+          packet->movement_instruction_parameter =
               AIParamToFloatEx(packet, process, args[index]);
         }
       }
@@ -6608,8 +6607,10 @@ i32 Action_CircleLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   if (locator == NULL) {
     return 1;
   }
-  AIMoveInstruction(packet, (nuvec_s *)(locator + 0x10), packet->movement_param,
-                    (AIPATHINFO *)(locator + 0x20), 3, packet->movement_param);
+  AIMoveInstruction(packet, (nuvec_s *)(locator + 0x10),
+                    packet->movement_instruction_parameter,
+                    (AIPATHINFO *)(locator + 0x20), 3,
+                    packet->movement_instruction_parameter);
   return 0;
 }
 
@@ -6632,9 +6633,9 @@ i32 Action_PlayerItemIgnoreLOS(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                                AIPACKET_s *packet, char **args, int argc,
                                int flags, f32 time) {
   i32 on = 1;
-  if (packet == 0 || packet->pd0 == 0)
+  if (packet == 0 || packet->owner == 0)
     return on;
-  GameObject_s *obj = packet->pd0->obj;
+  GameObject_s *obj = packet->owner->obj;
   if (flags != 0) {
     for (i32 i = 0; i < argc; i++) {
       if (NuStrIStr(args[i], "FALSE") != 0)
@@ -6649,9 +6650,9 @@ i32 Action_PlayerItemIgnoreLOS(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 i32 Action_CanShootOffScreen(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                              AIPACKET_s *packet, char **args, int argc,
                              int flags, f32 time) {
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *obj = packet->pd0->obj;
+  GameObject_s *obj = packet->owner->obj;
   if (flags != 0) {
     obj->flags1580 |= 4;
     for (i32 i = 0; i < argc; i++) {
@@ -6679,7 +6680,7 @@ i32 Action_SetLoopingSfx(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         name = s + 5;
     }
   }
-  GameObject_s *obj = packet->pd0->obj;
+  GameObject_s *obj = packet->owner->obj;
   if (obj != 0) {
     if (name != 0)
       sfx = GetSfxId(name);
@@ -6719,8 +6720,8 @@ i32 Action_RegisterTakeOverObject(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   GameObject_s *obj = 0;
   if (flags == 0)
     return 1;
-  if (packet != 0 && packet->pd0 != 0 && packet->pd0->obj != 0)
-    obj = packet->pd0->obj;
+  if (packet != 0 && packet->owner != 0 && packet->owner->obj != 0)
+    obj = packet->owner->obj;
   for (i32 i = 0; i < argc; i++) {
     char *s = NuStrIStr(args[i], "character=");
     if (s != 0)
@@ -6738,13 +6739,13 @@ i32 PlayerItems_DropCurrentItem(GameObject_s *obj, i32 can_pickup_again,
 i32 Action_DropCurrentItem(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                            AIPACKET_s *packet, char **args, int argc, int flags,
                            f32 time) {
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
   nuvec_s vel;
   vel.x = vel.y = vel.z = 0.0f;
   i32 can_pickup_again = 0;
   if (flags != 0) {
-    GameObject_s *obj = packet->pd0->obj;
+    GameObject_s *obj = packet->owner->obj;
     for (i32 i = 0; i < argc; i++) {
       if (NuStrICmp(args[i], "can_pickup_again") == 0)
         can_pickup_again = 1;
@@ -6763,30 +6764,30 @@ extern f32 g_unk009ca98c;
 f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
                i32 terrain_mask);
 void AISysGetPathPos2(AISYS_s *sys, nuvec_s *pos, AIPATHINFO *info,
-                      nuvec_s *out, struct AIPATHSET_s *path, i32 a);
+                      nuvec_s *out, AIPATH_s *path, i32 a);
 
 // FUNCTION: LEGOBATMAN 0x0046b400
 i32 Action_PickUpItem(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                       AIPACKET_s *packet, char **args, int argc, int flags,
                       f32 time) {
   f32 maxrange = 0.0f;
-  f32 best = g_unk00851344;
+  f32 best = 1e9f;
   i32 release_blowup = 0;
   i32 instant = 0;
   i32 nearest = 0;
   GIZMOBLOWUP_s *cands[4];
   nuvec_s d;
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *obj = packet->pd0->obj;
+  GameObject_s *obj = packet->owner->obj;
   if (flags != 0) {
     i32 ncand = 0;
     for (i32 i = 0; i < argc; i++) {
       char *s = NuStrIStr(args[i], "item=");
       if (s != 0) {
         if (ncand < 4) {
-          GIZMO_s *gizmo = GizmoFindByName(g_unk00960894->gizmoSys2b0c,
-                                           blowup_gizmotype_id, s + 5);
+          GIZMO_s *gizmo =
+              GizmoFindByName(WORLD->gizmoSys2b0c, blowup_gizmotype_id, s + 5);
           if (gizmo != 0) {
             GIZMOBLOWUP_s *b = (GIZMOBLOWUP_s *)gizmo->object;
             if ((b->sa8 & 4) && !(b->flags & 1) && (b->flags & 0x4000) &&
@@ -6796,8 +6797,8 @@ i32 Action_PickUpItem(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         }
       } else if ((s = NuStrIStr(args[i], "itemforce=")) != 0) {
         if (ncand < 4) {
-          GIZMO_s *gizmo = GizmoFindByName(g_unk00960894->gizmoSys2b0c,
-                                           blowup_gizmotype_id, s + 10);
+          GIZMO_s *gizmo =
+              GizmoFindByName(WORLD->gizmoSys2b0c, blowup_gizmotype_id, s + 10);
           if (gizmo != 0) {
             GIZMOBLOWUP_s *b = (GIZMOBLOWUP_s *)gizmo->object;
             b->sa8 |= 4;
@@ -6815,7 +6816,8 @@ i32 Action_PickUpItem(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       } else if ((s = NuStrIStr(args[i], "maxrange=")) != 0) {
         maxrange = AIParamToFloatEx(packet, process, s + 9);
       } else {
-        packet->movement_param = AIParamToFloatEx(packet, process, args[i]);
+        packet->movement_instruction_parameter =
+            AIParamToFloatEx(packet, process, args[i]);
       }
     }
     GIZMOBLOWUP_s *blowup = 0;
@@ -6825,14 +6827,13 @@ i32 Action_PickUpItem(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       for (i32 i = 0; i < WorldInfo_CurrentlyActive()->gizmo_blowup_count;
            i++) {
         GIZMOBLOWUP_s *b =
-            (GIZMOBLOWUP_s *)((u8 *)g_unk00960894->gizmo_blowups + i * 0x12c);
+            (GIZMOBLOWUP_s *)((u8 *)WORLD->gizmo_blowups + i * 0x12c);
         if ((b->flags & 0x800000) && b->type->b106 != -1) {
           f32 dist = NuVecXZDistSqr(&b->mid_position,
                                     (nuvec_s *)((u8 *)obj + 0x80), &d);
           if (dist < best) {
             best = dist;
-            blowup = (GIZMOBLOWUP_s *)((u8 *)g_unk00960894->gizmo_blowups +
-                                       i * 0x12c);
+            blowup = (GIZMOBLOWUP_s *)((u8 *)WORLD->gizmo_blowups + i * 0x12c);
           }
         }
       }
@@ -6851,8 +6852,8 @@ i32 Action_PickUpItem(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       if (h != 2000000.0 && process->action_pos.y < h)
         process->action_pos.y = h;
       AISysGetPathPos2(sys, &process->action_pos, &process->path_info,
-                       &process->action_pos, packet->path_set, 0xff);
-      packet->movement_param += blowup->fb4;
+                       &process->action_pos, packet->path_info.path, 0xff);
+      packet->movement_instruction_parameter += blowup->fb4;
     }
   }
   GIZMOBLOWUP_s *use = (GIZMOBLOWUP_s *)process->action_data_3;
@@ -6860,8 +6861,8 @@ i32 Action_PickUpItem(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       (use->flags & 0x800000) && !(use->flags & 0x20000000)) {
     AIMoveInstruction(packet, &process->action_pos, 0.0f, &process->path_info,
                       1, 0.0f);
-    f32 dist = NuVecXZDistSqr(&packet->pos14c, &process->action_pos, 0);
-    f32 r = packet->movement_param + ai_moveradius;
+    f32 dist = NuVecXZDistSqr(&packet->terrain_origin, &process->action_pos, 0);
+    f32 r = packet->movement_instruction_parameter + ai_moveradius;
     if (dist < r * r) {
       SuperCarry_Start(obj, use, 0);
       if (release_blowup != 0) {
@@ -6900,9 +6901,9 @@ i32 Action_UseLedge(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   AILOCATOR_s *locator = 0;
   u8 *ledge;
   i32 out;
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *obj = packet->pd0->obj;
+  GameObject_s *obj = packet->owner->obj;
   if (flags != 0) {
     process->action_data_4 = 1.25f;
     ledge = 0;
@@ -6915,8 +6916,8 @@ i32 Action_UseLedge(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       }
       char *s = NuStrIStr(args[i], "name=");
       if (s != 0) {
-        GIZMO_s *gizmo = GizmoFindByName(g_unk00960894->gizmoSys2b0c,
-                                         ledge_gizmotype_id, s + 5);
+        GIZMO_s *gizmo =
+            GizmoFindByName(WORLD->gizmoSys2b0c, ledge_gizmotype_id, s + 5);
         if (gizmo != 0 && gizmo->object != 0) {
           ledge = (u8 *)(process->action_data_3 = gizmo->object);
         }
@@ -6933,8 +6934,8 @@ i32 Action_UseLedge(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     if (ledge != 0) {
       if (snapto != 0) {
         pos = *(nuvec_s *)(ledge + 8);
-        i32 hit = Ledge_AttachPoint(obj, g_unk00960894, (f32 *)&pos, 0, 0, &out,
-                                    0, 0, (i32)ledge);
+        i32 hit = Ledge_AttachPoint(obj, WORLD, (f32 *)&pos, 0, 0, &out, 0, 0,
+                                    (i32)ledge);
         if (hit != 0)
           Ledge_AttachTo(obj, hit, (f32 *)&pos, out);
         GameObjectSetCanUse(obj, (void *)hit, 6, 0, 1.0f);
@@ -6949,7 +6950,7 @@ i32 Action_UseLedge(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         if (h != 2000000.0 && process->action_pos.y > h)
           process->action_pos.y = h;
         AISysGetPathPos2(sys, &process->action_pos, &process->path_info,
-                         &process->action_pos, packet->path_set, 0xff);
+                         &process->action_pos, packet->path_info.path, 0xff);
       }
     }
   }
@@ -6967,8 +6968,8 @@ i32 Action_UseLedge(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   } else if (process->action_data_1 != 0) {
     if (*((u8 *)obj + 0x9db) != 0x1f || *((u8 *)obj + 0x9d9) != 1) {
       pos = *(nuvec_s *)((u8 *)obj + 0x80);
-      i32 hit = Ledge_AttachPoint(obj, g_unk00960894, (f32 *)&pos, 0, 0, &out,
-                                  0, 0, (i32)use);
+      i32 hit = Ledge_AttachPoint(obj, WORLD, (f32 *)&pos, 0, 0, &out, 0, 0,
+                                  (i32)use);
       if (hit != 0)
         Ledge_AttachTo(obj, hit, (f32 *)&pos, out);
       GameObjectSetCanUse(obj, (void *)hit, 6, 0, 1.0f);
@@ -6980,7 +6981,7 @@ i32 Action_UseLedge(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   } else {
     AIMoveInstruction(packet, &process->action_pos, 0.0f, &process->path_info,
                       1, 0.0f);
-    f32 dist = NuVecXZDistSqr(&packet->pos14c, &process->action_pos, 0);
+    f32 dist = NuVecXZDistSqr(&packet->terrain_origin, &process->action_pos, 0);
     if (dist < ai_moveradius) {
       pos = *(nuvec_s *)(use + 8);
       pos.y =
@@ -7011,8 +7012,8 @@ i32 Action_ReleaseLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                           f32 time) {
   GameObject_s *obj = 0;
   if (flags != 0) {
-    if (packet != 0 && packet->pd0 != 0 && packet->pd0->obj != 0)
-      obj = packet->pd0->obj;
+    if (packet != 0 && packet->owner != 0 && packet->owner->obj != 0)
+      obj = packet->owner->obj;
     for (i32 i = 0; i < argc; i++) {
       char *s = NuStrIStr(args[i], "character=");
       if (s != 0)
@@ -7054,9 +7055,9 @@ i32 Action_SetDontDrawNumFrames(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                                 AIPACKET_s *packet, char **args, int argc,
                                 int flags, f32 time) {
   i32 frames = 1;
-  if (packet == 0 || packet->pd0 == 0)
+  if (packet == 0 || packet->owner == 0)
     return 1;
-  GameObject_s *obj = packet->pd0->obj;
+  GameObject_s *obj = packet->owner->obj;
   for (i32 i = 0; i < argc; i++) {
     char *s = NuStrIStr(args[i], "num_frames");
     if (s != 0) {
@@ -7076,8 +7077,8 @@ i32 Action_ResetContext(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                         f32 time) {
   GameObject_s *obj = 0;
   if (flags != 0) {
-    if (packet != 0 && packet->pd0 != 0)
-      obj = packet->pd0->obj;
+    if (packet != 0 && packet->owner != 0)
+      obj = packet->owner->obj;
     if (argc != 0) {
       for (i32 i = 0; i < argc; i++) {
         char *s = NuStrIStr(args[i], "character=");
@@ -7108,7 +7109,7 @@ i32 Action_TurnOnPickup(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       char *s = NuStrIStr(args[i], "name=");
       if (s != 0) {
         s += NuStrLen("name=");
-        pickup = GizmoPickup_FindByName(g_unk00960894, s);
+        pickup = GizmoPickup_FindByName(WORLD, s);
       } else if (NuStrICmp(args[i], "OFF") == 0) {
         on = 0;
       }
@@ -7125,9 +7126,10 @@ i32 Action_SetCanBeMindControlled(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                                   int flags, f32 time) {
   i32 on = 1;
   if (flags != 0) {
-    GameObject_s *obj = packet != 0 && packet->pd0 != 0 && packet->pd0->obj != 0
-                            ? packet->pd0->obj
-                            : 0;
+    GameObject_s *obj =
+        packet != 0 && packet->owner != 0 && packet->owner->obj != 0
+            ? packet->owner->obj
+            : 0;
     if (obj == 0)
       return 1;
     for (i32 i = 0; i < argc; i++) {
@@ -7145,9 +7147,9 @@ i32 Action_SetCanBeMindControlled(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 i32 Action_Respawnable(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                        AIPACKET_s *packet, char **args, int argc, int flags,
                        f32 time) {
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *obj = packet->pd0->obj;
+  GameObject_s *obj = packet->owner->obj;
   if (flags != 0) {
     obj->respawnable = 1;
     obj->respawn_at_origin = 0;
@@ -7172,8 +7174,8 @@ i32 Action_SnapToOrigin(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   AICREATURE_s *creature;
   if (flags == 0)
     return 1;
-  if (packet != NULL && packet->pd0 != NULL && packet->pd0->obj != NULL)
-    obj = packet->pd0->obj;
+  if (packet != NULL && packet->owner != NULL && packet->owner->obj != NULL)
+    obj = packet->owner->obj;
   for (i32 i = 0; i < argc; i++) {
     char *value = NuStrIStr(args[i], "character");
     if (value != NULL)
@@ -7184,17 +7186,17 @@ i32 Action_SnapToOrigin(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   if (obj == NULL || (obj->flags1f8 & 0x400) == 0 || obj->b3c8 == 0xff)
     return 1;
   creature = &(*(AICREATURE_s **)((u8 *)sys + 0x224))[obj->b3c8];
-  obj->position = creature->pos;
-  obj->u246 = creature->y_rot;
-  obj->yaw58 = creature->y_rot;
-  obj->facing_angle = creature->y_rot;
+  obj->position = creature->position;
+  obj->u246 = creature->y_rotation;
+  obj->yaw58 = creature->y_rotation;
+  obj->facing_angle = creature->y_rotation;
   obj->path_flags3f6 &= ~1;
   obj->v80 = obj->position;
   obj->v98 = obj->position;
   plr_lastpos = obj->v80;
   obj->v8c = obj->v80;
-  ((Unk_AIPacketObj *)obj)->respawn_pos = obj->position;
-  ((Unk_AIPacketObj *)obj)->last_safe_pos = obj->position;
+  ((APIOBJECT_s *)obj)->respawn_position = obj->position;
+  ((APIOBJECT_s *)obj)->last_safe_position = obj->position;
   obj->saved_position = obj->position;
   obj->velocity = v000;
   InitSurfaceInfo(obj);
@@ -7208,11 +7210,11 @@ i32 Action_GrabVictim(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                       AIPACKET_s *packet, char **args, int argc, int flags,
                       f32 time) {
   GameObject_s *victim = 0;
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *obj = packet->pd0->obj;
+  GameObject_s *obj = packet->owner->obj;
   if (flags != 0) {
-    Unk_AIPacketObj *opponent = *(Unk_AIPacketObj **)(obj->process290 + 0xe4);
+    APIOBJECT_s *opponent = *(APIOBJECT_s **)(obj->process290 + 0xe4);
     if (opponent != 0)
       victim = opponent->obj;
     for (i32 i = 0; i < argc; i++) {
@@ -7264,8 +7266,8 @@ i32 Action_StopObstacleLooping(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     for (i32 i = 0; i < argc; i++) {
       char *s = NuStrIStr(args[i], "name=");
       if (s != 0) {
-        GIZMO_s *gizmo = GizmoFindByName(g_unk00960894->gizmoSys2b0c,
-                                         obstacle_gizmotype_id, s + 5);
+        GIZMO_s *gizmo =
+            GizmoFindByName(WORLD->gizmoSys2b0c, obstacle_gizmotype_id, s + 5);
         if (gizmo != 0)
           obstacle = (GIZOBSTACLE_s *)gizmo->object;
       } else if (NuStrICmp(args[i], "FALSE") == 0) {
@@ -7294,7 +7296,7 @@ struct CameraCutMtx_s {
   u8 pad0[0x30];
   nuvec_s translation; // 0x30
 };
-numtx_s *NuCameraGetAxes2(void);
+numtx_s *NuCameraGetMtx(void);
 void Door_SetCamState(nuvec_s *camera, nuvec_s *target, i32 zero, f32 start,
                       f32 end, f32 blend_in, f32 blend_out, i32 follow,
                       i32 zero2, i32 borders);
@@ -7385,8 +7387,8 @@ i32 Action_CameraCut(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       } else if ((value = NuStrIStr(params[index], "tgt_blowup=")) != NULL) {
         target_blowup = value + 11;
       } else if ((value = NuStrIStr(params[index], "tgt_pickup=")) != NULL) {
-        CameraCutPickup_s *pickup = (CameraCutPickup_s *)GizmoPickup_FindByName(
-            (WORLDINFO_s *)g_unk00960894, value + 11);
+        CameraCutPickup_s *pickup =
+            (CameraCutPickup_s *)GizmoPickup_FindByName(WORLD, value + 11);
         if (pickup != NULL) {
           target_position = pickup->position;
         }
@@ -7436,11 +7438,11 @@ i32 Action_CameraCut(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       }
       target = (nuvec_s *)((u8 *)locator + 0x10);
     } else if (target_character != NULL) {
-      if (packet != NULL && packet->pd0 != NULL &&
+      if (packet != NULL && packet->owner != NULL &&
           NuStrICmp(target_character, "myself") == 0) {
-        object = packet->pd0->obj;
+        object = packet->owner->obj;
       } else if (GetNamedAPIObjectFn != NULL) {
-        Unk_AIPacketObj *named = GetNamedAPIObjectFn(sys, target_character);
+        APIOBJECT_s *named = GetNamedAPIObjectFn(sys, target_character);
         if (named != NULL) {
           object = named->obj;
         }
@@ -7450,15 +7452,14 @@ i32 Action_CameraCut(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       }
       target = &object->v80;
     } else if (target_object != NULL) {
-      if (NuSpecialFind(*(nugscn_s **)((u8 *)g_unk00960894 + 0x140), &special,
+      if (NuSpecialFind(*(nugscn_s **)((u8 *)WORLD + 0x140), &special,
                         target_object, 1) == 0) {
         return 1;
       }
       target = NuSpecialGetDrawPos(&special);
     } else if (target_blowup != NULL) {
-      GIZMO_s *gizmo =
-          GizmoFindByName(*(GIZMOSYS_s **)((u8 *)g_unk00960894 + 0x2b0c),
-                          blowup_gizmotype_id, target_blowup);
+      GIZMO_s *gizmo = GizmoFindByName(*(GIZMOSYS_s **)((u8 *)WORLD + 0x2b0c),
+                                       blowup_gizmotype_id, target_blowup);
       if (gizmo == NULL) {
         return 1;
       }
@@ -7474,7 +7475,7 @@ i32 Action_CameraCut(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     if (target != NULL) {
 
       if (use_current_camera != 0) {
-        matrix = (CameraCutMtx_s *)NuCameraGetAxes2();
+        matrix = (CameraCutMtx_s *)NuCameraGetMtx();
         if (matrix != NULL) {
           camera_position = matrix->translation;
           NuVecAdd(&camera_position, &camera_position, &camera_delta);
@@ -7603,7 +7604,7 @@ i32 Action_DynamicCameraCut(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                  NULL) {
         flags |= 0x2000;
         value += NuStrLen("attach_to_spline=");
-        spline = NuSplineFind(g_unk00960894->scn140, value);
+        spline = NuSplineFind(WORLD->scn140, value);
       } else if ((value = NuStrIStr(params[index], "spline_dist_offset=")) !=
                  NULL) {
         flags |= 0x4000;
@@ -7730,9 +7731,9 @@ i32 Action_DynamicCameraCut(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         target = (nuvec_s *)((u8 *)locator + 0x10);
       }
     } else if (target_character != NULL) {
-      if (packet != NULL && packet->pd0 != NULL &&
+      if (packet != NULL && packet->owner != NULL &&
           NuStrICmp(target_character, "myself") == 0) {
-        object = packet->pd0->obj;
+        object = packet->owner->obj;
       } else {
         object = GetNamedGameObjectInl(sys, target_character);
       }
@@ -7740,13 +7741,12 @@ i32 Action_DynamicCameraCut(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         target = &object->v80;
       }
     } else if (target_object != NULL) {
-      if (NuSpecialFind(g_unk00960894->scn140, &special, target_object, 1) !=
-          0) {
+      if (NuSpecialFind(WORLD->scn140, &special, target_object, 1) != 0) {
         target = NuSpecialGetDrawPos(&special);
       }
     } else if (target_blowup != NULL) {
-      GIZMO_s *gizmo = GizmoFindByName(g_unk00960894->gizmoSys2b0c,
-                                       blowup_gizmotype_id, target_blowup);
+      GIZMO_s *gizmo = GizmoFindByName(WORLD->gizmoSys2b0c, blowup_gizmotype_id,
+                                       target_blowup);
       if (gizmo != NULL) {
         target = (nuvec_s *)((u8 *)gizmo->object + 0x58);
       }
@@ -7760,7 +7760,7 @@ i32 Action_DynamicCameraCut(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     }
 
     if (use_current_position != 0) {
-      matrix = (CameraCutMtx_s *)NuCameraGetAxes2();
+      matrix = (CameraCutMtx_s *)NuCameraGetMtx();
       if (matrix != NULL) {
         camera_position = matrix->translation;
         have_camera_position = 1;
@@ -7941,7 +7941,7 @@ i32 Action_BlowupSuperCarryItem(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       char *s = NuStrIStr(args[i], "blowup_name=");
       if (s != 0) {
         s += NuStrLen("blowup_name=");
-        blowup = GizmoBlowUp_FindByName(g_unk00960894, s);
+        blowup = GizmoBlowUp_FindByName(WORLD, s);
       } else if (NuStrIStr(args[i], "debris") != 0) {
         blowup_flags |= 1;
       } else if (NuStrIStr(args[i], "parts") != 0) {
@@ -7966,16 +7966,16 @@ i32 Unk00471d90(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
   f32 best;
   nuvec_s d;
   i32 i = 0;
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
   if (flags != 0) {
-    GameObject_s *obj = packet->pd0->obj;
+    GameObject_s *obj = packet->owner->obj;
     if (argc != 0 && argc > 0) {
       do {
         char *s = NuStrIStr(args[i], "blowup_name=");
         if (s != 0) {
           s += NuStrLen("blowup_name=");
-          blowup = GizmoBlowUp_FindByName(g_unk00960894, s);
+          blowup = GizmoBlowUp_FindByName(WORLD, s);
         } else {
           if (NuStrIStr(args[i], "debris") == 0 &&
               NuStrIStr(args[i], "parts") == 0) {
@@ -7987,7 +7987,7 @@ i32 Unk00471d90(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
               }
             } else if (NuStrIStr(args[i], "nearest_player") != 0) {
               GameObject_s *nearest = 0;
-              best = g_unk00851344;
+              best = 1e9f;
               GameObject_s **pp = &Player[0];
               do {
                 GameObject_s *player = *pp;
@@ -8052,8 +8052,8 @@ i32 Action_RestockTorpedos(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                            f32 time) {
   GameObject_s *obj = 0;
   i32 count = 0;
-  if (packet && packet->pd0 && packet->pd0->obj)
-    obj = packet->pd0->obj;
+  if (packet && packet->owner && packet->owner->obj)
+    obj = packet->owner->obj;
   if (flags) {
     count = (i32)AIParamToFloat(process, args[0]);
     if (count < 0)
@@ -8077,11 +8077,11 @@ i32 Action_RestockTorpedos(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 i32 Action_SetAIOverrideControl(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                                 AIPACKET_s *packet, char **args, int argc,
                                 int flags, f32 time) {
-  Unk_AIPacketObj *object = NULL;
+  APIOBJECT_s *object = NULL;
   i32 enabled = 1;
   if (flags != 0) {
-    if (packet != NULL && packet->pd0 != NULL)
-      object = packet->pd0;
+    if (packet != NULL && packet->owner != NULL)
+      object = packet->owner;
     for (i32 i = 0; i < argc; i++) {
       char *value = NuStrIStr(args[i], "character");
       if (value != NULL) {
@@ -8093,7 +8093,7 @@ i32 Action_SetAIOverrideControl(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     }
     process->action_data_3 = object;
   }
-  object = (Unk_AIPacketObj *)process->action_data_3;
+  object = (APIOBJECT_s *)process->action_data_3;
   if (object != NULL) {
     if (enabled) {
       GameObject_s *obj = object->obj;
@@ -8129,10 +8129,10 @@ i32 Action_SetLastSafePathPos(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                               AIPACKET_s *packet, char **args, int argc,
                               int flags, f32 time) {
   u8 *locator = NULL;
-  Unk_AIPacketObj *object = NULL;
+  APIOBJECT_s *object = NULL;
   if (flags != 0) {
-    if (packet != NULL && packet->pd0 != NULL)
-      object = packet->pd0;
+    if (packet != NULL && packet->owner != NULL)
+      object = packet->owner;
     for (i32 i = 0; i < argc; i++) {
       char *value = NuStrIStr(args[i], "character");
       if (value != NULL) {
@@ -8147,16 +8147,16 @@ i32 Action_SetLastSafePathPos(AISYS_s *sys, AISCRIPTPROCESS_s *process,
           i32 n = (i32)AIParamToFloat(process, value + 7) - 1;
           if ((u32)n > 1 || Player[n] == NULL)
             return 0;
-          object = (Unk_AIPacketObj *)Player[n];
+          object = (APIOBJECT_s *)Player[n];
         }
       }
     }
     if (locator != NULL) {
-      object->respawn_pos = *(nuvec_s *)(locator + 0x10);
-      object->last_safe_pos = *(nuvec_s *)(locator + 0x10);
+      object->respawn_position = *(nuvec_s *)(locator + 0x10);
+      object->last_safe_position = *(nuvec_s *)(locator + 0x10);
     } else if (object != NULL) {
-      object->respawn_pos = object->pos5c;
-      object->last_safe_pos = object->pos5c;
+      object->respawn_position = object->position;
+      object->last_safe_position = object->position;
     }
   }
   return 1;
@@ -8169,8 +8169,8 @@ i32 Action_DontSetStoppedFlag(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   GameObject_s *obj = 0;
   i32 on = 1;
   if (flags != 0) {
-    if (packet != 0 && packet->pd0 != 0 && packet->pd0->obj != 0)
-      obj = packet->pd0->obj;
+    if (packet != 0 && packet->owner != 0 && packet->owner->obj != 0)
+      obj = packet->owner->obj;
     for (i32 i = 0; i < argc; i++) {
       char *s = NuStrIStr(args[i], "character");
       if (s != 0)
@@ -8201,10 +8201,10 @@ i32 Action_AttachToDynamicGrapple(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                                   AIPACKET_s *packet, char **args, int argc,
                                   int flags, f32 time) {
   WORLDINFO_s *world = WorldInfo_CurrentlyActive();
-  if (packet == NULL || packet->pd0 == NULL || packet->pd0->obj == NULL ||
+  if (packet == NULL || packet->owner == NULL || packet->owner->obj == NULL ||
       sys == NULL || *(i32 *)((u8 *)sys + 0x1698) == 0)
     return 1;
-  GameObject_s *obj = packet->pd0->obj;
+  GameObject_s *obj = packet->owner->obj;
   if (flags != 0) {
     for (i32 i = 0; i < argc; i++) {
       if (AIActionParseSpeedFn != NULL &&
@@ -8228,8 +8228,8 @@ i32 Action_AttachToDynamicGrapple(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   if (grapple != NULL && grapple->p54 != NULL && grapple->b1d == 0 &&
       ((obj->b9db != 0x46 && obj->b9db != 0x6b && obj->b9db != 0x6c) ||
        process->action_data_6 != 0)) {
-    FollowAPIObject(packet->pd0, grapple->p54, process->action_data_1, 0.1f);
-    if (NuVecXZDistSqr((nuvec_s *)((u8 *)packet->pd0 + 0x80), &grapple->pos,
+    FollowAPIObject(packet->owner, grapple->p54, process->action_data_1, 0.1f);
+    if (NuVecXZDistSqr((nuvec_s *)((u8 *)packet->owner + 0x80), &grapple->pos,
                        NULL) < 1.0f) {
       GameObjectSetCanUse(obj, grapple, 1, 0, 1.0f);
       obj->p112c->buttons8 |= g_unk0095f730;
@@ -8249,8 +8249,8 @@ i32 Action_SetDeflectBolts(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   GameObject_s *obj = 0;
   i32 on = 1;
   if (flags != 0) {
-    if (packet != 0 && packet->pd0 != 0 && packet->pd0->obj != 0)
-      obj = packet->pd0->obj;
+    if (packet != 0 && packet->owner != 0 && packet->owner->obj != 0)
+      obj = packet->owner->obj;
     for (i32 i = 0; i < argc; i++) {
       char *s = NuStrIStr(args[i], "character");
       if (s != 0)
@@ -8271,8 +8271,8 @@ i32 Action_CanAttack(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   GameObject_s *obj = 0;
   i32 on = 1;
   if (flags != 0) {
-    if (packet != 0 && packet->pd0 != 0 && packet->pd0->obj != 0)
-      obj = packet->pd0->obj;
+    if (packet != 0 && packet->owner != 0 && packet->owner->obj != 0)
+      obj = packet->owner->obj;
     for (i32 i = 0; i < argc; i++) {
       char *s = NuStrIStr(args[i], "character=");
       if (s != 0)
@@ -8291,9 +8291,9 @@ i32 Action_SetMaxYRotSeek(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                           AIPACKET_s *packet, char **args, int argc, int flags,
                           f32 time) {
   f32 seek = 0.0f;
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *obj = packet->pd0->obj;
+  GameObject_s *obj = packet->owner->obj;
   if (flags != 0) {
     seek = 1000000000.0f;
     if (argc != 0) {
@@ -8318,9 +8318,9 @@ void GameObjectSetCanUse(GameObject_s *obj, void *user, u8 a, u8 b, f32 time);
 i32 Action_PressSpecialButton(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                               AIPACKET_s *packet, char **args, int argc,
                               int flags, f32 time) {
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *obj = packet->pd0->obj;
+  GameObject_s *obj = packet->owner->obj;
   if (obj == 0)
     return 1;
   if (flags != 0) {
@@ -8338,17 +8338,11 @@ i32 Action_PressSpecialButton(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   return 1;
 }
 
-struct AIGROUP_s {
-  u8 pad0[7];
-  u8 member_count; // 0x07
-  u8 count_across; // 0x08
-};
-
 // FUNCTION: LEGOBATMAN 0x0045bfe0
 i32 Action_SetFormationCommander(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                                  AIPACKET_s *packet, char **args, int argc,
                                  int flags, f32 time) {
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0 ||
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0 ||
       packet->group == 0)
     return 1;
   AIGROUP_s *group = packet->group;
@@ -8357,7 +8351,7 @@ i32 Action_SetFormationCommander(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   if (group->count_across != 1 &&
       group->member_count % group->count_across != 1)
     return 1;
-  packet->movement_event_flags |= 0x1000000;
+  packet->flags |= 0x1000000;
   return 1;
 }
 
@@ -8375,7 +8369,7 @@ i32 Action_SetVisibility(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     for (i32 i = 0; i < argc; i++) {
       char *s = NuStrIStr(args[i], "name");
       if (s != 0)
-        NuSpecialFind(g_unk00960894->scn140, &special, s + 5, 1);
+        NuSpecialFind(WORLD->scn140, &special, s + 5, 1);
       else if (NuStrIStr(args[i], "FALSE") != 0)
         visible = 0;
     }
@@ -8392,8 +8386,8 @@ i32 Action_ProcessScriptWhenDeactivated(AISYS_s *sys,
                                         int argc, int flags, f32 time) {
   GameObject_s *obj = 0;
   i32 on = 1;
-  if (packet != 0 && packet->pd0 != 0 && packet->pd0->obj != 0)
-    obj = packet->pd0->obj;
+  if (packet != 0 && packet->owner != 0 && packet->owner->obj != 0)
+    obj = packet->owner->obj;
   if (argc != 0) {
     for (i32 i = 0; i < argc; i++) {
       char *s = NuStrIStr(args[i], "character=");
@@ -8451,9 +8445,10 @@ i32 Action_GetInRideObject(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                            f32 time) {
   nuvec_s pos;
   nuvec_s d;
-  GameObject_s *obj = packet != 0 && packet->pd0 != 0 && packet->pd0->obj != 0
-                          ? packet->pd0->obj
-                          : 0;
+  GameObject_s *obj =
+      packet != 0 && packet->owner != 0 && packet->owner->obj != 0
+          ? packet->owner->obj
+          : 0;
   if (obj == 0)
     return 0;
   RIDEOBJECT_s *ride = RideObject_FindAvailable(obj, 0);
@@ -8481,8 +8476,8 @@ i32 Action_CatchUpForbidden(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   GameObject_s *obj = 0;
   i32 on = 1;
   if (flags != 0) {
-    if (packet != 0 && packet->pd0 != 0 && packet->pd0->obj != 0)
-      obj = packet->pd0->obj;
+    if (packet != 0 && packet->owner != 0 && packet->owner->obj != 0)
+      obj = packet->owner->obj;
     if (argc != 0) {
       for (i32 i = 0; i < argc; i++) {
         char *s = NuStrIStr(args[i], "character=");
@@ -8505,8 +8500,8 @@ i32 Action_SplineFollowTerrain(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   GameObject_s *obj = 0;
   i32 on = 1;
   if (flags != 0) {
-    if (packet != 0 && packet->pd0 != 0)
-      obj = packet->pd0->obj;
+    if (packet != 0 && packet->owner != 0)
+      obj = packet->owner->obj;
     if (argc != 0) {
       for (i32 i = 0; i < argc; i++) {
         if (NuStrICmp(args[i], "FALSE") == 0) {
@@ -8531,8 +8526,8 @@ i32 Action_SetShieldHitPoints(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   GameObject_s *obj = 0;
   i32 hitpoints = -1;
   if (flags != 0) {
-    if (packet != 0 && packet->pd0 != 0)
-      obj = packet->pd0->obj;
+    if (packet != 0 && packet->owner != 0)
+      obj = packet->owner->obj;
     for (i32 i = 0; i < argc; i++) {
       char *s = NuStrIStr(args[i], "character=");
       if (s != 0)
@@ -8589,8 +8584,8 @@ i32 Action_DrawBossHitPoints(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   GameObject_s *obj2 = 0;
   GameObject_s *obj = 0;
   if (flags != 0) {
-    if (packet != 0 && packet->pd0 != 0 && packet->pd0->obj != 0)
-      obj = packet->pd0->obj;
+    if (packet != 0 && packet->owner != 0 && packet->owner->obj != 0)
+      obj = packet->owner->obj;
     for (i32 i = 0; i < argc; i++) {
       char *s = NuStrIStr(args[i], "character=");
       if (s != 0) {
@@ -8660,12 +8655,13 @@ char *Unk_FindEntryByName(Unk473da0Obj *obj, const char *name, i32 *out_index) {
 i32 Action_SetSuperCounter(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                            AIPACKET_s *packet, char **args, int argc, int flags,
                            f32 time) {
-  if (flags != 0 && packet != 0 && packet->pd0 != 0 && packet->pd0->obj != 0) {
-    GameObject_s *obj = packet->pd0->obj;
+  if (flags != 0 && packet != 0 && packet->owner != 0 &&
+      packet->owner->obj != 0) {
+    GameObject_s *obj = packet->owner->obj;
     if (obj != 0) {
       nuvec_s *pos = &obj->v80;
       if (SuperCounter_AreaCheck(
-              pos, g_unk00960894->i124, g_unk00ab096c,
+              pos, WORLD->i124, g_unk00ab096c,
               (SUPERCOUNTERSAVE *)((u8 *)g_unk009c59cc + 0x7e10), 1) == 1 &&
           g_unk009652d4 != -1)
         AddPickups(GizmoPickupSys->types[g_unk009652d4].score, 0, 0, 0, pos,
@@ -8680,9 +8676,9 @@ i32 Action_NoIdleSpeed(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                        AIPACKET_s *packet, char **args, int argc, int flags,
                        f32 time) {
   i32 on = 1;
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *obj = packet->pd0->obj;
+  GameObject_s *obj = packet->owner->obj;
   if (flags != 0) {
     for (i32 i = 0; i < argc; i++) {
       char *s = NuStrIStr(args[i], "character=");
@@ -8711,7 +8707,8 @@ i32 Action_FaceCharacter(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     }
   }
   if (packet != 0 && process->action_data_3 != 0)
-    packet->look_target = &((GameObject_s *)process->action_data_3)->position;
+    packet->movement_look_target =
+        &((GameObject_s *)process->action_data_3)->position;
   if (process->action_timer > 0.0f) {
     process->action_timer -= time;
     if (process->action_timer <= 0.0f) {
@@ -8729,8 +8726,8 @@ i32 Action_SetZeroAcceleration(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   i32 on = 1;
   GameObject_s *obj = 0;
   if (flags != 0) {
-    if (packet != 0 && packet->pd0 != 0 && packet->pd0->obj != 0)
-      obj = packet->pd0->obj;
+    if (packet != 0 && packet->owner != 0 && packet->owner->obj != 0)
+      obj = packet->owner->obj;
     for (i32 i = 0; i < argc; i++) {
       if (NuStrIStr(args[i], "player1") != 0 ||
           NuStrIStr(args[i], "player") != 0)
@@ -8754,8 +8751,8 @@ i32 Action_IgnoreTriggerSet(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   u32 mask = 0;
   if (flags == 0)
     return 1;
-  if (packet != 0 && packet->pd0 != 0)
-    obj = packet->pd0->obj;
+  if (packet != 0 && packet->owner != 0)
+    obj = packet->owner->obj;
   for (i32 i = 0; i < argc; i++) {
     char *s = NuStrIStr(args[i], "character=");
     if (s != 0) {
@@ -8778,18 +8775,18 @@ i32 Action_AddExplosion(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   i32 type = -1;
   GameObject_s *obj = 0;
   if (flags != 0) {
-    if (packet != 0 && packet->pd0 != 0 && packet->pd0->obj != 0)
-      obj = packet->pd0->obj;
+    if (packet != 0 && packet->owner != 0 && packet->owner->obj != 0)
+      obj = packet->owner->obj;
     for (i32 i = 0; i < argc; i++) {
       char *s = NuStrIStr(args[i], "name");
       if (s != 0) {
-        type = GizmoBlowupTypeGetIndexFromName(g_unk00960894, s + 5);
+        type = GizmoBlowupTypeGetIndexFromName(WORLD, s + 5);
       } else if ((s = NuStrIStr(args[i], "character=")) != 0) {
         obj = GetNamedGameObjectInl(sys, s + 10);
       }
     }
     if (type != -1 && obj != 0)
-      GizmoBlowUpTypeBlowUp(g_unk00960894, type, &obj->v80);
+      GizmoBlowUpTypeBlowUp(WORLD, type, &obj->v80);
   }
   return 1;
 }
@@ -8805,8 +8802,8 @@ i32 Action_TagCharacter(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   GameObject_s *obj = 0;
   if (flags == 0)
     return 1;
-  if (packet != 0 && packet->pd0 != 0 && packet->pd0->obj != 0)
-    obj = packet->pd0->obj;
+  if (packet != 0 && packet->owner != 0 && packet->owner->obj != 0)
+    obj = packet->owner->obj;
   if (argc != 0) {
     for (i32 i = 0; i < argc; i++) {
       char *s = NuStrIStr(args[i], "character=");
@@ -8835,8 +8832,8 @@ i32 Action_SetFlickerTime(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   f32 duration = 0.0f;
   GameObject_s *obj = 0;
   if (flags != 0) {
-    if (packet != 0 && packet->pd0 != 0 && packet->pd0->obj != 0)
-      obj = packet->pd0->obj;
+    if (packet != 0 && packet->owner != 0 && packet->owner->obj != 0)
+      obj = packet->owner->obj;
     if (argc != 0) {
       for (i32 i = 0; i < argc; i++) {
         char *s = NuStrIStr(args[i], "character=");
@@ -8878,9 +8875,9 @@ i32 Action_SetAO_RowDist(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 i32 Action_MoveAwayFromLastAttacker(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                                     AIPACKET_s *packet, char **args, int argc,
                                     int flags, f32 time) {
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *obj = packet->pd0->obj;
+  GameObject_s *obj = packet->owner->obj;
   if (flags != 0) {
     for (i32 i = 0; i < argc; i++) {
       if (AIActionParseSpeedFn != 0 &&
@@ -8889,7 +8886,8 @@ i32 Action_MoveAwayFromLastAttacker(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       if (NuStrICmp(args[i], "face") == 0)
         process->action_data_1 = 1;
       else
-        packet->movement_param = AIParamToFloat(process, args[i]);
+        packet->movement_instruction_parameter =
+            AIParamToFloat(process, args[i]);
     }
   }
   if (obj != 0 && obj->last_attacker != 0) {
@@ -8897,9 +8895,9 @@ i32 Action_MoveAwayFromLastAttacker(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                       (nuvec_s *)(obj->last_attacker->process290 + 0x174),
                       *(f32 *)(obj->last_attacker->process290 + 0x120),
                       (AIPATHINFO *)(obj->last_attacker->process290 + 0x158), 2,
-                      packet->movement_param);
+                      packet->movement_instruction_parameter);
     if (process->action_data_1 != 0)
-      packet->look_target = &obj->last_attacker->position;
+      packet->movement_look_target = &obj->last_attacker->position;
   }
   return 0;
 }
@@ -8910,7 +8908,8 @@ i32 Action_CanUseSupercarry(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                             int flags, f32 time) {
   f32 duration = 1000000000.0f;
   GameObject_s *obj = 0;
-  if (packet != 0 && packet->pd0 != 0 && packet->pd0->obj != 0 && flags != 0) {
+  if (packet != 0 && packet->owner != 0 && packet->owner->obj != 0 &&
+      flags != 0) {
     for (i32 i = 0; i < argc; i++) {
       char *s = NuStrIStr(args[i], "time=");
       if (s != 0) {
@@ -8920,8 +8919,8 @@ i32 Action_CanUseSupercarry(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         duration = 0.0f;
       }
     }
-    if (packet->pd0 != 0 && packet->pd0->obj != 0)
-      obj = packet->pd0->obj;
+    if (packet->owner != 0 && packet->owner->obj != 0)
+      obj = packet->owner->obj;
     if (duration == 0.0f)
       GameObjectSetCanUse(obj, 0, 0, 0, 0.0f);
     else
@@ -8938,8 +8937,7 @@ i32 Action_SetLocatorSet(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     for (i32 i = 0; i < argc; i++) {
       char *s = NuStrIStr(args[i], "name=");
       if (s != 0) {
-        process->locator_set =
-            AIPathFindLocatorSet(g_unk00960894->aiSys2bf8, s + 5);
+        process->locator_set = AIPathFindLocatorSet(WORLD->aiSys2bf8, s + 5);
       } else if (NuStrICmp(args[i], "from_current_loc") == 0) {
         AILOCATOR_s *locator = process->locator;
         if (locator != 0) {
@@ -8968,8 +8966,8 @@ i32 Action_SetBallooning(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                          f32 time) {
   AILOCATORSET_s *set = 0;
   GameObject_s *obj = 0;
-  if (packet != 0 && packet->pd0 != 0 && packet->pd0->obj != 0)
-    obj = packet->pd0->obj;
+  if (packet != 0 && packet->owner != 0 && packet->owner->obj != 0)
+    obj = packet->owner->obj;
   if (obj == 0)
     return 0;
   if (argc <= 0)
@@ -8978,7 +8976,7 @@ i32 Action_SetBallooning(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     char *s = NuStrIStr(args[i], "locator_set");
     if (s != 0) {
       s = s + NuStrLen("locator_set") + 1;
-      set = AIPathFindLocatorSet(g_unk00960894->aiSys2bf8, s);
+      set = AIPathFindLocatorSet(WORLD->aiSys2bf8, s);
     } else if (NuStrIStr(args[i], "FALSE") != 0)
       obj->b9db = -1;
   }
@@ -9063,9 +9061,9 @@ i32 GizAction_ChangeTechnoTgt(void *unused0, void *unused1, void *unused2,
   }
   if (techno_name == NULL || (target_name == NULL && target_kind != -1))
     return 0;
-  gizmo = GizmoFindByName(
-      g_unk00960894->gizmoSys2b0c,
-      GizmoGetTypeIDByName(g_unk00960894->gizmoSys2b0c, "Techno"), techno_name);
+  gizmo = GizmoFindByName(WORLD->gizmoSys2b0c,
+                          GizmoGetTypeIDByName(WORLD->gizmoSys2b0c, "Techno"),
+                          techno_name);
   techno = (TechnoTgtView_s *)(gizmo != NULL ? gizmo->object : NULL);
   if (techno == NULL)
     return 0;
@@ -9124,17 +9122,17 @@ i32 Action_EnableSock(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       if (s != 0) {
         index = (i32)AIParamToFloat(process, s + 3);
       } else if ((s = NuStrIStr(args[i], "name=")) != 0) {
-        SOCK_s *sock = FindSock(g_unk00960894->sock_sys, s + 5);
+        SOCK_s *sock = FindSock(WORLD->sock_sys, s + 5);
         if (sock != 0)
-          index = sock - g_unk00960894->sock_sys->sock;
+          index = sock - WORLD->sock_sys->sock;
       } else if (NuStrIStr(args[i], "FALSE") != 0) {
         on = 0;
       }
     }
     if (on != 0)
-      SockOn(g_unk00960894->sock_sys, index);
+      SockOn(WORLD->sock_sys, index);
     else
-      SockOff(g_unk00960894->sock_sys, index);
+      SockOff(WORLD->sock_sys, index);
   }
   return 1;
 }
@@ -9149,8 +9147,8 @@ i32 Action_DeActivate(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   i32 set = 0;
   if (flags == 0)
     return 1;
-  if (packet != 0 && packet->pd0 != 0 && packet->pd0->obj != 0)
-    obj = packet->pd0->obj;
+  if (packet != 0 && packet->owner != 0 && packet->owner->obj != 0)
+    obj = packet->owner->obj;
   for (i32 i = 0; i < argc; i++) {
     char *s = NuStrIStr(args[i], "character=");
     if (s != 0) {
@@ -9212,9 +9210,9 @@ f32 NuSinApprox(i32 angle);
 i32 Action_SetHeadlights(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                          AIPACKET_s *packet, char **args, int argc, int flags,
                          f32 time) {
-  if (flags != 0 && packet != NULL && packet->pd0 != NULL &&
-      packet->pd0->obj != NULL) {
-    GameObject_s *obj = packet->pd0->obj;
+  if (flags != 0 && packet != NULL && packet->owner != NULL &&
+      packet->owner->obj != NULL) {
+    GameObject_s *obj = packet->owner->obj;
     HeadlightCfg *light = NULL;
     if (obj == NULL)
       return 1;
@@ -9272,9 +9270,9 @@ i32 Action_CoupleVehicles(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   i32 dont_rotate = 0;
   char buf[16];
   GameObject_s *body = NULL;
-  Unk_AIPacketObj *api;
-  if (packet != NULL && packet->pd0 != NULL && packet->pd0->obj != NULL)
-    body = packet->pd0->obj;
+  APIOBJECT_s *api;
+  if (packet != NULL && packet->owner != NULL && packet->owner->obj != NULL)
+    body = packet->owner->obj;
   if (argc != 0) {
     for (i32 i = 0; i < argc; i++) {
       char *value;
@@ -9340,8 +9338,8 @@ i32 Action_UncoupleVehicles(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   GameObject_s *body = 0;
   GameObject_s *trailer = 0;
   GameObject_s *obj = 0;
-  if (packet != 0 && packet->pd0 != 0 && packet->pd0->obj != 0)
-    obj = packet->pd0->obj;
+  if (packet != 0 && packet->owner != 0 && packet->owner->obj != 0)
+    obj = packet->owner->obj;
   if (argc > 0) {
     for (i32 i = 0; i < argc; i++) {
       char *s = NuStrIStr(args[i], "body");
@@ -9376,8 +9374,8 @@ i32 Action_DisableWhip(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                        f32 time) {
   GameObject_s *obj = 0;
   i32 disabled;
-  if (packet != 0 && packet->pd0 != 0 && packet->pd0->obj != 0)
-    obj = packet->pd0->obj;
+  if (packet != 0 && packet->owner != 0 && packet->owner->obj != 0)
+    obj = packet->owner->obj;
   if (argc != 0) {
     for (i32 i = 0; i < argc; i++) {
       char *s = NuStrIStr(args[i], "character");
@@ -9404,9 +9402,9 @@ i32 Action_DisableWhip(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 i32 Action_CanOpenDoors(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                         AIPACKET_s *packet, char **args, int argc, int flags,
                         f32 time) {
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *obj = packet->pd0->obj;
+  GameObject_s *obj = packet->owner->obj;
   if (flags != 0) {
     obj->flags1580 |= 1;
     for (i32 i = 0; i < argc; i++) {
@@ -9443,7 +9441,7 @@ i32 Action_GoToNewLevel(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     }
   }
   if (FreePlay == 0 && cutscene != 0 &&
-      NewCutScene(0, g_unk00960894->cutscene_sys, cutscene, 0) != 0)
+      NewCutScene(0, WORLD->cutscene_sys, cutscene, 0) != 0)
     return 1;
   if (freeplay_level != 0) {
     GoToNewLevel(freeplay_level->index);
@@ -9458,9 +9456,9 @@ i32 Action_GoToNewLevel(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 i32 Action_SetWalkSpeed(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                         AIPACKET_s *packet, char **args, int argc, int flags,
                         f32 time) {
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *obj = packet->pd0->obj;
+  GameObject_s *obj = packet->owner->obj;
   if (flags != 0) {
     obj->walk_speed_override = 1000000000.0f;
     if (argc != 0 && NuStrICmp(args[0], "default") != 0)
@@ -9477,9 +9475,9 @@ i32 Action_SetGravityHeight(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                             int flags, f32 time) {
   f32 minimum = 1000000000.0f;
   f32 maximum = 1000000000.0f;
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *obj = packet->pd0->obj;
+  GameObject_s *obj = packet->owner->obj;
   if (flags != 0) {
     obj->flags1410_lo &= ~8;
     obj->hover_height_override = 1000000000.0f;
@@ -9514,8 +9512,8 @@ i32 Action_SetTaggable(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   GameObject_s *obj = 0;
   if (flags == 0)
     return 1;
-  if (packet != 0 && packet->pd0 != 0 && packet->pd0->obj != 0)
-    obj = packet->pd0->obj;
+  if (packet != 0 && packet->owner != 0 && packet->owner->obj != 0)
+    obj = packet->owner->obj;
   if (argc > 0) {
     for (i32 i = 0; i < argc; i++) {
       char *s = NuStrIStr(args[i], "character=");
@@ -9551,9 +9549,9 @@ i32 Action_UseCurrentSpeed(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                            AIPACKET_s *packet, char **args, int argc, int flags,
                            f32 time) {
   i32 snap = 0;
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *obj = packet->pd0->obj;
+  GameObject_s *obj = packet->owner->obj;
   if (flags != 0) {
     obj->flags1414 |= 0x800000;
     obj->current_speed_mul = 1.0f;
@@ -9569,8 +9567,8 @@ i32 Action_UseCurrentSpeed(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     if ((obj->flags1414 & 0x800000) != 0 && (obj->flags140c & 0x40000) == 0) {
       obj->flags140c |= 0x40000;
       if (snap != 0) {
-        ComplexSockPosition(g_unk00960894->sock_sys, &obj->position,
-                            obj->sock_id, obj->sock_segment, &obj->sock_pos870);
+        ComplexSockPosition(WORLD->sock_sys, &obj->position, obj->sock_id,
+                            obj->sock_segment, &obj->sock_pos870);
         ComplexSockAngles((SOCKROT_s *)obj->sock_angles);
       }
     }
@@ -9602,7 +9600,7 @@ struct GoToLocatorLoc_s {
 };
 
 // GLOBAL: LEGOBATMAN 0x00ad6920
-extern i32 (*AIBigJumpToDestinationFn)(Unk_AIPacketObj *obj, nuvec_s *pos);
+extern i32 (*AIBigJumpToDestinationFn)(APIOBJECT_s *object, nuvec_s *pos);
 // GLOBAL: LEGOBATMAN 0x0099e294
 extern f32 ai_moveradius;
 
@@ -9626,11 +9624,11 @@ i32 Batman_Action_GoToLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   GoToLocatorLoc_s *locator_3;
   GameObject_s *obj;
 
-  if (packet == NULL || packet->pd0 == NULL || packet->pd0->obj == NULL ||
-      packet->path_set == NULL || packet->path_node == NULL)
+  if (packet == NULL || packet->owner == NULL || packet->owner->obj == NULL ||
+      packet->path_info.path == NULL || packet->path_info.connection == NULL)
     return 1;
 
-  obj = packet->pd0->obj;
+  obj = packet->owner->obj;
   if (first_time != 0) {
     process->action_data_1 = 0;
     process->action_data_3 = process->locator;
@@ -9645,13 +9643,14 @@ i32 Batman_Action_GoToLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
             NuStrIStr(params[index], "teleport") != NULL) {
           ++index;
           if (index < param_count) {
-            if (use_indexed_name != 0 && packet->pd0->b24c != -1) {
+            if (use_indexed_name != 0 &&
+                packet->owner->locator_name_index != -1) {
               sprintf(locator_name, "%s_%d", params[index],
-                      (i32)packet->pd0->b24c);
+                      (i32)packet->owner->locator_name_index);
             } else if (use_personal_name != 0 &&
-                       packet->pd0->character != NULL) {
+                       packet->owner->character != NULL) {
               sprintf(locator_name, "%s_%s", params[index],
-                      packet->pd0->character->file);
+                      packet->owner->character->file);
             } else if (random_locator_count != 0) {
               sprintf(locator_name, "%s_%d", params[index],
                       NuRand(NULL) % random_locator_count);
@@ -9664,7 +9663,7 @@ i32 Batman_Action_GoToLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
             locator_2 = (GoToLocatorLoc_s *)process->action_data_3;
             if (locator_2 == NULL)
               return 1;
-            packet->pd0->pos5c = locator_2->position;
+            packet->owner->position = locator_2->position;
             return 1;
           }
           continue;
@@ -9706,7 +9705,8 @@ i32 Batman_Action_GoToLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         value = NuStrIStr(params[index], "goalrange");
         if (value != NULL) {
           value += NuStrLen("goalrange") + 1;
-          packet->movement_param = AIParamToFloatEx(packet, process, value);
+          packet->movement_instruction_parameter =
+              AIParamToFloatEx(packet, process, value);
           continue;
         }
 
@@ -9723,7 +9723,7 @@ i32 Batman_Action_GoToLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         } else if (NuStrICmp(params[index], "jump") == 0) {
           process->action_data_1 |= 0x20;
         } else {
-          packet->movement_param =
+          packet->movement_instruction_parameter =
               AIParamToFloatEx(packet, process, params[index]);
         }
       }
@@ -9745,11 +9745,11 @@ i32 Batman_Action_GoToLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     if ((process->action_data_1 & 8) != 0) {
       AIMoveInstruction(packet, &locator_3->position, 0.0f,
                         (AIPATHINFO *)locator_3->path_info, 7,
-                        packet->movement_param);
+                        packet->movement_instruction_parameter);
     } else {
       AIMoveInstruction(packet, &locator_3->position, 0.0f,
                         (AIPATHINFO *)locator_3->path_info, 1,
-                        packet->movement_param);
+                        packet->movement_instruction_parameter);
     }
 
     process->action_pos.x = 0.0f;
@@ -9770,29 +9770,31 @@ i32 Batman_Action_GoToLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   if ((process->action_data_1 & 8) != 0) {
     AIMoveInstruction(packet, &locator->position, 0.0f,
                       (AIPATHINFO *)locator->path_info, 7,
-                      packet->movement_param);
+                      packet->movement_instruction_parameter);
   } else {
     AIMoveInstruction(packet, &locator->position, 0.0f,
                       (AIPATHINFO *)locator->path_info, 1,
-                      packet->movement_param);
+                      packet->movement_instruction_parameter);
   }
 
-  if ((process->action_data_1 & 4) != 0 && packet->pe4 != NULL)
-    packet->look_target = &packet->pe4->pos5c;
+  if ((process->action_data_1 & 4) != 0 && packet->opponent != NULL)
+    packet->movement_look_target = &packet->opponent->position;
   if ((process->action_data_1 & 1) == 0 ||
-      ((GameObject_s *)packet->pd0)->b24d != 0) {
-    distance_squared = (process->action_data_1 & 2) != 0
-                           ? NuVecXZDistSqr(&packet->pos14c, &locator->position,
-                                            &distance_vector)
-                           : NuVecDistSqr(&packet->pos14c, &locator->position,
-                                          &distance_vector);
-    reach_distance = packet->movement_param + ai_moveradius;
+      ((GameObject_s *)packet->owner)->b24d != 0) {
+    distance_squared =
+        (process->action_data_1 & 2) != 0
+            ? NuVecXZDistSqr(&packet->terrain_origin, &locator->position,
+                             &distance_vector)
+            : NuVecDistSqr(&packet->terrain_origin, &locator->position,
+                           &distance_vector);
+    reach_distance = packet->movement_instruction_parameter + ai_moveradius;
     reach_distance =
-        elapsed * ((GameObject_s *)packet->pd0)->horizontal_velocity_magnitude +
+        elapsed *
+            ((GameObject_s *)packet->owner)->horizontal_velocity_magnitude +
         reach_distance;
     if (distance_squared < reach_distance * reach_distance) {
-      if ((process->action_data_1 & 4) == 0 || packet->pe4 == NULL)
-        packet->look_target = &process->action_pos;
+      if ((process->action_data_1 & 4) == 0 || packet->opponent == NULL)
+        packet->movement_look_target = &process->action_pos;
       if (process->action_timer > 0.0f) {
         process->action_timer -= elapsed;
         if (process->action_timer < 0.0f)
@@ -9800,10 +9802,11 @@ i32 Batman_Action_GoToLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       } else {
         return 1;
       }
-    } else if ((packet->movement_event_flags & 0x400000) != 0 &&
+    } else if ((packet->flags & 0x400000) != 0 &&
                (process->action_data_1 & 0x10) != 0 &&
                AIBigJumpToDestinationFn != NULL &&
-               AIBigJumpToDestinationFn(packet->pd0, &locator->position) != 0) {
+               AIBigJumpToDestinationFn((APIOBJECT_s *)packet->owner,
+                                        &locator->position) != 0) {
       return 1;
     }
   }
@@ -9813,7 +9816,6 @@ i32 Batman_Action_GoToLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 extern "C++" void InitSurfaceInfo(GameObject_s *obj);
 extern "C++" i32 SetObjOnSurface(struct Unk5f8e80View *o, i32 mode);
 void SetWeaponOut(GameObject_s *object);
-extern f64 g_unk00851018;
 
 // FUNCTION: LEGOBATMAN 0x004741c0
 i32 Action_ZipDown(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
@@ -9824,8 +9826,8 @@ i32 Action_ZipDown(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
   f32 fall_chance = 0.0f;
   GameObject_s *obj = NULL;
   if (flags != 0) {
-    if (packet != NULL && packet->pd0 != NULL && packet->pd0->obj != NULL)
-      obj = packet->pd0->obj;
+    if (packet != NULL && packet->owner != NULL && packet->owner->obj != NULL)
+      obj = packet->owner->obj;
     for (i32 i = 0; i < argc; i++) {
       char *value;
       if ((value = NuStrIStr(args[i], "maxheight=")) != NULL) {
@@ -9858,7 +9860,7 @@ i32 Action_ZipDown(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
       obj->velocity = v000;
       if (!(fall_chance > 0.0f) || !(NuRandFloat() < fall_chance)) {
         *(nuvec_s *)((u8 *)obj + 0x94c) = obj->position;
-        *(f32 *)((u8 *)obj + 0x950) += g_unk00851018;
+        *(f32 *)((u8 *)obj + 0x950) += 0.5;
         obj->b9db = 0x35;
         obj->s9d0 = 0x2a;
         SetWeaponOut(obj);
@@ -9875,11 +9877,11 @@ i32 Action_EngageBlowup(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                         f32 time) {
   char *name = NULL;
   GameObject_s *obj;
-  if (packet == NULL || packet->pd0 == NULL || packet->pd0->obj == NULL)
+  if (packet == NULL || packet->owner == NULL || packet->owner->obj == NULL)
     return 1;
-  obj = packet->pd0->obj;
+  obj = packet->owner->obj;
   if (flags != 0) {
-    packet->movement_param = g_unk0093b110;
+    packet->movement_instruction_parameter = g_unk0093b110;
     process->action_data_5 = g_unk0093b114;
     for (i32 i = 0; i < argc; i++) {
       char *s = NuStrIStr(args[i], "name");
@@ -9892,8 +9894,8 @@ i32 Action_EngageBlowup(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     }
     process->action_timer = NuRandFloat() * process->action_data_5;
     if (name != NULL) {
-      GIZMO_s *gizmo = GizmoFindByName(g_unk00960894->gizmoSys2b0c,
-                                       blowup_gizmotype_id, name);
+      GIZMO_s *gizmo =
+          GizmoFindByName(WORLD->gizmoSys2b0c, blowup_gizmotype_id, name);
       if (gizmo != NULL && gizmo->object != NULL)
         process->action_data_3 = (u8 *)gizmo->object + 0x58;
     }
@@ -9903,7 +9905,7 @@ i32 Action_EngageBlowup(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     }
   }
   if (process->action_data_3 != NULL) {
-    packet->look_target = (nuvec_s *)process->action_data_3;
+    packet->movement_look_target = (nuvec_s *)process->action_data_3;
     process->action_timer -= time;
     obj->aim_target = *(nuvec_s *)process->action_data_3;
     obj->flags140c |= 0x80200;
@@ -9923,14 +9925,14 @@ i32 Action_EngageLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                          f32 time) {
   char *name = NULL;
   GameObject_s *obj;
-  if (packet == NULL || packet->pd0 == NULL || packet->pd0->obj == NULL)
+  if (packet == NULL || packet->owner == NULL || packet->owner->obj == NULL)
     return 1;
-  obj = packet->pd0->obj;
+  obj = packet->owner->obj;
   if (flags != 0) {
-    packet->movement_param = g_unk0093b110;
+    packet->movement_instruction_parameter = g_unk0093b110;
     process->action_data_5 = g_unk0093b114;
-    if (packet->locator_name != NULL)
-      name = packet->locator_name;
+    if (packet->process.locator->name != NULL)
+      name = packet->process.locator->name;
     if (argc != 0) {
       for (i32 i = 0; i < argc; i++) {
         char *s = NuStrIStr(args[i], "name");
@@ -9954,7 +9956,7 @@ i32 Action_EngageLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     }
   }
   if (process->action_data_3 != NULL) {
-    packet->look_target = (nuvec_s *)process->action_data_3;
+    packet->movement_look_target = (nuvec_s *)process->action_data_3;
     process->action_timer -= time;
     obj->aim_target = *(nuvec_s *)process->action_data_3;
     obj->flags140c |= 0x80200;
@@ -9974,16 +9976,16 @@ i32 Action_StartSpecialMove(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                             int flags, f32 time) {
   i32 move_flags = 0;
   GameObject_s *opponent = 0;
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *obj = packet->pd0->obj;
+  GameObject_s *obj = packet->owner->obj;
   if (flags != 0) {
-    packet->movement_param = g_unk0093b110;
+    packet->movement_instruction_parameter = g_unk0093b110;
     *(f32 *)((u8 *)process + 0x74) = g_unk0093b114;
     for (i32 i = 0; i < argc; i++) {
       char *s;
       if (NuStrICmp(args[i], "opponent=myopponent") == 0) {
-        Unk_AIPacketObj *opp = *(Unk_AIPacketObj **)(obj->process290 + 0xe4);
+        APIOBJECT_s *opp = *(APIOBJECT_s **)(obj->process290 + 0xe4);
         if (opp != 0)
           opponent = opp->obj;
       } else if ((s = NuStrIStr(args[i], "opponent")) != 0) {
@@ -10020,19 +10022,19 @@ i32 Action_SetLastAttacker(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   GameObject_s *victim = NULL;
   i32 i = 0;
   if (flags != 0) {
-    if (packet != NULL && packet->pd0 != NULL && packet->pd0->obj != NULL)
-      victim = packet->pd0->obj;
+    if (packet != NULL && packet->owner != NULL && packet->owner->obj != NULL)
+      victim = packet->owner->obj;
     for (; i < argc; i++) {
       char *value = NuStrIStr(args[i], "victim=");
       if (value != NULL) {
         victim = GetNamedGameObjectInl(sys, value + 7);
       } else if (NuStrICmp(args[i], "attacker=opponent") == 0) {
-        if (packet != NULL && packet->pe4 != NULL)
-          attacker = packet->pe4->obj;
+        if (packet != NULL && packet->opponent != NULL)
+          attacker = packet->opponent->obj;
       } else if ((value = NuStrIStr(args[i], "attacker=")) != NULL) {
         attacker = GetNamedGameObjectInl(sys, value + 9);
       } else if (NuStrICmp(args[i], "attacker=player") == 0) {
-        attacker = (*(Unk_AIPacketObj **)((u8 *)sys + 0x1698))->obj;
+        attacker = (*(APIOBJECT_s **)((u8 *)sys + 0x1698))->obj;
       }
     }
     if (victim != NULL && attacker != NULL)
@@ -10051,7 +10053,7 @@ i32 Action_LinkTurretToController(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     for (i32 i = 0; i < argc; i++) {
       char *value = NuStrIStr(args[i], "turret=");
       if (value != NULL) {
-        GIZMO_s *gizmo = GizmoFindByName(g_unk00960894->gizmoSys2b0c,
+        GIZMO_s *gizmo = GizmoFindByName(WORLD->gizmoSys2b0c,
                                          turret_gizmotype_id, value + 7);
         if (gizmo != NULL && gizmo->object != NULL)
           turret = (GIZTURRET_s *)gizmo->object;
@@ -10076,8 +10078,8 @@ i32 Action_TakeOver(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   GameObject_s *target = NULL;
   if (flags == 0)
     return 1;
-  if (packet != NULL && packet->pd0 != NULL && packet->pd0->obj != NULL) {
-    obj = packet->pd0->obj;
+  if (packet != NULL && packet->owner != NULL && packet->owner->obj != NULL) {
+    obj = packet->owner->obj;
     target = obj->takeover_target;
   }
   for (i32 i = 0; i < argc; i++) {
@@ -10093,8 +10095,8 @@ i32 Action_TakeOver(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     } else if (NuStrIStr(args[i], "last") != NULL) {
       target = obj->last_takeover;
     } else if (NuStrIStr(args[i], "Opponent") != NULL) {
-      if (packet->pe4 != NULL)
-        target = packet->pe4->obj;
+      if (packet->opponent != NULL)
+        target = packet->opponent->obj;
     } else if (NuStrIStr(args[i], "release") != NULL) {
       release = 1;
     }
@@ -10124,8 +10126,8 @@ i32 Action_ReleaseTakeOver(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                            f32 time) {
   GameObject_s *obj = 0;
   if (flags != 0) {
-    if (packet != 0 && packet->pd0 != 0 && packet->pd0->obj != 0)
-      obj = packet->pd0->obj;
+    if (packet != 0 && packet->owner != 0 && packet->owner->obj != 0)
+      obj = packet->owner->obj;
     for (i32 i = 0; i < argc; i++) {
       char *s = NuStrIStr(args[i], "character=");
       if (s != 0)
@@ -10137,7 +10139,7 @@ i32 Action_ReleaseTakeOver(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   return 1;
 }
 
-void FollowAPIObject(Unk_AIPacketObj *api, void *target_, u8 flags,
+void FollowAPIObject(APIOBJECT_s *api, void *target_, u8 flags,
                      f32 movement_parameter);
 
 // FUNCTION: LEGOBATMAN 0x00468ce0
@@ -10159,30 +10161,20 @@ i32 Action_FollowCharacter(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       else if (NuStrICmp(args[i], "can_go_off_path") == 0)
         process->action_data_1 |= 1;
       else if (NuStrICmp(args[i], "Opponent") == 0)
-        process->action_data_3 = packet->pe4;
+        process->action_data_3 = packet->opponent;
       else if (NuStrICmp(args[i], "TakeOverTarget") == 0)
-        process->action_data_3 = packet->pd0->obj->takeover_target;
+        process->action_data_3 = packet->owner->obj->takeover_target;
       else
-        packet->movement_param = AIParamToFloat(process, args[i]);
+        packet->movement_instruction_parameter =
+            AIParamToFloat(process, args[i]);
     }
   }
   void *target = process->action_data_3;
   if (target != 0)
-    FollowAPIObject(packet->pd0, target, process->action_data_1,
-                    packet->movement_param);
+    FollowAPIObject(packet->owner, target, process->action_data_1,
+                    packet->movement_instruction_parameter);
   return 0;
 }
-
-struct AIPATHNODE_s {
-  char *name;  // 0x00
-  nuvec_s pos; // 0x04
-  u8 pad10[0x2a - 0x10];
-  u8 on_platform; // 0x2a
-  u8 pad2b[0x40 - 0x2b];
-  nuhspecial_s platform; // 0x40
-  nuvec_s platform_pos;  // 0x4c, pos in the platform's space
-  u8 pad58[0x5c - 0x58];
-};
 
 AIPATHNODE_s *AIPathFindNode(AISYS_s *sys, AIPATH_s *path, char *name);
 void AIPathNodeBeenMoved(AISYS_s *sys, AIPATH_s *path, AIPATHNODE_s *node);
@@ -10210,11 +10202,11 @@ i32 Action_MoveNode(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     }
     if (node != 0) {
       if (x != 1000000000.0)
-        node->pos.x = x;
+        node->position.x = x;
       if (y != 1000000000.0)
-        node->pos.y = y;
+        node->position.y = y;
       if (z != 1000000000.0)
-        node->pos.z = z;
+        node->position.z = z;
       AIPathNodeBeenMoved(sys, ai->path_sys->active_path, node);
     }
   }
@@ -10248,10 +10240,10 @@ i32 Action_SelectRandomSpline(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     for (index = 0; index < argc; ++index) {
       value = NuStrIStr(args[index], "splines=");
       if (value != NULL) {
-        count += NuSplineFindAllBeg(g_unk00960894->scn140, value + 8,
-                                    &splines[count], 32 - count);
+        count += NuSplineFindAllBeg(WORLD->scn140, value + 8, &splines[count],
+                                    32 - count);
       } else if ((value = NuStrIStr(args[index], "spline=")) != NULL) {
-        spline = NuSplineFind(g_unk00960894->scn140, value + 7);
+        spline = NuSplineFind(WORLD->scn140, value + 7);
         if (spline != NULL && count < 32) {
           splines[count++] = spline;
         }
@@ -10396,14 +10388,13 @@ i32 Action_CreateSplineCreatures(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         use_selected = 1;
       } else if ((value = NuStrIStr(args[i], "splines=")) != NULL) {
         spline_count +=
-            NuSplineFindAllBeg(g_unk00960894->scn140, value + 8,
-                               &splines[spline_count], 32 - spline_count);
+            NuSplineFindAllBeg(WORLD->scn140, value + 8, &splines[spline_count],
+                               32 - spline_count);
       } else if (NuStrIStr(args[i], "spline=myspline") != NULL) {
         if (process->unknown_ac != NULL)
           splines[spline_count++] = (struct nugspline_s *)process->unknown_ac;
       } else if ((value = NuStrIStr(args[i], "spline=")) != NULL) {
-        struct nugspline_s *found =
-            NuSplineFind(g_unk00960894->scn140, value + 7);
+        struct nugspline_s *found = NuSplineFind(WORLD->scn140, value + 7);
         if (found != NULL && spline_count < 32)
           splines[spline_count++] = found;
       } else if ((value = NuStrIStr(args[i], "x_offset=")) != NULL) {
@@ -10423,8 +10414,8 @@ i32 Action_CreateSplineCreatures(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       } else if ((value = NuStrIStr(args[i], "relative_to_locator=")) != NULL) {
         relative_locator = AIPathFindLocator(sys, value + 20);
       } else if (NuStrIStr(args[i], "ridden_by=myself") != NULL) {
-        if (packet != NULL && packet->pd0 != NULL)
-          rider = packet->pd0->obj;
+        if (packet != NULL && packet->owner != NULL)
+          rider = packet->owner->obj;
       } else if ((value = NuStrIStr(args[i], "ridden_by=")) != NULL) {
         rider = GetNamedGameObject(sys, value + 10);
       }
@@ -10501,9 +10492,9 @@ i32 Action_SetCurrentSpeed(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                            f32 time) {
   f32 speed = 0.0f;
   i32 mode = -1;
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *obj = packet->pd0->obj;
+  GameObject_s *obj = packet->owner->obj;
   if (flags == 0)
     return 1;
   for (i32 i = 0; i < argc; i++) {
@@ -10553,7 +10544,7 @@ i32 Action_SpecialObjSetPos(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     for (i32 i = 0; i < argc; i++) {
       char *s = NuStrIStr(args[i], "name");
       if (s != 0)
-        NuSpecialFind(g_unk00960894->scn140, &special, s + 5, 1);
+        NuSpecialFind(WORLD->scn140, &special, s + 5, 1);
       else if ((s = NuStrIStr(args[i], "x=")) != 0)
         pos.x = AIParamToFloat(process, s + 2);
       else if ((s = NuStrIStr(args[i], "y=")) != 0)
@@ -10608,13 +10599,13 @@ i32 Action_AttachNodeToPlatform(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       if (node != 0) {
         NuSpecialFind(world->scn140, &special, platform_name, 0);
         if (NuSpecialExistsFn(&special) != 0) {
-          node->platform = special;
-          node->on_platform = 1;
-          NuVecInvMtxTransform(&node->platform_pos, &node->pos,
+          node->special_handle = special;
+          node->has_special = 1;
+          NuVecInvMtxTransform(&node->special_position, &node->position,
                                NuSpecialGetMtx(&special));
         } else {
-          memset(&node->platform, 0, sizeof(node->platform));
-          node->on_platform = 0;
+          memset(&node->special_handle, 0, sizeof(node->special_handle));
+          node->has_special = 0;
         }
       }
     }
@@ -10635,13 +10626,13 @@ i32 Action_GizmoSetVisibility(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       char *s = NuStrIStr(args[i], "name=");
       if (s != 0) {
         s += NuStrLen("name=");
-        gizmo = GizmoFindByName(g_unk00960894->gizmoSys2b0c, -1, s);
+        gizmo = GizmoFindByName(WORLD->gizmoSys2b0c, -1, s);
       } else if (NuStrICmp(args[i], "FALSE") == 0) {
         visible = 0;
       }
     }
     if (gizmo != 0)
-      GizmoSetVisibility(g_unk00960894->gizmoSys2b0c, gizmo, visible, 1);
+      GizmoSetVisibility(WORLD->gizmoSys2b0c, gizmo, visible, 1);
   }
   return 1;
 }
@@ -10666,8 +10657,8 @@ i32 Action_AddItem(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
   GameObject_s *obj = 0;
   PLAYERITEMTYPE_s *type = 0;
   if (flags != 0) {
-    if (packet != 0 && packet->pd0 != 0 && packet->pd0->obj != 0)
-      obj = packet->pd0->obj;
+    if (packet != 0 && packet->owner != 0 && packet->owner->obj != 0)
+      obj = packet->owner->obj;
     if (argc != 0) {
       for (i32 i = 0; i < argc; i++) {
         char *s = NuStrIStr(args[i], "character=");
@@ -10705,31 +10696,8 @@ i32 Action_AddItem(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
 }
 
 struct GAMEMESSAGE_s;
-typedef struct ADDGAMEMSG_s {
-  char *text;       // 0x00
-  void *position;   // 0x04
-  void *target;     // 0x08
-  f32 scale;        // 0x0c
-  f32 target_scale; // 0x10
-  u8 red;           // 0x14
-  u8 green;         // 0x15
-  u8 blue;          // 0x16
-  u8 alpha;         // 0x17
-  u32 flags;        // 0x18
-  f32 duration;     // 0x1c
-  f32 delay;        // 0x20
-  u32 pad24;
-  void *p28; // 0x28
-  u32 pad2c[3];
-  void (*end_fn)(GAMEMESSAGE_s *); // 0x38
-  u32 pad3c[4];
-  i8 player; // 0x4c
-  u8 b4d;
-  u8 b4e;
-  u8 b4f;
-} ADDGAMEMSG;
 
-void *AddGameMsg(ADDGAMEMSG *message);
+struct GAMEMESSAGE_s *AddGameMsg(ADDGAMEMSG *message);
 float NuFmod(float a, float b);
 void GameCam_Blend(GAMECAMERA_s *camera, f32 duration, f32 curve, i32 mode);
 
@@ -10737,10 +10705,6 @@ void GameCam_Blend(GAMECAMERA_s *camera, f32 duration, f32 curve, i32 mode);
 extern ADDGAMEMSG AddGameMsg_Default;
 // GLOBAL: LEGOBATMAN 0x00936e70
 extern char *g_unk00936e70;
-// GLOBAL: LEGOBATMAN 0x00a96020
-extern f32 g_unk00a96020;
-// GLOBAL: LEGOBATMAN 0x00a96028
-extern f32 g_unk00a96028;
 // GLOBAL: LEGOBATMAN 0x009c5830
 extern i32 g_unk009c5830;
 
@@ -10749,10 +10713,10 @@ i32 Action_TagHint(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
                    char **args, int argc, int first_time, f32 time) {
   i32 use_two_player = 0;
   nuvec_s position;
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 0;
   {
-    GameObject_s *obj = packet->pd0->obj;
+    GameObject_s *obj = packet->owner->obj;
     if (first_time != 0) {
       process->action_data_4 = 1.0f;
       process->action_data_5 = 0.7f;
@@ -10777,10 +10741,11 @@ i32 Action_TagHint(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
               for (i32 j = 0; j < 8; j++) {
                 GameObject_s *p = Player[j];
                 if (p != 0 && (p->flags1fc & 0x80) == 0 &&
-                    (area->owner != 0 ? (p->area_mask &
-                                         ((unsigned __int64)1
-                                          << (area - area->owner->areas))) != 0
-                                      : 0)) {
+                    (area->system != 0
+                         ? (p->area_mask & ((unsigned __int64)1
+                                            << (area - area->system->areas))) !=
+                               0
+                         : 0)) {
                   ((u8 *)obj)[0x9ef] = p->b24c;
                   break;
                 }
@@ -10800,21 +10765,24 @@ i32 Action_TagHint(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
         f32 amplitude = (f32)(obj->radius * (f64)0.05f);
         u8 id = obj->b259 & 7;
         u16 phase_base = (u16)(id << 13);
-        position.x = NuSinApprox((u16)(i32)(NuFmod(g_unk00a96020, 1.5f) / 1.5 *
-                                            65536.0) +
-                                 phase_base) *
-                         amplitude +
-                     position.x;
-        position.y = NuSinApprox((u16)(i32)(NuFmod(g_unk00a96020, 1.174f) /
-                                            (f64)1.174f * 65536.0) +
-                                 phase_base) *
-                         (amplitude * 0.75) +
-                     position.y;
-        position.z = NuSinApprox((u16)(i32)(NuFmod(g_unk00a96020, 1.259f) /
-                                            (f64)1.259f * 65536.0) +
-                                 phase_base) *
-                         amplitude +
-                     position.z;
+        position.x =
+            NuSinApprox((u16)(i32)(NuFmod(GameTimer.time_elapsed, 1.5f) / 1.5 *
+                                   65536.0) +
+                        phase_base) *
+                amplitude +
+            position.x;
+        position.y =
+            NuSinApprox((u16)(i32)(NuFmod(GameTimer.time_elapsed, 1.174f) /
+                                   (f64)1.174f * 65536.0) +
+                        phase_base) *
+                (amplitude * 0.75) +
+            position.y;
+        position.z =
+            NuSinApprox((u16)(i32)(NuFmod(GameTimer.time_elapsed, 1.259f) /
+                                   (f64)1.259f * 65536.0) +
+                        phase_base) *
+                amplitude +
+            position.z;
         char text[0x80];
         NuStrCpy(text, g_unk00936e70);
         ADDGAMEMSG message = AddGameMsg_Default;
@@ -10822,8 +10790,10 @@ i32 Action_TagHint(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
         message.text = text;
         message.position = &position;
         message.alpha =
-            (u8)(i32)((NuSinApprox((u16)(i32)(NuFmod(g_unk00a96028, 0.5f) *
-                                              2.0 * 65536.0)) *
+            (u8)(i32)((NuSinApprox(
+                           (u16)(i32)(NuFmod(GameTimer.time_elapsed_mod_seconds,
+                                             0.5f) *
+                                      2.0 * 65536.0)) *
                            24.0 +
                        104.0) *
                       process->action_data_4);
@@ -10856,21 +10826,22 @@ struct GoToLevelPathNode_s {
 };
 
 void AISysCharacterSetPathCnx(AIPACKET_s *packet, nuvec_s *pos,
-                              GoToLevelPathCnx_s *cnx, i32 a);
+                              AIPATHCNX_s *cnx, i32 a);
 
 // FUNCTION: LEGOBATMAN 0x004621e0
 i32 Action_GoToLevelPath(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                          AIPACKET_s *packet, char **args, int argc, int flags,
                          f32 time) {
-  if (packet == 0 || packet->pd0 == 0)
+  if (packet == 0 || packet->owner == 0)
     return 1;
   if (flags != 0) {
-    if (sys != 0 && packet->path_set != 0 && packet->path_node != 0) {
+    if (sys != 0 && packet->path_info.path != 0 &&
+        packet->path_info.connection != 0) {
       SetPathAIPath_s *active = ((SetPathAISys_s *)sys)->path_sys->active_path;
-      if ((SetPathAIPath_s *)packet->path_set != active) {
-        AISysCharacterSetPath(packet, active);
-        AISysGetCharacterPathPos(g_unk00960894->aiSys2bf8,
-                                 (GameObject_s *)packet->pd0, packet, 0xff, 1);
+      if ((SetPathAIPath_s *)packet->path_info.path != active) {
+        AISysCharacterSetPath(packet, (AIPATH_s *)active);
+        AISysGetCharacterPathPos(
+            WORLD->aiSys2bf8, (GameObject_s *)packet->owner, packet, 0xff, 1);
       }
       return 1;
     }
@@ -10878,20 +10849,22 @@ i32 Action_GoToLevelPath(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     GoToLevelPathNode_s *node = (GoToLevelPathNode_s *)process->action_data_3;
     if (node != 0) {
       nuvec_s d;
-      f32 dist = NuVecXZDistSqr(&packet->pd0->pos5c, &node->pos, &d);
+      f32 dist = NuVecXZDistSqr(&packet->owner->position, &node->pos, &d);
       if (dist < node->radius_sqr) {
-        memset(&packet->path_set, 0, 0x1c);
-        AISysCharacterSetPath(packet,
-                              ((SetPathAISys_s *)sys)->path_sys->active_path);
+        memset(&packet->path_info.path, 0, 0x1c);
+        AISysCharacterSetPath(
+            packet,
+            (AIPATH_s *)(((SetPathAISys_s *)sys)->path_sys->active_path));
         if ((node->runtime_flags & 1) != 0)
-          AISysCharacterSetPathCnx(packet, &packet->pd0->pos5c,
-                                   &((GoToLevelPathPath_s *)packet->path_set)
-                                        ->connections[node->connection],
-                                   0);
+          AISysCharacterSetPathCnx(
+              packet, &packet->owner->position,
+              (AIPATHCNX_s *)(&((GoToLevelPathPath_s *)packet->path_info.path)
+                                   ->connections[node->connection]),
+              0);
         return 1;
       }
       AIMoveInstruction(packet, &node->pos, 0.0f, &process->path_info, 1,
-                        packet->movement_param);
+                        packet->movement_instruction_parameter);
     }
   }
   return 0;
@@ -10944,16 +10917,16 @@ i32 Action_GoToOriginalPath(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                             AIPACKET_s *packet, char **args, int argc,
                             int flags, f32 time) {
   nuvec_s difference;
-  if (packet == NULL || packet->pd0 == NULL || packet->pd0->obj == NULL)
+  if (packet == NULL || packet->owner == NULL || packet->owner->obj == NULL)
     return 1;
-  GameObject_s *obj = packet->pd0->obj;
+  GameObject_s *obj = packet->owner->obj;
   GoOrigSys_s *gsys = (GoOrigSys_s *)sys;
   if (gsys == NULL || gsys->path_sys == NULL || !(obj->flags1f8 & 0x400) ||
       obj->b3c8 == 0xff)
     return 0;
-  GoOrigPath_s *original_path =
-      *(GoOrigPath_s **)(gsys->creatures + packet->origin_index * 0xa8 + 0x30);
-  GoOrigPath_s *current_path = (GoOrigPath_s *)packet->path_set;
+  GoOrigPath_s *original_path = *(
+      GoOrigPath_s **)(gsys->creatures + packet->creature_index * 0xa8 + 0x30);
+  GoOrigPath_s *current_path = (GoOrigPath_s *)packet->path_info.path;
   if (flags != 0) {
     if (current_path == original_path)
       return 1;
@@ -10961,18 +10934,18 @@ i32 Action_GoToOriginalPath(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       if (AIActionParseSpeedFn != NULL)
         AIActionParseSpeedFn(args[i], &packet->goal_speed_mode);
     }
-    current_path = (GoOrigPath_s *)packet->path_set;
+    current_path = (GoOrigPath_s *)packet->path_info.path;
     *(void **)((u8 *)packet + 0x180) = NULL;
     if (current_path == NULL)
       return 0;
     if (current_path != gsys->path_sys->active_path ||
-        packet->path_node == NULL || (original_path->flags & 2) == 0)
+        packet->path_info.connection == NULL || (original_path->flags & 2) == 0)
       return 0;
     for (i32 n = 0; n < original_path->node_count; n++) {
       GoOrigNode_s *node = &original_path->nodes[n];
       if (node->runtime_flags & 1) {
         process->action_data_3 = node;
-        AISysCharacterSetPath(packet, (SetPathAIPath_s *)packet->path_set);
+        AISysCharacterSetPath(packet, (AIPATH_s *)packet->path_info.path);
         process->path_info.connection =
             (AIPATHCNX_s *)&gsys->path_sys->active_path
                 ->connections[node->connection];
@@ -10984,12 +10957,12 @@ i32 Action_GoToOriginalPath(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         difference.x = node->pos.x - target->pos.x;
         difference.z = node->pos.z - target->pos.z;
         NuVecRotateY(&difference, &difference, -cnx->rotation);
-        process->path_info.dist =
+        process->path_info.distance =
             difference.z /
             ((GoOrigCnx_s *)process->path_info.connection)->horizontal_distance;
         process->path_info.width = difference.x;
         AIMoveInstruction(packet, &node->pos, 0.0f, &process->path_info, 1,
-                          packet->movement_param);
+                          packet->movement_instruction_parameter);
         return 0;
       }
     }
@@ -10998,16 +10971,18 @@ i32 Action_GoToOriginalPath(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   GoOrigNode_s *node = (GoOrigNode_s *)process->action_data_3;
   if (node == NULL)
     return 0;
-  f32 distance = NuVecXZDistSqr(&packet->pd0->pos5c, &node->pos, &difference);
+  f32 distance =
+      NuVecXZDistSqr(&packet->owner->position, &node->pos, &difference);
   if (distance < node->radius_sqr) {
-    memset(&packet->path_set, 0, 0x1c);
-    AISysCharacterSetPath(packet, (SetPathAIPath_s *)original_path);
-    AISysCharacterSetPathCnx(packet, &packet->pd0->pos5c,
-                             *(GoToLevelPathCnx_s **)((u8 *)packet + 0x1d4), 0);
+    memset(&packet->path_info.path, 0, 0x1c);
+    AISysCharacterSetPath(packet, (AIPATH_s *)original_path);
+    AISysCharacterSetPathCnx(
+        packet, &packet->owner->position,
+        (AIPATHCNX_s *)*(GoToLevelPathCnx_s **)((u8 *)packet + 0x1d4), 0);
     return 1;
   }
   AIMoveInstruction(packet, &node->pos, 0.0f, &process->path_info, 1,
-                    packet->movement_param);
+                    packet->movement_instruction_parameter);
   return 0;
 }
 
@@ -11037,8 +11012,8 @@ i32 Action_IgnorePhobia(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   i32 on = 1;
   i32 type = 0xff;
   if (flags != 0) {
-    if (packet != 0 && packet->pd0 != 0 && packet->pd0->obj != 0)
-      obj = packet->pd0->obj;
+    if (packet != 0 && packet->owner != 0 && packet->owner->obj != 0)
+      obj = packet->owner->obj;
     for (i32 i = 0; i < argc; i++) {
       char *s = NuStrIStr(args[i], "character=");
       if (s != 0) {
@@ -11074,8 +11049,8 @@ i32 Action_NotWithParty(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   GameObject_s *obj = 0;
   i32 on = 1;
   if (flags != 0) {
-    if (packet != 0 && packet->pd0 != 0 && packet->pd0->obj != 0)
-      obj = packet->pd0->obj;
+    if (packet != 0 && packet->owner != 0 && packet->owner->obj != 0)
+      obj = packet->owner->obj;
     for (i32 i = 0; i < argc; i++) {
       char *s = NuStrIStr(args[i], "character=");
       if (s != 0)
@@ -11117,8 +11092,8 @@ i32 Batman_Action_DontPush(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   i32 types[10];
   if (flags == 0)
     return 1;
-  if (packet != 0 && packet->pd0 != 0 && packet->pd0->obj != 0)
-    obj = packet->pd0->obj;
+  if (packet != 0 && packet->owner != 0 && packet->owner->obj != 0)
+    obj = packet->owner->obj;
   for (i32 i = 0; i < argc; i++) {
     char *s = NuStrIStr(args[i], "type");
     if (s != 0) {
@@ -11164,7 +11139,7 @@ i32 Action_CanTriggerObstacle(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       for (i32 i = 0; i < argc; i++) {
         char *s = NuStrIStr(args[i], "name=");
         if (s != 0) {
-          GIZMO_s *gizmo = GizmoFindByName(g_unk00960894->gizmoSys2b0c,
+          GIZMO_s *gizmo = GizmoFindByName(WORLD->gizmoSys2b0c,
                                            obstacle_gizmotype_id, s + 5);
           if (gizmo != 0)
             obstacle = (GIZOBSTACLE_s *)gizmo->object;
@@ -11186,8 +11161,8 @@ i32 Action_IgnoreSlideTerrain(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   GameObject_s *obj = 0;
   i32 on = 1;
   if (flags != 0) {
-    if (packet != 0 && packet->pd0 != 0)
-      obj = packet->pd0->obj;
+    if (packet != 0 && packet->owner != 0)
+      obj = packet->owner->obj;
     if (argc != 0) {
       for (i32 i = 0; i < argc; i++) {
         if (NuStrICmp(args[i], "FALSE") == 0) {
@@ -11210,9 +11185,9 @@ i32 Action_DontTargetOthersOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                                     AIPACKET_s *packet, char **args, int argc,
                                     int flags, f32 time) {
   i32 on = 1;
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *obj = packet->pd0->obj;
+  GameObject_s *obj = packet->owner->obj;
   if (flags != 0) {
     for (i32 i = 0; i < argc; i++) {
       char *s = NuStrIStr(args[i], "character");
@@ -11237,9 +11212,9 @@ i32 Action_FaceCamera(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                       f32 time) {
   f32 min_time = 0.0f;
   f32 max_time = 0.0f;
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *obj = packet->pd0->obj;
+  GameObject_s *obj = packet->owner->obj;
   if (flags != 0) {
     for (i32 i = 0; i < argc; i++) {
       char *s;
@@ -11257,7 +11232,7 @@ i32 Action_FaceCamera(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   }
   numtx_s *cam = NuCameraGetMtx();
   if (cam != 0) {
-    packet->look_target = (nuvec_s *)&cam->m30;
+    packet->movement_look_target = (nuvec_s *)&cam->m30;
     if (process->hold_special_button != 0)
       SetHeadTarget(obj, obj->look_target, 7, 1.0f, 0.0f, 0.0f);
   }
@@ -11288,8 +11263,8 @@ i32 Action_TurnToFaceOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       } else if (NuStrICmp(args[i], "nearest_opponent") == 0) {
         process->action_data_1 = 1;
       } else if ((s = NuStrIStr(args[i], "turret")) != 0) {
-        GIZMO_s *gizmo = GizmoFindByName(g_unk00960894->gizmoSys2b0c,
-                                         turret_gizmotype_id, s + 7);
+        GIZMO_s *gizmo =
+            GizmoFindByName(WORLD->gizmoSys2b0c, turret_gizmotype_id, s + 7);
         if (gizmo != 0 && gizmo->object != 0)
           process->action_data_3 = gizmo->object;
       } else {
@@ -11300,30 +11275,30 @@ i32 Action_TurnToFaceOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       process->action_timer = 1.0f;
   }
   if (process->action_data_1 != 0) {
-    tgt = packet->pd4->pos5c;
+    tgt = packet->nearest_opponent->position;
   } else if (process->action_data_3 != 0) {
     tgt = *(nuvec_s *)((u8 *)process->action_data_3 + 0x24);
   } else {
-    if (packet->pe4 == 0)
+    if (packet->opponent == 0)
       return 0;
-    tgt = packet->pe4->pos5c;
+    tgt = packet->opponent->position;
   }
-  dir.x = tgt.x - packet->pd0->pos5c.x;
-  dir.z = tgt.z - packet->pd0->pos5c.z;
+  dir.x = tgt.x - packet->owner->position.x;
+  dir.z = tgt.z - packet->owner->position.z;
   dir.y = 0.0f;
   NuVecNorm(&dir, &dir);
   fwd.y = 0.0f;
   fwd.x = 0.0f;
   fwd.z = 1.0f;
-  NuVecRotateY(&fwd, &fwd, *(u16 *)((u8 *)packet->pd0 + 0x246));
+  NuVecRotateY(&fwd, &fwd, *(u16 *)((u8 *)packet->owner + 0x246));
   NuVecNorm(&fwd, &fwd);
   if (fwd.x * dir.x + fwd.z * dir.z >= 0.95f)
     return 1;
   NuVecScale(&dir, &dir, process->action_data_4);
-  process->action_pos.x = packet->pd0->pos5c.x + dir.x + fwd.x;
+  process->action_pos.x = packet->owner->position.x + dir.x + fwd.x;
   process->action_pos.y = tgt.y;
-  process->action_pos.z = packet->pd0->pos5c.z + dir.z + fwd.z;
-  packet->look_target = &process->action_pos;
+  process->action_pos.z = packet->owner->position.z + dir.z + fwd.z;
+  packet->movement_look_target = &process->action_pos;
   if (process->action_timer > 0.0f) {
     process->action_timer -= time;
     if (process->action_timer <= 0.0f) {
@@ -11346,8 +11321,7 @@ i32 Action_SetObstacleToEnd(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       for (i32 i = 0; i < argc; i++) {
         char *s = NuStrIStr(args[i], "name=");
         if (s != 0)
-          obstacle =
-              GizObstacle_FindByName(g_unk00960894->giz_obstacle_sys, s + 5);
+          obstacle = GizObstacle_FindByName(WORLD->giz_obstacle_sys, s + 5);
       }
       if (obstacle != 0)
         GizObstacle_JumpToEnd(obstacle);
@@ -11516,8 +11490,8 @@ i32 Action_SetCapability(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   GameObject_s *obj = 0;
   i32 on = 1;
   if (argc != 0) {
-    if (packet != 0 && packet->pd0 != 0 && packet->pd0->obj != 0)
-      obj = packet->pd0->obj;
+    if (packet != 0 && packet->owner != 0 && packet->owner->obj != 0)
+      obj = packet->owner->obj;
     u32 caps = 0;
     for (i32 i = 0; i < argc; i++) {
       char *s = NuStrIStr(args[i], "character");
@@ -11559,8 +11533,8 @@ i32 Action_AddDebris(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   pos.y = 1000000000.0f;
   pos.z = 1000000000.0f;
   GameObject_s *obj = 0;
-  if (packet != 0 && packet->pd0 != 0 && packet->pd0->obj != 0)
-    obj = packet->pd0->obj;
+  if (packet != 0 && packet->owner != 0 && packet->owner->obj != 0)
+    obj = packet->owner->obj;
   if (flags != 0) {
     for (i32 i = 0; i < argc; i++) {
       char *s = NuStrIStr(args[i], "character=");
@@ -11578,15 +11552,13 @@ i32 Action_AddDebris(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     if (pos.x != 1000000000.0 && pos.y != 1000000000.0 &&
         pos.z != 1000000000.0) {
       AddFiniteShotDebrisEffect(
-          &handle,
-          ((APIDEBRISSYS_s *)g_unk00960894->p138)->entries[type].effect, &pos,
+          &handle, ((APIDEBRISSYS_s *)WORLD->p138)->entries[type].effect, &pos,
           1);
       return 1;
     }
     if (obj != 0)
       AddFiniteShotDebrisEffect(
-          &handle,
-          ((APIDEBRISSYS_s *)g_unk00960894->p138)->entries[type].effect,
+          &handle, ((APIDEBRISSYS_s *)WORLD->p138)->entries[type].effect,
           &obj->v80, 1);
   }
   return 1;
@@ -11599,9 +11571,9 @@ i32 Action_FireSeed(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                     AIPACKET_s *packet, char **args, int argc, int flags,
                     f32 time) {
   i32 type = 0;
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *obj = packet->pd0->obj;
+  GameObject_s *obj = packet->owner->obj;
   for (i32 i = 0; i < argc; i++) {
     if (NuStrICmp(args[i], "type=character") == 0)
       type = 0;
@@ -11624,16 +11596,16 @@ i32 Action_ContextSetAnimation(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   i32 ncycles = 0;
   i32 infinite = 0;
   i16 anim = -1;
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *obj = packet->pd0->obj;
+  GameObject_s *obj = packet->owner->obj;
   if (flags != 0) {
     for (i32 i = 0; i < argc; i++) {
       char *s = NuStrIStr(args[i], "action=");
       if (s != 0)
         anim = ActionFromName(s + 7);
       else if ((s = NuStrIStr(args[i], "anim=")) != 0)
-        anim = FindAnimIX(packet->pd0->character, s + 5);
+        anim = FindAnimIX(packet->owner->character, s + 5);
       else if ((s = NuStrIStr(args[i], "ncycles=")) != 0)
         ncycles = (i32)AIParamToFloat(process, s + 8);
       else if (NuStrIStr(args[i], "infinite") != 0)
@@ -11680,7 +11652,7 @@ i32 Action_AddPart(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
     for (i32 i = 0; i < argc; i++) {
       char *s = NuStrIStr(args[i], "name");
       if (s != 0)
-        NuSpecialFind(g_unk00960894->scn140, &special, s + 5, 1);
+        NuSpecialFind(WORLD->scn140, &special, s + 5, 1);
       else if ((s = NuStrIStr(args[i], "x")) != 0)
         pos.x = AIParamToFloat(process, s + 2);
       else if ((s = NuStrIStr(args[i], "y")) != 0)
@@ -11704,7 +11676,7 @@ i32 Action_AddPart(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
       part.special = &special;
       part.flags = 0x29b;
       part.collide = PartCollide_3D;
-      AddPart(&part);
+      AddPart((AddPartParams *)&part);
       NewRumble(player->p112c->pad0, 0.5f, 0);
     }
   }
@@ -11732,15 +11704,15 @@ i32 Action_SetSpline(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 
   spline = 0;
   looping = 0;
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0) {
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0) {
     return 1;
   }
-  object = packet->pd0->obj;
+  object = packet->owner->obj;
   if (flags != 0) {
     for (index = 0; index < argc; ++index) {
       value = NuStrIStr(args[index], "spline=");
       if (value != 0) {
-        spline = NuSplineFind(g_unk00960894->scn140, value + 7);
+        spline = NuSplineFind(WORLD->scn140, value + 7);
       } else if (NuStrICmp(args[index], "looping") == 0) {
         looping = 1;
       }
@@ -11805,9 +11777,9 @@ i32 Action_SpinOnSpot(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                       f32 time) {
   f32 min_time = 0.0f;
   f32 max_time = 0.0f;
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *obj = packet->pd0->obj;
+  GameObject_s *obj = packet->owner->obj;
   if (flags != 0) {
     for (i32 i = 0; i < argc; i++) {
       char *s = NuStrIStr(args[i], "mintime=");
@@ -11833,7 +11805,7 @@ i32 Action_SpinOnSpot(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   NuVecRotateY(&process->action_pos, &process->action_pos,
                process->action_data_6);
   NuVecAdd(&process->action_pos, &process->action_pos, &obj->v80);
-  packet->look_target = &process->action_pos;
+  packet->movement_look_target = &process->action_pos;
   if (process->action_timer > 0.0f) {
     process->action_timer -= time;
     if (process->action_timer <= 0.0f) {
@@ -11848,9 +11820,9 @@ i32 Action_SpinOnSpot(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 i32 Action_SetHoverPhase(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                          AIPACKET_s *packet, char **args, int argc, int flags,
                          f32 time) {
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *obj = packet->pd0->obj;
+  GameObject_s *obj = packet->owner->obj;
   if (flags != 0) {
     process->action_data_1 = 1;
     for (i32 i = 0; i < argc; i++) {
@@ -11888,10 +11860,11 @@ i32 Action_SetLevelPath(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         GameObject_s *obj = Player[i];
         if (obj != 0 && (obj->flags1fc & 1) != 0 &&
             (obj->flags1fc & 0x1000) != 0) {
-          AISysCharacterSetPath(obj->process290,
-                                ((SetPathAISys_s *)sys)->path_sys->active_path);
-          AISysGetCharacterPathPos(g_unk00960894->aiSys2bf8, obj,
-                                   obj->process290, 0xff, obj->b24d);
+          AISysCharacterSetPath(
+              (AIPACKET_s *)obj->process290,
+              (AIPATH_s *)(((SetPathAISys_s *)sys)->path_sys->active_path));
+          AISysGetCharacterPathPos(WORLD->aiSys2bf8, obj, obj->process290, 0xff,
+                                   obj->b24d);
         }
       }
     }
@@ -11907,8 +11880,8 @@ i32 Action_SnapWeaponOut(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   i32 keep_out = -1;
   i32 on = 1;
   if (flags != 0) {
-    if (packet != 0 && packet->pd0 != 0)
-      obj = packet->pd0->obj;
+    if (packet != 0 && packet->owner != 0)
+      obj = packet->owner->obj;
     if (argc != 0) {
       for (i32 i = 0; i < argc; i++) {
         char *s = NuStrIStr(args[i], "character=");
@@ -11946,7 +11919,7 @@ extern u32 g_unk0095f73c; // toggle-right pad bit
 f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
                i32 terrain_mask);
 void AISysGetPathPos2(AISYS_s *sys, nuvec_s *pos, AIPATHINFO *info,
-                      nuvec_s *out, struct AIPATHSET_s *path, i32 a);
+                      nuvec_s *out, AIPATH_s *path, i32 a);
 i32 GizTechno_CanUseTechno(GameObject_s *obj, TECHNO_s *techno);
 
 struct AITRIGGERTARGET_s {
@@ -11979,8 +11952,8 @@ struct SPINNER;
 f32 GizSpinner_GetNearestTargetPoint(SPINNER *spinner, nuvec_s *origin,
                                      nuvec_s *position, nuvec_s *direction,
                                      i32 check_direction);
-i32 Techno_CheckFlag(struct TechnoViewWorld *world,
-                     struct TechnoViewTech *techno);
+i32 GizTechno_CanUseTechno(struct TechnoViewWorld *world,
+                           struct TechnoViewTech *techno);
 void UnkAIReset(struct UnkAIResetView *o);
 // GLOBAL: LEGOBATMAN 0x0095fe74
 extern i32 spinner_gizmotype_id;
@@ -12007,23 +11980,25 @@ i32 Action_HelpWithTriggers(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   f32 dist;
   nuvec_s spinner_position;
   nuvec_s spinner_direction;
-  if (g_unk00960894->ai_trigger_set_sys != NULL && packet != NULL &&
-      packet->pd0 != NULL && packet->pd0->obj != NULL) {
-    if (g_unk00960894->ai_trigger_set_sys
-            ->assigned_trigger[((GameObject_s *)packet->pd0)->b259] == -1)
+  if (WORLD->ai_trigger_set_sys != NULL && packet != NULL &&
+      packet->owner != NULL && packet->owner->obj != NULL) {
+    if (WORLD->ai_trigger_set_sys
+            ->assigned_trigger[((GameObject_s *)packet->owner)->b259] == -1)
       return 0;
-    object = packet->pd0->obj;
-    set = &g_unk00960894->ai_trigger_set_sys
-               ->sets[g_unk00960894->ai_trigger_set_sys
-                          ->assigned_set[((GameObject_s *)packet->pd0)->b259]];
-    trigger_index = g_unk00960894->ai_trigger_set_sys
-                        ->assigned_trigger[((GameObject_s *)packet->pd0)->b259];
+    object = packet->owner->obj;
+    set =
+        &WORLD->ai_trigger_set_sys
+             ->sets[WORLD->ai_trigger_set_sys
+                        ->assigned_set[((GameObject_s *)packet->owner)->b259]];
+    trigger_index =
+        WORLD->ai_trigger_set_sys
+            ->assigned_trigger[((GameObject_s *)packet->owner)->b259];
     target = &set->targets[trigger_index];
     gizmo = set->triggers[trigger_index];
     spinner_origin = NULL;
     if (gizmo->type_id == spinner_gizmotype_id) {
       SPINNER *spinner = (SPINNER *)gizmo->object;
-      spinner_origin = &((GameObject_s *)packet->pd0)->v80;
+      spinner_origin = &((GameObject_s *)packet->owner)->v80;
       if (GizSpinner_GetNearestTargetPoint(spinner, spinner_origin,
                                            &spinner_position,
                                            &spinner_direction, 1) != -1.0f) {
@@ -12089,9 +12064,10 @@ i32 Action_HelpWithTriggers(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     if (gizmo->type_id == lever_gizmotype_id) {
       if (*(void **)((u8 *)object->p50->p0c + 0x174) != NULL) {
         u8 *lever = (u8 *)gizmo->object;
-        dist = NuVecXZDistSqr(&packet->pos14c, &target->position, &offset);
+        dist =
+            NuVecXZDistSqr(&packet->terrain_origin, &target->position, &offset);
         if (dist < ai_moveradius * ai_moveradius) {
-          packet->look_target = (nuvec_s *)(lever + 0x68);
+          packet->movement_look_target = (nuvec_s *)(lever + 0x68);
           object->p112c->buttons8 |= g_unk0095f730;
           GameObjectSetCanUse(object, 0, 10, 2, 0.0f);
         }
@@ -12114,9 +12090,10 @@ i32 Action_HelpWithTriggers(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       }
     } else if (gizmo->type_id == force_gizmotype_id) {
       GIZFORCE_s *force = (GIZFORCE_s *)gizmo->object;
-      dist = NuVecXZDistSqr(&packet->pos14c, &target->position, &offset);
+      dist =
+          NuVecXZDistSqr(&packet->terrain_origin, &target->position, &offset);
       if (dist < ai_moveradius * ai_moveradius) {
-        packet->look_target = (nuvec_s *)((u8 *)force + 0x1c);
+        packet->movement_look_target = (nuvec_s *)((u8 *)force + 0x1c);
         object->p112c->flags5a |= 4;
         object->gizforce_target = force;
       }
@@ -12127,7 +12104,7 @@ i32 Action_HelpWithTriggers(AISYS_s *sys, AISCRIPTPROCESS_s *process,
           GameObjectSetCanUse(object, grapple, 1, 50, 0.0f);
           AIMoveInstruction(packet, (nuvec_s *)((u8 *)grapple + 0x24), 0.0f,
                             &set->targets[trigger_index].path, 7,
-                            packet->movement_param);
+                            packet->movement_instruction_parameter);
         } else {
           process->action_data_1 = 1;
           if (object->b9db == 0x46 || object->b9db == 0x6b ||
@@ -12139,20 +12116,22 @@ i32 Action_HelpWithTriggers(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         if (process->action_data_1 != 0)
           return 0;
       }
-      dist = NuVecXZDistSqr(&packet->pos14c, &target->position, &offset);
+      dist =
+          NuVecXZDistSqr(&packet->terrain_origin, &target->position, &offset);
       if (dist < ai_moveradius * ai_moveradius) {
         process->action_data_1 = 1;
         GameObjectSetCanUse(object, grapple, 1, 50, 0.0f);
         object->p112c->buttons8 |= g_unk0095f728;
       }
     } else if (gizmo->type_id == techno_gizmotype_id) {
-      Techno_CheckFlag((TechnoViewWorld *)object,
-                       (TechnoViewTech *)gizmo->object);
+      GizTechno_CanUseTechno((TechnoViewWorld *)object,
+                             (TechnoViewTech *)gizmo->object);
       if (*(void **)((u8 *)object->p50->p0c + 0x174) != NULL) {
         TECHNO_s *techno = (TECHNO_s *)set->triggers[trigger_index]->object;
-        dist = NuVecXZDistSqr(&packet->pos14c, &target->position, &offset);
+        dist =
+            NuVecXZDistSqr(&packet->terrain_origin, &target->position, &offset);
         if (dist < ai_moveradius * ai_moveradius) {
-          packet->look_target = (nuvec_s *)((u8 *)techno + 0x50);
+          packet->movement_look_target = (nuvec_s *)((u8 *)techno + 0x50);
           GameObjectSetCanUse(object, techno, 2, 1, 0.0f);
         }
       } else if (FreePlay != 0) {
@@ -12184,9 +12163,9 @@ extern f32 g_unk0093b140;
 
 // FUNCTION: LEGOBATMAN 0x00469d80
 i32 FUN_00469d80(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet) {
-  if (packet == NULL || packet->pd0 == NULL || packet->pd0->obj == NULL)
+  if (packet == NULL || packet->owner == NULL || packet->owner->obj == NULL)
     return 0;
-  u8 *obj = (u8 *)packet->pd0->obj;
+  u8 *obj = (u8 *)packet->owner->obj;
   u8 *other = (u8 *)g_unk00ab364c;
   if (obj == other)
     other += 0x1648;
@@ -12216,7 +12195,7 @@ i32 FUN_00469d80(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet) {
       }
     } else {
       AIMoveInstruction(packet, &carry->position, 0.0f, NULL, 7,
-                        packet->movement_param);
+                        packet->movement_instruction_parameter);
     }
   }
   return 0;
@@ -12228,18 +12207,18 @@ i32 Action_UseTriggerSet(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                          f32 time) {
   GameObject_s *obj;
   AITRIGGERSET_s *set;
-  if (packet == NULL || packet->pd0 == NULL || packet->pd0->obj == NULL ||
+  if (packet == NULL || packet->owner == NULL || packet->owner->obj == NULL ||
       sys == NULL || *(GameObject_s **)((u8 *)sys + 0x1698) == NULL)
     return 1;
-  obj = packet->pd0->obj;
-  if (flags != 0 && g_unk00960894->ai_trigger_set_sys != NULL) {
+  obj = packet->owner->obj;
+  if (flags != 0 && WORLD->ai_trigger_set_sys != NULL) {
     for (i32 i = 0; i < argc; i++) {
       char *value = NuStrIStr(args[i], "set=");
       if (value != NULL) {
         i32 index = (i32)AIParamToFloat(process, value + 4);
         if ((u32)(index - 1) <= 31)
           process->action_data_3 =
-              &((AITRIGGERSET_s *)g_unk00960894->ai_trigger_set_sys)[index - 1];
+              &((AITRIGGERSET_s *)WORLD->ai_trigger_set_sys)[index - 1];
       }
     }
   }
@@ -12277,8 +12256,8 @@ i32 Action_PullLever(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     for (i32 i = 0; i < argc; i++) {
       char *name = NuStrIStr(args[i], "lever=");
       if (name != NULL) {
-        GIZMO_s *gizmo = GizmoFindByName(g_unk00960894->gizmoSys2b0c,
-                                         lever_gizmotype_id, name + 6);
+        GIZMO_s *gizmo =
+            GizmoFindByName(WORLD->gizmoSys2b0c, lever_gizmotype_id, name + 6);
         if (gizmo == NULL || gizmo->object == NULL) {
           continue;
         }
@@ -12293,7 +12272,7 @@ i32 Action_PullLever(AISYS_s *sys, AISCRIPTPROCESS_s *process,
           process->action_pos.y = h;
         }
         AISysGetPathPos2(sys, &process->action_pos, &process->path_info,
-                         &process->action_pos, packet->path_set, 0xff);
+                         &process->action_pos, packet->path_info.path, 0xff);
       } else if (NuStrICmp(args[i], "instant") == 0) {
         instant = 1;
       }
@@ -12309,10 +12288,10 @@ i32 Action_PullLever(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     lever->pull_progress = 0.6f;
     return 1;
   }
-  if (packet == NULL || packet->pd0 == NULL || packet->pd0->obj == NULL) {
+  if (packet == NULL || packet->owner == NULL || packet->owner->obj == NULL) {
     return 1;
   }
-  object = packet->pd0->obj;
+  object = packet->owner->obj;
   AIMoveInstruction(packet, &process->action_pos, 0.0f, &process->path_info, 1,
                     0.0f);
   if ((object->flags1410 & 0x8000000) == 0) {
@@ -12324,9 +12303,10 @@ i32 Action_PullLever(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       }
     }
   } else {
-    f32 distance = NuVecDistSqr(&packet->pos14c, &process->action_pos, NULL);
+    f32 distance =
+        NuVecDistSqr(&packet->terrain_origin, &process->action_pos, NULL);
     if (distance < ai_moveradius * ai_moveradius && !(lever->flags94 & 1)) {
-      packet->look_target = &lever->position;
+      packet->movement_look_target = &lever->position;
       object->p112c->buttons8 |= g_unk0095f730;
       GameObjectSetCanUse(object, NULL, 10, 2, 0.0f);
     }
@@ -12356,18 +12336,18 @@ i32 Action_UsePanel(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                     f32 time) {
   GameObject_s *object;
   Unk0046a3c0Panel *panel;
-  if (packet == NULL || packet->pd0 == NULL || packet->pd0->obj == NULL) {
+  if (packet == NULL || packet->owner == NULL || packet->owner->obj == NULL) {
     return 1;
   }
-  object = packet->pd0->obj;
+  object = packet->owner->obj;
   if (flags != 0) {
     for (i32 i = 0; i < argc; i++) {
       char *name = NuStrIStr(args[i], "name=");
       if (name == NULL) {
         continue;
       }
-      GIZMO_s *gizmo = GizmoFindByName(g_unk00960894->gizmoSys2b0c,
-                                       panel_gizmotype_id, name + 5);
+      GIZMO_s *gizmo =
+          GizmoFindByName(WORLD->gizmoSys2b0c, panel_gizmotype_id, name + 5);
       if (gizmo == NULL || gizmo->object == NULL) {
         continue;
       }
@@ -12382,7 +12362,7 @@ i32 Action_UsePanel(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         process->action_pos.y = h;
       }
       AISysGetPathPos2(sys, &process->action_pos, &process->path_info,
-                       &process->action_pos, packet->path_set, 0xff);
+                       &process->action_pos, packet->path_info.path, 0xff);
     }
   }
   panel = (Unk0046a3c0Panel *)process->action_data_3;
@@ -12400,9 +12380,10 @@ i32 Action_UsePanel(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       }
     }
   } else {
-    f32 distance = NuVecDistSqr(&packet->pos14c, &process->action_pos, NULL);
+    f32 distance =
+        NuVecDistSqr(&packet->terrain_origin, &process->action_pos, NULL);
     if (distance < ai_moveradius * ai_moveradius) {
-      packet->look_target = &panel->position;
+      packet->movement_look_target = &panel->position;
       object->p112c->buttons8 |= g_unk0095f730;
     }
   }
@@ -12413,16 +12394,16 @@ i32 Action_UsePanel(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 i32 Action_UseTechno(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                      AIPACKET_s *packet, char **args, int argc, int flags,
                      f32 time) {
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *obj = packet->pd0->obj;
+  GameObject_s *obj = packet->owner->obj;
   if (flags != 0) {
     for (i32 i = 0; i < argc; i++) {
       char *s = NuStrIStr(args[i], "name=");
       if (s == 0)
         continue;
-      GIZMO_s *gizmo = GizmoFindByName(g_unk00960894->gizmoSys2b0c,
-                                       techno_gizmotype_id, s + 5);
+      GIZMO_s *gizmo =
+          GizmoFindByName(WORLD->gizmoSys2b0c, techno_gizmotype_id, s + 5);
       if (gizmo == 0 || gizmo->object == 0)
         continue;
       TECHNO_s *techno = (TECHNO_s *)gizmo->object;
@@ -12432,7 +12413,7 @@ i32 Action_UseTechno(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       if (height != 2000000.0)
         process->action_pos.y = height;
       AISysGetPathPos2(sys, &process->action_pos, &process->path_info,
-                       &process->action_pos, packet->path_set, 0xff);
+                       &process->action_pos, packet->path_info.path, 0xff);
     }
   }
   TECHNO_s *techno = (TECHNO_s *)process->action_data_3;
@@ -12452,7 +12433,7 @@ i32 Action_UseTechno(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     f32 dist = NuVecDistSqr((nuvec_s *)((u8 *)packet + 0x14c),
                             &process->action_pos, 0);
     if (dist < ai_moveradius * ai_moveradius) {
-      packet->look_target = &techno->position;
+      packet->movement_look_target = &techno->position;
       GameObjectSetCanUse(obj, techno, 2, 1, 0.0f);
     }
   }
@@ -12468,17 +12449,17 @@ i32 Action_UseGrapple(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                       AIPACKET_s *packet, char **args, int argc, int flags,
                       f32 time) {
   AILOCATOR_s *locator = NULL;
-  if (packet == NULL || packet->pd0 == NULL || packet->pd0->obj == NULL)
+  if (packet == NULL || packet->owner == NULL || packet->owner->obj == NULL)
     return 1;
-  GameObject_s *obj = packet->pd0->obj;
+  GameObject_s *obj = packet->owner->obj;
   void *target;
   if (flags != 0 && (target = NULL, 0 < argc)) {
     i32 i = 0;
     do {
       char *s;
       if ((s = NuStrIStr(args[i], "name=")) != NULL) {
-        GIZMO_s *gizmo = GizmoFindByName(g_unk00960894->gizmoSys2b0c,
-                                         grapple_gizmotype_id, s + 5);
+        GIZMO_s *gizmo =
+            GizmoFindByName(WORLD->gizmoSys2b0c, grapple_gizmotype_id, s + 5);
         void *object;
         if (gizmo != NULL && (object = gizmo->object) != NULL) {
           process->action_data_3 = object;
@@ -12499,7 +12480,7 @@ i32 Action_UseGrapple(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         if (height != 2000000.0 && process->action_pos.y < height)
           process->action_pos.y = height;
         AISysGetPathPos2(sys, &process->action_pos, &process->path_info,
-                         &process->action_pos, packet->path_set, 0xff);
+                         &process->action_pos, packet->path_info.path, 0xff);
       }
     }
   }
@@ -12565,13 +12546,13 @@ i32 Action_GizmoActivate(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       char *s = NuStrIStr(args[i], "name=");
       if (s != 0) {
         s += NuStrLen("name=");
-        gizmo = GizmoFindByName(g_unk00960894->gizmoSys2b0c, -1, s);
+        gizmo = GizmoFindByName(WORLD->gizmoSys2b0c, -1, s);
       } else if (NuStrICmp(args[i], "FALSE") == 0) {
         active = 0;
       }
     }
     if (gizmo != 0)
-      GizmoActivate(g_unk00960894->gizmoSys2b0c, gizmo, active, 1);
+      GizmoActivate(WORLD->gizmoSys2b0c, gizmo, active, 1);
   }
   return 1;
 }
@@ -12591,8 +12572,8 @@ i32 Action_AddGameMsgCount(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   nuvec_s *pos = 0;
   GameObject_s *obj = 0;
   if (flags != 0) {
-    if (packet != 0 && packet->pd0 != 0 && packet->pd0->obj != 0)
-      obj = packet->pd0->obj;
+    if (packet != 0 && packet->owner != 0 && packet->owner->obj != 0)
+      obj = packet->owner->obj;
     for (i32 i = 0; i < argc; i++) {
       char *s;
       if (NuStrICmp("mypos", args[i]) == 0 && obj != 0) {
@@ -12623,9 +12604,9 @@ i32 Action_AddGameMsgCount(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 i32 Action_SetControlSystem(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                             AIPACKET_s *packet, char **args, int argc,
                             int flags, f32 time) {
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *obj = packet->pd0->obj;
+  GameObject_s *obj = packet->owner->obj;
   if (flags != 0) {
     obj->control_rotational = 0;
     for (i32 i = 0; i < argc; i++) {
@@ -12647,7 +12628,7 @@ i32 Action_AlwaysTriggerObstacle(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       for (i32 i = 0; i < argc; i++) {
         char *s = NuStrIStr(args[i], "name=");
         if (s != 0) {
-          GIZMO_s *gizmo = GizmoFindByName(g_unk00960894->gizmoSys2b0c,
+          GIZMO_s *gizmo = GizmoFindByName(WORLD->gizmoSys2b0c,
                                            obstacle_gizmotype_id, s + 5);
           if (gizmo != 0)
             obstacle = (GIZOBSTACLE_s *)gizmo->object;
@@ -12669,8 +12650,8 @@ i32 Action_SetDontMove(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   GameObject_s *obj = 0;
   i32 on = 1;
   if (flags != 0) {
-    if (packet != 0 && packet->pd0 != 0 && packet->pd0->obj != 0)
-      obj = packet->pd0->obj;
+    if (packet != 0 && packet->owner != 0 && packet->owner->obj != 0)
+      obj = packet->owner->obj;
     for (i32 i = 0; i < argc; i++) {
       char *s = NuStrIStr(args[i], "character");
       if (s != 0)
@@ -12696,7 +12677,7 @@ i32 Action_PlayCutScene(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         name = s + 5;
     }
     if (name != 0)
-      NewCutScene(0, g_unk00960894->cutscene_sys, name, 0);
+      NewCutScene(0, WORLD->cutscene_sys, name, 0);
   }
   return 1;
 }
@@ -12708,8 +12689,8 @@ i32 Action_KeepWeaponOut(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   GameObject_s *obj = 0;
   i32 on = 1;
   if (flags != 0) {
-    if (packet != 0 && packet->pd0 != 0)
-      obj = packet->pd0->obj;
+    if (packet != 0 && packet->owner != 0)
+      obj = packet->owner->obj;
     if (argc != 0) {
       for (i32 i = 0; i < argc; i++) {
         if (NuStrICmp(args[i], "FALSE") == 0) {
@@ -12734,8 +12715,8 @@ i32 Action_CannotDropIn(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   GameObject_s *obj = 0;
   i32 on = 1;
   if (flags != 0) {
-    if (packet != 0 && packet->pd0 != 0 && packet->pd0->obj != 0)
-      obj = packet->pd0->obj;
+    if (packet != 0 && packet->owner != 0 && packet->owner->obj != 0)
+      obj = packet->owner->obj;
     for (i32 i = 0; i < argc; i++) {
       char *s = NuStrIStr(args[i], "character=");
       if (s != 0)
@@ -12758,8 +12739,8 @@ i32 Action_AwkwardShapeOverride(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   GameObject_s *obj = 0;
   i32 on = 1;
   if (flags != 0) {
-    if (packet != 0 && packet->pd0 != 0)
-      obj = packet->pd0->obj;
+    if (packet != 0 && packet->owner != 0)
+      obj = packet->owner->obj;
     if (argc != 0) {
       for (i32 i = 0; i < argc; i++) {
         if (NuStrICmp(args[i], "FALSE") == 0) {
@@ -12808,9 +12789,9 @@ i32 Action_CopyMessage(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 i32 Batman_Action_FaceLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                               AIPACKET_s *packet, char **args, int argc,
                               int flags, f32 time) {
-  if (packet == 0 || packet->pd0 == 0 || packet->pd0->obj == 0)
+  if (packet == 0 || packet->owner == 0 || packet->owner->obj == 0)
     return 1;
-  GameObject_s *obj = packet->pd0->obj;
+  GameObject_s *obj = packet->owner->obj;
   if (flags != 0) {
     process->action_data_3 = process->locator;
     for (i32 i = 0; i < argc; i++) {
@@ -12823,7 +12804,7 @@ i32 Batman_Action_FaceLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   }
   AILOCATOR_s *locator = (AILOCATOR_s *)process->action_data_3;
   if (locator != 0) {
-    packet->look_target = (nuvec_s *)((u8 *)locator + 0x10);
+    packet->movement_look_target = (nuvec_s *)((u8 *)locator + 0x10);
     SetHeadTarget(obj, obj->look_target, 7, 1.0f, 0.0f, 0.0f);
   }
   if (process->action_timer > 0.0f) {
@@ -12844,8 +12825,6 @@ struct DOOR_s {
 DOOR_s *Door_FindByName(WORLDINFO_s *wi, char *name);
 void FUN_006158f0(WORLDINFO_s *wi, DOOR_s *door, GameObject_s *a, i32 b);
 
-// GLOBAL: LEGOBATMAN 0x008510a8
-extern const f64 g_unk008510a8;
 void ReleaseTakeOver(GameObject_s *obj, i32 a);
 void TakeOverGameObject(GameObject_s *obj, GameObject_s *target, i32 a, i32 b);
 
@@ -12856,9 +12835,9 @@ i32 Unk00475500(i32 a, i32 b, AIPACKET_s *packet) {
   f32 limit;
   f32 hi;
   f32 lo;
-  if (packet == NULL || packet->pd0 == NULL || packet->pd0->obj == NULL)
+  if (packet == NULL || packet->owner == NULL || packet->owner->obj == NULL)
     return 1;
-  obj = packet->pd0->obj;
+  obj = packet->owner->obj;
   if (obj->b9db != 0x3c) {
     if (player->coupled_trailer != NULL) {
       GameObject_s *other = player->coupled_trailer;
@@ -12867,9 +12846,9 @@ i32 Unk00475500(i32 a, i32 b, AIPACKET_s *packet) {
           radius = *(f32 *)((u8 *)other + 0x3b0);
           if (*(f32 *)((u8 *)player + 0x3b0) > radius)
             radius = *(f32 *)((u8 *)player + 0x3b0);
-          limit = radius + radius + *(f32 *)((u8 *)obj + 0x3b0) + g_unk008510a8;
-          FollowAPIObject((Unk_AIPacketObj *)obj, other, 0, 0.0f);
-          if (NuVecXZDistSqr(&packet->pos14c, &other->v80, NULL) <
+          limit = radius + radius + *(f32 *)((u8 *)obj + 0x3b0) + (f64)0.1f;
+          FollowAPIObject((APIOBJECT_s *)obj, other, 0, 0.0f);
+          if (NuVecXZDistSqr(&packet->terrain_origin, &other->v80, NULL) <
               limit * limit) {
             if (other->upper_position.y > player->upper_position.y)
               hi = other->upper_position.y;
@@ -12899,7 +12878,7 @@ i32 Unk00475500(i32 a, i32 b, AIPACKET_s *packet) {
 i32 Action_MakeTargetableByTorps(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                                  AIPACKET_s *packet, char **args, int argc,
                                  int flags, f32 time) {
-  if (packet != NULL && packet->pd0 != NULL && packet->pd0->obj != NULL) {
+  if (packet != NULL && packet->owner != NULL && packet->owner->obj != NULL) {
     if (flags) {
       GameObject_s *target = NULL;
       i32 on = 1;
@@ -12929,7 +12908,7 @@ i32 Action_ActivateDoor(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     char *s = NuStrIStr(args[i], "name=");
     if (s != NULL) {
       s += NuStrLen("name=");
-      door = Door_FindByName(g_unk00960894, s);
+      door = Door_FindByName(WORLD, s);
     }
     if (NuStrIStr(args[i], "FALSE") != NULL)
       activate = 0;
@@ -12957,9 +12936,9 @@ i32 FUN_004758e0(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
   GameObject_s *obj;
   i32 i;
 
-  if (packet == NULL || packet->pd0 == NULL || packet->pd0->obj == NULL)
+  if (packet == NULL || packet->owner == NULL || packet->owner->obj == NULL)
     return 1;
-  obj = packet->pd0->obj;
+  obj = packet->owner->obj;
   if (flags) {
     process->action_data_4 = 4.0f;
     process->action_data_2 = 2;
@@ -12983,11 +12962,11 @@ i32 FUN_004758e0(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
     process->action_timer = FRAMETIME + process->action_timer;
     if (process->action_timer >= process->action_data_4)
       return 1;
-    if (packet->pe4 == NULL)
+    if (packet->opponent == NULL)
       return 0;
     obj->facing_angle =
-        NuAtan2D(((GameObject_s *)packet->pe4)->v80.x - obj->v80.x,
-                 ((GameObject_s *)packet->pe4)->v80.z - obj->v80.z);
+        NuAtan2D(((GameObject_s *)packet->opponent)->v80.x - obj->v80.x,
+                 ((GameObject_s *)packet->opponent)->v80.z - obj->v80.z);
     GameObjectSetCanUse(obj, 0, 9, 2, 0.0f);
     obj->p112c->buttons8 |= g_unk0095f730;
     *(u32 *)((u8 *)obj->p112c + 4) |= g_unk0095f730;
@@ -13022,9 +13001,9 @@ i32 Action_GoThroughDoor(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       name = s + NuStrLen("Name=");
   }
   if (name != NULL) {
-    DOOR_s *door = Door_FindByName(g_unk00960894, name);
+    DOOR_s *door = Door_FindByName(WORLD, name);
     if (door != NULL)
-      FUN_006158f0(g_unk00960894, door, 0, 1);
+      FUN_006158f0(WORLD, door, 0, 1);
   }
   return 1;
 }
@@ -13039,9 +13018,9 @@ i32 Action_UpdatePathInfo(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                           f32 time) {
   i32 reset = 0;
   GameObject_s *obj;
-  if (packet == NULL || packet->pd0 == NULL || packet->pd0->obj == NULL)
+  if (packet == NULL || packet->owner == NULL || packet->owner->obj == NULL)
     return 1;
-  obj = packet->pd0->obj;
+  obj = packet->owner->obj;
   for (i32 i = 0; i < argc; i++) {
     char *value = NuStrIStr(args[i], "character=");
     if (value != NULL)
@@ -13055,7 +13034,7 @@ i32 Action_UpdatePathInfo(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       obj->b3cd = 0;
     }
     GameObjectOrigin(obj);
-    AISysGetCharacterPathPos(g_unk00960894->aiSys2bf8, obj,
+    AISysGetCharacterPathPos(WORLD->aiSys2bf8, obj,
                              (AIPACKET_s *)obj->process290, 0xff, 1);
   }
   return 1;
@@ -13073,7 +13052,7 @@ AILOCATORSET_s *AIPathFindLocatorSet(AISYS_s *system, char *name);
 void AILocatorSet_CheckLocatorsStillAssigned(Unk6af250Obj *obj,
                                              Unk6af250Arg *arg);
 extern "C" f32 NuFsqrt(f32 f);
-i32 Hub_FindFreeCharacter();
+i32 Hub_GetRandomCharType();
 u16 GetGenericGoon(i32 second, i32 random);
 i32 CharIDFromName(char *name);
 AILOCATOR_s *LocalGetRandomLocator(AILOCATOR_s **locators, i32 count,
@@ -13231,10 +13210,10 @@ i32 Action_CreateCreatures(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   f32 scale = -1.0f;
   i32 item_count = 0;
   if (first_time != 0) {
-    if (packet != NULL && packet->pd0 != NULL) {
-      path = (AIPATHINFO *)&packet->path_set;
-      position = packet->pd0->pos5c;
-      yaw = ((GameObject_s *)packet->pd0)->u246;
+    if (packet != NULL && packet->owner != NULL) {
+      path = (AIPATHINFO *)&packet->path_info.path;
+      position = packet->owner->position;
+      yaw = ((GameObject_s *)packet->owner)->u246;
     }
     for (index = 0; index < param_count; ++index) {
       char *value;
@@ -13253,15 +13232,14 @@ i32 Action_CreateCreatures(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         if (NuStrICmp("myset", value) == 0) {
           locator_set = process->locator_set;
         } else {
-          locator_set = AIPathFindLocatorSet(g_unk00960894->aiSys2bf8, value);
+          locator_set = AIPathFindLocatorSet(WORLD->aiSys2bf8, value);
         }
         if (locator_set != NULL) {
           start_locator = 1;
         }
       } else if ((value = NuStrIStr(params[index], "set_locatorset=")) !=
                  NULL) {
-        locator_set =
-            AIPathFindLocatorSet(g_unk00960894->aiSys2bf8, value + 15);
+        locator_set = AIPathFindLocatorSet(WORLD->aiSys2bf8, value + 15);
       } else if (NuStrICmp("dont_inherit_locator_set", params[index]) == 0) {
         inherit = 0;
       } else if ((value = NuStrIStr(params[index], "locator_set=")) != NULL) {
@@ -13269,7 +13247,7 @@ i32 Action_CreateCreatures(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         if (NuStrICmp("myset", value) == 0) {
           locator_set = process->locator_set;
         } else {
-          locator_set = AIPathFindLocatorSet(g_unk00960894->aiSys2bf8, value);
+          locator_set = AIPathFindLocatorSet(WORLD->aiSys2bf8, value);
         }
         if (locator_set != NULL) {
           i32 i;
@@ -13317,8 +13295,8 @@ i32 Action_CreateCreatures(AISYS_s *sys, AISCRIPTPROCESS_s *process,
           }
         }
       } else if ((value = NuStrIStr(params[index], "ledge=")) != NULL) {
-        GIZMO_s *gizmo = GizmoFindByName(g_unk00960894->gizmoSys2b0c,
-                                         ledge_gizmotype_id, value + 6);
+        GIZMO_s *gizmo =
+            GizmoFindByName(WORLD->gizmoSys2b0c, ledge_gizmotype_id, value + 6);
         if (gizmo != NULL) {
           ledge = (CreateCreaturesLedge_s *)gizmo->object;
         }
@@ -13336,15 +13314,15 @@ i32 Action_CreateCreatures(AISYS_s *sys, AISCRIPTPROCESS_s *process,
           }
         }
       } else if (NuStrIStr(params[index], "type=randommap") != NULL) {
-        if (g_unk00960894->current_level->flags & 0x1000000) {
-          i16 model = Hub_FindFreeCharacter();
+        if (WORLD->current_level->flags & 0x1000000) {
+          i16 model = Hub_GetRandomCharType();
           if (model != -1 && model_count < 10) {
             models[model_count++] = model;
           }
         }
       } else if (NuStrIStr(params[index], "type=generic_goon") != NULL) {
         if (model_count < 10) {
-          i32 in_hub = (g_unk00960894->current_level->flags >> 24) & 1;
+          i32 in_hub = (WORLD->current_level->flags >> 24) & 1;
           i16 model = GetGenericGoon(1, in_hub);
           if (model != -1) {
             models[model_count++] = model;
@@ -13353,7 +13331,7 @@ i32 Action_CreateCreatures(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       } else if ((value = NuStrIStr(params[index], "type")) != NULL) {
         value += 5;
         if (g_unk00ad68ec != NULL && g_unk00ad68fc != NULL) {
-          if (g_unk00960894->current_level->flags & 0x1000000) {
+          if (WORLD->current_level->flags & 0x1000000) {
             i32 model = CharIDFromName(value);
             if (model > -1 && apicharsys->playermodelids[model] != -1 &&
                 model_count < 10) {
@@ -13412,8 +13390,8 @@ i32 Action_CreateCreatures(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       } else if (NuStrICmp("CheapAsChips", params[index]) == 0) {
         cheap = 1;
       } else if (NuStrIStr(params[index], "ridden_by=myself") != NULL) {
-        if (packet != NULL && packet->pd0 != NULL) {
-          rider = packet->pd0->obj;
+        if (packet != NULL && packet->owner != NULL) {
+          rider = packet->owner->obj;
         }
       } else if ((value = NuStrIStr(params[index], "ridden_by=")) != NULL) {
         rider = GetNamedGameObject(sys, value + 10);
@@ -13432,7 +13410,7 @@ i32 Action_CreateCreatures(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       }
       if ((value = NuStrIStr(params[index], "rideobject=")) != NULL) {
         ride_object =
-            GizObstacle_FindByName(g_unk00960894->giz_obstacle_sys, value + 11);
+            GizObstacle_FindByName(WORLD->giz_obstacle_sys, value + 11);
       }
     }
     if (minimum >= 0) {
@@ -13454,7 +13432,7 @@ i32 Action_CreateCreatures(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         break;
       }
       model = models[NuRand(NULL) % model_count];
-      if (g_unk00960894->current_level->flags & 0x1000000) {
+      if (WORLD->current_level->flags & 0x1000000) {
         if (model == Player[0]->type15b0 || model == Player[1]->type15b0 ||
             model == g_unk00960684[0] || model == g_unk00960684[1] ||
             model == g_unk0096068c[0] || model == g_unk0096068c[1]) {
@@ -13492,7 +13470,7 @@ i32 Action_CreateCreatures(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         }
         path = &locator->path_info;
         position = locator->position;
-        yaw = locator->angle;
+        yaw = (u16)locator->rotation;
         offset_applied = 0;
       } else if (zipup_count != 0) {
         zipup = LocalGetRandomSpawnZipUp(zipups, zipup_count);
@@ -13503,7 +13481,7 @@ i32 Action_CreateCreatures(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         position = zipup->lower_position;
         surface = 0;
       } else if (rider != NULL) {
-        path = (AIPATHINFO *)&((AIPACKET_s *)rider->process290)->path_set;
+        path = (AIPATHINFO *)&((AIPACKET_s *)rider->process290)->path_info.path;
         position = ((AIPACKET_s *)rider->process290)->last_path_position;
         yaw = rider->u246;
       }
@@ -13632,8 +13610,7 @@ i32 Action_CreateCreatures(AISYS_s *sys, AISCRIPTPROCESS_s *process,
             } else if (ledge != NULL) {
               GameObjectSetCanUse(object, ledge, 6, 0, 1.0f);
               ledge = (CreateCreaturesLedge_s *)Ledge_AttachPoint(
-                  object, g_unk00960894, (f32 *)&position, NULL, NULL, &yaw, 0,
-                  0, 0);
+                  object, WORLD, (f32 *)&position, NULL, NULL, &yaw, 0, 0, 0);
               if (ledge != NULL) {
                 object->b9db = (char)g_unk0096048c;
                 object->techno = (TECHNO_s *)ledge;
@@ -13686,9 +13663,9 @@ i32 Action_CycleCharacter(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                           AIPACKET_s *packet, char **args, int argc, int flags,
                           f32 time) {
   i32 single_switch = 0;
-  if (packet == NULL || packet->pd0 == NULL || packet->pd0->obj == NULL)
+  if (packet == NULL || packet->owner == NULL || packet->owner->obj == NULL)
     return 1;
-  GameObject_s *obj = packet->pd0->obj;
+  GameObject_s *obj = packet->owner->obj;
   if (FreePlay == 0 || obj->b24c == -1)
     return 1;
   if (flags != 0) {
@@ -13722,7 +13699,7 @@ i32 Action_CycleCharacter(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   i32 ability = process->action_data_1;
   if (ability != -1) {
     if (process->action_data_5 == 0.0f ||
-        packet->pd0->character->p24->run_speed >= process->action_data_5) {
+        packet->owner->character->p24->run_speed >= process->action_data_5) {
       if (obj->capabilities & ability)
         return 1;
     }
@@ -13734,7 +13711,7 @@ i32 Action_CycleCharacter(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     return 0;
   }
   if (process->action_data_5 != 0.0f) {
-    if (packet->pd0->character->p24->run_speed >= process->action_data_5)
+    if (packet->owner->character->p24->run_speed >= process->action_data_5)
       return 1;
     process->action_timer += time;
     if (process->action_timer > process->action_data_4) {

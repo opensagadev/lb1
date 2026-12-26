@@ -1,6 +1,7 @@
 // gameapi/arcade_unk.cpp: placed by tools/new.py; file name unproven.
 
 #include "../nu2api/nucore/common.h"
+#include "gamemsg_unk.h"
 #include <stddef.h>
 
 #include "../batman/worldinfo_unk.h"
@@ -58,16 +59,16 @@ ARCADE_MODE_s Arcade_Mode[];
 // GLOBAL: LEGOBATMAN 0x009cd918
 extern i16 tLEVEL;
 // GLOBAL: LEGOBATMAN 0x009cd80c
-extern i16 tMODE;
+i16 tMODE;
 // GLOBAL: LEGOBATMAN 0x009cd824
-extern i16 tPLAY;
+i16 tPLAY;
 
 ARCADEITEM_s ArcadeItem = {&tLEVEL, 0, 1, 0, &tMODE, 0, 7, 0, &tPLAY, 0, 5};
 
 i32 Players_BothActive();
 
 // FUNCTION: LEGOBATMAN 0x00648140
-bool ArcadeBothPlayersActive(void) { return Players_BothActive() != 0; }
+bool Arcade_BothPlayersActive(void) { return Players_BothActive() != 0; }
 
 struct ArcLevel {
   char pad0[0x84];
@@ -167,20 +168,6 @@ void Arcade_DrawPanel(i32 paused) {
   }
 }
 
-struct ArcMsg {
-  char *text;
-  NUVEC *position;
-  NUVEC *target_position;
-  f32 scale;
-  f32 target_scale;
-  i32 pad14;
-  u32 flags;
-  f32 duration;
-  char pad20[8];
-  void *special;
-  char pad2c[0x23];
-  u8 slot_flags;
-};
 struct ArcCData {
   char pad0[0x16];
   i16 icon_model;
@@ -193,7 +180,7 @@ struct ArcGCData {
 };
 struct ArcPlayer;
 extern ArcPlayer *Player[2];
-extern ArcMsg AddGameMsg_Default;
+extern ADDGAMEMSG AddGameMsg_Default;
 extern ArcCData *CDataList;
 extern ArcGCData *GCDataList;
 extern WORLDINFO_s *WORLD;
@@ -212,11 +199,11 @@ menu_s *NewMenuBatte(i32, i32, i32);
 void NewRumbleAllPlayers(f32 strength, f32 duration, i32 frames, i32 flag);
 void GameCam_Judder(GAMECAMERA_s *camera, f32 amount, i32 axis, NUVEC *source);
 void GameCam_NewShake(void *camera, f32 amount, f32 duration, f32 extra);
-void *AddGameMsg(ArcMsg *message);
+struct GAMEMESSAGE_s *AddGameMsg(ADDGAMEMSG_s *message);
 
 // FUNCTION: LEGOBATMAN 0x00648390
 void Arcade_AwardPoint(i32 player_index, i32 reset_score, i32 unused) {
-  ArcMsg message = AddGameMsg_Default;
+  ADDGAMEMSG message = AddGameMsg_Default;
   NUVEC position;
   char text[32];
   i32 earned;
@@ -260,10 +247,10 @@ void Arcade_AwardPoint(i32 player_index, i32 reset_score, i32 unused) {
   }
   if (player_index == 0) {
     position.x = -0.015f;
-    message.slot_flags = 8;
+    message.b4f = 8;
   } else {
     position.x = 0.015f;
-    message.slot_flags = 2;
+    message.b4f = 2;
   }
   position.y = STATSPOSY;
   position.z = 1.0f;
@@ -352,7 +339,7 @@ extern u32 g_unk00aca448[];
 void PlaySfx(char *name, nuvec_s *position);
 
 // FUNCTION: LEGOBATMAN 0x00648740
-void Arcade_PadLight(i32 p) {
+void Arcade_AIKilled(i32 p) {
   if ((p == 0 || p == 1) && (g_unk0093f4f4[g_unk0093f550].flags & 2)) {
     if (Players_BothActive()) {
       g_unk00aca448[p] += 1;

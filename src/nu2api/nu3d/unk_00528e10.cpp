@@ -33,18 +33,12 @@ f32 NuQFntPrintLenV(VUFNT *font, const char *format, char *arguments);
 
 // GLOBAL: LEGOBATMAN 0x0094c070
 extern u32 pc_aspect_mode;
-extern f32 pc_aspect_0;
-extern f32 pc_aspect_1;
-extern f32 pc_aspect_2;
 extern f32 pc_aspect_3;
 
 void Unk_006ecc70(void);
 void NuRndrReleaseVertexBuffer(void);
 void NuRndrReleaseTextures(void);
 
-struct Unk00528e60Console {
-  void Initialize();
-};
 struct Unk00528e60Core {
   void FUN_0052e2d0();
   void FUN_0052ada0();
@@ -56,7 +50,7 @@ struct Unk00528e60Obj {
 };
 extern char g_unk_0094c078;
 extern i32 g_unk_009d58f4;
-extern Unk00528e60Console g_nuConsole;
+extern CNuConsole g_nuConsole;
 extern Unk00528e60Core g_d3dCoreGrab;
 extern Unk00528e60Obj g_unk_009d0888;
 void FUN_006ef490(void);
@@ -233,25 +227,25 @@ f32 PcInputAspectRatio(void) {
   volatile f32 r;
   switch (pc_aspect_mode) {
   case 0:
-    r = pc_aspect_0;
+    r = 1.3333334f;
     break;
   case 1:
-    r = pc_aspect_1;
+    r = 1.7777778f;
     break;
   case 2:
-    r = pc_aspect_2;
+    r = 1.6f;
     break;
   case 3:
     r = pc_aspect_3;
     break;
   default:
-    r = pc_aspect_0;
+    r = 1.3333334f;
     break;
   }
   return r;
 }
 
-extern u8 pc_flag_009d58f8;
+u8 pc_flag_009d58f8;
 
 extern i32 g_unk009d58f4;
 
@@ -541,11 +535,11 @@ extern "C" void PcSetGammaContrast(f32 gamma) {
 
 extern i32 pc_value_009d5900;
 
-struct KbOwnerView {
+struct NuKeyboardOwner {
   i32 SetMouseCooperative(i32 value);
   void FUN_0051eb40();
 };
-extern KbOwnerView g_unk009d0888;
+extern NuKeyboardOwner g_unk009d0888;
 
 struct GammaRampView {
   unsigned short red[256];

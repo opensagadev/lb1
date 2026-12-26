@@ -73,7 +73,8 @@ struct ListNodeView {
 static ListNodeView *g_listA_ad74d0 = 0;
 // GLOBAL: LEGOBATMAN 0x00ad7534
 static ListNodeView *g_listB_ad7534 = 0;
-extern i32 g_unk00ad75c4;
+struct CUT_LOCATOR_FUNCTION_ENTRY;
+extern CUT_LOCATOR_FUNCTION_ENTRY *CutSceneLocatorFunctions;
 extern numtx_s g_unk00ad75f0;
 
 // FUNCTION: LEGOBATMAN 0x006c9040
@@ -83,16 +84,16 @@ void Unk_006c9040(void) { g_listA_ad74d0 = 0; }
 void Unk_006c9050(i32 v) {
   g_listA_ad74d0 = 0;
   g_listB_ad7534 = 0;
-  g_unk00ad75c4 = v;
+  CutSceneLocatorFunctions = (CUT_LOCATOR_FUNCTION_ENTRY *)v;
   NuMtxSetIdentity(&g_unk00ad75f0);
 }
 
-struct Unk006c9ca0Alloc;
+struct ChainOwnerB;
 // GLOBAL: LEGOBATMAN 0x00ad7584
-extern Unk006c9ca0Alloc *g_unk00ad7584_6c9ca0;
+extern ChainOwnerB *g_unk00ad7584_6c9ca0;
 
 // FUNCTION: LEGOBATMAN 0x006c9080
-void Unk_006c9080(Unk006c9ca0Alloc *alloc) { g_unk00ad7584_6c9ca0 = alloc; }
+void Unk_006c9080(ChainOwnerB *alloc) { g_unk00ad7584_6c9ca0 = alloc; }
 
 // GLOBAL: LEGOBATMAN 0x00ad7520
 extern i32 g_unk00ad7520;
@@ -971,7 +972,7 @@ void Unk_InlineUser_006c9c40(Unk006c9c40CutScene *cs, f32 *mtx) {
   NuGCutSceneUpdateMtx(cs, mtx);
 }
 
-struct Unk006c9ca0Alloc {
+struct ChainOwnerB {
   void *Alloc(i32 size, i32 flags, const char *file, i32 line);
 };
 

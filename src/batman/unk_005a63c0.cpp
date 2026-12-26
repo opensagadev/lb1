@@ -4,6 +4,7 @@
 #include "../gameapi/anim_unk.h"
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gizmo_unk.h"
+#include "../gameapi/timer_unk.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nutrig_unk.h"
@@ -311,7 +312,7 @@ void Technos_Reset(Unk5a7010World *world, i32 unused, u32 *mask) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005a70e0
-i32 Techno_CheckFlag(TechnoViewWorld *world, TechnoViewTech *techno) {
+i32 GizTechno_CanUseTechno(TechnoViewWorld *world, TechnoViewTech *techno) {
   if (world && techno) {
     u16 flags = techno->type->flags;
     if (flags & 2) {
@@ -325,8 +326,6 @@ i32 Techno_CheckFlag(TechnoViewWorld *world, TechnoViewTech *techno) {
   }
   return 0;
 }
-
-extern f32 g_unk00851344;
 
 struct Unk5a7140Ent {
   char pad0[0x50];
@@ -349,12 +348,12 @@ Unk5a7140Ent *FindNearestTechno(Unk5a7140World *world, f32 *pos,
   Unk5a7140Ent *res = 0;
   Unk5a7140Ent *e = world->ents;
   f32 d;
-  f32 best = g_unk00851344;
+  f32 best = 1e9f;
   for (i32 i = 0; i < world->count; i++, e++) {
     if (tw != 0) {
       if ((e->flags8b & 2) && (e->flags8b & 1) &&
           *(f32 *)((char *)e + 0x60) != 2000000.0 &&
-          Techno_CheckFlag(tw, (TechnoViewTech *)e))
+          GizTechno_CanUseTechno(tw, (TechnoViewTech *)e))
         d = NuVecDistSqr((nuvec_s *)pos, (nuvec_s *)e->p5c, 0);
       else
         continue;
@@ -444,8 +443,6 @@ struct Unk5a73d0World {
   i32 count;
 };
 
-// GLOBAL: LEGOBATMAN 0x00a96028
-extern f32 g_unk00a96028;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern Unk5a73d0Player *g_unk00ab3960;
 // GLOBAL: LEGOBATMAN 0x00ab3964
@@ -559,10 +556,11 @@ void Technos_Draw(Unk5a73d0World *world) {
   i32 n, i, a;
   if (ent == 0)
     return;
-  NuFmod(g_unk00a96028, 0.5f);
-  pulse =
-      NuSinApprox((i32)(NuFmod(g_unk00a96028, 0.5f) * 2.0f * 65536.0)) * 0.15f +
-      0.85f;
+  NuFmod(GameTimer.time_elapsed_mod_seconds, 0.5f);
+  pulse = NuSinApprox((i32)(NuFmod(GameTimer.time_elapsed_mod_seconds, 0.5f) *
+                            2.0f * 65536.0)) *
+              0.15f +
+          0.85f;
   for (n = 0; n < world->count; n++, ent++) {
     if (!(ent->flags8b & 2))
       continue;
@@ -1159,8 +1157,8 @@ void FUN_005a8400(TechnoHoldWorld *world, TechnoHoldPlayer *player) {
         GameAudio_PlaySfx(0xb3, &player->pos, 0, 0);
         if (!(player->pad->pressed & g_unk0095f734)) {
           techno = player->techno;
-          if (Techno_CheckFlag((TechnoViewWorld *)player,
-                               (TechnoViewTech *)techno) &&
+          if (GizTechno_CanUseTechno((TechnoViewWorld *)player,
+                                     (TechnoViewTech *)techno) &&
               techno->in_use) {
             FUN_005a6750(techno, (i32)player);
             return;

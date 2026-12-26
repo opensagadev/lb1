@@ -43,7 +43,7 @@ typedef struct visibility_extent_scratch_s { // size 0x10
 extern NUMTX VisibilityAlternateAbsoluteMatrix;
 
 // GLOBAL: LEGOBATMAN 0x029edbf0
-extern NUMTX VisibilityAlternateWorldMatrix;
+NUMTX VisibilityAlternateWorldMatrix;
 
 // GLOBAL: LEGOBATMAN 0x029f2da0
 extern NUMTX VisibilityPrimaryAbsoluteMatrix;
@@ -115,7 +115,7 @@ typedef struct NUTIMEBAR { // partial layout
 } NUTIMEBAR;
 
 // GLOBAL: LEGOBATMAN 0x029f3fcc
-static i32 g_nuTimeBarEnabled = 0;
+i32 g_nuTimeBarEnabled = 0;
 
 void NuTimeGet(NUTIME *t);
 
@@ -381,7 +381,7 @@ i32 FUN_00717a90(i32 bar, i32 slot) {
 }
 
 // GLOBAL: LEGOBATMAN 0x029f3fd8
-extern i32 g_unk029f3fd8;
+i32 g_unk029f3fd8;
 
 // FUNCTION: LEGOBATMAN 0x00717ac0
 void Unk_00717ac0(void) { g_unk029f3fd8 = 1; }
@@ -411,7 +411,7 @@ extern NUMTX vmtx;
 // GLOBAL: LEGOBATMAN 0x029edb70
 extern NUMTX VisibilityPrimaryPlaneMatrix;
 // GLOBAL: LEGOBATMAN 0x029edc30
-extern NUMTX VisibilityAlternatePlaneMatrix;
+NUMTX VisibilityAlternatePlaneMatrix;
 
 // FUNCTION: LEGOBATMAN 0x006fd3a0
 static __declspec(noinline) void VisibilityAbsoluteFour(NUVEC4 *destination,
@@ -422,7 +422,7 @@ static __declspec(noinline) void VisibilityAbsoluteFour(NUVEC4 *destination,
   NU_FABS_STORE(destination->w, source->w);
 }
 
-extern i32 TreeInitialised;
+i32 TreeInitialised;
 extern f32 g_unk029e640c;
 extern f32 g_unk029f3414;
 extern f32 g_unk029e3c6c;
@@ -433,13 +433,13 @@ void NuMtxSetZero(numtx_s *m);
 void Unk_00717af0(void) {}
 
 // GLOBAL: LEGOBATMAN 0x029f3fd0
-extern i32 g_unk029f3fd0;
+i32 g_unk029f3fd0;
 
 // FUNCTION: LEGOBATMAN 0x00717b00
 void Unk_00717b00(i32 value) { g_unk029f3fd0 = value; }
 
 // GLOBAL: LEGOBATMAN 0x029f3fd4
-extern i32 g_unk029f3fd4;
+i32 g_unk029f3fd4;
 
 // FUNCTION: LEGOBATMAN 0x00717b10
 void Unk_00717b10(i32 value) { g_unk029f3fd4 = value; }
@@ -669,7 +669,7 @@ struct VisiClip {
   u8 pad0[0x20];
   u8 *clip_results;
 };
-extern VisiClip *myvisi;
+VisiClip *myvisi;
 
 // FUNCTION: LEGOBATMAN 0x00718250
 static void VisibilityTreeWalk(i32 root_index, VISIBILITY_INSTANCE_TREE *tree) {
@@ -1239,7 +1239,7 @@ struct NuPortalLocalViewPos {
 };
 extern NuPortalLocalViewPos NuPortalLocalView;
 static NUCAMERA *NuPortalCamera = 0;
-void NuVec4Mtx4Transform(NUVEC4 *out, const NUVEC4 *v, const NUMTX *m);
+void NuVec4MtxTransformH(NUVEC4 *out, const NUVEC4 *v, const NUMTX *m);
 
 // from saga-pc nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x00718e30
@@ -1295,22 +1295,22 @@ static NUPORTAL_FRUSTUM *buildFrustrum(NUVEC *minimum, NUVEC *maximum,
   camera_position.x = NuPortalLocalView.m30;
   camera_position.y = NuPortalLocalView.m31;
   camera_position.z = NuPortalLocalView.m32;
-  NuVec4Mtx4Transform((NUVEC4 *)&planes[0], (NUVEC4 *)&planes[0],
+  NuVec4MtxTransformH((NUVEC4 *)&planes[0], (NUVEC4 *)&planes[0],
                       (NUMTX *)&NuPortalLocalView);
   planes[0].d =
       -(planes[0].a * camera_position.x + planes[0].b * camera_position.y +
         planes[0].c * camera_position.z);
-  NuVec4Mtx4Transform((NUVEC4 *)&planes[1], (NUVEC4 *)&planes[1],
+  NuVec4MtxTransformH((NUVEC4 *)&planes[1], (NUVEC4 *)&planes[1],
                       (NUMTX *)&NuPortalLocalView);
   planes[1].d =
       -(planes[1].a * camera_position.x + planes[1].b * camera_position.y +
         planes[1].c * camera_position.z);
-  NuVec4Mtx4Transform((NUVEC4 *)&planes[2], (NUVEC4 *)&planes[2],
+  NuVec4MtxTransformH((NUVEC4 *)&planes[2], (NUVEC4 *)&planes[2],
                       (NUMTX *)&NuPortalLocalView);
   planes[2].d =
       -(planes[2].a * camera_position.x + planes[2].b * camera_position.y +
         planes[2].c * camera_position.z);
-  NuVec4Mtx4Transform((NUVEC4 *)&planes[3], (NUVEC4 *)&planes[3],
+  NuVec4MtxTransformH((NUVEC4 *)&planes[3], (NUVEC4 *)&planes[3],
                       (NUMTX *)&NuPortalLocalView);
   planes[3].d =
       -(planes[3].a * camera_position.x + planes[3].b * camera_position.y +
@@ -1937,25 +1937,25 @@ void NuHGobjPOIMtx(NUHGOBJ_EVAL *object, u8 index, NUMTX *world_matrix,
 }
 
 // GLOBAL: LEGOBATMAN 0x029f3ff4
-extern i32 g_unk029f3ff4;
+i32 g_unk029f3ff4;
 
 // FUNCTION: LEGOBATMAN 0x00719f70
 void Unk_00719f70(i32 value) { g_unk029f3ff4 = value; }
 
 // GLOBAL: LEGOBATMAN 0x029f3ff8
-extern i32 g_unk029f3ff8;
+i32 g_unk029f3ff8;
 
 // FUNCTION: LEGOBATMAN 0x00719f80
 void Unk_00719f80(i32 value) { g_unk029f3ff8 = value; }
 
 // GLOBAL: LEGOBATMAN 0x029f3ffc
-extern i32 g_unk029f3ffc;
+i32 g_unk029f3ffc;
 
 // FUNCTION: LEGOBATMAN 0x00719f90
 void Unk_00719f90(i32 value) { g_unk029f3ffc = value; }
 
 // GLOBAL: LEGOBATMAN 0x029f4000
-extern i32 g_unk029f4000;
+i32 g_unk029f4000;
 
 // FUNCTION: LEGOBATMAN 0x00719fa0
 void Unk_00719fa0(i32 value) { g_unk029f4000 = value; }

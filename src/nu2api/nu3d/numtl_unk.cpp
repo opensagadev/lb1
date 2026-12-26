@@ -911,11 +911,11 @@ void FUN_006f04f0(NUGSCN *scene) { NuGScnRndr((NUGSCN_s *)scene); }
 // Scene upload buffer (nugscn_dlist.cpp): start / cursor / end of the
 // temporary read buffer.
 // GLOBAL: LEGOBATMAN 0x029dcdd8
-extern u8 *g_unk029dcdd8;
+u8 *g_unk029dcdd8;
 // GLOBAL: LEGOBATMAN 0x029dcddc
-extern u8 *g_unk029dcddc;
+u8 *g_unk029dcddc;
 // GLOBAL: LEGOBATMAN 0x029dcde0
-extern u8 *g_unk029dcde0;
+u8 *g_unk029dcde0;
 // GLOBAL: LEGOBATMAN 0x009a1e70
 extern i32 g_unk009a1e70;
 // GLOBAL: LEGOBATMAN 0x00b109a8
@@ -1284,7 +1284,6 @@ extern i32 g_unk029f4630;
 extern i32 g_unk029f2b14;
 // GLOBAL: LEGOBATMAN 0x029f3d50
 extern NUVEC g_unk029f3d50;
-extern const f32 g_unk008514d0;
 
 struct Unk7258f0Cyl;
 struct Unk7272d0Face;
@@ -1327,7 +1326,7 @@ void FUN_00727880(i32 unused0, i32 unused1) {
       visible = 1;
       if (g_unk029e6960[i].direction.x >= 65536.0f) {
         offset.x = 0.0f;
-        offset.y = g_unk008514d0;
+        offset.y = -1.0f;
         offset.z = 0.0f;
         FUN_00727790(&offset);
         offset.y = -4.0f;
@@ -1668,7 +1667,7 @@ nulstnode_s *NuLstGetNext(nulst_s *list, nulstnode_s *node);
 void NuLstFree(nulstnode_s *node);
 struct Unk71fe90Obj;
 void NuDisplayListDestroyMtl(Unk71fe90Obj *obj);
-extern struct nulst_s *g_unk029f4644;
+struct nulst_s *g_unk029f4644;
 struct MtlFlags {
   short in_use : 1;
 };

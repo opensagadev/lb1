@@ -103,9 +103,9 @@ struct Unk4785a0Ent {
 extern Unk4785a0Ent g_unk0093d7bc[];
 extern f32 g_unk0093d774;
 extern f32 g_unk0093d778;
-extern f32 g_unk009c61ec;
-extern f32 g_unk009c61f0;
-extern f32 g_unk009c61f4;
+f32 g_unk009c61ec;
+f32 g_unk009c61f0;
+f32 g_unk009c61f4;
 // GLOBAL: LEGOBATMAN 0x00965318
 extern i32 g_unk00965318;
 // GLOBAL: LEGOBATMAN 0x0096531c
@@ -422,18 +422,12 @@ static f32 g_unk0093d7a4 = 0.7f;
 static f32 g_unk0093d7a8 = 1.0f;
 // GLOBAL: LEGOBATMAN 0x009c620c
 static f32 g_unk009c620c;
-// GLOBAL: LEGOBATMAN 0x008510b8
-extern f32 g_unk008510b8;
 // GLOBAL: LEGOBATMAN 0x00966b48
 extern f32 g_unk00966b48;
 // GLOBAL: LEGOBATMAN 0x00966b50
 extern f32 g_unk00966b50;
 // GLOBAL: LEGOBATMAN 0x009cca78
 extern f32 g_unk009cca78;
-// GLOBAL: LEGOBATMAN 0x00858948
-extern f32 g_unk00858948;
-// GLOBAL: LEGOBATMAN 0x008589fc
-extern f32 g_unk008589fc;
 // GLOBAL: LEGOBATMAN 0x009cd904
 extern i16 g_unk009cd904;
 // GLOBAL: LEGOBATMAN 0x009c61fc
@@ -683,11 +677,11 @@ extern i16 g_unk009cd8d8;
 // GLOBAL: LEGOBATMAN 0x009cd8dc
 extern i16 g_unk009cd8dc;
 // GLOBAL: LEGOBATMAN 0x009cd908
-extern i16 g_unk009cd908;
+i16 g_unk009cd908;
 // GLOBAL: LEGOBATMAN 0x009cd90c
-extern i16 g_unk009cd90c;
+i16 g_unk009cd90c;
 // GLOBAL: LEGOBATMAN 0x009c6204
-extern f32 g_unk009c6204;
+f32 g_unk009c6204;
 // GLOBAL: LEGOBATMAN 0x0093d788
 extern f32 g_unk0093d788;
 // GLOBAL: LEGOBATMAN 0x0093d78c
@@ -1185,7 +1179,7 @@ void FUN_0047ae20(Unk47e300State *ctx, Unk47e300Player *player, f32 x) {
   case 0:
     b = 0.0f;
     g_unk009c620c = 0.0f;
-    g_unk0093d7a4 = g_unk008510b8;
+    g_unk0093d7a4 = 0.7f;
     g_unk0093d7a8 = g_unk0093d7a0;
     break;
   case 1:
@@ -1221,7 +1215,7 @@ void FUN_0047ae20(Unk47e300State *ctx, Unk47e300Player *player, f32 x) {
                       0x4000) *
                   (f64)0.333f);
       } else {
-        g_unk0093d7a8 = g_unk00858948;
+        g_unk0093d7a8 = 0.333f;
       }
     }
     if (player->fa0 <= 0) {
@@ -1326,13 +1320,10 @@ void FUN_0047ae20(Unk47e300State *ctx, Unk47e300Player *player, f32 x) {
     return;
   }
   if (ctx->state < 5 || ctx->time < ctx->duration) {
-    FUN_0064e8a0(0.0f, 0.0f, g_unk008589fc, g_unk00858948,
-                 (f32)(g_unk0093d7a8 * (f64)0.333f), idx, player, d);
+    FUN_0064e8a0(0.0f, 0.0f, 1.1f, 0.333f, (f32)(g_unk0093d7a8 * (f64)0.333f),
+                 idx, player, d);
   }
 }
-
-// GLOBAL: LEGOBATMAN 0x00851108
-extern f32 g_unk00851108;
 
 i32 AddToCollection(i32 id);
 
@@ -1357,7 +1348,7 @@ void FUN_0047b660(Unk47e300State *stage, void *packet, f32 elapsed) {
       NextStatusStage((Unk0047c3c0Obj *)packet);
     } else if (previous < 0.5f && stage->time >= 0.5f) {
       GameAudio_PlaySfx(0x3e, 0, 0, 0);
-      NewStatusRumbleBuzz(-1, g_unk00851108, 0.0f, 0);
+      NewStatusRumbleBuzz(-1, 0.6f, 0.0f, 0);
     } else if (previous < 4.0f && stage->time >= 4.0f) {
       PlaySfx("Char_Icon_App", 0);
     }
@@ -1460,7 +1451,7 @@ void FUN_0047bae0(Unk47e300State *stage, void *packet, f32 elapsed) {
     g_unk009c61fc += (i16)((f64)elapsed * 65536.0 * 4.0);
     if (stage->time >= stage->duration) {
       GameAudio_PlaySfx(0x3f, 0, 0, 0);
-      NewStatusRumbleBuzz(-1, g_unk00851108, 0.0f, 0);
+      NewStatusRumbleBuzz(-1, 0.6f, 0.0f, 0);
       stage->time = 0.0f;
       stage->duration = 0.5f;
       stage->state = 3;
@@ -1478,7 +1469,7 @@ void FUN_0047bae0(Unk47e300State *stage, void *packet, f32 elapsed) {
     g_unk009c61fc += (i16)((f64)elapsed * 65536.0 * 4.0);
     if (stage->time >= stage->duration) {
       GameAudio_PlaySfx(0x3f, 0, 0, 0);
-      NewStatusRumbleBuzz(-1, g_unk00851108, 0.0f, 0);
+      NewStatusRumbleBuzz(-1, 0.6f, 0.0f, 0);
       stage->time = 0.0f;
       stage->duration = 0.5f;
       stage->state = 5;
@@ -1811,7 +1802,7 @@ extern f32 g_unk00965310;
 // GLOBAL: LEGOBATMAN 0x00ad7290
 extern f32 g_unk00ad7290;
 // GLOBAL: LEGOBATMAN 0x009cd910
-extern i16 g_unk009cd910;
+i16 g_unk009cd910;
 
 i32 DrawPanel3DObject(f32 x, f32 y, f32 z, f32 scale_x, f32 scale_y,
                       f32 scale_z, u16 rotate_x, u16 rotate_y, u16 rotate_z,
@@ -2137,9 +2128,9 @@ struct Unk47d990Packet {
   u8 displayed; // 0xcc
 };
 // GLOBAL: LEGOBATMAN 0x009cd7a4
-extern i16 g_unk009cd7a4;
+i16 g_unk009cd7a4;
 // GLOBAL: LEGOBATMAN 0x009cd7a8
-extern i16 g_unk009cd7a8;
+i16 g_unk009cd7a8;
 // GLOBAL: LEGOBATMAN 0x00ab0930
 extern i32 GOLDBRICKPOINTS;
 void FUN_0064c930(i32 current, i32 total, f32 x, f32 y, u16 angle, f32 scale,

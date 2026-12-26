@@ -9,6 +9,7 @@
 #include "../../numath/nuvec4.h"
 #include "../../numath/nuvec4_state.h"
 #include "../nu3d_types.h"
+#include "../nuqfnt.h"
 #include "pc_types.h"
 #include <d3d9.h>
 #include <stdio.h>
@@ -133,7 +134,7 @@ void Unk_InlineUser_006e4320(NUMTX *out, NUMTX *matrix) {
   PCSpecialTransposeMatrix(out, matrix);
 }
 
-extern i32 g_unk009d1018;
+i32 g_unk009d1018;
 
 // FUNCTION: LEGOBATMAN 0x006e43b0
 static void FUN_006e43b0(NUVEC *out, const NUVEC *in, const NUMTX *matrix) {
@@ -898,7 +899,7 @@ void PCGraphicsResizeEffectTexture(Unk6e4dd0Tex *texture, i32 width, i32 height,
   if (texture == NULL) {
     return;
   }
-  f32 m = texture->fmt != 1 ? g_unk008510f4 : 1.0f;
+  f32 m = texture->fmt != 1 ? 1.5f : 1.0f;
   i32 sz = (i32)((0u - (u32)texture->w * texture->h) * 4u);
   g_unk029dcbb8 += (u32)(sz * m);
   if (texture->f2c == -1 && texture->a != NULL) {
@@ -1154,17 +1155,17 @@ static void FUN_006e5590(i32 *s) {
 }
 
 extern i32 dat_00b10aa8;
-extern i32 dat_00b10aac;
-extern i32 dat_00b10ab0;
-extern i32 dat_00b10ab4;
-extern i32 dat_00b10ab8;
-extern i32 dat_00b10abc;
-extern i32 dat_00b10ac0;
-extern i32 dat_00b10ac4;
-extern i32 dat_00b10ac8;
-extern i32 dat_00b10acc;
-extern i32 dat_00b10ad0;
-extern i32 dat_00b10ad4;
+i32 dat_00b10aac;
+i32 dat_00b10ab0;
+i32 dat_00b10ab4;
+i32 dat_00b10ab8;
+i32 dat_00b10abc;
+i32 dat_00b10ac0;
+i32 dat_00b10ac4;
+i32 dat_00b10ac8;
+i32 dat_00b10acc;
+i32 dat_00b10ad0;
+i32 dat_00b10ad4;
 
 // FUNCTION: LEGOBATMAN 0x006e5600
 static void FUN_006e5600(i32 *s) {
@@ -1186,14 +1187,14 @@ extern i32 dat_00b10a78;
 extern i32 dat_00b10a7c;
 extern i32 dat_00b10a80;
 extern i32 dat_00b10a84;
-extern i32 dat_00b10a88;
-extern i32 dat_00b10a8c;
-extern i32 dat_00b10a90;
-extern i32 dat_00b10a94;
-extern i32 dat_00b10a98;
-extern i32 dat_00b10a9c;
-extern i32 dat_00b10aa0;
-extern i32 dat_00b10aa4;
+i32 dat_00b10a88;
+i32 dat_00b10a8c;
+i32 dat_00b10a90;
+i32 dat_00b10a94;
+i32 dat_00b10a98;
+i32 dat_00b10a9c;
+i32 dat_00b10aa0;
+i32 dat_00b10aa4;
 
 // FUNCTION: LEGOBATMAN 0x006e5670
 static void FUN_006e5670(i32 *s) {
@@ -1816,7 +1817,7 @@ void Unk_006e6320(void) {}
 void NuTexUnk006e6330() {}
 
 extern "C" void *NuMemAllocFn(int size, const char *file, int line);
-int NuTexCreate(NuTex *tex);
+int NuTexCreateNative(NuTex *tex);
 
 // GLOBAL: LEGOBATMAN 0x009a2190
 extern int g_nutex_unresolved_tid; // initialised to -1
@@ -1830,7 +1831,7 @@ int NuTexGetUnresolvedTextureTIDPS() {
     memset(tex, 0, 0x80);
     tex->unk74 = (int)g_nutex_unresolved_bits;
     tex->unk78 = 0x2080;
-    g_nutex_unresolved_tid = NuTexCreate(tex);
+    g_nutex_unresolved_tid = NuTexCreateNative(tex);
   }
   return g_nutex_unresolved_tid;
 }
@@ -1857,20 +1858,20 @@ int NuTexFormatBpp(int format) {
   }
 }
 
-i32 NuTexPixelBits(i32 type);
+i32 NuTexFormatBpp(i32 type);
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nu3d_pc_includes.cpp
 // FUNCTION: LEGOBATMAN 0x006e6400
 i32 NuTexImageSize(i32 type, i32 width, i32 height) {
-  return NuTexPixelBits(type) * width * height / 8;
+  return NuTexFormatBpp(type) * width * height / 8;
 }
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nu3d_pc_includes.cpp
 // FUNCTION: LEGOBATMAN 0x006e6430
 i32 NuTexImageSizeMips(i32 type, i32 width, i32 height, i32 mips) {
-  i32 bits = NuTexPixelBits(type);
+  i32 bits = NuTexFormatBpp(type);
   i32 size = (bits * width * height) >> 3;
   i32 level;
 
@@ -1922,7 +1923,7 @@ struct NuTexBmp { // 0x24
 // GLOBAL: LEGOBATMAN 0x029dddf0
 extern char g_unk029dddf0[];
 // GLOBAL: LEGOBATMAN 0x029dde70
-extern NuTexBmpColour g_unk029dde70[256];
+NuTexBmpColour g_unk029dde70[256];
 
 // FUNCTION: LEGOBATMAN 0x006e6490
 i32 _NuTexReadBitmapMM2(char *path, i32 mips, NuTexBmp *bitmap) {
@@ -2205,7 +2206,7 @@ void FUN_006e6920(Unk6e6920Info *info, Unk6e6920Tex *tex, u32 size,
 }
 
 // GLOBAL: LEGOBATMAN 0x029dcbd8
-extern i32 g_unk029dcbd8;
+i32 g_unk029dcbd8;
 
 // FUNCTION: LEGOBATMAN 0x006e6b90
 void Unk_006e6b90(void) {
@@ -2230,9 +2231,9 @@ struct WaterMaterial {
 };
 
 // GLOBAL: LEGOBATMAN 0x029dcbe0
-extern WaterMaterial *g_nutex_029dcbe0;
+WaterMaterial *g_nutex_029dcbe0;
 // GLOBAL: LEGOBATMAN 0x029dcbe4
-extern i32 g_nutex_029dcbe4;
+i32 g_nutex_029dcbe4;
 // GLOBAL: LEGOBATMAN 0x00ad31b8
 extern i32 g_unk00ad31b8;
 // GLOBAL: LEGOBATMAN 0x009a18bc
@@ -2240,7 +2241,7 @@ extern f32 g_unk009a18bc;
 // GLOBAL: LEGOBATMAN 0x009a18c0
 extern f32 g_unk009a18c0;
 // GLOBAL: LEGOBATMAN 0x029be638
-extern NUVEC4 g_unk029be638[32];
+NUVEC4 g_unk029be638[32];
 // GLOBAL: LEGOBATMAN 0x029f3d20
 extern "C" NUMTX CameraMtx;
 
@@ -2449,7 +2450,7 @@ void Unk_InlineUser_006e7020(void **a, void **b, void **c) {
   FUN_006e7020(0);
 }
 
-extern NuTexMat16 g_unk029965f8;
+NuTexMat16 g_unk029965f8;
 extern NuTexMat16 g_unk02996118;
 extern u32 g_unk00ad3b80;
 extern u32 g_unk00ad3b84;
@@ -2543,11 +2544,11 @@ extern f32 g_unk009a1a20;
 // GLOBAL: LEGOBATMAN 0x009a1a24
 extern f32 g_unk009a1a24;
 // GLOBAL: LEGOBATMAN 0x029de270
-extern NUMTX g_unk029de270;
+NUMTX g_unk029de270;
 // GLOBAL: LEGOBATMAN 0x029de2b0
-extern NUMTX g_unk029de2b0;
+NUMTX g_unk029de2b0;
 // GLOBAL: LEGOBATMAN 0x029de2f0
-extern NUMTX g_unk029de2f0;
+NUMTX g_unk029de2f0;
 
 // FUNCTION: LEGOBATMAN 0x006e7280
 void FUN_006e7280(NUMTX *view, NUMTX *projection) {
@@ -2723,32 +2724,6 @@ extern i32 NuQFntScanX;
 // TCS layout, from saga-pc nu2api/nu3d/nuqfnt.h
 
 // TCS layout, from saga-pc nu2api/nu3d/nuqfnt.h
-
-// TCS layout, from saga-pc nu2api/nu3d/nuqfnt.h
-struct vufnt_s {                              // size 0x4c
-  u8 unknown_0000[6];                         // 0x00
-  u16 flags;                                  // 0x06
-  i32 size;                                   // 0x08
-  i32 glyph_count;                            // 0x0c
-  i32 unicode_count;                          // 0x10
-  f32 height;                                 // 0x14
-  f32 baseline;                               // 0x18
-  f32 space_width;                            // 0x1c
-  i32 mode;                                   // 0x20
-  f32 ic_gap;                                 // 0x24
-  void *legacy_font;                          // 0x28
-  f32 *x_scale;                               // 0x2c
-  f32 *y_scale;                               // 0x30
-  VUFNTCHAR *glyphs;                          // 0x34
-  VUCHARIDX *unicode_map;                     // 0x38
-  void *hdr;                                  // 0x3c
-  struct numtl_s *material;                   // 0x40
-  u32 *color_abgr;                            // 0x44
-  struct nuqfnt_render_data_s *platform_data; // 0x48
-};
-
-// TCS layout, from saga-pc nu2api/nu3d/nuqfnt.h
-typedef struct vufnt_s VUFNT;
 
 // FUNCTION: LEGOBATMAN 0x006e7580
 void Unk_006e7580(i32 mode, u32 arg) { FUN_006e5bb0(mode, arg); }
@@ -3067,13 +3042,6 @@ static i32 NuQFntMapAdd(VUCHARIDX *map, i32 slot, u16 unicode, u16 index) {
 
 // The fields of NUMTL the font material set-up writes.
 #include "../numtl.h"
-
-struct nuqfnt_render_data_s { // size 0x58
-  u32 colour;                 // 0x00
-  u8 pad04[0x50 - 4];
-  f32 x_scale; // 0x50
-  f32 y_scale; // 0x54
-};
 
 struct numtl_s *NuMtlCreateEx(i32 count, u32 plane);
 void NuMtlUpdate(struct numtl_s *mtl);

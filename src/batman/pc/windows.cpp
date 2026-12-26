@@ -38,7 +38,7 @@ extern i32 g_mouseCursorTid; // -1 until created
 // GLOBAL: LEGOBATMAN 0x0094c320
 extern u8 g_mouseCursorBits[0x1080];
 // GLOBAL: LEGOBATMAN 0x009d1368
-extern CURSORMTL_s *g_mouseCursorMtl;
+CURSORMTL_s *g_mouseCursorMtl;
 
 struct nunativetex_s;
 i32 NuTexCreateNative(nunativetex_s *tex);
@@ -105,12 +105,12 @@ extern PcSettingsSaveView g_PCSettings;
 // GLOBAL: LEGOBATMAN 0x00ad31c4
 extern void *g_hwnd_0ad31c4;
 // GLOBAL: LEGOBATMAN 0x009d1380
-extern u32 g_pcScreenSaverEnabled;
-struct PC_STICKYKEYS_V {
+u32 g_pcScreenSaverEnabled;
+struct PC_STICKYKEYS {
   u32 cbSize;
   u32 dwFlags;
 };
-struct PC_FILTERKEYS_V {
+struct PC_FILTERKEYS {
   u32 cbSize;
   u32 dwFlags;
   u32 iWaitMSec;
@@ -118,9 +118,9 @@ struct PC_FILTERKEYS_V {
   u32 iRepeatMSec;
   u32 iBounceMSec;
 };
-extern PC_STICKYKEYS_V PcStickyKeys;
-extern PC_STICKYKEYS_V PcToggleKeys;
-extern PC_FILTERKEYS_V PcFilterKeys;
+extern PC_STICKYKEYS PcStickyKeys;
+extern PC_STICKYKEYS PcToggleKeys;
+extern PC_FILTERKEYS PcFilterKeys;
 __declspec(dllimport) i32 __stdcall DestroyWindow(void *hwnd);
 __declspec(dllimport) void __stdcall CoUninitialize(void);
 __declspec(dllimport) i32 __stdcall
@@ -230,8 +230,6 @@ extern i32 g_unk009d1370;
 extern void *g_unk009d1170;
 // GLOBAL: LEGOBATMAN 0x009d0888
 extern Unk0051e910 nu_keyboard_owner;
-// GLOBAL: LEGOBATMAN 0x00851120
-extern f32 g_unk00851120;
 // GLOBAL: LEGOBATMAN 0x00850fe4
 extern f32 g_unk00850fe4;
 __declspec(dllimport) void __stdcall PostQuitMessage(i32 code);
@@ -328,7 +326,7 @@ i32 __stdcall FUN_00528060(void *hwnd, u32 msg, u32 wparam, u32 lparam) {
     return DefWindowProcA(hwnd, 0x281, wparam, 0);
   case 0x219:
     if (wparam == 7 || wparam == 0x8000) {
-      nu_keyboard_owner.Set(g_unk00851120, 3);
+      nu_keyboard_owner.Set(2.0f, 3);
     }
   case 0x104:
     return 1;
