@@ -149,7 +149,7 @@ class Rounds:
     def committed(self):
         """(-distance, score) of HEAD's body once the function reads otherwise, else None."""
         if "committed" not in self.known:
-            out = tool("fingerprint", f"{self.addr:#x}", "--committed")
+            out = tool("loop/committed", f"{self.addr:#x}")
             if m := re.search(r"^committed (\d+) ([\d.]+)$", out, re.M):
                 self.known["committed"] = [int(m[1]), float(m[2])]
         if found := self.known.get("committed"):
@@ -605,16 +605,16 @@ def score(addr):
 
 
 def structure(addr):
-    """(fingerprint.py's distance, None if it gave none; what it says to print of it).
+    """(fingerprint's distance, None if it gave none; what it says to print of it).
     Its lines come in the order to fix them; the mnemonic counts are left to the spots."""
-    out = tool("fingerprint", f"{addr:#x}", keep=40000).splitlines()
+    out = tool("decomp", "fingerprint", f"{addr:#x}", keep=40000).splitlines()
     for i, line in enumerate(out):
         if m := re.match(rf"{addr:08x}\s+group (\w)\s+distance\s+(\d+)", line):
             differ = [l[:200] for l in out[i + 1:] if l.startswith("  ") and not l.startswith("  mnemonics:")]
             if len(differ) > 14:
-                differ[14:] = [f"  ... {len(differ) - 14} more: `tools/fingerprint.py {addr:#x}`"]
+                differ[14:] = [f"  ... {len(differ) - 14} more: `tools/decomp.py fingerprint {addr:#x}`"]
             return int(m[2]), "\n".join([f"structure: group {m[1]}, distance {m[2]}", *differ])
-    return None, "structure: fingerprint.py gave none: " + " ".join(out[-3:])[:300]
+    return None, "structure: fingerprint gave none: " + " ".join(out[-3:])[:300]
 
 
 def why(addr):

@@ -100,7 +100,7 @@ that differ. Usual causes: operation order, a field's type (`int` against
 - `tools/lb.py why 0x...` gives the score and names the source lines behind each
   differing spot; `tools/lb.py row 0x...` prints all there is to know before you
   write. [`docs/agents.md`](docs/agents.md) has the rest of the fast tools.
-- `tools/fingerprint.py 0x...` lists what your code does that the original does
+- `tools/decomp.py fingerprint 0x...` lists what your code does that the original does
   not, whatever the registers: calls, branches, reads and writes, frame. Fix
   them in that order.
 - `tools/permute.py 0x...` tries source variations; see its header.

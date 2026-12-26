@@ -219,6 +219,9 @@ class Lb1(project.Game):
         except SystemExit:
             return None
 
+    def compiled(self, function):
+        return match.compile_tu(function.unit)
+
     def _code(self, function, obj):
         return match.find(match.functions_in_obj(obj), function.name, match.SIG.get((function.unit, function.address)))[0]
 
@@ -250,6 +253,16 @@ class Lb1(project.Game):
         names = {a: mangled for s in reloccheck.sources() if match.annotations(s) and match.obj_path(s).exists()
                  for a, _, mangled in reloccheck.TU(s, match.obj_path(s)).mangled()}
         return project.Frame(bytes(code), self._bytes(function, len(code)).rstrip(PAD), callees.get, names.get)
+
+    @functools.cached_property
+    def symbols(self):
+        import identity
+        exe = reloccheck.Exe()
+        return identity.Symbols(reloccheck.Checker(identity.built(), exe), exe)
+
+    def facts(self, function, obj):
+        import identity
+        return identity.facts(self.symbols, self.original, function.unit, function.address, function.name, obj)
 
     def hints(self, function, obj):
         code, relocs = self._code(function, obj)
