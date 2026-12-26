@@ -659,11 +659,11 @@ extern i32 g_unk00965618;
 // GLOBAL: LEGOBATMAN 0x00aca8f8
 extern i32 g_unk00aca8f8;
 // GLOBAL: LEGOBATMAN 0x009cb070
-extern f32 g_unk009cb070;
+f32 g_unk009cb070;
 // GLOBAL: LEGOBATMAN 0x00ac7384
 extern f32 g_unk00ac7384;
 // GLOBAL: LEGOBATMAN 0x009cb060
-extern f32 g_unk009cb060;
+f32 g_unk009cb060;
 
 // FUNCTION: LEGOBATMAN 0x004b8420
 static i32 FUN_004b8420(JObj *object) {
@@ -2686,7 +2686,7 @@ void FUN_004bd190(JumpLinkA *a, JumpLinkB *b, u16 i, i16 j) {
 }
 
 // FUNCTION: LEGOBATMAN 0x004bd330
-void JumpLinkClear(JumpLinkView *a, JumpLinkView *b) {
+void Uncouple_Objects(JumpLinkView *a, JumpLinkView *b) {
   if (a != 0 && b != 0 && a->f1164 == 1 && b->f1164 == 2) {
     a->f1164 = 0;
     a->f1160 = 0;
@@ -3762,7 +3762,7 @@ extern i32 g_unk00aca580;
 // GLOBAL: LEGOBATMAN 0x009612e4
 extern f32 Unk009612e4;
 // GLOBAL: LEGOBATMAN 0x009cb0e4
-extern i32 g_unk009cb0e4;
+i32 g_unk009cb0e4;
 // GLOBAL: LEGOBATMAN 0x00ab3648
 extern i32 g_unk00ab3648;
 // GLOBAL: LEGOBATMAN 0x00ab364c
@@ -5128,7 +5128,7 @@ i32 FUN_004c1a90(JObj *o) {
 }
 
 // FUNCTION: LEGOBATMAN 0x004c1bd0
-u32 Jump_CheckFlags(FlagView *o) {
+u32 ObjBlocking(FlagView *o) {
   u64 f = ((CInfoEntry *)CInfo)[o->b9db].flags;
   if ((f & 0x4000000) != 0 || ((f & 0x8000000) != 0 && (o->f9e4 & 0x20000)) ||
       SpecialMove_VictimIgnoreAttacks((char *)o) != 0) {
@@ -6082,7 +6082,7 @@ extern f32 FRAMETIME;
 extern double g_unk00851018;
 
 // FUNCTION: LEGOBATMAN 0x004c36a0
-void Jump_CalcLaunchVel(f32 *out, f32 *p, f32 *q, f32 *r, f32 spd, f32 grav) {
+void MakeThrowVector(f32 *out, f32 *p, f32 *q, f32 *r, f32 spd, f32 grav) {
   nuvec_s cur;
   f32 horizontal[3];
   f32 d[3];
@@ -6389,7 +6389,7 @@ extern BladeInfo g_unk00941770[];
 // GLOBAL: LEGOBATMAN 0x00962144
 extern i32 g_unk00962144;
 // GLOBAL: LEGOBATMAN 0x009cb0d8
-extern i32 g_unk009cb0d8;
+i32 g_unk009cb0d8;
 // GLOBAL: LEGOBATMAN 0x009cb094
 extern f32 g_unk009cb094;
 // GLOBAL: LEGOBATMAN 0x00941728
@@ -6417,7 +6417,7 @@ PART_s *HitParts(GameObject_s *excluded_owner, nuvec_s *points, i32 point_count,
 void KillPart(PART_s *part, i32 reason);
 void DeflectPart(PART_s *part, Deflector00435ea0 *object, f32 speed,
                  f32 gravity, i32 deflect, i32 debris);
-void AiSetAlert(void *obj, nuvec_s *pos, int flag);
+void AlertSurroundingCreatures(void *obj, nuvec_s *pos, int flag);
 u8 *Unk_005f40d0(u8 *obj, u64 need, u64 excl, i32 c, i32 b);
 
 // Weapon streaks, pushes and hits; saga LightSabreStreakCode.
@@ -6654,12 +6654,12 @@ static void FUN_004c3ab0(StreakObj *object, i32 blade, i32 effect) {
               object->character_context != 0x10 &&
               object->character_context != 0xd &&
               object->character_context != 0xe &&
-              !Jump_CheckFlags((FlagView *)object) &&
+              !ObjBlocking((FlagView *)object) &&
               target->character_context != 5 &&
               target->character_context != 0x10 &&
               target->character_context != 0xd &&
               target->character_context != 0xe &&
-              !Jump_CheckFlags((FlagView *)target)) {
+              !ObjBlocking((FlagView *)target)) {
             GameAudio_PlaySfx(0x57, &points[point], 0, 0);
             g_unk009cb094 =
                 (f32)((qrand() * (f64)(1.0f / 65535.0f)) * 0.3f + 0.3f);
@@ -6682,7 +6682,7 @@ static void FUN_004c3ab0(StreakObj *object, i32 blade, i32 effect) {
       AddGameDebris(((Unk4c3920World *)WORLD)->p138, effect,
                     &points[nearest_point]);
       if (!CannotKill((Obj005dfb50 *)nearest) &&
-          !Jump_CheckFlags((FlagView *)nearest)) {
+          !ObjBlocking((FlagView *)nearest)) {
         i32 damage = object->sabre_damage;
         if (damage > 0 && nearest->player_active) {
           damage = 1;
@@ -6715,7 +6715,7 @@ static void FUN_004c3ab0(StreakObj *object, i32 blade, i32 effect) {
               }
             }
           }
-          AiSetAlert(object, &points[0], 1);
+          AlertSurroundingCreatures(object, &points[0], 1);
         }
         return;
       }
@@ -6750,7 +6750,7 @@ static void FUN_004c3ab0(StreakObj *object, i32 blade, i32 effect) {
         DeflectPart(part, (Deflector00435ea0 *)object, ForceThrowSpeed,
                     ForceThrowGravity, 0, effect);
       }
-      AiSetAlert(object, &points[0], 0);
+      AlertSurroundingCreatures(object, &points[0], 0);
     }
   }
 }
@@ -7447,8 +7447,8 @@ static void FUN_004c5860(JObj *object, i32 action_pressed, i32 action_held,
         object->character_context != 0xd && object->character_context != 0xe &&
         object->character_context != 0x2e &&
         (object->flags_130c & 0x4000000) == 0 &&
-        !Jump_CheckFlags((FlagView *)object) &&
-        object->character_context != 8 && object->character_context != 0x1b &&
+        !ObjBlocking((FlagView *)object) && object->character_context != 8 &&
+        object->character_context != 0x1b &&
         object->character_context != 0x1d) {
       if (object->b24d != 0 && object->pad->input_magnitude == 0.0f &&
           ANIMS[OF(i16, 0x1634)] != NULL &&
@@ -7607,7 +7607,8 @@ static void FUN_004c69f0(JObj *object, JForce *force, u8 *animation) {
 
 i32 GizForce_Complete(void *g);
 i32 Unk_HasMatchingListId(void *obj, void *src);
-void AiSetAlert(struct AiAlertObj *obj, struct nuvec_s *pos, i32 flag);
+void AlertSurroundingCreatures(struct AiAlertObj *obj, struct nuvec_s *pos,
+                               i32 flag);
 u16 GizForces_AngleToForce(nuvec_s *position, void *force);
 void FUN_00489c60(void *a, void *b);
 void NewRumble(struct nupad_s *pad, f32 strength, i32 frames);
@@ -7630,7 +7631,7 @@ static void FUN_004c6ae0(char *obj, i32 held, i32 pressed) {
       } else {
         can_use = !Unk_HasMatchingListId(JF(char *, 0x1618), obj);
       }
-      AiSetAlert(obj, (nuvec_s *)(obj + 0x80), 0);
+      AlertSurroundingCreatures(obj, (nuvec_s *)(obj + 0x80), 0);
       if (can_use) {
         if ((JF(u8, 0x1fc) & 0x80) && JF(u8, 0x254) != 0 &&
             JF(f32, 0x10f8) > 0.0f &&
@@ -7641,7 +7642,7 @@ static void FUN_004c6ae0(char *obj, i32 held, i32 pressed) {
           *(char **)(JF(char *, 0x1618) + 0x38) = obj;
           JF(u16, 0x12f6) = GizForces_AngleToForce((nuvec_s *)(obj + 0x5c),
                                                    JF(char *, 0x1618));
-          AiSetAlert(obj, (nuvec_s *)(obj + 0x80), 0);
+          AlertSurroundingCreatures(obj, (nuvec_s *)(obj + 0x80), 0);
           FUN_004c69f0((JObj *)obj, JF(JForce *, 0x1618), JF(u8 *, 0x1624));
         }
       }
@@ -7958,7 +7959,7 @@ i32 Move_CanGrabPair(MvPair *a, MvPair *b) {
 }
 
 // FUNCTION: LEGOBATMAN 0x004c9cf0
-void ClearForceBack() {
+void ResetForceBack() {
   ForceBackObj = NULL;
   ForceBackPos = NULL;
 }
@@ -8944,14 +8945,14 @@ void MoveRocketKeep(MoveObj *object) { FireBountyHunterRocket(object); }
 // GLOBAL: LEGOBATMAN 0x00ac7464
 extern i16 *Unk00ac7464;
 // GLOBAL: LEGOBATMAN 0x009cb0e0
-extern i32 Unk009cb0e0;
+i32 Unk009cb0e0;
 // GLOBAL: LEGOBATMAN 0x00ad1178
 extern i32 Arcade;
 i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage,
               u16 flags, i32 probe, i32 context);
 void NewBuzz(nupad_s *pad, f32 duration, i32 frames);
 void GameCam_HitJudder(void);
-void Arcade_PadLight(i32 p);
+void Arcade_AIKilled(i32 p);
 
 // FUNCTION: LEGOBATMAN 0x004c8de0
 // from saga-pc legogame/move.cpp ForcePushed_MoveCode (object in edi)
@@ -9002,7 +9003,7 @@ static void ForcePushed_MoveCode(MoveObj *object) {
       }
       if ((source->player_index == 0 || source->player_index == 1) &&
           target->player_index == -1 && Arcade != 0) {
-        Arcade_PadLight(source->player_index);
+        Arcade_AIKilled(source->player_index);
       }
       NewRumble(source->pad->bound_pad, 0.5f, 0);
       NewBuzz(source->pad->bound_pad, 0.1f, 0);
@@ -11011,7 +11012,7 @@ extern AddPartParams Default_ADDPART;
 // GLOBAL: LEGOBATMAN 0x00963240
 extern i32 g_unk00963240;
 // GLOBAL: LEGOBATMAN 0x009cb078
-extern nuvec_s poopos[2];
+nuvec_s poopos[2];
 void PlaySfxAndSetVolume(char *name, nuvec_s *pos, f32 volume);
 void NuSpecialGetRadius(nuhspecial_s *sp, nuvec_s *center, f32 *radius);
 PART_s *AddPart(PooAddPart *params);
@@ -12194,17 +12195,17 @@ void Cheat_SpecialHits(float damage, nuvec_s *position) {
 // GLOBAL: LEGOBATMAN 0x009cb0bc
 extern f32 g_unk009cb0bc;
 // GLOBAL: LEGOBATMAN 0x009cb0b8
-extern f32 g_unk009cb0b8;
+f32 g_unk009cb0b8;
 // GLOBAL: LEGOBATMAN 0x009ca80c
 extern GravityLevel *g_unk009ca80c;
 // GLOBAL: LEGOBATMAN 0x009ca810
-extern GravityLevel *g_unk009ca810;
+GravityLevel *g_unk009ca810;
 // GLOBAL: LEGOBATMAN 0x009ca878
 extern GravityLevel *g_unk009ca878;
 // GLOBAL: LEGOBATMAN 0x009ca85c
-extern GravityLevel *g_unk009ca85c;
+GravityLevel *g_unk009ca85c;
 // GLOBAL: LEGOBATMAN 0x009ca860
-extern GravityLevel *g_unk009ca860;
+GravityLevel *g_unk009ca860;
 // GLOBAL: LEGOBATMAN 0x009ca864
 extern GravityLevel *g_unk009ca864;
 // GLOBAL: LEGOBATMAN 0x009364d4
@@ -14448,7 +14449,8 @@ struct DragWorld {
 };
 extern WORLDINFO_s *WORLD;
 extern f32 FRAMETIME;
-extern char *AREA_9ca8e8, *AREA_9ca928, *AREA_9ca900, *AREA_9ca938;
+char *AREA_9ca8e8;
+extern char *AREA_9ca928, *AREA_9ca900, *AREA_9ca938;
 void DropInOutCode(GameObject_s *o);
 void ApplyGravity(void *o, f32 *a, f32 b, f32 c, f32 *d);
 i32 KillGameObject(void *obj, i32 a, i32 b);
@@ -14963,7 +14965,7 @@ extern i32 g_unk00aca580;
 // GLOBAL: LEGOBATMAN 0x00962144
 extern i32 g_unk00962144;
 // GLOBAL: LEGOBATMAN 0x00ace09c
-extern i32 g_unk00ace09c;
+i32 g_unk00ace09c;
 // GLOBAL: LEGOBATMAN 0x00ace098
 extern i32 g_unk00ace098;
 // GLOBAL: LEGOBATMAN 0x00960528
@@ -14973,7 +14975,7 @@ extern f32 rocket_speed;
 // GLOBAL: LEGOBATMAN 0x009364fc
 extern u16 g_unk009364fc;
 // GLOBAL: LEGOBATMAN 0x009cb098
-extern i32 testlaser_type;
+i32 testlaser_type;
 // GLOBAL: LEGOBATMAN 0x0094174c
 extern f32 testlaser_sizew;
 // GLOBAL: LEGOBATMAN 0x00941750
@@ -15031,7 +15033,7 @@ void AddVariableShotDebrisEffectTimed5(i32 effect_index, nuvec_s *position,
 i32 NewRayCastScaleYMask(nuvec_s *position, nuvec_s *movement, f32 radius,
                          f32 scale_y, i32 scan_flags, u32 terrain_mask);
 f32 NewRayCastGetTOFI(void);
-u32 Jump_CheckFlags(FlagView *o);
+u32 ObjBlocking(FlagView *o);
 i32 GameAudio_GetSfxId(i32 sfx);
 void FUN_005a0300(i32 sfx_id, char *obj, nuvec_s *position, i32 unused);
 i32 GetMenuID();
@@ -15378,7 +15380,7 @@ void FUN_004d6360(void) {
             if (hit && g_unk009cb094 <= 0.0f && OF(u8, 0x39) == 0 &&
                 OF(u8, 0x9db) != 5 && OF(u8, 0x9db) != 0x10 &&
                 OF(u8, 0x9db) != 0xd && OF(u8, 0x9db) != 0xe &&
-                !Jump_CheckFlags((FlagView *)object)) {
+                !ObjBlocking((FlagView *)object)) {
               FUN_005a0300(GameAudio_GetSfxId(0x57), object, &point, 1);
               g_unk009cb094 = (qrand() * (1.0f / 65535.0f)) * 0.3f + 0.3f;
               if (GetMenuID() == -1) {
@@ -15531,7 +15533,7 @@ extern f32 FRAMETIME;
 // GLOBAL: LEGOBATMAN 0x009ca88c
 extern char *g_unk009ca88c;
 // GLOBAL: LEGOBATMAN 0x009cb0a8
-extern void (*g_unk009cb0a8)(GameObject_s *object);
+void (*g_unk009cb0a8)(GameObject_s *object);
 // GLOBAL: LEGOBATMAN 0x00aca580
 extern i32 g_unk00aca580;
 struct VehCharData {
@@ -16048,7 +16050,7 @@ extern i32 HIGHGAMEOBJECT;
 extern i32 Arcade;
 void NewBuzz(void *pad, f32 time, i32 frames);
 void GameCam_HitJudder(void);
-void Arcade_PadLight(i32 player);
+void Arcade_AIKilled(i32 player);
 
 // FUNCTION: LEGOBATMAN 0x004d8b20
 void Move_DEFAULT(GameObject_s *object) {

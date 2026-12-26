@@ -196,8 +196,8 @@ extern "C" void NuSpecialGetBounds(nuhspecial_s *special, nuvec_s *min,
                                    nuvec_s *max);
 int NuSpecialExistsFn(nuhspecial_s *sp);
 numtx_s *NuSpecialGetInstanceMtx(nuhspecial_s *special);
-extern Unk608c40Vec g_unk00aca774;
-extern i32 g_unk00aca780;
+Unk608c40Vec g_unk00aca774;
+i32 g_unk00aca780;
 
 // FUNCTION: LEGOBATMAN 0x00608c40
 void PushBlock_ActivateUnk00608c40(WORLDINFO_s *world, PUSHBLOCK *block,
@@ -489,7 +489,7 @@ Unk609660Obj *FUN_00608fc0(WORLDINFO_s *world, Unk608fc0Obj *object,
   }
   return (Unk609660Obj *)nearest;
 }
-void AiSetAlert(void *a, void *b, i32 c);
+void AlertSurroundingCreatures(void *a, void *b, i32 c);
 
 // FUNCTION: LEGOBATMAN 0x00609660
 i32 FUN_00609660(Unk609660Src *src) {
@@ -499,7 +499,7 @@ i32 FUN_00609660(Unk609660Src *src) {
     if ((f & 0x1000000) != 0) {
       o->flags = f | 1;
       o->p30 = src;
-      AiSetAlert(src, (char *)src + 0x80, 0);
+      AlertSurroundingCreatures(src, (char *)src + 0x80, 0);
       return 1;
     }
   } else {
@@ -1975,7 +1975,7 @@ struct Unk60c770World {
 // GLOBAL: LEGOBATMAN 0x00aca780
 extern i32 g_unk00aca780;
 // GLOBAL: LEGOBATMAN 0x00aca784
-extern i32 g_unk00aca784;
+i32 g_unk00aca784;
 // GLOBAL: LEGOBATMAN 0x0096307c
 static f32 g_unk0096307c = -0.006f; // corner inset
 // GLOBAL: LEGOBATMAN 0x00963078

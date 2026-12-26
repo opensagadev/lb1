@@ -242,7 +242,7 @@ extern "C" void PlatOnOff(i32 index, i32 enabled);
 // GLOBAL: LEGOBATMAN 0x00ac75c0
 extern BOLT g_unk00ac75c0[32];
 // GLOBAL: LEGOBATMAN 0x00ac9cc0
-extern i32 g_unk00ac9cc0;
+i32 g_unk00ac9cc0;
 // GLOBAL: LEGOBATMAN 0x00ac9cd8
 extern f32 g_unk00ac9cd8;
 // GLOBAL: LEGOBATMAN 0x00ac9cdc
@@ -432,7 +432,7 @@ BOLT *Bolt_Alloc() {
 }
 
 // GLOBAL: LEGOBATMAN 0x00ac9cc8
-extern i32 g_unk00ac9cc8;
+i32 g_unk00ac9cc8;
 
 // FUNCTION: LEGOBATMAN 0x005e8160
 BOLT *Unk_005e8160() {
@@ -833,7 +833,7 @@ static nugscn_s *BT_scene = 0;
 // GLOBAL: LEGOBATMAN 0x00ac75a8
 static BTWorld_s *BT_worldinfo = 0;
 // GLOBAL: LEGOBATMAN 0x00ac75ac
-extern i32 g_unk00ac75ac;
+i32 g_unk00ac75ac;
 // GLOBAL: LEGOBATMAN 0x00ac75a4
 static i32 BT_gdeb_moving_count;
 // GLOBAL: LEGOBATMAN 0x00a958ac
@@ -1830,7 +1830,7 @@ void NewRumble(nupad_s *pad, f32 strength, i32 unused);
 void NewBuzz(nupad_s *pad, float duration, i32 unused);
 void GameCam_HitJudder(void);
 struct FlagView;
-u32 Jump_CheckFlags(FlagView *o);
+u32 ObjBlocking(FlagView *o);
 struct Obj005dfb50;
 i32 CannotKill(Obj005dfb50 *obj);
 struct Unk63a200Obj;
@@ -1945,7 +1945,7 @@ void Bolt_HitGameObjectRC(NETMESSAGE &message) {
   } else if (bolt->owner != NULL && object->ignored_owner == bolt->owner) {
     keep = 1;
   } else if (((bolt->flags & 0x100) == 0 || deflect) &&
-             (Jump_CheckFlags((FlagView *)object) || deflect ||
+             (ObjBlocking((FlagView *)object) || deflect ||
               (CInfo[object->character_context].flags & 0x800000) != 0 ||
               ((CInfo[object->character_context].flags & 0x1000000) != 0 &&
                (object->jump_flags & 1) != 0) ||
@@ -2175,9 +2175,9 @@ extern u16 temp_xrot;
 // GLOBAL: LEGOBATMAN 0x00961c5c
 extern f32 BoltShootParameter;
 // GLOBAL: LEGOBATMAN 0x00ac7594
-extern i32 g_unk00ac7594;
+i32 g_unk00ac7594;
 // GLOBAL: LEGOBATMAN 0x00ac75b0
-extern NUVEC g_unk00ac75b0;
+NUVEC g_unk00ac75b0;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 
@@ -2193,9 +2193,9 @@ extern f32 g_unk009ca98c;
 // GLOBAL: LEGOBATMAN 0x00aca588
 extern i32 g_unk00aca588;
 // GLOBAL: LEGOBATMAN 0x00ac759c
-extern i32 (*Bolt_HitPlatFn)(BOLT *);
+i32 (*Bolt_HitPlatFn)(BOLT *);
 // GLOBAL: LEGOBATMAN 0x00ac75a0
-extern void (*Bolt_HitCustomFn)(BOLT *, NUVEC *);
+void (*Bolt_HitCustomFn)(BOLT *, NUVEC *);
 // GLOBAL: LEGOBATMAN 0x00ab3648
 extern i32 HIGHGAMEOBJECT;
 
@@ -2747,11 +2747,11 @@ extern i32 HIGHGAMEOBJECT;
 // GLOBAL: LEGOBATMAN 0x00ad3b60
 extern nuvec_s nuvec_zero;
 // GLOBAL: LEGOBATMAN 0x00ac9cd0
-extern i32 BoltNoObjectMomentum;
+i32 BoltNoObjectMomentum;
 // GLOBAL: LEGOBATMAN 0x00ac9cd4
-extern i32 (*InitBolt_AddMomentumType)(BOLT *, BoltObj_s *, NUVEC *);
+i32 (*InitBolt_AddMomentumType)(BOLT *, BoltObj_s *, NUVEC *);
 // GLOBAL: LEGOBATMAN 0x00ac9ce0
-extern i32 (*BoltInitSfxFn)(BoltObj_s *);
+i32 (*BoltInitSfxFn)(BoltObj_s *);
 
 struct BoltItemType_s {
   u8 pad0[0xea];

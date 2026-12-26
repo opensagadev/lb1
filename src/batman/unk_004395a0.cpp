@@ -167,7 +167,7 @@ void Episodes_CompleteAllSuperStories(void) {
   }
 }
 
-extern i32 g_unk009c5a64;
+i32 g_unk009c5a64;
 
 struct SplashWorldView;
 struct BLOWUPOBJ_s {
@@ -292,12 +292,6 @@ struct DynGroup;
 struct nugspline_s;
 struct PLAYERITEMTYPE_s;
 char *NuSpecialGetName(nuhspecial_s *sp);
-GameObject_s *FUN_00448f80(i32 model, nuvec_s *position, i32 angle,
-                           char *script_name, DynPathInfo *path_info,
-                           DynGroup *group, i32 set_on_surface,
-                           struct nugspline_s *spline, nuvec_s *spline_offset,
-                           i32 spline_mode, i32 creature_set,
-                           struct PLAYERITEMTYPE_s *item);
 extern i32 netclient;
 // GLOBAL: LEGOBATMAN 0x009ca904
 extern i32 g_unk009ca904;
@@ -317,8 +311,8 @@ void GameBlowUpBlownUpFn_Batman(GIZMOBLOWUP_s *blowup) {
       char *name = NuSpecialGetName(
           (nuhspecial_s *)(*(char **)((char *)blowup + 0xb0) + 0x30));
       if (name != 0 && NuStrIStr(name, "bin") != 0) {
-        FUN_00448f80(g_unk0093646c, (nuvec_s *)((char *)blowup + 0x30), 0,
-                     "rat", 0, 0, 1, 0, 0, 0, 0x10, 0);
+        AddDynamicCreature(g_unk0093646c, (nuvec_s *)((char *)blowup + 0x30), 0,
+                           "rat", 0, 0, 1, 0, 0, 0, 0x10, 0);
       }
     }
   }
@@ -380,7 +374,7 @@ extern void *g_9c9fc0;
 // GLOBAL: LEGOBATMAN 0x009c59cc
 extern GAMESAVE_s *g_unk009c59cc;
 // GLOBAL: LEGOBATMAN 0x009cdaa0
-extern i16 g_unk009cdaa0;
+i16 g_unk009cdaa0;
 // GLOBAL: LEGOBATMAN 0x00a957f8
 extern char **TTab;
 
@@ -1325,7 +1319,7 @@ extern i16 g_unk009cd708;
 // GLOBAL: LEGOBATMAN 0x009cd710
 extern i16 g_unk009cd710;
 // GLOBAL: LEGOBATMAN 0x009cd71c
-extern i16 g_unk009cd71c;
+i16 g_unk009cd71c;
 // GLOBAL: LEGOBATMAN 0x009cd720
 extern i16 g_unk009cd720;
 // GLOBAL: LEGOBATMAN 0x009cd738
@@ -1333,9 +1327,9 @@ extern i16 g_unk009cd738;
 // GLOBAL: LEGOBATMAN 0x009cd74c
 extern i16 g_unk009cd74c;
 // GLOBAL: LEGOBATMAN 0x009cd758
-extern i16 g_unk009cd758;
+i16 g_unk009cd758;
 // GLOBAL: LEGOBATMAN 0x009cd760
-extern i16 g_unk009cd760;
+i16 g_unk009cd760;
 // GLOBAL: LEGOBATMAN 0x009cd768
 extern i16 g_unk009cd768;
 // GLOBAL: LEGOBATMAN 0x009cd770
@@ -1343,9 +1337,9 @@ extern i16 g_unk009cd770;
 // GLOBAL: LEGOBATMAN 0x009cd790
 extern i16 g_unk009cd790;
 // GLOBAL: LEGOBATMAN 0x009cd7b8
-extern i16 g_unk009cd7b8;
+i16 g_unk009cd7b8;
 // GLOBAL: LEGOBATMAN 0x009cd7bc
-extern i16 g_unk009cd7bc;
+i16 g_unk009cd7bc;
 // GLOBAL: LEGOBATMAN 0x009cd7ec
 extern i16 g_unk009cd7ec;
 // GLOBAL: LEGOBATMAN 0x009cd870
@@ -1361,7 +1355,7 @@ extern i16 g_unk009cd8dc;
 // GLOBAL: LEGOBATMAN 0x009cd904
 extern i16 g_unk009cd904;
 // GLOBAL: LEGOBATMAN 0x009cdaa8
-extern i16 g_unk009cdaa8;
+i16 g_unk009cdaa8;
 // GLOBAL: LEGOBATMAN 0x00a9473c
 extern void *g_unk00a9473c;
 // GLOBAL: LEGOBATMAN 0x00a9475c
@@ -1373,19 +1367,19 @@ extern char *g_unk00a957fc;
 // GLOBAL: LEGOBATMAN 0x00a95800
 extern char *g_unk00a95800;
 // GLOBAL: LEGOBATMAN 0x00a95804
-extern char *g_unk00a95804;
+char *g_unk00a95804;
 // GLOBAL: LEGOBATMAN 0x00a95808
-extern char *g_unk00a95808;
+char *g_unk00a95808;
 // GLOBAL: LEGOBATMAN 0x00a9580c
 extern char *LEGOASCII_BIGARROW;
 // GLOBAL: LEGOBATMAN 0x00a95818
-extern void *g_unk00a95818;
+void *g_unk00a95818;
 // GLOBAL: LEGOBATMAN 0x00a9581c
 extern i16 *g_unk00a9581c;
 // GLOBAL: LEGOBATMAN 0x00a95824
 extern i16 *g_unk00a95824;
 // GLOBAL: LEGOBATMAN 0x00a95828
-extern void *g_unk00a95828;
+void *g_unk00a95828;
 // GLOBAL: LEGOBATMAN 0x00a9582c
 extern i16 *g_unk00a9582c;
 // GLOBAL: LEGOBATMAN 0x00a95830
@@ -1395,7 +1389,7 @@ extern void *g_unk00a95834;
 // GLOBAL: LEGOBATMAN 0x00a95838
 extern i16 *g_unk00a95838;
 // GLOBAL: LEGOBATMAN 0x00a9583c
-extern void *g_unk00a9583c;
+void *g_unk00a9583c;
 // GLOBAL: LEGOBATMAN 0x00a95840
 extern i16 *g_unk00a95840;
 // GLOBAL: LEGOBATMAN 0x00a95844
@@ -2709,8 +2703,7 @@ void NuMtlDestroy(MtlView439e00 *mtl);
 i32 NuTexRead(char *path, i32 *cursor, void *tex);
 
 // FUNCTION: LEGOBATMAN 0x00439e00
-void MaterialCreateFromName(char *name, MtlView439e00 **out, i32 *cursor,
-                            void **tex) {
+void InitRippleMtl(char *name, MtlView439e00 **out, i32 *cursor, void **tex) {
   char path[0x40] = "stuff\\";
   if (name != NULL) {
     *out = (MtlView439e00 *)NuMtlCreateEx3D(1, 1);

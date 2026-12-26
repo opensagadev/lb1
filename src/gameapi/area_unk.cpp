@@ -161,7 +161,7 @@ struct EXPLOSION {
 // GLOBAL: LEGOBATMAN 0x00aca018
 extern EXPLOSION Explosion[8];
 // GLOBAL: LEGOBATMAN 0x00aca1d8
-extern i32 i_explosion;
+i32 i_explosion;
 
 i32 ObjHitObj_Flags(GameObject_s *object);
 
@@ -294,7 +294,7 @@ extern "C" f32 NuFsqrt(f32 f);
 i32 qrand(void);
 i32 Arcade_GetMode(u32 *flags);
 void Arcade_PlayerKilled(i32 player_index, i32 extra);
-void Arcade_PadLight(i32 p);
+void Arcade_AIKilled(i32 p);
 void ObjHitShield(GameObject_s *attacker, GameObject_s *target, i32 damage,
                   BOLT_s *bolt);
 i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage,
@@ -489,7 +489,7 @@ void UpdateExplosion_Generic(EXPLOSION *explosion) {
             if (object->b24c == 0 || object->b24c == 1) {
               Arcade_PlayerKilled(object->b24c == 0, 0);
             } else if (object->b24c == -1) {
-              Arcade_PadLight((i8)explosion->field_0x33);
+              Arcade_AIKilled((i8)explosion->field_0x33);
             }
           }
         }
@@ -1439,15 +1439,15 @@ extern i16 Area_PlayerIDList[];
 // GLOBAL: LEGOBATMAN 0x00aca288
 extern APICHARACTERMODELLIST_s Area_StoryModelList[];
 // GLOBAL: LEGOBATMAN 0x00aca488
-extern i32 Area_StoryModelCount;
+i32 Area_StoryModelCount;
 // GLOBAL: LEGOBATMAN 0x00aca350
 extern APICHARACTERMODELLIST_s Area_FreePlayModelList[];
 // GLOBAL: LEGOBATMAN 0x00aca414
-extern i32 Area_FreePlayModelCount;
+i32 Area_FreePlayModelCount;
 // GLOBAL: LEGOBATMAN 0x00aca490
 extern APICHARACTERMODELLIST_s Area_MissionModelList[];
 // GLOBAL: LEGOBATMAN 0x00aca484
-extern i32 Area_MissionModelCount;
+i32 Area_MissionModelCount;
 // GLOBAL: LEGOBATMAN 0x00aca210
 extern AreaLevelLoad LevelLoad[];
 // GLOBAL: LEGOBATMAN 0x00aca480
@@ -1896,8 +1896,8 @@ extern "C" i8 Area_CharIDInCurrentList(i32 character_id) {
   return -1;
 }
 
-extern i16 *g_AreaIdList_aca5a8;
-extern i32 g_AreaIdCount_aca5ac;
+i16 *g_AreaIdList_aca5a8;
+i32 g_AreaIdCount_aca5ac;
 
 // FUNCTION: LEGOBATMAN 0x005fc400
 void FUN_005fc400(u32 *cursor) {

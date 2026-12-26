@@ -83,7 +83,7 @@ typedef struct AGMSlot {
 
 struct GAMEMESSAGE_s;
 extern GAMEMESSAGE_s GameMsgs[];
-extern i32 GameMessageIndex;
+i32 GameMessageIndex;
 struct nuhspecial_s;
 i32 NuSpecialExistsFn(nuhspecial_s *sp);
 
@@ -1593,12 +1593,12 @@ struct DynPathInfo;
 struct DynGroup;
 struct nugspline_s;
 struct PLAYERITEMTYPE_s;
-GameObject_s *FUN_00448f80(i32 model, nuvec_s *position, i32 angle,
-                           char *script_name, DynPathInfo *path_info,
-                           DynGroup *group, i32 set_on_surface,
-                           nugspline_s *spline, nuvec_s *spline_offset,
-                           i32 spline_mode, i32 creature_set,
-                           PLAYERITEMTYPE_s *item);
+GameObject_s *AddDynamicCreature(i32 model, nuvec_s *position, i32 angle,
+                                 char *script_name, DynPathInfo *path_info,
+                                 DynGroup *group, i32 set_on_surface,
+                                 nugspline_s *spline, nuvec_s *spline_offset,
+                                 i32 spline_mode, i32 creature_set,
+                                 PLAYERITEMTYPE_s *item);
 
 // GLOBAL: LEGOBATMAN 0x00960568
 extern i32 g_unk00960568;
@@ -1607,7 +1607,7 @@ extern u32 g_unk0095f730;
 // GLOBAL: LEGOBATMAN 0x0094176c
 extern CHARCONTEXTINFO *CInfo;
 // GLOBAL: LEGOBATMAN 0x00ac6f4c
-extern f32 g_unk00ac6f4c;
+f32 g_unk00ac6f4c;
 // GLOBAL: LEGOBATMAN 0x00960dbc
 extern i32 g_unk00960dbc;
 // GLOBAL: LEGOBATMAN 0x00960e68
@@ -1941,7 +1941,7 @@ void FUN_005d6d10(DETWORLD_s *world, Unk5d6d10Obj *o) {
       det->pos.y = o->floor;
       u16 ang = o->facing;
       det->ay = ang;
-      det->character = (Unk5d6000Chr *)FUN_00448f80(
+      det->character = (Unk5d6000Chr *)AddDynamicCreature(
           *(i16 *)((u8 *)Detonator + (det->type << 6) + 0x2c), &det->pos, ang,
           (char *)Detonator + (det->type << 6) + 0x30, 0, 0, 1, 0, 0, 0, 0, 0);
       if (det->character != 0) {

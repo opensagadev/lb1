@@ -590,7 +590,7 @@ static void Whipper_PlayObstacle(WhipperView *w) {
   w->data->f78 = w->data->f74;
 }
 
-extern i32 (*g_unk00aca6bc)(i32, i32);
+i32 (*g_unk00aca6bc)(i32, i32);
 extern i32 g_unk00960dec;
 void Hint_SetComplete(i32 id);
 
@@ -1212,7 +1212,7 @@ i32 FUN_00606f10(WhipTargetObj *obj) {
 // GLOBAL: LEGOBATMAN 0x00aca6b4
 extern i32 g_unk00aca6b4;
 // GLOBAL: LEGOBATMAN 0x00aca6b8
-extern i32 g_unk00aca6b8;
+i32 g_unk00aca6b8;
 
 // FUNCTION: LEGOBATMAN 0x00607110
 i32 FUN_00607110(void) {
@@ -1501,7 +1501,7 @@ Unk0062bf60Target *FUN_0062bf60(Unk0062bf60Obj *o);
 i32 SpecialMove_Check(char *player, char *target, u32 flags, i32 type);
 i32 Unk_0062c5b0(char *obj);
 void SetWeaponIn(GameObject_s *object);
-void AiSetAlert(AiAlertObj *obj, nuvec_s *pos, int flag);
+void AlertSurroundingCreatures(AiAlertObj *obj, nuvec_s *pos, int flag);
 
 // The whip's special move. While the whip is out it steps the swing: aims, hits
 // (smash, whip point, carried blowup, opponent) and ends the move. Otherwise it
@@ -2078,7 +2078,8 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
       }
     }
     if (kind != -1) {
-      AiSetAlert((AiAlertObj *)object, &WHIP(object)->collision_position, 1);
+      AlertSurroundingCreatures((AiAlertObj *)object,
+                                &WHIP(object)->collision_position, 1);
       WHIP(object)->context = (i8)g_unk00960534;
       if (anim == g_unk009619f0) {
         WHIP(object)->anim = FUN_00606430((PickView00606430 *)object, anim);

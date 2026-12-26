@@ -269,7 +269,7 @@ extern u8 *g_unk00ad1160;
 // GLOBAL: LEGOBATMAN 0x00ad1164
 extern u8 *g_unk00ad1164;
 // GLOBAL: LEGOBATMAN 0x00ab0934
-extern i32 g_unk00ab0934;
+i32 g_unk00ab0934;
 extern f32 g_unk00a95ff0;
 // GLOBAL: LEGOBATMAN 0x00a96050
 extern f32 g_unk00a96050;
@@ -1005,7 +1005,7 @@ i32 Unk_00432e50(void) {
 
 extern void *g_unk009ca7a4;
 extern void *g_unk009ca874;
-extern void *g_unk009ca8a0;
+void *g_unk009ca8a0;
 extern void *g_unk009ca838;
 i32 WayneVillainE_DiscoOn(void);
 i32 NastySewersA_DiscoOn();
@@ -1147,8 +1147,8 @@ int ReturnZero_00433140(i32 unused) { return 0; }
 extern i32 Arcade;
 extern i32 g_unk009cca68;
 extern i32 g_unk_00ab39c4;
-extern void *g_unk009ca7f0;
-extern void *g_unk009ca7f4;
+void *g_unk009ca7f0;
+void *g_unk009ca7f4;
 // GLOBAL: LEGOBATMAN 0x009c5a14
 extern f32 g_unk009c5a14;
 extern GameObject_s *Player[8];
@@ -1257,9 +1257,9 @@ i32 Unk_004332f0(void) { return 1; }
 i32 Unk_00433300(void) { return 0; }
 
 // GLOBAL: LEGOBATMAN 0x009ca8a4
-extern char *g_unk009ca8a4;
+char *g_unk009ca8a4;
 // GLOBAL: LEGOBATMAN 0x009ca840
-extern char *g_unk009ca840;
+char *g_unk009ca840;
 extern i32 g_unk009ca23c[8];
 
 struct Unk433310Obj {
@@ -1305,7 +1305,7 @@ f32 Unk_00433420(void) {
 }
 
 // GLOBAL: LEGOBATMAN 0x009ca7f8
-extern char *g_unk009ca7f8;
+char *g_unk009ca7f8;
 // GLOBAL: LEGOBATMAN 0x009ca81c
 extern char *g_unk009ca81c;
 extern i32 g_unk00aca574;
@@ -1998,7 +1998,7 @@ struct PointInfo00434630 {
   i32 got[7];
 };
 // GLOBAL: LEGOBATMAN 0x009c5a1c
-extern PointInfo00434630 g_unk009c5a1c;
+PointInfo00434630 g_unk009c5a1c;
 // GLOBAL: LEGOBATMAN 0x00ad0bd8
 extern Collection00434630 g_unk00ad0bd8;
 // GLOBAL: LEGOBATMAN 0x00acd7f8
@@ -2529,7 +2529,7 @@ extern f32 g_unk_00aca844, g_unk_00aca840;
 extern GIZMOBLOWUPTYPE_s *g_unk00ac739c;
 extern GIZMOBLOWUPTYPE_s *g_unk00ac73a0;
 // GLOBAL: LEGOBATMAN 0x009c5a54
-extern i32 g_unk009c5a54;
+i32 g_unk009c5a54;
 // GLOBAL: LEGOBATMAN 0x009ca1b0
 extern u32 g_unk009ca1b0[2];
 extern nuhspecial_s g_unk009ca300[];
@@ -2595,7 +2595,7 @@ void GizmoSysReset(GIZMOSYS_s *gizmo_sys, void *world, i32 progress_index);
 void List00430f30ClearFlag(List00430f30 *l);
 GIZMOBLOWUPTYPE_s *GizmoBlowup_FindType(char *name, WORLDINFO_s *world);
 void DrawBossHitPoints(i32 a, i32 b);
-void ClearForceBack();
+void ResetForceBack();
 void FUN_0041e3e0();
 void GameAISysReset(AISYS_s *system);
 void FUN_00637e50(i32 restore_progress);
@@ -2744,7 +2744,7 @@ void CheckResetBits() {
   g_unk00ac73a0 = GizmoBlowup_FindType("Mushroom", WORLDINFO00435140);
   if ((ResetBits & 1) != 0) {
     DrawBossHitPoints(0, 0);
-    ClearForceBack();
+    ResetForceBack();
     FUN_0041e3e0();
     GameAISysReset(WORLD00435140->aiSys);
     FUN_00637e50(1);
@@ -2979,7 +2979,7 @@ void KillPart(PART_s *part, i32 reason);
 struct AddPartParams;
 PART_s *AddPart(AddPartParams *parameters);
 void PartCollide_3D(PART_s *part);
-void Jump_CalcLaunchVel(f32 *out, f32 *p, f32 *q, f32 *r, f32 spd, f32 grav);
+void MakeThrowVector(f32 *out, f32 *p, f32 *q, f32 *r, f32 spd, f32 grav);
 i32 ObjHitObj_Flags(GameObject_s *object);
 struct Unk63a200Obj;
 i32 NewBlockAction(Unk63a200Obj *obj);
@@ -3004,9 +3004,9 @@ void DeflectPart(PART_s *part, Deflector00435ea0 *object, f32 speed,
   KillPart(part, 0);
   if (deflect != 0 && owner != 0) {
     if ((object->flags1fc & 0x80) != 0 && owner->playerIndex == -1) {
-      Jump_CalcLaunchVel((f32 *)&velocity, (f32 *)&matrix.m30,
-                         (f32 *)&owner->position, (f32 *)&owner->velocity,
-                         speed, gravity);
+      MakeThrowVector((f32 *)&velocity, (f32 *)&matrix.m30,
+                      (f32 *)&owner->position, (f32 *)&owner->velocity, speed,
+                      gravity);
     } else {
       velocity.x = velocity.y = 0.0f;
       velocity.z = 2.0f;
@@ -3151,7 +3151,7 @@ struct Obj005dfb50;
 struct PowerObjView;
 struct Unk0048dd90Obj;
 struct BOLT_s;
-u32 Jump_CheckFlags(FlagView *o);
+u32 ObjBlocking(FlagView *o);
 i32 FUN_005f04d0(Unk5f04d0Obj *p, i32 v);
 void FUN_0065bac0(char *p);
 void FUN_00659fb0(Unk659fb0Obj *obj);
@@ -3264,7 +3264,7 @@ void PartCollide(PART_s *part, i32 threeDimensional) {
       if ((part->flags & 8) != 0 &&
           !((part->flags & 0x1000000) != 0 && (part->state & 2) != 0) &&
           ((api->flags1fc & 0x80) != 0 || (part->flags & 0x800000) == 0)) {
-        if (Jump_CheckFlags((FlagView *)object)) {
+        if (ObjBlocking((FlagView *)object)) {
           effect =
               object->blade != -1 ? (&g_unk00941774)[object->blade * 8] : -1;
           DeflectPart(part, (Deflector00435ea0 *)object, ForceThrowSpeed,

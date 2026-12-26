@@ -602,7 +602,7 @@ void NuFadeObjDraw(void);
 void FUN_0061b7f0(char *w);
 void FUN_0071de90(i32 material);
 void FUN_007228d0(i32 paused);
-void ScreenSpecialsDrawJitter(f32 alpha, i32 flag);
+void BackDrop_Draw(f32 alpha, i32 flag);
 void Unk_006ed480(void);
 void Unk_SetGlobal_00560b50(i32 v);
 void DrawRippleSet(RIPPLE_SET *set);
@@ -1031,10 +1031,10 @@ static __declspec(noinline) void NuMainRenderWorld(World004afd60 *world) {
       (world->current_level->flags & 0x400) != 0 ||
       world->current_level == g_unk00aca8c0 ||
       (world->current_level == g_unk00aca8bc && (g_unk00ad1964 & 0x400) != 0)) {
-    ScreenSpecialsDrawJitter(1.0f, 0);
+    BackDrop_Draw(1.0f, 0);
   }
   if (MainRenderTime != 1.0f) {
-    ScreenSpecialsDrawJitter(1.0f - MainRenderTime, 0);
+    BackDrop_Draw(1.0f - MainRenderTime, 0);
   }
   Unk_006ed480();
   Unk_SetGlobal_00560b50(g_unk00acb764);
@@ -1082,17 +1082,17 @@ extern u32 g_unk00a958c0;
 // GLOBAL: LEGOBATMAN 0x00a95fe4
 extern f32 g_unk00a95fe4;
 // GLOBAL: LEGOBATMAN 0x009cac00
-extern i32 g_unk009cac00;
+i32 g_unk009cac00;
 // GLOBAL: LEGOBATMAN 0x009cac04
-extern i32 g_unk009cac04;
+i32 g_unk009cac04;
 // GLOBAL: LEGOBATMAN 0x009cac08
-extern i32 g_unk009cac08;
+i32 g_unk009cac08;
 // GLOBAL: LEGOBATMAN 0x009cac0c
-extern i32 g_unk009cac0c;
+i32 g_unk009cac0c;
 // GLOBAL: LEGOBATMAN 0x009cac10
-extern i32 g_unk009cac10;
+i32 g_unk009cac10;
 // GLOBAL: LEGOBATMAN 0x009cac14
-extern i32 g_unk009cac14;
+i32 g_unk009cac14;
 // GLOBAL: LEGOBATMAN 0x00aca8c4
 extern i32 g_unk00aca8c4;
 // GLOBAL: LEGOBATMAN 0x00aca894
@@ -1117,7 +1117,7 @@ extern LevelData004afd60 *g_unk00aca898;
 // GLOBAL: LEGOBATMAN 0x00b03964
 extern i32 highallocaddr;
 // GLOBAL: LEGOBATMAN 0x009cabf0
-extern u8 g_unk009cabf0;
+u8 g_unk009cabf0;
 // GLOBAL: LEGOBATMAN 0x00ad210c
 extern GIZAIMESSAGESYS_s *gizaimessagesys;
 // GLOBAL: LEGOBATMAN 0x00aca570
@@ -1167,9 +1167,9 @@ extern i32 g_unk00963954;
 // GLOBAL: LEGOBATMAN 0x009d5844
 extern volatile i32 g_unk009d5844;
 // GLOBAL: LEGOBATMAN 0x009cac40
-extern i64 g_unk009cac40;
+i64 g_unk009cac40;
 // GLOBAL: LEGOBATMAN 0x009cac48
-extern i32 g_unk009cac48;
+i32 g_unk009cac48;
 // GLOBAL: LEGOBATMAN 0x0096089c
 extern i32 g_unk0096089c;
 // GLOBAL: LEGOBATMAN 0x00ab39dc
@@ -1201,9 +1201,9 @@ extern i32 g_unk009cac58;
 // GLOBAL: LEGOBATMAN 0x00b05984
 extern i32 g_unk00b05984;
 // GLOBAL: LEGOBATMAN 0x009cabf8
-extern i32 g_unk009cabf8;
+i32 g_unk009cabf8;
 // GLOBAL: LEGOBATMAN 0x009cabfc
-extern i32 g_unk009cabfc;
+i32 g_unk009cabfc;
 // GLOBAL: LEGOBATMAN 0x00a9601c
 extern f32 g_unk00a9601c;
 // GLOBAL: LEGOBATMAN 0x00ad31bc
@@ -1233,7 +1233,7 @@ extern i16 g_unk00ab36f8[8];
 // GLOBAL: LEGOBATMAN 0x00ab398c
 extern i32 UsePlayerList;
 // GLOBAL: LEGOBATMAN 0x00ab0954
-extern i32 g_unk00ab0954;
+i32 g_unk00ab0954;
 // GLOBAL: LEGOBATMAN 0x00acb068
 extern i32 Door_UseCutCam;
 

@@ -631,15 +631,15 @@ extern f32 g_unk00965870;
 // GLOBAL: LEGOBATMAN 0x00965844
 extern f32 g_unk00965844;
 // GLOBAL: LEGOBATMAN 0x00ad0bb4
-extern f32 g_unk00ad0bb4;
+f32 g_unk00ad0bb4;
 // GLOBAL: LEGOBATMAN 0x00ad0bb8
-extern f32 g_unk00ad0bb8;
+f32 g_unk00ad0bb8;
 // GLOBAL: LEGOBATMAN 0x00965840
 extern i32 g_unk00965840;
 // GLOBAL: LEGOBATMAN 0x00ad0bc0
 extern i32 (*g_unk00ad0bc0)(Unk63e9b0Obj *);
 // GLOBAL: LEGOBATMAN 0x00ad0bbc
-extern f32 g_unk00ad0bbc;
+f32 g_unk00ad0bbc;
 // GLOBAL: LEGOBATMAN 0x00965848
 extern f32 g_unk00965848;
 // GLOBAL: LEGOBATMAN 0x0096584c
@@ -797,7 +797,7 @@ extern "C" f32 FUN_00716f20(f32 x);
 extern "C" f32 NuCameraCalcAperture(f32 focal, f32 root);
 struct nucamera_s;
 nucamera_s *NuCameraGetAxes(void);
-numtx_s *NuCameraGetAxes2(void);
+numtx_s *NuCameraGetMtx(void);
 void NuVecInvMtxRotateTranslate_00692400(nuvec_s *out, nuvec_s *v, numtx_s *m);
 void Unk_007149e0(Unk63f0f0Block *src);
 
@@ -816,7 +816,7 @@ extern i32 g_unk009cabf4;
 // GLOBAL: LEGOBATMAN 0x00ad0bc8
 extern i32 g_unk00ad0bc8;
 // GLOBAL: LEGOBATMAN 0x00ad0bd4
-extern f32 g_unk00ad0bd4;
+f32 g_unk00ad0bd4;
 // GLOBAL: LEGOBATMAN 0x00a97c40
 extern f32 g_unk00a97c40;
 // GLOBAL: LEGOBATMAN 0x009c5828
@@ -878,7 +878,7 @@ void FUN_0063f0f0(void) {
     blk.f2 = g_unk00ad755c;
     if (g_unk00ad7556 != 0) {
       NuVecInvMtxRotateTranslate_00692400(&pos, &g_unk00ad7510,
-                                          (numtx_s *)NuCameraGetAxes2());
+                                          (numtx_s *)NuCameraGetMtx());
       blk.f3 = pos.z;
     } else {
       blk.f3 = g_unk00ad7560 * 10.0;
@@ -993,7 +993,7 @@ extern f32 g_unk0096594c;
 // GLOBAL: LEGOBATMAN 0x00a96128
 extern void *g_unk00a96128;
 // GLOBAL: LEGOBATMAN 0x00ad0bd0
-extern i32 g_unk00ad0bd0;
+i32 g_unk00ad0bd0;
 
 // from saga-pc legoapi/lighting.cpp SetShadowLight
 // FUNCTION: LEGOBATMAN 0x0063f580
@@ -1431,7 +1431,7 @@ void FreeGameObjectLights() {
 }
 
 // GLOBAL: LEGOBATMAN 0x00ad0c18
-extern nuhspecial_s snake_hspecials[3];
+nuhspecial_s snake_hspecials[3];
 struct SnakeSegment_s {
   NUVEC position;
   f32 ground_height; // 0x0c
@@ -1459,7 +1459,7 @@ struct SnakeObject_s {
 };
 
 // GLOBAL: LEGOBATMAN 0x00ad0c40
-extern SnakeBody_s snakebodies[4];
+SnakeBody_s snakebodies[4];
 // GLOBAL: LEGOBATMAN 0x00966538
 static f32 SnakeBodyDefaultScale = 1.0f;
 
@@ -1520,7 +1520,7 @@ struct LightingWorld_s {
 };
 
 // FUNCTION: LEGOBATMAN 0x00641ad0
-void LightingWorldFreeBuf(LightingWorld_s *w) {
+void DestroySnakeBody(LightingWorld_s *w) {
   if (w != 0 && w->p15f0 != 0) {
     memset(w->p15f0, 0, 0x110);
     w->p15f0 = 0;

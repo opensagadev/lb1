@@ -51,10 +51,10 @@ static TAG_TRANSFER Tag_Transfer[2];
 
 #define Tag_TransferResetTimer 0.5f
 
-extern i32 g_unk00ace070;
+i32 g_unk00ace070;
 
 extern i32 g_unk00965484;
-extern f32 g_unk00ace06c;
+f32 g_unk00ace06c;
 
 // FUNCTION: LEGOBATMAN 0x00637680
 void Tag_SetMode(i32 mode, f32 a, i32 b) {
@@ -103,8 +103,8 @@ struct TagWorld00637c00 {
   TagWorldInner00637c00 *p12c;
 };
 // GLOBAL: LEGOBATMAN 0x00acde98
-extern TagEntry00637c00 g_unk00acde98[8];
-extern i32 g_unk00ace068;
+TagEntry00637c00 g_unk00acde98[8];
+i32 g_unk00ace068;
 struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
 
@@ -116,7 +116,7 @@ struct Unk637a70Info {
 extern Unk637a70Info *CInfo;
 extern i32 g_unk0096058c;
 extern i32 g_unk00960590;
-extern char *g_unk00ace07c;
+char *g_unk00ace07c;
 extern const f32 g_unk0085948c;
 
 extern i32 g_unk00965484;
@@ -358,12 +358,12 @@ struct DynPathInfo;
 struct DynGroup;
 struct PLAYERITEMTYPE_s;
 struct AIPATHINFO;
-GameObject_s *FUN_00448f80(i32 model, NUVEC *position, i32 angle,
-                           char *script_name, DynPathInfo *path_info,
-                           DynGroup *group, i32 set_on_surface,
-                           nugspline_s *spline, NUVEC *spline_offset,
-                           i32 spline_mode, i32 creature_set,
-                           PLAYERITEMTYPE_s *item);
+GameObject_s *AddDynamicCreature(i32 model, NUVEC *position, i32 angle,
+                                 char *script_name, DynPathInfo *path_info,
+                                 DynGroup *group, i32 set_on_surface,
+                                 nugspline_s *spline, NUVEC *spline_offset,
+                                 i32 spline_mode, i32 creature_set,
+                                 PLAYERITEMTYPE_s *item);
 i32 KillGameObject(GameObject_s *object, i32 reason, i32 a);
 struct GameObject_s;
 struct nuvec_s;
@@ -389,10 +389,10 @@ void FUN_00637e50(i32 restore_progress) {
       if (takeover[i].object == 0) {
         if (takeover[i].source_creature == 0xff) {
           if (takeover[i].current_level == level) {
-            takeover[i].object =
-                FUN_00448f80(takeover[i].character_id, &takeover[i].position,
-                             takeover[i].heading, takeover[i].script_name, 0, 0,
-                             1, 0, 0, 0, 0, 0);
+            takeover[i].object = AddDynamicCreature(
+                takeover[i].character_id, &takeover[i].position,
+                takeover[i].heading, takeover[i].script_name, 0, 0, 1, 0, 0, 0,
+                0, 0);
           }
         } else {
           GameObject_s *candidate = (GameObject_s *)g_unk00ab364c;
@@ -409,7 +409,7 @@ void FUN_00637e50(i32 restore_progress) {
         takeover[i].object = 0;
       }
     } else if (takeover[i].current_level == level && takeover[i].object == 0) {
-      takeover[i].object = FUN_00448f80(
+      takeover[i].object = AddDynamicCreature(
           takeover[i].character_id, &takeover[i].position, takeover[i].heading,
           takeover[i].script_name, 0, 0, 1, 0, 0, 0, 0, 0);
     }
@@ -649,7 +649,7 @@ i32 TagHasEntry(TagObj *obj) {
 struct nupad_s;
 void NewRumble(nupad_s *pad, f32 strength, i32 frames);
 f32 AnimDuration(i32 a, i32 b, f32 c, f32 d, i32 e);
-extern void (*g_unk00ace080)(char *);
+void (*g_unk00ace080)(char *);
 // FUNCTION: LEGOBATMAN 0x00638620
 i32 FUN_00638620(char *obj, char *player) {
   if (!TagHasEntry((TagObj *)obj)) {

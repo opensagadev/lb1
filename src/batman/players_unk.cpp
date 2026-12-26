@@ -800,7 +800,7 @@ void NewRumble(nupad_s *pad, f32 strength, i32 frames);
 void NewBuzz(nupad_s *pad, f32 duration, i32 mode);
 void PlaySfx(char *name, nuvec_s *position);
 i32 GameAudio_GetPlrSfxBits(void *object);
-void AiSetAlert(GameObject_s *object, nuvec_s *position, i32 a);
+void AlertSurroundingCreatures(GameObject_s *object, nuvec_s *position, i32 a);
 void TakeHitRumble(GameObject_s *object);
 extern "C" i32 Player_HasInvincibility(GameObject_s *object);
 extern i32 MiniCutCam;
@@ -825,7 +825,7 @@ void ObjHitShield(GameObject_s *attacker, GameObject_s *target, i32 damage,
     }
   }
   if (a != 0 && (a[0x1fc] & 0x80)) {
-    AiSetAlert((GameObject_s *)a, (nuvec_s *)(a + 0x80), 1);
+    AlertSurroundingCreatures((GameObject_s *)a, (nuvec_s *)(a + 0x80), 1);
   }
   GameAudio_PlaySfx(0x56, (nuvec_s *)(t + 0x80), GameAudio_GetPlrSfxBits(a), 0);
   if (t[0x1fc] & 0x80) {
@@ -868,7 +868,8 @@ void ObjHitShield(GameObject_s *attacker, GameObject_s *target, i32 damage,
   }
 }
 
-struct APIOBJECT_s;
+struct Unk_AIPacketObj;
+typedef Unk_AIPacketObj APIOBJECT_s;
 struct MvPair;
 struct Unk631670Obj;
 struct DETONATOR_s;
@@ -970,11 +971,11 @@ extern f32 g_unk00ac7448;
 // GLOBAL: LEGOBATMAN 0x00ac744c
 extern BOLT_s *g_unk00ac744c;
 // GLOBAL: LEGOBATMAN 0x00ac7450
-extern i32 g_unk00ac7450;
+i32 g_unk00ac7450;
 // GLOBAL: LEGOBATMAN 0x00ac7454
 extern i32 g_unk00ac7454;
 // GLOBAL: LEGOBATMAN 0x00ac7458
-extern i32 g_unk00ac7458;
+i32 g_unk00ac7458;
 // GLOBAL: LEGOBATMAN 0x00ac745c
 extern i32 g_unk00ac745c;
 // GLOBAL: LEGOBATMAN 0x00ac7460
@@ -1153,7 +1154,7 @@ i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage,
   }
   if (attacker) {
     if (attacker->flags1fc & 0x80) {
-      AiSetAlert(attacker, &target->v80, 1);
+      AlertSurroundingCreatures(attacker, &target->v80, 1);
     }
     if (attacker->flags1418 & 0x800) {
       attacker->flags1f8 = (attacker->flags1f8 & ~4) | 0x10000;
@@ -4459,7 +4460,7 @@ struct GAMECHARACTERDATA_s;
 extern struct GAMECHARACTERDATA_s *GCDataList;
 
 // GLOBAL: LEGOBATMAN 0x00ab39b0
-extern i32 FULLDEBUGTOGGLE;
+i32 FULLDEBUGTOGGLE;
 // GLOBAL: LEGOBATMAN 0x00ab39b4
 extern i32 LIFTPLAYER;
 // GLOBAL: LEGOBATMAN 0x00ab39b8
@@ -5178,7 +5179,7 @@ i32 CanPullLeversUnk005c35b0(i32 character_id) {
 // GLOBAL: LEGOBATMAN 0x00ab08ac
 extern STATUSCOLLECT_s *Game_CompletionSave;
 // GLOBAL: LEGOBATMAN 0x00ab39c0
-extern i32 g_unk00ab39c0;
+i32 g_unk00ab39c0;
 
 // The two customisable character ids (saga CharacterCustomiser).
 // GLOBAL: LEGOBATMAN 0x00acad34

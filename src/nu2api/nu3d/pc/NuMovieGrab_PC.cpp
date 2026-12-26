@@ -29,7 +29,7 @@ typedef struct nudisplaymode_s {
 extern NUDISPLAYMODE *g_unk009d0eec; // display mode table
 
 // GLOBAL: LEGOBATMAN 0x009d0ef0
-extern i32 g_unk009d0ef0; // current display mode index
+i32 g_unk009d0ef0; // current display mode index
 
 void NuEffectTexDestroy(void *shader);
 
@@ -48,13 +48,13 @@ i32 NuInstSurfGeom::DestroyPS() {
 // GLOBAL: LEGOBATMAN 0x029dcc11
 extern char g_nuScreenDumpPending;
 // GLOBAL: LEGOBATMAN 0x029d1048
-extern char *g_nuScreenDumpName;
+char *g_nuScreenDumpName;
 // GLOBAL: LEGOBATMAN 0x029d104c
-extern i32 g_nuScreenDumpIndex;
+i32 g_nuScreenDumpIndex;
 // GLOBAL: LEGOBATMAN 0x029d1050
-extern i32 g_nuScreenDumpUnk029d1050;
+i32 g_nuScreenDumpUnk029d1050;
 // GLOBAL: LEGOBATMAN 0x029d1054
-extern i32 g_nuScreenDumpUnk029d1054;
+i32 g_nuScreenDumpUnk029d1054;
 
 void NudxFw_GrabThumbnailScreenshotAsBMP(i32 a, i32 b);
 void *NuFileOpen(char *name, i32 mode);
@@ -918,11 +918,11 @@ void Unk_006ea580(i32 *width, i32 *height) {
   *width = 0;
 }
 
-struct PcEffSurfReset {
+struct PC_EFFECT_SURFACE {
   void Reset();
 };
-extern PcEffSurfReset g_unk_029dddd0;
-extern PcEffSurfReset g_unk_029ddd94;
+extern PC_EFFECT_SURFACE g_unk_029dddd0;
+extern PC_EFFECT_SURFACE g_unk_029ddd94;
 
 // FUNCTION: LEGOBATMAN 0x006ea5f0
 void FUN_006ea5f0(void) {
@@ -970,7 +970,7 @@ struct PC_HG_SHADOW_PACKET { // size 0x68
   u8 sequence;               // 0x67
 };
 
-extern i32 PCShadowPacketSequence;
+i32 PCShadowPacketSequence;
 
 extern struct PC_HG_SHADOW_PACKET PCShadowPackets[280];
 

@@ -111,7 +111,7 @@ struct UnkItemSlot {
 };
 
 // GLOBAL: LEGOBATMAN 0x00ac9ce8
-extern UnkItemSlot g_unk00ac9ce8[32];
+UnkItemSlot g_unk00ac9ce8[32];
 
 struct Unk5edc20World {
   char pad0[0x120];
@@ -168,7 +168,7 @@ char *FUN_005edc20(Unk5edc20World *world, u32 *id) {
   return 0;
 }
 
-extern i32 g_unk00aca008;
+i32 g_unk00aca008;
 
 // FUNCTION: LEGOBATMAN 0x005edc80
 void FUN_005edc80() {
@@ -7210,7 +7210,7 @@ struct Unk0063a2f0Obj {
 };
 extern i32 g_unk009604a8;
 
-i32 Jump_CheckFlags(void *);
+i32 ObjBlocking(void *);
 i32 GameAudio_GetPlrSfxBits(void *object_ptr);
 void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 struct Unk0063a2a0Obj {
@@ -7458,7 +7458,7 @@ i32 NewBlockAction(Unk63a200Obj *obj) {
 
 // FUNCTION: LEGOBATMAN 0x0063a2a0
 void FUN_0063a2a0(Unk0063a2a0Obj *obj) {
-  if (obj->p9a8 != NULL && Jump_CheckFlags(obj->p9a8) != 0) {
+  if (obj->p9a8 != NULL && ObjBlocking(obj->p9a8) != 0) {
     GameAudio_PlaySfx(0x54, &obj->v80, GameAudio_GetPlrSfxBits(obj->p9a8), 0);
   }
 }
@@ -7591,7 +7591,7 @@ void FUN_0063a5a0(Unk0063a5a0View *o, u8 v) {
       o->b131f += o->b131f;
     }
   }
-  if (o->p9a8 != NULL && Jump_CheckFlags(o->p9a8) != 0) {
+  if (o->p9a8 != NULL && ObjBlocking(o->p9a8) != 0) {
     GameAudio_PlaySfx(0x54, &o->v80, GameAudio_GetPlrSfxBits(o->p9a8), 0);
   }
 }
@@ -7746,9 +7746,9 @@ struct Unk63a750Obj {
 struct FlagView;
 struct Obj005dfb50;
 struct AiAlertObj;
-u32 Jump_CheckFlags(FlagView *o);
+u32 ObjBlocking(FlagView *o);
 i32 CannotKill(Obj005dfb50 *obj);
-void AiSetAlert(AiAlertObj *obj, nuvec_s *pos, int flag);
+void AlertSurroundingCreatures(AiAlertObj *obj, nuvec_s *pos, int flag);
 void HitRumble(GameObject_s *object);
 void ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage,
                i32 flags, i32 a, i32 b);
@@ -7763,11 +7763,11 @@ void ScoreMultiplier_DrawGameMessage(GameObject_s *object, GameObject_s *other);
 // GLOBAL: LEGOBATMAN 0x009604ac
 extern i32 g_unk009604ac;
 // GLOBAL: LEGOBATMAN 0x00ace0a0
-extern i32 (*g_unk00ace0a0)(Unk63a750Obj *, Unk63a750Obj *);
+i32 (*g_unk00ace0a0)(Unk63a750Obj *, Unk63a750Obj *);
 // GLOBAL: LEGOBATMAN 0x00ace0a4
 extern void (*g_unk00ace0a4)(Unk63a750Obj *, nuvec_s *);
 // GLOBAL: LEGOBATMAN 0x00ace0a8
-extern void (*g_unk00ace0a8)(Unk63a750Obj *, Unk63a750Obj *);
+void (*g_unk00ace0a8)(Unk63a750Obj *, Unk63a750Obj *);
 // GLOBAL: LEGOBATMAN 0x00ace0ac
 extern i32 g_unk00ace0ac;
 // GLOBAL: LEGOBATMAN 0x00ace0b0
@@ -7828,7 +7828,7 @@ nuvec_s *FUN_0063a750(Unk63a750Obj *attacker, Unk63a750Obj *target, f32 unused,
           damage = 2;
         }
         if (!(CInfo[target->context].flags & 0x80)) {
-          if (!Jump_CheckFlags((FlagView *)target) &&
+          if (!ObjBlocking((FlagView *)target) &&
               !CannotKill((Obj005dfb50 *)target)) {
             if (attacker->def->data->sfx != 0xffff) {
               GameAudio_PlaySfxById((i16)attacker->def->data->sfx,
@@ -7889,7 +7889,7 @@ nuvec_s *FUN_0063a750(Unk63a750Obj *attacker, Unk63a750Obj *target, f32 unused,
     if (blowup != NULL && !(blowup->status & 1) && (blowup->status & 0x4000) &&
         (blowup->status & 0x800000) && !(attacker->max_y < blowup->min_y) &&
         !(attacker->min_y > blowup->max_y)) {
-      AiSetAlert((AiAlertObj *)attacker, &attacker->position, 1);
+      AlertSurroundingCreatures((AiAlertObj *)attacker, &attacker->position, 1);
       hit_position = &attacker->blowup->mid_position;
       if (GizmoBlowupBlowup((GIZMOBLOWUP_s *)attacker->blowup, 1, 1, 1, NULL,
                             1)) {
