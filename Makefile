@@ -37,10 +37,10 @@ PLUGIN_THEME     := tools/ghidra-plugin/lb1.theme.properties
 PLUGIN_STAMP     := build/ghidra-plugin/inputs
 PLUGIN_INPUTS     = $(GHIDRA_INSTALL_DIR) $(JAVAC) $(PLUGIN_SRC)
 
-# --- compiler (tools/vc8.sh) -------------------------------------------------
+# --- compiler (make vc8) ----------------------------------------------------
 TOOLCHAIN ?= toolchain
-VC8       ?= $(TOOLCHAIN)/vc8
-WINSDK6   ?= $(TOOLCHAIN)/winsdk6
+VC8       ?= $(TOOLCHAIN)/msvc8
+WINSDK6   ?= $(TOOLCHAIN)/msvc8/PlatformSDK
 VC8_VER   := 8.0.50727.762
 
 # --- Function ID -------------------------------------------------------------
@@ -65,13 +65,9 @@ verify-steam:
 refresh-gog: verify-steam
 	tools/gog.py generate
 
-# fetch + verify the August 2007 DirectX SDK (headers + x86 libs) into $(TOOLCHAIN)/dxsdk
-dxsdk:
-	LB1_TOOLCHAIN=$(abspath $(TOOLCHAIN)) tools/dxsdk.sh
-
-# fetch + verify the later libcmt.lib/libcpmt.lib Steam's exe was linked with, into $(TOOLCHAIN)/steam-crt
+# fetch + verify the later libcmt.lib/libcpmt.lib Steam's exe was linked with, into $(TOOLCHAIN)/msvc8-runtime
 steam-crt:
-	LB1_TOOLCHAIN=$(abspath $(TOOLCHAIN)) tools/steamcrt.sh
+	python3 tools/decomp-tools/vc8/setup.py $(TOOLCHAIN) msvc8-runtime
 
 # compile every annotated function in src/ and diff it against orig/ (FUNC=0x... for one)
 match:
@@ -139,9 +135,10 @@ hybrid steam-hybrid gog-hybrid:
 playtest:
 	tools/playtest.py $(if $(SECS),--secs $(SECS)) $(if $(BISECT),--bisect) $(HYBRID_OPTS)
 
-# fetch + verify the VC8 SP1 and RTM compilers into $(TOOLCHAIN)/ (override: LB1_TOOLCHAIN)
+# fetch + verify the VC8 SP1 and RTM compilers and the August 2007 DirectX SDK into $(TOOLCHAIN)/
 vc8:
-	LB1_TOOLCHAIN=$(abspath $(TOOLCHAIN)) tools/vc8.sh
+	python3 tools/decomp-tools/vc8/setup.py $(TOOLCHAIN) msvc8 msvc8-rtm dxsdk
+	LB1_TOOLCHAIN=$(abspath $(TOOLCHAIN)) tools/casefold.py
 
 # --- ghidra ------------------------------------------------------------------
 # build the project from scratch (read-only on the exe; GUI closed): import and
@@ -232,7 +229,7 @@ refresh:
 	@git status --short -- tools/symbols docs/linkmap.md
 
 # once per clone: pre-commit hook (format + match check) and submodules that
-# follow pull/checkout (ref/saga and ref/saga-pc stay on their pinned commits)
+# follow pull/checkout (they stay on their pinned commits)
 hooks:
 	git config core.hooksPath tools/hooks
 	git config submodule.recurse true
@@ -243,7 +240,7 @@ fid: fid-import fid-build fid-apply
 # 1. every .obj of the static CRT libs becomes a program under $(FID_DIR)
 fid-import: ghidra-check
 	$(ANALYZE_HEADLESS) $(GHIDRA_PROJ) $(GHIDRA_NAME)$(FID_DIR) \
-		-import $(VC8)/LIB/libcmt.lib $(VC8)/LIB/libcpmt.lib -recursive \
+		-import $(VC8)/lib/libcmt.lib $(VC8)/lib/libcpmt.lib -recursive \
 		-preScript FunctionIDHeadlessPrescript.java \
 		-postScript FunctionIDHeadlessPostscript.java
 
@@ -262,4 +259,4 @@ fid-apply: ghidra-check
 		-preScript ApplyFid.java $(FIDB) \
 		-postScript DumpStats.java $(STATS)
 
-.PHONY: all verify verify-steam refresh-gog check progress refresh hooks new next brief play play-setup hybrid steam-hybrid gog-hybrid playtest dxsdk steam-crt match match-v fmt fmt-check vc8 ghidra-import ghidra-sync ghidra ghidra-check ghidra-inputs fid fid-import fid-build fid-apply
+.PHONY: all verify verify-steam refresh-gog check progress refresh hooks new next brief play play-setup hybrid steam-hybrid gog-hybrid playtest steam-crt match match-v fmt fmt-check vc8 ghidra-import ghidra-sync ghidra ghidra-check ghidra-inputs fid fid-import fid-build fid-apply

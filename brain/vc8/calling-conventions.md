@@ -1,6 +1,6 @@
 # calling conventions and registers
 
-saga-pc's notes on the same compiler: [`calls-and-hooks.md`](https://github.com/opensagadev/saga-pc/blob/main/docs/compiler/calls-and-hooks.md), [`registers.md`](https://github.com/opensagadev/saga-pc/blob/main/docs/compiler/registers.md) (local copy under `ref/saga-pc/docs/compiler/`).
+The shared notes on this compiler: [`calls-and-hooks.md`](../../tools/decomp-tools/notes/calls-and-hooks.md), [`registers.md`](../../tools/decomp-tools/notes/registers.md).
 
 Custom register conventions of statics, ebx/esi/edi arguments, and stack vs register argument puzzles.
 
@@ -132,7 +132,7 @@ Custom register conventions of statics, ebx/esi/edi arguments, and stack vs regi
 - [confirmed] **The exception: an `inline` callee** (a COMDAT the linker may replace). VC8 does not use
   its register summary, so a caller that saves a value in `esi`/`edi` across a same-unit callee which
   leaves scratch registers alone had an `inline` one. saga-pc's
-  [`calls-and-hooks.md`](https://github.com/opensagadev/saga-pc/blob/main/docs/compiler/calls-and-hooks.md).
+  [`calls-and-hooks.md`](../../tools/decomp-tools/notes/calls-and-hooks.md).
 
 ## `this`, imports and members
 

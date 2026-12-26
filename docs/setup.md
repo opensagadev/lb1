@@ -9,10 +9,9 @@ gitignored directories (`toolchain/`, `ghidra/`, `play/`, `build/`).
 
 | tool | version used here | why |
 |---|---|---|
-| git, GNU make, curl, coreutils | any | repo, `make` targets, downloads, `sha1sum`/`sha256sum` |
+| git, GNU make, coreutils | any | repo, `make` targets, downloads, `sha1sum`/`sha256sum` |
 | Python 3 + the packages in `tools/requirements.txt` | 3.14 (≥3.10) | `tools/*.py` and the git hooks |
 | wibo | **1.3.0** (static release binary) | runs the Windows `cl.exe` on Linux without wine |
-| p7zip, msitools, cabextract, unzip | any | unpack the compiler (`make vc8`) and the DirectX SDK (`make dxsdk`) |
 | LLVM: clangd, clang-format, llvm-objdump, llvm-ar | 17+ (21 here) | LSP, `make fmt` / the hook, reading COFF `.obj`/`.lib` |
 | Ghidra + JDK | **12.2** + 25 | disassembly / decompilation; project in `ghidra/` |
 | Ghidra extensions | ReVa 7.3.2, delinker 0.9.3, MachineLearning (bundled) | MCP for AI clients, `.obj` export, function finder |
@@ -21,10 +20,16 @@ gitignored directories (`toolchain/`, `ghidra/`, `play/`, `build/`).
 | wine (WoW64 or multilib) + winetricks + a Vulkan driver | wine 11.0 | `make play`, `make hybrid`, `make playtest` |
 | gamescope | 3.17 | `make playtest` only |
 | DepotDownloader | 3.4.0 (.NET 9) | optional, Steam depots |
+| p7zip | any | optional, `make steam-crt` |
 
 The compiler (VC8 SP1) and the DirectX SDK (August 2007) are not packages
-anywhere: `make vc8` and `make dxsdk` fetch them and check them against
-Microsoft's hashes. See `docs/toolchain.md`.
+anywhere: `make vc8` fetches them and checks every file against a pinned
+hash. See `docs/toolchain.md`.
+
+The tools that work the same in every TT Games decompilation are in
+[decomp-tools](https://github.com/opensagadev/decomp-tools), the submodule
+`tools/decomp-tools`: `tools/decomp.py` lists and runs them, and is where this
+game describes itself to them. Change a shared tool there, not here.
 
 ## the game
 
@@ -64,8 +69,7 @@ directory, the one with `GAME.DAT`:
 ## path A: nix (pinned, recommended)
 
 `nix develop` has every version in the table, pinned by `flake.lock`. Run the
-commands in `CONTRIBUTING.md` section 1; `make vc8` downloads 1.2 GB and
-`make dxsdk` 469 MB. For Ghidra, add:
+commands in `CONTRIBUTING.md` section 1. For Ghidra, add:
 
 ```
 make ghidra-import            # build the project in ghidra/ (see "the ghidra project")
@@ -80,9 +84,9 @@ plugin with) and `LB1_TOOLCHAIN`, `VC8`, `WINSDK6`, `DXSDK`. Wine lives in a sep
 
 ## path B: manual
 
-1. From your distro: git, make, curl, python3, p7zip, msitools, cabextract,
-   unzip, clang/llvm (clangd, clang-format, llvm-objdump, llvm-ar), lld
-   (`lld-link`, for `make ghidra-import`), binutils.
+1. From your distro: git, make, python3, clang/llvm (clangd, clang-format,
+   llvm-objdump, llvm-ar), lld (`lld-link`, for `make ghidra-import`),
+   binutils.
 2. **wibo**: `wibo-i686` from
    https://github.com/decompals/wibo/releases/tag/1.3.0 on `PATH` (any x86_64
    Linux runs it).
@@ -112,14 +116,14 @@ plugin with) and `LB1_TOOLCHAIN`, `VC8`, `WINSDK6`, `DXSDK`. Wine lives in a sep
 sees it: `clang-cl` mode, `_MSC_VER` 1400, and the VC8, DirectX SDK and
 Windows SDK headers from `toolchain/`. The paths are relative, so the file is
 committed and covers new files without a `compile_commands.json` or `bear`.
-It needs `make vc8` and `make dxsdk` first, and:
+It needs `make vc8` first, and:
 
 - **Nix:** use the devshell's clangd (`llvmPackages.clang-unwrapped`). The
   usual wrapped nix clangd injects host glibc/gcc headers, so `<string.h>`
   would quietly be Linux's, not VC8's. Start your editor from inside
   `nix develop`, or point it at that clangd.
 - **Elsewhere:** a distro clangd works as is.
-- `make vc8`/`make dxsdk` add case-alias symlinks to the headers
+- `make vc8` adds case-alias symlinks to the headers
   (`tools/casefold.py`): the SDKs ship `Windows.h`, code says `<windows.h>`.
 
 clang is stricter than 2005 MSVC, so an occasional red squiggle in code that

@@ -15,8 +15,9 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import diffclass  # noqa: E402
+import decomp  # noqa: E402,F401
 import match  # noqa: E402
+from vc8 import diffclass  # noqa: E402
 
 NUM = re.compile(r"\b0x[0-9a-f]+\b|\b\d+\b")
 SMALLEST = 48

@@ -15,18 +15,18 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import diffclass  # noqa: E402
+import decomp  # noqa: E402
 import match  # noqa: E402
 import sagapc_match  # noqa: E402
-import whyline  # noqa: E402
+from vc8 import whyline  # noqa: E402
 
 SAGA = sagapc_match.SAGA
 
 
 def compiled(src, tmp):
     obj, cod = tmp / "twin.obj", tmp / "twin.cod"
-    subprocess.run(["wibo", str(match.VC8 / "Bin/cl.exe"), *sagapc_match.FLAGS, f"/IZ:{SAGA / 'src'}",
-                    f"/IZ:{match.VC8 / 'INCLUDE'}", f"/IZ:{match.WINSDK6 / 'Include'}",
+    subprocess.run(["wibo", str(match.VC8 / "bin/cl.exe"), *sagapc_match.FLAGS, f"/IZ:{SAGA / 'src'}",
+                    f"/IZ:{match.VC8 / 'include'}", f"/IZ:{match.WINSDK6 / 'Include'}",
                     f"/IZ:{match.DXSDK / 'Include'}", "/FAsc", f"/FaZ:{cod}", f"/FoZ:{obj}", f"Z:{src}"],
                    capture_output=True, env={**os.environ, "TMPDIR": str(tmp)})
     return obj, cod
@@ -78,8 +78,8 @@ def main(addr):
         if not obj.exists():
             sys.exit(f"{row[7]} does not compile here")
         code, relocs = match.functions_in_obj(obj)[name]
-        entries = whyline.parse_listing(cod.read_text(errors="replace"), whyline.linker_name(obj, name))
-    target, base, exact = diffclass.Original().sides(addr, code, relocs)
+        entries = whyline.parse_listing(cod.read_text(errors="replace"), decomp.linker_name(obj, name))
+    target, base, exact = decomp.Original().sides(addr, code, relocs)
     if exact:
         print("none: it compiles to the original's exact bytes")
         return

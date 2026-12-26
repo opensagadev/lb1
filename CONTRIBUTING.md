@@ -18,7 +18,7 @@ nix develop          # or the manual path in docs/setup.md
 make hooks           # once per clone
 # copy LEGOBatman.exe from your install into orig/
 make verify          # sha1 must be one of orig/checksum.sha1
-make vc8 dxsdk       # compiler + DirectX SDK, fetched from Microsoft
+make vc8             # compiler + DirectX SDK
 make match           # should end with 0 differ
 ```
 
@@ -26,9 +26,10 @@ make match           # should end with 0 differ
 means a new reference submodule was set up halfway. For `ref/saga-pc`:
 `rm ref/saga-pc/.git && rm -r .git/modules/ref/saga-pc && git submodule update --init`.
 
-`toolchain/vc8-rtm/Bin/cl.exe is missing` in a clone that already had the
-compiler: one file is built with VC8 RTM's (`docs/toolchain.md`). Run
-`make vc8` once.
+`toolchain/msvc8/bin/cl.exe is missing` in a clone that already had the
+compiler: it moved. Run `git submodule update --init tools/decomp-tools` and
+`make vc8` once, and delete the old `toolchain/vc8`, `vc8-rtm`, `winsdk6` and
+`dist`.
 
 Ghidra (`make ghidra-import`, 30-60 min) is optional: `make new` and
 `make match` don't need it, but it is the easiest way to read the original.

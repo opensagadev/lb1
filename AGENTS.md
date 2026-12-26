@@ -40,7 +40,7 @@ thousand functions matched by agents: read it before your first change.
   the `##` section, don't load the whole file.
 - Only registers, stack slots or order differ? `tools/permute.py 0x...`,
   `tools/spell.py 0x...` (many spellings in one call), `tools/statics.py
-  src/FILE` and `tools/c2trace.py registers|slots|operands 0x...`.
+  src/FILE` and `tools/decomp.py c2trace registers|slots|operands 0x...`.
 
 ## when you stop
 

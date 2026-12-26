@@ -15,7 +15,7 @@ the diff shows. Right: what the source was. All seen on the address given.
 - [confirmed] a `push esi` later than ours: the outer `if` has its own `return 0;`, and there is one more after the last call (0x00475500).
 - [confirmed] last pair of stores: an inline reset helper that takes a pointer to the pair (0x006e5060).
 - [confirmed] vector code: `NuVecScaleInline(&v.x, &v.x, s)`, `NuVecSubInline`, `VuVecCopy`, `operator*`, one per line; a `VuVec` declared in its own block for each use (0x007981e0, 0x007987b0).
-- [confirmed] x87 operands or an `fld`/`fmul` pair the other way round: read "Operand order" at the top of `ref/saga-pc/docs/compiler/x87.md`, then in one call try, on each float statement up to ten lines BEFORE the spot too, one loaded field or parameter copied into its own `f32` or `f64` local first. It adds no code and flips later pairs (0x0072d000, 0x005b0e00, 0x006826d0).
+- [confirmed] x87 operands or an `fld`/`fmul` pair the other way round: read "Operand order" at the top of `tools/decomp-tools/notes/x87.md`, then in one call try, on each float statement up to ten lines BEFORE the spot too, one loaded field or parameter copied into its own `f32` or `f64` local first. It adds no code and flips later pairs (0x0072d000, 0x005b0e00, 0x006826d0).
 - [confirmed] zero stores that sit too early or late, or push another store out of place: `memset(&obj->a, 0, 12)` over the neighbours instead of `= 0` for each (0x004f6080, 0x0041de50, 0x00660250).
 - [confirmed] `cmp eax, ebx` where ours has `test eax, eax`: the result went into a local that is compared again later as the known zero (0x0042ffd0).
 - [confirmed] a register or stack slot kept for a result: one tail that reuses the local, `result = x; return result;` (0x0057c640); two swapped locals: `if (A || B) x = 1; else if (C) x = 1;` (0x005a39b0).
@@ -72,7 +72,7 @@ the diff shows. Right: what the source was. All seen on the address given.
 - [confirmed] **A constant or local in `ebx` where the original keeps another value, or the frame 4 too
   big, and an `i8`/`char` is tested against -1**: write one or two of those tests as `(u8)x != 0xff`
   (same bytes, one use less of the constant -1), not all: 0x0043b970 needed 2 of 5 (and clears with a
-  loop, not a `memset`), 0x0050cc30 the pair in the loop. `c2trace.py registers --scratch` shows the
+  loop, not a `memset`), 0x0050cc30 the pair in the loop. `tools/decomp.py c2trace registers --scratch` shows the
   `const -1` line beating or tying with the value that should win.
 - [confirmed] **A byte or word compared with `0xff` / `0xffff`, registers off by one**: the field is
   signed and compared with `-1`. The `cmp` bytes are the same, but -1 is then one constant with the
@@ -189,11 +189,11 @@ the diff shows. Right: what the source was. All seen on the address given.
 
 - [confirmed] **Two `add esp` in straight-line code**: an `if`/`else` whose arms make the same call; the
   branch left no code (0x006ec180; the condition there is a guess). See "Argument pops" in
-  `ref/saga-pc/docs/compiler/calls-and-hooks.md`.
+  `tools/decomp-tools/notes/calls-and-hooks.md`.
 - [confirmed] **A shared tail and `ret` in the middle, the big arm behind them jumping back**: test a
   second time a local the first `if` set: `light = 0; if (c) {..} else { light = v; .. } if (light != 0)
   { big } else { defaults }`. VC8 threads the test away; the block order stays (0x006ec540). See "Block
-  layout" in `ref/saga-pc/docs/compiler/control-flow.md`.
+  layout" in `tools/decomp-tools/notes/control-flow.md`.
 
 - [confirmed] **`mov cx,[m]; mov dx,cx` where ours has two `movzx`**: the field is an `i16` wrapped in a
   struct whose inline `operator=` copies it and returns `*this` (`void` or a `u16` field fails),
@@ -361,7 +361,7 @@ the diff shows. Right: what the source was. All seen on the address given.
 - [confirmed] **EAX/ECX/EDX one or two steps on from some point to the end**: the original writes a
   tail twice (an arm returns early with its own copy of the closing statements). VC8 merges the
   copies after register allocation, but the deleted one has used its turns (0x0073a5e0;
-  `c2trace.py registers --scratch` lists them). `tools/permute.py --each early_return`.
+  `tools/decomp.py c2trace registers --scratch` lists them). `tools/permute.py --each early_return`.
 - [confirmed] **ECX, EDX or an x87 value reloaded around a call to a function of the same file**: the
   original's callee is `inline` (or defined in its class). It is still emitted and called, but VC8
   then does not rely on which registers it leaves alone (0x006b8ed0, exact).
@@ -478,7 +478,7 @@ the diff shows. Right: what the source was. All seen on the address given.
   pair still swapped: a local for the integer angle only (0x00567390, 0x00566770).
 - [confirmed] **`fimul [m]` in the original, `fild; fmulp` in ours, on a colour byte**: put the channel
   in an `f32` local first, `f32 fb = (f32)(colour & 0xff); x = (u32)(fb * 0.5);` (0x0064c5d0). Why:
-  `ref/saga-pc/docs/compiler/x87.md` ("Integer operands: `fimul`, `fiadd`, `fidivr`").
+  `tools/decomp-tools/notes/x87.md` ("Integer operands: `fimul`, `fiadd`, `fidivr`").
 - [confirmed] **`#pragma optimize("", off)` code**: the slots follow the *names* of the locals,
   not their order (0x005908a0, 0x005909e0).
 - [confirmed] **A wrong frame size**: a default belongs in the `else` (0x006cf820); a local
@@ -777,7 +777,7 @@ the diff shows. Right: what the source was. All seen on the address given.
     `test` + `setg` on a flag byte is `(x & 0x20) > 0` with `x` a signed char.
   - A body that becomes visible can also turn operands around in a matched function: it shifts the
     expression numbering. Redundant parentheses shift it back (three pairs in 0x004ceac0 and 0x004d1100);
-    `tools/c2trace.py operands` says by how much, `tools/permute.py --each entries` finds the places.
+    `tools/decomp.py c2trace operands` says by how much, `tools/permute.py --each entries` finds the places.
   - To test it: put `__declspec(noinline) T callee(...) { ... }` with a dummy body above the stub. A jump
     of several points is a lead; under two points is usually chance.
 - [confirmed] **A register parameter narrowed into a bit-field**: `and eax,0xff; mov ebx,eax; shl ebx,4`

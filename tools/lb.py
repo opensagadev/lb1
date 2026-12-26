@@ -48,7 +48,8 @@ def env():
     chain = MAIN / "toolchain"
     exe = "orig/LEGOBatmanGOG.exe" if out.get("LB1_VERSION") == "gog" else "orig/LEGOBatman.exe"
     for name, own, there in (("EXE", exe, MAIN / exe), ("LB1_TOOLCHAIN", "toolchain", chain),
-                             ("VC8", "toolchain/vc8", chain / "vc8"), ("WINSDK6", "toolchain/winsdk6", chain / "winsdk6"),
+                             ("VC8", "toolchain/msvc8", chain / "msvc8"),
+                             ("WINSDK6", "toolchain/msvc8/PlatformSDK", chain / "msvc8/PlatformSDK"),
                              ("DXSDK", "toolchain/dxsdk", chain / "dxsdk")):
         if not Path(out.get(name) or ROOT / own).exists() and there.exists():
             out[name] = str(there)
@@ -597,8 +598,8 @@ def fine(file):
 
 
 def score(addr):
-    """(idiomscan's line, the score in its second column; 0 if it gave none)."""
-    out = tool("idiomscan", f"{addr:#x}")
+    """(fuzzy.py's line, the score in its second column; 0 if it gave none)."""
+    out = tool("fuzzy", f"{addr:#x}")
     m = re.search(rf"^{addr:08x}\s+(\d+(?:\.\d+)?)\s", out, re.M)
     return out, float(m[1]) if m else 0.0
 
@@ -656,7 +657,7 @@ def why(addr):
                       " (the jump table) and at constant data")
         return
     got = spotted.result()
-    if isinstance(got, str):  # no spots to show: the instructions agree, or whyline.py failed
+    if isinstance(got, str):  # no spots to show: the instructions agree, or whyline failed
         rounds.save()
         print("\n".join([got, *(targets(addr) if pct and pct >= 70 else [])]))
         return
@@ -715,8 +716,8 @@ def full(register):
 
 
 def spots(addr):
-    """What whyline.py found: its hints, the instruction counts, the stack slots and the spots, or why it failed."""
-    out = tool("whyline", f"{addr:#x}", keep=10**6)
+    """What whyline found: its hints, the instruction counts, the stack slots and the spots, or why it failed."""
+    out = tool("decomp", "whyline", f"{addr:#x}", keep=10**6)
     if errors := [l for l in out.splitlines() if re.search(r": (?:fatal )?error C\d+", l)]:  # not below pages of warnings
         return "\n".join(errors[:10])
     out = re.sub(r"\bdword ptr \[", "[", out)

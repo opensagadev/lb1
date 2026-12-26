@@ -15,7 +15,7 @@ A candidate is spliced in as source text between `#define`s and `#undef`s of
 the macros the function uses, so it is compiled without preprocessing anything.
 
 A reduced compile is a filter, never a verdict: symbol ids shift when bodies go
-(ref/saga-pc/docs/compiler/symbol-ids.md), and that can change registers.
+(tools/decomp-tools/notes/symbol-ids.md), and that can change registers.
 Unit.fit() wants the full file's bytes and relocations for the unchanged
 function, and keeps more bodies until it has them; the caller compiles the full
 file when it raises, and again for every result it keeps.
@@ -42,7 +42,7 @@ K = ci.CursorKind
 FUNCTIONS = (K.FUNCTION_DECL, K.CXX_METHOD, K.CONSTRUCTOR, K.DESTRUCTOR, K.CONVERSION_FUNCTION)
 IDENT = re.compile(r"[A-Za-z_]\w*")
 MARK = re.compile(r"\bLB1MARK_([a-z]+)_(\d+)\b")
-EXTRA = {"i8", "u8", "i16", "u16", "i32", "u32"}  # type names tools/mutate.py brings in
+EXTRA = {"i8", "u8", "i16", "u16", "i32", "u32"}  # type names tools/decomp-tools/vc8/mutate.py brings in
 BEFORE = (0, 10, 1 << 30)  # Unit.fit(): definitions kept in front of the target
 
 

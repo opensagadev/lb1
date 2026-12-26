@@ -52,7 +52,7 @@ Which tool for which step: [`docs/agents.md`](../../docs/agents.md).
   a C++ TU references a mangled name while terrain.c defines C `_ShadNorm`;
   check the Mac symbol (`llvm-nm`, unmangled = C) and declare `extern "C"`.
 - [confirmed] **Only registers, stack slots or operand order differ**:
-  `tools/c2trace.py registers|slots|operands 0x...` traces c2.dll's own
+  `tools/decomp.py c2trace registers|slots|operands 0x...` traces c2.dll's own
   choices (gdb under wibo); `slots --retail` puts the original's frame next
   to ours (0x004ddc80), and `slots --swap A B` says which reference count
   changes would exchange two slots. `registers --brief NAME NAME@LINE` prints

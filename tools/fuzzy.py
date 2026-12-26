@@ -3,6 +3,7 @@
 original, as a percentage (the progress map's stub bars).
 
     tools/fuzzy.py [--force]     print "addr pct name" for every stub
+    tools/fuzzy.py 0xADDR        one function, a stub or not: its score, the class of its difference and its idioms
 
 Each stub is compiled as in tools/match.py and both sides are disassembled
 with the same masking as `make match`'s display; the score is difflib's
@@ -75,6 +76,33 @@ def stub_scores(orig_size, force=False):
     return out
 
 
+def measure(original, funcs, src, addr, name):
+    """(score, class, idiom tags) of one function of a compiled file, funcs = match.functions_in_obj() of it;
+    LookupError when it is not there. original: decomp.Original()."""
+    from vc8 import diffclass, idiomscan
+    (code, relocs), _ = match.find(funcs, name, match.SIG.get((src, addr)))
+    target, base, exact = original.sides(addr, code, relocs)
+    if exact:
+        return 100.0, "exact", []
+    raw = original.pe.get_data(addr - original.base, original.size(addr, len(code))).rstrip(b"\xcc\x90")
+    return (score(code, relocs, raw, addr, original.names), diffclass.describe(target, base)["diff_class"],
+            idiomscan.signatures(diffclass.plain(target), diffclass.plain(base)))
+
+
+def one(selector):
+    import decomp
+    original = decomp.Original()
+    for src, addr, name, _ in decomp.targets([selector]) or sys.exit(f"no annotated function matches {selector}"):
+        try:
+            pct, kind, tags = measure(original, match.functions_in_obj(match.compile_tu(src)), src, addr, name)
+        except SystemExit:
+            print(f"{addr:08x}  {'-':>6}  {'not compiled':16} {name}: file does not compile")
+        except LookupError as e:
+            print(f"{addr:08x}  {'-':>6}  {'not compiled':16} {name}: {str(e).split(': ', 1)[-1]}")
+        else:
+            print(f"{addr:08x}  {pct:6.1f}  {kind:16} {' '.join(tags) or '-' if kind != 'exact' else ''}  {name}")
+
+
 def main(argv):
     sizes = match.orig_sizes()
     scores = stub_scores(sizes.get, force="--force" in argv)
@@ -86,6 +114,9 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    if set(sys.argv[1:]) - {"--force"}:
+    if len(sys.argv) == 2 and not sys.argv[1].startswith("-"):
+        one(sys.argv[1])
+    elif set(sys.argv[1:]) - {"--force"}:
         sys.exit(__doc__)
-    main(sys.argv[1:])
+    else:
+        main(sys.argv[1:])

@@ -48,14 +48,15 @@ def set_version(version):
 
 _BUILD, EXE = builds.pick()
 set_version(_BUILD)
-VC8 = Path(os.environ.get("VC8", ROOT / "toolchain/vc8"))
-WINSDK6 = Path(os.environ.get("WINSDK6", ROOT / "toolchain/winsdk6"))
+VC8 = Path(os.environ.get("VC8", ROOT / "toolchain/msvc8"))
+WINSDK6 = Path(os.environ.get("WINSDK6", ROOT / "toolchain/msvc8/PlatformSDK"))
 DXSDK = Path(os.environ.get("DXSDK", ROOT / "toolchain/dxsdk"))
 MODULE = "LEGOBATMAN"
 
 # The starting flag set (docs/toolchain.md). /Gy only changes packaging: one
 # COMDAT section per function, so each function's size is exact.
-CFLAGS = ["/nologo", "/c", "/O2", "/Oy", "/GS", "/EHsc", "/MT", "/Gd", "/Gy", "/Z7"]
+CFLAGS = ["/nologo", "/c", "/O2", "/Oy", "/GS", "/EHsc", "/MT", "/Gd", "/Gy", "/Z7",
+          "/D_WIN32_WINNT=0x0501"]  # Windows XP: the headers hide its newer functions otherwise
 
 # Per-TU exceptions, proven by matching: the libvorbis core library was built
 # with /GS- (29 alloca/array functions match only that way); libvorbisfile
@@ -67,9 +68,9 @@ NO_GS = [("lib/libvorbis/lib", {"vorbisfile.c"})]
 RTM_SRCS = ("batman/pc/unk_00531ff0.cpp",)
 
 def vc8_bin(src):
-    """The Bin/ of the compiler that builds src; vc8-rtm/ sits beside VC8."""
+    """The bin/ of the compiler that builds src; msvc8-rtm/ sits beside VC8."""
     rtm = Path(src).resolve() in [(SRC / f).resolve() for f in RTM_SRCS]
-    return (VC8.parent / "vc8-rtm" if rtm else VC8) / "Bin"
+    return (VC8.parent / "msvc8-rtm" if rtm else VC8) / "bin"
 
 
 def cflags(src):
@@ -233,7 +234,7 @@ def cl_command(src, *args, compiler=None):
     if not cl_exe.exists():
         die(f"{cl_exe} is missing: run make vc8")
     return ["wibo", str(cl_exe)] + cflags(src) + [
-        f"/IZ:{VC8 / 'INCLUDE'}", f"/IZ:{DXSDK / 'Include'}", f"/IZ:{WINSDK6 / 'Include'}",
+        f"/IZ:{VC8 / 'include'}", f"/IZ:{DXSDK / 'Include'}", f"/IZ:{WINSDK6 / 'Include'}",
         *args, f"Z:{src}"]
 
 _DISK = {}
@@ -283,7 +284,7 @@ def tu_key(src, deps):
     global _names
     if _names is None:
         _names = same_names()
-    pin = ROOT / "tools/compiler.sha256"
+    pin = ROOT / "tools/decomp-tools/vc8/toolchain.json"
     h = hashlib.sha1(repr((cflags(src), str(VC8), str(vc8_bin(src)), str(DXSDK), str(WINSDK6),
                            pin.read_text() if pin.exists() else "")).encode())
     for p in [str(src), *deps]:
