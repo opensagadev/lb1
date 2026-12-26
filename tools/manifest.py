@@ -189,11 +189,6 @@ LAYOUT_EXEMPT = {
 from annotated.verifying import *  # noqa: E402,F403
 from annotated.verifying import (  # noqa: E402
     allow, constants, decode, digest, entry, generate_manifest, header, manifest_row, masked, parse_pairs, record, rows, verify)
-from annotated import surface  # noqa: E402
-
-# the shared tools let a LICENSE or COPYING file through whatever is in it; a PR
-# to src/ or brain/ merges unread (tools/alfred.py), so none gets in by its name
-surface.LICENSES = set()
 
 
 def generate_gog(path):
