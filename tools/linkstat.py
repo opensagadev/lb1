@@ -26,12 +26,12 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import coff  # noqa: E402
 import gog  # noqa: E402
 import match  # noqa: E402
 import pefile  # noqa: E402
 import progress  # noqa: E402
 import reloccheck  # noqa: E402
+from vc8 import coff  # noqa: E402
 
 SYMBOLS = match.ROOT / "tools/symbols"
 EXTERNAL = 2  # IMAGE_SYM_CLASS_EXTERNAL

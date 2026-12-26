@@ -455,7 +455,7 @@ def write_todo(out, funcs, state, names, saga, by, pc=None):
     (out / "todo.md").write_text("\n".join(lines))
 
 
-# --- fuzzy % for stubs (tools/fuzzy.py) ---------------------------------------
+# --- fuzzy % for stubs (annotated/fuzzy.py) -----------------------------------
 # Computing them needs the exe and VC8, so make refresh records them in FUZZY
 # with the sha1 of the stub's source file; every other run only trusts a score
 # whose file is unchanged. FUZZY is merge=union like SIZES.
@@ -465,7 +465,8 @@ def stub_files():
 
 def refresh_fuzzy(funcs):
     sys.path.insert(0, str(ROOT / "tools"))
-    from fuzzy import stub_scores
+    import decomp  # noqa: F401  (puts the shared tools on the path)
+    from annotated.fuzzy import stub_scores
     scores = stub_scores(lambda a: funcs[a][0] if a in funcs else None)
     files, sha = stub_files(), {}
     rows = []

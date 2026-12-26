@@ -77,7 +77,7 @@ def load(addrs):
     hexes = [f"{a:#x}" for a in addrs]
     for m in re.finditer(r"^([0-9a-f]{8})  .*(?:\n(?![0-9a-f]{8}  ).*)*", tool("brief", *hexes, keep=10**6), re.M):
         FACTS[int(m[1], 16)] = m[0].rstrip()
-    for m in re.finditer(r"^=== ([0-9a-f]{8}).*(?:\n(?!=== ).*)*", tool("short", *hexes, keep=10**6), re.M):
+    for m in re.finditer(r"^=== ([0-9a-f]{8}).*(?:\n(?!=== ).*)*", tool("decomp", "short", *hexes, keep=10**6), re.M):
         CODE[int(m[1], 16)] = m[0]
 
 
@@ -598,8 +598,8 @@ def fine(file):
 
 
 def score(addr):
-    """(fuzzy.py's line, the score in its second column; 0 if it gave none)."""
-    out = tool("fuzzy", f"{addr:#x}")
+    """(fuzzy's line, the score in its second column; 0 if it gave none)."""
+    out = tool("decomp", "fuzzy", f"{addr:#x}")
     m = re.search(rf"^{addr:08x}\s+(\d+(?:\.\d+)?)\s", out, re.M)
     return out, float(m[1]) if m else 0.0
 
@@ -673,16 +673,16 @@ def why(addr):
 
 def targets(addr):
     """The lines that say which callees, globals and constants are wrong."""
-    bad = [l for l in tool("targets", f"{addr:#x}", keep=40000).splitlines() if l.startswith("WRONG")]
+    bad = [l for l in tool("decomp", "targets", f"{addr:#x}", keep=40000).splitlines() if l.startswith("WRONG")]
     if not bad:
         return []
     return ["no score shows these, and they must be right too (calls out of order often mean blocks out of order):",
-            *capped(bad, 6, f"(`tools/targets.py {addr:#x}`)")]
+            *capped(bad, 6, f"(`tools/decomp.py targets {addr:#x}`)")]
 
 
 def asm(addr, start="0", stop="ffffffff"):
     start, stop = (int(x.lstrip("+"), 16) for x in (start, stop))
-    listing = tool("disasm", f"{addr:#x}", keep=10**6)
+    listing = tool("decomp", "disasm", f"{addr:#x}", keep=10**6)
     out, size, cut = [], 0, None
     for m in re.finditer(r"^([0-9a-f]{8})  [0-9a-f]+ +(\S.*)", listing, re.M):
         at = int(m[1], 16) - addr
@@ -698,7 +698,7 @@ def asm(addr, start="0", stop="ffffffff"):
     if cut is not None:
         print(f"[cut: +{cut:x} to +{last:x} left out: go on with `lb.py asm {addr:#x} {cut:x}`]")
     if "Traceback" in listing:
-        print("[INCOMPLETE: tools/disasm.py died here]\n" + listing[listing.index("Traceback"):][-1500:])
+        print("[INCOMPLETE: tools/decomp.py disasm died here]\n" + listing[listing.index("Traceback"):][-1500:])
 
 
 MOST = 38  # lines of `why` without --all: agents read every one, every round

@@ -75,7 +75,7 @@ Later differences follow from earlier ones, so go in this order:
 4. stack frame and saved registers
 5. register choice and instruction order
 
-Wrong targets come before all of it: `tools/targets.py 0x...` finds the
+Wrong targets come before all of it: `tools/decomp.py targets 0x...` finds the
 `0.1` that should be `0.1f`, the swapped callee, the swapped global. The score
 does not see them.
 

@@ -40,13 +40,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import builds  # noqa: E402
-import coff  # noqa: E402
 
 # playing takes the build of the installed game, and so must all that is imported below
 os.environ["LB1_VERSION"] = builds.pick(installed=True)[0]
 import match  # noqa: E402
 import reloccheck  # noqa: E402
 import pefile  # noqa: E402
+from vc8 import coff  # noqa: E402
 
 PLAY = builds.play_dir(match.VERSION)
 OUT = PLAY / "game/LB1.exe"

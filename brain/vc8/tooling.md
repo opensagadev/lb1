@@ -28,7 +28,7 @@ Which tool for which step: [`docs/agents.md`](../../docs/agents.md).
   one address and keeps the first full match.
 - [confirmed] `make match` reports `MISS` (fails) for an annotated function missing from
   the .obj, e.g. a static nothing references, instead of aborting the file;
-  `__declspec(...)` before a definition is skipped. `tools/disasm.py` now
+  `__declspec(...)` before a definition is skipped. `tools/decomp.py disasm` now
   disassembles to the first int3 or next known start, not ghidra's size.
 - [confirmed] `make new FUNC=0x... NAME=SagaName` uses that name when the address has no
   pairing yet; `tools/scratch/bytesearch.py` searches `.text` for a byte

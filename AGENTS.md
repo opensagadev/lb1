@@ -32,7 +32,7 @@ thousand functions matched by agents: read it before your first change.
   about the function; `tools/lb.py def FILE NAME NAME...` any number of types
   and declarations at once.
 - Read the `hint:` lines of `why` first: the score does not see a wrong float
-  constant (`0.1` for `0.1f`) or call target. `tools/targets.py 0x...` lists
+  constant (`0.1` for `0.1f`) or call target. `tools/decomp.py targets 0x...` lists
   those for a whole function.
 - **Fix in this order**: call targets, calls, branches, reads and writes,
   frame. Registers and order last, most follow from the rest.

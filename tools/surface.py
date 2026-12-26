@@ -20,9 +20,9 @@ from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from pathlib import Path
 
-import coff  # noqa: E402
 import match  # noqa: E402
 import reloccheck  # noqa: E402
+from vc8 import coff  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 ALLOW = ROOT / "tools/unchecked.tsv"

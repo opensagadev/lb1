@@ -430,7 +430,7 @@ def main(argv):
                            f"// write it here, then put // FUNCTION: LEGOBATMAN 0x{addr:08x} above it")
         print("saga:  no body; added a TODO with the Mac signature")
     print()
-    subprocess.run([sys.executable, str(ROOT / "tools/disasm.py"), f"0x{addr:08x}"])
+    subprocess.run([sys.executable, str(ROOT / "tools/decomp.py"), "disasm", f"0x{addr:08x}"])
     if matched:
         print(f"\nmatched straight from saga. next:  make fmt && git add {rel} && git commit")
     else:

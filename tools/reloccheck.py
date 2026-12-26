@@ -45,8 +45,8 @@ from functools import cached_property
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import coff  # noqa: E402
 import match  # noqa: E402
+from vc8 import coff  # noqa: E402
 ILT_LO, ILT_HI = 0x401005, 0x402996  # the exe's 1309 incremental-link jmp thunks
 GLOBAL = re.compile(r"//\s*GLOBAL:\s*" + match.MODULE + r"\s+0x([0-9a-fA-F]+)")
 CALLCONV = re.compile(r"(?:__cdecl|__stdcall|__thiscall|__fastcall)\s+([\w:~]+)\s*\(")

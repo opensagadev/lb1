@@ -32,9 +32,12 @@ import pefile
 from capstone import Cs, CS_ARCH_X86, CS_MODE_32
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE), str(HERE / "decomp-tools")]
+if not (HERE / "decomp-tools/vc8/coff.py").is_file():
+    sys.exit("tools/decomp-tools is empty or old: run git submodule update --init tools/decomp-tools")
 import builds  # noqa: E402
-import coff  # noqa: E402
+from vc8 import coff  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
@@ -129,8 +132,8 @@ class Memo:
 
     def __init__(self, name):
         code = hashlib.sha1()
-        for f in ("match.py", "reloccheck.py", "coff.py"):
-            code.update((Path(__file__).parent / f).read_bytes())
+        for f in (HERE / "match.py", HERE / "reloccheck.py", Path(coff.__file__)):
+            code.update(f.read_bytes())
         self.path = BUILD / "memo" / f"{name}-{code.hexdigest()[:12]}"
         self.old, self.used, self.dirty = None, {}, False
 

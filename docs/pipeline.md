@@ -191,7 +191,7 @@ already has its `exe` status.
 ## generated, never committed
 
 - `build/`: one object per source file, shared by `tools/match.py`,
-  `tools/reloccheck.py`, `tools/manifest.py` and `tools/fuzzy.py`. Each
+  `tools/reloccheck.py`, `tools/manifest.py` and `tools/decomp.py fuzzy`. Each
   records the files the compiler read for it and is rebuilt when the source,
   one of those files, the flags or the toolchain changes, or when a file of
   the same name appears in `src/` (it could be found first). `rm -r build`
