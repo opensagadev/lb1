@@ -191,6 +191,7 @@ struct PC_DEVICE_BACKEND { // size 0x700
   u8 unk_654[0x90];
   IDirect3DVertexDeclaration9 *decl; // 0x6e4
 
+  u32 GetMultisampleType();
   i32 GetMultisampleQuality();
   void Unk_006e44f0();
 };
@@ -746,12 +747,9 @@ struct nunativetex_s *NuTextureGetDimensions(i32 tex_id);
 
 extern i32 g_menuMultisampleMode;
 extern i32 g_menuMultisampleLevels[5];
-struct Unk6e4eb0Backend {
-  u32 GetMultisampleType();
-  u32 GetMultisampleQuality() {
-    return g_menuMultisampleLevels[g_menuMultisampleMode];
-  }
-};
+static __forceinline u32 MultisampleQuality() {
+  return g_menuMultisampleLevels[g_menuMultisampleMode];
+}
 struct CD3DCoreGrab;
 // GLOBAL: LEGOBATMAN 0x009d08d0
 extern CD3DCoreGrab g_d3dCoreGrab;
@@ -796,9 +794,8 @@ void FUN_006e4eb0(Unk6e4dd0Tex *t, i32 w, i32 h, i32 levels, i32 usage,
     t->fmt = 1;
     PCDeviceCreateDepthSurface(
         t->w, t->h, PCGraphicsFormatToD3d(format),
-        (*(Unk6e4eb0Backend *)&g_d3dCoreGrab).GetMultisampleType(),
-        (*(Unk6e4eb0Backend *)&g_d3dCoreGrab).GetMultisampleQuality(), TRUE,
-        (void **)&t->b, NULL);
+        (*(PC_DEVICE_BACKEND *)&g_d3dCoreGrab).GetMultisampleType(),
+        MultisampleQuality(), TRUE, (void **)&t->b, NULL);
     g_unk029dcbb8 += (i32)((u32)t->w * t->h * 4u);
     return;
   }
@@ -2485,10 +2482,7 @@ u32 g_unk00ad3b8c;
 u32 g_unk029965a0;
 u32 g_unk029965a4;
 u32 g_unk029965a8;
-extern struct {
-  void *p;
-  i32 v;
-} g_unk00b09808[16];
+extern i32 PCDeviceSamplerInvalidation[][2];
 u8 g_unk02993f74;
 extern char g_unk012449d0[];
 
@@ -2529,10 +2523,10 @@ void NuTexResetState(void) {
   g_unk029965a4 = g_unk00ad3b88;
   g_unk029965a8 = g_unk00ad3b8c;
   for (i32 i = 0; i != 16; i++) {
-    g_unk00b09808[i].v = 0;
-    g_unk00b09808[i].p = g_unk012449d0;
+    PCDeviceSamplerInvalidation[i][1] = 0;
+    PCDeviceSamplerInvalidation[i][0] = (i32)g_unk012449d0;
   }
-  memset(g_unk00b09808, 0xff, 0x80);
+  memset(PCDeviceSamplerInvalidation, 0xff, 0x80);
   memset(((char *)dat_00b10a18), 0, 0xc0);
   g_unk02993f74 = 0;
 }
