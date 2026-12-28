@@ -122,8 +122,6 @@ LAYOUT_EXEMPT = {
         "36 matched functions in 2 runs of the exe with 16 functions of 1 other file between them",
     "src/gameapi/doors_unk.cpp":
         "42 matched functions in 3 runs of the exe with 3 functions of 1 other file between them",
-    "src/gameapi/edtools/edtoolsall_unk.cpp":
-        "holds SplineKnotList::~SplineKnotList 0x79ca70, which ReverseKnots has to see",
     "src/gameapi/gamelib/terrain.c":
         "164 matched functions in 2 runs of the exe with 70 functions of 2 other files between them",
     "src/gameapi/gameobjects_unk.cpp":

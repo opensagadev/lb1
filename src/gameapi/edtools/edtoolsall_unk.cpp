@@ -599,8 +599,6 @@ struct Unk_00795e60_s {
   void Set(i32 v);
 };
 
-// SYNTHETIC: LEGOBATMAN 0x00795e80 EdStream::`scalar deleting destructor'
-
 struct Unk_00795f20_s {
   u8 unk_00[0x1c];
   i32 flags; // 0x1c
@@ -802,7 +800,6 @@ struct Unk_007960a0_s {
   i32 IsSame(Unk_007960a0_s &other);
 };
 
-// SYNTHETIC: LEGOBATMAN 0x007961e0 EditorSettings::`scalar deleting destructor'
 struct Unk_00796200_s {
   u8 unk_00[0x8];
   i32 value; // 0x8
@@ -1665,7 +1662,6 @@ struct SplinePointList : public CSList<SplinePointBlock> {
   SplinePointArray *array; // 0x0c
 };
 
-// SYNTHETIC: LEGOBATMAN 0x0079c990 Placeable::`scalar deleting destructor'
 struct Unk_0079c9d0_s {
   i32 field_00; // 0x0
   i32 field_04; // 0x4
@@ -1736,7 +1732,6 @@ struct Unk_0079cba0_Mtx {
   void SetTranslation(nuvec_s *position);
 };
 
-// SYNTHETIC: LEGOBATMAN 0x0079cd90 SplineObject::`scalar deleting destructor'
 struct Unk_0079cdd0_s {
   i32 field_00; // 0x0
   i32 field_04; // 0x4
