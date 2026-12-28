@@ -98,7 +98,7 @@ struct MovieGrabThreads {
   MovieGrabChunk chunks[4];
 };
 // GLOBAL: LEGOBATMAN 0x029f1ab0
-MovieGrabThreads g_movieGrabThreads;
+extern MovieGrabThreads g_movieGrabThreads;
 i32 FUN_006e8f40(i32 n, i32 *handles);
 
 // Waits for the worker threads and closes their handles; 0 on failure.
