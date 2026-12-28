@@ -10,8 +10,6 @@
 #include "../nu2api/numath/nuvec_api.h"
 #include "worldinfo_unk.h"
 
-// GLOBAL: LEGOBATMAN 0x0085fb04
-extern const i32 g_unk0085fb04[3] = {0, 10000, -10000};
 // GLOBAL: LEGOBATMAN 0x00945e54
 char *g_unk00945e54[7] = {
     "batmobile",  "batboat",    "batwing",
@@ -576,6 +574,8 @@ struct WMGrid {
 
 // GLOBAL: LEGOBATMAN 0x0085f90c
 extern const f32 g_unk0085f90c = 0.12f;
+// GLOBAL: LEGOBATMAN 0x0085fb04
+extern const i32 g_unk0085fb04[3] = {0, 10000, -10000};
 
 typedef f32(__thiscall *WMGridVFn)(void *self);
 
@@ -787,7 +787,7 @@ void WorldMap::RenderPointer() {
   i32 count = location_count;
   VuVec line[2];
   VuVec axis; // never read, in the Mac build too
-  axis = NuVec4XAxis / Slot17();
+  axis = VuVec_X / Slot17();
   {
     VuVec placed[10];
     i32 placed_count = 0;
@@ -885,7 +885,7 @@ void WorldMap::RenderTrueHeroInfo(f32 dt) {
 
 // FUNCTION: LEGOBATMAN 0x0051a0e0
 VuVec FUN_0051a0e0(const VuVec &v, f32 s) {
-  VuVec r = NuVec4Origin;
+  VuVec r = VuVec_Zero;
   f32 q = v.y / v.x;
   f32 t = 1.0f + q * q * s * s;
   f32 u = t / (s * s);
@@ -903,8 +903,8 @@ VuVec FUN_0051a0e0(const VuVec &v, f32 s) {
 // FUNCTION: LEGOBATMAN 0x0051a1e0
 void WMGrid::FUN_0051a1e0(const VuVec &pos, i32 count, f32 alpha) {
   static f32 width = g_unk0085f90c;
-  const VuVec &right = NuVec4XAxis;
-  const VuVec &up = NuVec4YAxis;
+  const VuVec &right = VuVec_X;
+  const VuVec &up = VuVec_Y;
   u8 a = (u8)(alpha * 128.0);
   f32 size =
       (f32)(g_unk00945f28 / (f64)(*(WMGridVFn *)(*(char **)this + 0x44))(this));
@@ -1230,8 +1230,8 @@ void WorldMap::RenderSelectedLocationInfo() {
                   depth);
   depth += 0.05f;
   depth += 0.05f;
-  VuVec half = (NuVec4XAxis)*width + (NuVec4YAxis)*height;
-  half -= (NuVec4XAxis + NuVec4YAxis) * (line * 2.0f);
+  VuVec half = (VuVec_X)*width + (VuVec_Y)*height;
+  half -= (VuVec_X + VuVec_Y) * (line * 2.0f);
   half.x = half.x / Slot17();
   VuVec v[4];
   v[0] = ref - half * 0.5f;

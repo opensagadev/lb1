@@ -54,6 +54,29 @@ public:
 // Short name so match.py finds the long method names on one line.
 typedef InteractiveDisplay IDISPLAY;
 
+class DynamicMaterialManager {
+public:
+  static void InitializePerm(variptr_u *buf, variptr_u *end);
+
+  static DynamicMaterialManager m_oSingleton;
+
+  void *a[0x20]; // 0x000
+  void *b[0x40]; // 0x080
+  void *c[0x40]; // 0x180
+};
+// GLOBAL: LEGOBATMAN 0x00ad2af8
+DynamicMaterialManager DynamicMaterialManager::m_oSingleton = {0};
+class HiresTextureManager {
+public:
+  static void InitializePerm(variptr_u *buf, variptr_u *end);
+  static void DumpLevel(WORLDINFO_s *world);
+
+  static HiresTextureManager m_oSingleton;
+
+  void *a[0x10]; // 0x00
+};
+// GLOBAL: LEGOBATMAN 0x00ad2d78
+HiresTextureManager HiresTextureManager::m_oSingleton = {0};
 class InteractiveDisplayManager {
 public:
   InteractiveDisplayManager();
@@ -100,31 +123,6 @@ void FUN_006ef3d0(i32 cs); // Mac: NuPrimSetCoordinateSystem at this spot
 extern i32 g_unk029dcd40; // coordinate-system stack depth
 // GLOBAL: LEGOBATMAN 0x00b0bab8
 extern i32 g_unk00b0bab8[];
-
-class DynamicMaterialManager {
-public:
-  static void InitializePerm(variptr_u *buf, variptr_u *end);
-
-  static DynamicMaterialManager m_oSingleton;
-
-  void *a[0x20]; // 0x000
-  void *b[0x40]; // 0x080
-  void *c[0x40]; // 0x180
-};
-// GLOBAL: LEGOBATMAN 0x00ad2af8
-DynamicMaterialManager DynamicMaterialManager::m_oSingleton;
-
-class HiresTextureManager {
-public:
-  static void InitializePerm(variptr_u *buf, variptr_u *end);
-  static void DumpLevel(WORLDINFO_s *world);
-
-  static HiresTextureManager m_oSingleton;
-
-  void *a[0x10]; // 0x00
-};
-// GLOBAL: LEGOBATMAN 0x00ad2d78
-HiresTextureManager HiresTextureManager::m_oSingleton;
 
 // FUNCTION: LEGOBATMAN 0x006000c0
 InteractiveDisplayManager::InteractiveDisplayManager() {
