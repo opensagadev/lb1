@@ -129,7 +129,7 @@ i32 (*g_unk00aca00c)(void *, void *) = 0;
 // GLOBAL: LEGOBATMAN 0x00aca010
 i32 (*g_unk00aca010)(void *, void *) = 0;
 // GLOBAL: LEGOBATMAN 0x00aca018
-EXPLOSION Explosion[8];
+EXPLOSION Explosion[8] = {0};
 // GLOBAL: LEGOBATMAN 0x00aca1d8
 i32 i_explosion = 0;
 
