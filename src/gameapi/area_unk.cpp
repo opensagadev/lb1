@@ -44,9 +44,9 @@ void Particles_DumpAreaPage(void);
 struct Unk_LastAData;
 struct Unk4a6580Area;
 // GLOBAL: LEGOBATMAN 0x00aca558
-Unk_LastAData *LastAData;
+extern Unk_LastAData *LastAData;
 // GLOBAL: LEGOBATMAN 0x00aca564
-Unk4a6580Area *g_unk00aca564;
+extern Unk4a6580Area *g_unk00aca564;
 // GLOBAL: LEGOBATMAN 0x00aca894
 extern LEVELDATA *LDataList;
 
@@ -190,6 +190,10 @@ u32 g_itemMask = 0;
 i32 g_unk00aca454 = 0;
 // GLOBAL: LEGOBATMAN 0x00aca458
 i32 g_unk00aca458 = 0;
+// GLOBAL: LEGOBATMAN 0x00aca558
+Unk_LastAData *LastAData = 0;
+// GLOBAL: LEGOBATMAN 0x00aca564
+Unk4a6580Area *g_unk00aca564 = 0;
 // GLOBAL: LEGOBATMAN 0x00aca568
 AREADATA *g_unk00aca568 = 0;
 // GLOBAL: LEGOBATMAN 0x00aca56c
