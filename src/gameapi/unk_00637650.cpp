@@ -84,11 +84,11 @@ i32 g_unk00ace098 = 0;
 // GLOBAL: LEGOBATMAN 0x00ace09c
 i32 g_unk00ace09c = 0;
 // GLOBAL: LEGOBATMAN 0x00ace0a0
-i32 (*g_unk00ace0a0)(Unk63a750Obj *, Unk63a750Obj *);
+i32 (*g_unk00ace0a0)(Unk63a750Obj *, Unk63a750Obj *) = 0;
 // GLOBAL: LEGOBATMAN 0x00ace0a4
 void *g_unk00ace0a4 = 0;
 // GLOBAL: LEGOBATMAN 0x00ace0a8
-void (*g_unk00ace0a8)(Unk63a750Obj *, Unk63a750Obj *);
+void (*g_unk00ace0a8)(Unk63a750Obj *, Unk63a750Obj *) = 0;
 // GLOBAL: LEGOBATMAN 0x00ace0ac
 i32 g_unk00ace0ac = 0;
 // GLOBAL: LEGOBATMAN 0x00ace0b0

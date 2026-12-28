@@ -42,9 +42,9 @@ i32 g_unk00ad0c0c = 0;
 // GLOBAL: LEGOBATMAN 0x00ad0c10
 u32 *g_unk00ad0c10 = 0;
 // GLOBAL: LEGOBATMAN 0x00ad0c18
-nuhspecial_s snake_hspecials[3];
+nuhspecial_s snake_hspecials[3] = {0};
 // GLOBAL: LEGOBATMAN 0x00ad0c40
-SnakeBody_s snakebodies[4];
+SnakeBody_s snakebodies[4] = {0};
 
 // FUNCTION: LEGOBATMAN 0x006410f0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);

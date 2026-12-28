@@ -52,13 +52,11 @@ extern f32 GameCamShakeDirSeek;
 // GLOBAL: LEGOBATMAN 0x0095f678
 extern f32 GameCamShakeOffsetSeek;
 // GLOBAL: LEGOBATMAN 0x0095f66c
-f32 GameCamShakeRadius = 0.1f;
+extern f32 GameCamShakeRadius;
 // GLOBAL: LEGOBATMAN 0x0095f670
-f32 GameCamShakeRetarget = 0.025f;
+extern f32 GameCamShakeRetarget;
 // GLOBAL: LEGOBATMAN 0x0095f674
-f32 GameCamShakeDirSeek = 10.0f;
-// GLOBAL: LEGOBATMAN 0x0095f678
-f32 GameCamShakeOffsetSeek = 2.0f;
+extern f32 GameCamShakeDirSeek;
 // FUNCTION: LEGOBATMAN 0x005a1650
 static f32 NuFabs(f32 f);
 
@@ -95,6 +93,14 @@ NUVEC PlayPlaneCorners[4] = {{-0.85f, 0.85f, 1.0f},
                              {0.85f, -0.85f, 1.0f}};
 // GLOBAL: LEGOBATMAN 0x0095f668
 f32 PP_dist = 5.0f;
+// GLOBAL: LEGOBATMAN 0x0095f66c
+f32 GameCamShakeRadius = 0.1f;
+// GLOBAL: LEGOBATMAN 0x0095f670
+f32 GameCamShakeRetarget = 0.025f;
+// GLOBAL: LEGOBATMAN 0x0095f674
+f32 GameCamShakeDirSeek = 10.0f;
+// GLOBAL: LEGOBATMAN 0x0095f678
+f32 GameCamShakeOffsetSeek = 2.0f;
 
 struct GAMECAMERA_s;
 // FUNCTION: LEGOBATMAN 0x005a1700
