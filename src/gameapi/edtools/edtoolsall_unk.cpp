@@ -1880,9 +1880,6 @@ struct Unk007a4660Entry {
 
 i32 NewPrim;
 
-// GLOBAL: LEGOBATMAN 0x02a125c4
-static i32 NewMtl;
-
 // Below the constructor so that it is inlined into the dynamic initialiser.
 // GLOBAL: LEGOBATMAN 0x009a92e0
 ClassEditor theClassEditor;
@@ -1892,12 +1889,7 @@ ClassEditor theClassEditor;
 EdRegistry theRegistry;
 
 // GLOBAL: LEGOBATMAN 0x02a125bf
-char Placeable_CurrentLedFile;
-
-// GLOBAL: LEGOBATMAN 0x02a125c0
-// The draw state is private to this TU here: SubRender only schedules like the
-// original when the compiler knows nothing else aliases it.
-static i32 g_unk02a125c0;
+extern char Placeable_CurrentLedFile;
 
 // GLOBAL: LEGOBATMAN 0x02a125c4
 
@@ -1961,6 +1953,14 @@ i32 g_unk02a12598[8] = {0}; // saga BaseEditor::blockStart
 
 // GLOBAL: LEGOBATMAN 0x02a125b8
 i32 g_unk02a125b8 = 0; // saga BaseEditor::blockDepth
+// GLOBAL: LEGOBATMAN 0x02a125bf
+char Placeable_CurrentLedFile = 0;
+// GLOBAL: LEGOBATMAN 0x02a125c0
+// The draw state is private to this TU here: SubRender only schedules like the
+// original when the compiler knows nothing else aliases it.
+static i32 g_unk02a125c0 = 0;
+// GLOBAL: LEGOBATMAN 0x02a125c4
+static i32 NewMtl = 0;
 
 // GLOBAL: LEGOBATMAN 0x02a125c8
 NUMTX *NewMtx = 0;

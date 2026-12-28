@@ -44,11 +44,11 @@ typedef struct WORLDINFO_s {
   u8 pad51f4[0x53c8 - 0x51f4];
 } WORLDINFO;
 // GLOBAL: LEGOBATMAN 0x00a958c4
-NUGSCN *vehicle_scene;
+NUGSCN *vehicle_scene = 0;
 // GLOBAL: LEGOBATMAN 0x00a958c8
-NUGSCN *area_scene;
+NUGSCN *area_scene = 0;
 // GLOBAL: LEGOBATMAN 0x00a958cc
-NUGSCN *big_icon_scene;
+NUGSCN *big_icon_scene = 0;
 extern WORLDINFO_s *WORLD;
 
 typedef struct nupad_s nupad_s;
