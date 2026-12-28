@@ -108,23 +108,32 @@ extern nuhspecial_s g_unk009ce8c4;
 extern i32 techno_gizmotype_id;
 
 extern u32 g_unk00aca1f8;
-static i32 g_unk009ce9ec;
-static nuvec_s g_unk009ce8d4;
-static i32 g_unk009ce8f4;
-static i32 g_unk009ce8ec;
-static GameObject_s *g_unk009ce7a0;
-// GLOBAL: LEGOBATMAN 0x009ce990
-static i32 g_unk009ce990;
+static GameObject_s *g_unk009ce7a0 = 0;
+struct Unk004fdce0Bolt;
+// GLOBAL: LEGOBATMAN 0x009ce7b0
+Unk004fdce0Bolt *g_unk009ce7b0 = 0;
+// GLOBAL: LEGOBATMAN 0x009ce7b4
+Unk004fdce0Bolt *g_unk009ce7b4 = 0;
+// GLOBAL: LEGOBATMAN 0x009ce7ec
+nuvec_s *g_unk009ce7ec = 0;
+// GLOBAL: LEGOBATMAN 0x009ce814
+f32 g_unk009ce814[16] = {0};
+static nuvec_s g_unk009ce8d4 = {0};
+static i32 g_unk009ce8ec = 0;
+static i32 g_unk009ce8f4 = 0;
 // GLOBAL: LEGOBATMAN 0x009ce98c
-static GameObject_s *g_unk009ce98c;
+static GameObject_s *g_unk009ce98c = 0;
+// GLOBAL: LEGOBATMAN 0x009ce990
+static i32 g_unk009ce990 = 0;
+static i32 g_unk009ce9ec = 0;
 // GLOBAL: LEGOBATMAN 0x009ce9f0
-static AILOCATOR_s *g_unk009ce9f0;
+static AILOCATOR_s *g_unk009ce9f0 = 0;
 // GLOBAL: LEGOBATMAN 0x009ce9f4
-static AILOCATOR_s *g_unk009ce9f4;
+static AILOCATOR_s *g_unk009ce9f4 = 0;
 // GLOBAL: LEGOBATMAN 0x009ce9f8
-static AILOCATOR_s *g_unk009ce9f8;
+static AILOCATOR_s *g_unk009ce9f8 = 0;
 // GLOBAL: LEGOBATMAN 0x009ce9fc
-static AILOCATOR_s *g_unk009ce9fc;
+static AILOCATOR_s *g_unk009ce9fc = 0;
 
 // FUNCTION: LEGOBATMAN 0x005026f0
 void FortBloxHero_B_Init(WORLDINFO_s *wi) {
@@ -178,7 +187,7 @@ extern u16 id_HARLEY4X4;
 // GLOBAL: LEGOBATMAN 0x009ce7ec
 extern nuvec_s *g_unk009ce7ec;
 // GLOBAL: LEGOBATMAN 0x009ce7ec
-nuvec_s *g_unk009ce7ec = 0;
+extern nuvec_s *g_unk009ce7ec;
 
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x009ce7b8
@@ -361,12 +370,6 @@ extern Unk004fdce0Bolt *g_unk009ce7b4;
 extern f32 g_unk009ce814[16];
 // GLOBAL: LEGOBATMAN 0x009cea80
 extern ZooDState g_unk009cea80;
-// GLOBAL: LEGOBATMAN 0x009ce7b0
-Unk004fdce0Bolt *g_unk009ce7b0 = 0;
-// GLOBAL: LEGOBATMAN 0x009ce7b4
-Unk004fdce0Bolt *g_unk009ce7b4 = 0;
-// GLOBAL: LEGOBATMAN 0x009ce814
-f32 g_unk009ce814[16] = {0};
 // GLOBAL: LEGOBATMAN 0x009cea80
 ZooDState g_unk009cea80 = {0};
 

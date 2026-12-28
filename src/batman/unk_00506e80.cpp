@@ -14,13 +14,16 @@
 #include "worldinfo_unk.h"
 #include <string.h>
 // GLOBAL: LEGOBATMAN 0x009ceaf0
-Unk507d70Turret g_unk507d70_turrets[3];
+Unk507d70Turret g_unk507d70_turrets[3] = {0};
+struct Unk507d70Anim;
+// GLOBAL: LEGOBATMAN 0x009ceb68
+Unk507d70Anim *g_unk507d70_anims[3] = {0};
 // GLOBAL: LEGOBATMAN 0x009ceb88
-Searchlight g_unk009ceb88;
+Searchlight g_unk009ceb88 = {0};
 // GLOBAL: LEGOBATMAN 0x009cebb0
-Searchlight g_unk009cebb0;
+Searchlight g_unk009cebb0 = {0};
 // GLOBAL: LEGOBATMAN 0x009cebd8
-Searchlight g_unk009cebd8;
+Searchlight g_unk009cebd8 = {0};
 
 // FUNCTION: LEGOBATMAN 0x00506e80
 static f32 NuFabs(f32 f);
@@ -475,8 +478,6 @@ extern "C" void NuSpecialSetVisibility(nuhspecial_s *special, i32 visible);
 
 // GLOBAL: LEGOBATMAN 0x009ca300
 extern nuhspecial_s LevHSpecial[88];
-// GLOBAL: LEGOBATMAN 0x009ceb68
-Unk507d70Anim *g_unk507d70_anims[3];
 
 // GLOBAL: LEGOBATMAN 0x009ceb7c
 extern i32 g_unk507d70_boss_state;
@@ -894,7 +895,7 @@ struct Unk509160State {       // size 0x70
   NuDynamicLight *light;      // 0x6c
 };
 // GLOBAL: LEGOBATMAN 0x009cec88
-Unk509160State g_unk009cec88;
+extern Unk509160State g_unk009cec88;
 
 struct AILOCATORSET_s;
 
@@ -1295,7 +1296,9 @@ i32 GizmoGetOutput(GIZMOSYS_s *sys, GIZMO_s *gizmo, i32 output, i32 a);
 extern u32 g_unk0095f730;
 
 // GLOBAL: LEGOBATMAN 0x009cec7c
-static u8 g_unk009cec7c;
+static u8 g_unk009cec7c = 0;
+// GLOBAL: LEGOBATMAN 0x009cec88
+Unk509160State g_unk009cec88 = {0};
 // GLOBAL: LEGOBATMAN 0x00945620
 static f32 g_unk00945620 = 16.0f;
 // GLOBAL: LEGOBATMAN 0x00945628
