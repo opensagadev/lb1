@@ -65,8 +65,6 @@ static inline NUMTL *NuMtlCreate3DInline(i32 count) {
 #include "../nucore/nuthread.h"
 // GLOBAL: LEGOBATMAN 0x029f45f4
 extern i32 g_unk029f45f4;
-// GLOBAL: LEGOBATMAN 0x029f4018
-UnkAnimSceneList PCDisplaySceneList;
 struct QFntLoadMtl;
 struct NUMTL_PS;
 // GLOBAL: LEGOBATMAN 0x029ee864
@@ -1548,10 +1546,6 @@ void RenderPostViewportReset(void);
 struct PrimMtl;
 // Also defined static in nuanim_gen.cpp, which creates both materials. Static
 // is needed for the match: FUN_00737e20 does not reload after storing through.
-// GLOBAL: LEGOBATMAN 0x029f3f94
-static PrimMtl *g_unk029f3f94 = 0; // z-clear material
-// GLOBAL: LEGOBATMAN 0x029f3f98
-static PrimMtl *g_unk029f3f98 = 0; // alpha mask material
 
 // FUNCTION: LEGOBATMAN 0x0072f040
 void NuRndrClear(i32 clear_flags, i32 background_colour, f32 alpha) {
@@ -2602,7 +2596,7 @@ extern i32 g_unk009a7214;
 // GLOBAL: LEGOBATMAN 0x029df930
 extern NUMTX NuPortalLocalView;
 // GLOBAL: LEGOBATMAN 0x029f1d00
-NUPLANE NuPortalNearPlane;
+NUPLANE NuPortalNearPlane = {0};
 // GLOBAL: LEGOBATMAN 0x009695ec
 extern NUVEC NuPortalBoundsMinusOne;
 // GLOBAL: LEGOBATMAN 0x009695e0
@@ -3754,8 +3748,6 @@ i32 g_unk009a7274 = 1;
 i32 NuLgtSeed = 12345;
 // GLOBAL: LEGOBATMAN 0x009a727c
 i32 g_unk009a727c = 1;
-// GLOBAL: LEGOBATMAN 0x02a10c44
-f32 g_unk02a10c44 = 0.0f;
 
 // from saga-pc nu2api/nu3d_includes.cpp (NuDisplayListAddRenderScene)
 // FUNCTION: LEGOBATMAN 0x00732d50
