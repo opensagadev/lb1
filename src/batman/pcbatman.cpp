@@ -253,18 +253,16 @@ PC_CONTROL_ITEM g_unk009340b8[25] = {
 PC_CONTROL_ITEM *PcControlRows[2] = {g_unk009340b8};
 // GLOBAL: LEGOBATMAN 0x00934230
 PC_CONTROL_SCREEN PcControlScreen;
-// GLOBAL: LEGOBATMAN 0x00935480
-i32 CHARACTERBUFFERSIZE = 41943040;
 // GLOBAL: LEGOBATMAN 0x009be458
-extern "C" extern "C" u32 PcControlButtons = 0;
+extern "C" u32 PcControlButtons = 0;
 // GLOBAL: LEGOBATMAN 0x009be45c
-extern "C" extern "C" i32 PcControlPulseAngle = 0;
+extern "C" i32 PcControlPulseAngle = 0;
 // GLOBAL: LEGOBATMAN 0x009be460
-extern "C" extern "C" f32 PcControlRepeat[2] = {0};
+extern "C" f32 PcControlRepeat[2] = {0};
 // GLOBAL: LEGOBATMAN 0x009be46c
-extern "C" extern "C" u32 PcControlHeld[2] = {0};
+extern "C" u32 PcControlHeld[2] = {0};
 // GLOBAL: LEGOBATMAN 0x009be478
-extern "C" extern "C" u32 PcControlPressed[2] = {0};
+extern "C" u32 PcControlPressed[2] = {0};
 // GLOBAL: LEGOBATMAN 0x009be48c
 i32 g_unk009be48c = 0;
 // GLOBAL: LEGOBATMAN 0x009be490
