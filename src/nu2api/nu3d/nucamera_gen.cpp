@@ -162,7 +162,7 @@ f32 NuAtan2DAF(f32 dx, f32 dy);
 void NuCameraSet(i32 a);
 
 // GLOBAL: LEGOBATMAN 0x029f3390
-NUCAMERAREFLECT global_reflect;
+NUCAMERAREFLECT global_reflect = {0};
 
 struct Unk7162f0Block {
   u32 d[27];

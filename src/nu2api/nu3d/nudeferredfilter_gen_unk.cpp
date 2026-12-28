@@ -548,9 +548,11 @@ extern char g_unk009a2360[10];
 // GLOBAL: LEGOBATMAN 0x029f3ea0
 extern i32 g_unk029f3ea0;
 // GLOBAL: LEGOBATMAN 0x029f3ea4
-i32 g_unk029f3ea4;
+extern i32 g_unk029f3ea4;
 // GLOBAL: LEGOBATMAN 0x029e3ad0
-static i32 g_unk029e3ad0;
+static i32 g_unk029e3ad0 = 0;
+// GLOBAL: LEGOBATMAN 0x029e3ae0
+NUVPCURRENT vpCurrent_29e3ae0 = {0};
 // GLOBAL: LEGOBATMAN 0x029f3eb0
 extern i32 g_unk029f3eb0;
 
@@ -594,7 +596,7 @@ i32 NuMovieGrabAttachFrameBuffer(numoviegrabinfo_s *info);
 void NuMovieGrabDetachFrameBuffer(numoviegrabinfo_s *info);
 i32 NuMovieGrabGetFrame(numoviegrabinfo_s *info);
 // GLOBAL: LEGOBATMAN 0x029f1940
-numoviegrabinfo_s g_unk029f1940;
+extern numoviegrabinfo_s g_unk029f1940;
 // GLOBAL: LEGOBATMAN 0x029f1898
 static i32 g_unk029f1898 = 0;
 // GLOBAL: LEGOBATMAN 0x029f3eb4
@@ -1061,6 +1063,8 @@ i32 g_unk029f3e98 = 0;
 i32 g_unk029f3e9c = 0;
 // GLOBAL: LEGOBATMAN 0x029f3ea0
 i32 g_unk029f3ea0 = 0;
+// GLOBAL: LEGOBATMAN 0x029f3ea4
+i32 g_unk029f3ea4 = 0;
 // GLOBAL: LEGOBATMAN 0x029f3ea8
 i32 g_unk029f3ea8 = 0;
 // GLOBAL: LEGOBATMAN 0x029f3eac
