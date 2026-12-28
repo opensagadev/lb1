@@ -44,9 +44,9 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 extern "C" {
 
 // GLOBAL: LEGOBATMAN 0x00a28b5c
-i32 g_crc_initialised;
+extern i32 g_crc_initialised;
 // GLOBAL: LEGOBATMAN 0x00a0f9c0
-u32 *g_crc_table;
+extern u32 *g_crc_table;
 
 // FUNCTION: LEGOBATMAN 0x00558290
 void CRC_Init(VARIPTR *buffer_start, VARIPTR buffer_end) {
@@ -377,8 +377,8 @@ void MaskSounds(const u16 *mask) {
   }
 }
 
-i32 g_numGroups;
-i32 g_lenGroupBuffer;
+extern i32 g_numGroups;
+extern i32 g_lenGroupBuffer;
 
 // from saga-pc gameapi/gameliball.cpp
 // FUNCTION: LEGOBATMAN 0x005589c0
@@ -448,6 +448,8 @@ typedef struct SOUNDINFO_00558c20 {
 
 // GLOBAL: LEGOBATMAN 0x00a28b34
 static i32 g_soundNameIndex = 0;
+i32 g_lenGroupBuffer = 0;
+i32 g_numGroups = 0;
 extern i32 g_sfxFileCount;
 
 // from saga-pc gameapi/gameliball.cpp
@@ -923,7 +925,7 @@ typedef struct reverbdef_s {
 extern "C" f32 g_audioVersion;
 // GLOBAL: LEGOBATMAN 0x009e81c8
 extern "C" {
-SFX_GROUP NuSound3Groups[240];
+SFX_GROUP NuSound3Groups[240] = {0};
 }
 // GLOBAL: LEGOBATMAN 0x009e8a08
 extern "C" i16 NuSound3GroupSampleIds[1200];
@@ -937,7 +939,7 @@ extern REVERBDEF reverb_defs[64];
 extern char reverb_buffer[4];
 // GLOBAL: LEGOBATMAN 0x009f7800
 extern "C" {
-char plathitid[8];
+extern char plathitid[8];
 }
 // GLOBAL: LEGOBATMAN 0x00a28b60
 extern char g_audioBasePath[256];
@@ -1037,14 +1039,14 @@ void fnAudioAudio(NUFPAR *fpar) { g_audioVersion = NuFParGetFloat(fpar); }
 extern SFX_FILE_INFO *g_sfxFileInfo;
 // GLOBAL: LEGOBATMAN 0x00a28b44
 extern "C" {
-i32 g_sfxFileCount;
+extern i32 g_sfxFileCount;
 }
-// GLOBAL: LEGOBATMAN 0x00a28b30
-static i32 g_numSfxNames = 0;
 // GLOBAL: LEGOBATMAN 0x00a0fa50
 extern char g_sfxFilenameSlots[1601][64];
 // GLOBAL: LEGOBATMAN 0x00a28b2c
 static i32 g_unk00a28b2c = 0;
+// GLOBAL: LEGOBATMAN 0x00a28b30
+static i32 g_numSfxNames = 0;
 // GLOBAL: LEGOBATMAN 0x009e9580
 extern i32 g_sfxRefCounts[1601];
 
@@ -1371,7 +1373,7 @@ i32 g_sfxEntIdx;
 
 // GLOBAL: LEGOBATMAN 0x009e9468
 extern "C" {
-u16 SfxBits[100];
+extern u16 SfxBits[100];
 }
 NUFPAR *NuFParCreate(char *filename);
 i32 NuFParGetLine(NUFPAR *parser);
@@ -1417,7 +1419,7 @@ extern sfx_file_info_s *SfxFileTable;
 extern char g_sfxConfigFilename[16];
 // GLOBAL: LEGOBATMAN 0x00a0f8f0
 extern "C" {
-u16 g_globalSfxBits[100];
+extern u16 g_globalSfxBits[100];
 }
 
 // FUNCTION: LEGOBATMAN 0x0055a3b0
@@ -2220,7 +2222,7 @@ i32 SolveQuadratic(f32 a, f32 b, f32 c, f32 *first, f32 *second);
 
 #include "debris_types.h"
 
-volatile i32 g_unk00a28c74;
+extern volatile i32 g_unk00a28c74;
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 
 // FUNCTION: LEGOBATMAN 0x0055bb40
@@ -4318,6 +4320,7 @@ i32 freedebkeyptr = 0;
 struct debris_particle_chunk_s **freedebchunksglass = 0;
 // GLOBAL: LEGOBATMAN 0x009e89b4
 struct debris_particle_chunk_s **freedebchunks = 0;
+u16 SfxBits[100] = {0};
 // GLOBAL: LEGOBATMAN 0x009e9580
 i32 g_sfxRefCounts[1601] = {0};
 // GLOBAL: LEGOBATMAN 0x009eae88
@@ -4326,14 +4329,18 @@ DEBRIS_CHUNK_CONTROL **freechunkcontrols = 0;
 REVERBDEF reverb_defs[64] = {0};
 // GLOBAL: LEGOBATMAN 0x009f6800
 char g_reverbBase[4096] = {0};
+char plathitid[8] = {0};
 // GLOBAL: LEGOBATMAN 0x009f7a30
 i16 *g_soundMap = 0;
 // GLOBAL: LEGOBATMAN 0x009f7a34
 SfxEntryView *g_soundInfoDefaults = 0;
 // GLOBAL: LEGOBATMAN 0x00a02fa0
 char g_soundNames[51232] = {0};
+u16 g_globalSfxBits[100] = {0};
 // GLOBAL: LEGOBATMAN 0x00a0f9b8
 SFX_FILE_INFO *g_sfxFileInfo = 0;
+// GLOBAL: LEGOBATMAN 0x00a0f9c0
+u32 *g_crc_table = 0;
 // GLOBAL: LEGOBATMAN 0x00a0f9c4
 i32 freedebchkptrg = 0;
 // GLOBAL: LEGOBATMAN 0x00a0fa50
@@ -4342,14 +4349,18 @@ char g_sfxFilenameSlots[1601][64] = {0};
 DEBRIS_RENDER_CHUNK *ParticleChunkToRender = 0;
 // GLOBAL: LEGOBATMAN 0x00a28b40
 sfx_file_info_s *SfxFileTable = 0;
+i32 g_sfxFileCount = 0;
 // GLOBAL: LEGOBATMAN 0x00a28b4c
 i32 g_unk00a28b4c = 0;
 // GLOBAL: LEGOBATMAN 0x00a28b50
 i32 NOMUSIC = 0;
+// GLOBAL: LEGOBATMAN 0x00a28b5c
+i32 g_crc_initialised = 0;
 // GLOBAL: LEGOBATMAN 0x00a28b60
 char g_audioBasePath[256] = {0};
 // GLOBAL: LEGOBATMAN 0x00a28c60
 i32 num_reverb_defs = 0;
+volatile i32 g_unk00a28c74 = 0;
 
 // Keeps the header statics above alive: their callers are the terrain and
 // sound code behind this file (0x0055fd40..0x005838ef), the same object in the
