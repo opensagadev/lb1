@@ -336,7 +336,7 @@ void NuRndrSetDirectionalLightsPS(nuvec_s *a0, nuvec_s *a1, nuvec_s *a2,
 void NuRndrSetAmbientLightPS(NUVEC *colour);
 
 // GLOBAL: LEGOBATMAN 0x00ad0bd8
-Collection00434630 g_unk00ad0bd8;
+Collection00434630 g_unk00ad0bd8 = {0};
 // GLOBAL: LEGOBATMAN 0x029f1b40
 extern PcGlobalLightingState PCGlobalLightingState;
 

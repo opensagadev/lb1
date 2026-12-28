@@ -105,6 +105,8 @@ DdMaterial *DebMat[20] = {0};
 EDANIM_PARAM AnimParams[64] = {0};
 // GLOBAL: LEGOBATMAN 0x00a0f7e0
 i32 freechunkcontrolsptr = 0;
+struct NUSOUNDINFO;
+NUSOUNDINFO *g_soundInfo = 0;
 // GLOBAL: LEGOBATMAN 0x00a0f878
 i32 edanim_next_param = 0;
 // GLOBAL: LEGOBATMAN 0x00a0f880
@@ -457,9 +459,7 @@ struct SOUNDINFO_00558580 {
 };
 struct NUSOUNDINFO;
 // GLOBAL: LEGOBATMAN 0x00a0f7e4
-extern "C" {
-NUSOUNDINFO *g_soundInfo;
-}
+extern "C" {}
 // GLOBAL: LEGOBATMAN 0x009e9468
 extern "C" u16 SfxBits[100];
 

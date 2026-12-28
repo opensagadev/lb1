@@ -452,7 +452,6 @@ HUBAREAINFO g_unk0093ea80[33] = {
     {"WayneManor", "herobonus", 0, 0, "super_01", {0}, 1.0f, 1},
     {"ArkhamAsylum", "villainbonus", 0, 0, "super_02", {0}, 1.0f, 1},
     {0}};
-
 // GLOBAL: LEGOBATMAN 0x0093f2c0
 HUBEPISODEINFO g_unk0093f2c0[9] = {
     {0, 1, "DE_1", "lock_1_on", "herolevselect1_on", "level_cam1"},
