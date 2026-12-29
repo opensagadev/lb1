@@ -1321,6 +1321,23 @@ struct Vec4_739020 {
   f32 x, y, z, w;
 };
 
+#ifdef LB1_GOG
+// Only the GOG build compiles this block: prototype changes must reach it too.
+// 1 when no corner is inside the view on any axis.
+static __forceinline i32 ClipCorners739020(nuvec_s *pts, i32 count,
+                                           numtx_s *m) {
+  for (i32 i = 0; i != count; i++) {
+    Vec4_739020 p;
+    NuVec4MtxTransform((nuvec4_s *)&p, (NUVEC *)&pts[i], (NUMTX *)m);
+    if (ClipFabs(p.x / p.w) <= 1.0f || ClipFabs(p.y / p.w) <= 1.0f ||
+        p.z >= 0.0f || p.z / p.w <= 1.0) {
+      return 0;
+    }
+  }
+  return 1;
+}
+#endif
+
 struct Unk739020Out {
   i32 type;
   u8 b4, b5, pad6[2];
