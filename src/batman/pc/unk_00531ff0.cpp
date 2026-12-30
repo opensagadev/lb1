@@ -13,10 +13,9 @@ struct Unk00531ff0VersionInfo {
   u32 major;
   char rest[0x8c];
 };
-extern "C" __declspec(dllimport) i32 __stdcall
-GetVersionExA(Unk00531ff0VersionInfo *info);
+extern "C" __declspec(dllimport)
+i32 __stdcall GetVersionExA(Unk00531ff0VersionInfo *info);
 
-// FUNCTION: LEGOBATMAN 0x00531ff0
 i32 FUN_00531ff0(void) {
   Unk00531ff0VersionInfo info;
   i32 result = 0;
@@ -30,10 +29,14 @@ i32 FUN_00531ff0(void) {
 static i32 FUN_00532160(u32 *out);
 static i32 FUN_00532210(u32 *out);
 
-extern "C" __declspec(dllimport) void *__stdcall
-CreateDCA(const char *driver, void *device, void *port, void *mode);
-extern "C" __declspec(dllimport) i32 __stdcall
-ExtEscape(void *dc, i32 escape, i32 in_size, void *in, i32 out_size, void *out);
+extern "C"
+    __declspec(dllimport) void *__stdcall CreateDCA(const char *driver,
+                                                    void *device, void *port,
+                                                    void *mode);
+extern "C"
+    __declspec(dllimport) i32 __stdcall ExtEscape(void *dc, i32 escape,
+                                                  i32 in_size, void *in,
+                                                  i32 out_size, void *out);
 extern "C" __declspec(dllimport) i32 __stdcall DeleteDC(void *dc);
 
 struct Unk532160Buf {
@@ -42,8 +45,9 @@ struct Unk532160Buf {
 };
 
 extern "C" __declspec(dllimport) void *__stdcall LoadLibraryA(const char *name);
-extern "C" __declspec(dllimport) void *__stdcall
-GetProcAddress(void *module, const char *name);
+extern "C"
+    __declspec(dllimport) void *__stdcall GetProcAddress(void *module,
+                                                         const char *name);
 extern "C" __declspec(dllimport) i32 __stdcall FreeLibrary(void *module);
 extern "C" int printf(const char *fmt, ...);
 struct Unk532060Dev {
@@ -84,7 +88,6 @@ struct Unk532210Buf {
 
 typedef i32(__stdcall *Unk532210EscapeFn)(Unk532210Escape *);
 
-// FUNCTION: LEGOBATMAN 0x00532060
 static i32 FUN_00532060(u32 *adapter, Unk532060OpenFn open, u32 *vidpn,
                         Unk532060EnumFn enumDevices) {
   Unk532060Dev dd;
@@ -117,7 +120,6 @@ static i32 FUN_00532060(u32 *adapter, Unk532060OpenFn open, u32 *vidpn,
   return 0x80004005;
 }
 
-// FUNCTION: LEGOBATMAN 0x00532160
 static i32 FUN_00532160(u32 *out) {
   Unk532160Buf b;
   b.in[0] = 0x10;
@@ -138,7 +140,6 @@ static i32 FUN_00532160(u32 *out) {
   return result;
 }
 
-// FUNCTION: LEGOBATMAN 0x00532210
 static i32 FUN_00532210(u32 *out) {
   u32 adapter = 0;
   u32 vidpn = 0;
@@ -209,7 +210,6 @@ static i32 FUN_00532210(u32 *out) {
   return ok;
 }
 
-// FUNCTION: LEGOBATMAN 0x00532460
 u32 FUN_00532460(void) {
   u32 v;
   i32 ok;
