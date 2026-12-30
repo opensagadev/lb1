@@ -1233,7 +1233,7 @@ void ShopComputer::Update(f32 dt) {
   f380 = SeekValF(f380, t, 5.0f);
   Unk516830Menu *m = (Unk516830Menu *)menu;
   if (IsInteractiveMode()) {
-    if (((i32(*)())FUN_004e5960)()) {
+    if (((i32 (*)())FUN_004e5960)()) {
       i32 ix = GetUnk009ccce8();
       if ((Unk516830Menu *)menu != &menus[1] + ix) {
         ((Unk516830Menu *)menu)->mode = 2;
@@ -1274,7 +1274,7 @@ void ShopComputer::Update(f32 dt) {
     m->i20 = m->count - 1 < sel ? m->count - 1 : sel;
   }
   ((Unk00511b40 *)menu)->Update(dt);
-  f32 a = ((i32(*)())FUN_004e5960)() ? 0.3f : 0.5f;
+  f32 a = ((i32 (*)())FUN_004e5960)() ? 0.3f : 0.5f;
 #ifdef LB1_GOG // GOG's steps a frame, not by dt
   f64 rate = 8.0;
 #else
@@ -1304,7 +1304,7 @@ void ShopComputer::Update(f32 dt) {
     for (i32 i = 0; i < n; i++)
       NuStrCat(str, ".");
   }
-  if (((i32(*)())FUN_004e5960)() &&
+  if (((i32 (*)())FUN_004e5960)() &&
       InteractiveDisplayManager::m_oSingleton.i54 != 0) {
     f4cc = 0.0f;
     f4d4 = 0.25f;
@@ -1667,7 +1667,7 @@ void ShopComputer::Render() {
   FUN_00517290();
   FUN_00516e90(*(i32 *)((char *)Game_ + 0x7bd0), 0.5f, 0.14f, 0.060000002f,
                0.008f, 1.0f);
-  if (((i32(*)())FUN_004e5960)() != 0 &&
+  if (((i32 (*)())FUN_004e5960)() != 0 &&
       *(void **)(base + 0x4a4) != base + 0x38c) {
     switch (GetUnk009ccce8()) {
     case 0:

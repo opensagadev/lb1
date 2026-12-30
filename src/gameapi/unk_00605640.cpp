@@ -1509,7 +1509,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
       break;
     }
     if (mode == 0) {
-      if (((i32(*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)(
+      if (((i32 (*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)(
               (Unk0062bf50 *)object, 0x13)) {
         whipper = (WHIPPER *)FindNearestEntry_00605e30(
             (u8 *)WORLD, &WHIP(object)->lower_position, (u8 *)object, 0);
@@ -1547,7 +1547,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
     if (low && kind == -1) {
       if (g_unk00961a10 != -1 &&
           WHIP(object)->p50->animations[g_unk00961a10] != 0) {
-        if (((i32(*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)(
+        if (((i32 (*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)(
                 (Unk0062bf50 *)object, 0x12)) {
           item = FUN_005f1620((V5f1620 *)object, 1.0f, 0.24f, 0);
           if (item != NULL) {
@@ -1568,7 +1568,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
       }
       if (kind == -1 && g_unk00961a10 != -1 &&
           WHIP(object)->p50->animations[g_unk00961a10] != 0) {
-        if (((i32(*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)(
+        if (((i32 (*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)(
                 (Unk0062bf50 *)object, 0x10)) {
           blowup = (WhipBlowup *)GizmoBlowUpOpponent(object, 2.0f, 1.0f, 0.24f,
                                                      5, 0, 0, 4, 0x42, 0,
@@ -1594,7 +1594,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
       if (kind == -1 && g_unk00961a10 != -1 &&
           WHIP(object)->p50->animations[g_unk00961a10] != 0 &&
           FUN_00644560((char *)object, 0)) {
-        if (((i32(*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)(
+        if (((i32 (*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)(
                 (Unk0062bf50 *)object, 0x11)) {
           blowup = (WhipBlowup *)GizmoBlowUpOpponent(object, 2.0f, 1.0f, 0.24f,
                                                      5, 0, 0, 1, 0x42, 0,
@@ -1624,7 +1624,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
     if (which == 1) {
       target = NULL;
       if (kind == -1) {
-        if (((i32(*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)(
+        if (((i32 (*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)(
                 (Unk0062bf50 *)object, 0x14)) {
           GameObject_s *near_target = (GameObject_s *)TargetGameObject(
               object, &WHIP(object)->collision_position, &dir, 0.34f,
@@ -1648,7 +1648,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
           }
         }
         if (kind == -1) {
-          if (((i32(*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)(
+          if (((i32 (*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)(
                   (Unk0062bf50 *)object, 0x15)) {
             GameObject_s *near_target = (GameObject_s *)TargetGameObject(
                 object, &WHIP(object)->collision_position, &dir, 1.0f, 1.0f, 0,
@@ -1673,7 +1673,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
         if (kind == -1 && WHIP(object)->p112c->input_magnitude > 0.0f &&
             g_unk00961a08 != -1 &&
             WHIP(object)->p50->animations[g_unk00961a08] != 0) {
-          if (((i32(*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)(
+          if (((i32 (*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)(
                   (Unk0062bf50 *)object, 0x16)) {
             target = (GameObject_s *)TargetGameObject(
                 object, &WHIP(object)->collision_position, &dir, 1.8f,
@@ -1698,7 +1698,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
           }
         }
         if (kind == -1) {
-          if (((i32(*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)(
+          if (((i32 (*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)(
                   (Unk0062bf50 *)object, 0x17)) {
             WhipBlowup *near_blowup = (WhipBlowup *)GizmoBlowUpOpponent(
                 object, 2.0f, 0.34f, 0.0f, 5, 0x18080, 0, 0, 0x42, 0,
@@ -1724,7 +1724,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
           }
         }
         if (kind == -1) {
-          if (((i32(*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)(
+          if (((i32 (*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)(
                   (Unk0062bf50 *)object, 0x18)) {
             WhipBlowup *near_blowup = (WhipBlowup *)GizmoBlowUpOpponent(
                 object, 2.0f, 1.0f, 0.24f, 5, 0x18080, 0, 0, 0x42, 0,
@@ -1755,7 +1755,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
         if (kind == -1 && WHIP(object)->p112c->input_magnitude > 0.0f &&
             g_unk00961a08 != -1 &&
             WHIP(object)->p50->animations[g_unk00961a08] != 0) {
-          if (((i32(*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)(
+          if (((i32 (*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)(
                   (Unk0062bf50 *)object, 0x19)) {
             WhipBlowup *near_blowup = (WhipBlowup *)GizmoBlowUpOpponent(
                 object, 2.0f, 1.8f, 0.75f, 5, 0x18080, 0, 0, 0x42, 1,
@@ -1781,7 +1781,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
           }
         }
         if (kind == -1) {
-          if (((i32(*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)(
+          if (((i32 (*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)(
                   (Unk0062bf50 *)object, 0x1b)) {
             GameObject_s *near_target = (GameObject_s *)TargetGameObject(
                 object, &WHIP(object)->collision_position, &dir, 1.0f, 1.0f, 0,

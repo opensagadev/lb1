@@ -940,7 +940,7 @@ void NuRndrSetAmbientLightPS(NUVEC *colour);
 
 static __declspec(noinline) i32 Unk_004a6440(Unk4a84c0Vec *colour) {
   (*(Unk4a84c0Vec *)&PCGlobalLightingState.ambient) = *colour;
-  return ((i32(*)(nuvec_s *))NuRndrSetAmbientLightPS)((nuvec_s *)colour);
+  return ((i32 (*)(nuvec_s *))NuRndrSetAmbientLightPS)((nuvec_s *)colour);
 }
 
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -2079,7 +2079,7 @@ static void LoadAreaData_DrawAreaVillain(Unk4a8340Entry *area, i32 fading,
       layers = g_unk009ca970->layer_mask;
       NuVecScale((nuvec_s *)&ambient, (nuvec_s *)&ambient, 0.1f);
       (*(Unk4a84c0Vec *)&PCGlobalLightingState.ambient) = ambient;
-      ((i32(*)(nuvec_s *))NuRndrSetAmbientLightPS)((nuvec_s *)&ambient);
+      ((i32 (*)(nuvec_s *))NuRndrSetAmbientLightPS)((nuvec_s *)&ambient);
       FUN_004a6350((V3 *)&dir0, (V3 *)&col0, (V3 *)&dir1, (V3 *)&col1,
                    (V3 *)&dir2, (V3 *)&col2);
       FUN_0059b990(g_unk009ca968, g_unk009ca96c, &g_unk009ca0e0, &mtx, 0, 0, 0,
@@ -4802,7 +4802,7 @@ void FUN_004ac000(void) {
       }
     } else if (g_unk0093fa20 != 0 && g_unk009ca298 == g_unk009ca150 &&
                skip == 0 &&
-               (((i32(*)())FUN_00535bf0)() == 0 ||
+               (((i32 (*)())FUN_00535bf0)() == 0 ||
                 !(g_unk009ca1b8 < g_unk0093fa9c))) {
       i32 value;
       i32 kind;

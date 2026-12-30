@@ -262,8 +262,8 @@ void GetSurfaceInfo(GameObject_s *game_object, i32 update_fields,
     object->roof_surface_id = -1;
   }
 
-  if ((*(void (*(*))(GameObject_s *obj)) & g_unk00aca1fc) != 0) {
-    (*(void (*(*))(GameObject_s *obj)) & g_unk00aca1fc)(game_object);
+  if ((*(void (*(*))(GameObject_s *obj))&g_unk00aca1fc) != 0) {
+    (*(void (*(*))(GameObject_s *obj))&g_unk00aca1fc)(game_object);
   }
 }
 
@@ -910,8 +910,8 @@ void InitSurfaceInfo(GameObject_s *game_object) {
     }
   }
 
-  if ((*(void (*(*))(GameObject_s *obj)) & g_unk00aca1fc) != 0) {
-    (*(void (*(*))(GameObject_s *obj)) & g_unk00aca1fc)(game_object);
+  if ((*(void (*(*))(GameObject_s *obj))&g_unk00aca1fc) != 0) {
+    (*(void (*(*))(GameObject_s *obj))&g_unk00aca1fc)(game_object);
   }
 }
 

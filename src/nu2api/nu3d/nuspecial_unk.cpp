@@ -1745,7 +1745,7 @@ vufnt_s *NuQFntLoadPtr(char *name, char *texture_path, i32 flags, i32 plane,
     } else {
       sprintf(filename, "%s", texture_path);
     }
-    texture_id = ((i32(*)(char *, u32 *, u32))NuTexRead)(
+    texture_id = ((i32 (*)(char *, u32 *, u32))NuTexRead)(
         filename, (u32 *)buffer, end->addr);
     if (texture_id != 0) {
       font->mtl = (QFntLoadMtl *)NuMtlCreateInline(1);

@@ -1406,12 +1406,12 @@ int FUN_00716930(NUVEC *pts, int count, NUMTX *m) {
 }
 
 i32 Unk_00716a40(const void *a) {
-  return ((i32(*)(const void *, const void *))Unk_00691d00)(
+  return ((i32 (*)(const void *, const void *))Unk_00691d00)(
              a, ((u8 *)&vpc_vport_mtx)) == 0;
 }
 
 i32 Unk_00716a60(const void *a) {
-  return ((i32(*)(const void *, const void *))Unk_00691d00)(a, &vpc_sci_mtx) ==
+  return ((i32 (*)(const void *, const void *))Unk_00691d00)(a, &vpc_sci_mtx) ==
          0;
 }
 

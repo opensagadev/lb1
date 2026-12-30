@@ -5830,7 +5830,7 @@ void EdFileInputStream::Open(i32 handle) {
 }
 
 char const *EdFileInputStream::BeginBlock(char const *name) {
-  i32 position = ((i32(*)(i32))NuFilePos)(file);
+  i32 position = ((i32 (*)(i32))NuFilePos)(file);
   char *block_name;
   if (blocks.Count() > 0) {
     Block &parent = blocks.TopChecked();
@@ -5862,7 +5862,7 @@ char const *EdFileInputStream::BeginBlock(char const *name) {
 void EdFileInputStream::EndBlock() {
   Block block = blocks.PopChecked();
   i32 end = block.position + block.size;
-  if (((i32(*)(i32))NuFilePos)(file) != end) {
+  if (((i32 (*)(i32))NuFilePos)(file) != end) {
     NuFileSeek(file, end, 0);
   }
   name_length = block.name_offset;
@@ -5878,7 +5878,7 @@ void EdFileOutputStream::Open(i32 handle) {
 }
 
 char const *EdFileOutputStream::BeginBlock(char const *name) {
-  i32 position = ((i32(*)(i32))NuFilePos)(file);
+  i32 position = ((i32 (*)(i32))NuFilePos)(file);
   block_positions.PushChecked(position);
   Serialise(position);
   SerialiseString((char *)name, 0);
@@ -5890,7 +5890,7 @@ void EdFileOutputStream::EndBlock() {
   i32 end;
   i32 size;
   position = block_positions.PopChecked();
-  end = (i32)((i32(*)(i32))NuFilePos)(file);
+  end = (i32)((i32 (*)(i32))NuFilePos)(file);
   size = end - position;
   NuFileSeek(file, position, 0);
   Serialise(size);
@@ -6149,7 +6149,7 @@ i32 LevelEditor::Save() {
           stream.SetLedFile(scene);
           stream.SetLayer(level);
           WriteStream(stream);
-          i32 size = ((i32(*)(i32))NuFilePos)(file);
+          i32 size = ((i32 (*)(i32))NuFilePos)(file);
           stream.Close();
           NuFileClose(file);
           i32 output = NuFileOpen(save_filename, 1);
@@ -6183,7 +6183,7 @@ i32 LevelEditor::SaveState(i32 scene_index, VARIPTR *buffer,
     stream.flags = 0x400000;
     stream.SetLedFile(scene_index);
     WriteStream(stream);
-    size = ((i32(*)(i32))NuFilePos)(file);
+    size = ((i32 (*)(i32))NuFilePos)(file);
     stream.Close();
     NuFileClose(file);
   } else {
@@ -6203,7 +6203,7 @@ i32 LevelEditor::SaveState(VARIPTR *buffer, VARIPTR *buffer_end) {
     stream.Open(file);
     stream.flags = 0x400000;
     result = WriteStream(stream);
-    ((i32(*)(i32))NuFilePos)(file);
+    ((i32 (*)(i32))NuFilePos)(file);
     stream.Close();
     NuFileClose(file);
   } else {

@@ -5528,7 +5528,9 @@ void FUN_006a6130(u8 (*v)(char *name)) {
   SpecialRouteCharacterTypeIDFn = v;
 }
 
-void FUN_006a6140(void *v) { SpecialRouteCharacterTypeIDFn = (u8(*)(char *))v; }
+void FUN_006a6140(void *v) {
+  SpecialRouteCharacterTypeIDFn = (u8 (*)(char *))v;
+}
 
 void FUN_006a6150(void *v) {
   g_ad68f4 = v;
@@ -5537,9 +5539,9 @@ void FUN_006a6150(void *v) {
 
 void FUN_006a6160(void *v) { g_ad68f8 = v; }
 
-void FUN_006a6170(void *v) { g_unk00ad68fc = (i32(*)(i32))v; }
+void FUN_006a6170(void *v) { g_unk00ad68fc = (i32 (*)(i32))v; }
 
-void FUN_006a6180(void *v) { g_unk00ad6900 = (i32(*)(char *))v; }
+void FUN_006a6180(void *v) { g_unk00ad6900 = (i32 (*)(char *))v; }
 
 void FUN_006a6190(void *v) { g_unk00ad6904 = (char *(*)(i32))v; }
 
@@ -5549,10 +5551,10 @@ void FUN_006a61b0(void *v) { g_ad690c = v; }
 
 void FUN_006a61c0(void *v) { g_ad6910 = v; }
 
-void FUN_006a61d0(void *v) { g_ad692c = (f32(*)(APIOBJECT_s *))v; }
+void FUN_006a61d0(void *v) { g_ad692c = (f32 (*)(APIOBJECT_s *))v; }
 
 void FUN_006a61e0(void *v) {
-  g_ad6940 = (i32(*)(struct AISYS_s *, nuhspecial_s *))v;
+  g_ad6940 = (i32 (*)(struct AISYS_s *, nuhspecial_s *))v;
 }
 
 struct Unk6af250Ret;
@@ -5573,23 +5575,23 @@ void FUN_006a6220(void *v) {
       (void (*)(AISYS_s *, AIPACKET_s *, AISCRIPTPROCESS_s *))v;
 }
 
-void FUN_006a6230(void *v) { AIActionParseSpeedFn = (i32(*)(char *, u8 *))v; }
+void FUN_006a6230(void *v) { AIActionParseSpeedFn = (i32 (*)(char *, u8 *))v; }
 
-void FUN_006a6240(void *v) { AIRespawnOnPathFn = (i32(*)(APIOBJECT_s *))v; }
+void FUN_006a6240(void *v) { AIRespawnOnPathFn = (i32 (*)(APIOBJECT_s *))v; }
 
 struct nuvec_s;
 
 void FUN_006a6250(void *v) {
-  AIBigJumpToDestinationFn = (i32(*)(APIOBJECT_s *, nuvec_s *))v;
+  AIBigJumpToDestinationFn = (i32 (*)(APIOBJECT_s *, nuvec_s *))v;
 }
 
-void FUN_006a6260(void *v) { GetViewRangeFn = (f32(*)(i32))v; }
+void FUN_006a6260(void *v) { GetViewRangeFn = (f32 (*)(i32))v; }
 
-void FUN_006a6270(void *v) { GetHearDistanceFn = (f32(*)(i32))v; }
+void FUN_006a6270(void *v) { GetHearDistanceFn = (f32 (*)(i32))v; }
 
-void FUN_006a6280(void *v) { GetMaxViewHeightFn = (f32(*)(i32))v; }
+void FUN_006a6280(void *v) { GetMaxViewHeightFn = (f32 (*)(i32))v; }
 
-void FUN_006a6290(void *v) { GetMinViewHeightFn = (f32(*)(i32))v; }
+void FUN_006a6290(void *v) { GetMinViewHeightFn = (f32 (*)(i32))v; }
 
 void Unk_006a62a0(f32 value) { default_path_heighttol = value; }
 
@@ -11192,7 +11194,7 @@ void AIFormationFollow(AIPACKET_s *packet) {
 void FUN_006b7360(AISYS_s *system, AIPACKET_s *packet, APIOBJECT_s *object,
                   i32 checks) {
 #define AI_MOVE_CALLBACK                                                       \
-  ((i32(*)(AIPACKET_s *, APIOBJECT_s *, i32))g_unk00ad6954)
+  ((i32 (*)(AIPACKET_s *, APIOBJECT_s *, i32))g_unk00ad6954)
   AIPATH_s *path = packet->path_info.path;
   AIPATHCNX_s *connection = packet->path_info.connection;
   AIPATHCNX_s *target;
@@ -11639,7 +11641,7 @@ void AIMoveToDestination(AISYS_s *system, AIPACKET_s *packet,
       if (connection != destination_connection) {
         packet->flags |= 0x20000000;
       }
-      if (((i32(*)(AIPACKET_s *, APIOBJECT_s *, i32))g_unk00ad6954)(
+      if (((i32 (*)(AIPACKET_s *, APIOBJECT_s *, i32))g_unk00ad6954)(
               packet, object, checks) != 0) {
         packet->flags |= 0x80000;
         packet->flags |= 0x40000000;

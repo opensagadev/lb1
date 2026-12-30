@@ -1398,8 +1398,8 @@ void BoltSys_Init(char *path, GizForceBoltSys *system, void *buf,
           (void (*)(GameObject_s *, NUVEC *))Bolt_GetShootOrigin_Default;
     if (BoltSys->shoot_direction == 0)
       BoltSys->shoot_direction =
-          (i32(*)(GameObject_s *, NUVEC *,
-                  struct BoltTypeKw_s *))Bolt_GetShootDirection_Default;
+          (i32 (*)(GameObject_s *, NUVEC *,
+                   struct BoltTypeKw_s *))Bolt_GetShootDirection_Default;
   }
   if (BoltSys != 0) {
     file = NuFileOpen(path, 0);
@@ -2815,7 +2815,7 @@ GizForceBoltSys BoltSys_Default = {
     0,
     (void (*)(struct bolt_s *, NUVEC *, i32, NUVEC *, i32))FUN_005e95a0,
     (void (*)(GameObject_s *, NUVEC *))Bolt_GetShootOrigin_Default,
-    (i32(*)(GameObject_s *, NUVEC *,
-            struct BoltTypeKw_s *))Bolt_GetShootDirection_Default};
+    (i32 (*)(GameObject_s *, NUVEC *,
+             struct BoltTypeKw_s *))Bolt_GetShootDirection_Default};
 GizForceBoltSys *BoltSys = &BoltSys_Default;
 i32 g_unk00962144 = 1;

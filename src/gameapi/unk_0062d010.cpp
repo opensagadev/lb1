@@ -39,7 +39,7 @@ void CharShadows_InitMaterial(variptr_u *buffer, variptr_u buffer_end) {
   CharShadowMtl->attrib20 = 1;
   CharShadowMtl->w76 = 0xff;
   CharShadowMtl->attrib16 = 2;
-  CharShadowMtl->tid = ((u16(*)(char *, variptr_u *, variptr_u))NuTexRead)(
+  CharShadowMtl->tid = ((u16 (*)(char *, variptr_u *, variptr_u))NuTexRead)(
       "stuff\\gradient", buffer, buffer_end);
   CharShadowMtl->flags270 |= 0x100000;
   CharShadowMtl->flags270 |= 0x4000;

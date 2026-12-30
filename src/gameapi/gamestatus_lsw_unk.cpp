@@ -1170,9 +1170,8 @@ void FUN_0064d2c0(void *world) {
 
 struct HWND__;
 extern HWND__ *g_hwnd;
-extern "C"
-    __declspec(dllimport) i32 __stdcall SendMessageA(void *hwnd, u32 msg,
-                                                     u32 wparam, i32 lparam);
+extern "C" __declspec(dllimport) i32 __stdcall
+SendMessageA(void *hwnd, u32 msg, u32 wparam, i32 lparam);
 
 // name is a pairing hint (saga-pc-guess): verify
 void fun_00485010(void) { SendMessageA(g_hwnd, 0x10, 0, 0); }
@@ -2041,7 +2040,7 @@ void FUN_00650410(i32 choice) {
   RememberPlayerIDs(1, g_unk00ad18a8.player_models[0],
                     g_unk00ad18a8.player_models[1]);
   if (g_unk00ad18a8.callback_08 != 0 &&
-      ((i32(*)(void *, void *, i32))g_unk00ad18a8.callback_08)(
+      ((i32 (*)(void *, void *, i32))g_unk00ad18a8.callback_08)(
           ((StatusWorld64 *)WORLD), &g_unk00ad18a8, choice)) {
     return;
   }
@@ -2116,7 +2115,7 @@ void Unk_006506b0(void) {}
 void FUN_006506c0(Unk0064cdd0Entry *entry, u32 *src) {
   g_unk00ad1880 = entry;
   g_unk00ad18a8.lsw_packet = (void *)src[0];
-  g_unk00ad18a8.init_callback = (i32(*)(void *, StatusPacket64d2c0 *))src[1];
+  g_unk00ad18a8.init_callback = (i32 (*)(void *, StatusPacket64d2c0 *))src[1];
   g_unk00ad18a8.callback_08 = (void *)src[2];
   g_unk00ad18a8.callback_0c = (void *)src[3];
   g_unk00ad18a8.callback_10 = (void *)src[4];

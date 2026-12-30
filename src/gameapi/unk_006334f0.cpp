@@ -232,8 +232,8 @@ void AddPickups(i32 coins, i32 hearts, i32 torpedoes, i32 powerups,
       ++counts[type];
       remaining -= score;
     }
-  } else if ((*(void (*(*))(i32 coins, u8 *counts)) & g_unk00acd9b0)) {
-    (*(void (*(*))(i32 coins, u8 *counts)) & g_unk00acd9b0)(coins, counts);
+  } else if ((*(void (*(*))(i32 coins, u8 *counts))&g_unk00acd9b0)) {
+    (*(void (*(*))(i32 coins, u8 *counts))&g_unk00acd9b0)(coins, counts);
   }
   if (player_id != 0 && player_id != 1) {
     player_id = -1;
@@ -245,11 +245,11 @@ void AddPickups(i32 coins, i32 hearts, i32 torpedoes, i32 powerups,
     }
     FUN_0048e9e0(coins, position, player_id, speed, owner, random_types, 1);
   } else if ((*(void (*(*))(u8 *counts, nuvec_s *direction, nuvec_s *position,
-                            f32 speed, f32 lifetime, f32 scale)) &
-              g_unk00acd9b4)) {
+                            f32 speed, f32 lifetime,
+                            f32 scale))&g_unk00acd9b4)) {
     (*(void (*(*))(u8 *counts, nuvec_s *direction, nuvec_s *position, f32 speed,
-                   f32 lifetime, f32 scale)) &
-     g_unk00acd9b4)(counts, direction, position, speed, lifetime, scale);
+                   f32 lifetime, f32 scale))&g_unk00acd9b4)(
+        counts, direction, position, speed, lifetime, scale);
   }
   i32 both_players;
   if (hearts > 0 && VehicleArea && Player[0] &&

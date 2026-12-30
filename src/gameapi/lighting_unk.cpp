@@ -268,7 +268,7 @@ static __forceinline i32 LightingSetSpecularLight(NUVEC *direction,
 
 static i32 LightingSetAmbientLight(NUVEC *ambient) {
   PCGlobalLightingState.ambient = *ambient;
-  return ((i32(*)(const NUVEC *))NuRndrSetAmbientLightPS)(ambient);
+  return ((i32 (*)(const NUVEC *))NuRndrSetAmbientLightPS)(ambient);
 }
 
 extern i32 g_unk029f1bfc;

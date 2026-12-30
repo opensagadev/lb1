@@ -206,7 +206,7 @@ void WorldInfo_LoadObjectAnimFile(WORLDINFO *world) {
     char path[256];
     sprintf(path, "%s.anm", world->config_file);
     if (NuFileExists(path)) {
-      world->page_anim = ((i32(*)(char *, void *, i32))edanimLoadPage)(
+      world->page_anim = ((i32 (*)(char *, void *, i32))edanimLoadPage)(
           path, world->current_gscn, world->page_pp);
     }
   }
@@ -853,9 +853,9 @@ void WorldInfo_Init(WORLDINFO *world) {
   if (g_unk00a28b4c == 0) {
     NuSound3Update();
   }
-  if ((*(void (*(*))(WORLDINFO_s *, i32 *, i32 *)) & g_unk00abe178) != NULL) {
-    (*(void (*(*))(WORLDINFO_s *, i32 *, i32 *)) &
-     g_unk00abe178)(world, &menu_id, &menu_y);
+  if ((*(void (*(*))(WORLDINFO_s *, i32 *, i32 *))&g_unk00abe178) != NULL) {
+    (*(void (*(*))(WORLDINFO_s *, i32 *, i32 *))&g_unk00abe178)(world, &menu_id,
+                                                                &menu_y);
   }
   if (g_unk00963274 != -1) {
     menu_id = g_unk00963274;
@@ -892,8 +892,8 @@ void WorldInfo_Init(WORLDINFO *world) {
   world->unk5384 = 0.0f;
   world->unk5388 = 0.0f;
   world->unk538c = 1.0f;
-  if ((*(void (*(*))(WORLDINFO_s *)) & g_unk00abe17c) != NULL) {
-    (*(void (*(*))(WORLDINFO_s *)) & g_unk00abe17c)(world);
+  if ((*(void (*(*))(WORLDINFO_s *))&g_unk00abe17c) != NULL) {
+    (*(void (*(*))(WORLDINFO_s *))&g_unk00abe17c)(world);
   }
   if (g_unk00a28b4c == 0) {
     NuSound3Update();

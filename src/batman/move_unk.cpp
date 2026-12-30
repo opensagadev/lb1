@@ -10443,7 +10443,7 @@ void ApplyGravity(void *obj, f32 *gravity, f32 hover_height, f32 seek_rate,
     return;
   }
   if (object->character_context == 0x62 &&
-      !((i32(*)(void *))IsByte9e1NotEight)(object)) {
+      !((i32 (*)(void *))IsByte9e1NotEight)(object)) {
     return;
   }
   if (object->character_context == 0x4b) {
@@ -11272,7 +11272,7 @@ void FUN_004d1100(GameObject_s *object) {
                FaceOpponent((GameObject_s *)object, NULL) != 0) {
     } else if (object->character_context == 0x58) {
       heading_handled =
-          ((i32(*)(GameObject_s *, u16))FUN_006451c0)(object, input_angle);
+          ((i32 (*)(GameObject_s *, u16))FUN_006451c0)(object, input_angle);
     } else if (object->character_context == 0x6d &&
                object->context_phase == 0 &&
                ((Unk4d1100Attached *)object->context_object) != NULL) {

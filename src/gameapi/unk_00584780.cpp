@@ -274,7 +274,7 @@ PartRuntimeDirectionalLightsPrivate(NUVEC *direction0, NUVEC *colour0,
 static __declspec(noinline) i32 Unk_005838c0(NUVEC *colour) {
   PCGlobalLightingState.ambient = *colour;
   // Returns the callee's result (`add esp, 4`, not `pop ecx`).
-  return ((i32(*)(NUVEC *))NuRndrSetAmbientLightPS)(colour);
+  return ((i32 (*)(NUVEC *))NuRndrSetAmbientLightPS)(colour);
 }
 
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);

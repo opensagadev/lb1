@@ -72,10 +72,11 @@ struct Unk595Buffer {
   virtual void *__stdcall GetBufferPointer();
 };
 
-extern "C" long __stdcall D3DXCompileShader(
-    const char *source, u32 length, const void *defines, void *include,
-    const char *function_name, const char *profile, u32 flags,
-    Unk595Buffer **shader, Unk595Buffer **errors, void **constants);
+extern "C" long __stdcall
+D3DXCompileShader(const char *source, u32 length, const void *defines,
+                  void *include, const char *function_name, const char *profile,
+                  u32 flags, Unk595Buffer **shader, Unk595Buffer **errors,
+                  void **constants);
 
 static const char g_binkPixelShader[] =
     " sampler tex0   : register( s0 );       "
@@ -447,8 +448,8 @@ struct Unk595a20Vtbl {
 struct Unk595a20Obj {
   Unk595a20Vtbl *vtbl;
 };
-extern "C"
-    __declspec(dllimport) i32 __stdcall BinkGetRects(void *bink, i32 flags);
+extern "C" __declspec(dllimport) i32 __stdcall BinkGetRects(void *bink,
+                                                            i32 flags);
 
 struct FMVBINK_s;
 void FUN_00595a20(void *a1, char *obj, FMVBINK_s *rects_) {

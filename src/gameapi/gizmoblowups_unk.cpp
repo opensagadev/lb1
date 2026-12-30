@@ -1030,11 +1030,11 @@ i32 GizmoBlowupBlowup(GIZMOBLOWUP_s *blowup, i32 effects, i32 hit_type,
     }
     if (blowup->draw_flags & 0x800)
       GizmoBlowupCreateStuff(blowup);
-    if ((*(void (*(*))(GIZMOBLOWUP_s *blowup)) & g_unk00ac738c) != NULL)
-      (*(void (*(*))(GIZMOBLOWUP_s *blowup)) & g_unk00ac738c)(blowup);
+    if ((*(void (*(*))(GIZMOBLOWUP_s *blowup))&g_unk00ac738c) != NULL)
+      (*(void (*(*))(GIZMOBLOWUP_s *blowup))&g_unk00ac738c)(blowup);
     if ((blowup->flags & 1) &&
-        (*(void (*(*))(GIZMOBLOWUP_s *blowup)) & g_unk00ab08a0) != NULL)
-      (*(void (*(*))(GIZMOBLOWUP_s *blowup)) & g_unk00ab08a0)(blowup);
+        (*(void (*(*))(GIZMOBLOWUP_s *blowup))&g_unk00ab08a0) != NULL)
+      (*(void (*(*))(GIZMOBLOWUP_s *blowup))&g_unk00ab08a0)(blowup);
     if (blowup->type->b106 != -1 && (blowup->sa8 & 4)) {
       blowup->respawn_timer = 5.0f;
       blowup->position = blowup->initial_position;
@@ -1282,15 +1282,14 @@ void GizmoBlowupEarlyUpdate(void *world_ptr, void *unused, f32 dt) {
                                             FRAMETIME, 0, 0, NULL);
       }
       if ((*(void (*(*))(i32, i32, GIZMOBLOWUP_s *, UNK005EE1A0 *, f32, i32,
-                         i32)) &
-           g_unk00aca000) != NULL &&
+                         i32))&g_unk00aca000) != NULL &&
           blowup->type->b106 != -1) {
         UNK005EE1A0 *info =
             (UNK005EE1A0 *)PlayerItemType_FindFromIx(blowup->type->b106);
         if (info != NULL)
           (*(void (*(*))(i32, i32, GIZMOBLOWUP_s *, UNK005EE1A0 *, f32, i32,
-                         i32)) &
-           g_unk00aca000)(0, 0, blowup, info, 1000000000.0f, 0, i);
+                         i32))&g_unk00aca000)(0, 0, blowup, info, 1000000000.0f,
+                                              0, i);
         if ((info->flags & 0x20000000000ULL) && blowup->platform_id == -1) {
           f32 r = blowup->fb4 * 0.5f;
           PushAway(&blowup->mid_position, r, (i32)NULL, (i32)NULL, (i32)NULL,
@@ -3258,19 +3257,19 @@ void GizmoBlowupBurstDraw(void *world_ptr, void *unused, f32 dt) {
           NuCameraTransformScreenClip(&blowup->screen_pos, &blowup->position, 1,
                                       NULL);
       }
-      if ((*(void (*(*))(i32, numtx_s *, UNK005EE1A0 *, f32)) & g_unkac9ffc) !=
+      if ((*(void (*(*))(i32, numtx_s *, UNK005EE1A0 *, f32))&g_unkac9ffc) !=
               NULL &&
           blowup->b15 && blowup->type->b106 != -1) {
         UNK005EE1A0 *item =
             (UNK005EE1A0 *)PlayerItemType_FindFromIx(blowup->type->b106);
         if (item != NULL)
-          (*(void (*(*))(i32, numtx_s *, UNK005EE1A0 *, f32)) &
-           g_unkac9ffc)(0, &m, item, 1000000000.0f);
+          (*(void (*(*))(i32, numtx_s *, UNK005EE1A0 *, f32))&g_unkac9ffc)(
+              0, &m, item, 1000000000.0f);
       }
       ResetShadowMapRendering();
       if (blowup->activated && blowup->b15 && (blowup->draw_flags & 0x10) &&
-          (*(void (*(*))(GIZMOBLOWUP_s *blowup)) & g_unk00ac73ac) != NULL)
-        (*(void (*(*))(GIZMOBLOWUP_s *blowup)) & g_unk00ac73ac)(blowup);
+          (*(void (*(*))(GIZMOBLOWUP_s *blowup))&g_unk00ac73ac) != NULL)
+        (*(void (*(*))(GIZMOBLOWUP_s *blowup))&g_unk00ac73ac)(blowup);
       if (blowup->draw_flags & 0x40000000) {
         f32 y = draw_m.m31 + blowup->reflect_y;
         if (MatrixReflection(&draw_m, 2, y, blowup->reflect_y, &draw_m)) {

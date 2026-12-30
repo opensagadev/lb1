@@ -92,8 +92,8 @@ i32 HiresTextureManager::GetTexture_Internal(char *name, WORLDINFO_s *world) {
     tex->world = 0;
     tex->tid = 0;
     tex->name = "";
-    tid = ((i32(*)(char *, variptr_u *, variptr_u))NuTexRead)(name, buf,
-                                                              w->buf_end);
+    tid = ((i32 (*)(char *, variptr_u *, variptr_u))NuTexRead)(name, buf,
+                                                               w->buf_end);
     tex->tid = tid;
     if (tid != 0) {
       tex->name = name;

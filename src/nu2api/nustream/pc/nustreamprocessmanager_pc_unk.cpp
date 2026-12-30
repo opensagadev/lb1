@@ -9,14 +9,12 @@
 
 #pragma intrinsic(strlen)
 
-extern "C" __declspec(dllimport)
-u32 __stdcall CreateSemaphoreA(void *attributes, i32 initial, i32 maximum,
-                               void *name);
-extern "C"
-    __declspec(dllimport) i32 __stdcall ReleaseSemaphore(u32 handle, i32 count,
-                                                         i32 *previous);
-extern "C"
-    __declspec(dllimport) u32 __stdcall WaitForSingleObject(u32 handle, u32 ms);
+extern "C" __declspec(dllimport) u32 __stdcall
+CreateSemaphoreA(void *attributes, i32 initial, i32 maximum, void *name);
+extern "C" __declspec(dllimport) i32 __stdcall
+ReleaseSemaphore(u32 handle, i32 count, i32 *previous);
+extern "C" __declspec(dllimport) u32 __stdcall WaitForSingleObject(u32 handle,
+                                                                   u32 ms);
 i32 NuThreadCreate(unsigned long(__stdcall *)(void *), void *param,
                    i32 priority);
 void NuThreadSignalRecieveTimeout(i32 thread, i32 timeout);

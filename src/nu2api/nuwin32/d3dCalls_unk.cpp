@@ -97,9 +97,10 @@ extern "C" i32 __stdcall D3DXCreateFontA(void *device, i32 height, u32 width,
                                          u32 char_set, u32 output_precision,
                                          u32 quality, u32 pitch_and_family,
                                          const char *face_name, void **font);
-extern "C" i32 __stdcall D3DXCreateEffectFromFileA(
-    void *device, const char *path, const void *defines, void *include,
-    u32 flags, void *pool, void **effect, void **errors);
+extern "C" i32 __stdcall
+D3DXCreateEffectFromFileA(void *device, const char *path, const void *defines,
+                          void *include, u32 flags, void *pool, void **effect,
+                          void **errors);
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nuwin32/d3dCalls.cpp

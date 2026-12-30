@@ -1243,7 +1243,7 @@ static void FUN_004de8f0(i32 paused) {
   }
   if (MenuAutosaveBusyCheck() == 0) {
     if (((WorldView04de700 *)WORLD)->f130 != NULL) {
-      u32 maximum = ((u32(*)())TrueHeroBarActive)();
+      u32 maximum = ((u32 (*)())TrueHeroBarActive)();
       if (maximum > 0) {
         status_y = (STATSPOSY - g_unk0094380c) *
                        NuSinApprox((i32)(builduptime * 16384.0)) +
@@ -1575,7 +1575,7 @@ void FUN_004e07b0(i16 *ids, nuvec_s *flags_, f32 *alphas, i32 count,
     step = g_unk00943878 * g_unk00943880;
     base = STATSPOSY;
     y = base;
-    if (((u32(*)())TrueHeroBarActive)() > 0) {
+    if (((u32 (*)())TrueHeroBarActive)() > 0) {
       f32 sine = NuSinApprox(0x4000 - (i32)(builduptime * -32768.0));
       y = (f32)((1.0 - (sine + 1.0) * 0.5) *
                     ((f32)(g_unk00943888 + STATSPOSY) - base) +

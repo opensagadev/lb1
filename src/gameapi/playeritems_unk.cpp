@@ -1305,9 +1305,9 @@ i32 FUN_0073c990(f32 v);
 i32 FUN_005f0c80(PART_s *p) {
   i32 r = PartDraw_Flickerer(p);
   if (r != 0) {
-    if ((*(void (*(*))(i32, void *, void *, f32)) & g_unkac9ffc) != 0)
-      (*(void (*(*))(i32, void *, void *, f32)) &
-       g_unkac9ffc)(0, p, p->item_type, p->item_lifetime);
+    if ((*(void (*(*))(i32, void *, void *, f32))&g_unkac9ffc) != 0)
+      (*(void (*(*))(i32, void *, void *, f32))&g_unkac9ffc)(0, p, p->item_type,
+                                                             p->item_lifetime);
     if ((p->flags148 & 2) != 0 && (p->b21a & 4) != 0 && p->item_type != 0 &&
         (p->item_type->flags & 0x800000000ULL) != 0) {
       p->flags148 &= ~0x200;
@@ -2268,10 +2268,10 @@ void FUN_005f2ad0(PART_s *p) {
     if (t <= 0.0f) {
       p->item_lifetime = 0.0f;
       if ((type->flags & 0x1000) != 0) {
-        if ((*(void (*(*))(PLAYERITEMTYPE_s *, PART_s *, i32)) &
-             g_unk00aca004) != 0)
-          (*(void (*(*))(PLAYERITEMTYPE_s *, PART_s *, i32)) &
-           g_unk00aca004)(type, p, 0);
+        if ((*(void (*(*))(PLAYERITEMTYPE_s *, PART_s *, i32))&g_unk00aca004) !=
+            0)
+          (*(void (*(*))(PLAYERITEMTYPE_s *, PART_s *, i32))&g_unk00aca004)(
+              type, p, 0);
         goto clear;
       }
     }
@@ -2281,10 +2281,10 @@ void FUN_005f2ad0(PART_s *p) {
     u64 bit = 1ULL << type->index;
     *(u64 *)((u8 *)pl + 0xb48) |= bit;
   }
-  if ((*(void (*(*))(i32, i32, void *, void *, f32, i32, i32)) &
-       g_unk00aca000) != 0)
-    (*(void (*(*))(i32, i32, void *, void *, f32, i32, i32)) &
-     g_unk00aca000)(0, 0, p, type, p->item_lifetime, (i32)p, (i32)p % 5);
+  if ((*(void (*(*))(i32, i32, void *, void *, f32, i32, i32))&g_unk00aca000) !=
+      0)
+    (*(void (*(*))(i32, i32, void *, void *, f32, i32, i32))&g_unk00aca000)(
+        0, 0, p, type, p->item_lifetime, (i32)p, (i32)p % 5);
   if ((p->flags148 & 2) == 0 && (p->b21a & 0x10) != 0) {
     GameObject_s *o = (GameObject_s *)p->target;
     if (o != 0 && (o->flags1fc & 1) != 0 && (o->flags1fc & 0x1000) != 0 &&
@@ -3427,10 +3427,10 @@ void FUN_005f4e00(GameObject_s *obj) {
           u64 tf = n->type->flags;
           if (tf & 0x1000) {
             PlayerItem_ReleaseBlowup((nuvec_s *)&n->id.flags, 1);
-            if ((*(void (*(*))(PLAYERITEMTYPE_s *, PART_s *, i32)) &
-                 g_unk00aca004) != 0)
-              (*(void (*(*))(PLAYERITEMTYPE_s *, PART_s *, i32)) &
-               g_unk00aca004)(n->type, (PART_s *)&loc, 0);
+            if ((*(void (*(*))(PLAYERITEMTYPE_s *, PART_s *,
+                               i32))&g_unk00aca004) != 0)
+              (*(void (*(*))(PLAYERITEMTYPE_s *, PART_s *, i32))&g_unk00aca004)(
+                  n->type, (PART_s *)&loc, 0);
             PlayerItems_RemoveItem(obj, n, 1);
           } else if (tf & 0x80) {
             PlayerItems_DropItem(obj, n, 0, 0);
@@ -3467,11 +3467,10 @@ void FUN_005f4e00(GameObject_s *obj) {
         }
       }
     seek_done:
-      if ((*(void (*(*))(i32, i32, void *, void *, f32, i32, i32)) &
-           g_unk00aca000) != 0)
-        (*(void (*(*))(i32, i32, void *, void *, f32, i32, i32)) &
-         g_unk00aca000)((i32)obj, (i32)n, o + 0xb8, n->type, n->lifetime, 0,
-                        count);
+      if ((*(void (*(*))(i32, i32, void *, void *, f32, i32,
+                         i32))&g_unk00aca000) != 0)
+        (*(void (*(*))(i32, i32, void *, void *, f32, i32, i32))&g_unk00aca000)(
+            (i32)obj, (i32)n, o + 0xb8, n->type, n->lifetime, 0, count);
       if (flag != 0)
         continue;
       switch (n->state) {
@@ -3978,13 +3977,13 @@ void FUN_005f56d0(GameObject_s *obj, u32 attack_pressed, u32 use_pressed,
             ObjHitObj((GameObject_s *)obj, (GameObject_s *)(obj->force_target),
                       1, ObjHitObj_Flags(obj) | 0x2000, 0, 1);
             if (((PLAYERITEM_s *)obj->item)->type->flags & 8) {
-              if ((*(void (*(*))(PLAYERITEMTYPE_s *, PART_s *, i32)) &
-                   g_unk00aca004) != NULL) {
+              if ((*(void (*(*))(PLAYERITEMTYPE_s *, PART_s *,
+                                 i32))&g_unk00aca004) != NULL) {
                 numtx_s hand;
                 FUN_005f2190((GameObject_s *)obj, (PLAYERITEM_s *)obj->item,
                              &hand);
-                (*(void (*(*))(PLAYERITEMTYPE_s *, PART_s *, i32)) &
-                 g_unk00aca004)(
+                (*(void (*(*))(PLAYERITEMTYPE_s *, PART_s *,
+                               i32))&g_unk00aca004)(
                     (PLAYERITEMTYPE_s *)((PLAYERITEM_s *)obj->item)->type,
                     (PART_s *)&hand, (i32)obj);
               }
@@ -4074,8 +4073,8 @@ void FUN_005f56d0(GameObject_s *obj, u32 attack_pressed, u32 use_pressed,
     if (mode == 0) {
       if ((obj->b1fc & 0x80) && obj->ground_flags != 0 &&
           ObjLandReady((GameObject_s *)obj)) {
-        if (((i32(*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)((Unk0062bf50 *)obj,
-                                                             0xe)) {
+        if (((i32 (*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)(
+                (Unk0062bf50 *)obj, 0xe)) {
           plug_flags = GetUnk5f1810((GameObject_s *)obj);
           if ((u16)plug_flags) {
             PIPlug *plug = (PIPlug *)Plug_FindNearest(
@@ -4273,8 +4272,8 @@ void FUN_005f56d0(GameObject_s *obj, u32 attack_pressed, u32 use_pressed,
   if (mode == 0) {
     if ((obj->b1fc & 0x80) && obj->ground_flags != 0 &&
         ObjLandReady((GameObject_s *)obj)) {
-      if (((i32(*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)((Unk0062bf50 *)obj,
-                                                           0xd)) {
+      if (((i32 (*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)((Unk0062bf50 *)obj,
+                                                            0xd)) {
         u8 *part = FUN_005f2270((u8 *)obj, NULL);
         if (part != NULL) {
           FUN_0062c880((char *)obj, (i32)part, 0xd);

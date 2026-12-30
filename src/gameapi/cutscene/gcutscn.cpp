@@ -2376,8 +2376,8 @@ static void CutSceneEndLocatorsPC(CUT_LOAD_LOCATOR_INSTANCE_SYSTEM *instance,
         DebFreeInstantly(&state->effect.index);
       }
     } else if ((type->flags & CUTLOCATOR_VFX) != 0) {
-      if ((*(void (*(*))(i32)) & ReleaseLocatorVfxFn) != NULL) {
-        (*(void (*(*))(i32)) & ReleaseLocatorVfxFn)(state->effect.index);
+      if ((*(void (*(*))(i32))&ReleaseLocatorVfxFn) != NULL) {
+        (*(void (*(*))(i32))&ReleaseLocatorVfxFn)(state->effect.index);
       }
       state->effect.index = -1;
       state->frame = 0.0f;
@@ -2582,7 +2582,7 @@ static void CutSceneLocatorVfxUpdate(CUT_LOAD_LOCATOR_SYSTEM *system,
   NUMTX matrix;
   __declspec(align(16)) NUMTX aligned_matrix;
   if (effect < 0 || TriggerLocatorVfxFn == NULL ||
-      (*(void (*(*))(i32)) & ReleaseLocatorVfxFn) == NULL) {
+      (*(void (*(*))(i32))&ReleaseLocatorVfxFn) == NULL) {
     return;
   }
   if (locator->animation != NULL) {
@@ -2599,15 +2599,15 @@ static void CutSceneLocatorVfxUpdate(CUT_LOAD_LOCATOR_SYSTEM *system,
     }
     MtxCopy_006c8f30((f32 *)&aligned_matrix, (f32 *)&matrix);
     if (instance->effect.index >= 0 &&
-        (*(void (*(*))(i32, NUMTX *)) & UpdateLocatorVfxFn) != NULL) {
-      (*(void (*(*))(i32, NUMTX *)) &
-       UpdateLocatorVfxFn)(instance->effect.index, &aligned_matrix);
+        (*(void (*(*))(i32, NUMTX *))&UpdateLocatorVfxFn) != NULL) {
+      (*(void (*(*))(i32, NUMTX *))&UpdateLocatorVfxFn)(instance->effect.index,
+                                                        &aligned_matrix);
     } else {
       instance->effect.index = TriggerLocatorVfxFn(effect, &aligned_matrix);
     }
   } else {
     if (instance->effect.index >= 0) {
-      (*(void (*(*))(i32)) & ReleaseLocatorVfxFn)(instance->effect.index);
+      (*(void (*(*))(i32))&ReleaseLocatorVfxFn)(instance->effect.index);
     }
     instance->effect.index = -1;
   }
@@ -3230,10 +3230,11 @@ static void CutSceneDestroyCharactersPC(CutDestroyInst_s *instance) {
       CutDestroyChar_s *character =
           (CutDestroyChar_s *)(system->characters + i * 0x64);
       if ((character->flags & 2) != 0 &&
-          (*(void (*(*))(void *character, void *state)) &
-           NuCutSceneCharacterDestroyData) != 0) {
-        (*(void (*(*))(void *character, void *state)) &
-         NuCutSceneCharacterDestroyData)(character, state);
+          (*(void (*(*))(void *character,
+                         void *state))&NuCutSceneCharacterDestroyData) != 0) {
+        (*(void (*(*))(void *character,
+                       void *state))&NuCutSceneCharacterDestroyData)(character,
+                                                                     state);
       }
     }
   }
@@ -3276,9 +3277,9 @@ void CutSceneEndCharactersPC(EndCharInstance *owner, f32 frame) {
                                                    source, frame);
       }
       if (*(volatile int *)&nu_current_thread_id == 0 &&
-          (*(void (*(*))(void *, void *)) & NuCutSceneCharacterRelease) != 0) {
-        (*(void (*(*))(void *, void *)) & NuCutSceneCharacterRelease)(character,
-                                                                      source);
+          (*(void (*(*))(void *, void *))&NuCutSceneCharacterRelease) != 0) {
+        (*(void (*(*))(void *, void *))&NuCutSceneCharacterRelease)(character,
+                                                                    source);
       }
     }
   }
@@ -3291,9 +3292,9 @@ static void CutSceneReleaseInstanceCharacters(InstCutView *instance) {
   for (i = 0; i < system->count; ++i) {
     char *state = &states->characters[i * 0x18];
     if (*(void **)state != 0 &&
-        (*(void (*(*))(void *, void *)) & NuCutSceneCharacterRelease) != 0) {
-      (*(void (*(*))(void *, void *)) &
-       NuCutSceneCharacterRelease)(state, &system->characters[i * 0x64]);
+        (*(void (*(*))(void *, void *))&NuCutSceneCharacterRelease) != 0) {
+      (*(void (*(*))(void *, void *))&NuCutSceneCharacterRelease)(
+          state, &system->characters[i * 0x64]);
     }
   }
 }
@@ -4722,7 +4723,7 @@ void *FUN_006ce9a0(char *path, VARIPTR *buffer, VARIPTR *end,
   buffer->addr = (buffer->addr + 15) & ~15;
   size = NuFileLoadBuffer(filename, buffer->void_ptr, capacity);
   // The original tests all of eax: this TU saw an int return.
-  if (!((i32(*)(void))IsUnk0094c0bbSet)() && size == 0) {
+  if (!((i32 (*)(void))IsUnk0094c0bbSet)() && size == 0) {
     NuStrSubstituteString(filename, filename, "_lr", "");
     size = NuFileLoadBuffer(filename, buffer->void_ptr, capacity);
   }
@@ -6270,10 +6271,10 @@ void FUN_006d0eb0(void *inst_p, f32 frame, i32 paused) {
                  numtx_s *))g_cutsceneCallback_ad75b4)(rigid, &object->special,
                                                        &matrix);
     }
-    if ((*(void (*(*))(CutRigid_s *rigid, numtx_s *matrix)) & g_unk00ad75b0) !=
+    if ((*(void (*(*))(CutRigid_s *rigid, numtx_s *matrix))&g_unk00ad75b0) !=
         NULL) {
-      (*(void (*(*))(CutRigid_s *rigid, numtx_s *matrix)) &
-       g_unk00ad75b0)(rigid, &matrix);
+      (*(void (*(*))(CutRigid_s *rigid, numtx_s *matrix))&g_unk00ad75b0)(
+          rigid, &matrix);
     }
     if (rigid->locator_index != 0xff) {
       CutLocSys_s *locators = scene->locator_system;
@@ -6648,7 +6649,7 @@ void FUN_006d14e0(CutUpdateInst_s *instance, i32 paused, i32 skip,
     return;
   }
   instance->elapsed = elapsed;
-  if ((*(void (*(*))(CutUpdateInst_s *instance)) & g_unk00ad75c0) != NULL &&
+  if ((*(void (*(*))(CutUpdateInst_s *instance))&g_unk00ad75c0) != NULL &&
       (scene->flags & 4) != 0 && instance->sfx_fixup) {
     numtx_s *camera = (numtx_s *)NuCameraGetMtx();
     if (camera != NULL && camera->m30 < instance->bounds_max[0] &&
@@ -6657,7 +6658,7 @@ void FUN_006d14e0(CutUpdateInst_s *instance, i32 paused, i32 skip,
         camera->m31 > instance->bounds_min[1] &&
         camera->m32 < instance->bounds_max[2] &&
         camera->m32 > instance->bounds_min[2]) {
-      (*(void (*(*))(CutUpdateInst_s *instance)) & g_unk00ad75c0)(instance);
+      (*(void (*(*))(CutUpdateInst_s *instance))&g_unk00ad75c0)(instance);
     }
   }
   instance->flags_88 &= ~CUT_INST_SKIPPING;

@@ -722,10 +722,10 @@ void FUN_00500590(FzWorld *world, GameObject_s *obj_, i32 flag, f32 radius) {
       (u8)obj->character_context != 0xa) {
     return;
   }
-  if (!((i32(*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)((Unk0062bf50 *)obj,
-                                                        0x25) &&
-      !((i32(*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)((Unk0062bf50 *)obj,
-                                                        0x24)) {
+  if (!((i32 (*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)((Unk0062bf50 *)obj,
+                                                         0x25) &&
+      !((i32 (*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)((Unk0062bf50 *)obj,
+                                                         0x24)) {
     return;
   }
   near_item = 0;

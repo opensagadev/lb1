@@ -258,7 +258,7 @@ void FUN_00649e40(void *a, u32 *cursor, i32 *c) {
   g_unk00ad11d4 = 0;
   if (a != 0) {
     *cursor = (*cursor + 15) & ~15;
-    i32 tex = ((i32(*)(void *, u32 *, i32))NuTexRead)(a, cursor, *c);
+    i32 tex = ((i32 (*)(void *, u32 *, i32))NuTexRead)(a, cursor, *c);
     if (tex == 0) {
       g_unk00ad11d4 = 0;
       return;

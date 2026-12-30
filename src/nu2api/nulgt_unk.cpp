@@ -199,13 +199,13 @@ i32 FUN_007328d0(i32 *obj, u32 idx, char *path, u32 *buf, i32 end) {
       NuTexDestroy(obj[idx]);
     if (obj[idx + 8] >= 0)
       NuTexDestroy(obj[idx + 8]);
-    i32 id = ((i32(*)(char *, u32 *, u32))NuTexRead)(path, buf, end);
+    i32 id = ((i32 (*)(char *, u32 *, u32))NuTexRead)(path, buf, end);
     obj[idx] = id;
     if (id != 0) {
       obj[16] = NuTexUnk006e6880(buf, end, id, Unk_TexDim(id)->width,
                                  Unk_TexDim(id)->height, 1);
       NuStrCat(path, "tree");
-      id = ((i32(*)(char *, u32 *, u32))NuTexRead)(path, buf, end);
+      id = ((i32 (*)(char *, u32 *, u32))NuTexRead)(path, buf, end);
       obj[idx + 8] = id;
       if (id != 0)
         obj[17] = NuTexUnk006e6880(buf, end, id, Unk_TexDim(id)->width,
@@ -1318,7 +1318,7 @@ struct Unk71fe90Obj {
   i32 flag;
 };
 
-#define Unk006fceb0Ret() ((i32(*)(void))AnimationDiagnosticNoOp)()
+#define Unk006fceb0Ret() ((i32 (*)(void))AnimationDiagnosticNoOp)()
 
 void NuDisplayListDestroyMtl(Unk71fe90Obj *obj) {
   u32 index;
@@ -1793,7 +1793,7 @@ void FUN_00720900(NUDISPLAY_LIST_VIEW *sc) {
     }
     for (i = 0; i < scene->node_count; i++) {
       NUDISPLAYSORTNODE *target =
-          (NUDISPLAYSORTNODE *)&((char(*)[0x24])scene->nodes)[i];
+          (NUDISPLAYSORTNODE *)&((char (*)[0x24])scene->nodes)[i];
       NUDISPLAYSORTNODE *prev = NULL;
       NUDISPLAYSORTNODE *cur = PCDisplaySceneList.sort_list;
       while (cur != target) {
@@ -2730,7 +2730,7 @@ static void DisplayListProcessGeomPC(NUDISPLAYLIST *list,
   VARIPTR *buffer = ((VARIPTR * (*)(Unk006f16d0Item *, i32))
                          NuDisplayListLinkItems)((Unk006f16d0Item *)list, 2);
   void *next = geometry->next;
-  void *prepared = (void *)((i32(*)(i32, i32, i32))Unk_006f18b0)(
+  void *prepared = (void *)((i32 (*)(i32, i32, i32))Unk_006f18b0)(
       (i32)buffer, (i32)next, (i32)DisplayListMaterial(list));
   void *transform = DisplayListCreateGeomTransformPS(
       (DLVari *)buffer, (DLMtx *)matrix, DisplayListMaterial(list), prepared,

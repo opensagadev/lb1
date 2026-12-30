@@ -142,7 +142,7 @@ void NuRndrSetAmbientLightPS(NUVEC *colour);
 
 static i32 Unk_006fd2e0(NUVEC *colour) {
   PCGlobalLightingState.ambient = *colour;
-  return ((i32(*)(const NUVEC *))NuRndrSetAmbientLightPS)(colour);
+  return ((i32 (*)(const NUVEC *))NuRndrSetAmbientLightPS)(colour);
 }
 
 i32 NuRndrSetSpecularLightPS(const NUVEC *direction, const NUVEC4 *intensity);
@@ -939,7 +939,8 @@ struct Unk_006fe4e0_s {
 };
 
 i32 Unk_006fe4e0_s::Call(i32 a, i32 b, i32 c) {
-  return ((i32(*)(Unk_006fe4e0_s *, i32, i32, i32))Unk_006e5eb0)(this, a, b, c);
+  return ((i32 (*)(Unk_006fe4e0_s *, i32, i32, i32))Unk_006e5eb0)(this, a, b,
+                                                                  c);
 }
 
 static void Unk_006fe500(u32 reg, const f32 *data, i32 floats) {

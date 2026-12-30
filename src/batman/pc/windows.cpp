@@ -143,9 +143,8 @@ void PC_WINDOW_OPTIONS::SetWindowX(i32 value) { window_x = value; }
 // from saga-pc nu2api/pc_options.cpp
 void PC_WINDOW_OPTIONS::SetWindowY(i32 value) { window_y = value; }
 
-__declspec(dllimport) i32 __stdcall SystemParametersInfoA(u32 action, u32 param,
-                                                          void *data,
-                                                          u32 flags);
+__declspec(dllimport) i32 __stdcall
+SystemParametersInfoA(u32 action, u32 param, void *data, u32 flags);
 
 struct Unk_00526370_s {
   u8 unk_00[0x484];
@@ -575,9 +574,8 @@ struct HWND__;
 extern HWND__ *g_hwnd;
 extern "C" {
 __declspec(dllimport) void __stdcall CoUninitialize(void);
-__declspec(dllimport) i32 __stdcall SystemParametersInfoA(u32 action, u32 param,
-                                                          void *data,
-                                                          u32 flags);
+__declspec(dllimport) i32 __stdcall
+SystemParametersInfoA(u32 action, u32 param, void *data, u32 flags);
 __declspec(dllimport) void *__stdcall GetCurrentThread(void);
 }
 void NudxFw_ReleaseThumbnailScreenshotData();
@@ -688,9 +686,8 @@ void NuWindowsSetConfigValue(i32 index, i32 value) {
 extern i32 NuHwParameter33;
 
 extern i32 g_unk0094d3b0;
-extern "C"
-    __declspec(dllimport) HRESULT __stdcall SHGetFolderPathA(HWND, int, HANDLE,
-                                                             DWORD, LPSTR);
+extern "C" __declspec(dllimport) HRESULT __stdcall
+SHGetFolderPathA(HWND, int, HANDLE, DWORD, LPSTR);
 
 extern void NudxFw_D3DBeginCriticalSection(void);
 extern void NudxFw_D3DEndCriticalSection(void);
@@ -777,9 +774,8 @@ extern "C" i32 PcWriteUserFile(const char *name, const char *prefix,
   return 1;
 }
 
-extern "C"
-    __declspec(dllimport) int __stdcall SHCreateDirectoryExA(HWND, LPCSTR,
-                                                             void *);
+extern "C" __declspec(dllimport) int __stdcall
+SHCreateDirectoryExA(HWND, LPCSTR, void *);
 
 void PcCreateUserFolder(char *path) {
   strcpy(path, PcGetUserFolder((char *)g_unk0094d3a8, (char *)g_unk0094d3ac));

@@ -1050,7 +1050,7 @@ static void HubDrawArcadeStats(f32 alpha) {
     }
     text = g_unk009cd7f0;
   } else {
-    if (menu != -1 || ((i32(*)())Arcade_BothPlayersActive)() != 0) {
+    if (menu != -1 || ((i32 (*)())Arcade_BothPlayersActive)() != 0) {
       return;
     }
     if (g_unk00ad117c == NULL) {
@@ -1074,7 +1074,7 @@ static void HubDrawArcadeStats(f32 alpha) {
 }
 
 static void fun_00476210() {
-  if (GetMenuID() == -1 && ((i32(*)())Arcade_BothPlayersActive)() == 0) {
+  if (GetMenuID() == -1 && ((i32 (*)())Arcade_BothPlayersActive)() == 0) {
     SetForceBack(NULL, &HubForceBackPosition, HubForceBackRadius, 4);
   } else {
     ResetForceBack();

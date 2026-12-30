@@ -1457,9 +1457,9 @@ i32 SockParCamCutPlayerReset(NUFPAR *parser, void *) {
 }
 
 void Unk_00680bc0(NUFPAR *parser, void *) {
-  if ((*(void (*(*))(NUFPAR *parser, SOCK *sock)) & g_unk00ad39dc)) {
-    (*(void (*(*))(NUFPAR *parser, SOCK *sock)) & g_unk00ad39dc)(parser,
-                                                                 sockpar_sock);
+  if ((*(void (*(*))(NUFPAR *parser, SOCK *sock))&g_unk00ad39dc)) {
+    (*(void (*(*))(NUFPAR *parser, SOCK *sock))&g_unk00ad39dc)(parser,
+                                                               sockpar_sock);
   }
 }
 

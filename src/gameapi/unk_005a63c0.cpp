@@ -1625,7 +1625,7 @@ void FUN_005a8400(TechnoHoldWorld *world, GameObject_s *player) {
   }
   radius = (f32)(player->radius + 0.25);
   near_radius = (f32)(radius * 2.5);
-  if (((i32(*)(void *, i32))IsUnk0062bf50Clear)(player, 0x20)) {
+  if (((i32 (*)(void *, i32))IsUnk0062bf50Clear)(player, 0x20)) {
     techno = (TECHNO_s *)FindNearestTechno((Unk5a7140World *)world,
                                            &player->lower_position.x,
                                            (TechnoViewWorld *)player, &dist);

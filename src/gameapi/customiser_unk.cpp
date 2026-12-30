@@ -1235,7 +1235,7 @@ void Customiser::LoadAll(WORLDINFO_s *world_in) {
             }
           }
           if (res->tex == 0) {
-            res->tex = ((i32(*)(char *, variptr_u *, variptr_u))NuTexRead)(
+            res->tex = ((i32 (*)(char *, variptr_u *, variptr_u))NuTexRead)(
                 path, &world->buf, world->buf_end);
             if (res->tex != 0) {
               Unk_0060f8d0(path);
@@ -1996,7 +1996,7 @@ void FUN_006125f0(i32 list, void *buf, u32 buf_end, i32 mode) {
           if (mode == 3) {
             res->tex = Customiser_Lookup_00610d60(id, cat);
           } else {
-            res->tex = ((i32(*)(char *, variptr_u *, variptr_u))NuTexRead)(
+            res->tex = ((i32 (*)(char *, variptr_u *, variptr_u))NuTexRead)(
                 path, (variptr_u *)buf, *(variptr_u *)&buf_end);
           }
           if (res->tex == 0) {

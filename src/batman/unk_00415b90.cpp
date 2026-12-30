@@ -108,9 +108,9 @@ GizForceBoltSys g_unk00935c04 = {
     AlertSurroundingCreatures,
     0,
     0,
-    (i32(*)(GameObject_s *, nuvec_s *, BoltTypeKw_s *))FUN_004cb3a0,
+    (i32 (*)(GameObject_s *, nuvec_s *, BoltTypeKw_s *))FUN_004cb3a0,
     0,
-    (i32(*)(GameObject_s *, i32))FUN_00415c60};
+    (i32 (*)(GameObject_s *, i32))FUN_00415c60};
 BTFixUp_s g_unk00935c28[23] = {
     {"red", &g_unk00961c04, {0, 0, 0, 0, 0}},
     {"bazooka",

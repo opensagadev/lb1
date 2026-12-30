@@ -800,7 +800,7 @@ i32 FUN_0040eb80(BatarangRicochet40eb80 *batarang, nuvec_s *normal) {
   f32 dot = NuVecDot(&batarang->normal, &reflected_velocity);
   f32 cosine = NuFdiv(dot, magnitudes);
   // An i16 in the original, as move_unk.cpp's Jumping_AcosFromSin.
-  i32 angle = (i16)(0x4000 - ((i16(*)(f32))NuASin)(cosine));
+  i32 angle = (i16)(0x4000 - ((i16 (*)(f32))NuASin)(cosine));
   FUN_006858d0((numtx_s *)rotation, 0x8000 - angle * 2, &axis);
   NuVecMtxRotate(&reflected_velocity, &reflected_velocity, (numtx_s *)rotation);
   f32 speed = NuVecNorm(&original_velocity, &original_velocity);

@@ -576,9 +576,9 @@ void Collection_Draw(Unk00640b80Collection *collection, f32 x, f32 y, f32 scale,
   i32 selected_y[2];
   selected_x[0] = selected_x[1] = -1;
   selected_y[0] = selected_y[1] = -1;
-  if (models != 0 && (*(void (*(*))(i16 *ids)) & g_unk00ad0c00) != 0) {
+  if (models != 0 && (*(void (*(*))(i16 *ids))&g_unk00ad0c00) != 0) {
     i16 ids[2] = {-1, -1};
-    (*(void (*(*))(i16 *ids)) & g_unk00ad0c00)(ids);
+    (*(void (*(*))(i16 *ids))&g_unk00ad0c00)(ids);
     if (ids[0] != -1 || ids[1] != -1) {
       for (i32 row = 0; row < rows; ++row) {
         for (i32 col = 0; col < columns; ++col) {

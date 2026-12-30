@@ -845,7 +845,7 @@ void Lever_MoveCode(WORLDINFO_s *world, GameObject_s *object) {
       return;
   }
   LEVER *lever;
-  if (((i32(*)(void *, i32))IsUnk0062bf50Clear)(obj, 0x1d)) {
+  if (((i32 (*)(void *, i32))IsUnk0062bf50Clear)(obj, 0x1d)) {
     lever = Lever_FindNearest(world, &obj->lower_position, object, &distance);
     if (lever != NULL) {
       f32 range = (obj->radius + 0.25f) * lever->f84;

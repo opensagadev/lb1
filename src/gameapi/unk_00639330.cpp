@@ -959,9 +959,9 @@ nuvec_s *FUN_0063a750(GameObject_s *attacker, GameObject_s *target, f32 unused,
   } else {
     attacker->flags1310 &= ~0x800;
   }
-  if ((*(void (*(*))(GameObject_s *, nuvec_s *)) & g_unk00ace0a4) != NULL) {
-    (*(void (*(*))(GameObject_s *, nuvec_s *)) & g_unk00ace0a4)(attacker,
-                                                                hit_position);
+  if ((*(void (*(*))(GameObject_s *, nuvec_s *))&g_unk00ace0a4) != NULL) {
+    (*(void (*(*))(GameObject_s *, nuvec_s *))&g_unk00ace0a4)(attacker,
+                                                              hit_position);
   }
   return hit_position;
 }

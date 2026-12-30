@@ -791,7 +791,7 @@ void FUN_00676fc0(GameObject_s *obj_, i32 hold) {
     GameCam_Blend(GameCam, 1.0f, 0.0f, 1);
     return;
   }
-  if (((i32(*)(char *, i32))IsUnk0062bf50Clear)(obj, 0x1f) != 0) {
+  if (((i32 (*)(char *, i32))IsUnk0062bf50Clear)(obj, 0x1f) != 0) {
     PuzzleItemView0094 *item = FUN_00676650(obj);
     if (item != NULL) {
       FUN_0062c880(obj, (i32)item, 0x1f);

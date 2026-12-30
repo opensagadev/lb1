@@ -1356,8 +1356,8 @@ void FUN_0063ca10(GameObject_s *o_) {
     } else {
       return;
     }
-    if (((i32(*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)((Unk0062bf50 *)o,
-                                                         0x1e)) {
+    if (((i32 (*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)((Unk0062bf50 *)o,
+                                                          0x1e)) {
       void *r = GizDig_FindNearest((Unk0063b970Obj *)o, (Unk0063b970Ctx *)WORLD,
                                    1, sel);
       if (r != NULL) {

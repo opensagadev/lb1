@@ -20,9 +20,9 @@ f32 g_unk009677f4 = 0.7f;
 f32 g_unk009677f8 = 2.0f;
 f32 g_unk009677fc = 0.625f;
 f32 g_unk00967800 = 0.2f;
-i32 (*g_unk00967804)(GameObject_s *) = (i32(*)(GameObject_s *))FUN_0065c880;
+i32 (*g_unk00967804)(GameObject_s *) = (i32 (*)(GameObject_s *))FUN_0065c880;
 i32 (*g_unk00967808)(char *obj,
-                     nuvec_s *v) = (i32(*)(char *, nuvec_s *))Unk0065ca80;
+                     nuvec_s *v) = (i32 (*)(char *, nuvec_s *))Unk0065ca80;
 i32 g_unk00ad1db4 = 0;
 i32 g_unk00ad1db8 = 0;
 f32 g_unk00ad1dbc = 0.0f;

@@ -638,8 +638,8 @@ void KillParts(GameObject_s *go, i32 animation, i32 excluded, i32 mode,
     EvalModelAnim((CHARACTERMODEL_s *)obj->p50,
                   (ANIMPACKET_s *)obj->anim_packet, (numtx_s *)&obj->world,
                   joints, 0, 0, 0, layers);
-    count = ((i32(*)(CHARACTERMODEL_s *, i16 *,
-                     u32))obj->p54->game_character->make_layer_list)(
+    count = ((i32 (*)(CHARACTERMODEL_s *, i16 *,
+                      u32))obj->p54->game_character->make_layer_list)(
         obj->p50, render_indices, layers);
     for (k = 0; k < count; k++) {
       i16 layer = render_indices[k];

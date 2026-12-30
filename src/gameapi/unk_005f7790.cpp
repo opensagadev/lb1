@@ -577,7 +577,7 @@ void FUN_005f83e0(KpObj *obj, i32 animation, i32 excluded, i32 mode,
   (*(void **)&MakeLayerList) = obj->cd->gc->make_layer_list;
   EvalModelAnim((CHARACTERMODEL_s *)obj->model, (ANIMPACKET_s *)obj->packet,
                 (numtx_s *)&obj->world, (numtx_s *)joints, 0, 0, 0, layers);
-  count = ((i32(*)(KpModel *, i16 *, u32))obj->cd->gc->make_layer_list)(
+  count = ((i32 (*)(KpModel *, i16 *, u32))obj->cd->gc->make_layer_list)(
       obj->model, render_indices, layers);
   for (k = 0; k < count; k++) {
     i16 layer = render_indices[k];
@@ -690,7 +690,7 @@ void FUN_005f83e0(KpObj *obj, i32 animation, i32 excluded, i32 mode,
         params.time_step = FRAMETIME;
         params.bd4 = arg28;
         params.stop = PartStop_Flickerer;
-        params.draw = (i32(*)(PART_s *))PartDraw_Flickerer;
+        params.draw = (i32 (*)(PART_s *))PartDraw_Flickerer;
         params.impact = PartImpact_Brick;
         part = AddPart((AddPartParams *)&params);
         if (part != 0) {

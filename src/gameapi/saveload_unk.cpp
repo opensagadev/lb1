@@ -473,8 +473,8 @@ extern "C" void _UCToString(i32 code, char *destination) {
 void TextDecodeCodeword(char *source, char *destination) {
   i32 button;
   i32 device;
-  if ((*(void (*(*))(char *, char *)) & buttonmapfn) != NULL) {
-    (*(void (*(*))(char *, char *)) & buttonmapfn)(source, source);
+  if ((*(void (*(*))(char *, char *))&buttonmapfn) != NULL) {
+    (*(void (*(*))(char *, char *))&buttonmapfn)(source, source);
   }
   if (NuStrICmp(source, "back") == 0) {
     NuStrCpy(source, "circle");

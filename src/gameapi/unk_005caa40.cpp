@@ -1064,10 +1064,11 @@ void GizBuildIts_Draw(void *world_ptr, void *sys_ptr, f32 dt) {
       ResetShadowMapRendering();
     else
       EnableShadowMapRendering(0);
-    if ((*(void (*(*))(WORLDINFO_s *world, GIZBUILDIT *buildit, i32 reflect)) &
-         g_unk00abe214) != NULL)
-      (*(void (*(*))(WORLDINFO_s *world, GIZBUILDIT *buildit, i32 reflect)) &
-       g_unk00abe214)(world, buildit, buildit->flags76 & 0x100);
+    if ((*(void (*(*))(WORLDINFO_s *world, GIZBUILDIT *buildit,
+                       i32 reflect))&g_unk00abe214) != NULL)
+      (*(void (*(*))(WORLDINFO_s *world, GIZBUILDIT *buildit,
+                     i32 reflect))&g_unk00abe214)(world, buildit,
+                                                  buildit->flags76 & 0x100);
     if (buildit->p18 != NULL) {
       BUILDITANIMSET *set = (BUILDITANIMSET *)buildit->parts;
       if (set == NULL)
@@ -1192,8 +1193,8 @@ void GizBuildIt_Finish(GIZBUILDIT *buildit) {
       GameAnimSet_SetVisibility((GAMEANIMSET_s *)buildit->parts, 0);
     buildit->visible = 0;
   }
-  if ((*(void (*(*))(GIZBUILDIT *buildit)) & GizBuildIt_FinishFn) != NULL)
-    (*(void (*(*))(GIZBUILDIT *buildit)) & GizBuildIt_FinishFn)(buildit);
+  if ((*(void (*(*))(GIZBUILDIT *buildit))&GizBuildIt_FinishFn) != NULL)
+    (*(void (*(*))(GIZBUILDIT *buildit))&GizBuildIt_FinishFn)(buildit);
 }
 
 void GizBuildIt_SetStepTime(GIZBUILDIT *buildit, GameObject_s *player) {
@@ -1328,8 +1329,8 @@ void FUN_005cd0b0(GIZBUILDIT *buildit) {
       GameAnimSet_SetVisibility((GAMEANIMSET_s *)buildit->parts, 0);
     buildit->visible = 0;
   }
-  if ((*(void (*(*))(GIZBUILDIT *buildit)) & GizBuildIt_FinishFn) != NULL)
-    (*(void (*(*))(GIZBUILDIT *buildit)) & GizBuildIt_FinishFn)(buildit);
+  if ((*(void (*(*))(GIZBUILDIT *buildit))&GizBuildIt_FinishFn) != NULL)
+    (*(void (*(*))(GIZBUILDIT *buildit))&GizBuildIt_FinishFn)(buildit);
 }
 
 i32 GizBuildIts_Load(void *world_ptr, void *sys_ptr) {
@@ -1659,9 +1660,9 @@ void GizBuildIts_LateUpdate(void *world_ptr, void *sys_ptr, f32 dt) {
                   g_unk00960a2c[qrand() / (0xffff / g_unk00960a28 + 1)],
                   (nuvec_s *)&data->end_mtx.m30);
             }
-          } else if ((*(void (*(*))(GIZBUILDIT *buildit)) & g_unk00abe20c) !=
+          } else if ((*(void (*(*))(GIZBUILDIT *buildit))&g_unk00abe20c) !=
                      NULL) {
-            (*(void (*(*))(GIZBUILDIT *buildit)) & g_unk00abe20c)(buildit);
+            (*(void (*(*))(GIZBUILDIT *buildit))&g_unk00abe20c)(buildit);
           }
         } else {
           BuildItAnimPiece *piece =
@@ -1952,7 +1953,7 @@ void BuildIt_MoveCode(GameObject_s *player) {
       NetCharMatches((struct NetCharView *)player, g_unk009604c8) == 0) {
     return;
   }
-  if (((i32(*)(void *, i32))IsUnk0062bf50Clear)(player, 0x1c)) {
+  if (((i32 (*)(void *, i32))IsUnk0062bf50Clear)(player, 0x1c)) {
     target = FUN_005cac90(WORLD, player, 1);
     if (target != NULL && !(target->flags76 & 0x40)) {
       FUN_0062c880((char *)player, (i32)target, 0x1c);

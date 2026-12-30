@@ -23,9 +23,8 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 // TCS layout, from saga-pc externals.h
 typedef struct D3DXMATRIX D3DXMATRIX;
 
-extern "C" D3DXMATRIX *__stdcall D3DXMatrixMultiply(D3DXMATRIX *,
-                                                    const D3DXMATRIX *,
-                                                    const D3DXMATRIX *);
+extern "C" D3DXMATRIX *__stdcall
+D3DXMatrixMultiply(D3DXMATRIX *, const D3DXMATRIX *, const D3DXMATRIX *);
 
 typedef struct nuplane_s NUPLANE;
 struct NUANGVEC;

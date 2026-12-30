@@ -3484,7 +3484,7 @@ static i32 CutScene_Start(CutWorld *world, CUTINFO *cut) {
     i32 status = music_man.PlayTrack(16, 1);
     g_unk0096399c = nuapi.frame_count;
     if (status != 1) {
-      status = ((i32(*)(char *))Unk_00618700)((char *)status);
+      status = ((i32 (*)(char *))Unk_00618700)((char *)status);
     }
     cut->instance->rate = 0.0f;
     if ((cut->flags & 1) != 0 && status == 1) {

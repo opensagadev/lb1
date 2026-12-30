@@ -386,7 +386,7 @@ static Unk00731b70Scene *FUN_00731b70(char *path, u32 *buf, variptr_u end,
       remaining = (i32)NuFileOpenSize(file);
       *buf = (*buf + 31) & ~31u;
       data_start = *buf;
-      uploaded = ((i32(*)(u32 *, u32, i32, char *, void *))FUN_006f0520)(
+      uploaded = ((i32 (*)(u32 *, u32, i32, char *, void *))FUN_006f0520)(
           buf, end.addr, file, converted_path, 0);
       if (uploaded < 0) {
         goto fail;
@@ -455,7 +455,7 @@ static Unk00731b70Scene *FUN_00731b70(char *path, u32 *buf, variptr_u end,
       scene = *(Unk00731b70Scene **)NuPtrBlockFix((u32 *)data_start + 6);
       if (gfx_offset != 0) {
         *buf = (*buf + 31) & ~31u;
-        if (((i32(*)(u32 *, u32, i32, char *, void *))FUN_006f0520)(
+        if (((i32 (*)(u32 *, u32, i32, char *, void *))FUN_006f0520)(
                 buf, end.addr, file, converted_path, scene) < 0) {
           goto fail;
         }

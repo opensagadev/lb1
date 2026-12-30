@@ -1747,7 +1747,7 @@ void FUN_00645f20(WORLDINFO_s *world, GameObject_s *object) {
       i32 put_down = 0;
       object->context_timer = object->context_timer + FRAMETIME;
       if (object->ground_flags != 0) {
-        if (((i32(*)(void *, i32))IsUnk0062bf50Clear)(object, 0xf)) {
+        if (((i32 (*)(void *, i32))IsUnk0062bf50Clear)(object, 0xf)) {
           f32 dist;
           char *plug = (char *)Plug_FindNearest(
               (struct Unk66e8b0List *)OF(WORLD, void *, 0x52f8),
@@ -2073,7 +2073,7 @@ void FUN_00645f20(WORLDINFO_s *world, GameObject_s *object) {
     if (SuperCarry_FindCoopCarryByObj(object)) {
       FUN_00642b70(object);
     }
-    if (((i32(*)(void *, i32))IsUnk0062bf50Clear)(object, 0xc)) {
+    if (((i32 (*)(void *, i32))IsUnk0062bf50Clear)(object, 0xc)) {
       blowup = FUN_00644ab0(object, (char *)world, 0);
       if (blowup != 0) {
         FUN_0062c880((char *)object, (i32)blowup, 0xc);

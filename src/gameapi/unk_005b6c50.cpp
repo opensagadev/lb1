@@ -218,10 +218,11 @@ i32 GizObstacles_Load(void *world_ptr, void *sys_ptr) {
       if (version >= 13) {
         if (GizmoFileReadName(sfx_name))
           obs->sfx[0] = GetSfxId(sfx_name);
-      } else if ((*(void (*(*))(void *world, GIZOBSTACLE *obstacle)) &
-                  g_unk00ab06e0) != NULL) {
-        (*(void (*(*))(void *world, GIZOBSTACLE *obstacle)) &
-         g_unk00ab06e0)(world, obs);
+      } else if ((*(void (*(*))(void *world,
+                                GIZOBSTACLE *obstacle))&g_unk00ab06e0) !=
+                 NULL) {
+        (*(void (*(*))(void *world, GIZOBSTACLE *obstacle))&g_unk00ab06e0)(
+            world, obs);
       }
       if (version >= 14) {
         if (GizmoFileReadName(sfx_name))
@@ -238,10 +239,10 @@ i32 GizObstacles_Load(void *world_ptr, void *sys_ptr) {
       } else {
         obs->i9c = obs->ia0 = 1;
       }
-      if ((*(void (*(*))(GIZOBSTACLE *obstacle, i32 version)) &
-           g_unk00ab06e8) != NULL)
-        (*(void (*(*))(GIZOBSTACLE *obstacle, i32 version)) &
-         g_unk00ab06e8)(obs, version);
+      if ((*(void (*(*))(GIZOBSTACLE *obstacle, i32 version))&g_unk00ab06e8) !=
+          NULL)
+        (*(void (*(*))(GIZOBSTACLE *obstacle, i32 version))&g_unk00ab06e8)(
+            obs, version);
     }
   }
   return 1;

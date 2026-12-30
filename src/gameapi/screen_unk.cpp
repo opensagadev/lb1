@@ -390,8 +390,8 @@ numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
 
 void BackDrop_Draw(f32 alpha, i32 flag) {
   if (backdrop_scene != 0) {
-    if (flag == 0 && (*(void (*(*))(f32 *)) & g_unk00a97d48) != NULL) {
-      (*(void (*(*))(f32 *)) & g_unk00a97d48)(&alpha);
+    if (flag == 0 && (*(void (*(*))(f32 *))&g_unk00a97d48) != NULL) {
+      (*(void (*(*))(f32 *))&g_unk00a97d48)(&alpha);
     }
     if (alpha > 0.0f) {
       nuhspecial_s *sp;
@@ -770,8 +770,8 @@ void GameDisplaySettings(LEVEL_DISPLAY_unk *display, i32 *colours) {
   g[1] = (i32)RenderBackdropBottomG;
   b[1] = (i32)RenderBackdropBottomB;
   f32 alpha = 1.0f;
-  if ((*(void (*(*))(f32 *)) & g_unk00a97d48) != NULL) {
-    (*(void (*(*))(f32 *)) & g_unk00a97d48)(&alpha);
+  if ((*(void (*(*))(f32 *))&g_unk00a97d48) != NULL) {
+    (*(void (*(*))(f32 *))&g_unk00a97d48)(&alpha);
     if (alpha != 1.0f) {
       r[0] = (i32)(r[0] * alpha);
       g[0] = (i32)(g[0] * alpha);
@@ -968,7 +968,7 @@ void FUN_005a5330(i32 widescreen) {
 }
 
 void FUN_005a5470(i32 a, i32 b) {
-  g_unk00a97d58 = ((i32(*)(i32, i32))FUN_007284b0)(a, b);
+  g_unk00a97d58 = ((i32 (*)(i32, i32))FUN_007284b0)(a, b);
   i32 plane = NuMtlSetCurrentRenderPlane(0x14);
   numtl_s *material = NuMtlCreate3D(1);
   material->tex_id = (i16)g_unk00a97d58;

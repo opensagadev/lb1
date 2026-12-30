@@ -717,8 +717,8 @@ void InitGrappleMtl(char *name, variptr_u *buffer, variptr_u *buffer_end) {
   g_unk00a984bc = 0;
   if (name != 0) {
     buffer->addr = (buffer->addr + 0xf) & ~0xf;
-    i32 tid = ((i32(*)(char *, variptr_u *, variptr_u))NuTexRead)(name, buffer,
-                                                                  *buffer_end);
+    i32 tid = ((i32 (*)(char *, variptr_u *, variptr_u))NuTexRead)(name, buffer,
+                                                                   *buffer_end);
     if (tid == 0) {
       g_unk00a984bc = 0;
     } else {
@@ -755,7 +755,7 @@ void InitGrappleMtls(variptr_u *buffer, variptr_u *buffer_end) {
       mtl->attrib16 = 2;
       sprintf(name, "stuff\\Rope%i", i + 1);
       buffer->addr = (buffer->addr + 0xf) & ~0xf;
-      i32 tid = ((i32(*)(char *, variptr_u *, variptr_u))NuTexRead)(
+      i32 tid = ((i32 (*)(char *, variptr_u *, variptr_u))NuTexRead)(
           name, buffer, *buffer_end);
       if (tid == 0) {
         NuMtlDestroy((struct MtlFlags *)mtl);

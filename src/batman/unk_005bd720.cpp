@@ -145,8 +145,8 @@ void PauseGame(i32 pad_index) {
       Player[i]->f1400 = 0.0f;
     }
   }
-  if ((*(void (*(*))(void)) & PauseGame_ExtraCodeFn) != NULL)
-    (*(void (*(*))(void)) & PauseGame_ExtraCodeFn)();
+  if ((*(void (*(*))(void))&PauseGame_ExtraCodeFn) != NULL)
+    (*(void (*(*))(void))&PauseGame_ExtraCodeFn)();
   g_unk00ab0944 = 1;
 }
 
@@ -176,8 +176,8 @@ void NetworkSyncPause() {
       Player[i]->f1400 = 0.0f;
     }
   }
-  if ((*(void (*(*))(void)) & PauseGame_ExtraCodeFn) != NULL)
-    (*(void (*(*))(void)) & PauseGame_ExtraCodeFn)();
+  if ((*(void (*(*))(void))&PauseGame_ExtraCodeFn) != NULL)
+    (*(void (*(*))(void))&PauseGame_ExtraCodeFn)();
 }
 
 extern GAMEMENU_s GameMenu[10];
@@ -315,8 +315,8 @@ void AddToCompletionPoints(u32 points) {
     if (Game_CompletionSave->completion_points >= COMPLETIONPOINTS) {
       Game_CompletionSave->completion_points = COMPLETIONPOINTS;
       if ((Game_CompletionSave->flags & 1) == 0) {
-        if ((*(void (*(*))(void)) & Game_100PercentFn) != NULL)
-          (*(void (*(*))(void)) & Game_100PercentFn)();
+        if ((*(void (*(*))(void))&Game_100PercentFn) != NULL)
+          (*(void (*(*))(void))&Game_100PercentFn)();
         Game_CompletionSave->flags |= 1;
       }
     }
@@ -335,8 +335,8 @@ void AddToGoldBricks() {
     Game_CompletionSave->gold_bricks++;
     if (Game_CompletionSave->gold_bricks == GOLDBRICKPOINTS &&
         (Game_CompletionSave->flags & 2) == 0) {
-      if ((*(void (*(*))(void)) & Game_AllGoldBricksFn) != NULL)
-        (*(void (*(*))(void)) & Game_AllGoldBricksFn)();
+      if ((*(void (*(*))(void))&Game_AllGoldBricksFn) != NULL)
+        (*(void (*(*))(void))&Game_AllGoldBricksFn)();
       Game_CompletionSave->flags |= 2;
     }
   }

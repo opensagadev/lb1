@@ -447,19 +447,19 @@ void FUN_006f0c00(Unk006f0cd0Obj *scene) {
           (Unk006f0cd0PacketB0 *)scene->arr->items[i].next;
       if (packet->kind == 2 || packet->kind == 4) {
         for (j = 0; j < 3; ++j) {
-          packet->extra_texture_ids[j] = ((i32(*)(void *, i32))FUN_00731760)(
+          packet->extra_texture_ids[j] = ((i32 (*)(void *, i32))FUN_00731760)(
               scene, packet->extra_texture_ids[j]);
         }
       }
       packet->texture_id =
-          ((i32(*)(void *, i32))FUN_00731760)(scene, packet->texture_id);
+          ((i32 (*)(void *, i32))FUN_00731760)(scene, packet->texture_id);
     } else if (scene->arr->items[i].type == 0xae ||
                scene->arr->items[i].type == 0xaf) {
       Unk006f0cd0PacketAE *packet =
           (Unk006f0cd0PacketAE *)scene->arr->items[i].next;
       if (packet != 0) {
         for (j = 0; j < 3; ++j) {
-          packet->texture_ids[j] = ((i32(*)(void *, i32))FUN_00731760)(
+          packet->texture_ids[j] = ((i32 (*)(void *, i32))FUN_00731760)(
               scene, packet->texture_ids[j]);
         }
       }
@@ -479,19 +479,19 @@ void Unk_006f0cd0(Unk006f0cd0Obj *scene) {
           (Unk006f0cd0PacketB0 *)scene->arr->items[i].next;
       if (packet->kind == 2 || packet->kind == 4) {
         for (j = 0; j < 3; ++j) {
-          packet->extra_texture_ids[j] = ((i32(*)(void *, i32))FUN_00731950)(
+          packet->extra_texture_ids[j] = ((i32 (*)(void *, i32))FUN_00731950)(
               scene, packet->extra_texture_ids[j]);
         }
       }
       packet->texture_id =
-          ((i32(*)(void *, i32))FUN_00731950)(scene, packet->texture_id);
+          ((i32 (*)(void *, i32))FUN_00731950)(scene, packet->texture_id);
     } else if (scene->arr->items[i].type == 0xae ||
                scene->arr->items[i].type == 0xaf) {
       Unk006f0cd0PacketAE *packet =
           (Unk006f0cd0PacketAE *)scene->arr->items[i].next;
       if (packet != 0) {
         for (j = 0; j < 3; ++j) {
-          packet->texture_ids[j] = ((i32(*)(void *, i32))FUN_00731950)(
+          packet->texture_ids[j] = ((i32 (*)(void *, i32))FUN_00731950)(
               scene, packet->texture_ids[j]);
         }
       }

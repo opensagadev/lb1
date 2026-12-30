@@ -1206,8 +1206,8 @@ i32 Batte_main(i32 argc, char **argv) {
     saved_world = ((World004afd60 *)WORLD);
     WORLD = 0;
     g_unk00ab3988 = 0;
-    ((i32(*)(const char *, void *, void **, f32, i32 (*)(void), f32,
-             i32))FUN_00674a00)(
+    ((i32 (*)(const char *, void *, void **, f32, i32 (*)(void), f32,
+              i32))FUN_00674a00)(
         g_unk00936e80[0].name, (u32 *)&characterbuffer_ptr,
         (void **)&characterbuffer_end, g_unk00a95fe4, 0,
         (f32)(((GameSave004aee90 *)Game_)->options.music_volume / 10.0),
@@ -1343,8 +1343,8 @@ i32 Batte_main(i32 argc, char **argv) {
     memset(Player, 0, sizeof(Player));
     if (g_unk009686d4 != -1 &&
         (*(u32 *)&characterbuffer_ptr) == (*(u32 *)&characterbuffer_base)) {
-      ((i32(*)(const char *, void *, void **, f32, i32 (*)(void), f32,
-               i32))FUN_00674a00)(
+      ((i32 (*)(const char *, void *, void **, f32, i32 (*)(void), f32,
+                i32))FUN_00674a00)(
           g_unk00936e80[g_unk009686d4].name, (u32 *)&characterbuffer_ptr,
           (void **)&characterbuffer_end, g_unk00a95fe4, 0,
           (f32)((GameSave004aee90 *)Game_)->options.music_volume / 10.0,

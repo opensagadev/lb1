@@ -20,8 +20,8 @@ i32 Unk005cf9e0(char *obj);
 f32 g_unk00960bc4 = 1.14f;
 f32 g_unk00960bc8 = 1.0f;
 f32 g_unk00960bcc = 0.3f;
-i16 (*g_unk00960bd4)(GameObject_s *) = (i16(*)(GameObject_s *))Unk005cf990;
-i16 (*g_unk00960bd8)(char *) = (i16(*)(char *))Unk005cf9e0;
+i16 (*g_unk00960bd4)(GameObject_s *) = (i16 (*)(GameObject_s *))Unk005cf990;
+i16 (*g_unk00960bd8)(char *) = (i16 (*)(char *))Unk005cf9e0;
 f32 g_unk00960bdc = 3.0f;
 f32 g_unk00960be0 = -15.0f;
 f32 g_unk00960be4 = 1.0f;
@@ -1019,8 +1019,8 @@ void JumpCode(GameObject_s *object, i32 jump_pressed, i32 jump_held,
     }
     object->context_timer -= FRAMETIME;
     if (object->context_timer <= 0.0f) {
-      if ((*(void (*(*))(GameObject_s *)) & g_unk00abe2dc) != 0) {
-        (*(void (*(*))(GameObject_s *)) & g_unk00abe2dc)(object);
+      if ((*(void (*(*))(GameObject_s *))&g_unk00abe2dc) != 0) {
+        (*(void (*(*))(GameObject_s *))&g_unk00abe2dc)(object);
       }
       if (object->character_context == g_unk00960520) {
         if (object->landing_followup == 2) {
@@ -1691,8 +1691,8 @@ void FUN_005d2c50(char *obj) {
     *(f32 *)(obj + 0x98c) += FRAMETIME;
     if (*(f32 *)(obj + 0x98c) >= *(f32 *)(obj + 0x998)) {
       *(i8 *)(obj + 0x9db) = -1;
-      if ((*(void (*(*))(char *)) & g_unk00abe2e0) != 0)
-        (*(void (*(*))(char *)) & g_unk00abe2e0)(obj);
+      if ((*(void (*(*))(char *))&g_unk00abe2e0) != 0)
+        (*(void (*(*))(char *))&g_unk00abe2e0)(obj);
     }
   } else if (*(u8 *)(obj + 0x9d9) == 1) {
     *(f32 *)(obj + 0x98c) += FRAMETIME;

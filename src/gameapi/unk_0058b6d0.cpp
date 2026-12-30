@@ -273,7 +273,7 @@ void NuRndrSetAmbientLightPS(NUVEC *colour);
 
 static __declspec(noinline) i32 FUN_00588f10(nuvec_s *colour) {
   PCGlobalLightingState.ambient = *colour;
-  return ((i32(*)(NUVEC *))NuRndrSetAmbientLightPS)((NUVEC *)colour);
+  return ((i32 (*)(NUVEC *))NuRndrSetAmbientLightPS)((NUVEC *)colour);
 }
 
 extern NUVEC g_unk029f1bdc;
@@ -1856,7 +1856,7 @@ void FUN_0058c440(char *obj) {
   ((i32 *)&PCGlobalLightingState.ambient)[0] = amb[0];
   ((i32 *)&PCGlobalLightingState.ambient)[1] = amb[1];
   ((i32 *)&PCGlobalLightingState.ambient)[2] = amb[2];
-  ((i32(*)(NUVEC *))NuRndrSetAmbientLightPS)((NUVEC *)amb);
+  ((i32 (*)(NUVEC *))NuRndrSetAmbientLightPS)((NUVEC *)amb);
 }
 
 void FUN_0058c4b0(char *obj) {

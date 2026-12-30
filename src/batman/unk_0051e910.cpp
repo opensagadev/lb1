@@ -9100,9 +9100,9 @@ i32 pcfull::PC_INPUT_RUNTIME::ButtonName(i32 device, i32 button,
   i32 close = 0;
   char name[16];
   if (button >= 256) {
-    if ((*(void (*(*))(i32 code, char *text)) & g_PcInputValue) != NULL) {
-      (*(void (*(*))(i32 code, char *text)) & g_PcInputValue)(button,
-                                                              destination);
+    if ((*(void (*(*))(i32 code, char *text))&g_PcInputValue) != NULL) {
+      (*(void (*(*))(i32 code, char *text))&g_PcInputValue)(button,
+                                                            destination);
     } else {
       NuStrCpy(destination, "GFX?");
     }
@@ -9138,9 +9138,9 @@ i32 pcfull::PC_INPUT_RUNTIME::ButtonName(i32 device, i32 button,
   case PC_BINDING_JOYSTICK_BUTTON: {
     *destination = 0;
     if (simple != 0) {
-      if ((*(void (*(*))(i32 code, char *text)) & g_PcInputValue) != NULL &&
+      if ((*(void (*(*))(i32 code, char *text))&g_PcInputValue) != NULL &&
           use_callback != 0) {
-        (*(void (*(*))(i32 code, char *text)) & g_PcInputValue)(value, name);
+        (*(void (*(*))(i32 code, char *text))&g_PcInputValue)(value, name);
         if (name[0] != 0) {
           if (open != 0) {
             --destination;
@@ -9179,7 +9179,7 @@ i32 pcfull::PC_INPUT_RUNTIME::ButtonName(i32 device, i32 button,
         ++value;
       }
       void (*callback)(i32, char *) =
-          (*(void (*(*))(i32 code, char *text)) & g_PcInputValue);
+          (*(void (*(*))(i32 code, char *text))&g_PcInputValue);
       *destination = 0;
       if (callback != NULL) {
         if (value == 13 || value == 14) {

@@ -184,11 +184,9 @@ void FUN_004e29d0(Unk_004e29d0_Obj *obj) {
         }
       }
       if ((*(void (*(*))(Unk_004e29d0_Info *, Unk_004e29d0_Obj *,
-                         GameObject_s *)) &
-           g_unk00aca004) != NULL) {
+                         GameObject_s *))&g_unk00aca004) != NULL) {
         (*(void (*(*))(Unk_004e29d0_Info *, Unk_004e29d0_Obj *,
-                       GameObject_s *)) &
-         g_unk00aca004)(info, obj, alert);
+                       GameObject_s *))&g_unk00aca004)(info, obj, alert);
       }
     }
   }

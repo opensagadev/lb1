@@ -6601,7 +6601,7 @@ drawn:
   if ((OF(u32, obj, 0x1418) & 0x2000) != 0 && OF(u8, obj, 0x257) == 0 &&
       OF(u8, obj, 0x9db) != 0x2b && OF(u8, obj, 0x9db) != 0x5f &&
       AvailableToPlayer(0, 0, 0, -1,
-                        ((i32(*)(GAMECHARACTERDATA_s *))GetUnk4b5eb0Flag),
+                        ((i32 (*)(GAMECHARACTERDATA_s *))GetUnk4b5eb0Flag),
                         0) != 0) {
     i32 colour = (i32)((g_unk00a96078 * 0.2f + 0.8f) * 128.0f) << 24;
     DrawText_WOBBLE((Unk5b1ec0Obj *)obj, "?", colour | 0xdc00c8, 4, 2.0f,
@@ -6861,7 +6861,7 @@ void Players_Init() {
       object->previous_sock = (SOCKPOSITION_s *)g_unk00ab37a0[g_unk00ab3988];
       PLAYER(g_unk00ab3988)->b24c = (i8)g_unk00ab3988;
       PLAYER(g_unk00ab3988)->p1148 =
-          ((char(*)[0x190])DAT_009be678)[g_unk00ab3988];
+          ((char (*)[0x190])DAT_009be678)[g_unk00ab3988];
       PLAYER(g_unk00ab3988)->torpedo = GetTorpedoPacket();
       ++g_unk00ab3988;
       object->flags1580 |= 1;

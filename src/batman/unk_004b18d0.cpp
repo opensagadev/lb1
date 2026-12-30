@@ -1788,7 +1788,7 @@ static void MenuDrawMiniKit(MENU *menu) {
                    0xff, 0xbf, 0);
   }
   // The original tests the whole of eax here.
-  if (((i32(*)())Hub_HasUnk009c9130)() != 0) {
+  if (((i32 (*)())Hub_HasUnk009c9130)() != 0) {
     NuFmod(g_unk00a95ff0.time_elapsed_mod_seconds, 0.5f);
     pulse =
         NuSinApprox((u16)(NuFmod(g_unk00a95ff0.time_elapsed_mod_seconds, 0.5f) *

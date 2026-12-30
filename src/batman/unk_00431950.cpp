@@ -3900,8 +3900,8 @@ void PartCollide(PART_s *part, i32 threeDimensional) {
                       0.5f, 0);
             NewRumble((nupad_s *)(object->p112c->pad), 0.5f, 0);
           } else {
-            ((i32(*)(GameObject_s *, GameObject_s *, i32, i32, i32,
-                     i32))ObjHitObj)(
+            ((i32 (*)(GameObject_s *, GameObject_s *, i32, i32, i32,
+                      i32))ObjHitObj)(
                 (part->flags10c & 0x10000) != 0 ? 0 : part->owner,
                 (GameObject_s *)object, part->damage, part->force_flags, 0, 1);
           }
@@ -4118,7 +4118,7 @@ void GizmoBlowupCreateStuff(GIZMOBLOWUP_s *blowup) {
   i32 coins;
   nuvec_s direction;
   char script[32] = "GoonBox";
-  i32 model = ((i16(*)(i32, i32))GetGenericGoon)(0, 0);
+  i32 model = ((i16 (*)(i32, i32))GetGenericGoon)(0, 0);
   f32 choice;
   i32 i;
   i32 count;

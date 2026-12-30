@@ -237,8 +237,8 @@ void Detonator_Explode(DETWORLD_s *world, DETONATOR_s *det, i32 clear_char) {
 
     if (clear_char != 0)
       det->character = 0;
-    if ((*(void (*(*))(DETONATOR_s *det)) & g_unk00ab08a0) != 0)
-      (*(void (*(*))(DETONATOR_s *det)) & g_unk00ab08a0)(det);
+    if ((*(void (*(*))(DETONATOR_s *det))&g_unk00ab08a0) != 0)
+      (*(void (*(*))(DETONATOR_s *det))&g_unk00ab08a0)(det);
     pos = (nuvec_s *)((u8 *)det + 0xc);
     for (i = 0; i < 3; i++) {
       AddGameDebris((APIDEBRISSYS_s *)world->debris, (&Detonator->param_c8)[i],

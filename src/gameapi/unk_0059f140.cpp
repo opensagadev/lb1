@@ -563,8 +563,8 @@ void PlayFootStepSfx(GameObject_s *object_) {
       }
     }
   }
-  if ((*(void (*(*))(void *)) & g_unk00a95da8) != 0) {
-    (*(void (*(*))(void *)) & g_unk00a95da8)(object);
+  if ((*(void (*(*))(void *))&g_unk00a95da8) != 0) {
+    (*(void (*(*))(void *))&g_unk00a95da8)(object);
   }
 }
 

@@ -698,8 +698,8 @@ void FUN_0066d190(GameObject_s *o_, i32 arg2) {
           return;
       }
     }
-    if (((i32(*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)((Unk0062bf50 *)o,
-                                                         0x23)) {
+    if (((i32 (*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)((Unk0062bf50 *)o,
+                                                          0x23)) {
       char *r = (char *)FUN_0066cc20((TpFindObj *)o, 0.0f, 0);
       if (r)
         FUN_0062c880(o, (i32)r, 0x23);

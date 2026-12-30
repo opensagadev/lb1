@@ -955,7 +955,7 @@ extern "C" i32 NuSound3InitTable(SFX_FILE_INFO *samples, i32 sample_count,
                                  i32 device_parameter) {
   VARIPTR end;
   end.void_ptr = NULL;
-  return ((i32(*)(VARIPTR *, VARIPTR, i32, i32, ...))NuSoundInitV)(
+  return ((i32 (*)(VARIPTR *, VARIPTR, i32, i32, ...))NuSoundInitV)(
       NULL, end, device_parameter, 1, samples, 2, sample_count, 0);
 }
 
@@ -964,7 +964,7 @@ extern "C" i32 NuSound3InitTable(SFX_FILE_INFO *samples, i32 sample_count,
 extern "C" i32 NuSound3InitDefault(SFX_FILE_INFO *samples) {
   VARIPTR end;
   end.void_ptr = NULL;
-  return ((i32(*)(VARIPTR *, VARIPTR, i32, i32, ...))NuSoundInitV)(
+  return ((i32 (*)(VARIPTR *, VARIPTR, i32, i32, ...))NuSoundInitV)(
       NULL, end, 3, 1, samples, 2, 400, 0);
 }
 

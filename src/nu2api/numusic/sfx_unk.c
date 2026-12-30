@@ -2808,8 +2808,8 @@ void DebrisTrashableSetup(VARIPTR *buffer, VARIPTR *end) {
 static CopyMtl *FUN_0055d0c0(char *path, VARIPTR *buffer, VARIPTR buffer_end,
                              i32 disable_depth_write, i32 alpha_mode,
                              i32 sort_priority, i32 depth_mode) {
-  i32 texture_id =
-      ((i32(*)(char *, VARIPTR *, VARIPTR))NuTexRead)(path, buffer, buffer_end);
+  i32 texture_id = ((i32 (*)(char *, VARIPTR *, VARIPTR))NuTexRead)(
+      path, buffer, buffer_end);
   CopyMtl *material;
   buffer->addr = (buffer->addr + 15) & ~15;
   material = (CopyMtl *)NuMtlCreate3D(1);

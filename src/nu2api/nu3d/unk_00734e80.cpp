@@ -842,7 +842,7 @@ i32 NuHGobjRndrMtxDwa(NUHGOBJ_EVAL *model, NUMTX *world, i32 render_count,
   if (nuspecial_clip_state != -1) {
     clip = nuspecial_clip_state;
   } else {
-    clip = ((i32(*)(NUHGOBJ_EVAL *, NUMTX *, NUMTX *))FUN_00719db0)(
+    clip = ((i32 (*)(NUHGOBJ_EVAL *, NUMTX *, NUMTX *))FUN_00719db0)(
         (NUHGOBJ_EVAL *)hier, world, joints);
   }
   if (nuspecial_nshadowlights <= 0) {

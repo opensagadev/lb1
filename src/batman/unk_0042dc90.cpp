@@ -418,7 +418,7 @@ i32 PlayersDropInOut() {
             port = PcInput_RemapVirtualKeyboard(port, index);
             input_join = index != 0 ? value == 0x3c : value == 0x3b;
             if (input_join &&
-                !((u8(*)(i32, i32))PcInput_Call520530)(port, index)) {
+                !((u8 (*)(i32, i32))PcInput_Call520530)(port, index)) {
               NuPadMapPlayerToPort(index, port);
               PauseGame(index);
               PcControlInit(2, index, index, 0);

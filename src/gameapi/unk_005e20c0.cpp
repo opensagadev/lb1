@@ -75,8 +75,8 @@ void AIPathCnxHelperSysReset(WORLDINFO_s *ctx, Unk5e2130Buf *b) {
       memset(b->data, 0, b->count * 20);
       b->count = 0;
     }
-    if ((*(void (*(*))(void *)) & g_unkac74ec) != 0) {
-      (*(void (*(*))(void *)) & g_unkac74ec)(ctx);
+    if ((*(void (*(*))(void *))&g_unkac74ec) != 0) {
+      (*(void (*(*))(void *))&g_unkac74ec)(ctx);
     }
   }
 }
