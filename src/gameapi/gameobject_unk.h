@@ -8,6 +8,8 @@
 #include "../nu2api/numath/nuvec.h"
 #include "ai/aipathinfo_unk.h"
 #include "charshadows_unk.h"
+#include "jointanim_unk.h"
+#include "playeritem_unk.h"
 #include "splinepos_unk.h"
 
 struct CABLE_s;
@@ -164,14 +166,14 @@ struct Unk_GameObject54_24 {
   i16 s1c0; // 0x1c0
   i16 s1c2; // 0x1c2
   u8 pad1c4[0x1ca - 0x1c4];
-  i16 s1ca; // 0x1ca
-  u8 pad1cc[0x1d6 - 0x1cc];
+  i16 s1ca;         // 0x1ca
+  i16 default_item; // 0x1cc, PLAYERITEMTYPE_s index
+  u8 pad1ce[0x1d6 - 0x1ce];
   i16 s1d6;             // 0x1d6
   u16 coin_value;       // 0x1d8
   u8 blob_shadow_alpha; // 0x1da
   u8 pad1db[0x1dc - 0x1db];
-  u8 b1dc[1]; // 0x1dc
-  u8 pad1dd[0x1ec - 0x1dd];
+  i8 defined_locators[0x10]; // 0x1dc, by index of DefinedLocators, -1 = none
   i8 weapon_joints[4];       // 0x1ec
   i8 weapon_shoot_joints[4]; // 0x1f0
   u8 pad1f4[0x1f8 - 0x1f4];
@@ -244,16 +246,7 @@ struct Unk_GameObject54 {
 };
 
 // FaceOpponent: aim point at +0x58.
-struct BlowupTarget_s {
-  u8 pad0[0x58];
-  nuvec_s mid_position; // 0x58
-  u8 pad64[0x68 - 0x64];
-  f32 min_y; // 0x68
-  u8 pad6c[0x74 - 0x6c];
-  f32 max_y; // 0x74
-  u8 pad78[0xa0 - 0x78];
-  u32 status; // 0xa0
-};
+struct GIZMOBLOWUP_s;
 
 struct NuDynamicLight;
 
@@ -585,26 +578,33 @@ struct GameObject_s {
   f32 f994;             // 0x994
   f32 context_duration; // 0x998
   u8 pad99c[0x9a0 - 0x99c];
-  f32 airborne_action_timer;     // 0x9a0
-  f32 jump_start_height;         // 0x9a4
-  GameObject_s *force_target;    // 0x9a8
-  BlowupTarget_s *blowup_target; // 0x9ac
-  void *p9b0;                    // 0x9b0, Action_ThrowDetonator clears
-  void *p9b4;                    // 0x9b4
-  void *p9b8;                    // 0x9b8
+  f32 airborne_action_timer;    // 0x9a0
+  f32 jump_start_height;        // 0x9a4
+  GameObject_s *force_target;   // 0x9a8
+  GIZMOBLOWUP_s *blowup_target; // 0x9ac
+  void *p9b0;                   // 0x9b0, Action_ThrowDetonator clears
+  void *p9b4;                   // 0x9b4
+  void *p9b8;                   // 0x9b8
   union {
-    void *context_object;          // 0x9bc, what the context is about
-    struct ATTRACTO_s *attracto;   // 0x9bc
-    struct GIZPANEL_s *gizpanel;   // 0x9bc
-    struct GRAPPLE_s *grapple;     // 0x9bc
-    struct LEDGE_s *ledge;         // 0x9bc
-    struct LEVER_s *lever;         // 0x9bc
-    struct SIGNAL_s *signal;       // 0x9bc
-    struct TECHNO_s *techno;       // 0x9bc
-    struct TIGHTROPE_s *tightrope; // 0x9bc
-    struct TUBE_s *tube;           // 0x9bc
-    struct ZIPUP_s *zipup;         // 0x9bc
-    nuvec_s *big_jump_destination; // 0x9bc, StartBigJump
+    void *context_object;           // 0x9bc, what the context is about
+    struct ATTRACTO_s *attracto;    // 0x9bc
+    struct DETONATOR_s *detonator;  // 0x9bc
+    struct GIZMOBLOWUP_s *blowup;   // 0x9bc
+    struct GIZPANEL_s *gizpanel;    // 0x9bc
+    struct GIZDIG_s *context_dig;   // 0x9bc
+    struct GIZOBSTACLE_s *obstacle; // 0x9bc
+    PLAYERITEM_s *item;             // 0x9bc
+    struct PART_s *part;            // 0x9bc
+    struct SPINNER_s *spinner;      // 0x9bc
+    struct GRAPPLE_s *grapple;      // 0x9bc
+    struct LEDGE_s *ledge;          // 0x9bc
+    struct LEVER_s *lever;          // 0x9bc
+    struct SIGNAL_s *signal;        // 0x9bc
+    struct TECHNO_s *techno;        // 0x9bc
+    struct TIGHTROPE_s *tightrope;  // 0x9bc
+    struct TUBE_s *tube;            // 0x9bc
+    struct ZIPUP_s *zipup;          // 0x9bc
+    nuvec_s *big_jump_destination;  // 0x9bc, StartBigJump
   };
   i32 i9c0;        // 0x9c0
   void *p9c4;      // 0x9c4
@@ -677,9 +677,10 @@ struct GameObject_s {
   u8 b9ef;                              // 0x9ef
   GameObject_s *pending_tag_target;     // 0x9f0
   SOCKROT_s sock_angles;                // 0x9f4, ComplexSockAngles out
-  char mini_anim_packet[0xb18 - 0x9f8]; // 0x9f8
+  char mini_anim_packet[0xb10 - 0x9f8]; // 0x9f8
+  nulisthdr_s free_items;               // 0xb10
   nulisthdr_s items;                    // 0xb18
-  void *current_item;                   // 0xb20
+  PLAYERITEM_s *current_item;           // 0xb20
   void *item_aim_target;                // 0xb24
   u8 item_aim_type;                     // 0xb28
   u8 padb29[0xb2c - 0xb29];
@@ -694,7 +695,8 @@ struct GameObject_s {
       u32 ub48_hi; // 0xb4c
     };
   };
-  u8 padb50[0xb54 - 0xb50];
+  u16 plug_flags;    // 0xb50, of the items carried
+  u16 sb52;          // 0xb52
   i16 sb54;          // 0xb54
   u8 bb56;           // 0xb56
   u8 bb57;           // 0xb57
@@ -959,9 +961,11 @@ struct GameObject_s {
       u32 catch_up : 1;               // 0x1410 bit 14
       u32 doomed_take_damage : 1;     // 0x1410 bit 15
       u32 still_do_take_hit_anim : 1; // 0x1410 bit 16
-      u32 : 8;
-      u32 b1410_25 : 1;     // 0x1410 bit 25
-      u32 invulnerable : 1; // 0x1410 bit 26
+      u32 : 6;
+      u32 out_of_view : 1;         // 0x1410 bit 23, the camera can't see it
+      u32 out_of_view_settled : 1; // 0x1410 bit 24
+      u32 b1410_25 : 1;            // 0x1410 bit 25
+      u32 invulnerable : 1;        // 0x1410 bit 26
       u32 : 1;
       u32 not_with_party : 1; // 0x1410 bit 28
     };
@@ -1053,33 +1057,33 @@ struct GameObject_s {
   nuvec_s target_velocity;                   // 0x1440
   nuvec_s surface_normal;                    // 0x144c
   u8 pad1458[0x1464 - 0x1458];
-  nuvec_s facing_direction; // 0x1464
-  u8 pad1470[0x150c - 0x1470];
-  nuvec_s *p150c;            // 0x150c
-  nuvec_s v1510;             // 0x1510
-  f32 f151c;                 // 0x151c
-  f32 f1520;                 // 0x1520
-  f32 bottom1524;            // 0x1524, GetTopBot
-  f32 top1528;               // 0x1528, GetTopBot
-  f32 f152c;                 // 0x152c, AddGameObject: 1
-  f32 f1530;                 // 0x1530
-  f32 f1534;                 // 0x1534
-  f32 collision_y_scale;     // 0x1538, GetTopBot
-  f32 f153c;                 // 0x153c, ResetAIOverrideCharacter: 0
-  f32 death_delay;           // 0x1540
-  f32 f1544;                 // 0x1544, ResetAIOverrideCharacter: 0
-  f32 f1548;                 // 0x1548, AddGameObject: 2000000
-  f32 flicker_time;          // 0x154c
-  f32 camera_distance;       // 0x1550, GameObjectToCameraDistances
-  f32 shadow_opacity;        // 0x1554
-  f32 shadow_radius;         // 0x1558
-  f32 hover_height_override; // 0x155c
-  f32 scale_override;        // 0x1560
-  f32 terrain_impact_speed;  // 0x1564
-  f32 anim_speed_mul;        // 0x1568
+  nuvec_s facing_direction;         // 0x1464
+  NUJOINTANIM_s joint_overrides[3]; // 0x1470
+  nuvec_s *p150c;                   // 0x150c
+  nuvec_s v1510;                    // 0x1510
+  f32 f151c;                        // 0x151c
+  f32 f1520;                        // 0x1520
+  f32 bottom1524;                   // 0x1524, GetTopBot
+  f32 top1528;                      // 0x1528, GetTopBot
+  f32 f152c;                        // 0x152c, AddGameObject: 1
+  f32 f1530;                        // 0x1530
+  f32 f1534;                        // 0x1534
+  f32 collision_y_scale;            // 0x1538, GetTopBot
+  f32 f153c;                        // 0x153c, ResetAIOverrideCharacter: 0
+  f32 death_delay;                  // 0x1540
+  f32 f1544;                        // 0x1544, ResetAIOverrideCharacter: 0
+  f32 f1548;                        // 0x1548, AddGameObject: 2000000
+  f32 flicker_time;                 // 0x154c
+  f32 camera_distance;              // 0x1550, GameObjectToCameraDistances
+  f32 shadow_opacity;               // 0x1554
+  f32 shadow_radius;                // 0x1558
+  f32 hover_height_override;        // 0x155c
+  f32 scale_override;               // 0x1560
+  f32 terrain_impact_speed;         // 0x1564
+  f32 anim_speed_mul;               // 0x1568
   u8 pad156c[0x1570 - 0x156c];
   f32 fall_acceleration_timer; // 0x1570
-  void *hat;                   // 0x1574, LoseHat clears it
+  Unk_GameObject54 *hat;       // 0x1574, LoseHat clears it
   void *p1578;                 // 0x1578
   CABLE_s *cable157c;          // 0x157c
   union {
@@ -1105,7 +1109,7 @@ struct GameObject_s {
   u16 tilt_target_pitch;       // 0x15a6
   u16 tilt_target_roll;        // 0x15a8
   u16 previous_movement_angle; // 0x15aa
-  i16 s15ac;                   // 0x15ac
+  u16 s15ac;                   // 0x15ac, Attracto shards carried
   u8 b15ae;                    // 0x15ae
   u8 b15af;                    // 0x15af
   i16 character_id;            // 0x15b0
@@ -1204,8 +1208,8 @@ struct PART_s {
   i32 pickup_flags; // 0x114
   u8 pad118[0x13e - 0x118];
   u16 rotation_y; // 0x13e
-  u8 pad140[0x142 - 0x140];
-  i16 type; // 0x142
+  u16 heading;    // 0x140
+  i16 type;       // 0x142
   u8 pad144[0x148 - 0x144];
   union {
     u32 flags148; // 0x148
@@ -1216,9 +1220,11 @@ struct PART_s {
     void *scene; // 0x150
     u32 pad[2];
   } special; // 0x150
-  u8 pad15c[0x1b8 - 0x15c];
-  void (*deflect_callback)(struct PART_s *part); // 0x1b8
-  u8 pad1bc[0x1c4 - 0x1bc];
+  u8 pad15c[0x1b4 - 0x15c];
+  void *move_callback;                                    // 0x1b4
+  void (*deflect_callback)(struct PART_s *part);          // 0x1b8
+  void *impact_callback;                                  // 0x1bc
+  i32 i1c0;                                               // 0x1c0
   void (*kill_callback)(struct PART_s *part, i32 reason); // 0x1c4
   u8 pad1c8[0x1d0 - 0x1c8];
   void (*stop_callback)(struct PART_s *part); // 0x1d0
@@ -1236,13 +1242,22 @@ struct PART_s {
   u8 pad218[0x219 - 0x218];
   u8 surface219; // 0x219, terrain surface hit (0x1c = kill)
   u8 b21a;       // 0x21a, PartDraw_Flickerer: bits 0 and 1
-  u8 pad21b[0x228 - 0x21b];
+  u8 pad21b;
+  f32 item_lifetime; // 0x21c
+  u8 pad220[0x228 - 0x220];
   i32 force_flags; // 0x228
   union {
     f32 reflection_height; // 0x22c
     f32 f22c;              // 0x22c, PartImpact_Brick counts up to a limit
   };
-  u8 pad230[0x250 - 0x230];
+  BLOWUPREF_s blowup; // 0x230, of a dropped item
+  void *target;       // 0x238
+  u8 target_kind;     // 0x23c, 1 character, 2 blow-up, 3 plug
+  u8 b23d;            // 0x23d
+  u8 pad23e[0x244 - 0x23e];
+  PLAYERITEMTYPE_s *item_type; // 0x244
+  f32 item_timer;              // 0x248
+  u8 pad24c[0x250 - 0x24c];
 };
 
 // GLOBAL: LEGOBATMAN 0x00ab364c

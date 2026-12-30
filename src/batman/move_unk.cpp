@@ -1302,10 +1302,10 @@ void PlayerItems_Consume(struct JObj *object, u8 amount);
 JObj *ObjOpponent(JObj *object, f32 range, f32 extra_radius,
                   i32 allow_untargeted, i32 mode, i32 player_filter);
 JObj *FUN_004c0630(JObj *object, f32 range, i32 arc);
-BlowupTarget_s *GizmoBlowUpOpponent(GameObject_s *game_object, f32 range,
-                                    f32 extra_radius, f32 minimum_radius,
-                                    i32 mode, i32 mask, i32 value, i32 require,
-                                    i32 exclude, i32 no_sa8, i32 only);
+GIZMOBLOWUP_s *GizmoBlowUpOpponent(GameObject_s *game_object, f32 range,
+                                   f32 extra_radius, f32 minimum_radius,
+                                   i32 mode, i32 mask, i32 value, i32 require,
+                                   i32 exclude, i32 no_sa8, i32 only);
 u16 GamePad_InputAngle(GameObject_s *object, GAMEPAD_s *pad);
 i32 RotDiff(u16 current, u16 target);
 // GLOBAL: LEGOBATMAN 0x00965618
@@ -4758,7 +4758,7 @@ void StartBallooning(GameObject_s *object, i32 movement_state) {
   object->f988 = 1000000000.0f;
   object->big_jump_animation = DefinedLocators_FindIX("right_backpack");
   object->big_jump_animation =
-      object->p54->p24->b1dc[object->big_jump_animation];
+      object->p54->p24->defined_locators[object->big_jump_animation];
   object->context_duration = 1.0f;
   object->context_phase = 1;
   if (WORLD->lev_objs[0xd7].active) {
@@ -5575,7 +5575,7 @@ nuvec_s *FUN_0063a750(struct Unk63a750Obj *attacker,
                       struct Unk63a750Obj *target, f32 unused, f32 gap);
 void FUN_0063a620(char *obj);
 i32 NetCharMatches(struct NetCharView *p, i32 v);
-i32 Unk_0040f840(struct Unk40f840Obj *obj);
+i32 Unk_0040f840(struct GameObject_s *obj);
 void FUN_005a0200(char *obj);
 void GameCam_Blend(struct GAMECAMERA_s *camera, f32 a, f32 b, i32 c);
 struct CONTEXTOPPONENT_s;
@@ -5822,7 +5822,7 @@ static void FUN_004c2340(GameObject_s *obj, i32 pressed, i32 held,
           object->p1148 != NULL && object->p1148[0x189] == 0 &&
           object->b15c1 > 0 && (object->flags1310 & 0x20) != 0 &&
           object->draw_result != 0 && object->f10f8 > 0.0f) {
-        if (Unk_0040f840((struct Unk40f840Obj *)object)) {
+        if (Unk_0040f840((struct GameObject_s *)object)) {
           object->flags130c |= 0x1000000;
         }
       } else if (suppress_combo == 0 && !object->move.behind &&
