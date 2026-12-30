@@ -114,7 +114,7 @@ void Obj0065c570::Tick() {
 }
 
 // FUNCTION: LEGOBATMAN 0x0065c5b0
-f32 Unk_0065c5b0(struct JObj *object) {
+f32 Unk_0065c5b0(struct GameObject_s *object) {
   char *obj = (char *)object;
   char *a = *(char **)(obj + 0x54);
   if ((*(u32 *)(a + 4) & 0x2000) == 0 &&
@@ -142,7 +142,7 @@ i32 Obj0065c5e0::Check() {
   f32 y = f1528 * fa8 + f60;
   f32 d = f220 - x;
   if (d > 0.0f) {
-    f32 s = Unk_0065c5b0((struct JObj *)this);
+    f32 s = Unk_0065c5b0((GameObject_s *)this);
     y = (y - x) * s;
     y = y + (f64)0.0125f;
     return y < d;
@@ -257,8 +257,9 @@ void NewBuzzFrames(nupad_s *pad, i32 frames, i32 b);
 // FUNCTION: LEGOBATMAN 0x0065c900
 void FUN_0065c900(GameObject_s *o) {
   if (o != 0 && (o->flags1fc & 0x80) != 0) {
-    f32 v =
-        (f32)(NuFabs(o->velocity.y) / o->p54->p24->run_speed * 0.15f + 0.25);
+    f32 v = (f32)(NuFabs(o->velocity.y) / o->p54->game_character->run_speed *
+                      0.15f +
+                  0.25);
     if (v > 1.0f) {
       v = 1.0f;
     }
@@ -337,7 +338,7 @@ extern nuvec_s v000;
 struct GameObject_s;
 
 // FUNCTION: LEGOBATMAN 0x0065cad0
-i32 FUN_0065cad0(struct JObj *object) {
+i32 FUN_0065cad0(struct GameObject_s *object) {
   char *obj = (char *)object;
   nuvec_s v;
   if ((*(u8 *)(obj + 0x1fc) & 0x80) != 0 && g_unk00960574 != -1 &&

@@ -13,7 +13,9 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec.h"
 #include "arcade_unk.h"
+#include "characterdata_unk.h"
 #include "gameapi_types.h"
+#include "gamecharacterdata_unk.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00648080
@@ -154,26 +156,10 @@ void Arcade_DrawPanel(i32 paused) {
   }
 }
 
-struct ArcCData {
-  char pad0[0x16];
-  i16 icon_model;
-  char pad18[0x30];
-};
-struct ArcGCData {
-  char pad0[0x22b];
-  u8 variant;
-  char pad22c[0x240 - 0x22c];
-};
 struct ArcPlayer;
 struct GameObject_s;
 extern GameObject_s *Player[8];
 extern ADDGAMEMSG AddGameMsg_Default;
-struct CHARACTERDATA;
-// GLOBAL: LEGOBATMAN 0x00acb81c
-extern CHARACTERDATA *CDataList;
-struct GAMECHARACTERDATA_s;
-// GLOBAL: LEGOBATMAN 0x00acb82c
-extern GAMECHARACTERDATA_s *GCDataList;
 extern WORLDINFO_s *WORLD;
 // GLOBAL: LEGOBATMAN 0x0093f4dc
 extern i32 HubArcadePointGoals[5];
@@ -258,12 +244,11 @@ void Arcade_AwardPoint(i32 player_index, i32 reset_score, i32 unused) {
     return;
   }
   character_id = *(i16 *)((char *)((ArcPlayer *)Player[player_index]) + 0x15b0);
-  icon = ((ArcCData *)CDataList)[character_id].icon_model;
+  icon = CDataList[character_id].icon_model;
   if (icon == -1) {
     return;
   }
-  if (((ArcGCData *)GCDataList)[character_id].variant == 0 &&
-      icon != g_unk009631b8) {
+  if (GCDataList[character_id].movement_type == 0 && icon != g_unk009631b8) {
     icon++;
   }
   position.x = 0.0f;

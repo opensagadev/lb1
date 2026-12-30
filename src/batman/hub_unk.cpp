@@ -1,6 +1,5 @@
 // batman/, file unknown: hub functions near Hub_Reset.
 
-#include "../gameapi/addpart_unk.h"
 #include "../gameapi/arcade_unk.h"
 #include "../gameapi/area_unk.h"
 #include "../gameapi/customiser_settings_unk.h"
@@ -750,16 +749,13 @@ HUBAREAINFO_s *HubAreaInfo_Get(void);
 
 struct CHARACTERDATA;
 extern CHARACTERDATA *CDataList;
-struct GAMECHARACTERDATA_s;
-// GLOBAL: LEGOBATMAN 0x00acb82c
-extern GAMECHARACTERDATA_s *GCDataList;
 extern i16 id_WEIRDO1;
 extern i16 id_WEIRDO2;
 extern i32 g_unk0096068c[2];
 extern i32 HIGHGAMEOBJECT;
 extern GameObject_s *Obj;
 i32 Collection_Got(i32 id);
-struct APICHARACTERMODEL *APICharacterLoaded(i32 character_id);
+struct CHARACTERMODEL_s *APICharacterLoaded(i32 character_id);
 
 // FUNCTION: LEGOBATMAN 0x00493210
 i32 Hub_GetRandomCharType() {
@@ -1371,7 +1367,7 @@ extern i16 g_unk009cd740;
 extern i16 g_unk009cd744;
 // GLOBAL: LEGOBATMAN 0x009cd748
 extern i16 g_unk009cd748;
-i32 FUN_00648d80(struct Unk00648d80Obj *o, u32 mask, u32 value);
+i32 FUN_00648d80(struct EDATA_s *o, u32 mask, u32 value);
 struct Unk640aa0List;
 i32 FUN_00640aa0(Unk640aa0List *list, u32 mask, u32 value, short *out, int *a,
                  int *b, i32 c);
@@ -1393,11 +1389,9 @@ static void HubDrawBonusModeMenu(i32 selected, f32 alpha) {
     NuStrCpy(text[1], TTab[g_unk009cd744]);
     NuStrCpy(text[2], TTab[g_unk009cd748]);
     const i32 character_area = FUN_00648d80(
-        (struct Unk00648d80Obj *)(*(char **)&EDataList + g_unk009c9088 * 0x20),
-        5, 4);
+        (struct EDATA_s *)(*(char **)&EDataList + g_unk009c9088 * 0x20), 5, 4);
     const i32 vehicle_area = FUN_00648d80(
-        (struct Unk00648d80Obj *)(*(char **)&EDataList + g_unk009c9088 * 0x20),
-        5, 5);
+        (struct EDATA_s *)(*(char **)&EDataList + g_unk009c9088 * 0x20), 5, 5);
     if (character_area != -1) {
       const i32 name =
           *(i16 *)((char *)ADataList + character_area * 0xbc + 0x78);
@@ -3691,9 +3685,9 @@ static void HubDrawBonusStats(f32 alpha, i32 area, i32 episode, i32 mode) {
   }
   const i32 opacity = (i32)(alpha * 128.0);
   const i32 character_area = FUN_00648d80(
-      (struct Unk00648d80Obj *)(*(char **)&EDataList + episode * 0x20), 5, 4);
+      (struct EDATA_s *)(*(char **)&EDataList + episode * 0x20), 5, 4);
   const i32 vehicle_area = FUN_00648d80(
-      (struct Unk00648d80Obj *)(*(char **)&EDataList + episode * 0x20), 5, 5);
+      (struct EDATA_s *)(*(char **)&EDataList + episode * 0x20), 5, 5);
   SmartTextEx(TTab[-1], 0.0f, HubEpisodeSubtitleY, 1.0f, HubEpisodeSubtitleSize,
               HubEpisodeSubtitleSize, HubEpisodeSubtitleSize, 0, HubEpisodeRed,
               HubEpisodeGreen, HubEpisodeBlue, 1.7f, 1, NULL, 0, opacity);
@@ -5272,9 +5266,9 @@ struct HubUpdateEpisode {
   u8 pad4[0x14 - 4];
   u8 b14; // 0x14
   u8 pad15[0x18 - 0x15];
-  struct AreaList00648de0 *areas; // 0x18
-  HubResetGizRef *gizmo;          // 0x1c
-  nuhspecial_s special;           // 0x20
+  struct EDATA_s *areas; // 0x18
+  HubResetGizRef *gizmo; // 0x1c
+  nuhspecial_s special;  // 0x20
   u8 pad2c[0x3c - 0x2c];
 };
 
@@ -5313,7 +5307,7 @@ struct HubAreaAnchor {
   nuvec_s position; // 0x1c
 };
 
-int Episode_CountOpenAreas(struct AreaList00648de0 *list, int *num_done);
+int Episode_CountOpenAreas(struct EDATA_s *list, int *num_done);
 
 struct HubLight {
   u8 pad0[4];
@@ -6819,10 +6813,9 @@ static void HubUpdateBonusMode(void) {
         return;
       case 1:
         if (g_unk009c9088 != -1) {
-          const i32 area =
-              FUN_00648d80((struct Unk00648d80Obj *)(*(char **)&EDataList +
-                                                     g_unk009c9088 * 0x20),
-                           5, 4);
+          const i32 area = FUN_00648d80(
+              (struct EDATA_s *)(*(char **)&EDataList + g_unk009c9088 * 0x20),
+              5, 4);
           if (area != -1) {
             hub_new_level = *(i16 *)((char *)ADataList + area * 0xbc + 0x60);
             g_unk009c96ac = 1;
@@ -6842,10 +6835,9 @@ static void HubUpdateBonusMode(void) {
           GameAudio_PlaySfx(0x45, NULL, 0, 0);
           return;
         }
-        const i32 area =
-            FUN_00648d80((struct Unk00648d80Obj *)(*(char **)&EDataList +
-                                                   SuperStoryEpisode * 0x20),
-                         5, 5);
+        const i32 area = FUN_00648d80(
+            (struct EDATA_s *)(*(char **)&EDataList + SuperStoryEpisode * 0x20),
+            5, 5);
         if (area == -1) {
           GameAudio_PlaySfx(0x45, NULL, 0, 0);
           return;

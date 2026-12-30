@@ -279,7 +279,7 @@ static i32 FUN_0040d7a0(WORLDINFO_s *w, char *obj, i32 automatic) {
         candidate->b254 == 0 || candidate == object || candidate->b24c != -1 ||
         context == 0x3b || context == 0x39 || context == 0x3c)
       continue;
-    i32 any_side = ((Ctx40d7a0Inner *)candidate->p54->p24)->any_side;
+    i32 any_side = ((Ctx40d7a0Inner *)candidate->p54->game_character)->any_side;
     if (any_side == 0) {
       i32 bat;
       if (WORLD && ((World40d7a0 *)WORLD)->p130 &&
@@ -1182,7 +1182,7 @@ extern WORLDINFO_s *WORLD;
 // FUNCTION: LEGOBATMAN 0x0040f840
 i32 Unk_0040f840(GameObject_s *obj) {
   char t;
-  if ((obj->p54->p24->flags13c & 0x20000000) == 0) {
+  if ((obj->p54->game_character->flags13c & 0x20000000) == 0) {
     return 0;
   }
   SelectModeValues(obj->character_id, (i16 *)((char *)obj->p1148 + 0x184),
@@ -1711,7 +1711,7 @@ void GameCam_HitJudder(void);
 i32 FUN_004108c0(char *obj, nuvec_s *out);
 i32 StunGameObject(GameObject_s *obj, GameObject_s *src, f32 amount, i32 a);
 i32 FreezePlayer(GameObject_s *obj, f32 amount, GameObject_s *src);
-i32 FUN_004c1a90(struct JObj *o);
+i32 FUN_004c1a90(struct GameObject_s *o);
 i32 ObjHitObj(GameObject_s *a, GameObject_s *b, i32 c, i32 d, i32 e, i32 f);
 void Detonator_Explode(struct DETWORLD_s *world, DETONATOR_s *det,
                        i32 clear_char);
@@ -1826,7 +1826,7 @@ void FUN_00410fe0(char *pl) {
                        SB_AT(tgt, 0x24c, u8) == 0xff) {
               SB_AT(tgt, 0x140c, u32) |= 2;
             } else if (SB_AT(tgt, 0x140c, u32) & 0x80000000) {
-              FUN_004c1a90((struct JObj *)tgt);
+              FUN_004c1a90((GameObject_s *)tgt);
             } else if (Cheat_IsOn(&g_unk00936f10[CHEAT_BATARANGMAXDMG]) ||
                        (Cheat_IsOn(&g_unk00936f10[CHEAT_FLAMINGBATARANGS]) &&
                         e->owner != 0 &&

@@ -60,7 +60,7 @@ static f32 NuCosApprox(i32 angle);
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 extern f32 FRAMETIME;
-struct JObj;
+struct GameObject_s;
 
 i32 CurrentAnim(ANIMPACKET_s *packet);
 
@@ -76,7 +76,7 @@ i32 Unk_0042dda0_s::Get() { return value; }
 // FUNCTION: LEGOBATMAN 0x0042ddb0
 // (takes the object in eax, as called by 0x42e500)
 static __declspec(noinline) void FUN_0042ddb0(GameObject_s *o) {
-  Unk_GameObject54 *fl = o->p54;
+  CHARACTERDATA *fl = o->p54;
   o->character_context = 0x23;
   if (fl->model_flags & 0x2000)
     o->context_animation = 1;
@@ -117,7 +117,7 @@ void DropInOutCode(GameObject_s *o) {
 
 struct Unk42def0B {
   char pad0[0x54];
-  Unk_GameObject54 *f54;
+  CHARACTERDATA *f54;
   char pad1[0x9db - 0x58];
   u8 f9db;
 };
@@ -151,7 +151,7 @@ void FUN_0042def0() {
             ((Unk42def0B *)o)->f9db != 0x1f) {
           if (((Unk42def0C *)o)->f24d != 0 ||
               (((Unk42def0C *)o)->f131c == 1 &&
-               (((Unk42def0B *)o)->f54->p24->fbc > 0.0f))) {
+               (((Unk42def0B *)o)->f54->game_character->hover_height > 0.0f))) {
             TagCharacter((char *)(*i), (char *)o, 1);
           }
         }
@@ -196,33 +196,33 @@ void GameObjectOrigin(GameObject_s *object);
 i32 AddGameDebris(struct APIDEBRISSYS_s *system, i32 type, nuvec_s *position);
 
 // FUNCTION: LEGOBATMAN 0x0042e010
-i32 FUN_0042e010(Unk0042Obj *object) {
+i32 FUN_0042e010(GameObject_s *object) {
   if (FreePlay != 0 && g_unk00936b74 >= 2 &&
       (VehicleArea == 0 || g_unk00ab0938 == 0) &&
-      (Arcade != 0 || g_unk00936b78 != 0) && object->takeover == 0 &&
-      (((CHARCONTEXTINFO *)CInfo)[object->context].flags & 0x8000) == 0 &&
-      object->context != 0x2b && object->draw_result == 0 &&
+      (Arcade != 0 || g_unk00936b78 != 0) && object->p1158 == 0 &&
+      (((CHARCONTEXTINFO *)CInfo)[object->character_context].flags & 0x8000) ==
+          0 &&
+      object->character_context != 0x2b && object->b254 == 0 &&
       (object->tag_flags & 2) == 0) {
-    nuvec_s position = ((Unk0042Obj *)player)->last_safe_position;
-    if (position.x == ((Unk0042Obj *)player)->position.x &&
-        position.y == ((Unk0042Obj *)player)->position.y &&
-        position.z == ((Unk0042Obj *)player)->position.z) {
+    nuvec_s position = player->last_safe_position;
+    if (position.x == player->position.x && position.y == player->position.y &&
+        position.z == player->position.z) {
       position.z = (f32)((f64)position.z + (f64)0.01f);
     }
-    if (NuCameraClipTestSphere(&position, object->radius, &numtx_identity) ==
+    if (NuCameraClipTestSphere(&position, object->height, &numtx_identity) ==
         0) {
-      ResetPlayerMoves((GameObject_s *)object);
-      Player_ClearContext((GameObject_s *)object, 1);
-      Player_ResetContexts((GameObject_s *)object);
+      ResetPlayerMoves(object);
+      Player_ClearContext(object, 1);
+      Player_ResetContexts(object);
       object->start_position = position;
       object->position = position;
       object->velocity = v000;
-      object->angle = ((Unk0042Obj *)player)->angle;
-      ResetPlayerMoves((GameObject_s *)object);
+      object->movement_angle = player->movement_angle;
+      ResetPlayerMoves(object);
       object->respawn_timer = 0.0f;
-      InitSurfaceInfo((GameObject_s *)object);
-      SetObjOnSurface((GameObject_s *)object, 1);
-      GameObjectOrigin((GameObject_s *)object);
+      InitSurfaceInfo(object);
+      SetObjOnSurface(object, 1);
+      GameObjectOrigin(object);
       AddGameDebris((struct APIDEBRISSYS_s *)WORLD->debris, g_unk00966620,
                     &object->collision_position);
       return 1;
@@ -391,13 +391,13 @@ i32 PlayersDropInOut() {
           continue;
         }
         if (object->flags1410 & 0x2000000) {
-          if (FUN_0042e010((Unk0042Obj *)PLAYERS[index]) ||
+          if (FUN_0042e010((GameObject_s *)PLAYERS[index]) ||
               PLAYERS[index]->camera_screen_position.z < 1.0f) {
             force_join = 1;
           }
           break;
         }
-        if (g_unk00936b74 == 3 && FUN_0042e010((Unk0042Obj *)object)) {
+        if (g_unk00936b74 == 3 && FUN_0042e010((GameObject_s *)object)) {
           force_join = 1;
           break;
         }
@@ -491,9 +491,11 @@ i32 PlayersDropInOut() {
         object->character_context != 0x1f &&
         ((object->b254 != 0 && ON_SCREEN(object)) || force_join) &&
         (force_join || object->ground_flags != 0 ||
-         (object->jump_variant_state == 1 && object->p54->p24->fbc > 0.0f) ||
+         (object->jump_variant_state == 1 &&
+          object->p54->game_character->hover_height > 0.0f) ||
          object->character_context == 0x4b ||
-         (((Unk42def0Fl148 *)object->p54->p24)->flags148 & 0x20000000) ||
+         (((Unk42def0Fl148 *)object->p54->game_character)->flags148 &
+          0x20000000) ||
          object->character_context == 0x5b)) {
       join = 1;
     }
@@ -513,9 +515,10 @@ i32 PlayersDropInOut() {
             target->character_context != 0x1f && target->b254 != 0 &&
             (target->ground_flags != 0 ||
              (target->jump_variant_state == 1 &&
-              target->p54->p24->fbc > 0.0f) ||
+              target->p54->game_character->hover_height > 0.0f) ||
              target->character_context == 0x4b ||
-             (((Unk42def0Fl148 *)target->p54->p24)->flags148 & 0x20000000)) &&
+             (((Unk42def0Fl148 *)target->p54->game_character)->flags148 &
+              0x20000000)) &&
             ON_SCREEN(target)) {
           tag = 1;
         }
@@ -527,15 +530,15 @@ i32 PlayersDropInOut() {
       }
     }
     if (join) {
-      SetPlayerControl((GameObject_s *)object, 1);
+      SetPlayerControl(object, 1);
       object->f120c = 2.0f;
       object->f1234 = TOGGLEHOLDTIME;
       NuSound3StopRumble();
       ResetTimer(&JoinInTimer, 0.0f);
       changed = 1;
-      SetHitPoints((GameObject_s *)object, PlayerProgress[index].hitpoints);
-      FUN_00486120((GameObject_s *)object);
-      FUN_0040f450((GameObject_s *)object);
+      SetHitPoints(object, PlayerProgress[index].hitpoints);
+      FUN_00486120(object);
+      FUN_0040f450(object);
       object->flags1410 &= 0xfe7fffff;
       object->f13fc = 0.0f;
       object->f1400 = 0.0f;
@@ -544,7 +547,7 @@ i32 PlayersDropInOut() {
       }
       if (VehicleArea != 0 && g_unk00ab0938 != 0 &&
           object->character_context != 0x24) {
-        FUN_0042ddb0((GameObject_s *)object);
+        FUN_0042ddb0(object);
       }
       object->flags1410 |= 0x800;
       GameAudio_PlaySfx(0x2f, &object->collision_position, 0, 0);

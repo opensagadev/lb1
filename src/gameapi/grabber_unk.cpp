@@ -24,7 +24,6 @@ struct GRABBERSYS_s {
 #include "../nu2api/nufile/nufpar.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx.h"
-#include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/numtx_inline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec.h"
@@ -67,13 +66,13 @@ struct GrabberTerrainView {
 };
 
 // The grabber being configured by the Grab_ keyword parsers.
-struct APICHARACTERMODEL;
+struct CHARACTERMODEL_s;
 struct GRABBER_s {
   numtx_s matrix; // 0x000
   u8 pad040[0x580 - 0x40];
   NUVEC initial_position; // 0x580
   u8 pad58c[0x5b0 - 0x58c];
-  APICHARACTERMODEL *character_model; // 0x5b0
+  CHARACTERMODEL_s *character_model; // 0x5b0
   u8 pad5b4[0x5fc - 0x5b4];
   nuhspecial_s special;         // 0x5fc
   nuhspecial_s shadow_special;  // 0x608
@@ -357,7 +356,7 @@ i32 NuFParPushCom(NUFPAR *parser, void *commands);
 int NuFParGetLine(NUFPAR *parser);
 i32 NuFParInterpretWord(NUFPAR *parser);
 void NuFParDestroy(NUFPAR *parser);
-APICHARACTERMODEL *APICharacterLoaded(i32 character_id);
+CHARACTERMODEL_s *APICharacterLoaded(i32 character_id);
 extern "C" void NuSpecialSetVisibility(void *special_ptr, int visible);
 numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
 i32 GameAudio_GetSfxId(i32 sfx);
@@ -441,7 +440,7 @@ i32 Grabber_IsActiveGrabber(GameObject_s *object) {
   GRABBERSYS_s *sys = WorldInfo_CurrentlyActive()->grabber_sys;
   if (sys == 0)
     return -1;
-  if ((object->p54->p24->flags148 & 0x8000000) == 0)
+  if ((object->p54->game_character->flags148 & 0x8000000) == 0)
     return -1;
   return sys->active != 0;
 }
@@ -1515,9 +1514,9 @@ f32 *AnimPlaying(ANIMPACKET_s *packet, i32 animation, i32 target, i32 source);
 f32 AnimListFrame(CHARACTERMODEL_s *model, i32 animation, i32 frame);
 f32 AnimDuration(i32 character_id, i32 animation, f32 start_frame,
                  f32 end_frame, i32 subtract_blend_out);
-void UpdateAnimPacket(struct CHARACTER_MODEL_LAYERS *model,
-                      ANIMPACKET_s *packet, f32 frame_step, f32 movement_speed,
-                      f32 blend_step, f32 backwards_multiplier);
+void UpdateAnimPacket(struct CHARACTERMODEL_s *model, ANIMPACKET_s *packet,
+                      f32 frame_step, f32 movement_speed, f32 blend_step,
+                      f32 backwards_multiplier);
 struct GIZMOPICKUPSYS_s *GetGizmoPickupSys(void);
 struct GRVPickup *GizmoPickup_InBox(struct Pk635180Area *area, i32 player,
                                     f32 *centre, f32 *half);
@@ -1977,7 +1976,7 @@ void Grabber_Update(GRVWorld *world) {
       grabber->requested_animation = g_unk00961a54;
       break;
     }
-    UpdateAnimPacket((struct CHARACTER_MODEL_LAYERS *)grabber->model,
+    UpdateAnimPacket((struct CHARACTERMODEL_s *)grabber->model,
                      (ANIMPACKET_s *)grabber->anim, FRAMETIME * 30.0f,
                      grabber->speed, FRAMETIME, 0.0f);
   }
@@ -1996,8 +1995,8 @@ void Grabber_Update(GRVWorld *world) {
     if ((object->flags1fc & 1) == 0 || (object->flags1fc & 0x1000) == 0) {
       continue;
     }
-    if ((object->p54->p24->flags13c & 0x8000) == 0) {
-      mask |= (i32)((i64)1 << object->b259);
+    if ((object->p54->game_character->flags13c & 0x8000) == 0) {
+      mask |= (i32)((i64)1 << object->object_id);
     } else {
       found = 1;
     }

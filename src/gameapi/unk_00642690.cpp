@@ -1406,7 +1406,7 @@ void DrawObjectOnCharacter(WORLDINFO_s *world, GameObject_s *gobj,
                            f32 scale, f32 scale_y, i32 flags, numtx_s *out);
 
 struct ANIMPACKET_s;
-struct JObj;
+struct GameObject_s;
 
 // GLOBAL: LEGOBATMAN 0x0095f728
 extern u32 g_unk0095f728; // jump button
@@ -1444,8 +1444,8 @@ void GizmoBlowup_SetVisibility(GIZMOBLOWUP_s *blowup, i32 visible);
 
 i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage,
               i32 flags, i32 a, i32 b);
-JObj *ObjOpponent(JObj *object, f32 range, f32 extra_radius,
-                  i32 allow_untargeted, i32 mode, i32 player_filter);
+GameObject_s *ObjOpponent(GameObject_s *object, f32 range, f32 extra_radius,
+                          i32 allow_untargeted, i32 mode, i32 player_filter);
 f32 AnimDuration(i32 character_id, i32 animation, f32 start_frame,
                  f32 end_frame, i32 subtract_blend_out);
 void ResetAnimPacket(ANIMPACKET_s *packet, i32 animation);
@@ -1468,7 +1468,7 @@ i32 ObjOpponentStillThere(GameObject_s *object, GameObject_s *opponent,
 void SuperCarry_PickUpBlowUp(GameObject_s *obj);
 void SuperCarry_Start(GameObject_s *obj, void *blowup, i32 immediate);
 
-#define HAS_ANIM(object, action) (((void **)(object)->p50->p0c)[action] != 0)
+#define HAS_ANIM(object, action) (((object)->p50->animations)[action] != 0)
 
 // The bits of GameObject_s 0x1fc and 0x9e4 this file tests one at a time.
 struct CarryFlags1fc {
@@ -1887,12 +1887,12 @@ void FUN_00645f20(WORLDINFO_s *world, GameObject_s *object) {
               HAS_ANIM(object, LEGOACT_SUPERCARRY_BASH)) {
             g_unk009cb0d4 = 1;
             GameObject_s *target = (GameObject_s *)ObjOpponent(
-                (JObj *)object, 1.0f, PUNCHGAP, 1, 0, 1);
+                (GameObject_s *)object, 1.0f, PUNCHGAP, 1, 0, 1);
             object->force_target = target;
             if (target == 0) {
               g_unk009cb0d4 = 1;
               object->force_target = (GameObject_s *)ObjOpponent(
-                  (JObj *)object, 1.0f, PUNCHGAP, 1, 0, 2);
+                  (GameObject_s *)object, 1.0f, PUNCHGAP, 1, 0, 2);
             }
             if (object->force_target != 0) {
               object->context_phase = 5;
@@ -1977,7 +1977,7 @@ void FUN_00645f20(WORLDINFO_s *world, GameObject_s *object) {
         }
       }
       if (g_unk00ad10b4 != 0 && LEGOACT_SUPERCARRY_JUMP != -1 &&
-          (OF(object->p54->p24, u32, 0x144) & 0x2000) == 0 &&
+          (OF(object->p54->game_character, u32, 0x144) & 0x2000) == 0 &&
           (object->p112c->buttons_pressed & g_unk0095f728) != 0 &&
           object->ground_flags != 0) {
         object->context_phase = 6;
@@ -1991,7 +1991,9 @@ void FUN_00645f20(WORLDINFO_s *world, GameObject_s *object) {
               object->character_id, object->context_animation, 0.0f, 0.0f, 0);
         } else {
           object->context_duration =
-              (-object->velocity.y / OF(object->p54->p24, f32, 0xb8)) * 2.0f;
+              (-object->velocity.y /
+               OF(object->p54->game_character, f32, 0xb8)) *
+              2.0f;
         }
         object->context_variant_flags &= ~0x8000;
         object->context_duration += 0.1f;

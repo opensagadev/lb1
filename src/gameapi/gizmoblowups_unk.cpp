@@ -14,10 +14,12 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numusic/sfx_id.h"
 #include "addpart_unk.h"
+#include "bolt_unk.h"
 #include "bolttype_unk.h"
 #include "emptystring_unk.h"
 #include "gamecamera_unk.h"
 #include "gamemsg_unk.h"
+#include "gameobject_unk.h"
 #include "gamepads_unk.h"
 #include "gizmo_unk.h"
 #include "gizmoblowup_unk.h"
@@ -26,7 +28,7 @@
 #include "timer_unk.h"
 #include <string.h>
 struct bolt_s;
-struct MoveObj;
+struct GameObject_s;
 void GizmoBlowUp_PlaySfx(GIZMOBLOWUP_s *blowup, nuvec_s *position);
 
 // GLOBAL: LEGOBATMAN 0x00961104
@@ -106,7 +108,7 @@ i32 g_unk00ac73a8 = 0;
 // GLOBAL: LEGOBATMAN 0x00ac73ac
 void *g_unk00ac73ac = 0;
 // GLOBAL: LEGOBATMAN 0x00ac73b0
-i32 (*g_unk00ac73b0)(WORLDINFO_s *world, MoveObj *object) = 0;
+i32 (*g_unk00ac73b0)(WORLDINFO_s *world, GameObject_s *object) = 0;
 // GLOBAL: LEGOBATMAN 0x00ac73b4
 i32 g_unk00ac73b4 = 0;
 // GLOBAL: LEGOBATMAN 0x00ac73b8
@@ -968,17 +970,6 @@ extern nuvec_s v000;
 
 void EvalAnim(nuhspecial_s *special, f32 frame, numtx_s *m, i32 flag);
 
-typedef struct BLOWUPHITOBJ_s {
-  u8 pad0[0x80];
-  nuvec_s pos; // 0x80
-  u8 pad8c[0x1fc - 0x8c];
-  u32 flags; // 0x1fc
-  u8 pad200[0x257 - 0x200];
-  u8 b257; // 0x257
-  u8 pad258[0x1544 - 0x258];
-  f32 f1544; // 0x1544
-} BLOWUPHITOBJ;
-
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x00ab08a0
@@ -1099,14 +1090,14 @@ i32 GizmoBlowupBlowup(GIZMOBLOWUP_s *blowup, i32 effects, i32 hit_type,
                !(blowup->fb8 <= 0.0f && blowup->fbc > 0.0f)) {
       f32 radius_sq = blowup->fb8 * blowup->fb8;
       for (i32 i = 0; i < 8; i++) {
-        BLOWUPHITOBJ *p = (BLOWUPHITOBJ *)Player[i];
-        if (p != NULL && (p->flags & 1) && (p->flags & 0x1000) &&
+        GameObject_s *p = (GameObject_s *)Player[i];
+        if (p != NULL && (p->flags1fc & 1) && (p->flags1fc & 0x1000) &&
             p->b257 == 0 && !(p->f1544 > 0.0f)) {
-          f32 x = blowup->mid_position.x - p->pos.x;
-          f32 y = blowup->mid_position.y - p->pos.y;
-          f32 z = blowup->mid_position.z - p->pos.z;
+          f32 x = blowup->mid_position.x - p->collision_position.x;
+          f32 y = blowup->mid_position.y - p->collision_position.y;
+          f32 z = blowup->mid_position.z - p->collision_position.z;
           if (x * x + y * y + z * z < radius_sq)
-            ObjHitObj(NULL, (GameObject_s *)p, blowup->b11a, 1, 0, hit_context);
+            ObjHitObj(NULL, p, blowup->b11a, 1, 0, hit_context);
         }
       }
     }
@@ -1474,53 +1465,9 @@ void GizmoBlowupUpdateMatrix(GIZMOBLOWUP_s *blowup);
 void GizBlowup_DeleteTerrain();
 void GizBlowup_InitTerrain();
 
-typedef struct BlowupOpponentObj_s {
-  u8 pad0[0x50];
-  void *anims; // 0x50
-  u8 pad54[0x5a - 0x54];
-  u16 angle; // 0x5a
-  u8 pad5c[0x80 - 0x5c];
-  nuvec_s pos; // 0x80
-  u8 pad8c[0x17c - 0x8c];
-  f32 top; // 0x17c
-  u8 pad180[0x188 - 0x180];
-  f32 bottom; // 0x188
-  u8 pad18c[0x1dc - 0x18c];
-  f32 radius; // 0x1dc
-  u8 pad1e0[0x1fc - 0x1e0];
-  u8 b1fc; // 0x1fc
-  u8 pad1fd[0x24a - 0x1fd];
-  i16 platform; // 0x24a
-  u8 b24c;      // 0x24c
-  u8 pad24d[0x15b8 - 0x24d];
-  i16 platform2; // 0x15b8
-} BlowupOpponentObj;
-
 struct GIZMOBLOWUP_s;
 // GLOBAL: LEGOBATMAN 0x009618e0
 extern i16 g_unk009618e0;
-
-typedef struct BlowupBoltType_s {
-  u8 pad0[0x3a];
-  u8 damage; // 0x3a
-  u8 pad3b[0x58 - 0x3b];
-  u64 flags; // 0x58
-} BlowupBoltType;
-
-typedef struct BlowupBolt_s {
-  BlowupBoltType *type; // 0x00
-  u8 pad04[0x88 - 0x04];
-  nuvec_s position; // 0x88
-  u8 pad94[0xac - 0x94];
-  nuvec_s direction; // 0xac
-  u8 padb8[0xf0 - 0xb8];
-  u64 flags; // 0xf0
-} BlowupBolt;
-
-typedef struct GizForceBoltSys {
-  u8 pad0[0xc];
-  void (*stop_targeting)(void *owner, nuvec_s *points, i32 flag); // 0x0c
-} GizForceBoltSys;
 
 i32 SphereSphereOverlap(nuvec_s *a, f32 radius_a, nuvec_s *b, f32 radius_b);
 void Hint_SetComplete(i32 id);
@@ -1529,8 +1476,6 @@ void GameCam_HitJudder(void);
 void Bolt_AddDeflectedBolt(bolt_s *bolt, nuvec_s *incoming, nuvec_s *normal,
                            u8 *processed);
 
-// GLOBAL: LEGOBATMAN 0x00962094
-extern GizForceBoltSys *BoltSys;
 // GLOBAL: LEGOBATMAN 0x00960e2c
 extern i32 g_unk00960e2c;
 
@@ -2466,7 +2411,7 @@ GIZMOBLOWUP_s *GizmoBlowUpOpponent(GameObject_s *game_object, f32 range,
   nuvec_s delta;
   i32 i;
   i32 behind;
-  BlowupOpponentObj *&obj = (BlowupOpponentObj *&)game_object;
+  GameObject_s *&obj = (GameObject_s *&)game_object;
   if (blowup == NULL)
     return NULL;
   g_unk00ac7380 = 0;
@@ -2482,8 +2427,8 @@ GIZMOBLOWUP_s *GizmoBlowUpOpponent(GameObject_s *game_object, f32 range,
         !(status & 0x8000))
       continue;
     if ((obj->b1fc & 0x80) && blowup->platform_id != -1 &&
-        blowup->platform_id == obj->platform &&
-        blowup->platform_id == obj->platform2)
+        blowup->platform_id == obj->supporting_platform_id &&
+        blowup->platform_id == obj->s15b8)
       continue;
     if (g_unk00ac7390 == 0 && mode != 5 && blowup->sa8 != 0)
       continue;
@@ -2491,7 +2436,7 @@ GIZMOBLOWUP_s *GizmoBlowUpOpponent(GameObject_s *game_object, f32 range,
       UNK005EE1A0 *item =
           (UNK005EE1A0 *)PlayerItemType_FindFromIx(blowup->type->b106);
       if (item != NULL) {
-        if (obj->b24c != 0xff && (item->flags & 0x2000000000ULL))
+        if (obj->b24c != -1 && (item->flags & 0x2000000000ULL))
           continue;
         if (item->flags & 0x40000000)
           continue;
@@ -2514,13 +2459,16 @@ GIZMOBLOWUP_s *GizmoBlowUpOpponent(GameObject_s *game_object, f32 range,
     if ((mode == 4 || mode == 3) && !(blowup->draw_flags & 0x80))
       continue;
     if (mode == 5) {
-      if (obj->bottom < blowup->bounds_min.y || obj->top > blowup->bounds_max.y)
+      if (obj->collision_max.y < blowup->bounds_min.y ||
+          obj->collision_min.y > blowup->bounds_max.y)
         continue;
-      distance = NuVecXZDistSqr(&obj->pos, &blowup->mid_position, &delta);
+      distance = NuVecXZDistSqr(&obj->collision_position, &blowup->mid_position,
+                                &delta);
     } else {
-      if (obj->bottom < blowup->bounds_min.y)
+      if (obj->collision_max.y < blowup->bounds_min.y)
         continue;
-      distance = NuVecDistSqr(&obj->pos, &blowup->mid_position, &delta);
+      distance =
+          NuVecDistSqr(&obj->collision_position, &blowup->mid_position, &delta);
     }
     if (!(distance < nearest_distance))
       continue;
@@ -2540,11 +2488,11 @@ GIZMOBLOWUP_s *GizmoBlowUpOpponent(GameObject_s *game_object, f32 range,
           continue;
       }
     }
-    NuVecRotateY(&delta, &delta, -obj->angle);
+    NuVecRotateY(&delta, &delta, -obj->movement_facing_angle);
     if (delta.z >= 0.0f) {
       behind = 1;
       if (mode != 4 || g_unk009618e0 == -1 ||
-          (*(void ***)((char *)obj->anims + 0xc))[g_unk009618e0] == NULL)
+          (*(void ***)((char *)obj->p50 + 0xc))[g_unk009618e0] == NULL)
         continue;
     } else {
       behind = 0;
@@ -2556,7 +2504,7 @@ GIZMOBLOWUP_s *GizmoBlowUpOpponent(GameObject_s *game_object, f32 range,
     }
   }
   g_unk00ac7384 = nearest_distance;
-  return (GIZMOBLOWUP_s *)nearest;
+  return nearest;
 }
 
 // from saga-pc legoapi/gizmoblowups.cpp (GizmoBlowUp_Hit)
@@ -2564,9 +2512,9 @@ GIZMOBLOWUP_s *GizmoBlowUpOpponent(GameObject_s *game_object, f32 range,
 i32 GizmoBlowUp_Hit(GameObject_s *obj, nuvec_s *points, i32 count, f32 radius,
                     nuvec_s *minimum, nuvec_s *maximum, bolt_s *bolt_ptr,
                     i32 as_bolt, u8 *hit_flags) {
-  struct GameObject_s *owner = (struct GameObject_s *)obj;
+  struct GameObject_s *owner = obj;
   GIZMOBLOWUP_s *blowup = WORLD->gizmo_blowups;
-  BlowupBolt *bolt = (BlowupBolt *)bolt_ptr;
+  bolt_s *bolt = bolt_ptr;
   GIZMOBLOWUP_s *nearest;
   f32 nearest_distance;
   i32 index;
@@ -2785,7 +2733,7 @@ extern nuvec_s v001;
 void *FUN_005ddcd0(GameObject_s *object_, nuvec_s *position, nuvec_s *direction,
                    f32 radius, f32 range_squared, i32 directional, i32 planar,
                    i32 bolt_id, i32 require) {
-  MoveObj *object = (MoveObj *)object_;
+  GameObject_s *object = object_;
   WORLDINFO_s *world = WorldInfo_CurrentlyActive();
   BoltTypeKw_s *bolt = BoltType_FindByID(bolt_id, (BTWorld_s *)world);
   GIZMOBLOWUP_s *blowup = world->gizmo_blowups;
@@ -2913,8 +2861,8 @@ i32 FUN_005de070(WORLDINFO_s *world, GameObject_s *obj) {
                                  !(obj->coupled_trailer->b1fc & 0x80))))
       return 0;
   }
-  i32 flag2c = (obj->p54->p24->flags14c >> 1) & 1;
-  if (obj->p54->p24->flags13c & 0x1000) {
+  i32 flag2c = (obj->p54->game_character->flags14c >> 1) & 1;
+  if (obj->p54->game_character->flags13c & 0x1000) {
     a = 1;
     b = 1;
   } else if (g_unk00ac73b4 == 0 && (obj->p54->model_flags & 0x2000)) {
@@ -2926,7 +2874,7 @@ i32 FUN_005de070(WORLDINFO_s *world, GameObject_s *obj) {
     d = 1;
   else
     a = 1;
-  if (obj->p54->p24->flags14c & 0x20000000) {
+  if (obj->p54->game_character->flags14c & 0x20000000) {
     a = 1;
     d = 0;
   }
@@ -2934,7 +2882,7 @@ i32 FUN_005de070(WORLDINFO_s *world, GameObject_s *obj) {
     radii[0] = obj->radius;
     ptrs[0] = &obj->collision_position;
     nspots = 1;
-    if (*((u8 *)obj->p54->p24 + 0x30) != 0xff) {
+    if (*((u8 *)obj->p54->game_character + 0x30) != 0xff) {
       nspots = FUN_00675ab0((Unk675ab0Obj *)obj, &ptrs[1], 0, &radii[1], 4) + 1;
     }
   }

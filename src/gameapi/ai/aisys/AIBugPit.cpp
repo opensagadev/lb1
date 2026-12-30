@@ -31,6 +31,7 @@ static void AIDebugUnk006a10c0(...) {}
 #include "../../../nu2api/numath/nurand.h"
 #include "../../../nu2api/numath/nutrig.h"
 #include "../../../nu2api/numath/nutrig_unk.h"
+#include "../../apichar_unk.h"
 #include "../../emptystring_unk.h"
 #include "../../gameapi_types.h"
 #include "../ai_types.h"
@@ -3545,14 +3546,6 @@ f32 AIParamToFloatEx(AIPACKET_s *packet, AISCRIPTPROCESS *processor,
   return result;
 }
 
-struct APICHARSYS_s {
-  u8 pad0[8];
-  u16 model_id_capacity; // 0x08
-};
-
-// GLOBAL: LEGOBATMAN 0x00a94740
-extern APICHARSYS_s *apicharsys;
-
 struct OverrideAnimPacket_s {
   u8 pad0[0x126];
   i16 animation_override_from; // 0x126
@@ -4235,7 +4228,7 @@ f32 Condition_IAm(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
   if (packet != NULL && packet->owner != NULL) {
     if (packet->owner == argument)
       return 1.0f;
-    Unk_GameObject54 *character = packet->owner->character;
+    CHARACTERDATA *character = packet->owner->character;
     if (character != NULL && character->file != NULL &&
         NuStrICmp(character->file, str) == 0)
       return 1.0f;
@@ -13866,7 +13859,7 @@ struct Unk6af2e0Ent {
   char pad0[4];
   Unk6af2e0Inner *inner;
   char pad8[0x251];
-  unsigned char b259;
+  unsigned char object_id;
 };
 struct Unk6af2e0Obj {
   char pad0[0x234];
@@ -13920,7 +13913,7 @@ void AILocatorSet_AssignNearestLocator(AISYS_s *obj_, AILOCATORSET_s *arg_,
     }
     if (bi != -1) {
       ent->inner->a8 = obj->arr + arg->a14[bi] * 0x44;
-      arg->a18[bi] = ent->b259;
+      arg->a18[bi] = ent->object_id;
     }
   }
 }
@@ -13970,7 +13963,7 @@ void AILocatorSet_AssignFurthestLocator(AISYS_s *obj_, AILOCATORSET_s *arg_,
     }
     if (bi != -1) {
       ent->inner->a8 = obj->arr + arg->a14[bi] * 0x44;
-      arg->a18[bi] = ent->b259;
+      arg->a18[bi] = ent->object_id;
     }
   }
 }
@@ -14024,7 +14017,7 @@ void AILocatorSet_AssignRandomLocator(AISYS_s *obj_, AILOCATORSET_s *arg_,
         if (NuVecDistSqr(pos, (nuvec_s *)(item + 0x10), &tmp) <= best) {
           if (pick == n) {
             ent->inner->a8 = item;
-            arg->a18[i] = ent->b259;
+            arg->a18[i] = ent->object_id;
             return;
           }
           n++;

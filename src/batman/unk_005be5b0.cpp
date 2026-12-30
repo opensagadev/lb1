@@ -5,6 +5,7 @@
 #include "../gameapi/ai/aisys_unk.h"
 #include "../gameapi/area_unk.h"
 #include "../gameapi/bolttype_unk.h"
+#include "../gameapi/characterdata_unk.h"
 #include "../gameapi/customiser_settings_unk.h"
 #include "../gameapi/emptystring_unk.h"
 #include "../gameapi/gameapi_types.h"
@@ -94,7 +95,7 @@ GameObject_s *AddGameObject() {
     object->sock_position.sock_index = -1;
     object->f1548 = 2000000.0f;
     object->b15c2 = 2;
-    object->collide_mask = (unsigned __int64)1 << object->b259;
+    object->collide_mask = (unsigned __int64)1 << object->object_id;
     object->u1584 = 1;
     object->f21c = object->water_height = object->f224 = 2000000.0f;
     object->b250 = -1;
@@ -120,9 +121,9 @@ void RemoveGameObject(GameObject_s *object, i32 unused) {
   GameObject_s *other = Obj;
   for (i32 i = 0; i < HIGHGAMEOBJECT; i++, other++) {
     other->collide_with &= ~object->collide_mask;
-    other->mask270 &= ~((unsigned __int64)1 << object->b259);
-    other->mask13c8 &= ~((unsigned __int64)1 << object->b259);
-    other->mask13d0 &= ~((unsigned __int64)1 << object->b259);
+    other->awareness &= ~((unsigned __int64)1 << object->object_id);
+    other->seen_opponents &= ~((unsigned __int64)1 << object->object_id);
+    other->excluded_opponents &= ~((unsigned __int64)1 << object->object_id);
     if (other->last_takeover == object)
       other->last_takeover = NULL;
   }
@@ -147,11 +148,11 @@ void RemoveGameObject(GameObject_s *object, i32 unused) {
 // FUNCTION: LEGOBATMAN 0x005be980
 void GameObjectDimensions(GameObject_s *object) {
   if (object->b15c1 > 0 && object->f11cc == 1.0f &&
-      object->p54->p24->collision_locator != -1 &&
-      object->p50->locator_present[object->p54->p24->collision_locator] !=
-          NULL &&
+      object->p54->game_character->shield_locator != -1 &&
+      object->p50->points_of_interest[object->p54->game_character
+                                          ->shield_locator] != NULL &&
       object->b258 != 0) {
-    f32 radius = object->p54->p24->collision_radius * object->f152c;
+    f32 radius = object->p54->game_character->collision_radius * object->f152c;
     object->height = radius;
     object->radius = radius;
   } else {
@@ -166,22 +167,22 @@ void GameObjectDimensions(GameObject_s *object) {
 void ScaleGameObject(GameObject_s *object) {
   if (object->b24c != -1 && WORLD->area != NULL)
     object->scaled_radius =
-        object->p54->radius2c * object->scale * WORLD->area->object_scale;
+        object->p54->scaled_radius * object->scale * WORLD->area->object_scale;
   else
-    object->scaled_radius = object->p54->radius2c * object->scale;
+    object->scaled_radius = object->p54->scaled_radius * object->scale;
   object->collision_radius = object->f1530 * object->scale;
   object->collision_height =
       object->collision_radius * object->collision_y_scale;
   object->scaled_height =
-      (object->p54->top38 - object->p54->bottom34) * object->f152c;
+      (object->p54->top - object->p54->bottom) * object->f152c;
 }
 
 // from saga legoapi/characters/motion/camera.cpp
 // FUNCTION: LEGOBATMAN 0x005beaa0
 void GetTopBot(GameObject_s *object) {
-  Unk_GameObject54 *character = object->p54;
-  object->bottom1524 = character->bottom34;
-  f32 top = character->top38;
+  CHARACTERDATA *character = object->p54;
+  object->bottom1524 = character->bottom;
+  f32 top = character->top;
   object->top1528 = top;
   if (object->f1530 == 0.0f)
     object->collision_y_scale = 0.0f;
@@ -292,7 +293,7 @@ GameObject_s *FindNearestGameObject(nuvec_s *position, GameObject_s *exclude,
     if (required_flags &&
         (object->p54->model_flags & required_flags) != required_flags)
       continue;
-    if (animation != -1 && ((void **)object->p50->p0c)[animation] == NULL)
+    if (animation != -1 && object->p50->animations[animation] == NULL)
       continue;
     if (filter && !filter(object))
       continue;
@@ -405,8 +406,8 @@ void GameObjectOrigin(GameObject_s *object) {
   object->flags1f8 |= 0x100;
   i32 locator;
   if (object->b15c1 > 0 &&
-      (locator = object->p54->p24->model_origin_locator) != -1 &&
-      object->p50 != NULL && object->p50->locator_present[locator] != NULL) {
+      (locator = object->p54->game_character->collision_locator) != -1 &&
+      object->p50 != NULL && object->p50->points_of_interest[locator] != NULL) {
     if (object->flags1310 & 0x20) {
       object->collision_position.x =
           object->locator_matrices[locator].m30 +
@@ -434,14 +435,13 @@ void GameObjectOrigin(GameObject_s *object) {
     object->collision_position.z +=
         object->previous_velocity.z * VOLATILE_FRAMETIME;
   } else if (object->b15c1 > 0 && object->f11cc == 1.0f &&
-             object->p54->p24->collision_locator != -1 &&
-             object->p50
-                     ->locator_present[object->p54->p24->collision_locator] !=
-                 NULL &&
+             object->p54->game_character->shield_locator != -1 &&
+             object->p50->points_of_interest[object->p54->game_character
+                                                 ->shield_locator] != NULL &&
              object->b258 != 0) {
     object->collision_position =
         *(nuvec_s *)&object
-             ->locator_matrices[object->p54->p24->collision_locator]
+             ->locator_matrices[object->p54->game_character->shield_locator]
              .m30;
   } else {
     object->flags1f8 ^= 0x100;
@@ -562,7 +562,7 @@ extern nuvec_s v000;
 // from saga legoapi/items/base/game_object.cpp
 // FUNCTION: LEGOBATMAN 0x005bf600
 void GameObjectRotation(GameObject_s *object, i32 mode) {
-  Unk_GameObject54_24 *game;
+  GAMECHARACTERDATA_s *game;
   u16 x;
   u16 z;
   u16 target_x;
@@ -577,7 +577,7 @@ void GameObjectRotation(GameObject_s *object, i32 mode) {
   i32 reflection;
   nuvec_s direction;
 
-  if (object->p54->p24->four_point_suspension) {
+  if (object->p54->game_character->four_point_suspension) {
     nuvec_s normal;
     nuvec_s corner[3];
     nuvec_s first_edge;
@@ -596,8 +596,10 @@ void GameObjectRotation(GameObject_s *object, i32 mode) {
     f32 width;
     i32 index;
     Unk631040((Unk631040Obj *)object, (f32 *)offsets, NULL);
-    size = NuFabs(object->p54->p24->min_z - object->p54->p24->max_z);
-    width = NuFabs(object->p54->p24->min_x - object->p54->p24->max_x);
+    size = NuFabs(object->p54->game_character->wheel_front_z -
+                  object->p54->game_character->wheel_back_z);
+    width = NuFabs(object->p54->game_character->wheel_front_x -
+                   object->p54->game_character->wheel_back_x);
     if (width > size)
       size = width;
     size *= 0.5;
@@ -668,8 +670,8 @@ void GameObjectRotation(GameObject_s *object, i32 mode) {
   else
     vehicle = 0;
 
-  if (g_unk00aca588 != 0 && (object->p54->p24->flags14c & 0x2000) != 0 &&
-      !vehicle) {
+  if (g_unk00aca588 != 0 &&
+      (object->p54->game_character->flags14c & 0x2000) != 0 && !vehicle) {
     if (object->surface >= 0 && object->surface < 0x20 &&
         (((u32(*)[7])ClimbTypes)[object->surface][0] & 0x200) != 0)
       surface_slide = 1;
@@ -685,7 +687,7 @@ void GameObjectRotation(GameObject_s *object, i32 mode) {
   }
 
   if ((object->b1fc & 4) == 0) {
-    if (object->p54->p24->four_point_suspension && !vehicle) {
+    if (object->p54->game_character->four_point_suspension && !vehicle) {
       FindAnglesZX(&object->suspension_normal, &object->surface_pitch,
                    &object->surface_roll);
     } else if (object->surface_normal.x != 0.0f ||
@@ -703,7 +705,7 @@ void GameObjectRotation(GameObject_s *object, i32 mode) {
   temp_zrot = object->surface_roll;
   x = temp_xrot;
   z = temp_zrot;
-  game = object->p54->p24;
+  game = object->p54->game_character;
   flags = game->flags13c;
   sliding = (flags & 0x200) != 0 && g_unk009604f8 != -1 &&
             object->character_context == g_unk009604f8;
@@ -731,7 +733,7 @@ void GameObjectRotation(GameObject_s *object, i32 mode) {
        ((flags & 0x200000) != 0 && !vehicle) || surface_slide || sliding)) {
     f32 hover = (object->p54->model_flags & 0x2000) != 0
                     ? FUN_004b8940((GameObject_s *)object, NULL)
-                    : game->fbc;
+                    : game->hover_height;
     if (hover > 0.0f) {
       if (object->f21c != 2000000.0f) {
         f32 limit = 2.5 * hover;
@@ -750,17 +752,18 @@ void GameObjectRotation(GameObject_s *object, i32 mode) {
       }
       alignment = 2;
     } else if (object->ground_flags != 0 ||
-               (object->p54->p24->four_point_suspension && !vehicle) ||
+               (object->p54->game_character->four_point_suspension &&
+                !vehicle) ||
                surface_slide || sliding) {
       alignment = 1;
-      if (object->p54->p24->four_point_suspension &&
+      if (object->p54->game_character->four_point_suspension &&
           GameObjectNearFloor((GameObject_s *)object, 3.0f, NULL))
         alignment = 2;
     } else if ((object->p54->model_flags & 0x100) != 0 &&
                (g_unk00960574 == 0 ||
                 object->character_context != g_unk00960574) &&
-               object->p54->p24->fbc == 0.0f &&
-               (object->p54->p24->flags13c & 0x100) != 0 &&
+               object->p54->game_character->hover_height == 0.0f &&
+               (object->p54->game_character->flags13c & 0x100) != 0 &&
                object->f21c != 2000000.0f) {
       f32 vertical_gap = object->collision_min.y - object->f21c;
       if (vertical_gap < object->height)
@@ -769,7 +772,7 @@ void GameObjectRotation(GameObject_s *object, i32 mode) {
   }
 
   reflection = (object->p54->model_flags & 0x2000) != 0 &&
-               object->p54->p24->fbc > 0.0f &&
+               object->p54->game_character->hover_height > 0.0f &&
                (object->ground_layer == 7 || object->ground_layer == 0x10) &&
                object->b24c == -1;
 
@@ -972,7 +975,7 @@ void UpdateLastSafePosition(GameObject_s *object) {
         unsafe = 0;
     }
     if (unsafe && VehicleArea != 0 && BonusArea != 0 &&
-        terrain_object->p54->p24->fbc > 0.0f)
+        terrain_object->p54->game_character->hover_height > 0.0f)
       unsafe = 0;
     do {
       if (object->flags1414 & 0x20)
@@ -986,7 +989,8 @@ void UpdateLastSafePosition(GameObject_s *object) {
             context != g_unk009604c4 && context != g_unk00960574)) &&
           VehicleArea == 0) {
         u32 flags = object->p54->model_flags;
-        if (((flags & 0x2000) == 0 || !(object->p54->p24->fbc > 0.0f)) &&
+        if (((flags & 0x2000) == 0 ||
+             !(object->p54->game_character->hover_height > 0.0f)) &&
             ((flags & 0x8000) == 0 || object->jump_variant_state != 1))
           break;
       }
@@ -1149,8 +1153,8 @@ GameObject_s *TargetGameObject(GameObject_s *object, nuvec_s *position,
     if (any_side == 0 && (object->b1fc & 0x80) &&
         !(target->flags1414 & 0x2000000) &&
         !(((Unk_WorldApiObjSys *)WORLD->api_object_sys)
-              ->line_of_sight[object->b259] &
-          ((unsigned __int64)1 << target->b259)))
+              ->line_of_sight[object->object_id] &
+          ((unsigned __int64)1 << target->object_id)))
       continue;
     if (SpecialMove_VictimIgnoreAttacks(target))
       continue;
@@ -1206,16 +1210,6 @@ void SetFlicker(GameObject_s *object, float duration) {
   object->flags1310 &= ~0x380000;
 }
 
-struct CHARACTERDATA_s {
-  i32 name_id; // 0x00
-  u8 pad4[0xc - 4];
-  char *file; // 0x0c
-  u8 pad10[0x48 - 0x10];
-};
-
-struct CHARACTERDATA;
-// GLOBAL: LEGOBATMAN 0x00acb81c
-extern CHARACTERDATA *CDataList;
 // GLOBAL: LEGOBATMAN 0x00a957f8
 extern char **TTab;
 // GLOBAL: LEGOBATMAN 0x0095eb6c
@@ -1271,22 +1265,19 @@ char *GameObj_GetName(i32 model, GameObject_s *object, char *buffer,
     }
   }
   if (use_file_name && buffer != NULL) {
-    if (((CHARACTERDATA_s *)CDataList)[model].name_id < 0 ||
-        ((CHARACTERDATA_s *)CDataList)[model].name_id >=
-            Text_GetMaxOverallStrings() ||
-        TTab[((CHARACTERDATA_s *)CDataList)[model].name_id] == NULL ||
-        (g_unk00a9581c != NULL &&
-         ((CHARACTERDATA_s *)CDataList)[model].name_id == *g_unk00a9581c)) {
-      NuStrCpy(buffer, ((CHARACTERDATA_s *)CDataList)[model].file);
+    if (CDataList[model].name_id < 0 ||
+        CDataList[model].name_id >= Text_GetMaxOverallStrings() ||
+        TTab[CDataList[model].name_id] == NULL ||
+        (g_unk00a9581c != NULL && CDataList[model].name_id == *g_unk00a9581c)) {
+      NuStrCpy(buffer, CDataList[model].file);
       return buffer;
     }
   }
-  if (((CHARACTERDATA_s *)CDataList)[model].name_id < 0 ||
-      ((CHARACTERDATA_s *)CDataList)[model].name_id >=
-          Text_GetMaxOverallStrings() ||
-      TTab[((CHARACTERDATA_s *)CDataList)[model].name_id] == NULL)
+  if (CDataList[model].name_id < 0 ||
+      CDataList[model].name_id >= Text_GetMaxOverallStrings() ||
+      TTab[CDataList[model].name_id] == NULL)
     return txt_UNKNOWN;
-  i32 name_id = ((CHARACTERDATA_s *)CDataList)[model].name_id;
+  i32 name_id = CDataList[model].name_id;
   if (object != NULL && buffer != NULL && object->p1144 != NULL &&
       object->p1144->flags14 != 0 && object->p1144->p10 != NULL &&
       *object->p1144->p10 > 0 && TTab[*object->p1144->p10] != NULL) {

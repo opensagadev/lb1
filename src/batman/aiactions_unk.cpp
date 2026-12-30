@@ -21,10 +21,12 @@
 #include "../gameapi/gizmoblowuptype_unk.h"
 #include "../gameapi/gizmopickup_unk.h"
 #include "../gameapi/gizobstacle_unk.h"
+#include "../gameapi/gizturret_unk.h"
 #include "../gameapi/grapple_unk.h"
 #include "../gameapi/playeritem_unk.h"
 #include "../gameapi/splinepos_unk.h"
 #include "../gameapi/supercarry00ad1080_unk.h"
+#include "../gameapi/supercounter_unk.h"
 #include "../gameapi/techno_unk.h"
 #include "../gameapi/timer_unk.h"
 #include "../gameapi/unk_006410f0.h"
@@ -56,7 +58,7 @@ extern struct apicharactermodellist_s *CurrentStoryCList;
 
 extern "C++" i32 Unk_0065c4c0(char *obj);
 
-struct AiAlertObj;
+struct GameObject_s;
 
 // The name the helpers below are recorded with; elsewhere it is WORLD.
 // GLOBAL: LEGOBATMAN 0x00960894
@@ -66,7 +68,7 @@ extern GameObject_s *player;
 extern GameObject_s *player2;
 extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x009c5ff0
-extern i32 (*g_unk009c5ff0)(AiAlertObj *object);
+extern i32 (*g_unk009c5ff0)(GameObject_s *object);
 extern GameObject_s *Player[8];
 i32 NuAngSub(i32 a, i32 b);
 i32 NuAngAdd(i32 a, i32 b);
@@ -74,9 +76,6 @@ i32 NuAngAdd(i32 a, i32 b);
 extern f32 ai_moveradius;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
-struct APICHARSYS_s;
-// GLOBAL: LEGOBATMAN 0x00a94740
-extern APICHARSYS_s *apicharsys;
 extern GameObject_s *Player[8];
 
 i32 NuAngSub(i32 a, i32 b);
@@ -490,7 +489,8 @@ static f32 Condition_GotGun(AISYS_s *sys, AISCRIPTPROCESS_s *process,
            packet->owner->obj->ub48 == 0))
         return 1.0f;
     } else if ((packet->owner->obj->flags140c & 0x40) != 0 &&
-               (packet->owner->obj->p54->p24->flags14c & 0x10000000) == 0) {
+               (packet->owner->obj->p54->game_character->flags14c &
+                0x10000000) == 0) {
       return 1.0f;
     }
   }
@@ -729,13 +729,6 @@ static void *Condition_TurretAliveInit(AISYS_s *sys, char *name,
   return NULL;
 }
 
-struct GIZTURRET_s {
-  u8 pad0[0xe8];
-  GameObject_s *controller; // 0xe8
-  u8 padec[0x13a - 0xec];
-  u16 flags; // 0x13a, bits 4-5: dead
-};
-
 // from saga-pc legogame/gameaiscript.cpp
 // FUNCTION: LEGOBATMAN 0x0044d7e0
 static f32 Condition_TurretAlive(AISYS_s *sys, AISCRIPTPROCESS_s *process,
@@ -752,16 +745,6 @@ static f32 Condition_TurretAlive(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   return 0.0f;
 }
 
-struct CDATA48_s {
-  u8 pad0[0xc];
-  char *file; // 0x0c
-  u8 pad10[0x48 - 0x10];
-};
-
-struct CHARACTERDATA;
-// GLOBAL: LEGOBATMAN 0x00acb81c
-extern CHARACTERDATA *CDataList;
-
 // FUNCTION: LEGOBATMAN 0x0044d800
 static f32 Condition_IAmAPartyCharacter(AISYS_s *sys,
                                         AISCRIPTPROCESS_s *process,
@@ -777,7 +760,7 @@ static void *Condition_IAmAInit(AISYS_s *system, char *name,
                                 AISCRIPT_s *script) {
   if (name != NULL && system != NULL) {
     for (i32 index = 0; index < CHARCOUNT; ++index) {
-      if (NuStrICmp(((CDATA48_s *)CDataList)[index].file, name) == 0)
+      if (NuStrICmp(CDataList[index].file, name) == 0)
         return (void *)index;
     }
   }
@@ -799,7 +782,7 @@ static void *Condition_OpponentIsAInit(AISYS_s *system, char *name,
                                        AISCRIPT_s *script) {
   if (name != NULL && system != NULL) {
     for (i32 index = 0; index < CHARCOUNT; ++index) {
-      if (NuStrICmp(((CDATA48_s *)CDataList)[index].file, name) == 0)
+      if (NuStrICmp(CDataList[index].file, name) == 0)
         return (void *)index;
     }
   }
@@ -2458,7 +2441,7 @@ struct GAMESAVE_s {
 extern GAMESAVE_s *Game_;
 
 i32 CharIDFromName(char *name);
-struct APICHARACTERMODEL *APICharacterLoaded(i32 character_id);
+struct CHARACTERMODEL_s *APICharacterLoaded(i32 character_id);
 
 AREADATA *Area_FindByName(char *name, i32 *indexDest);
 
@@ -3106,7 +3089,7 @@ static f32 Condition_HelpWithTriggers(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   if (WORLD->ai_trigger_set_sys == NULL)
     return 0.0f;
   if (packet != NULL && packet->owner != NULL) {
-    u8 index = OWNER(packet)->b259;
+    u8 index = OWNER(packet)->object_id;
     if (WORLD->ai_trigger_set_sys->assigned_trigger[index] != -1 &&
         WORLD->ai_trigger_set_sys
                 ->sets[WORLD->ai_trigger_set_sys->assigned_set[index]]
@@ -3506,7 +3489,7 @@ static void *Condition_CharacterTypeExistsInit(AISYS_s *system, char *name,
                                                AISCRIPT_s *script) {
   if (name != NULL && system != NULL) {
     for (i32 index = 0; index < CHARCOUNT; ++index) {
-      if (NuStrICmp(((CDATA48_s *)CDataList)[index].file, name) == 0)
+      if (NuStrICmp(CDataList[index].file, name) == 0)
         return (void *)index;
     }
   }
@@ -3617,15 +3600,15 @@ static f32 Condition_GotOpponentLOS(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     if (object->character_context == 0x1b) {
       opponent = object->force_target;
       if (opponent != NULL &&
-          (WORLD->api_object_sys->line_of_sight[OWNER(packet)->b259] &
-           ((unsigned __int64)1 << opponent->b259)) != 0) {
+          (WORLD->api_object_sys->line_of_sight[OWNER(packet)->object_id] &
+           ((unsigned __int64)1 << opponent->object_id)) != 0) {
         return 1.0f;
       }
     } else {
       opponent = (GameObject_s *)packet->opponent;
       if (opponent != NULL &&
-          (WORLD->api_object_sys->line_of_sight[OWNER(packet)->b259] &
-           ((unsigned __int64)1 << opponent->b259)) != 0) {
+          (WORLD->api_object_sys->line_of_sight[OWNER(packet)->object_id] &
+           ((unsigned __int64)1 << opponent->object_id)) != 0) {
         return 1.0f;
       }
     }
@@ -3639,7 +3622,7 @@ static f32 Condition_EmptyTakeOver(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   i32 character = -1;
   if (name != NULL && sys != NULL) {
     for (i32 index = 0; index < CHARCOUNT && character == -1; ++index) {
-      if (NuStrICmp(((CDATA48_s *)CDataList)[index].file, name) == 0)
+      if (NuStrICmp(CDataList[index].file, name) == 0)
         character = index;
     }
     for (i32 i = 0; i < HIGHGAMEOBJECT; ++i) {
@@ -4059,9 +4042,9 @@ static f32 Condition_CharacterLoaded(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 static f32 Condition_GoopVehicle(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                                  AIPACKET_s *packet, char *str,
                                  void *argument) {
-  if (player != NULL && (player->p54->p24->flags13c & 0x4000000))
+  if (player != NULL && (player->p54->game_character->flags13c & 0x4000000))
     return 1.0f;
-  if (player2 != NULL && (player2->p54->p24->flags13c & 0x4000000))
+  if (player2 != NULL && (player2->p54->game_character->flags13c & 0x4000000))
     return 1.0f;
   return 0.0f;
 }
@@ -4362,15 +4345,16 @@ static f32 Condition_HasAbility(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     GameObject_s *obj = packet->owner->obj;
     if (obj != NULL) {
       if (!NuStrICmp(str, "Hazard") &&
-          (obj->p54->p24->flags13c & 0x4000000) != 0)
+          (obj->p54->game_character->flags13c & 0x4000000) != 0)
         return 1.0f;
       if (!NuStrICmp(str, "Security") &&
-          (obj->p54->p24->flags13c & 0x2000000) != 0)
+          (obj->p54->game_character->flags13c & 0x2000000) != 0)
         return 1.0f;
       if (!NuStrICmp(str, "HighJump") &&
-          (obj->p54->p24->flags13c & 0x400000) != 0)
+          (obj->p54->game_character->flags13c & 0x400000) != 0)
         return 1.0f;
-      if (!NuStrICmp(str, "Glide") && (obj->p54->p24->flags144 & 0x40000) != 0)
+      if (!NuStrICmp(str, "Glide") &&
+          (obj->p54->game_character->flags144 & 0x40000) != 0)
         return 1.0f;
     }
   }
@@ -4527,7 +4511,7 @@ static i32 Action_SetTakeOverTarget(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     if (type_name == NULL && target == NULL)
       return 1;
     for (i32 index = 0; index < CHARCOUNT && type == -1; index++) {
-      if (NuStrICmp(((CDATA48_s *)CDataList)[index].file, type_name) == 0)
+      if (NuStrICmp(CDataList[index].file, type_name) == 0)
         type = index;
     }
     for (i32 index = 0; index < HIGHGAMEOBJECT; index++) {
@@ -4558,9 +4542,9 @@ static i32 Action_SetTakeOverTarget(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     }
     if (object == NULL)
       return 1;
-    if (check_takeover &&
-        (target->p1158 != NULL || !(target->p54->p24->flags13c & 0x40) ||
-         (object->p54->model_flags & 0x10)))
+    if (check_takeover && (target->p1158 != NULL ||
+                           !(target->p54->game_character->flags13c & 0x40) ||
+                           (object->p54->model_flags & 0x10)))
       return 1;
     GameObject_s *previous = object->takeover_target;
     if (previous != NULL && previous->takeover_target != NULL &&
@@ -4639,7 +4623,7 @@ static i32 Action_ThrowItem(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         item = (ThrowItemNode *)PlayerItems_CurrentItem((Unk5f1330Obj *)object);
       if (target == NULL && !no_target) {
         for (i32 i = 0; i < CHARCOUNT; i++) {
-          if (NuStrICmp(((CDATA48_s *)CDataList)[i].file, type_name) == 0) {
+          if (NuStrICmp(CDataList[i].file, type_name) == 0) {
             type = i;
             break;
           }
@@ -4670,7 +4654,7 @@ static i32 Action_ThrowItem(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         object->force_target = target;
         ThrowItemType *item_type = ((ThrowItemNode *)object->techno)->type;
         if (item_type != NULL && item_type->animation != -1 &&
-            ((void **)object->p50->p0c)[item_type->animation] != NULL)
+            object->p50->animations[item_type->animation] != NULL)
           object->context_animation = item_type->animation;
         else
           object->context_animation = 0x10d;
@@ -4988,11 +4972,6 @@ struct Unk_GameObject4 {
   u8 route;       // 0x13c, 0xff = none
 };
 
-struct APICHARSYS_s {
-  u8 pad0[0x1c];
-  i16 *playermodelids;      // 0x1c
-  APICHARDATA_s *char_data; // 0x20
-};
 // GLOBAL: LEGOBATMAN 0x00ab0818
 extern u32 LEGO_AIPATHCNX_FORGOODIES;
 // GLOBAL: LEGOBATMAN 0x00ab081c
@@ -5534,7 +5513,7 @@ static i32 Action_SetAIOverrideControl(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         if (obj->b257) {
           obj->b257 = 0;
           obj->current_hp = obj->hitpoints;
-          obj->shield_hitpoints = obj->p54->p24->shield_hitpoints;
+          obj->shield_hitpoints = obj->p54->game_character->shield_hit_points;
           obj->shield_state = 4;
         }
         if (obj->p1158 != NULL) {
@@ -5544,7 +5523,7 @@ static i32 Action_SetAIOverrideControl(AISYS_s *sys, AISCRIPTPROCESS_s *process,
             obj->p1158->b257 = 0;
             obj->p1158->current_hp = obj->p1158->hitpoints;
             obj->p1158->shield_hitpoints =
-                obj->p1158->p54->p24->shield_hitpoints;
+                obj->p1158->p54->game_character->shield_hit_points;
             obj->p1158->shield_state = 4;
           }
         }
@@ -6696,7 +6675,7 @@ static i32 Action_EngageOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
       }
     } else if (packet->movement_instruction_parameter != 0.0f &&
                (((opponent->flags1fc & 0x80) != 0 && object->b254 == 0) ||
-                (((unsigned __int64)1 << opponent->b259) &
+                (((unsigned __int64)1 << opponent->object_id) &
                  WORLD->api_object_sys
                      ->line_of_sight[packet->owner->object_id]) == 0)) {
       goal_range = 0.1f;
@@ -6705,7 +6684,7 @@ static i32 Action_EngageOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
     }
 
     if (goal_range == 0.0f) {
-      if ((object->p54->p24->flags13c & 0x100) == 0) {
+      if ((object->p54->game_character->flags13c & 0x100) == 0) {
         packet->movement_look_target = &opponent->position;
       }
     } else {
@@ -6717,7 +6696,7 @@ static i32 Action_EngageOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
         processor->action_data_1 &= (u8)(~0x10);
       }
       if ((object->flags1410 & 0x100000) != 0 &&
-          (object->p54->p24->flags13c & 0x100) != 0) {
+          (object->p54->game_character->flags13c & 0x100) != 0) {
         if ((processor->action_data_1 & 0x10) != 0) {
           if (distance_squared > (goal_range + aitol) * (goal_range + aitol)) {
             processor->action_data_1 &= (u8)(~0x10);
@@ -6744,7 +6723,7 @@ static i32 Action_EngageOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
               1, 0.01f);
           packet->goal_speed_mode = 0;
         }
-      } else if ((object->p54->p24->flags13c & 0x100) != 0 &&
+      } else if ((object->p54->game_character->flags13c & 0x100) != 0 &&
                  distance_squared <
                      (goal_range - aitol) * (goal_range - aitol)) {
         AIMoveInstruction(
@@ -6753,7 +6732,7 @@ static i32 Action_EngageOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
             (AIPATHINFO *)&((AIPACKET_s *)opponent->process290)->path_info.path,
             2, goal_range);
         packet->goal_speed_mode = 1;
-        if ((object->p54->p24->flags13c & 0x100) != 0) {
+        if ((object->p54->game_character->flags13c & 0x100) != 0) {
           object->flags1410 |= 0x80000;
         }
       } else if ((processor->action_data_1 & 0x20) != 0 &&
@@ -6802,7 +6781,7 @@ static i32 Action_EngageOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
             (AIPATHINFO *)&((AIPACKET_s *)opponent->process290)->path_info.path,
             3, goal_range);
         packet->goal_speed_mode = 0;
-      } else if ((object->p54->p24->flags13c & 0x100) == 0) {
+      } else if ((object->p54->game_character->flags13c & 0x100) == 0) {
         packet->movement_look_target = &opponent->position;
       }
     }
@@ -6813,12 +6792,12 @@ static i32 Action_EngageOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
     } else {
       processor->action_timer -= param_6;
     }
-    if ((((unsigned __int64)1 << opponent->b259) &
-         WORLD->api_object_sys->line_of_sight[object->b259]) == 0 &&
+    if ((((unsigned __int64)1 << opponent->object_id) &
+         WORLD->api_object_sys->line_of_sight[object->object_id]) == 0 &&
         (processor->action_data_1 & 0x80) == 0) {
       return 0;
     }
-    character_flags_2 = object->p54->p24->flags13c & 0x100;
+    character_flags_2 = object->p54->game_character->flags13c & 0x100;
     if (character_flags_2 != 0 && (object->flags1410 & 0x100000) != 0) {
       return 0;
     }
@@ -6845,7 +6824,7 @@ static i32 Action_EngageOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
                 object->p112c->buttons_pressed |= g_unk0095f730;
               else
                 object->p112c->buttons_pressed |= g_unk0095f72c;
-            } else if (object->p54->p24->flags144 & 2) {
+            } else if (object->p54->game_character->flags144 & 2) {
               object->p112c->buttons_pressed |= g_unk0095f730;
             } else {
               object->p112c->buttons_pressed |= g_unk0095f72c;
@@ -6933,8 +6912,8 @@ static i32 Action_ShootAtOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
       outside_arc = 0;
     }
   }
-  if ((((unsigned __int64)1 << opponent->b259) &
-       WORLD->api_object_sys->line_of_sight[object->b259]) == 0 &&
+  if ((((unsigned __int64)1 << opponent->object_id) &
+       WORLD->api_object_sys->line_of_sight[object->object_id]) == 0 &&
       !(processor->action_data_1 & 0x80)) {
     return 0;
   }
@@ -7143,7 +7122,7 @@ static i32 Action_FollowDirection(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     APIOBJECT_s *opp = packet->opponent;
     if (opp != NULL && opp->ai != NULL && opp->obj != NULL) {
       f32 dist = NuVecDistSqr(&packet->owner->position, &opp->position, &diff);
-      if ((WORLD->api_object_sys->line_of_sight[obj->b259] &
+      if ((WORLD->api_object_sys->line_of_sight[obj->object_id] &
            ((unsigned __int64)1 << packet->opponent->object_id)) != 0 &&
           obj->b254 != 0 &&
           dist < process->follow_direction_fire_range *
@@ -8090,11 +8069,11 @@ static i32 Action_SetCurrentSpeed(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   }
   if (obj != 0) {
     if (mode == 2) {
-      speed = obj->p54->p24->tiptoe_speed;
+      speed = obj->p54->game_character->tiptoe_speed;
     } else if (mode == 1) {
-      speed = obj->p54->p24->walk_speed;
+      speed = obj->p54->game_character->walk_speed;
     } else if (mode == 0) {
-      speed = obj->p54->p24->run_speed;
+      speed = obj->p54->game_character->run_speed;
       obj->f1254 = 1.0f;
     }
     obj->velocity.x = 0.0f;
@@ -8125,9 +8104,9 @@ static i32 Action_SetRunSpeed(AISYS_s *sys, AISCRIPTPROCESS_s *process,
           multiplier = AIParamToFloat(process, value + 9);
           multiply = 1;
         } else if (NuStrICmp(args[i], "max=default") == 0)
-          maximum = obj->p54->p24->run_speed;
+          maximum = obj->p54->game_character->run_speed;
         else if (NuStrICmp(args[i], "default") == 0)
-          speed = obj->p54->p24->run_speed;
+          speed = obj->p54->game_character->run_speed;
         else if (NuStrICmp(args[i], "clear") == 0) {
         } else if ((value = NuStrIStr(args[i], "max=")) != NULL)
           maximum = AIParamToFloat(process, value + 4);
@@ -8136,7 +8115,7 @@ static i32 Action_SetRunSpeed(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         else if ((value = NuStrIStr(args[i], "seek=")) != NULL)
           process->action_data_4 = AIParamToFloat(process, value + 5);
         else if (NuStrIStr(args[i], "player_run_speed") != NULL)
-          speed = player->p54->p24->run_speed;
+          speed = player->p54->game_character->run_speed;
         else
           speed = AIParamToFloat(process, args[i]);
       }
@@ -8145,7 +8124,7 @@ static i32 Action_SetRunSpeed(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     if (process->action_data_4 == 0.0f) {
       if (multiply) {
         if (obj->run_speed_override == 1000000000.0f)
-          obj->run_speed_override = obj->p54->p24->run_speed;
+          obj->run_speed_override = obj->p54->game_character->run_speed;
         obj->run_speed_override = multiplier * obj->run_speed_override;
         if (obj->run_speed_override < 0.0f) {
           if (obj->run_speed_override < -maximum)
@@ -8164,7 +8143,7 @@ static i32 Action_SetRunSpeed(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     }
     if (multiply) {
       if (obj->run_speed_override == 1000000000.0f)
-        process->action_data_5 = obj->p54->p24->run_speed;
+        process->action_data_5 = obj->p54->game_character->run_speed;
       process->action_data_5 *= multiplier;
       if (process->action_data_5 < 0.0f) {
         if (process->action_data_5 < -maximum)
@@ -8291,7 +8270,7 @@ static i32 Action_SetHitPoints(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     } else if (min != -1 && max != -1 && max >= min) {
       hp = qrand() / (0xffff / (max - min + 1) + 1) + min;
     } else if (hp == -1 && max_hp == -1) {
-      hp = obj->p54->p24->b226;
+      hp = obj->p54->game_character->hit_points;
     }
     if (max_hp >= 0)
       obj->hitpoints = max_hp;
@@ -8326,7 +8305,7 @@ static i32 Action_SetShieldHitPoints(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     }
     if (obj != 0) {
       if (hitpoints == -1)
-        hitpoints = obj->p54->p24->shield_hitpoints;
+        hitpoints = obj->p54->game_character->shield_hit_points;
       obj->shield_hitpoints = hitpoints;
     }
   }
@@ -11158,8 +11137,8 @@ static i32 Action_TriggerBlowUp(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 
 void SlowWeaponIn(GameObject_s *object);
 
-struct MoveObj;
-void FindForcePushTarget(MoveObj *object, i32 activate, i32 target_filter);
+struct GameObject_s;
+void FindForcePushTarget(GameObject_s *object, i32 activate, i32 target_filter);
 
 struct ForcePushFlags {
   u32 pad0 : 10;
@@ -11226,17 +11205,17 @@ static i32 Action_ForcePush(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     if (obj->character_context == 0x1b && process->action_data_1 == 0 &&
         obj->force_target != NULL && process->action_data_3 == NULL) {
       obj->p112c->runtime_flags |= 0x10;
-      obj->i11bc = (i32)obj->force_target;
+      obj->force_action_target = (GameObject_s *)obj->force_target;
       ((ForcePushFlags *)&obj->flags130c)->highlight_only =
           process->action_data_1;
       obj->character_context = -1;
       obj->flags130c &= ~0x100000;
-      FindForcePushTarget((MoveObj *)obj, 0, 0);
+      FindForcePushTarget((GameObject_s *)obj, 0, 0);
     }
   }
   obj->p112c->runtime_flags |= 0x10;
   obj->p112c->buttons_pressed |= g_unk0095f730;
-  obj->i11bc = (i32)process->action_data_3;
+  obj->force_action_target = (GameObject_s *)process->action_data_3;
   ((ForcePushFlags *)&obj->flags130c)->highlight_only = process->action_data_1;
   if (process->action_object != NULL) {
     if (process->action_object != obj->force_target)
@@ -11275,7 +11254,7 @@ static i32 Action_ZapOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       }
     }
   }
-  if (*(i32 *)((u8 *)obj->p50->p0c + 0x45c) == 0) {
+  if (*(i32 *)((u8 *)obj->p50->animations + 0x45c) == 0) {
     if (FreePlay != 0) {
       process->action_timer -= time;
       if (process->action_timer < 0.0f) {
@@ -11300,12 +11279,12 @@ static i32 Action_ZapOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       target->character_context = 0x71;
       target->force_target = obj;
       target->context_animation =
-          *(i32 *)((u8 *)target->p50->p0c + 0x45c) != 0 ? 0x117 : 5;
+          *(i32 *)((u8 *)target->p50->animations + 0x45c) != 0 ? 0x117 : 5;
       target->context_variant_flags &= ~1;
       if ((obj->flags130c & 0x80000) != 0 && obj->weapon_scale_state == 0 &&
           obj->character_context != 6 && obj->character_context != 7) {
         if (obj->ground_flags != 0 && obj->p112c->input_magnitude == 0.0f &&
-            ((void **)obj->p50->p0c)[*(i16 *)((u8 *)obj + 0x1634)] != NULL &&
+            obj->p50->animations[*(i16 *)((u8 *)obj + 0x1634)] != NULL &&
             (obj->character_context == -1 ||
              (CInfo[obj->character_context].flags & 4) != 0))
           SlowWeaponIn(obj);
@@ -12657,16 +12636,16 @@ i32 Action_HelpWithTriggers(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   if (WORLD->ai_trigger_set_sys != NULL && packet != NULL &&
       packet->owner != NULL && packet->owner->obj != NULL) {
     if (WORLD->ai_trigger_set_sys
-            ->assigned_trigger[((GameObject_s *)packet->owner)->b259] == -1)
+            ->assigned_trigger[((GameObject_s *)packet->owner)->object_id] ==
+        -1)
       return 0;
     object = packet->owner->obj;
-    set =
-        &WORLD->ai_trigger_set_sys
-             ->sets[WORLD->ai_trigger_set_sys
-                        ->assigned_set[((GameObject_s *)packet->owner)->b259]];
+    set = &WORLD->ai_trigger_set_sys
+               ->sets[WORLD->ai_trigger_set_sys->assigned_set
+                          [((GameObject_s *)packet->owner)->object_id]];
     trigger_index =
         WORLD->ai_trigger_set_sys
-            ->assigned_trigger[((GameObject_s *)packet->owner)->b259];
+            ->assigned_trigger[((GameObject_s *)packet->owner)->object_id];
     target = &set->targets[trigger_index];
     gizmo = set->triggers[trigger_index];
     spinner_origin = NULL;
@@ -12738,7 +12717,7 @@ i32 Action_HelpWithTriggers(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     if (gizmo == NULL)
       return 0;
     if (gizmo->type_id == lever_gizmotype_id) {
-      if (*(void **)((u8 *)object->p50->p0c + 0x174) != NULL) {
+      if (*(void **)((u8 *)object->p50->animations + 0x174) != NULL) {
         u8 *lever = (u8 *)gizmo->object;
         dist =
             NuVecXZDistSqr(&packet->terrain_origin, &target->position, &offset);
@@ -12803,7 +12782,7 @@ i32 Action_HelpWithTriggers(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       }
     } else if (gizmo->type_id == techno_gizmotype_id) {
       GizTechno_CanUseTechno(object, (TECHNO_s *)gizmo->object);
-      if (*(void **)((u8 *)object->p50->p0c + 0x174) != NULL) {
+      if (*(void **)((u8 *)object->p50->animations + 0x174) != NULL) {
         TECHNO_s *techno = (TECHNO_s *)set->triggers[trigger_index]->object;
         dist =
             NuVecXZDistSqr(&packet->terrain_origin, &target->position, &offset);
@@ -13472,7 +13451,7 @@ i32 Action_AssignLocatorInSet(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   if (flags) {
     if (packet && packet->owner) {
       obj = packet->owner->obj;
-      assignment = obj->b259;
+      assignment = obj->object_id;
     }
     for (i = 0; i < argc; i++) {
       if (NuStrICmp(args[i], "locator=mylocator") == 0) {
@@ -13484,7 +13463,7 @@ i32 Action_AssignLocatorInSet(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       } else if ((s = NuStrIStr(args[i], "character"))) {
         s = s + NuStrLen("character") + 1;
         obj = GetNamedGameObjectInl(sys, s);
-        assignment = obj->b259;
+        assignment = obj->object_id;
       } else if ((s = NuStrIStr(args[i], "set"))) {
         s = s + NuStrLen("set") + 1;
         locator_set = AIPathFindLocatorSet(sys, s);
@@ -13665,7 +13644,7 @@ i32 Action_GetLocatorFromSet(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       ((AIPACKET_s *)((APIOBJECT_s *)object)->ai)->process.locator =
           &((AssignLocatorAISys_s *)sys)
                ->locators[locator_set->locator_entries[0]];
-      locator_set->assigned[0] = target->b259;
+      locator_set->assigned[0] = target->object_id;
     }
     return 1;
   }
@@ -13720,12 +13699,12 @@ static i32 Action_ProbeDroid(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
   }
   object = packet->owner->obj;
   if (player->cable157c != NULL && player->cable157c->target != NULL &&
-      (player->cable157c->target->p54->p24->flags144 & 8)) {
+      (player->cable157c->target->p54->game_character->flags144 & 8)) {
     bomb = player->cable157c->target;
     towing_player = player;
   } else if (player2 != NULL && player2->cable157c != NULL &&
              player2->cable157c->target != NULL &&
-             (player2->cable157c->target->p54->p24->flags144 & 8)) {
+             (player2->cable157c->target->p54->game_character->flags144 & 8)) {
     bomb = player2->cable157c->target;
     towing_player = player2;
   } else {
@@ -13891,7 +13870,8 @@ static i32 Action_TakeOver(AISYS_s *sys, AISCRIPTPROCESS_s *process,
           (target->character_context == 0x17 ||
            target->character_context == 0x3e))
         return 0;
-      if (target->p1158 == NULL && (target->p54->p24->flags13c & 0x40) &&
+      if (target->p1158 == NULL &&
+          (target->p54->game_character->flags13c & 0x40) &&
           !(obj->p54->model_flags & 0x10)) {
         if (!(target->flags1fc & 0x1000))
           return 0;
@@ -14537,10 +14517,10 @@ static i32 Action_ThrowDetonator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   } else {
     obj->context_animation = 0x65;
   }
-  if (((void **)obj->p50->p0c)[obj->context_animation] == NULL)
+  if (obj->p50->animations[obj->context_animation] == NULL)
     obj->context_animation = 0x65;
   obj->context_variant_flags &= ~0x40;
-  if (((void **)obj->p50->p0c)[obj->context_animation] != NULL)
+  if (obj->p50->animations[obj->context_animation] != NULL)
     obj->context_timer =
         AnimDuration(obj->character_id, obj->context_animation, 0.0f, 0.0f, 1);
   else
@@ -15610,7 +15590,7 @@ static i32 Action_TagHint(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       {
         position = obj->upper_position;
         f32 amplitude = (f32)(obj->radius * (f64)0.05f);
-        u8 id = obj->b259 & 7;
+        u8 id = obj->object_id & 7;
         u16 phase_base = (u16)(id << 13);
         position.x =
             NuSinApprox((u16)(i32)(NuFmod(GameTimer.time_elapsed, 1.5f) / 1.5 *
@@ -16566,10 +16546,7 @@ static i32 Action_SetFlickerTime(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 }
 
 struct GAMESAVE_s;
-struct SUPERCOUNTER;
 struct SUPERCOUNTERSAVE;
-// GLOBAL: LEGOBATMAN 0x00ab096c
-extern SUPERCOUNTER *g_unk00ab096c;
 // GLOBAL: LEGOBATMAN 0x009652d4
 extern i32 g_unk009652d4; // GizmoPickupSys type index
 // GLOBAL: LEGOBATMAN 0x0095fd20
@@ -17746,9 +17723,9 @@ static i32 Action_CreateCreatures(AISYS_s *sys, AISCRIPTPROCESS_s *process,
           GameObject_s *object;
           PLAYERITEMTYPE_s *item;
           if (member == 0 && members > 1) {
-            group =
-                FUN_006a7200((char *)sys, across, xspacing, zspacing,
-                             apicharsys->char_data[model].character->run_speed);
+            group = FUN_006a7200(
+                (char *)sys, across, xspacing, zspacing,
+                apicharsys->char_data[model].game_character->run_speed);
           }
           item = NULL;
           if (item_count != 0) {
@@ -17782,7 +17759,7 @@ static i32 Action_CreateCreatures(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                 if (locator_set->locator_entries[i] ==
                     object_process->locator -
                         ((AssignLocatorAISys_s *)sys)->locators) {
-                  locator_set->assigned[i] = object->b259;
+                  locator_set->assigned[i] = object->object_id;
                   break;
                 }
               }
@@ -17837,7 +17814,7 @@ static i32 Action_CreateCreatures(AISYS_s *sys, AISCRIPTPROCESS_s *process,
             } else if (zipdown != 0) {
               if (!(fall_chance > 0.0f && NuRandFloat() < fall_chance)) {
                 object->character_context = 0x35;
-                void **animations = (void **)object->p50->p0c;
+                void **animations = object->p50->animations;
                 if (animations[0xbd] != NULL) {
                   object->context_animation = 0xbd;
                 } else if (animations[0x2a] != NULL) {
@@ -17857,7 +17834,7 @@ static i32 Action_CreateCreatures(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                 object->character_context = (char)g_unk0096048c;
                 object->techno = (TECHNO_s *)ledge;
                 if (g_unk009618f4 != -1 &&
-                    ((void **)object->p50->p0c)[g_unk009618f4] != NULL) {
+                    object->p50->animations[g_unk009618f4] != NULL) {
                   object->context_animation = g_unk009618f4;
                   object->f988 =
                       AnimDuration(object->character_id,
@@ -17943,7 +17920,8 @@ static i32 Action_CycleCharacter(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   i32 ability = process->action_data_1;
   if (ability != -1) {
     if (process->action_data_5 == 0.0f ||
-        packet->owner->character->p24->run_speed >= process->action_data_5) {
+        packet->owner->character->game_character->run_speed >=
+            process->action_data_5) {
       if (obj->capabilities & ability)
         return 1;
     }
@@ -17955,7 +17933,8 @@ static i32 Action_CycleCharacter(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     return 0;
   }
   if (process->action_data_5 != 0.0f) {
-    if (packet->owner->character->p24->run_speed >= process->action_data_5)
+    if (packet->owner->character->game_character->run_speed >=
+        process->action_data_5)
       return 1;
     process->action_timer += time;
     if (process->action_timer > process->action_data_4) {
@@ -18044,15 +18023,15 @@ extern i32 party_cant_be_under_cover;
 // GLOBAL: LEGOBATMAN 0x009c5fec
 extern i32 ai_fighting;
 // GLOBAL: LEGOBATMAN 0x009c5ff0
-extern i32 (*g_unk009c5ff0)(AiAlertObj *object);
+extern i32 (*g_unk009c5ff0)(GameObject_s *object);
 // GLOBAL: LEGOBATMAN 0x009c5ff4
 extern i32 WALKSTEALTH;
 // GLOBAL: LEGOBATMAN 0x009c5ff8
-extern AiAlertObj *g_alertObjA;
+extern GameObject_s *g_alertObjA;
 // GLOBAL: LEGOBATMAN 0x009c5ffc
 extern f32 g_unk009c5ffc;
 // GLOBAL: LEGOBATMAN 0x009c6000
-extern AiAlertObj *g_alertObjB;
+extern GameObject_s *g_alertObjB;
 // GLOBAL: LEGOBATMAN 0x009c6004
 extern f32 g_alertTimerB;
 // GLOBAL: LEGOBATMAN 0x009c6008
@@ -18755,15 +18734,15 @@ i32 party_cant_be_under_cover = 0;
 // GLOBAL: LEGOBATMAN 0x009c5fec
 i32 ai_fighting = 0;
 // GLOBAL: LEGOBATMAN 0x009c5ff0
-i32 (*g_unk009c5ff0)(AiAlertObj *object) = 0;
+i32 (*g_unk009c5ff0)(GameObject_s *object) = 0;
 // GLOBAL: LEGOBATMAN 0x009c5ff4
 i32 WALKSTEALTH = 0;
 // GLOBAL: LEGOBATMAN 0x009c5ff8
-AiAlertObj *g_alertObjA = 0;
+GameObject_s *g_alertObjA = 0;
 // GLOBAL: LEGOBATMAN 0x009c5ffc
 f32 g_unk009c5ffc = 0.0f;
 // GLOBAL: LEGOBATMAN 0x009c6000
-AiAlertObj *g_alertObjB = 0;
+GameObject_s *g_alertObjB = 0;
 // GLOBAL: LEGOBATMAN 0x009c6004
 f32 g_alertTimerB = 0.0f;
 // GLOBAL: LEGOBATMAN 0x009c6008

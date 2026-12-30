@@ -455,7 +455,8 @@ void TightRopes_Draw(Unk64a130World *world, void *unused0, f32 unused1) {
             (g_unk00961a88 == -1 || o->context_animation != g_unk00961a88) &&
             (g_unk009618d0 == -1 || o->context_animation != g_unk009618d0) &&
             o->tightrope == rope) {
-          pos[n] = (o->p54->p24->flags13c & 0x80000) || o->tightrope->steep
+          pos[n] = (o->p54->game_character->flags13c & 0x80000) ||
+                           o->tightrope->steep
                        ? &o->lower_position
                        : &o->upper_position;
           dist[n] = NuVecDist(pos[n], &rope->position, NULL);
@@ -981,7 +982,7 @@ i32 FUN_0064b500(GameObject_s *object, nuvec_s *position) {
   if (FUN_0064b1f0((char *)object, WORLD, 0) != 0) {
     object->position.x = object->collision_position.x;
     object->position.z = object->collision_position.z;
-    if ((object->p54->p24->flags13c & 0x80000) != 0 ||
+    if ((object->p54->game_character->flags13c & 0x80000) != 0 ||
         ((TIGHTROPE *)object->techno)->steep) {
       object->position.y =
           object->launch_origin.y - object->bottom1524 * object->scale;
@@ -1009,7 +1010,7 @@ void FindAnglesZX(nuvec_s *normal, u16 *x_rotation, u16 *z_rotation);
 void Hint_SetComplete(i32 id);
 TIGHTROPE *FUN_00649c50(char *o, void *world, nuvec_s *pos);
 void FUN_005cf760(char *obj, i32 type, i32 sfx);
-i32 FUN_005cfe60(struct MoveObj *obj_, i32 action);
+i32 FUN_005cfe60(struct GameObject_s *obj_, i32 action);
 i32 FUN_005cfdc0(char *obj);
 void FUN_005cf890(char *obj, f32 y, i32 a);
 struct ANIMPACKET_s;
@@ -1104,7 +1105,7 @@ void FUN_0064b630(char *o, i32 jump) {
           TightRope_Release((GameObject_s *)o);
           *(u32 *)(o + 0x1310) |= 0x2000;
           if (!(g_unk009618d0 != -1 && *(i16 *)(o + 0x9d0) == g_unk009618d0) ||
-              FUN_005cfe60((struct MoveObj *)o, -1) == 0)
+              FUN_005cfe60((GameObject_s *)o, -1) == 0)
             FUN_005cfdc0(o);
           *(u32 *)(o + 0x1310) &= 0xffffdfff;
         }

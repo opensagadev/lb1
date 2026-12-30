@@ -6,6 +6,7 @@
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nurand.h"
 #include "anim_unk.h"
+#include "apichar_unk.h"
 #include "apiobject_load.h"
 #include "area_unk.h"
 #include "characterdata_unk.h"
@@ -17,7 +18,6 @@
 #include <stddef.h>
 #include <string.h>
 
-struct GAMECHARACTERDATA_s;
 typedef struct nugscn_s NUGSCN;
 typedef struct CHARSCENE_s {
   NUGSCN *scene;      // 0x00
@@ -51,56 +51,160 @@ struct CHARACTERMODEL_s;
 i32 MakeLayerList_Index(struct CHARACTERMODEL_s *model, i16 *layers, u32 mask);
 // GLOBAL: LEGOBATMAN 0x00963cd0
 GCDATA g_unk00963cd0 = {
-    (void *)MakeLayerList_Index,
+    MakeLayerList_Index,
+    0,
+    0,
     0,
     0,
     {0},
+    0.2f,
+    0.2f,
+    0.2f,
+    -0.2f,
+    {-1, -1, -1, -1},
     {0},
-    {0.2f, 0.2f, 0.2f, -0.2f},
+    {0},
+    {{{0}, {2.0f, 2.0f, 1.0f}, 0.82f, 0.0f, 0.0f, {0}, 0, 0, -1, {0}},
+     {{0}, {2.0f, 2.0f, 1.0f}, 0.82f, 0.0f, 0.0f, {0}, 0, 0, -1, {0}}},
+    {0},
+    0.1f,
+    0.0f,
+    1.0f,
+    2.0f,
+    3.0f,
+    0.75f,
+    -5.0f,
+    0.0f,
+    2.0f,
+    1.0f,
+    1.0f,
+    2.0f,
+    1.0f,
+    1.0f,
+    5.0f,
+    0.0f,
+    0.3375f,
+    1.0471976f,
+    0.34906587f,
+    10.0f,
+    -1.8325958f,
+    0.0f,
+    6.0f,
+    3.0f,
+    0.5f,
+    -0.5f,
+    1.0f,
+    1.0f,
+    1.0f,
+    1.0f,
+    1.0f,
+    0.0f,
+    99.0f,
+    1.0f,
+    0.5f,
+    0.0f,
+    0.0f,
+    0.0f,
+    1.0f,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    2.75f,
+    5.5f,
+    0,
+    0,
+    0,
+    {10.0f, 5.0f},
+    {4, 2},
+    {-1, -1, -1, -1, -1, -1},
     -1,
-    {0},
-    {2.0f, 2.0f, 1.0f, 0.82f},
-    {0},
-    0x00ff0000,
-    {0},
-    {2.0f, 2.0f, 1.0f, 0.82f},
-    {0},
-    0x00ff0000,
-    0,
-    {0.1f,    0.0f,       1.0f,        2.0f,  3.0f,        0.75f, -5.0f, 0.0f,
-     2.0f,    1.0f,       1.0f,        2.0f,  1.0f,        1.0f,  5.0f,  0.0f,
-     0.3375f, 1.0471976f, 0.34906587f, 10.0f, -1.8325958f, 0.0f,  6.0f,  3.0f,
-     0.5f,    -0.5f,      1.0f,        1.0f,  1.0f,        1.0f,  1.0f},
-    0,
-    {99.0f, 1.0f, 0.5f},
-    {0.0f, 0.0f, 0.0f, 1.0f},
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    {1, 1, 1, 1, 1},
-    {0.0f, 2.75f, 5.5f, 0.0f, 0.0f, 0.0f, 10.0f, 5.0f},
-    0x204,
-    {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1},
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    {-1, -1, -1, -1, -1},
+    -1,
     0x456,
+    255,
     -1,
-    {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1},
-    {32, 32, 32, 32},
     {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1},
+    {-1, -1, -1, -1},
+    {-1, -1, -1, -1},
+    {-1, -1, -1, -1},
+    {{-1, -1}, {-1, -1}, {-1, -1}, {-1, -1}},
+    {32, 32, 32, 32},
+    {-1, -1, -1, -1},
+    {-1, -1},
+    {-1, -1},
+    -1,
+    -1,
+    {-1, -1},
+    {-1, -1},
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
     -1,
     1,
-    {-1, -1, -1},
+    0,
+    -1,
+    -1,
+    -1,
     -1,
     {-1, -1, -1, -1},
     0,
-    {0xff, 0xff, 0xff, 0},
-    0xffff};
+    0,
+    0,
+    0,
+    255,
+    255,
+    255,
+    0,
+    -1,
+    {0},
+    0,
+    {0}};
 // GLOBAL: LEGOBATMAN 0x00963fb0
 f32 g_unk00963fb0 = 0.03f;
 // GLOBAL: LEGOBATMAN 0x00963fb4
@@ -142,11 +246,7 @@ i32 g_unk00acb850 = 0;
 // FUNCTION: LEGOBATMAN 0x0061f0e0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
-typedef struct CHARLAYER_s {
-  char name[0x18];
-  i16 mask_bit;        // 0x18
-  i16 hierarchy_layer; // 0x1a
-} CHARLAYER;
+typedef CHARLAYER_s CHARLAYER;
 
 // FUNCTION: LEGOBATMAN 0x0061f100
 void CharacterBitsClear() { memset(g_unk00acb840, 0, 0x2c); }
@@ -269,8 +369,7 @@ void CharScenes_LevelLoad(CSWORLD *world) {
   for (i32 i = 0; i < CHARCOUNT; i++) {
     world->character_scenes[i].scene = NULL;
     if ((CharScene_Area == NULL || CharScene_Area[i].scene == NULL) &&
-        (((GCDATA *)GCDataList)[i].flags144 & 0x400) &&
-        world->cutscene_sys != NULL &&
+        (GCDataList[i].flags144 & 0x400) && world->cutscene_sys != NULL &&
         (world->cutscene_sys->character_flags[i / 32] & (1 << (i & 31))))
       CharScene_Load(i, &world->character_scenes[i], &world->giz_buffer,
                      world->giz_buffer_end);
@@ -281,15 +380,6 @@ i32 NuSpecialExistsFn(NUHSPECIAL *sp);
 i32 NuSpecialDrawAt(NUHSPECIAL *sp, struct numtx_s *mtx);
 void NuGScnRemove(nugscn_s *scene);
 
-struct CharSysView {
-  char pad0[0x10];
-  i32 count;
-  char pad14[4];
-  char *chars;
-};
-struct APICHARSYS_s;
-// GLOBAL: LEGOBATMAN 0x00a94740
-extern APICHARSYS_s *apicharsys;
 i32 InModelList(APICHARACTERMODELLIST_s *list, i32 id, i32 *out_index);
 
 // FUNCTION: LEGOBATMAN 0x0061f430
@@ -297,10 +387,9 @@ void CharScenes_AreaLoad(u8 *list, VARIPTR *buf, VARIPTR buf_end) {
   if (CharScene_Area == NULL) {
     return;
   }
-  for (i32 i = 0; i < ((CharSysView *)apicharsys)->count; i++) {
-    i32 id = *(i16 *)(((CharSysView *)apicharsys)->chars + i * 0x6c);
-    if (CharScene_Area[id].scene == NULL &&
-        (((GCDATA *)GCDataList)[id].flags144 & 0x400)) {
+  for (i32 i = 0; i < apicharsys->loaded_model_count; i++) {
+    i32 id = apicharsys->models[i].model_id;
+    if (CharScene_Area[id].scene == NULL && (GCDataList[id].flags144 & 0x400)) {
       if (InModelList((APICHARACTERMODELLIST_s *)list, id, &i) != 0 &&
           list[i * 4 + 2] != 0) {
         CharScene_Load(id, &CharScene_Area[id], buf, buf_end);
@@ -418,7 +507,7 @@ void IconScenes_Load(ICONLISTENT *list, i32 unused, VARIPTR *buf_a,
       i32 lvl;
       if (IconScene[id] == NULL && list->enabled != 0 &&
           (lvl = CDataList[id].icon_model) != -1) {
-        memset(((GCDATA *)GCDataList)[id].icon_special, 0, 12);
+        memset(GCDataList[id].icon_special, 0, 12);
         NuStrCpy(name, LevelObject_FindNameFromIndex(lvl));
         NuStrCpy(path, IconPath);
         NuStrCat(path, name);
@@ -435,8 +524,7 @@ void IconScenes_Load(ICONLISTENT *list, i32 unused, VARIPTR *buf_a,
           NuStrCpy(hat, "hat_");
           NuStrCat(hat, p);
           NuSpecialFind(IconScene[id],
-                        (NUHSPECIAL *)((GCDATA *)GCDataList)[id].icon_special,
-                        hat, 1);
+                        (NUHSPECIAL *)GCDataList[id].icon_special, hat, 1);
         }
       }
       list++;
@@ -455,8 +543,7 @@ void IconScenes_Dump() {
     if (IconScene[i] != NULL) {
       NuGScnRemove(IconScene[i]);
       IconScene[i] = NULL;
-      memset(((GCDATA *)GCDataList)[i].icon_special, 0,
-             sizeof(((GCDATA *)GCDataList)[i].icon_special));
+      memset(GCDataList[i].icon_special, 0, sizeof(GCDataList[i].icon_special));
     }
   }
 }
@@ -528,7 +615,7 @@ void FUN_0061f8f0(i32 id, Unk_GameObject1144 *name, f32 x, f32 y, f32 z,
       idx = CDataList[id].icon_model;
       if (idx == -1)
         return;
-      if (((GCDATA *)GCDataList)[id].movement_type == 0 && idx != g_unk009631b8)
+      if (GCDataList[id].movement_type == 0 && idx != g_unk009631b8)
         idx = idx + 1;
     }
     if (idx == -1)
@@ -580,7 +667,7 @@ i32 LayerFromName(GCDATA *character, char *name) {
 i32 MakeLayerList_Name(CHARACTERMODEL_s *model, i16 *output, u32 mask) {
   if (model == NULL || output == NULL)
     return 0;
-  GCDATA *data = &((GCDATA *)GCDataList)[model->model_id];
+  GCDATA *data = &GCDataList[model->model_id];
   i32 count = 0;
   u32 flag = 1;
   for (i32 bit = 0; bit < 32; ++bit, flag <<= 1) {
@@ -599,7 +686,7 @@ i32 MakeLayerList_Name(CHARACTERMODEL_s *model, i16 *output, u32 mask) {
     }
     if (layer == -1)
       continue;
-    const i16 hierarchy_layer = data->layers[layer].hierarchy_layer;
+    const i16 hierarchy_layer = data->layers[layer].hierarchy_layer_index;
     if (hierarchy_layer != -1) {
       *output++ = hierarchy_layer;
       ++count;
@@ -618,12 +705,11 @@ void SetMoveAndAnimateFunctions(u32 model_flag_mask, u32 model_flag_value,
   for (i32 i = 0; i < CHARCOUNT; i++) {
     if ((model_flag_mask == 0 ||
          (CDataList[i].model_flags & model_flag_mask) == model_flag_value) &&
-        (game_flag_mask == 0 || (((GCDATA *)GCDataList)[i].flags13c &
-                                 game_flag_mask) == game_flag_value) &&
-        (movement_type == -1 ||
-         ((GCDATA *)GCDataList)[i].movement_type == movement_type)) {
+        (game_flag_mask == 0 ||
+         (GCDataList[i].flags13c & game_flag_mask) == game_flag_value) &&
+        (movement_type == -1 || GCDataList[i].movement_type == movement_type)) {
       if (move_function != 0)
-        CDataList[i].move_fn = move_function;
+        CDataList[i].move_fn = (void (*)(GameObject_s *))move_function;
       if (animate_function != 0)
         CDataList[i].animate_fn = animate_function;
       if (draw_function != 0)
@@ -669,8 +755,7 @@ i32 Ability_InModelList(APICHARACTERMODELLIST_s *list, u32 ability,
   if (list != NULL) {
     i32 i = 0;
     for (; list->model_id != -1; list++, i++) {
-      if ((((GCDATA *)GCDataList)[list->model_id].abilities & ability) ==
-              ability &&
+      if ((GCDataList[list->model_id].abilities & ability) == ability &&
           Collection_Got(list->model_id)) {
         if (index != NULL)
           *index = i;
@@ -737,8 +822,7 @@ void ExtraModels_MakeList(APICHARACTERMODELLIST_s *models, i32 count,
         }
       } else {
         for (i = 0; i < count; i++) {
-          if (((GCDATA *)GCDataList)[models[i].model_id].movement_type ==
-              extra->type) {
+          if (GCDataList[models[i].model_id].movement_type == extra->type) {
             out[n++] = id;
             break;
           }
@@ -879,13 +963,12 @@ void CharacterBitsAlloc(u32 *cursor) {
 // FUNCTION: LEGOBATMAN 0x00620440
 char *FUN_00620440(u32 mask) {
   i32 i;
-  for (i = 0; i < ((CharSysView *)apicharsys)->count; i++) {
-    i32 id = *(i16 *)(((CharSysView *)apicharsys)->chars + i * 0x6c);
-    if (Collection_Got(id) &&
-        (((GCDATA *)GCDataList)[id].abilities & mask) == mask) {
+  for (i = 0; i < apicharsys->loaded_model_count; i++) {
+    i32 id = apicharsys->models[i].model_id;
+    if (Collection_Got(id) && (GCDataList[id].abilities & mask) == mask) {
       CharPlayerView *p = (CharPlayerView *)g_obj00acad30.chars;
       if (p == NULL || (id != p->a && id != p->b))
-        return ((CharSysView *)apicharsys)->chars + i * 0x6c;
+        return (char *)&apicharsys->models[i];
     }
   }
   return NULL;
@@ -898,7 +981,7 @@ i32 FUN_006204d0(u32 mask, u8 *list, i32 flag) {
   i16 ids[500];
   i32 n = 0;
   CHARACTERDATA *c = CDataList;
-  GCDATA *g = (GCDATA *)GCDataList;
+  GCDATA *g = GCDataList;
   for (i32 i = 0; i < CHARCOUNT; i++, c++, g++) {
     if (list != NULL &&
         InModelList((APICHARACTERMODELLIST_s *)list, i, NULL) != 0)
@@ -931,7 +1014,7 @@ i32 FUN_00620640(u32 mask, i32 want) {
   i16 ids[500];
   i32 n = 0;
   CHARACTERDATA *c = CDataList;
-  GCDATA *g = (GCDATA *)GCDataList;
+  GCDATA *g = GCDataList;
   for (i32 i = 0; i < CHARCOUNT; i++, c++, g++) {
     CharPlayerView *value4;
     value4 = (CharPlayerView *)g_obj00acad30.chars;

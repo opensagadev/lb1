@@ -18,6 +18,7 @@
 
 #include "../batman/leveldata_unk.h"
 #include "../batman/worldinfo_unk.h"
+#include "bolttype_unk.h"
 #include <stddef.h>
 #include <string.h>
 
@@ -1946,14 +1947,6 @@ ADDGIZMOTYPE *GizBuildIts_RegisterGizmo(i32 type_id) {
   return &addtype;
 }
 
-struct BuildItMoveBoltSys {
-  char pad0[0xc];
-  void (*stop_targeting)(GameObject_s *player, nuvec_s *position,
-                         i32 flag); // 0x0c
-};
-struct GizForceBoltSys;
-// GLOBAL: LEGOBATMAN 0x00962094
-extern GizForceBoltSys *BoltSys;
 // GLOBAL: LEGOBATMAN 0x00961944
 extern i16 g_unk00961944; // build animation
 i32 NetCharMatches(struct NetCharView *p, i32 v);
@@ -1980,15 +1973,14 @@ void BuildIt_MoveCode(GameObject_s *player) {
     return;
   }
   if (player->character_context == g_unk009604c8) {
-    if (((BuildItMoveBoltSys *)BoltSys)->stop_targeting != NULL) {
-      ((BuildItMoveBoltSys *)BoltSys)
-          ->stop_targeting(player, &player->collision_position, 1);
+    if (BoltSys->stop_targeting != NULL) {
+      BoltSys->stop_targeting(player, &player->collision_position, 1);
     }
     if (player->techno == NULL) {
       return;
     }
     FUN_005caf40((Unk5caf40Obj *)player->techno, player);
-    if (((void **)player->p50->p0c)[player->context_animation] != NULL &&
+    if (player->p50->animations[player->context_animation] != NULL &&
         AnimPlaying((ANIMPACKET_s *)((u8 *)player + 8),
                     player->context_animation, 1, 0) == NULL) {
       return;
@@ -2018,8 +2010,7 @@ void BuildIt_MoveCode(GameObject_s *player) {
     }
     return;
   }
-  if (g_unk00961944 == -1 ||
-      ((void **)player->p50->p0c)[g_unk00961944] == NULL) {
+  if (g_unk00961944 == -1 || player->p50->animations[g_unk00961944] == NULL) {
     return;
   }
   if (AnimPlaying((ANIMPACKET_s *)((u8 *)player + 8), g_unk00961944, 1, 1) !=
