@@ -18,7 +18,6 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec4.h"
 #include "area_unk.h"
-#include "cutscene/cutinfo_unk.h"
 #include "edgizshadow_unk.h"
 #include "emptystring_unk.h"
 #include "gameapi_types.h"
@@ -31,7 +30,6 @@
 #include <stdio.h>
 #include <string.h>
 
-static nulight_s *PCShadowCurrentLight = 0;
 extern WORLDINFO_s *WORLD;
 
 i32 Players_AveragePos(struct nuvec_s *position,
@@ -42,52 +40,6 @@ extern CUTINFO_s *g_unk00aca71c;
 extern i32 editor_active;
 
 extern f32 FRAMETIME;
-
-struct BURN_SET;
-struct BURN_PARAMETERS;
-extern i32 netclient;
-
-struct BurnParams00439fd0 {
-  i32 enabled;
-  i32 w1, w2, w3, w4;
-  f32 intensity;
-  i32 w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20;
-};
-struct Light00439fd0 {
-  char pad0[4];
-  u8 enabled;
-};
-struct CUTINFO_s;
-extern CUTINFO_s *g_unk00aca71c;
-extern f32 FRAMETIME;
-void edrtlCalculateBurnoutEx(struct BURN_SET *set, BURN_PARAMETERS *parameters,
-                             NUVEC *camera_position, f32 frame_time);
-void Unk_SetPostBlock(void *unused, BURN_PARAMETERS *src);
-extern "C" void NuRndrSetShadowCoefficient(i32 index, f32 value);
-void UpdateShadowFlag(void);
-
-void FUN_00439fd0(void *view) {
-  BurnParams00439fd0 parameters;
-  nuvec_s average;
-  parameters.enabled = 0;
-  memset(&parameters.w1, 0, 0x50);
-  if ((g_unk00aca71c == NULL || (g_unk00aca71c->flags & 0x80) == 0) &&
-      WORLD->burnset != NULL) {
-    edrtlCalculateBurnoutEx((struct BURN_SET *)WORLD->burnset,
-                            (BURN_PARAMETERS *)&parameters,
-                            (nuvec_s *)&global_camera.mtx.m30, FRAMETIME);
-  }
-  if (parameters.intensity > 0.0f) {
-    Unk_SetPostBlock(view, (BURN_PARAMETERS *)&parameters);
-  }
-  if ((Players_AveragePos(&average, NULL) != 0 || netclient != 0) &&
-      ((Light00439fd0 *)PCShadowCurrentLight)->enabled != 0) {
-    NuRndrSetShadowCoefficient(0, WORLD->shadow_editor->coefficients[0]);
-    NuRndrSetShadowCoefficient(1, WORLD->shadow_editor->coefficients[1]);
-    NuRndrSetShadowCoefficient(2, WORLD->shadow_editor->coefficients[2]);
-    UpdateShadowFlag();
-  }
-}
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 static f32 NuSinApprox(i32 angle);
@@ -192,6 +144,7 @@ f32 g_unk00acfbb8 = 0.0f;
 f32 g_unk00acfbbc = 0.0f;
 i32 (*g_unk00acfbc0)(GameObject_s *) = 0;
 i32 g_unk00acfbc8 = 0;
+nulight_s *PCShadowCurrentLight = 0;
 i32 g_unk00acfbd0 = 0;
 f32 g_unk00acfbd4 = 0.0f;
 
@@ -328,50 +281,49 @@ struct Unk63dc60Obj {
 };
 
 void Unk63dc60Obj::SetParam(i32 id, f32 v) {
-  Unk63dc60Obj *p = this;
   switch (id) {
   case 0:
-    *(f32 *)((char *)p + 0x160) = v;
+    *(f32 *)((char *)this + 0x160) = v;
     break;
   case 1:
-    *(f32 *)((char *)p + 0x164) = v;
+    *(f32 *)((char *)this + 0x164) = v;
     break;
   case 2:
-    *(f32 *)((char *)p + 0x168) = v;
+    *(f32 *)((char *)this + 0x168) = v;
     break;
   case 3:
-    *(f32 *)((char *)p + 0x16c) = v;
+    *(f32 *)((char *)this + 0x16c) = v;
     break;
   case 6:
   case 7:
-    *(f32 *)((char *)p + 0x250) = v;
+    *(f32 *)((char *)this + 0x250) = v;
     break;
   case 8:
-    *(f32 *)((char *)p + 0x520) = v;
+    *(f32 *)((char *)this + 0x520) = v;
     break;
   case 9:
   case 10:
   case 11:
-    *(f32 *)((char *)p + 0x244) = v;
+    *(f32 *)((char *)this + 0x244) = v;
     break;
   case 15:
   case 16:
-    *(f32 *)((char *)p + 0x514) = v;
+    *(f32 *)((char *)this + 0x514) = v;
     break;
   case 12:
   case 13:
   case 14:
-    *(f32 *)((char *)p + 0x240) = v;
+    *(f32 *)((char *)this + 0x240) = v;
     break;
   case 17:
   case 18:
-    *(f32 *)((char *)p + 0x510) = v;
+    *(f32 *)((char *)this + 0x510) = v;
     break;
   case 19:
-    *(f32 *)((char *)p + 0x170) = v;
+    *(f32 *)((char *)this + 0x170) = v;
     break;
   case 20:
-    *(f32 *)((char *)p + 0x174) = v;
+    *(f32 *)((char *)this + 0x174) = v;
     break;
   }
 }

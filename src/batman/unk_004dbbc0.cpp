@@ -121,7 +121,7 @@ f32 g_unk009cbad4 = 0.0f;
 i32 g_unk009cbad8 = 0;
 i32 g_unk009cbadc = 0;
 i32 g_unk009cbae0 = 0;
-TIMER SuperStoryTimer = {0};
+extern TIMER SuperStoryTimer;
 
 static f32 NuSinApprox(i32 angle);
 static f32 NuCosApprox(i32 angle);

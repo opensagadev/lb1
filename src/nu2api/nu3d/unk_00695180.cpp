@@ -787,11 +787,3 @@ void ShaderManagerHLSL::FUN_006958f0(u32 idx, u32 first, i32 count, f32 *data) {
     break;
   }
 }
-
-// This one belongs to unk_00696150.cpp's object. It stays here because its
-// caller there (0x00696470) inlines it when it can see the body.
-
-i32 ClampPositiveF32(f32 x) {
-  f32 r = (x < 0.0f ? 0.0f : (x > 15.96875 ? 15.96875f : x));
-  return *(i32 *)&r;
-}

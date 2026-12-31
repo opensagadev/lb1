@@ -37,8 +37,6 @@ extern f32 FRAMETIME;
 
 float SeekLinearF(float current, float target, float step);
 
-TIMER GameTimer;
-
 void GameAudio_PlaySfx(i32, nuvec_s *, i32, i32);
 
 extern HubArcadeMode HubArcadeModes[];

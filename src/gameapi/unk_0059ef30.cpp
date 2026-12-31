@@ -30,15 +30,12 @@ extern VARIPTR superbuffer_end;
 
 extern VARIPTR permbuffer_end;
 
-extern VARIPTR permbuffer_base;
-
 extern VARIPTR permbuffer_ptr;
 extern VARIPTR characterbuffer_base;
 extern variptr_u characterbuffer_end;
 extern i32 CHARACTERBUFFERSIZE;
 
 extern VARIPTR permbuffer_ptr;
-extern i32 permbuffer_size;
 extern variptr_u characterbuffer_ptr;
 
 extern VARIPTR superbuffer_ptr;
@@ -62,6 +59,9 @@ extern VARIPTR superbuffer_ptr;
 extern VARIPTR superbuffer_end;
 extern VARIPTR editbuffer_end;
 extern i32 EDITBUFFERENDSIZE;
+i32 permbuffer_size = 0;
+VARIPTR g_unk00a9489c = {0};
+variptr_u permbuffer_base = {0};
 variptr_u permbuffer_ptr = {0};
 variptr_u permbuffer_end = {0};
 struct nugscn_s;

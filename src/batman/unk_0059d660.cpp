@@ -11,8 +11,7 @@
 #include "batman_types.h"
 #include "textcrawl_unk.h"
 #include "worldinfo_type_unk.h"
-// The rest of this TU is saga legoapi/menus/core/text.cpp (Text_LoadFont
-// onwards are in text_unk.cpp for now).
+// The rest of this TU is saga legoapi/menus/core/text.cpp.
 
 #include "../gameapi/edata_unk.h"
 #include "../gameapi/gameapi_types.h"
@@ -39,16 +38,35 @@ extern char *g_unk0099d3f4;
 extern char *g_unk0099d3f8;
 extern char *g_unk0099d3fc;
 
-extern char *txtpath_ENGLISH;
-extern char *txtpath_eb74;
-extern char *txtpath_eb78;
-extern char *txtpath_eb7c;
-extern char *txtpath_eb80;
-extern char *txtpath_eb84;
-extern char *txtpath_eb88;
-extern i32 Text_Language;
-extern LANGUAGEDATA *Text_LanguageList;
-extern i32 LANGUAGECOUNT;
+char *Text_ErrString = "";
+char *txt_NULL = "?";
+char *txt_UNKNOWN = "?";
+char *txtpath_ENGLISH = "english";
+char *txtpath_eb74 = "french";
+char *txtpath_eb78 = "german";
+char *txtpath_eb7c = "italian";
+char *txtpath_eb80 = "spanish";
+char *txtpath_eb84 = "danish";
+char *txtpath_eb88 = "japanese";
+i32 Text_Language = 2;
+extern LANGUAGEDATA g_unk0095dc80[];
+LANGUAGEDATA *Text_LanguageList = g_unk0095dc80;
+i32 LANGUAGECOUNT = 6;
+i32 INTROTEXT_ID = -1;
+f32 INTROTEXT_SCALE = 0.79f;
+f32 INTROTEXT_Y = 0.175f;
+f32 TextCrawlScaleX = 0.01f;
+f32 TextCrawlScaleY = 0.01f;
+f32 TextCrawlLineWidth = 7.0f;
+f32 TextCrawlLineSpacing = 1.3f;
+static NUVEC TextCrawlOffset = {0.0f, -1.0f, 10.0f};
+u32 TextCrawlBlue = 255;
+u32 TextCrawlGreen = 111;
+u16 TextCrawlRotateX = 13107;
+f32 g_unk0095dbcc = 1.0f;
+f32 g_unk0095dbd0 = 1.0f;
+f32 g_unk0095dbd4 = 1.0f;
+f32 g_unk0095dbd8 = 1.0f;
 // The default language list (Text_LanguageList points here).
 LANGUAGEDATA g_unk0095dc80[] = {{2, g_unk0099d3e8},
                                 {5, g_unk0099d3ec},
@@ -57,6 +75,48 @@ LANGUAGEDATA g_unk0095dc80[] = {{2, g_unk0099d3e8},
                                 {6, g_unk0099d3f8},
                                 {10, g_unk0099d3fc},
                                 {-1, 0}};
+static NUMTX TextCrawlMatrix = {0};
+VUFNT *app_fnt = 0;
+static char **TTab_Original = NULL;
+char **TTab = 0;
+char *g_unk00a947fc = 0;
+char *g_unk00a94800 = 0;
+char *g_unk00a94804 = 0;
+char *g_unk00a94808 = 0;
+char *LEGOASCII_BIGARROW = NULL;
+static i32 Text_MaxStrings_Overall = 0;
+u32 *Text_StringBits = 0;
+void *g_unk00a94818 = 0;
+i16 *g_unk00a9481c = 0;
+void *g_unk00a94820 = 0;
+i16 *g_unk00a94824 = 0;
+void *g_unk00a94828 = 0;
+i16 *g_unk00a9482c = 0;
+i16 *g_unk00a94830 = 0;
+i16 *g_unk00a94834 = 0;
+i16 *g_unk00a94838 = 0;
+void *g_unk00a9483c = 0;
+i16 *g_unk00a94840 = 0;
+i16 *g_unk00a94844 = 0;
+i16 *g_unk00a94848 = 0;
+i16 *g_unk00a9484c = 0;
+i16 *g_unk00a94850 = 0;
+i16 *g_unk00a94854 = 0;
+i16 *g_unk00a94858 = 0;
+i16 *g_unk00a9485c = 0;
+i16 *g_unk00a94860 = 0;
+i16 *g_unk00a94868 = 0;
+i16 *g_unk00a9486c = 0;
+i16 *g_unk00a94870 = 0;
+i16 *g_unk00a94874 = 0;
+i16 *g_unk00a94878 = 0;
+i16 *g_unk00a9487c = 0;
+i16 *g_unk00a94880 = 0;
+void (*Text_GameSetLanguageFn)(i32 language) = 0;
+static TEXTCRAWL *TextCrawlCurrent = 0;
+u16 TextCrawlRotateY = 0;
+u16 TextCrawlRotateZ = 0;
+u32 TextCrawlRed = 0;
 
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
@@ -70,7 +130,6 @@ void Text_InitLanguageList(LANGUAGEDATA *language_list) {
     ++LANGUAGECOUNT;
 }
 
-extern void (*Text_GameSetLanguageFn)(i32 language);
 i32 NuLanguageGet(void);
 
 // Batman's form: the language comes from NuLanguageGet.
@@ -101,7 +160,7 @@ char *Text_GetLanguagePath(i32 language) {
 }
 
 // batman/, file unknown: text string loader (0x0059d830..). Kept apart from
-// text_unk.cpp: defining Text_LoadAndFixUpStrings next to its caller
+// unk_004f9850.cpp: defining Text_LoadAndFixUpStrings next to its caller
 // Text_LoadStrings changes the caller's register allocation, so they are
 // separate TUs in the original.
 
@@ -208,34 +267,8 @@ void Text_LoadAndFixUpStrings(unsigned char *filename, unsigned char **buffer,
   *buffer = out;
 }
 
-extern char *Text_ErrString;
-extern i32 INTROTEXT_ID;
-extern f32 INTROTEXT_SCALE;
-extern f32 INTROTEXT_Y;
-extern f32 TextCrawlScaleX;
-extern f32 TextCrawlScaleY;
-extern f32 TextCrawlLineWidth;
-extern f32 TextCrawlLineSpacing;
-extern u32 TextCrawlBlue;
-extern u32 TextCrawlGreen;
-extern u16 TextCrawlRotateX;
-extern f32 g_unk0095dbcc;
-extern f32 g_unk0095dbd0;
-extern f32 g_unk0095dbd4;
-extern f32 g_unk0095dbd8;
-extern VUFNT *app_fnt;
-extern char **TTab;
-extern u32 *Text_StringBits;
-extern u16 TextCrawlRotateY;
-extern u16 TextCrawlRotateZ;
-extern u32 TextCrawlRed;
 i32 Text_ExpandButtonString(char *input, char *output);
 extern u32 g_unk0095e778;
-static NUVEC TextCrawlOffset = {0.0f, -1.0f, 10.0f};
-static NUMTX TextCrawlMatrix = {0};
-static char **TTab_Original = NULL;
-static i32 Text_MaxStrings_Overall = 0;
-static TEXTCRAWL *TextCrawlCurrent = 0;
 
 extern i32 create_qfont3dz;
 

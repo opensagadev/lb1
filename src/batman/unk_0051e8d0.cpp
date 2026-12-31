@@ -5668,6 +5668,8 @@ NUFPCOMJMP g_pcConfigKeywords[] = {
 i32 g_unk0094ab90 = 2; // config file version
 PCSettingsManager g_PCSettings;
 i32 g_unk0094b0c4 = 90;
+u8 g_unk0094b0c8 = 0;
+i32 g_unk0094b0cc = 0;
 
 static const char *PcKeyboardLayoutNames[256] = {0};
 TextLabels00521990 *g_unk009ceae8 = 0;

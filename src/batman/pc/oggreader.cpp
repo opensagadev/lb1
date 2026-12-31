@@ -1,13 +1,12 @@
-// batman/, file unknown (between pcbatman.cpp and pcapi.cpp by link order):
-// OggReader (RTTI .?AVOggReader@@, vtable 0x8675fc), a WavReader that
-// decodes through vorbisfile when the 0x40 flag is set, 0x53aaf0..0x53b320.
+// batman/pc/oggreader.cpp (its allocations name it): OggReader, a WavReader
+// that decodes .ogg files through vorbisfile.
 
-#include "../nu2api/nucore/common.h"
-#include "../nu2api/nucore/numem.h"
-#include "../nu2api/nucore/nuthread.h"
-// windows.h
-#include "../nu2api/nucore/nustring.h"
-#include "../nu2api/numath/nuinline_unk.h"
+#include "../../nu2api/nucore/common.h"
+#include "../../nu2api/nucore/numem.h"
+#include "../../nu2api/nucore/nustring.h"
+#include "../../nu2api/nucore/nuthread.h"
+#include "../../nu2api/numath/nuinline_unk.h"
+#include "../wavreader_unk.h"
 #include <stdio.h>
 #include <string.h>
 #include <windows.h>
@@ -18,34 +17,7 @@ i32 g_unk009e7178 = 0; // OggReader critical section
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
-struct nudathdr_s;
-
-// Slots from the WavReader vtable 0x8675c4 (src/batman/unk_0053a490.cpp).
-class WavReader {
-public:
-  WavReader();
-  virtual ~WavReader();
-  virtual HRESULT Open(char *name, WAVEFORMATEX *wfx);
-  virtual HRESULT Open(nudathdr_s *hdr, char *name, WAVEFORMATEX *wfx);
-  virtual HRESULT Close();
-  virtual void *GetFormat();
-  virtual u32 GetSize();
-  virtual HRESULT ResetFile();
-  virtual HRESULT Read(u8 *buf, u32 size, u32 *read);
-  virtual i32 SetOffset(f32 offset);
-
-  u8 pad04[0x18 - 4];
-  unsigned char primary[0x40 - 0x18]; // 0x18, the WAVEFORMATEX
-};
-
 struct OggVorbis_File;
-
-struct OGGMEM_s {
-  u8 pad0[0x104];
-  u8 *data; // 0x104
-  u32 size; // 0x108
-  u32 time; // 0x10c
-};
 
 extern "C" i32 ov_clear(OggVorbis_File *vf);
 extern "C" i32 ov_raw_seek(OggVorbis_File *vf, __int64 pos);
@@ -56,28 +28,6 @@ extern "C" long ov_read(OggVorbis_File *vf, char *buffer, i32 length,
                         i32 bigendianp, i32 word, i32 sgned, i32 *bitstream);
 extern "C" unsigned int NuTimeGetTime(void);
 
-class OggReader : public WavReader {
-public:
-  OggReader();
-  virtual ~OggReader();
-  virtual HRESULT Open(char *name, WAVEFORMATEX *wfx);
-  virtual HRESULT Open(nudathdr_s *hdr, char *name, WAVEFORMATEX *wfx);
-  virtual HRESULT Close();
-  virtual void *GetFormat();
-  virtual u32 GetSize();
-  virtual HRESULT ResetFile();
-  virtual HRESULT Read(u8 *buf, u32 size, u32 *read);
-  virtual i32 SetOffset(f32 offset);
-
-  unsigned char flag; // 0x40, 1 = ogg
-  u8 pad41[0x48 - 0x41];
-  u8 vf[0x318 - 0x48];          // 0x48, OggVorbis_File
-  OGGMEM_s *mem;                // 0x318, the in-memory .ogg being decoded
-  u32 mem_pos;                  // 0x31c
-  unsigned char alternate[0xc]; // 0x320, the decoded WAVEFORMATEX
-  u16 block_align;              // 0x32c
-};
-
 i32 Unk_0053ab10(_iobuf *f, __int64 offset, i32 whence) {
   if (f == 0)
     return -1;
@@ -85,7 +35,7 @@ i32 Unk_0053ab10(_iobuf *f, __int64 offset, i32 whence) {
 }
 
 OggReader::OggReader() {
-  flag = 0;
+  is_ogg = 0;
   mem = 0;
   mem_pos = 0;
   if (g_unk009e7178 == 0)
@@ -96,24 +46,24 @@ OggReader::OggReader() {
 HRESULT OggReader::Open(char *name, WAVEFORMATEX *wfx) { return E_FAIL; }
 
 u32 OggReader::GetSize() {
-  if (!flag)
+  if (!is_ogg)
     return WavReader::GetSize();
   if (mem != 0)
-    return (u32)ov_pcm_total((OggVorbis_File *)vf, -1) * block_align;
+    return (u32)ov_pcm_total((OggVorbis_File *)vf, -1) * ogg_format.nBlockAlign;
   return 0;
 }
 
 // "default, then override" keeps the original's branch order; an early
 // return swaps the two leas and does not match.
-void *OggReader::GetFormat() {
-  void *result = primary;
-  if (flag)
-    result = alternate;
+WAVEFORMATEX *OggReader::GetFormat() {
+  WAVEFORMATEX *result = &format;
+  if (is_ogg)
+    result = &ogg_format;
   return result;
 }
 
 HRESULT OggReader::ResetFile() {
-  if (!flag)
+  if (!is_ogg)
     return WavReader::ResetFile();
   if (mem != 0)
     return ov_raw_seek((OggVorbis_File *)vf, 0) < 0 ? E_FAIL : S_OK;
@@ -121,7 +71,7 @@ HRESULT OggReader::ResetFile() {
 }
 
 HRESULT OggReader::Read(u8 *buf, u32 size, u32 *read) {
-  if (!flag)
+  if (!is_ogg)
     return WavReader::Read(buf, size, read);
   if (mem == 0) {
     *read = 0;
@@ -156,7 +106,7 @@ HRESULT OggReader::Read(u8 *buf, u32 size, u32 *read) {
 }
 
 HRESULT OggReader::Close() {
-  if (!flag)
+  if (!is_ogg)
     return WavReader::Close();
   if (mem == 0)
     return E_FAIL;
@@ -166,12 +116,12 @@ HRESULT OggReader::Close() {
 }
 
 i32 OggReader::SetOffset(f32 offset) {
-  if (!flag)
+  if (!is_ogg)
     return WavReader::SetOffset(offset);
   if (mem == 0)
     return -1;
   ov_time_seek((OggVorbis_File *)vf, offset);
-  return (i32)ov_pcm_tell((OggVorbis_File *)vf) * block_align;
+  return (i32)ov_pcm_tell((OggVorbis_File *)vf) * ogg_format.nBlockAlign;
 }
 
 u32 ovcb_read(void *ptr, u32 size, u32 nmemb, void *datasource) {
@@ -221,7 +171,7 @@ i32 ovcb_tell(void *datasource) {
 }
 
 OggReader::~OggReader() {
-  if (flag && g_unk009e7178 != 0) {
+  if (is_ogg && g_unk009e7178 != 0) {
     NuThreadDestroyCriticalSection(g_unk009e7178);
     g_unk009e7178 = 0;
   }
@@ -252,11 +202,11 @@ i32 ovcb_tell(void *datasource);
 HRESULT OggReader::Open(nudathdr_s *hdr, char *name, WAVEFORMATEX *wfx) {
   NuTimeGetTime();
   if (NuStrIStr(name, ".ogg") == 0) {
-    flag = 0;
+    is_ogg = 0;
     return WavReader::Open(hdr, name, wfx);
   }
   NuThreadCriticalSectionBegin(g_unk009e7178);
-  flag = 1;
+  is_ogg = 1;
   mem = 0;
   OGGMEM_s *tbl = (OGGMEM_s *)g_unk009e6c28;
   {
@@ -313,7 +263,7 @@ HRESULT OggReader::Open(nudathdr_s *hdr, char *name, WAVEFORMATEX *wfx) {
       return E_FAIL;
     }
     mem->time = NuTimeGetTime();
-    NuStrCpy((char *)mem, name);
+    NuStrCpy(mem->name, name);
     DWORD got = 0;
     ReadFile(h, mem->data, mem->size, &got, 0);
     CloseHandle(h);
@@ -330,7 +280,7 @@ HRESULT OggReader::Open(nudathdr_s *hdr, char *name, WAVEFORMATEX *wfx) {
     return E_FAIL;
   }
   vorbis_info_s *info = ov_info((OggVorbis_File *)vf, 0);
-  WAVEFORMATEX *w = (WAVEFORMATEX *)alternate;
+  WAVEFORMATEX *w = &ogg_format;
   w->wFormatTag = 1;
   w->nChannels = (WORD)info->channels;
   w->nSamplesPerSec = info->rate;

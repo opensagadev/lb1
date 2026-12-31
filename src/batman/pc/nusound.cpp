@@ -10,6 +10,7 @@
 #include "../../nu2api/numusic/numusic_types.h"
 #include "../../nu2api/nusound/nusound_api.h"
 #include "../soundqueue_unk.h"
+#include "../wavreader_unk.h"
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -407,23 +408,6 @@ void Unk5340d0Obj::FUN_005340d0(const char *name, int i) {
   }
   NuStrCat(slots[i].name, g_unk0094daa0);
 }
-
-struct nudathdr_s;
-// WavReader (src/batman/unk_0053a490.cpp): only the members used here.
-#pragma pack(push, 4)
-class WavReader {
-public:
-  WavReader();
-  virtual ~WavReader();
-  virtual HRESULT Open(nudathdr_s *hdr, char *name, WAVEFORMATEX *wfx);
-  virtual HRESULT Close();
-  virtual void *GetFormat();
-  virtual unsigned GetSize();
-  virtual HRESULT ResetFile();
-  virtual HRESULT Read(unsigned char *buf, unsigned size, unsigned *read);
-  unsigned data[15];
-};
-#pragma pack(pop)
 
 struct Unk534160Slot {
   NuDSoundBuffer *buffer;

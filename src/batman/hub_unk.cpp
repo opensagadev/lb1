@@ -241,7 +241,6 @@ APICHARACTERMODELLIST_s HubFreePlayDrawList[398] = {0};
 i32 g_unk009c8f50 = 0;
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
-static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 static f32 NuFabs(f32 f);
 static f32 NuFsign(f32 f);
 static i16 NuASin(f32 sin);
@@ -249,6 +248,7 @@ static i16 NuACos(f32 cos);
 static f32 NuSinApprox(i32 angle);
 static f32 NuCosApprox(i32 angle);
 static void NuVec4Copy(f32 *dst, f32 *src);
+static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 static void NuMtxSetRotationXInline(f32 *m, i32 a);
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).

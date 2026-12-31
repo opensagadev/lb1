@@ -290,7 +290,7 @@ AREAS = (
     ("Rendering", "drawing the 3D world: models, textures, lighting, effects", r"nu3d|nulgt|nuvp|nuportal|d3d|nuspecial|lighting|fade|ripples|screen_|backdrop"),
     ("Maths", "vectors, matrices and geometry helpers", r"numath"),
     ("Files and saves", "reading game files and save games", r"nufile|nufpar|saveload|textload"),
-    ("Engine core", "memory, timers, lists, input, the Windows layer", r"nucore|nuwin32|gamelib|pcbatman|batman/pc/|nuconsole|cnuconsole|openautomate"),
+    ("Engine core", "memory, timers, lists, input, the Windows layer", r"nucore|nuwin32|gamelib|pcbatman|pccontrol|batman/pc/|nuconsole|cnuconsole|openautomate"),
     ("Enemies and AI", "what enemies and companions do", r"/ai/|aiactions|aiconditions|aisys|traffic|bugpit"),
     ("Cutscenes and credits", "story scenes and the end credits", r"cutscene|credits"),
     ("Levels and hubs", "level setup, the hub, the world map, doors", r"level|hub|worldmap|area_|doors|terrain|collection|minikits|supercounter|scoremultiplier|arcade"),
@@ -306,8 +306,8 @@ AREA_REST = ("Everything else", "game code nobody has sorted yet")
 # stays in AREA_REST.
 AREA_FILES = {
     "Sound and music": (
-        "batman/unk_0053a490",  # SoundQueue, WavReader
-        "batman/unk_0053abe0",  # OggReader, pc\oggreader.cpp
+        "batman/soundqueue_unk",
+        "batman/wavreader_unk",
         "batman/unk_004e3870",  # SetLevelSfxBits, sound effect names
         "gameapi/unk_00674ce0",  # SpecialSfxLoad, UpdateSpecialSfx
     ),
