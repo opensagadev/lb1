@@ -61,8 +61,10 @@ copies.
 - The shaders are HLSL in `src/nu2api/nu3d/shaders/`. `tools/shaders.py`
   compiles them with the DLL that made the game's (`d3dx9_35.dll`, which hands
   `ps_1_x` to `d3dx9_31.dll`), run by wibo through `tools/exe/hlsl.cpp`. It needs
-  `7z`. Its header says how the `// GLOBAL:` line of a shader is written, and
-  `tools/shaders.py check` compares the results with `orig/`.
+  `7z`. Its header says how the `// GLOBAL:` line of a shader is written.
+  `tools/shaders.py check` compares the results with `orig/`, and `make check`
+  with `config/retail-hashes.csv`. CI has no `d3dx9_35.dll`, so there
+  `make check` only says how many it did not compare.
 - `tools/exe/binkw32.txt` names what the game imports from `binkw32.dll`. The
   import library is made from it; the DLL is the player's own.
 - `tools/exe/nvidia.cpp` stands in for four NVIDIA functions that no public

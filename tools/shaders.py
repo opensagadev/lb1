@@ -59,22 +59,43 @@ def host(folder):
 
 
 def compiled():
-    """[(address, name, bytes)] of every shader in src/."""
+    """[(address, name, bytes)] of every shader in src/. Compiles them only when something changed."""
     folder = match.BUILD / "shaders"
     folder.mkdir(parents=True, exist_ok=True)
-    out, jobs = [], []
+    out, jobs, listed = [], [], folder / "jobs.txt"
+    newest = max(path.stat().st_mtime for path in (HOST, Path(__file__), *SHADERS.iterdir()))
+    before = listed.read_text() if listed.is_file() else ""
     for va, name, src, profile, entry, options in entries():
         output = folder / f"{name}.bin"
-        output.unlink(missing_ok=True)
         macros = [option[2:] for option in options if option.startswith("/D")]
         flags = sum(FLAGS[option] for option in options if not option.startswith("/D"))
         jobs.append("\t".join([f"Z:{src}", entry, profile, str(flags), f"Z:{output}", *macros]))
         out.append((va, name, output))
-    (folder / "jobs.txt").write_text("\n".join(jobs) + "\n")
-    run = subprocess.run(["wibo", host(folder), f"Z:{folder / 'jobs.txt'}"], capture_output=True, text=True)
-    if run.returncode:
-        sys.exit(f"shaders.py: {run.stdout or run.stderr}")
+    wanted = "\n".join(jobs) + "\n"
+    if before != wanted or any(not output.is_file() or output.stat().st_mtime < newest for _, _, output in out):
+        for _, _, output in out:
+            output.unlink(missing_ok=True)
+        listed.write_text(wanted)
+        run = subprocess.run(["wibo", host(folder), f"Z:{listed}"], capture_output=True, text=True)
+        if run.returncode:
+            sys.exit(f"shaders.py: {run.stdout or run.stderr}")
     return [(va, name, output.read_bytes()) for va, name, output in out]
+
+
+def stubs():
+    """The addresses of the shaders that are not the original's yet."""
+    return {int(va, 16) for src in SHADERS.glob("*.hlsl")
+            for va in re.findall(r"^// STUB: LEGOBATMAN 0x(\w+)", src.read_text(), re.M)}
+
+
+def made():
+    """What annotated/made.py asks for: [(address, linker name, file, bytes)] of the exact shaders. No bytes without the
+    shader compiler: CI does not have it, so there nobody compares them."""
+    known = stubs()
+    here = all(cab.is_file() for cab in CABS) and shutil.which("wibo") and (shutil.which("7zz") or shutil.which("7z"))
+    code = {va: data for va, _, data in compiled()} if here else {}
+    return [(va, f"?{name}@@3PAIA", src.relative_to(match.SRC).as_posix(), code.get(va))
+            for va, name, src, *_ in entries() if va not in known]
 
 
 def build():
@@ -92,16 +113,14 @@ def build():
 
 def check(only):
     """How many shaders are not the original's."""
-    pe, wrong, tables = match.open_exe(), 0, compiled()
-    stubs = {int(va, 16) for src in SHADERS.glob("*.hlsl")
-             for va in re.findall(r"^// STUB: LEGOBATMAN 0x(\w+)", src.read_text(), re.M)}
+    pe, wrong, tables, known = match.open_exe(), 0, compiled(), stubs()
     for va, name, code in tables:
         original = pe.get_data(va - pe.OPTIONAL_HEADER.ImageBase, len(code))
-        if original != code and only in (None, va) and (only or va not in stubs):
+        if original != code and only in (None, va) and (only or va not in known):
             at = next(i for i, (a, b) in enumerate(zip(original, code)) if a != b)
             print(f"DIFF {va:#010x} {name}: {len(code)} bytes, not the original's from byte {at} on")
             wrong += 1
-    print(f"{len(tables)} shaders, {wrong} differ; {len(stubs)} known to (STUB)")
+    print(f"{len(tables)} shaders, {wrong} differ; {len(known)} known to (STUB)")
     return wrong
 
 
