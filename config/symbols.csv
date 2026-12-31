@@ -26745,7 +26745,7 @@ address,symbol,size,ctype,unit
 0x0088f030,?g_unk0088f030@@3PAIA,692,,nu2api/nu3d/shaders/motionBlur.hlsl
 0x0088f2e8,?g_unk0088f2e8@@3PAIA,400,,nu2api/nu3d/shaders/motionBlur.hlsl
 0x0088f478,?g_unk0088f478@@3PAIA,148,,nu2api/nu3d/shaders/postFilter.hlsl
-0x0088f510,?g_unk0088f510@@3PAIA,,,
+0x0088f510,?g_unk0088f510@@3PAIA,640,,nu2api/nu3d/shaders/processColourFilter.hlsl
 0x0088f790,?g_unk0088f790@@3PAIA,168,,nu2api/nu3d/shaders/processColourFilter.hlsl
 0x0088f838,?g_unk0088f838@@3PAIA,332,,nu2api/nu3d/shaders/processColourFilter.hlsl
 0x0088f988,?g_unk0088f988@@3PAIA,272,,nu2api/nu3d/shaders/ssao.hlsl

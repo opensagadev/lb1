@@ -14,16 +14,19 @@ sampler2D color_tex : register(s0);
 
 static const float3 LUMINANCE = float3(0.3, 0.59, 0.11);
 
-// The original adds up the three lerps as they stand; here the compiler merges
-// their constants and the code comes out longer, with the same result.
-// STUB: LEGOBATMAN 0x0088f510 g_unk0088f510 ps_2_0 processColour_px /Gpp
+// GLOBAL: LEGOBATMAN 0x0088f510 g_unk0088f510 ps_2_0 processColour_px /Gpp
 float4 processColour_px(float2 uv : TEXCOORD0) : COLOR {
   float4 color = tex2D(color_tex, uv);
-  float3 tint = lerp(float3(-0.5, 0.5, 0.5), float3(0.5, -0.5, -0.5), cmy.x);
-  tint += lerp(float3(0.5, -0.5, 0.5), float3(-0.5, 0.5, -0.5), cmy.y);
-  tint += lerp(float3(0.5, 0.5, -0.5), float3(-0.5, -0.5, 0.5), cmy.z);
   float luminance = dot(LUMINANCE, color.xyz);
   color.xyz = luminance - bcsg.z * (luminance - color.xyz);
+  // More of one ink is more of its channel and less of the other two.
+  float3 c = 0.5 - cmy.x;
+  c.x = -c.x;
+  float3 m = 0.5 - cmy.y;
+  m.y = -m.y;
+  float3 y = 0.5 - cmy.z;
+  y.z = -y.z;
+  float3 tint = c + m + y;
   color.xyz *= (0.5 - abs(color.xyz - 0.5)) * tint + 1;
   color.xyz = bcsg.y * (color.xyz - 0.5) + (bcsg.x + 0.5);
   return saturate(color);

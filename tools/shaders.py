@@ -10,8 +10,8 @@ per table says how it is made, in the way of fxc, the SDK's command line compile
     // GLOBAL: LEGOBATMAN 0x00872fb0 g_unk00872fb0 vs_1_1 fullscreen_vx /Gpp /DNAME=VALUE
 
 That is the table's address and C++ name, the profile, the entry point and the options: /DNAME=VALUE defines a macro,
-the others are in FLAGS. A line with STUB in place of GLOBAL is a shader that does the same but is not made of the
-original's bytes yet. The compiler is d3dx9_35.dll (make vendor), which hands ps_1_x to d3dx9_31.dll with /LD.
+the others are in FLAGS. Every table is the original's, and make check keeps it so. The compiler is d3dx9_35.dll
+(make vendor), which hands ps_1_x to d3dx9_31.dll with /LD.
 """
 import re
 import shutil
@@ -28,7 +28,7 @@ SHADERS = match.SRC / "nu2api/nu3d/shaders"
 HOST = HERE / "exe/hlsl.cpp"
 CABS = [match.VC8.parent / "d3dx9" / name for name in ("AUG2007_d3dx9_35_x86.cab", "OCT2006_d3dx9_31_x86.cab")]
 FLAGS = {"/Zi": 0x1, "/Gpp": 0x20, "/Gfp": 0x400, "/LD": 0x10000}
-ENTRY = re.compile(r"^// (?:GLOBAL|STUB): LEGOBATMAN 0x([0-9a-f]{8}) (\w+) (\w+) (\w+)(.*)$", re.M)
+ENTRY = re.compile(r"^// GLOBAL: LEGOBATMAN 0x([0-9a-f]{8}) (\w+) (\w+) (\w+)(.*)$", re.M)
 
 
 def entries():
@@ -82,20 +82,13 @@ def compiled():
     return [(va, name, output.read_bytes()) for va, name, output in out]
 
 
-def stubs():
-    """The addresses of the shaders that are not the original's yet."""
-    return {int(va, 16) for src in SHADERS.glob("*.hlsl")
-            for va in re.findall(r"^// STUB: LEGOBATMAN 0x(\w+)", src.read_text(), re.M)}
-
-
 def made():
-    """What annotated/made.py asks for: [(address, linker name, file, bytes)] of the exact shaders. No bytes without the
+    """What annotated/made.py asks for: [(address, linker name, file, bytes)] of the shaders. No bytes without the
     shader compiler: CI does not have it, so there nobody compares them."""
-    known = stubs()
     here = all(cab.is_file() for cab in CABS) and shutil.which("wibo") and (shutil.which("7zz") or shutil.which("7z"))
     code = {va: data for va, _, data in compiled()} if here else {}
     return [(va, f"?{name}@@3PAIA", src.relative_to(match.SRC).as_posix(), code.get(va))
-            for va, name, src, *_ in entries() if va not in known]
+            for va, name, src, *_ in entries()]
 
 
 def build():
@@ -113,14 +106,14 @@ def build():
 
 def check(only):
     """How many shaders are not the original's."""
-    pe, wrong, tables, known = match.open_exe(), 0, compiled(), stubs()
+    pe, wrong, tables = match.open_exe(), 0, compiled()
     for va, name, code in tables:
         original = pe.get_data(va - pe.OPTIONAL_HEADER.ImageBase, len(code))
-        if original != code and only in (None, va) and (only or va not in known):
+        if original != code and only in (None, va):
             at = next(i for i, (a, b) in enumerate(zip(original, code)) if a != b)
             print(f"DIFF {va:#010x} {name}: {len(code)} bytes, not the original's from byte {at} on")
             wrong += 1
-    print(f"{len(tables)} shaders, {wrong} differ; {len(known)} known to (STUB)")
+    print(f"{len(tables)} shaders, {wrong} differ")
     return wrong
 
 
