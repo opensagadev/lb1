@@ -32,8 +32,8 @@ struct Slot005010c0 {
 };
 
 static const f32 g_unk0085e098 = 2.0f;
-static const nuvec_s g_unk0085e09c = {2.0f, 2.0f, 1.0f};
-static const f32 g_unk0085e0ac = 0.82f;
+static const nuvec_s kBigTLightColour = {2.0f, 2.0f, 1.0f};
+static const f32 kBigTLightConeCos = 0.82f;
 u8 g_unk009cd74c = 0;
 u8 g_unk009cd74d = 0;
 u8 g_unk009cd74e = 0;
@@ -112,8 +112,8 @@ void FUN_00501100(World00501100 *world) {
     }
     {
       Slot005010c0 **light = &g_unk009cd750[0];
-      const nuvec_s &colour = g_unk0085e09c;
-      f32 sine = g_unk0085e0ac;
+      const nuvec_s &colour = kBigTLightColour;
+      f32 sine = kBigTLightConeCos;
       *(nuvec_s *)(*light)->v48 = colour;
       Slot005010c0 *o = *light;
       o->f38 = (f32)NuACos(sine) * 0.0054931640625;

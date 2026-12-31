@@ -440,9 +440,9 @@ extern i32 g_unk009ce578[2];
 f32 SeekValF(f32 current, f32 target, f32 rate);
 void GizmoActivate(GIZMOSYS_s *gizmo_sys, GIZMO_s *gizmo, i32 active, i32 b);
 
-static const f32 g_unk0085f54c = 50.0f;
-static const f32 g_unk0085f550 = 110.0f;
-static const f32 g_unk0085f554 = 0.2f;
+static const f32 kNoiseFallSpeed = 50.0f;
+static const f32 kNoiseRiseSpeed = 110.0f;
+static const f32 kLiveNoise = 0.2f;
 
 void SecurityCamera::Update(f32 dt) {
   m_noFocusCameraTime = m_noFocusCameraTime + dt;
@@ -473,14 +473,14 @@ void SecurityCamera::Update(f32 dt) {
     if (g_unk009ce574 != 0)
       target = 1.0f;
     else
-      target = g_unk0085f554;
+      target = kLiveNoise;
     break;
   }
   f32 rate;
   if (target > f3e8)
-    rate = g_unk0085f550;
+    rate = kNoiseRiseSpeed;
   else
-    rate = g_unk0085f54c;
+    rate = kNoiseFallSpeed;
   f32 v = SeekValF(f3e8, target, rate * dt);
   f3e8 = v;
   f3e4 = v;
@@ -560,7 +560,7 @@ void SecurityCamera::FUN_00513a10() {
   }
 }
 
-static const f32 g_unk0085f588 = 0.15f;
+static const f32 kNoSignalTextScale = 0.15f;
 
 void SecurityCamera::Render() {
   SecurityCamera *base = this;
@@ -586,8 +586,8 @@ void SecurityCamera::Render() {
     if (st == 1 || st == 2) {
       static VuVec vt(0.5f, 0.66667f, 0.0f, 1.0f);
       depth = 0.5f;
-      RenderText(TTab[g_unk009cc704], &vt.x, g_unk0085f588, 0, 0x80, 0x80, 0x80,
-                 0x80, 0, 0);
+      RenderText(TTab[g_unk009cc704], &vt.x, kNoSignalTextScale, 0, 0x80, 0x80,
+                 0x80, 0x80, 0, 0);
     }
   }
   depth += 0.05f;

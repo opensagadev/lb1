@@ -902,7 +902,7 @@ extern f32 cutscenecam_focalLength;
 extern f32 cutscenecam_focusDistance;
 extern nuvec_s cutscenecam_focusloc;
 
-static const f32 g_unk0086e124 = 22.0f;
+static const f32 kMaxFarBlurFstop = 22.0f;
 void FUN_0063f0c0(void) {
   NU_POST_DOF_PARAMETERS blk;
   nuvec_s pos;
@@ -922,7 +922,7 @@ void FUN_0063f0c0(void) {
       }
       target = MiniCutCam != 0 ? 23.0f : dof_fstop;
       g_unk00acfbd4 = (target - g_unk00acfbd4) * 0.00390625 + g_unk00acfbd4;
-      if (g_unk00acfbd4 > 0.0f && g_unk00acfbd4 < g_unk0086e124) {
+      if (g_unk00acfbd4 > 0.0f && g_unk00acfbd4 < kMaxFarBlurFstop) {
         blk.far_distance = NuVecDist(&GameCam->position, &pos, 0);
         blk.near_distance = NuCameraFOVToFocalLen(global_camera.fov);
         blk.strength = NuCameraCalcAperture(blk.near_distance, g_unk00acfbd4);
