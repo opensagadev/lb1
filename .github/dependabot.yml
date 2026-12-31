@@ -1,6 +1,6 @@
 # Keeps the SHA-pinned actions in .github/workflows/ and the shared tools
-# (tools/decomp-tools, its latest release) current: one PR a week each at most,
-# reviewed like any other change.
+# (tools/decomp-tools, its latest release) current: at most one PR a week for the
+# actions and one a day for the tools, reviewed like any other change.
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -16,7 +16,7 @@ updates:
   - package-ecosystem: gitsubmodule
     directory: /
     schedule:
-      interval: weekly
+      interval: daily
     cooldown:
       default-days: 0  # else a new release waits for days
     commit-message:
