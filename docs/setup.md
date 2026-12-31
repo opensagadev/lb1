@@ -17,7 +17,7 @@ gitignored directories (`toolchain/`, `ghidra/`, `play/`, `build/`).
 | Ghidra extensions | ReVa 7.3.2, delinker 0.9.3, MachineLearning (bundled) | MCP for AI clients, `.obj` export, function finder |
 | binutils (`objdump`, `strings`) | any | quick looks at PE files |
 | objdiff | 3.8.3 | per-object diffing (optional) |
-| wine (WoW64 or multilib) + winetricks + a Vulkan driver | wine 11.0 | `make play`, `tools/playtest.py` |
+| wine (WoW64 or multilib) + winetricks + a Vulkan driver | wine 11.0 | `make play`, `tools/playtest.py`, the resources of `make exe` |
 | gamescope | 3.17 | `tools/playtest.py` only |
 
 The compiler (VC8 SP1) and the DirectX SDK (August 2007) are not packages

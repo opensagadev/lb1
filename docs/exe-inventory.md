@@ -34,8 +34,8 @@ No legal conclusions are drawn here.
 | SDK libraries, data | 366,136 | same | nothing |
 | unattributed code in the library ranges | 2,563 | 1,276 B: import thunks, from the link; 1,287 B: unknown (section 2) | nothing if a library turns up, else source |
 | NVIDIA code in the game ranges, and `CONST` | 1,543 | `make vendor`: NVIDIA's public `nvapi.lib`, a later one, so not these bytes; `tools/exe/nvidia.cpp` for what it lacks | a source file for four functions |
-| media resources: icons, GDF, two SPAFILE blobs | 1,516,358 (GOG) | extracted from the user's exe into a gitignored `.res` | a `.rc` or an extractor |
-| version and manifest resources | 1,386 (GOG) | same `.res`, or written by hand | a `.rc` or nothing |
+| media resources: icons, GDF, two SPAFILE blobs | 1,516,358 (GOG) | `make exe` takes them out of the user's exe | `src/resources/batman.rc` |
+| version and manifest resources | 1,386 (GOG) | compiled from source | `src/resources/batman.rc`, `batman.manifest` |
 | game data: strings, vtables, tables, shaders | 1,126,156 | see below | see below |
 | `.shr` section | 260 (GOG) | `[open]` (owner unknown) | `[open]` |
 | linker and compiler output: headers, thunks, padding, `.idata`, EH tables, debug directory, resource directory, checksum | 1,083,948 | produced by the compile and link | nothing |
@@ -220,5 +220,6 @@ In order.
    above (18 files, each likely two originals).
 6. **Vendor code.** The old `nvapi.lib` and nvpmapi (1,212 B): the public
    `nvapi.lib` links in their place, but has other bytes. 1,287 B are unknown.
-7. **`.res` from the user's exe**: 34 resources, 1,517,744 B.
+7. ~~**Resources**: 34, 1,517,744 B.~~ `make exe` makes the original's section,
+   at another address. `[confirmed]`
 8. **Post-link stamp**: TimeDateStamp, PDB path and GUID, checksum.

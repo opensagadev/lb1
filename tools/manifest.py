@@ -20,8 +20,8 @@ that no address has two functions (duplicate_addresses), that no two files'
 matched address ranges interleave (verify_layout), and that src/ compiles
 nothing that escapes all of this (tools/decomp-tools/annotated/surface.py).
 
-MANIFEST and CONSTS are written from the exe for the tools that search for a
-match. They say where each operand of the original points.
+MANIFEST is written from the exe for the tools that search for a match. It
+says where each operand of the original points.
 """
 import sys
 from pathlib import Path
@@ -34,13 +34,11 @@ ROOT = match.ROOT
 SYMBOLS = ROOT / "tools/symbols"
 HASHES = ROOT / "config/retail-hashes.csv"
 MANIFEST = ROOT / "build/manifest.tsv"
-CONSTS = ROOT / "build/consts.tsv"
-DATA = (match.VERSION,)
 STARTS = SYMBOLS / "starts.txt"
 UNCHECKED = ROOT / "tools/unchecked.tsv"
 NOTES, ONLY_NOTES = ROOT / "brain/fn", ROOT / "brain"
 PRAGMAS = {"data_seg"}  # nuwin32_unk.cpp puts a variable in the shared section .shr
-SWITCH = None
+OTHER_FILES = (".rc", ".manifest")  # src/resources/
 # Third-party code the game really was built from, asm and all. Pinned by
 # content: an edit to one of these files is checked like any other file.
 ALLOWED = {
