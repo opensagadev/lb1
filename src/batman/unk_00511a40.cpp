@@ -42,6 +42,8 @@ extern f32 g_unk00944a0c;
 extern f32 g_unk00944a08;
 f32 SeekValF(f32 current, f32 target, f32 step);
 
+static const f32 kShopFadeSpeed = 10.0f;
+
 void SHOPMENU_s::Update(f32 dt) {
   for (i32 i = 0; i < count; i++) {
     sizes[i] =
@@ -74,7 +76,7 @@ void SHOPMENU_s::Update(f32 dt) {
       state = 0;
     break;
   }
-  fade = SeekValF(fade, fade_target, 10.0f);
+  fade = SeekValF(fade, fade_target, kShopFadeSpeed);
   f32 inv = 1.0f / (f32)count;
   f32 d = inv * (f32)selected;
   ratio_target = d;

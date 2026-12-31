@@ -988,6 +988,8 @@ void FUN_005e44d0(GameObject_s *o) {
     o->p1578 = entry;
 }
 
+static const f32 kClimbSplinePull = 3.0f;
+
 i32 Unk_ClimbVelocity_005e4760(GameObject_s *o) {
   f32 speed;
   nuvec_s hit, d, e;
@@ -1014,7 +1016,7 @@ i32 Unk_ClimbVelocity_005e4760(GameObject_s *o) {
       FUN_0065f1d0((*(nugspline_s **)o->p1578), &o->collision_position, &hit,
                    &i0, &i1, 0, 0, 0);
       NuVecSub(&d, &hit, &o->collision_position);
-      NuVecScale(&d, &d, 3.0f);
+      NuVecScale(&d, &d, kClimbSplinePull);
       NuVecAdd(&o->target_velocity, &o->target_velocity, &d);
       nuvec_s *v = (*(nugspline_s **)o->p1578)->pts;
       NuVecSub(&e, &v[i0], &v[i1]);

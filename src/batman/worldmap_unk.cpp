@@ -284,6 +284,12 @@ struct Unk_00518580_s {
 
 i32 Unk_00518580_s::Get() { return value; }
 
+static const f32 kInfoHeight = 0.15f;
+static const f32 kRingWidth = 0.005f;
+static const f32 kHeroInfoDimAlpha = 0.3f;
+static const f32 kFadeLayerAlpha = 0.5f;
+static const f32 kPointerIdleScale = 1.5f;
+
 u32 __stdcall Unk_00518590(f32 r, f32 g, f32 b, u8 a) {
   return ((((a & 0xff) << 8 | (((i32)(b * 255.0)) & 0xff)) << 8 |
            (((i32)(g * 255.0)) & 0xff))
@@ -525,9 +531,10 @@ void WorldMap::RenderLocations() {
                                                 g_unk00944f61, s24, mtl974, 0);
 
     f32 r = (f32)(b->f4 * 0.35f);
-    Unk005c5050(&loc->pos.x, r, 0.005f, 0x40, mtl974, col2);
+    Unk005c5050(&loc->pos.x, r, kRingWidth, 0x40, mtl974, col2);
     f32 r2 = (f32)(b->f4 * 0.35f);
-    Unk005c5050(&loc->pos.x, (f32)(r2 - 0.005f), 0.005f, 0x40, mtl974, col2);
+    Unk005c5050(&loc->pos.x, (f32)(r2 - kRingWidth), kRingWidth, 0x40, mtl974,
+                col2);
     f32 d1 = (f32)(depth + 0.05f);
     depth = d1;
     u8 hi;
@@ -691,7 +698,7 @@ void WorldMap::RenderTrueHeroInfo(f32 dt) {
   }
   f9ac = SeekValF(f9ac, target, (f32)(dt * 500.0));
   if (loc != 0) {
-    target = 0.3f;
+    target = kHeroInfoDimAlpha;
   } else {
     target = 1.0f;
   }
@@ -940,13 +947,13 @@ void WorldMap::Update(f32 dt) {
       }
     }
   }
-  f32 target = area954 != 0 ? 1.0f : 1.5f;
+  f32 target = area954 != 0 ? 1.0f : kPointerIdleScale;
   f32 rate = (f32)(dt * 250.0);
   f984 = SeekValF(f984, target, rate);
   for (i32 n = 0; n < 3; n++) {
     tick968[n] += (i32)(g_unk0085fafc[n] * dt);
   }
-  f32 target2 = mode == 2 ? 0.5f : 0.0f;
+  f32 target2 = mode == 2 ? kFadeLayerAlpha : 0.0f;
   if (IsInteractiveMode() != 0 || mode == 2) {
     f9a8 = SeekValF(f9a8, target2, rate);
   }
@@ -971,7 +978,7 @@ void WorldMap::Update(f32 dt) {
 
 void WorldMap::RenderSelectedLocationInfo() {
   static f32 width = AtRunTime(0.7f);
-  static f32 height = AtRunTime(0.15f);
+  static f32 height = AtRunTime(kInfoHeight);
   static f32 line = AtRunTime(0.004f);
   static f32 text = AtRunTime(0.045f);
   f988 = depth;

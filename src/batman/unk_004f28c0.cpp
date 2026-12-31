@@ -57,6 +57,9 @@ extern "C" f32 NuFsqrt(f32 f);
 f32 NuFmin(f32 a, f32 b);
 f32 NuFmax(f32 a, f32 b);
 
+static const f32 kSonarStartDuration = 0.3f;
+static const f32 kSonarHoldDuration = 0.2f;
+
 // Arc sine in radians (same polynomial as NuASin in nuinline_unk.h, without the
 // final angle scale).
 static f32 FUN_004f29c0(f32 value);
@@ -415,9 +418,9 @@ void FUN_004f37e0(WORLDINFO_s *w, GameObject_s *o2) {
     GameAudio_PlaySfx(0x9d, &obj->collision_position, 0, 0);
     t = FRAMETIME;
     obj->context_timer = t + obj->context_timer;
-    if (obj->context_duration < 0.2f &&
+    if (obj->context_duration < kSonarHoldDuration &&
         (obj->p112c->buttons_held & g_unk0095e730))
-      obj->context_duration = 0.2f;
+      obj->context_duration = kSonarHoldDuration;
     obj->context_duration -= FRAMETIME;
     if (obj->context_duration <= 0.0f) {
       *(u8 *)&obj->character_context = 0xff;
@@ -528,7 +531,7 @@ void FUN_004f37e0(WORLDINFO_s *w, GameObject_s *o2) {
     }
     obj->s9d2 = ((u16)obj->context_animation);
     obj->context_timer = 0.0f;
-    obj->context_duration = 0.3f;
+    obj->context_duration = kSonarStartDuration;
     if (obj->p54->game_character->flags148 & 0x800000)
       obj->f988 = 4.8f;
     else

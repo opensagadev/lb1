@@ -43,6 +43,11 @@
 #include "unk_004f9850.h"
 #include "worldinfo_type_unk.h"
 #include <string.h>
+
+static const f32 kScreenAspect = 0.75f;
+static const f32 kMapCentre = 0.5f;
+static const f32 kMapMarkerScale = 0.4f;
+
 struct RTL_DATA;
 
 struct SpecialSlot {
@@ -575,10 +580,10 @@ WorldMapInfo::WorldMapInfo() {
     p->f3c = one;
     p++;
   } while (--i >= 0);
-  f518 = 0.4f;
-  f51c = 0.5f;
+  f518 = kMapMarkerScale;
+  f51c = kMapCentre;
   f520 = 0.6f;
-  f524 = 0.75f;
+  f524 = kScreenAspect;
   f514 = one;
   pointer_radius = g_unk00943260;
   f52c = 1.6f;
@@ -758,7 +763,7 @@ static void FUN_004f4ea0() {
     }
     pNuCam->aspect = 1.0f / r;
   } else {
-    pNuCam->aspect = 0.75f;
+    pNuCam->aspect = kScreenAspect;
   }
 }
 

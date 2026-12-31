@@ -222,6 +222,19 @@ Unk4785a0Ent g_unk0093c7b0[23] = {
 f32 g_unk0093cc50 = 1.0f;
 nuvec_s g_unk0093cd50 = {0.0f, -0.017f, 0.1f};
 f32 g_unk0093cd60 = 0.65f;
+
+static const f32 kMiniKitSize = 0.333f;
+static const f32 kMiniKitY = -0.65f;
+static const f32 kMiniKitX = -0.62f;
+static const f32 kMiniKitEndSize = 0.2f;
+static const f32 kTrueHeroX = 0.65f;
+static const f32 kItemNameY = -0.25f;
+static const f32 kCharacterNameY = 0.06f;
+static const f32 kMiniKitWait = 0.4f;
+static const f32 kPercentStartX = -3.0f;
+static const f32 kPercentX = 0.5f;
+static const f32 kRewardFadeTime = 0.75f;
+
 void FUN_004785a0(WORLDINFO_s *obj) {
   i32 count = 0;
   if (obj != 0) {
@@ -280,7 +293,7 @@ i32 FUN_004787b0(void) {
   g_unk009c51ec = -g_unk0093c774;
   g_unk00964318[0] = g_unk0096431c = 0xa2;
   g_unk009c51f0 = -g_unk0093c778;
-  g_unk009c51f4 = -3.0f;
+  g_unk009c51f4 = kPercentStartX;
   return 0;
 }
 
@@ -412,7 +425,7 @@ void FUN_00478900(STATUSPACKET_s *obj) {
       }
       q = (f32)(1.0 - (NuSinApprox(0x4000 - (i32)(q * -32768.0)) + 1.0) * 0.5);
       q = (f32)(q * 0.25);
-      g_unk009c51f4 = SeekLinearF(g_unk009c51f4, 0.5f, q);
+      g_unk009c51f4 = SeekLinearF(g_unk009c51f4, kPercentX, q);
     } else {
       a->timer = 0.0f;
       obj->stage->state = 0;
@@ -1024,7 +1037,7 @@ void MiniKit_Update(STATUS_STAGE_s *stage, void *pkt, f32 dt) {
     stage->timer = now;
     if (stage->duration <= now) {
       stage->timer = 0.0f;
-      stage->duration = 0.4f;
+      stage->duration = kMiniKitWait;
       stage->state = 3;
       PlaySfx("Jump", 0);
     }
@@ -1154,9 +1167,9 @@ void FUN_0047ae20(STATUS_STAGE_s *ctx, STATUSPACKET_s *player, f32 x) {
                       (i32)(NuFdiv(ctx->timer, ctx->duration - 0.25) * 16384.0 +
                             49152.0) +
                       0x4000) *
-                  (f64)0.333f);
+                  (f64)kMiniKitSize);
       } else {
-        g_unk0093c7a8 = 0.333f;
+        g_unk0093c7a8 = kMiniKitSize;
       }
     }
     if (player->new_minikits <= 0) {
@@ -1260,8 +1273,8 @@ void FUN_0047ae20(STATUS_STAGE_s *ctx, STATUSPACKET_s *player, f32 x) {
     return;
   }
   if (ctx->state < 5 || ctx->timer < ctx->duration) {
-    FUN_0064e870(0.0f, 0.0f, 1.1f, 0.333f, (f32)(g_unk0093c7a8 * (f64)0.333f),
-                 idx, player, d);
+    FUN_0064e870(0.0f, 0.0f, 1.1f, kMiniKitSize,
+                 (f32)(g_unk0093c7a8 * (f64)kMiniKitSize), idx, player, d);
   }
 }
 
@@ -2201,12 +2214,12 @@ void FUN_0047e300(STATUS_STAGE_s *ctx, STATUSPACKET_s *player, i32 active) {
     y = NuSinApprox((i32)(x * 16384.0));
     if (x > 0.0f ? 1 : 0) {
       g_unk00ad0280 = 0.0f;
-      y = (f32)(y * (f64)0.2f);
+      y = (f32)(y * (f64)kMiniKitEndSize);
       g_unk00ad0274 = Game_->areas[player->area->index].minikit_count;
-      FUN_0064e870(-0.62f, -0.65f, 1.1f, y, y,
+      FUN_0064e870(kMiniKitX, kMiniKitY, 1.1f, y, y,
                    Game_->areas[player->area->index].minikit_count, player,
                    0.0f);
-      FUN_00650760(0.65f, -0.65f, 1.1f, y, y,
+      FUN_00650760(kTrueHeroX, -0.65f, 1.1f, y, y,
                    Game_->true_hero_count[g_unk00ad02b4], player, 0.0f,
                    g_unk00ad02b4);
       CoinTotal_Draw(*player->score,
@@ -2220,12 +2233,12 @@ void FUN_0047e300(STATUS_STAGE_s *ctx, STATUSPACKET_s *player, i32 active) {
     FUN_0064f4d0(player, 0, x);
     y = NuSinApprox((i32)(x * 16384.0));
     if (x > 0.0f ? 1 : 0) {
-      y = (f32)(y * (f64)0.2f);
+      y = (f32)(y * (f64)kMiniKitEndSize);
       g_unk00ad0274 = Game_->areas[player->area->index].minikit_count;
-      FUN_0064e870(-0.62f, -0.65f, 1.1f, y, y,
+      FUN_0064e870(kMiniKitX, kMiniKitY, 1.1f, y, y,
                    Game_->areas[player->area->index].minikit_count, player,
                    0.0f);
-      FUN_00650760(0.65f, -0.65f, 1.1f, y, y,
+      FUN_00650760(kTrueHeroX, -0.65f, 1.1f, y, y,
                    Game_->true_hero_count[g_unk00ad02b4], player, 0.0f,
                    g_unk00ad02b4);
       CoinTotal_Draw(*player->score,
@@ -2423,14 +2436,15 @@ void FUN_0047ea60(STATUS_STAGE_s *stage, i32 unused, i32 draw) {
       alpha = NuCosApprox((i32)(alpha * 16384.0 + 32768.0)) + 1.0;
       FUN_0061f8c0(id, item, 0.0f, 0.0f, 0.0f, scale * 0.2f, 0x86, alpha, alpha,
                    1, 0);
-      SmartTextEx(TTab[*g_itemTable->items[g_unk009c5210].p10], 0.0f, -0.25f,
-                  kPanelZ, 0.5f, 0.5f, 0.5f, 0, g_unk00965b58, g_unk00965b5c,
-                  g_unk00ad0a08, 1.7f, 1, 0, 0, (u16)(alpha * 128.0));
+      SmartTextEx(TTab[*g_itemTable->items[g_unk009c5210].p10], 0.0f,
+                  kItemNameY, kPanelZ, 0.5f, 0.5f, 0.5f, 0, g_unk00965b58,
+                  g_unk00965b5c, g_unk00ad0a08, 1.7f, 1, 0, 0,
+                  (u16)(alpha * 128.0));
     } else if (stage->timer < 2.0f) {
       FUN_0061f8c0(id, item, 0.0f, 0.0f, 0.0f, 0.2f, 0x86, 1.0f, 1.0f, 1, 0);
-      SmartTextEx(TTab[*g_itemTable->items[g_unk009c5210].p10], 0.0f, -0.25f,
-                  kPanelZ, 0.5f, 0.5f, 0.5f, 0, g_unk00965b58, g_unk00965b5c,
-                  g_unk00ad0a08, 1.7f, 1, 0, 0, 0x80);
+      SmartTextEx(TTab[*g_itemTable->items[g_unk009c5210].p10], 0.0f,
+                  kItemNameY, kPanelZ, 0.5f, 0.5f, 0.5f, 0, g_unk00965b58,
+                  g_unk00965b5c, g_unk00ad0a08, 1.7f, 1, 0, 0, 0x80);
     } else if (stage->timer < 2.5f) {
       f32 time = stage->timer - 2.0;
       f32 slide = time * 2.0;
@@ -2449,9 +2463,10 @@ void FUN_0047ea60(STATUS_STAGE_s *stage, i32 unused, i32 draw) {
         time = 1.0f;
       }
       time = NuCosApprox((i32)((1.0f - time) * 16384.0 + 32768.0)) + 1.0;
-      SmartTextEx(TTab[*g_itemTable->items[g_unk009c5210].p10], 0.0f, -0.25f,
-                  kPanelZ, 0.5f, 0.5f, 0.5f, 0, g_unk00965b58, g_unk00965b5c,
-                  g_unk00ad0a08, 1.7f, 1, 0, 0, (u16)(time * 128.0));
+      SmartTextEx(TTab[*g_itemTable->items[g_unk009c5210].p10], 0.0f,
+                  kItemNameY, kPanelZ, 0.5f, 0.5f, 0.5f, 0, g_unk00965b58,
+                  g_unk00965b5c, g_unk00ad0a08, 1.7f, 1, 0, 0,
+                  (u16)(time * 128.0));
       if (!g_unk009c5218) {
         PlaySfx("Char_Icon_Slide", 0);
         g_unk009c5218 = 1;
@@ -2656,9 +2671,9 @@ void FUN_0047f9b0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 draw) {
     }
     FUN_0061f8c0(id, 0, x, y, 0.0f, size, 0x86, alpha, alpha, 1, 0);
     Text_SelectFont(WORLD);
-    SmartTextEx(TTab[(u32)CDataList[id].name_id], 0.0f, 0.06f, 1.0f, 0.5f, 0.5f,
-                0.5f, 0, g_unk00965b58, g_unk00965b5c, g_unk00ad0a08, 1.7f, 1,
-                0, 0, FUN_0073c960(fade * 128.0));
+    SmartTextEx(TTab[(u32)CDataList[id].name_id], 0.0f, kCharacterNameY, 1.0f,
+                0.5f, 0.5f, 0.5f, 0, g_unk00965b58, g_unk00965b5c,
+                g_unk00ad0a08, 1.7f, 1, 0, 0, FUN_0073c960(fade * 128.0));
     TextResetState_0059eee0(WORLD);
     break;
   }
@@ -2732,12 +2747,12 @@ void FUN_0047ffe0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
     }
     if ((packet->stage->type == 0x1a && packet->mission_state == 2) ||
         (stage->type == 0x17 && packet->challenge_state == 2)) {
-      f32 reward_end = stage->duration - 0.75;
+      f32 reward_end = stage->duration - kRewardFadeTime;
       if (previous < reward_end && stage->timer >= reward_end) {
         CoinTotalScale = 1.5f;
         NewStatusRumbleBuzz(-1, 0.0f, 0.1f, 0);
         PlaySfx("Shop_BuyCheat", 0);
-      } else if (stage->timer >= 0.75f && stage->timer < reward_end) {
+      } else if (stage->timer >= kRewardFadeTime && stage->timer < reward_end) {
         PlaySfx("PickupCoin", 0);
       }
     }
@@ -2873,21 +2888,22 @@ void FUN_00480420(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current) {
       f32 coin_slide;
       u32 score;
       f32 time;
-      if (stage->timer < 0.75f) {
+      if (stage->timer < kRewardFadeTime) {
         slide = stage->timer / 0.7f;
         progress = 0.0f;
       } else {
-        time = stage->duration - 0.75;
+        time = stage->duration - kRewardFadeTime;
         if (stage->timer < time) {
           slide = 1.0f;
-          progress = (stage->timer - 0.75f) / (time - 0.75f);
+          progress =
+              (stage->timer - kRewardFadeTime) / (time - kRewardFadeTime);
         } else {
-          slide = 1.0f - (stage->timer - time) / 0.75f;
+          slide = 1.0f - (stage->timer - time) / kRewardFadeTime;
           progress = 1.0f;
         }
       }
       coin_slide = slide;
-      if (stage->timer >= 0.75f) {
+      if (stage->timer >= kRewardFadeTime) {
         coin_slide = 1.0f;
       }
       score = packet->original_score;

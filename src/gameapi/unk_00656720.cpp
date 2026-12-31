@@ -73,6 +73,8 @@ struct NUMTL_P {
   f32 f70;
 };
 
+static const f32 kLightningBrightness = 0.25f;
+
 void LightningManager::Init() {
   Colour006567a0 white;
   hold_time = 0.0f;
@@ -84,9 +86,9 @@ void LightningManager::Init() {
   memset(specials, 0, 0xc0);
   memset(cut_strikes, 0, 0x300);
   // The original stores blue, then red, then green.
-  white.b = 0.25f;
-  white.r = 0.25f;
-  white.g = 0.25f;
+  white.b = kLightningBrightness;
+  white.r = kLightningBrightness;
+  white.g = kLightningBrightness;
   mtl_a = NuMtlCreate(1);
   mtl_b = NuMtlCreate(1);
   NuMemCpy((char *)mtl_a + 0x40, (char *)g_defaultMtl29edb64 + 0x40, 8);

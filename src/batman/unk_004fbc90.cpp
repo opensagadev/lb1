@@ -493,6 +493,8 @@ void FindAnglesXY(nuvec_s *direction, u16 *x_rotation, u16 *y_rotation);
 u16 SeekRot(u16 current, u16 target, f32 rate);
 struct BoltTypeKw_s *BoltType_FindByName(char *name, struct BTWorld_s *world);
 
+static const f32 kTorpedoDropSpeed = -2.0f;
+
 void HomeNearestTorpTarget(bolt_s *bolt, TORPEDOPACKET_s *packet) {
   BoltTypeKw_s *type =
       BoltType_FindByName((char *)bolt->type, (struct BTWorld_s *)WORLD);
@@ -550,7 +552,7 @@ void HomeNearestTorpTarget(bolt_s *bolt, TORPEDOPACKET_s *packet) {
     delta.y = 0.0f;
     f32 travel_time = (f32)(NuVecMag(&delta) / bolt->speed + (f64)0.05f);
     if (bolt->time == 0.0f) {
-      bolt->velocity.y = -2.0f;
+      bolt->velocity.y = kTorpedoDropSpeed;
     } else if ((!(bolt->time < 0.5f) || bolt->owner == NULL ||
                 !(bolt->owner->v964.x <= 0.0f)) &&
                (packet->flags & 0x10) == 0) {

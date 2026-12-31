@@ -182,13 +182,16 @@ extern i32 g_unk0095f578;
 extern i32 g_unk0095fe8c;
 extern u32 g_unk009c51d4;
 
+static const f32 kTakeOverBreakDistance = 5.0f;
+static const f32 kTakeOverRange = 3.0f;
+
 void FUN_004b6540(GameObject_s *obj_, i32 flag) {
   GameObject_s *obj = obj_;
   WORLDINFO_s *world;
   GameObject_s *best_target = 0;
   GameObject_s *target;
   GameObject_s *candidate;
-  f32 best = 3.0f;
+  f32 best = kTakeOverRange;
   f32 dist;
   f32 timer;
   nuvec_s own;
@@ -220,7 +223,7 @@ void FUN_004b6540(GameObject_s *obj_, i32 flag) {
         (target->flags1fc & 0x1000) && (u8)target->b257 == 0) {
       dist =
           NuVecDist(&obj->collision_position, &target->collision_position, 0);
-      if (dist > 5.0f) {
+      if (dist > kTakeOverBreakDistance) {
         ReleaseTakeOver(obj, 1);
         target->flags1418 &= ~0x800;
       }

@@ -936,12 +936,14 @@ void InteractiveDisplay::RenderOverlay() {
   }
 }
 
+static const f32 kInterlaceRepeat = 100.0f;
+
 void InteractiveDisplay::RenderInterlacePattern() {
   if (GetUsesInterlacePattern()) {
     u32 colour = InteractiveDisplay::MakeColour32(128, 128, 128, g_unk0095f880,
                                                   (numtl_s *)interlace_mtl, 0);
     IDVEC2_s pos = {0.0f, 0.0f, 0.0f, 0.0f};
-    IDVEC2_s size = {1.0f, 1.0f, 1.0f, 100.0f};
+    IDVEC2_s size = {1.0f, 1.0f, 1.0f, kInterlaceRepeat};
     Unk005c47c0(&pos, &size, colour, (numtl_s *)interlace_mtl, depth, 0);
     depth = depth + (f64)0.05f;
   }

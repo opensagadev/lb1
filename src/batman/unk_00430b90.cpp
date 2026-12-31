@@ -31,6 +31,9 @@ extern nuvec_s v000;
 extern i32 VehicleArea;
 extern i32 g_unk0095fea0;
 
+static const f32 kFreezeTime = 10.0f;
+static const f32 kShardLifeTime = 2.0f;
+
 i32 FreezePlayer(GameObject_s *obj, f32 amount, GameObject_s *attacker) {
   i32 delay;
 
@@ -56,7 +59,7 @@ i32 FreezePlayer(GameObject_s *obj, f32 amount, GameObject_s *attacker) {
                               (obj->flags1418 & 0x4000) == 0)) {
     ReleaseTakeOver(obj, 1);
     obj->flags1418 |= 0x4000;
-    obj->f988 = 10.0f;
+    obj->f988 = kFreezeTime;
     obj->character_context = 0x1e;
     obj->ice_scale = 0.0f;
     PlaySfxById(GetSfxId("FreezeGun_Hit"), &obj->collision_position);
@@ -169,7 +172,7 @@ void FUN_00430ff0(List00430f60 *l, f32 dt) {
       if (p->active) {
         f32 t = dt + p->f40;
         p->f40 = t;
-        if (t > 2.0f) {
+        if (t > kShardLifeTime) {
           p->active = 0;
           v.x = -1.0f;
           v.y = 0.175f;

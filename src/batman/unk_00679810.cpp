@@ -211,6 +211,11 @@ extern i32 Paused;
 
 void NuGScnRemove(nugscn_s *scene);
 
+static const f32 kLineWidth = 0.005f;
+static const f32 kStartFadeTime = 2.0f;
+static const f32 kToggleFadeTime = 0.6f;
+static const f32 kNodeStartScale = 0.8f;
+
 void WmVuVec::SetOrigin() {
   x = 0.0f;
   y = 0.0f;
@@ -428,7 +433,7 @@ void WorldMapBase::Unk00679140(f32 dt) {
   v100.y = out.y;
   v100.z = out.z;
   v100.w = out.w;
-  f220 = 0.8f;
+  f220 = kNodeStartScale;
 }
 
 void WorldMapBase::UpdateFade(f32 dt) {
@@ -689,7 +694,7 @@ void WorldMapBase::InitializePerm(char *name, variptr_u *buffer,
                                   variptr_u *buffer_end) {
   fade_end = 1.0f;
   alpha = 1.0f;
-  fade_duration = 2.0f;
+  fade_duration = kStartFadeTime;
   v930.y = 0.5f;
   v930.x = 0.5f;
   v930.z = 0.0f;
@@ -698,7 +703,7 @@ void WorldMapBase::InitializePerm(char *name, variptr_u *buffer,
   LoadSettings(name);
   InteractiveDisplay::InitializePerm(name, buffer, buffer_end);
   material = DynamicMaterialManager::m_oSingleton.GetMaterial(NULL, NULL, 2);
-  f34c = 0.005f;
+  f34c = kLineWidth;
   if (g_unk009c4a00)
     f350 = g_unk00967c74;
   else
@@ -800,7 +805,7 @@ void WorldMapBase::ToggleInteractive(int a, int b) {
   i950 = -1;
   if (IsInteractiveMode() != 0) {
     if (a != 0) {
-      FadeOut(0.6f);
+      FadeOut(kToggleFadeTime);
       fade_target = fade_target - (f64)0.2f;
       return;
     }
@@ -832,7 +837,7 @@ void WorldMapBase::ToggleInteractive(int a, int b) {
   fade_mode = 1;
   f920 = 1.0f / zoom_interactive_max;
   fade_end = 1.0f;
-  fade_duration = 0.6f;
+  fade_duration = kToggleFadeTime;
   fade_target = -0.0f;
   fade_from = alpha;
   Unk00679140(0.0f);

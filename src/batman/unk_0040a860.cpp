@@ -68,6 +68,12 @@ extern "C" char EdFileReadChar(void);
 extern "C" void EdFileRead(void *buf, i32 len);
 extern "C" void EdFileReadNuVec(nuvec_s *out);
 
+static const f32 kLaserWidth = 0.0001f;
+static const f32 kLaserLength = 0.02f;
+static const f32 kLaserWobble = 0.001f;
+static const f32 kBuildItLaserEnd = 0.2f;
+static const f32 kCountTextScale = 0.75f;
+
 static i32 Attractos_Load(void *context, void *unused) {
   WORLDINFO_s *world = (WORLDINFO_s *)context;
   if (world->attracto_count == 0) {
@@ -326,7 +332,7 @@ static void Attractos_Draw(void *context, void *unused, f32 dt) {
       numtx_s text_mtx = attracto->transform;
       NuMtxPreRotateY(&text_mtx, 0x8000);
       MatrixText(InteractiveDisplayQFont3DZ, text, 0.0002f, 0.52f, -0.35f,
-                 0.75f, 0.75f, 0,
+                 kCountTextScale, kCountTextScale, 0,
                  ((u8)((g_unk00a95078 * 0.2f + 0.6f) * 128.0f) << 24) |
                      0xffffff,
                  &text_mtx, 0);
@@ -756,9 +762,9 @@ void FUN_0040c550(GIZBUILDIT_s *obj) {
         return;
       }
       if (ratio > 0.0f) {
-        NuLgtLaser(0, 0.0001f, 0.02f, 0.001f, &top, &d,
-                   ((i32)(qrand() * 0.0019531548023223877) << 24) | 0xf0, 0.2f,
-                   len = NuVecDist(p, &top, &d));
+        NuLgtLaser(0, kLaserWidth, kLaserLength, kLaserWobble, &top, &d,
+                   ((i32)(qrand() * 0.0019531548023223877) << 24) | 0xf0,
+                   kBuildItLaserEnd, len = NuVecDist(p, &top, &d));
       }
       NuSpecialDrawAt((nuhspecial_s *)&entry->special, &mtx);
     }

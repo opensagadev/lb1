@@ -47,6 +47,10 @@ extern i32 g_unk0095fecc;
 
 extern nuvec_s v001;
 
+static const f32 kExplosionRadius = 0.75f;
+static const f32 kSingleBombType = 2.0f;
+static const f32 kTargetRange = 8.0f;
+
 void NuCameraTransformScreenClip(NUVEC *screen, NUVEC *world, i32 count,
                                  NUMTX *matrix);
 void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
@@ -143,7 +147,7 @@ static DETONATOR_s *Detonator_FindFreeSlot(GameObject_s *obj) {
     if (Cheat_IsOn(&g_unk00935f10[g_unk0095fb00]) && type == 0)
       max = type + 6;
     else
-      max = type == 2.0f ? 1 : 3;
+      max = type == kSingleBombType ? 1 : 3;
     i32 limit = max;
     i32 owned = 0;
     i32 slot = -1;
@@ -245,7 +249,7 @@ void Detonator_Explode(WORLDINFO_s *world, DETONATOR_s *det, i32 clear_char) {
     if (sfx >= 0)
       GameAudio_PlaySfx(sfx, &det->pos, 0, 0);
     GameCam_NewShake(GameCam, 1.0f, 1.0f, 1.0f);
-    radius = 0.75f;
+    radius = kExplosionRadius;
     if (Detonator->callback != 0)
       Detonator->callback(det, radius);
     type = det->type;
@@ -702,7 +706,8 @@ void Unk_005d6aa0(WORLDINFO_s *world, Unk5d6aa0Obj *obj) {
     }
   }
   {
-    f32 *b = (f32 *)FUN_005dda70((f32 *)obj, &dir.x, 8.0f, 0xe38, 0, 2, 0);
+    f32 *b =
+        (f32 *)FUN_005dda70((f32 *)obj, &dir.x, kTargetRange, 0xe38, 0, 2, 0);
     if (b != 0)
       obj->angle = (u16)NuAtan2D(b[0x58 / 4] - obj->x, b[0x60 / 4] - obj->z);
   }
