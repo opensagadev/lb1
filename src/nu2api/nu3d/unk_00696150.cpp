@@ -390,11 +390,15 @@ static PCShaderColour PCShaderUnpackColour(u32 colour, f32 alpha) {
   return result;
 }
 
-// 0x00695d80 belongs to this object but is defined in unk_00695180.cpp: with
-// its body in this file the compiler inlines it into 0x00696470.
-i32 ClampPositiveF32(f32 x);
-
 i32 Unk_00695d70(i32 a) { return a; }
+
+// Kept out of line: the original calls it from 0x00696470.
+#pragma auto_inline(off)
+i32 ClampPositiveF32(f32 x) {
+  f32 r = (x < 0.0f ? 0.0f : (x > 15.96875 ? 15.96875f : x));
+  return *(i32 *)&r;
+}
+#pragma auto_inline()
 
 // from saga-pc nu2api/nushaderobject.cpp
 static void PCShaderSamplerWrap(i32 u_mode, u32 stage, i32 v_mode) {
@@ -814,11 +818,8 @@ extern IDirect3DTexture9 *g_permGradTexture;
 // D3DSAMP_MIPMAPLODBIAS, with the global offset added.
 #define SetSamplerLodBias(parameter, texture_bias)                             \
   {                                                                            \
-    PC_SHADER_PARAMETER_LOCAL *parameter_v = (parameter);                      \
-    f32 texture_bias_v = (texture_bias);                                       \
-    f32 bias = texture_bias_v + g_unk029f2f7c;                                 \
-    PCDeviceSetSamplerState(parameter_v->register_index, 8,                    \
-                            ClampPositiveF32(bias));                           \
+    PCDeviceSetSamplerState((parameter)->register_index, 8,                    \
+                            ClampPositiveF32((texture_bias) + g_unk029f2f7c)); \
   }
 
 // Sends the material's values to every shader constant and sampler the shader

@@ -14,6 +14,32 @@
 static f32 NuSinApprox(i32 angle);
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
+TIMER g_unk00a94fa4 = {0};
+i32 g_unk00a94fb4 = 0;
+i32 g_unk00a94fb8 = 0;
+i32 g_unk00a94fbc = 0;
+TIMER PauseTimer = {0};
+TIMER g_unk00a94fd0 = {0};
+f32 FRAMETIME = 0.0f;
+f32 g_unk00a94fe4 = 0.0f;
+i32 g_unk00a94fe8 = 0;
+f32 DEFAULTFPS = 0.0f;
+TIMER g_unk00a94ff0 = {0};
+MAINFRAMECOUNTERS MainFrameCounters = {0};
+f32 DoubleScoreTime = 0.0f;
+TIMER JoinInTimer = {0};
+f32 g_unk00a9501c = 0.0f;
+TIMER GameTimer = {0};
+TIMER SuperStoryTimer = {0};
+TIMER g_unk00a95040 = {0};
+TIMER g_unk00a95050 = {0};
+TIMER g_unk00a95060 = {0};
+i32 g_unk00a95070 = 0;
+i32 FPSDISPLAY = 0;
+f32 g_unk00a95078 = 0.0f;
+f32 g_unk00a9507c = 0.0f;
+i32 do_multiframe_update = 0;
+
 // from saga legoapi/core/input/timer.cpp
 void ResetTimer(TIMER *timer, f32 reset_time) {
   timer->last_time_elapsed = reset_time;
@@ -21,8 +47,6 @@ void ResetTimer(TIMER *timer, f32 reset_time) {
   timer->time_elapsed_mod_seconds = NuFmod(reset_time, 1.0f);
   timer->update_count = 0;
 }
-
-extern f32 FRAMETIME;
 
 // from saga-pc legoapi/timing.cpp
 void UpdateTimer(TIMER *timer) {
@@ -59,34 +83,20 @@ extern f32 g_unk00ac9890;
 extern i32 g_unk00ac9458;
 extern f32 g_unk00aca078;
 extern f32 g_unk00aca07c;
-extern TIMER g_unk00a95040;
-extern TIMER g_unk00a94fd0;
 extern i32 g_unk009cba68;
-extern f32 g_unk00a9507c;
 
 extern i32 Paused;
 extern i32 screendump;
-extern TIMER PauseTimer;
-extern TIMER g_unk00a95060;
-struct TIMER_s;
-extern TIMER_s JoinInTimer;
 extern i32 CUTSTOPGAME;
 extern i32 g_unk00a96d34;
 extern GameObject_s *Player[8];
-TIMER g_unk00a94fa4 = {0};
-TIMER PauseTimer = {0};
-TIMER g_unk00a94fd0 = {0};
-extern TIMER g_unk00a95050;
 extern i32 BonusWinner;
-extern TIMER SuperStoryTimer;
 extern i32 ChallengeMode;
 extern TIMER ChallengeTimer;
 struct AREASAVE_s;
 extern AREASAVE_s *Game_AreaSave;
 extern MISSIONSYS *MissionSys;
 extern i32 netclient;
-extern f32 DoubleScoreTime;
-TIMER g_unk00a94ff0 = {0};
 extern i32 menu_flash;
 extern f32 MainRenderTargetTime;
 extern f32 MainRenderTime;
@@ -181,12 +191,6 @@ void FUN_005a10e0(WORLDINFO_s *world, f32 *game_time) {
   qrand();
 }
 
-MAINFRAMECOUNTERS MainFrameCounters = {0};
-TIMER_s JoinInTimer = {0};
-TIMER g_unk00a95040 = {0};
-TIMER g_unk00a95050 = {0};
-TIMER g_unk00a95060 = {0};
-
 // from saga-pc legoapi/timing.cpp
 void ResetFrameCounters(void) {
   MainFrameCounters.warmup_frame = 0;
@@ -195,8 +199,6 @@ void ResetFrameCounters(void) {
   MainFrameCounters.third_frame = -1;
   MainFrameCounters.fourth_frame = -1;
 }
-
-extern i32 do_multiframe_update;
 
 // from saga-pc legoapi/timing.cpp
 void UpdateFrameCounters(void) {

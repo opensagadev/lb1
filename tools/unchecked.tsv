@@ -42,18 +42,18 @@ eh	eb79279d5fd5eb8f9517f35add13ba67	src/batman/pc/nusound.cpp	__unwindfunclet$?F
 eh	9eaabdef9aceec4af0bef5e79b8201dd	src/batman/pc/nusound.cpp	__unwindfunclet$?FUN_00534160@Unk534160Obj@@QAEHPADH@Z$0
 eh	025f749824e87925f84588bb04b678f6	src/batman/pc/nusound.cpp	__unwindtable$?FUN_00533e90@Unk533e90Mgr@@QAEXHEE@Z
 eh	e50caa4061f1c31f42eabfeb6a75b85e	src/batman/pc/nusound.cpp	__unwindtable$?FUN_00534160@Unk534160Obj@@QAEHPADH@Z
+eh	dc10c6422c2e64d097c5b6670d9e26d1	src/batman/pc/oggreader.cpp	__ehfuncinfo$??1OggReader@@UAE@XZ
+eh	07732d7564c70c7bd54071450f66d215	src/batman/pc/oggreader.cpp	__ehhandler$??1OggReader@@UAE@XZ
+eh	47fbfd997fe36bc532f690e96e343239	src/batman/pc/oggreader.cpp	__unwindfunclet$??1OggReader@@UAE@XZ$0
+eh	aa2681a916366cf4be00a20134b40f7d	src/batman/pc/oggreader.cpp	__unwindtable$??1OggReader@@UAE@XZ
+eh	d85e31368cdd4c849da70d4f8e5b60cb	src/batman/soundqueue_unk.cpp	__ehfuncinfo$??0SoundQueue@@QAE@PAUSqSound@@H@Z
+eh	bfeec9ff08ce0a948b8c17e726a5e31b	src/batman/soundqueue_unk.cpp	__ehhandler$??0SoundQueue@@QAE@PAUSqSound@@H@Z
+eh	b515dd985b14d67831ec9717ae2cd84a	src/batman/soundqueue_unk.cpp	__unwindfunclet$??0SoundQueue@@QAE@PAUSqSound@@H@Z$0
+eh	47ba853f02ca376fe75dd62e6ffefcf5	src/batman/soundqueue_unk.cpp	__unwindtable$??0SoundQueue@@QAE@PAUSqSound@@H@Z
 eh	ab54aa1859259f5ad5a95403b96d3f72	src/batman/unk_0051e8d0.cpp	__ehfuncinfo$?FUN_00523e60@Unk00528e40Obj@@QAEXHH@Z
 eh	97e80615cda48ff15a9f046a8b686fc5	src/batman/unk_0051e8d0.cpp	__ehhandler$?FUN_00523e60@Unk00528e40Obj@@QAEXHH@Z
 eh	5f39f7630cf83151e431eb596a05eeb8	src/batman/unk_0051e8d0.cpp	__unwindfunclet$?FUN_00523e60@Unk00528e40Obj@@QAEXHH@Z$0
 eh	e318ef776a569b0b491173cb9633eefe	src/batman/unk_0051e8d0.cpp	__unwindtable$?FUN_00523e60@Unk00528e40Obj@@QAEXHH@Z
-eh	d85e31368cdd4c849da70d4f8e5b60cb	src/batman/unk_0053a490.cpp	__ehfuncinfo$??0SoundQueue@@QAE@PAUSqSound@@H@Z
-eh	bfeec9ff08ce0a948b8c17e726a5e31b	src/batman/unk_0053a490.cpp	__ehhandler$??0SoundQueue@@QAE@PAUSqSound@@H@Z
-eh	b515dd985b14d67831ec9717ae2cd84a	src/batman/unk_0053a490.cpp	__unwindfunclet$??0SoundQueue@@QAE@PAUSqSound@@H@Z$0
-eh	47ba853f02ca376fe75dd62e6ffefcf5	src/batman/unk_0053a490.cpp	__unwindtable$??0SoundQueue@@QAE@PAUSqSound@@H@Z
-eh	dc10c6422c2e64d097c5b6670d9e26d1	src/batman/unk_0053abe0.cpp	__ehfuncinfo$??1OggReader@@UAE@XZ
-eh	07732d7564c70c7bd54071450f66d215	src/batman/unk_0053abe0.cpp	__ehhandler$??1OggReader@@UAE@XZ
-eh	47fbfd997fe36bc532f690e96e343239	src/batman/unk_0053abe0.cpp	__unwindfunclet$??1OggReader@@UAE@XZ$0
-eh	aa2681a916366cf4be00a20134b40f7d	src/batman/unk_0053abe0.cpp	__unwindtable$??1OggReader@@UAE@XZ
 eh	ea630db1e6288fadefe52f92badbc5b1	src/gameapi/ai/aisys/AIBugPit.cpp	__ehfuncinfo$??0?$BattleGrid@UBUGDENSITYZONE@bugThing@@@@QAE@MABUAIVec@@0_N@Z
 eh	f8a85a644f000b493f42a5783fd82c20	src/gameapi/ai/aisys/AIBugPit.cpp	__ehfuncinfo$??0?$BattleGrid@UBUGSPLATTERZONE@bugThing@@@@QAE@MABUAIVec@@0_N@Z
 eh	a862d9b1efef259612c07a0fef97595e	src/gameapi/ai/aisys/AIBugPit.cpp	__ehfuncinfo$?Init@BugPitData@bugThing@@QAEXPAUbiospline_s@@MMPADHMMMMMMHPAPAUnugscn_s@@HH@Z
@@ -307,7 +307,6 @@ fn	979f2126eeeaf60feb1fe2dc12cc2bc2	src/batman/cable_unk.cpp	_ceilf
 fn	f1b611fae6377e900fbcf1ec6430bbe5	src/batman/cable_unk.cpp	float __cdecl ceil(float)
 fn	f544d54a2c47f7706522e516c45686af	src/batman/cnuconsole_unk.cpp	void __cdecl `dynamic atexit destructor for 'g_nuConsole''(void)
 fn	f84df7fcb40d999857c2f225108afd7e	src/batman/cnuconsole_unk.cpp	void __cdecl `dynamic initializer for 'g_nuConsole''(void)
-fn	926d974c0d32e9442e97e912f67e0b9f	src/batman/cnuconsole_unk.cpp	void __cdecl `dynamic initializer for 'g_unk009d5978''(void)
 fn	3811291c0de22ac2d872d0c69df4f91f	src/batman/gameai_unk.cpp	unsigned int __cdecl AiBaddieFlags(struct Ai445230Data *)
 fn	6050ef8392f2e203b54d9c7fe938cc55	src/batman/gameai_unk.cpp	unsigned int __cdecl AiObjBaddieFlags(struct Ai445230Obj *)
 fn	fac76a598d71554bc9a4cd4dad9ea0d7	src/batman/hub_unk.cpp	struct COLLECTION_s * __cdecl Unk_InlineUser_00493630(int *)
@@ -365,11 +364,11 @@ fn	dc70e6f95b6d350bcb421a6109a640b0	src/batman/pc/nusound.cpp	void __cdecl `dyna
 fn	09569d66385d2e2955f50ed612f4a270	src/batman/pc/windows.cpp	public: __thiscall NuKeyboardOwner::~NuKeyboardOwner(void)
 fn	43d6be0f6bad71f0050f1621bc2057aa	src/batman/pc/windows.cpp	void __cdecl `dynamic atexit destructor for 'nu_keyboard_owner''(void)
 fn	723a6342c1a55bd76fe6304876f53d6d	src/batman/pc/windows.cpp	void __cdecl `dynamic initializer for 'nu_keyboard_owner''(void)
-fn	040d0ab46df703e92c1010ced0cd46c1	src/batman/pcbatman.cpp	public: __thiscall PC_CONTROL_TEXT::PC_CONTROL_TEXT(void)
+fn	d35a999170ba595919b76278024e9b8e	src/batman/pcbatman.cpp	public: int __thiscall Unk408900Settings::GetMasterVolume(void)
+fn	29cb1760003c84ffd86f6f9292c60f4b	src/batman/pcbatman.cpp	public: int __thiscall Unk408900Settings::GetMusicVolume(void)
+fn	5f5c885a486254452c138b61b6bb030f	src/batman/pcbatman.cpp	public: int __thiscall Unk408900Settings::GetSfxVolume(void)
+fn	040d0ab46df703e92c1010ced0cd46c1	src/batman/pccontrol_unk.cpp	public: __thiscall PC_CONTROL_TEXT::PC_CONTROL_TEXT(void)
 fn	b7b58349dd3d3bbfed9940c87966efd3	src/batman/shop_unk.cpp	public: __thiscall ShopRepeatDelay::ShopRepeatDelay(void)
-fn	d35a999170ba595919b76278024e9b8e	src/batman/text_unk.cpp	public: int __thiscall Unk408900Settings::GetMasterVolume(void)
-fn	29cb1760003c84ffd86f6f9292c60f4b	src/batman/text_unk.cpp	public: int __thiscall Unk408900Settings::GetMusicVolume(void)
-fn	5f5c885a486254452c138b61b6bb030f	src/batman/text_unk.cpp	public: int __thiscall Unk408900Settings::GetSfxVolume(void)
 fn	820e1267fdcaee78f00128a724b946bc	src/batman/unk_0040d270.cpp	float __cdecl Unk_Fabs_0040d7a0(float)
 fn	5901f52ad09eceed534b0b15dd5c4ba0	src/batman/unk_0041d1c0.cpp	float & __cdecl At<float>(void *, int)
 fn	de35d0decefa325972fe06ea9fee13c5	src/batman/unk_0041d1c0.cpp	int & __cdecl At<int>(void *, int)
@@ -377,9 +376,6 @@ fn	892ee217e20cc1f4ca83e74b112dd1db	src/batman/unk_0041d1c0.cpp	int __cdecl Puls
 fn	863700fea5578956a47d23d981e44295	src/batman/unk_0041d1c0.cpp	int __cdecl RemoteNumberText_Find(char *)
 fn	ac5961c950c8dda084fbdbcfb6d42e81	src/batman/unk_0041d1c0.cpp	void __cdecl Set423780(char *, short *, short)
 fn	366d5c4d9a4429be715720709119fa10	src/batman/unk_004916c0.cpp	void __cdecl `dynamic initializer for 'g_unk009c7fe8''(void)
-fn	22f571937d8e599559d8c0d6dbdcf752	src/batman/unk_00492480.cpp	void __cdecl Unk_InlineUser_AddSub_004924b0(float *)
-fn	1239758b00664c55f7350bbc6db58203	src/batman/unk_00492480.cpp	void __cdecl Unk_InlineUser_VecWrap_004924e0(float *)
-fn	bf23b08918a5a549bb9bd30556462a37	src/batman/unk_00492480.cpp	void __cdecl Unk_InlineUser_unk_00492480(float *, float, int)
 fn	2db8cd8d381015be1fdfa3ee4ec14430	src/batman/unk_004b18d0.cpp	void __cdecl `dynamic initializer for 'g_unk009c9e7c''(void)
 fn	dd4e61d809691e89b2761f31c7a34622	src/batman/unk_004db8b0.cpp	void __cdecl `dynamic atexit destructor for 'g_unk009ca360''(void)
 fn	d32059d52d56295824c5cda41c705540	src/batman/unk_004db8b0.cpp	void __cdecl `dynamic initializer for 'g_unk009ca360''(void)
@@ -703,6 +699,7 @@ fn	84474fb489601699d21816fa762b9f13	src/nu2api/nucore/numem_gen.cpp	int __cdecl 
 fn	1b0a68036061586d683c6a23a78aa8ef	src/nu2api/numath/numath_includes.cpp	_expf
 fn	f2458912e02a8288b4057308365976ee	src/nu2api/numath/numath_includes.cpp	_logf
 fn	bd4638935f8b809770b29c1f16f93000	src/nu2api/nustream/pc/nustreamprocessmanager_pc_unk.cpp	void __cdecl `dynamic initializer for 'theStreamProcessManager''(void)
+fn	926d974c0d32e9442e97e912f67e0b9f	src/nu2api/nuwin32/d3dCalls_unk.cpp	void __cdecl `dynamic initializer for 'g_unk009d5978''(void)
 pp	88b24510fc63697c16986aef50715592	src/batman/aiactions_unk.cpp	if 0
 pp	2695cf4102065376158e4a388494c068	src/batman/credits_unk.cpp	if 0
 pp	88d96840858df7f385db7970a9ce79cc	src/batman/gameobjects_unk.cpp	if 0
@@ -802,7 +799,7 @@ pp	296b86677fd70651ea0f3daf378a95ea	src/nu2api/numath/nuinline_scalar_unk.h	ifnd
 pp	5820c4688859aadd7cbf7bd633227760	src/nu2api/numath/nutrig_unk.h	ifndef NUSINAPPROX_LINKAGE
 pp	95585de00f428569e80780d9704fb89d	src/nu2api/numath/nuvec_unk.cpp	#define NUMTX_GET_ROW_VEC(mtx, row) ((nuvec_s *)&((mtx)[0].m##row##0))
 pp	97bf6f4da0a30aa18b0f9be70fed909c	src/nu2api/numusic/sfx_unk.c	ifndef MAX
-sec	79667c99963e7a4b5860dcaa705599a3	src/batman/cnuconsole_unk.cpp	.CRT$XCU
+sec	98214ad4898f65687a04679fccf79455	src/batman/cnuconsole_unk.cpp	.CRT$XCU
 sec	de5fa76f0043082a31458abf58671db9	src/batman/job_occlusion.cpp	.CRT$XCU
 sec	47885016c24033023c8fa98e8bf1feb1	src/batman/pc/d3dCore.cpp	.CRT$XCU
 sec	9b5737296b68bd2a92652fe723398411	src/batman/pc/nusound.cpp	.CRT$XCU
@@ -828,3 +825,4 @@ sec	85d1b136b6d599c39a064f50eb01ab8f	src/nu2api/nu3d/unk_005941c0.cpp	.CRT$XCU
 sec	70ce25e33d151b2e60c8ae46d33ae6b6	src/nu2api/nu3d/unk_00696150.cpp	.CRT$XCU
 sec	39bf75c8abc8c59d020f379649718f22	src/nu2api/nustream/nustreamprocessjob_api_unk.cpp	.CRT$XCU
 sec	3e8de72e28056053b933a94fce457117	src/nu2api/nustream/pc/nustreamprocessmanager_pc_unk.cpp	.CRT$XCU
+sec	bcc5d1ecdf3ae877f0e6dc57fd71584f	src/nu2api/nuwin32/d3dCalls_unk.cpp	.CRT$XCU

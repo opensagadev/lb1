@@ -65,24 +65,10 @@ ASM = {
 # debt: split the file, delete the entry (one that no longer interleaves with a
 # file outside this table is an error, so the table only shrinks).
 LAYOUT_EXEMPT = {
-    "src/batman/cnuconsole_unk.cpp":
-        "56 matched functions in 2 runs of the exe with 6 functions of 1 other file between them",
-    "src/batman/hub_unk.cpp":
-        "54 matched functions in 2 runs of the exe with 5 functions of 1 other file between them",
-    "src/batman/text_unk.cpp":
-        "29 matched functions in 5 runs of the exe with 3093 functions of 139 other files between them",
-    "src/batman/unk_0053a490.cpp":
-        "29 matched functions in 2 runs of the exe with 1 functions of 1 other file between them",
-    "src/gameapi/gameobjects_unk.cpp":
-        "9 matched functions in 5 runs of the exe with 85 functions of 4 other files between them",
-    "src/gameapi/lighting_unk.cpp":
-        "45 matched functions in 6 runs of the exe with 25 functions of 5 other files between them",
+    "src/batman/pccontrol_unk.cpp":
+        "holds the compiler's array constructor helper ??_H 0x4087a0, which lies in pcbatman.cpp's run: the linker kept that object's copy, and nothing pcbatman.cpp has now makes the compiler emit one",
     "src/nu2api/nu3d/nudiagnostic_unk.cpp":
         "one empty function 0x6fce80 inside nu3dall_unk.cpp's run, whose callers did not see its body",
-    "src/nu2api/nu3d/unk_00695180.cpp":
-        "holds ClampPositiveF32 0x695d80, which lies in unk_00696150.cpp's run",
-    "src/nu2api/nusound/nusound3_include_unk.cpp":
-        "15 matched functions in 2 runs of the exe with 12 functions of 4 other files between them",
 }
 
 from annotated.verifying import *  # noqa: E402,F403

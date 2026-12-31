@@ -1,9 +1,9 @@
 #pragma once
 // The 16-byte vector and 4x4 matrix whose constructors are emitted by every
-// file that has nuinline_unk.h; the exe keeps the ones of pcbatman.cpp, the
-// first object. Every member is an inline of the original header: the exe has
-// one copy of each, in the first object that uses it. VuVec and VuMtx are the
-// Mac's names.
+// file that has nuinline_unk.h; the exe keeps the ones of pccontrol_unk.cpp,
+// the first object. Every member is an inline of the original header: the exe
+// has one copy of each, in the first object that uses it. VuVec and VuMtx are
+// the Mac's names.
 
 #include "nuinline_fn_unk.h"
 #include "numtx_inline_unk.h"

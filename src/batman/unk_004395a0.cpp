@@ -5,6 +5,8 @@
 #include "../gameapi/area_unk.h"
 #include "../gameapi/cheats_unk.h"
 #include "../gameapi/customiser_settings_unk.h"
+#include "../gameapi/cutscene/cutinfo_unk.h"
+#include "../gameapi/edgizshadow_unk.h"
 #include "../gameapi/emptystring_unk.h"
 #include "../gameapi/gameobject_unk.h"
 #include "../gameapi/gamepads_unk.h"
@@ -403,6 +405,50 @@ void BuildRippleMtx(numtx_s *matrix, nuvec_s *normal, nuvec_s *position, u16,
   NuMtxSetRotationX(matrix, temp_xrot);
   NuMtxRotateY(matrix, temp_yrot);
   NuMtxTranslate(matrix, position);
+}
+
+struct BurnParams00439fd0 {
+  i32 enabled;
+  i32 w1, w2, w3, w4;
+  f32 intensity;
+  i32 w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20;
+};
+struct Light00439fd0 {
+  char pad0[4];
+  u8 enabled;
+};
+extern CUTINFO_s *g_unk00aca71c;
+extern nulight_s *PCShadowCurrentLight;
+extern f32 FRAMETIME;
+i32 Players_AveragePos(struct nuvec_s *position,
+                       struct SOCKPOSITION_s *socket_position);
+void edrtlCalculateBurnoutEx(struct BURN_SET *set, BURN_PARAMETERS *parameters,
+                             NUVEC *camera_position, f32 frame_time);
+void Unk_SetPostBlock(void *unused, BURN_PARAMETERS *src);
+extern "C" void NuRndrSetShadowCoefficient(i32 index, f32 value);
+void UpdateShadowFlag(void);
+
+void FUN_00439fd0(void *view) {
+  BurnParams00439fd0 parameters;
+  nuvec_s average;
+  parameters.enabled = 0;
+  memset(&parameters.w1, 0, 0x50);
+  if ((g_unk00aca71c == NULL || (g_unk00aca71c->flags & 0x80) == 0) &&
+      WORLD->burnset != NULL) {
+    edrtlCalculateBurnoutEx((struct BURN_SET *)WORLD->burnset,
+                            (BURN_PARAMETERS *)&parameters,
+                            (nuvec_s *)&global_camera.mtx.m30, FRAMETIME);
+  }
+  if (parameters.intensity > 0.0f) {
+    Unk_SetPostBlock(view, (BURN_PARAMETERS *)&parameters);
+  }
+  if ((Players_AveragePos(&average, NULL) != 0 || netclient != 0) &&
+      ((Light00439fd0 *)PCShadowCurrentLight)->enabled != 0) {
+    NuRndrSetShadowCoefficient(0, WORLD->shadow_editor->coefficients[0]);
+    NuRndrSetShadowCoefficient(1, WORLD->shadow_editor->coefficients[1]);
+    NuRndrSetShadowCoefficient(2, WORLD->shadow_editor->coefficients[2]);
+    UpdateShadowFlag();
+  }
 }
 
 extern i32 g_unk00ac9588;
