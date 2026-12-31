@@ -88,14 +88,14 @@ JOBS = {
     "match": "`make check`",
     "completeness": "every game function matched, and the site builds",
 }
-STEPS = ("format", "no cache of its own", "shared tools", "fetch the compiler", "matches", "progress", "site")
+STEPS = ("format", "no cache of its own", "shared tools", "fetch the compiler", "matches", "shared tools find mistakes", "progress", "site")
 GREEN = "`check` passed on {sha}, every part of it:"
 RED = "I am sorry to say `check` did not pass on {sha}:"
 RED_LINES = "What it had to say:\n\n```\n{lines}\n```"
 RED_MORE = "\n\nAnd {n} more of the kind, which `make check` will list for you."
 RED_KIND = {
     "DIFF": ("A `DIFF` is a function of `config/symbols.csv` whose compiled bytes, or the things it refers to, "
-             "disagree with the manifest. `make match FUNC=0x<address>` shows the difference at home; should it "
+             "disagree with `config/retail-hashes.csv`. `make match FUNC=0x<address>` shows the difference at home; should it "
              "resist, put that function back as `main` has it rather than leave it claiming a match."),
     "LINT": ("Each `LINT` line names a file and says what it wants done to it; do as it asks and it is satisfied. "
              "One that points to `tools/unchecked.tsv` has found something nothing compares with the original: "
@@ -136,7 +136,7 @@ EXE_OK = "All in order against the original: {verdict}"
 EXE_BAD = "I regret that main is at odds with the original: {verdict}"
 AUDIT_TITLE = "The audit finds main at odds with the original"
 AUDIT_BODY = ("I regret to report that `main` at {sha} does not stand up against the original executable. "
-              "CI cannot see this: it compares against the manifest, and the manifest is evidently behind "
+              "CI cannot see this: it compares against `config/retail-hashes.csv`, which is evidently behind "
               "or mistaken.\n\n```\n{log}\n```\n\nI ran `tools/match.py` and `make check`; the commit carries the status `exe`. I shall close "
               "this myself as soon as all is in order again.")
 AUDIT_AGAIN = "Still amiss as of {sha}, I am afraid.\n\n```\n{log}\n```"
@@ -146,7 +146,7 @@ REFRESH_BODY = ("The audit found `main` at {sha} in order against the original (
                 "`make refresh` had the following to say for itself:\n\n```\n{stat}\n```\n\nThese are the "
                 "tracked files only `make refresh` writes (docs/pipeline.md): sizes, stub scores, the "
                 "numbers. Nothing here was written by hand. The maintainer's machine merges it once `check` is "
-                "green, unless the manifest itself changed: then it waits for him. The next audit replaces it.")
+                "green, unless `config/retail-hashes.csv` changed: then it waits for him. The next audit replaces it.")
 REFRESH_STALE = "`main` has caught up with this, so it is no longer wanted. I have closed it."
 
 
@@ -603,7 +603,7 @@ def sh(*cmd, check=True):
 
 # each check of the audit, and the line it prints once it has judged src/
 JUDGES = ((["tools/match.py"], r"\d+/\d+ bytes matched, \d+ function\(s\) differ"),
-          (["make", "-s", "check"], r"\d+ functions match the manifest, \d+ differ"))
+          (["make", "-s", "check"], r"\d+ functions match the hashes, \d+ differ"))
 
 
 def audit():

@@ -1,8 +1,9 @@
-# match manifest
+# how a match is checked
 
 CI has no copy of the game, so it can't compare our code with the original.
-`tools/symbols/manifest.tsv` lets it anyway: per function, a hash of the
-original's bytes. CI compiles `src/`, hashes our bytes the same way, compares.
+`config/retail-hashes.csv` lets it anyway: a hash of the original's bytes, for
+each function and variable. `make check` compiles `src/`, fills in every
+address and compares the hashes. The other opensaga decomps check theirs the same way.
 
 ```
 make check     # what CI runs (needs VC8, not the exe)
@@ -15,7 +16,7 @@ make refresh   # rebuild it and the other generated files (needs the exe; mainta
 |---|---|
 | changes | finds out whether only docs changed |
 | format | `make fmt-check` |
-| match | `make check` |
+| match | `make check`, that no hash main has was altered, and `tools/decomp.py selfcheck`: the shared tools still find mistakes |
 | completeness | `tools/progress.py --complete`, and builds the site |
 | check | the required status: passes only if every job above did |
 
@@ -27,31 +28,17 @@ Where it sits among the other generated files: `docs/pipeline.md`.
 
 ## what's in it
 
-One line per possible (start, length) of a function in the game:
+`address,size,sha256`, with the first 128 bits of the hash, for
 
-| column | what |
-|---|---|
-| `addr` | where the function starts |
-| `len` | how long it could be (some addresses have more than one candidate) |
-| `hash` | sha256 (128 bits) of the original's bytes, operands below zeroed |
-| `relocs` | `offset:target` the original calls/jumps to (must be relocations in ours) |
-| `values` | `offset:value` address-like operands (relocation in ours, or exactly this value) |
+- every length that a function of the game could have at each possible start
+- every variable that `src/` defines
+- every string literal, float constant, import and thunk that
+  `config/symbols.csv` names. An import has the hash of its name
 
-`tools/symbols/consts.tsv` goes with it: `addr kind hash` for read-only data the
-operands point at (`4`/`8` = a float/double of that size, `s`/`w` = a narrow/wide
-string up to its NUL), 64 bits of sha256 each, so a float constant or string
-literal can be compared without the bytes being published.
-
-`tools/symbols/recorded.tsv` holds what else the comparison reads from the exe:
-the initial value of each variable ours points at (hashed), vtable slots,
-import slots, CRT functions, class names, thunks and padding.
-
-`manifest.tsv` and `consts.tsv` are built from the exe,
-`tools/symbols/functions.tsv` and `starts.txt`; the generator never reads
-`src/` for them, so a PR can't change what it's checked against. The
-rows of `recorded.tsv` are what the comparison of `src/` asked the exe for, so
-a variable or vtable that is new, or has changed size, fails until the
-maintainer refreshes.
+It is written from the exe by `tools/decomp.py retail`, a part of `make refresh`.
+The rows of functions need only the exe, `tools/symbols/functions.tsv` and
+`starts.txt`, never `src/`, so a PR can't change what it's checked against. A
+variable that is new, or has changed size, fails until its hash is added.
 `src/` does reach `functions.tsv` between two refreshes: it is Ghidra's dump,
 and `make ghidra-import` seeds Ghidra with the starts and matched sizes in
 `src/` (merged, checked code). Read its diff before committing it.
@@ -85,8 +72,6 @@ What exists today of the following is pinned by content in
 | `sec` | a section the game's code has no need for (`.CRT$XCU`, TLS, ...) |
 | `pp` | a preprocessor branch the build doesn't compile, and a `##` |
 | `path` | a statement with `__FILE__` in it, however it is spelled, and how the function it is passed to is declared |
-| `file` | an operand that is a `__FILE__` string |
-| `ref` | an operand or vtable slot whose name nothing settles: the pair of our symbol and the original's address |
 | `dup` | a name defined in more than one file |
 
 `tools/manifest.py allow` rewrites the file. Nothing runs it automatically, and
@@ -96,33 +81,23 @@ for the first time without a row, isn't a PR that merges itself.
 
 ## what a pass proves
 
-What `make match` proves: identical bytes outside
-relocations, plus relocations sit exactly where the original's operands are,
-plus initial values, vtable slots, imports and CRT functions, no game code left
-out of the matched functions, plus the length is one the
-original's code allows (ends on an instruction, nothing earlier jumps past it,
-only padding up to Ghidra's size). A wrong guess in the manifest can make a correct match fail
-(tell us), never a wrong one pass.
+The function has exactly the original's bytes, addresses included, once it is
+linked where the original is. The addresses come from `config/symbols.csv` and
+nowhere else. So loading the wrong global, calling the wrong function or a wrong
+struct offset fails, and so does a name that has no address there. A variable has
+to hold the original's bytes in the same way, the pointers in it included. The
+functions of the libraries that the original is linked with, such as the C runtime,
+are compared too, from the library's own file. And no game code may be left out:
+`GAP` names a stretch that no function has.
 
-**Relocation targets** (a whole-tree `make check`; not when you name files):
-every relocation of our object is resolved to a game address without the exe
-and compared with what the manifest recorded for that operand: target +
-addend must equal it, after following the exe's incremental-link thunks.
-Resolved by the row that `config/symbols.csv` has for the mangled name (the
-same file's own `file.cpp:symbol` wins), a label in the
-function's own section (jump tables), `__real@` float constants and string
-literals (our bytes hashed and compared with `consts.tsv`; `__FILE__` strings
-are skipped). A global without a row is taken to be at the address in its
-name (`g_unk029f08a0`, `DAT_00850fac`, `g_9cdff8`, `g_str0086fa9c`), and so is
-a function without one (`FUN_006fda60`). Imports and CRT functions are
-resolved by the names `recorded.tsv` keeps. So loading the wrong global,
-calling the wrong function or a wrong struct offset in an addend fails with
-`DIFF ... relocation at +0x..`. A target nothing names (a global or a function
-with neither) is counted as "unverified" and not checked: give it a row to get it
-checked. A number with no relocation that is a thunk's address or one of a row
-fails too, and so does a symbol that would need two addresses or a name
-with two rows. `tools/match.py` runs the same logic against the exe
-(pre-commit hook); `docs/pipeline.md` lists what neither sees.
+`config/symbols.csv` also has rows for what has no name in the source: string
+literals (`??_C@...`), float constants (`__real@...`), imports (`__imp_...`), and
+the incremental-link thunks (`@ILT+N(NAME)`) through which the original calls some
+functions. `tools/decomp.py retail` keeps those up to date. Two names for one
+address have a row each; the one without a size is the second.
+
+A hash only tells that something differs. `DIFF` says which function, and what is
+missing if it is an address; `make match FUNC=0x...` shows the rest, with the exe.
 
 **Layout:** the linker lays one translation unit out contiguously, so the
 matched functions of one `.cpp` must sit in one address range that no other
@@ -158,19 +133,11 @@ one, in a PR that shows both of these:
 
 ## what it publishes
 
-About 17,000 entries, 2.4 MB, plus 26,600 constant hashes, 0.7 MB. The
-brute-force figures were measured on 2026-12-13:
-
-- **in the clear:** function addresses and lengths, call targets, every
-  address-like operand. That's the call graph: anyone with the game gets it from Ghidra.
+- **in the clear:** addresses, lengths and names. Anyone with the game gets them
+  from Ghidra.
 - **hashed:** the rest. A hash can be brute-forced only when few bytes are
-  unknown: 2,221 functions have 4 or fewer (11 KB, 0.4% of the code, 2^32
-  guesses each), nearly all thunks and 1-3 instruction stubs. A smarter attack
-  in testing got 555 functions of 24 bytes or less; nothing bigger.
-- **hashed, short:** the 4- and 8-byte float constants and the strings in
-  `consts.tsv`, and variables' initial values in `recorded.tsv` (64 bits each). Those can be guessed: a float from its hash in
-  seconds, a short string from a dictionary. They are values and identifiers,
-  not code; the hash only lets CI confirm a literal without the original's text.
+  unknown, which means thunks, functions of a few instructions, small variables,
+  constants and short strings.
 
 For scale: every function already matched in `src/` compiles to the exact
 original bytes (https://lb1.dev has the count). That's what a matching
@@ -178,6 +145,6 @@ decomp is.
 
 ## when it's wrong
 
-`make check` says `no manifest entry` or `the original's could be N B` but
+`make check` says `the original's could be N B` or `has no hash there` but
 `make match` says MATCH: open an issue with the address. Fix goes in
 `starts()`/`ends()` in `annotated/hashes.py` of the shared tools (or `starts.txt`), then regenerate.

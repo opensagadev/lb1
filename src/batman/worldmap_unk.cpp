@@ -21,9 +21,6 @@
 char *g_unk00944e54[7] = {
     "batmobile",  "batboat",    "batwing",
     "twofacevan", "penguinsub", "jokercopter"}; // per-episode cutscene names
-__declspec(align(16)) f32 g_unk00944e70[4] = {1.0f, 0.0f, 0.0f, 1.0f};
-__declspec(align(16)) f32 g_unk00944e80[4] = {0.0f, 1.0f, 0.0f, 1.0f};
-__declspec(align(16)) f32 g_unk00944ec0[4] = {0.0f, 0.0f, 0.0f, 1.0f};
 __declspec(align(16)) f32 g_unk00944f10[4] = {1.0f, 1.0f, 0.0f, 1.0f};
 f32 g_unk00944f28 = 0.08f;
 f32 g_unk00944f2c = 0.001f;
@@ -284,12 +281,6 @@ struct Unk_00518580_s {
 
 i32 Unk_00518580_s::Get() { return value; }
 
-static const f32 kInfoHeight = 0.15f;
-static const f32 kRingWidth = 0.005f;
-static const f32 kHeroInfoDimAlpha = 0.3f;
-static const f32 kFadeLayerAlpha = 0.5f;
-static const f32 kPointerIdleScale = 1.5f;
-
 u32 __stdcall Unk_00518590(f32 r, f32 g, f32 b, u8 a) {
   return ((((a & 0xff) << 8 | (((i32)(b * 255.0)) & 0xff)) << 8 |
            (((i32)(g * 255.0)) & 0xff))
@@ -515,6 +506,9 @@ char *NuIToA(i32 value, char *buffer, i32 radix);
 
 #define BeaconProgress(b) ((f32)((b)->fc > 0.0f ? (b)->f8 / (b)->fc : 0.0f))
 
+static const f32 g_unk0085f878 = 0.06f;
+static const f32 kRingWidth = 0.005f;
+
 void WorldMap::RenderLocations() {
   i32 count = location_count;
   for (i32 i = 0; i < count; i++) {
@@ -546,7 +540,7 @@ void WorldMap::RenderLocations() {
     u32 colour = b->location->complete == 0
                      ? ((Color_00518680 *)this)->Pack(hi)
                      : ((Color_005185f0 *)this)->Pack(hi);
-    RenderSquare(loc->pos, 0.06f, colour, mtl998, d1);
+    RenderSquare(loc->pos, g_unk0085f878, colour, mtl998, d1);
     f32 d_pop = (f32)(depth - 0.05f);
     depth = d_pop;
 
@@ -674,6 +668,8 @@ void WorldMap::RenderPointer() {
     }
   }
 }
+
+static const f32 kHeroInfoDimAlpha = 0.3f;
 
 void WorldMap::RenderTrueHeroInfo(f32 dt) {
   VuVec pos;
@@ -908,6 +904,9 @@ extern WORLDINFO_s *WORLD;
 GameObject_s *GetNamedGameObject(AISYS_s *aisys, char *name);
 i32 Episode_CountOpenAreas(i32 episode, i32 filter);
 
+static const f32 kFadeLayerAlpha = 0.5f;
+static const f32 kPointerIdleScale = 1.5f;
+
 void WorldMap::Update(f32 dt) {
   for (i32 i = 0; i < AREACOUNT; i++) {
     SetAreaOpenComplete(i, Game_AreaSave[i].open,
@@ -976,6 +975,8 @@ void WorldMap::Update(f32 dt) {
   }
 }
 
+static const f32 kInfoHeight = 0.15f;
+
 void WorldMap::RenderSelectedLocationInfo() {
   static f32 width = AtRunTime(0.7f);
   static f32 height = AtRunTime(kInfoHeight);
@@ -1010,7 +1011,7 @@ void WorldMap::RenderSelectedLocationInfo() {
       InteractiveDisplay::MakeColour32(0xff, 0xff, 0xff, glow, mtl974, 0);
   f32 k = height * 0.5f / NuFabs(d.y);
   VuVec end = ref - d * k;
-  Unk005c73e0(&p.x, &end.x, line, color, mtl974, 0, g_unk00944e70);
+  Unk005c73e0(&p.x, &end.x, line, color, mtl974, 0, (f32 *)&VuVec_X);
   depth -= 0.05f;
   RenderRectangle((IDVEC2_s *)&ref, width, height, &color, mtl974, depth);
   depth += 0.05f;

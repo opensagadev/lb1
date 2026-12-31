@@ -8,8 +8,8 @@ is out of date.
 
 One thing decides whether a function is matched: **`make check`**
 (`tools/manifest.py verify -s`). It compiles `src/` with VC8 and compares
-every function of `config/symbols.csv` with `tools/symbols/manifest.tsv`, hashes of the
-original (`docs/manifest.md`). It needs no exe, so CI runs exactly that:
+every function and variable of `config/symbols.csv` with `config/retail-hashes.csv`,
+hashes of the original (`docs/manifest.md`). It needs no exe, so CI runs exactly that:
 on every PR and every push to main, from a fresh checkout
 with only the compiler cached. CI's answer is the final one.
 
@@ -19,7 +19,7 @@ The rest are closer or faster looks at the same question:
 |---|---|---|
 | `make match FUNC=0x...` | the diff against the real bytes, instruction by instruction, and wrong globals and callees | VC8, exe |
 | `make match` (no `FUNC`) | what only the whole tree shows: vtable slots, and game code no matched function has (see below) | VC8, exe |
-| `tools/reloccheck.py` | what each relocation points at, and the initial value of every variable of ours it points at (by the type the compiler recorded), read from the exe. `make check` runs the same against `tools/symbols/recorded.tsv` | VC8, exe |
+| `tools/reloccheck.py` | what each relocation points at, and the initial value of every variable of ours it points at (by the type the compiler recorded), read from the exe. | VC8, exe |
 | the pre-commit hook | both of those and `make check`, on the files you staged (every file when a header is staged) | VC8, exe |
 
 `make match` exits nonzero on any of:
@@ -34,15 +34,11 @@ The rest are closer or faster looks at the same question:
   a matched function nor the nvapi assembly.
 
 **What CI cannot see**, having no exe: nothing that `make match`
-fails on, as of the last `make refresh`. What a refresh has not recorded
-(a new or resized variable, a new vtable) fails instead of passing. Neither
-compares the address (as opposed to the value) of a float constant, exception
-tables and funclets, functions without a row, or whether a symbol without
-one is the right name for the original's address (a library function
-outside `CRT` in `tools/reloccheck.py`, a vtable slot; the run prints how
-many). Except for the first, `make check` holds these as they were when the
-maintainer last reviewed `tools/unchecked.tsv` (`docs/manifest.md`): it can't
-tell that they are right, only that they haven't changed.
+fails on. What has no hash yet (a new or resized variable) fails instead of
+passing. Neither compares exception tables and funclets, or functions without a
+row. `make check` holds these as they were when the maintainer last reviewed
+`tools/unchecked.tsv` (`docs/manifest.md`): it can't tell that they are right,
+only that they haven't changed.
 
 Every function that `config/symbols.csv` gives an address has to be byte-exact:
 `make check` fails for any other, however well it plays, so only exact ones
@@ -77,7 +73,7 @@ and `exe-map.tsv` for the map; `tools/decomp.py linkstat` says how each is count
 | `config/symbols.csv` | the address of each function and variable, one row each: `address,symbol,size,ctype,unit`. The address is a function's identity; its name and file can change. `make symbols` brings the names, sizes and files up to date from `src/`; a new address is given with `make symbols SET="0x... name"` |
 | `brain/**` | notes (`brain/README.md`) |
 | `tools/symbols/confirmed.txt`, `rejected.txt` | names checked by hand, and Mac pairings proven wrong |
-| `tools/symbols/starts.txt` | function starts the manifest generator can't find by itself |
+| `tools/symbols/starts.txt` | function starts `tools/decomp.py retail` can't find by itself |
 | `tools/symbols/skip.txt` | addresses `make new` shouldn't offer at random |
 | `tools/symbols/mac-1.0.1.nm` | the Mac build's symbol table |
 
@@ -90,8 +86,7 @@ It needs the exe, so the maintainer runs it on main and commits what changed.
 |---|---|---|
 | `tools/symbols/functions.tsv` | Ghidra's stats dump: its rows inside the game code (`GAME` in `tools/progress.py`) | `tools/progress.py --functions` (skipped without the Ghidra project) |
 | `tools/symbols/pc-names.csv` | exe, Mac binary, `mac-1.0.1.nm`, `functions.tsv`, `confirmed.txt`, `rejected.txt` | `tools/macnames.py` (skipped without the Mac binary) |
-| `tools/symbols/manifest.tsv`, `consts.tsv` | the exe, `functions.tsv`, `starts.txt` | `tools/manifest.py generate` |
-| `tools/symbols/recorded.tsv` | the exe, `src/` | `tools/manifest.py generate` |
+| `config/retail-hashes.csv`, and the literals, imports and thunks of `config/symbols.csv` | the exe, `functions.tsv`, `starts.txt`, the variables in `src/` | `tools/decomp.py retail` |
 | `docs/linkmap.md` | exe, Ghidra's stats dump | `tools/decomp.py linkmap` (skipped without the Ghidra project) |
 | `tools/symbols/sizes.tsv` | exe, `config/symbols.csv`, the compile | `tools/progress.py --refresh` |
 | `tools/symbols/fuzzy.tsv` | exe, the stubs in `src/` | `tools/progress.py --refresh` |
@@ -100,17 +95,16 @@ It needs the exe, so the maintainer runs it on main and commits what changed.
 
 `matching.json` has the same format as in every opensaga decomp: each function and variable, exact, different or unwritten,
 and three percentages. Fuzzy and exact match are over all code and data, the libraries' included, and whole exe match compares
-the linked exe with the original byte by byte. A function that uses a name without a row in `config/symbols.csv` counts as different,
-although `make check` passes it: a link needs one name for each address. Only a refresh writes these files, so a PR never
+the linked exe with the original byte by byte. Only a refresh writes these files, so a PR never
 conflicts over them.
 
-The manifest generator never reads `src/`, so a PR can't change what it is
-judged against. A PR that changes only `src/` and `config/symbols.csv` merges itself when `check` is
+The hashes of functions never depend on `src/`, and CI fails when a hash that main
+has was altered, so a PR can't change what it is judged against. A PR that changes only `src/` and `config/symbols.csv` merges itself when `check` is
 green (`tools/alfred.py`; `brain/` too, if a maintainer wrote it); one that
 touches anything else, `tools/`, `.github/` or the `Makefile` say, needs the
 maintainer (`.github/CODEOWNERS`). `src/` does reach the next refresh:
 `make ghidra-import` seeds Ghidra with the function starts and matched
-sizes in `src/`, so `functions.tsv`, and the manifest made from it, follow
+sizes in `src/`, so `functions.tsv`, and the hashes made from it, follow
 merged code. Read their diffs before committing them.
 
 What pins the inputs that are not in the repo:
@@ -133,8 +127,8 @@ they feed the site and `make next`:
 - `sizes.tsv` has the exact size of every matched function Ghidra sized
   wrongly or missed: what it compiles to, which is what the exe has. A
   function matched since the last refresh is counted at the longer of
-  Ghidra's size and the manifest's shortest, and no start of Ghidra's inside
-  it counts, so a merged match or manifest fix shows without waiting for a
+  Ghidra's size and the shortest one with a hash, and no start of Ghidra's inside
+  it counts, so a merged match or a fixed length shows without waiting for a
   refresh. That can be short of the real size (a switch's jump table) and is
   never over it. After `make refresh` the matched bytes of `make progress`
   equal `tools/match.py`'s to the byte.
@@ -142,7 +136,7 @@ they feed the site and `make next`:
 
 ## the audit
 
-CI has no exe, so it judges `src/` against the manifest. After every merge
+CI has no exe, so it judges `src/` against hashes. After every merge
 that changes what is built, within about 45 minutes while it is on, the
 maintainer's machine judges main against the exe itself:
 `tools/alfred.py audit` runs `tools/match.py` and `make check` on main's
@@ -158,7 +152,7 @@ head, then, as the repo's GitHub App (Alfred):
   becomes his one open PR from branch `alfred/refresh`, replaced by each later
   run. The machine merges it as the maintainer once `check` is green, so the
   README, the badges and lb1.dev follow main by themselves. If
-  `functions.tsv`, `manifest.tsv` or `consts.tsv` changed it waits for him:
+  `functions.tsv` or `config/retail-hashes.csv` changed it waits for him:
   those decide what counts as matched.
 
 Only those verdict lines leave the machine: no bytes of the exe, no
@@ -207,8 +201,8 @@ already has its `exe` status.
 | a shared header or struct layout | nothing extra: every file that includes it is recompiled | the hook and CI print `DIFF` for each function that no longer matches; fix it or put the function back |
 | a function moves to another file | move it, `make symbols` | `make check`: `LAYOUT` if the file's functions now interleave with another file's |
 | a real name turns up | rename it in `src/`, `make symbols` | the hook warns when `src/` contradicts `confirmed.txt` |
-| a function Ghidra missed | write it, `make symbols SET="0x... name"`. If `make check` says `no manifest entry`, add the address to `starts.txt`; the maintainer runs `make refresh` | `make check` fails until the manifest has it |
+| a function Ghidra missed | write it, `make symbols SET="0x... name"`. If `make check` says it `has no hash there`, add the address to `starts.txt`; the maintainer runs `make refresh` | `make check` fails until `config/retail-hashes.csv` has it |
 | a function becomes matched | delete its `brain/fn/` note, or add `[confirmed] matched` to it | `make check`: `LINT` naming the note |
-| the Ghidra analysis is redone | `make refresh` | the diffs of `functions.tsv` and `manifest.tsv` show every function whose bounds moved, and `make check` judges all of `src/` against the new manifest |
+| the Ghidra analysis is redone | `make refresh` | the diffs of `functions.tsv` and `retail-hashes.csv` show every function whose bounds moved, and `make check` judges all of `src/` against the new hashes |
 | matched code turns up outside the game code that is counted | add its region to `GAME` in `tools/progress.py`, `make refresh` | `make progress` prints `NOT COUNTED` with the number of functions and the first address |
 | a tool changes what it writes | `make refresh` in the same PR | the PR's `check` job runs the new tool on the new files |

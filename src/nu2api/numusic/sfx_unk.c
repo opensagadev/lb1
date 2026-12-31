@@ -947,7 +947,7 @@ void fnAudioAudio(NUFPAR *fpar) { g_audioVersion = NuFParGetFloat(fpar); }
 
 extern SFX_FILE_INFO *g_sfxFileInfo;
 extern char g_sfxFilenameSlots[1601][64];
-static i32 g_unk00a27b2c = 0;
+static i32 g_sfxEntIdx = 0;
 static i32 g_numSfxNames = 0;
 extern i32 g_sfxRefCounts[1601];
 
@@ -1002,7 +1002,7 @@ void fnAudioSample(NUFPAR *fpar) {
 
       if ((SFXE.flags & 0xc0000) == 0) {
         i = 0;
-        for (; i < g_unk00a27b2c; i++) {
+        for (; i < g_sfxEntIdx; i++) {
           if (NuStrICmp(g_sfxFileInfo[i].filename, path) == 0) {
             SFXE.flags = (SFXE.flags & ~0x7fffu) | (i & 0x7fff);
             SFXE.f3c = g_sfxFileInfo[i].filename;
@@ -1010,29 +1010,29 @@ void fnAudioSample(NUFPAR *fpar) {
             break;
           }
         }
-        if (i == g_unk00a27b2c) {
-          g_sfxFileInfo[g_unk00a27b2c].filename =
+        if (i == g_sfxEntIdx) {
+          g_sfxFileInfo[g_sfxEntIdx].filename =
               g_sfxFilenameSlots[g_numSfxNames];
-          g_sfxFileInfo[g_unk00a27b2c].pitch = 0x75a;
-          g_sfxFileInfo[g_unk00a27b2c].index = i - g_sfxFileCount + 0x1000;
-          g_sfxFileInfo[g_unk00a27b2c].static_sample = 0;
+          g_sfxFileInfo[g_sfxEntIdx].pitch = 0x75a;
+          g_sfxFileInfo[g_sfxEntIdx].index = i - g_sfxFileCount + 0x1000;
+          g_sfxFileInfo[g_sfxEntIdx].static_sample = 0;
           NuStrNCpy(g_sfxFilenameSlots[g_numSfxNames++], path, 0x40);
-          g_sfxRefCounts[g_unk00a27b2c] = 1;
-          SFXE.f3c = g_sfxFileInfo[g_unk00a27b2c].filename;
-          SFXE.flags = (SFXE.flags & ~0x7fffu) | (g_unk00a27b2c & 0x7fff);
-          g_unk00a27b2c++;
+          g_sfxRefCounts[g_sfxEntIdx] = 1;
+          SFXE.f3c = g_sfxFileInfo[g_sfxEntIdx].filename;
+          SFXE.flags = (SFXE.flags & ~0x7fffu) | (g_sfxEntIdx & 0x7fff);
+          g_sfxEntIdx++;
         }
       } else {
         SFXE.flags = (SFXE.flags & ~0x7fffu) | (-1 & 0x7fff);
         i = 0;
-        for (; i < g_unk00a27b2c; i++) {
+        for (; i < g_sfxEntIdx; i++) {
           if (NuStrICmp(g_sfxFileInfo[i].filename, path) == 0) {
             SFXE.f3c = g_sfxFileInfo[i].filename;
             g_sfxRefCounts[i]++;
             break;
           }
         }
-        if (i == g_unk00a27b2c) {
+        if (i == g_sfxEntIdx) {
           NuStrNCpy(g_sfxFilenameSlots[g_numSfxNames++], path, 0x40);
           SFXE.f3c = g_sfxFilenameSlots[g_numSfxNames - 1];
         }
@@ -1264,7 +1264,6 @@ typedef struct sfxent_s {
 } SFXENT;
 
 extern NUFPCOMJMP g_audioCom2[];
-i32 g_sfxEntIdx;
 
 NUFPAR *NuFParCreate(char *filename);
 i32 NuFParGetLine(NUFPAR *parser);
@@ -1367,7 +1366,7 @@ void PauseGameAudio(i32 ignored) {
 
 void Unk_0055a600(void) {}
 
-i32 Unk_0055a610(void) { return g_unk00a27b2c; }
+i32 Unk_0055a610(void) { return g_sfxEntIdx; }
 
 i32 Unk_0055a620(void) { return g_soundNameIndex; }
 

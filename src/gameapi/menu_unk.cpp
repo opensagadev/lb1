@@ -125,8 +125,6 @@ extern MENUFNINFO MenuInfo[0x64];
 
 extern i32 MenusUsed;
 extern i32 MenuLanguages;
-// MENUHEADERR/G/B and header_r/g/b are also static in saveload_unk.cpp,
-// probably one file in the original: MenuEnterSave needs them static.
 static u8 MENUHEADERR = 0;
 extern u8 MENUNORMALB;
 extern u8 MENUENTRYR;
@@ -1076,9 +1074,9 @@ extern i32 memcard_cardchanged;
 extern i32 Menu_DisableCancel;
 extern i32 Menu_InSaveFlow;
 extern i32 Menu_LastFlow;
-extern i32 lastslot;
-extern i32 slideright;
-extern i32 slideleft;
+static i32 lastslot = 0;
+static i32 slideright = 0;
+static i32 slideleft = 0;
 
 void MenuEnterSave(MENU *menu) {
   MenuSaveOccurred = 0;
@@ -2101,9 +2099,6 @@ f32 menu_pulsate = 0.0f;
 void (*predrawfn)(menu_s *menu) = 0;
 i32 MenuDrawDropShadows = 0;
 i32 Menu_DisableCancel = 0;
-i32 lastslot = 0;
-i32 slideright = 0;
-i32 slideleft = 0;
 NUMTL *MenuFadeMtl = 0;
 i32 g_unk00ad6334 = 0;
 i32 CurrentMenuId = 0;
@@ -2118,3 +2113,5 @@ u8 MENUWARNG = 0;
 u8 MENUWARNB = 0;
 u8 MENUFLASH0R = 0;
 u8 MENUFLASH1G = 0;
+
+#include "saveload_unk.cpp"

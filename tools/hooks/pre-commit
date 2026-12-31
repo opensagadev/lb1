@@ -3,7 +3,7 @@
 # (needs the exe, and the Mac binary in orig/donors/) and stage tools/symbols/pc-names.csv. Then the shared checks of
 # tools/decomp-tools/annotated/hooks/pre-commit, for commits that touch src/.
 # Nothing else generated is committed here: the files derived from the exe
-# (tools/symbols/fuzzy.tsv, sizes.tsv, manifest.tsv, ...) would make every PR
+# (config/retail-hashes.csv, tools/symbols/sizes.tsv, ...) would make every PR
 # touch tools/ and conflict with each other. The maintainer regenerates them
 # on main with `make refresh` (docs/pipeline.md). The map and todo list are
 # built by CI on push to main (.github/workflows/progress.yml).

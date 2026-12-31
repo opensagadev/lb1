@@ -45,6 +45,7 @@ void Unk_00678b60(char *name); // empty in the release build
 
 // Mac: class VuVec. UpdatePointer 0x679e10 needs Length and operator* spelled
 // this way, which the shared VuVec cannot have, so it has its own name here.
+typedef VuVec SharedVuVec;
 #define VuVec WmVuVec
 struct __declspec(align(16)) VuVec {
   VuVec() {}
@@ -211,30 +212,11 @@ extern i32 Paused;
 
 void NuGScnRemove(nugscn_s *scene);
 
-static const f32 kLineWidth = 0.005f;
-static const f32 kStartFadeTime = 2.0f;
-static const f32 kToggleFadeTime = 0.6f;
-static const f32 kNodeStartScale = 0.8f;
-
 void WmVuVec::SetOrigin() {
   x = 0.0f;
   y = 0.0f;
   z = 0.0f;
   w = 1.0f;
-}
-
-struct VecMinView {
-  float x, y, z;
-  void Min(VecMinView *o);
-  void Max(VecMinView *o);
-};
-
-void VecMinView::Min(VecMinView *o) {
-  NuVecMin((struct nuvec_s *)this, (struct nuvec_s *)this, (struct nuvec_s *)o);
-}
-
-void VecMinView::Max(VecMinView *o) {
-  NuVecMax((struct nuvec_s *)this, (struct nuvec_s *)this, (struct nuvec_s *)o);
 }
 
 struct Unk_00678cf0_s {
@@ -407,6 +389,8 @@ void WorldMapBase::FadeOut(f32 duration) {
 struct nuhspecial_s;
 nuvec_s *NuSpecialGetPos(nuhspecial_s *sp);
 
+static const f32 kNodeStartScale = 0.8f;
+
 void WorldMapBase::Unk00679140(f32 dt) {
   VuVec v;
   VuVec out;
@@ -548,10 +532,8 @@ void WorldMapBase::GetBounds(VuVec *mn, VuVec *mx) {
       if (n == 0) {
         *mn = *mx = p;
       } else {
-        NuVecMin((struct nuvec_s *)mn, (struct nuvec_s *)mn,
-                 (struct nuvec_s *)&p);
-        NuVecMax((struct nuvec_s *)mx, (struct nuvec_s *)mx,
-                 (struct nuvec_s *)&p);
+        ((SharedVuVec *)mn)->Min((const SharedVuVec &)p);
+        ((SharedVuVec *)mx)->Max((const SharedVuVec &)p);
       }
       n++;
     }
@@ -690,6 +672,9 @@ f32 FUN_00679c40() {
 
 void WorldMapBase::FUN_00679c60() { UpdateLocationNodesScale(0.0f, 1); }
 
+static const f32 kLineWidth = 0.005f;
+static const f32 kStartFadeTime = 2.0f;
+
 void WorldMapBase::InitializePerm(char *name, variptr_u *buffer,
                                   variptr_u *buffer_end) {
   fade_end = 1.0f;
@@ -801,6 +786,8 @@ void WorldMapBase::Update(f32 dt) {
   UpdateFade(dt);
 }
 
+static const f32 kToggleFadeTime = 0.6f;
+
 void WorldMapBase::ToggleInteractive(int a, int b) {
   i950 = -1;
   if (IsInteractiveMode() != 0) {
@@ -863,8 +850,6 @@ void WorldMapBase::parse_location(NUFPAR *fp) {
     NuVecAddInline(0, 0, 0);
     NuVecSubInline(0, 0, 0);
     NuVecMagSqrInline(0);
-    NuVecMinInline(0, 0, 0);
-    NuVecMaxInline(0, 0, 0);
     NuVec4ZeroW1Inline(0);
   }
   WorldMapBase *map = pCurrentLoadDataMap;

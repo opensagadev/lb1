@@ -113,7 +113,7 @@ that differ. Usual causes: operation order, a field's type (`int` against
 
 - Commit through the hooks (`make hooks`). They format and re-check the files
   you touched (the whole tree if a header changed) with `tools/match.py`
-  (bytes and what they refer to) and the manifest CI uses, so green here is
+  (bytes and what they refer to) and the hashes CI uses, so green here is
   green there. Don't use `--no-verify`.
 - Smaller PRs merge faster: one file or subsystem is ideal.
 - Title it `area: what changed` (`gameapi: one definition of GIZMO_s`); it
@@ -164,7 +164,7 @@ What his comment can say, and what to do:
 The lines he quotes from a red `check` are `make check`'s own:
 
 - `DIFF  <addr> <name>: ...` a function of `config/symbols.csv` whose bytes or
-  relocation targets disagree with the manifest. `make match FUNC=0x<addr>`
+  relocation targets disagree with the original. `make match FUNC=0x<addr>`
   shows the difference; if it will not match, put the function back.
 - `LINT  <file>: ...` a rule about a file (a `brain/fn/` note for a function
   that is matched now, a source file the checker refuses). The line says
@@ -187,7 +187,7 @@ against the real exe (commit status `exe`, `docs/pipeline.md`).
 
 ### no test files
 
-`make check` is the test: `src/` compiles to the bytes in the manifest. We
+`make check` is the test: `src/` compiles to the bytes of the original. We
 don't add unit tests, test files or test CI steps, and a PR that adds one
 will have it removed. That includes a regression test for a `tools/` fix.
 Small tool changes are verified by reading them; run the tool with your

@@ -1617,9 +1617,6 @@ struct CD3DCore {
 struct CD3DCoreRes : CD3DCore {
   void FUN_0052e210();
 };
-struct PC_DEVICE_BACKEND : CD3DCoreRes {
-  bool SupportsMultisample(i32 type);
-};
 struct CD3DCoreGrab;
 extern CD3DCoreGrab g_d3dCoreGrab;
 
@@ -1646,18 +1643,17 @@ void FUN_006c4110(bool confirmed) {
     g_PCSettings.force_shader_model = d;
     g_unk00ad6294.Fill();
     g_unk00ad6294.f18 = c;
-    (*(PC_DEVICE_BACKEND *)&g_d3dCoreGrab.f0)
+    (*(CD3DCoreRes *)&g_d3dCoreGrab.f0)
         .SetNextDisplayMode(g_PCSettings.screen_width,
                             g_PCSettings.screen_height,
                             g_PCSettings.screen_refresh_rate);
     g_d3dCoreGrab.next_vsync = g_PCSettings.vertical_sync;
     g_d3dCoreGrab.next_multisample = g_PCSettings.fsaa;
   }
-  if ((char)(*(PC_DEVICE_BACKEND *)&g_d3dCoreGrab.f0)
-          .HaveVideoChangesPending()) {
+  if ((char)(*(CD3DCoreRes *)&g_d3dCoreGrab.f0).HaveVideoChangesPending()) {
     MenuSFX = g_unk0099d394;
     g_unk00ad6294.Apply();
-    (*(PC_DEVICE_BACKEND *)&g_d3dCoreGrab.f0).BuildDeviceFromResolution(1);
+    (*(CD3DCoreRes *)&g_d3dCoreGrab.f0).BuildDeviceFromResolution(1);
     BackupMenu();
     NewMenuBatte(0x403, 0, -1);
   } else if (g_unk00ad6294.Differs()) {
@@ -1676,7 +1672,7 @@ void FUN_006c4110(bool confirmed) {
 
 void FUN_006c4260(void) {
   do {
-    (*(PC_DEVICE_BACKEND *)&g_d3dCoreGrab.f0).FUN_0052ab70();
+    (*(CD3DCoreRes *)&g_d3dCoreGrab.f0).FUN_0052ab70();
     g_unk00ad6294.Fill();
     MenuSFX = MENUSFX_MENUBACK;
     BackupMenu();
@@ -1686,7 +1682,7 @@ void FUN_006c4260(void) {
 void Unk_006c4290(MENU *menu) {
   if (menu->cancel_pressed != 0) {
     do {
-      (*(PC_DEVICE_BACKEND *)&g_d3dCoreGrab.f0).FUN_0052ab70();
+      (*(CD3DCoreRes *)&g_d3dCoreGrab.f0).FUN_0052ab70();
       g_unk00ad6294.Fill();
       MenuSFX = MENUSFX_MENUBACK;
       BackupMenu();
@@ -1697,19 +1693,19 @@ void Unk_006c4290(MENU *menu) {
   case 0:
     if (menu->right_pressed != 0) {
       MenuSFX = MENUSFX_MENUMOVE;
-      (*(PC_DEVICE_BACKEND *)&g_d3dCoreGrab.f0).FUN_0052a870();
+      (*(CD3DCoreRes *)&g_d3dCoreGrab.f0).FUN_0052a870();
     } else if (menu->left_pressed != 0) {
       MenuSFX = MENUSFX_MENUMOVE;
-      (*(PC_DEVICE_BACKEND *)&g_d3dCoreGrab.f0).FUN_0052a980();
+      (*(CD3DCoreRes *)&g_d3dCoreGrab.f0).FUN_0052a980();
     }
     break;
   case 1:
     if (menu->right_pressed != 0) {
       MenuSFX = MENUSFX_MENUMOVE;
-      (*(PC_DEVICE_BACKEND *)&g_d3dCoreGrab.f0).FUN_0052aa90();
+      (*(CD3DCoreRes *)&g_d3dCoreGrab.f0).FUN_0052aa90();
     } else if (menu->left_pressed != 0) {
       MenuSFX = MENUSFX_MENUMOVE;
-      (*(PC_DEVICE_BACKEND *)&g_d3dCoreGrab.f0).FUN_0052ab00();
+      (*(CD3DCoreRes *)&g_d3dCoreGrab.f0).FUN_0052ab00();
     }
     break;
   case 2:
@@ -1765,7 +1761,7 @@ void Unk_006c4290(MENU *menu) {
 void Unk_006c4480(MENU *menu) {
   if (menu->cancel_pressed != 0) {
     do {
-      (*(PC_DEVICE_BACKEND *)&g_d3dCoreGrab.f0).FUN_0052ab70();
+      (*(CD3DCoreRes *)&g_d3dCoreGrab.f0).FUN_0052ab70();
       g_unk00ad6294.Fill();
       MenuSFX = MENUSFX_MENUBACK;
       BackupMenu();
@@ -1881,7 +1877,7 @@ void Unk_006c46e0(MENU *menu) {
   }
   if ((menu->selected_row == 1 && menu->confirm_pressed != 0) ||
       menu->menu_time >= MenuVideoConfirmDuration) {
-    (*(PC_DEVICE_BACKEND *)&g_d3dCoreGrab.f0).FUN_0052e210();
+    (*(CD3DCoreRes *)&g_d3dCoreGrab.f0).FUN_0052e210();
     g_unk00ad6294.Fill();
     MenuSFX = MENUSFX_MENUBACK;
     BackupMenu();
@@ -2011,10 +2007,6 @@ void saveloadASCallEachFrame(void);
 void UpdateSaveSlots(void);
 extern i32 saveload_cardchanged;
 extern i32 saveload_slotused[];
-
-static i32 lastslot = 0;
-static i32 slideright = 0;
-static i32 slideleft = 0;
 
 extern char MenuHeader[];
 extern MENUFNINFO MenuInfo[0x64];
@@ -2630,12 +2622,7 @@ void MenuSmartTextEx(char *text, f32 x, f32 y, f32 z, f32 sx, f32 sy, f32 sz,
 
 extern f32 MenuTopY;
 
-static i32 header_b = 0;
 char MenuHeader[64] = {0};
-
-static i32 header_g = 0;
-
-static i32 header_r = 0;
 
 extern i32 MenuDisableHeaders;
 void DrawMenuHeader(void) {
@@ -3013,10 +3000,6 @@ extern "C" void MenuDrawFormatting(MENU *menu) {
   MenuDrawFormattedMessage();
 }
 
-static u8 MENUHEADERG = 0x7f;
-static u8 MENUHEADERB = 0xff;
-
-static u8 MENUHEADERR = 0;
 extern char MenuHeader[];
 
 extern unsigned short *apitxt_DELETEGAME;
@@ -3401,8 +3384,7 @@ extern "C" void MenuPCVideoSettingsDraw(MENU *menu) {
   NuSPrintf(text, "%s: %s", MenuSettingsString(23), value);
   _DrawMenuEntryEx(menu, text,
                    (u8)((g_PCSettings.f47d ? 255 : 64) * MenuAlpha));
-  if (!(char)(*(PC_DEVICE_BACKEND *)&g_d3dCoreGrab.f0)
-           .HaveVideoChangesPending() &&
+  if (!(char)(*(CD3DCoreRes *)&g_d3dCoreGrab.f0).HaveVideoChangesPending() &&
       !g_unk00ad6294.Differs()) {
     NuSPrintf(text, "%s", MenuSettingsString(10));
     _DrawMenuEntryEx(menu, text, (u8)MenuA);
@@ -3492,8 +3474,7 @@ extern "C" void MenuPCEffectsSettingsDraw(MENU *menu) {
   NuSPrintf(text, "%s: %s", MenuSettingsString(38), value);
   _DrawMenuEntryEx(menu, text,
                    (u8)((g_PCSettings.f477 ? 255 : 64) * MenuAlpha));
-  if (!(char)(*(PC_DEVICE_BACKEND *)&g_d3dCoreGrab.f0)
-           .HaveVideoChangesPending() &&
+  if (!(char)(*(CD3DCoreRes *)&g_d3dCoreGrab.f0).HaveVideoChangesPending() &&
       !g_unk00ad6294.Differs()) {
     NuSPrintf(text, "%s", MenuSettingsString(10));
     _DrawMenuEntryEx(menu, text, (u8)MenuA);
