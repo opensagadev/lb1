@@ -80,15 +80,9 @@ void SeekSixAt514850::Update(f32 dt) {
   if (0) {
     // Something in this object calls these and the call is optimised out: the
     // original has a copy of each. Which function it is isn't known.
-    NuSinApprox(0);
-    NuCosApprox(0);
-    NuVec4Copy(0, 0);
     NuVecScaleInline(0, 0, 0);
     NuVecAddInline(0, 0, 0);
     NuVecSubInline(0, 0, 0);
-    NuMtxSetTransInline(0, 0);
-    NuMtxSetDiagonalInline(0, 0);
-    NuMtxMulAffineInline(0, 0, 0);
   }
   f32 bestVal = 0.0f;
   i32 i;
@@ -465,7 +459,7 @@ extern i32 *GetUnk009cbc48Ptr(void);
 extern f32 g_unk00944d60[4];
 extern f32 g_unk00944df0[4];
 
-static const f32 g_unk0085f66c = 0.05f;
+static const f32 kMenuTextScale = 0.05f;
 
 i32 ShopComputer::FUN_005151d0(i32 a, char *s, i32 f) {
   f32 depth_f = menu ? menu->fade : 0.0f;
@@ -485,7 +479,7 @@ i32 ShopComputer::FUN_005151d0(i32 a, char *s, i32 f) {
         NuSPrintf(buf, "%s (%s)", (char *)a, s);
       } else {
         NuSPrintf(buf, "%s", (char *)a);
-        RenderText(buf, &pos.x, g_unk0085f66c, 0, 0x80, 0x80, 0x80,
+        RenderText(buf, &pos.x, kMenuTextScale, 0, 0x80, 0x80, 0x80,
                    (i32)(alpha_f * 128.0), 0, 0);
         NuSPrintf(buf, "%s", s);
         pos.y = pos.y + (f64)0.05f;
@@ -572,8 +566,8 @@ extern const Unk00515da0Col g_unk0085f688;
 
 static __forceinline u8 Unk00515da0Byte(f32 f) { return (u8)(i32)(f * 128.0); }
 
-static const f32 g_unk0085f678 = 0.5f;
-static const f32 g_unk0085f720 = 0.075f;
+static const f32 kScreenCentre = 0.5f;
+static const f32 kMessageScale = 0.075f;
 
 void ShopComputer::FUN_00515da0() {
   ShopComputer *base = this;
@@ -589,9 +583,9 @@ void ShopComputer::FUN_00515da0() {
   }
   u8 bg = Unk00515da0Byte(0.0f);
   RenderBackground(bg, bg, bg, 0);
-  static VuVec vs(g_unk0085f678, 0.75f, depth, 1.0f);
+  static VuVec vs(kScreenCentre, 0.75f, depth, 1.0f);
   depth += 0.05f;
-  RenderText(base->message, &vs.x, g_unk0085f720, 0, 0x80, 0x80, 0x80, 0x80, 0,
+  RenderText(base->message, &vs.x, kMessageScale, 0, 0x80, 0x80, 0x80, 0x80, 0,
              0);
   static VuVec vq(0.5f, 0.45f, 0.0f, 1.0f);
   i32 col = InteractiveDisplay::MakeColour32(0, 0xff, 0, 0x80, base->mtl518, 1);
@@ -602,11 +596,11 @@ void ShopComputer::FUN_00515da0() {
   RenderSquare(vq, 0.5f, col, base->mtls[0], depth);
 }
 
-static const f32 g_unk0085f718 = 0.02f;
-static const f32 g_unk0085f71c = 0.275f;
+static const f32 kPointerRadius = 0.02f;
+static const f32 kIconsLeft = 0.275f;
 
 void ShopComputer::FUN_00515830() {
-  static VuVec lo(g_unk0085f71c, 0.2f, 0.0f, 0.0f);
+  static VuVec lo(kIconsLeft, 0.2f, 0.0f, 0.0f);
   static VuVec hi(0.75f, 0.8f, 0.0f, 0.0f);
   VuVec d;
   f32 right = hi.x;
@@ -630,7 +624,7 @@ void ShopComputer::FUN_00515830() {
   v50.y = (f32)((f37c + 0.5) * step + lo.y);
   v50.x = (f32)(v50.x - (f64)0.03f);
   f32 al = g_unk00944e40[2];
-  RenderSolidCircle((IDVEC2_s *)&v50, g_unk0085f718, 0x10, mtl384,
+  RenderSolidCircle((IDVEC2_s *)&v50, kPointerRadius, 0x10, mtl384,
                     InteractiveDisplay::MakeColour32(
                         g_unk00944e40[3], g_unk00944e40[1], g_unk00944e40[0],
                         (u8)(al * f380), mtl384, 0));
@@ -638,11 +632,11 @@ void ShopComputer::FUN_00515830() {
 
 static __forceinline f32 Unk00516070Sin(f64 t) {
   t *= -32768.0;
-  return NuSinApprox(0x4000 - (i32)t);
+  return NuCosApprox(-(i32)t);
 }
 
-static const f32 g_unk0085f6b0 = 2.0f;
-static const f32 g_unk0085f724 = 0.6f;
+static const f32 kNoiseHoldTime = 2.0f;
+static const f32 kNoiseInTime = 0.6f;
 
 void ShopComputer::FUN_00516070() {
   ShopComputer *base = this;
@@ -653,10 +647,10 @@ void ShopComputer::FUN_00516070() {
   if (!(f4b4 < 3.5)) {
     if (IsInteractiveMode() != 0)
       return;
-    if (!(f4b0 < g_unk0085f6b0))
+    if (!(f4b0 < kNoiseHoldTime))
       return;
   }
-  if (f4b4 < g_unk0085f724) {
+  if (f4b4 < kNoiseInTime) {
     out = 1.0f - (Unk00516070Sin(f4b4 / 0.6f) + 1.0) * 0.5;
   } else if (f4b4 < 2.0f) {
     f64 q = (f4b4 - 0.6f) / 1.4f;
@@ -756,7 +750,7 @@ static void __fastcall Unk_00516660(f32 *m) {
   NuMtxCopyInline(m, (&vumtx_identity.m00));
 }
 
-static const f32 g_unk0085f670 = 100.0f;
+static const f32 kLongAgo = 100.0f;
 
 void ShopComputer::InitializePerm(char *name, variptr_u *buf, variptr_u *end) {
   if (0) {
@@ -768,7 +762,7 @@ void ShopComputer::InitializePerm(char *name, variptr_u *buf, variptr_u *end) {
   i344 = 0;
   f4b4 = 0.0f;
   villain_mode = 0;
-  f4b0 = g_unk0085f670;
+  f4b0 = kLongAgo;
   memset(message, 0, sizeof(message));
   LoadSettings(name);
   InteractiveDisplay::InitializePerm(name, buf, end);
@@ -789,11 +783,11 @@ void ShopComputer::InitializePerm(char *name, variptr_u *buf, variptr_u *end) {
   i4c8 = 0;
 }
 
-static const f32 g_unk0085f684 = 0.3f;
-static const f32 g_unk0085f760 = 1.2f;
-static const f32 g_unk0085f764 = 0.25f;
-static const f32 g_unk0085f77c = 8.0f;
-static const f32 g_unk0085f780 = 5.0f;
+static const f32 kIconsYInCode = 0.3f;
+static const f32 kChosenIconScale = 1.2f;
+static const f32 kIconPulseTime = 0.25f;
+static const f32 kIconSpeed = 8.0f;
+static const f32 kPointerSpeed = 5.0f;
 
 void ShopComputer::Update(f32 dt) {
   ShopComputer *base = this;
@@ -814,7 +808,7 @@ void ShopComputer::Update(f32 dt) {
   }
   icon_seek.Update(dt);
   i32 icon = icon_seek.best;
-  f37c = SeekValF(f37c, (f32)icon, g_unk0085f780);
+  f37c = SeekValF(f37c, (f32)icon, kPointerSpeed);
   f32 t = IsInteractiveMode() ? 0.0f : 1.0f;
   f380 = SeekValF(f380, t, 5.0f);
   SHOPMENU_s *m = menu;
@@ -860,11 +854,11 @@ void ShopComputer::Update(f32 dt) {
     m->selected = m->count - 1 < sel ? m->count - 1 : sel;
   }
   menu->Update(dt);
-  f32 a = ((i32 (*)())FUN_004e5960)() ? g_unk0085f684 : 0.5f;
-  f64 rate = g_unk0085f77c;
+  f32 a = ((i32 (*)())FUN_004e5960)() ? kIconsYInCode : 0.5f;
+  f64 rate = kIconSpeed;
   f4a8 = SeekValF(f4a8, a, rate);
   f32 w = (f32)((0.5 - f4a8) / (f64)(1.0f - 0.8f));
-  f32 s = NuFabs(NuSinApprox(0x4000 - (i32)(w * -32768.0)));
+  f32 s = NuFabs(NuCosApprox(-(i32)(w * -32768.0)));
   base->f4ac = (f32)((2.0 - (1.0f - s)) * (f64)0.8f);
   if (villain_mode != 0) {
     base->f234 = 1.0f;
@@ -888,7 +882,7 @@ void ShopComputer::Update(f32 dt) {
   if (((i32 (*)())FUN_004e5960)() &&
       InteractiveDisplayManager::m_oSingleton.i54 != 0) {
     f4cc = 0.0f;
-    f4d4 = g_unk0085f764;
+    f4d4 = kIconPulseTime;
   } else {
     f32 v = f4cc + dt;
     f4cc = v;
@@ -896,7 +890,7 @@ void ShopComputer::Update(f32 dt) {
   }
   i32 chosen = FUN_004e8b50();
   for (i32 i = 0; i < 6; i++) {
-    f32 tgt = (i == chosen) ? g_unk0085f760 : 0.8f;
+    f32 tgt = (i == chosen) ? kChosenIconScale : 0.8f;
     f4dc[i] = SeekValF(f4dc[i], tgt, rate);
   }
   i344 = IsInteractiveMode() != 0;
@@ -917,8 +911,8 @@ void ShopComputer::FUN_00516e50(i32 score, f32 x, f32 y, f32 scale, f32 spacing,
   f32 mod = 1.0f;
   i32 neg = score == -1;
   if (y > 0.5f && f4d4 != 0.0f) {
-    mod = 1.0f - NuFabs(NuSinApprox(
-                     0x4000 - (i32)((f4cc * 0.5 / f4d4 + 0.5) * -32768.0)));
+    mod = 1.0f -
+          NuFabs(NuCosApprox(-(i32)((f4cc * 0.5 / f4d4 + 0.5) * -32768.0)));
     mod *= 0.5f;
     mod += 1.0f;
     scale = mod * scale;
@@ -942,26 +936,17 @@ void ShopComputer::FUN_00516e50(i32 score, f32 x, f32 y, f32 scale, f32 spacing,
     Unk005c4090(ends[1], pp);
     __declspec(align(16)) numtx_s m1, m2, m3;
     NuMtxCopyInline(&m1.m00, &this->m120.m[0]);
-    NuMtxCopyInline(&m2.m00, (&vumtx_identity.m00));
+    Unk_00516660(&m2.m00);
     VuVec v(1.0f, 1.0f, 1.0f, 1.0f);
     v.x *= mod * (f64)0.3f * alpha;
     v.y *= mod * (f64)0.3f * alpha;
     v.z *= mod * (f64)0.3f * alpha;
-    m2.m00 = v.x;
-    m2.m11 = v.y;
-    m2.m22 = v.z;
-    m2.m33 = v.w;
+    NuMtxSetDiagonalInline(&m2.m00, &v.x);
     NuMtxMulAffineInline(&m3.m00, &m2.m00, &m1.m00);
     NuMtxCopyInline(&m1.m00, &m3.m00);
-    m1.m30 = ends[0][0];
-    m1.m31 = ends[0][1];
-    m1.m32 = ends[0][2];
-    m1.m33 = 1.0f;
+    NuMtxSetTransInline(&m1.m00, ends[0]);
     NuSpecialDrawAt(&WORLD->lev_objs[158].special, &m1);
-    m1.m30 = ends[1][0];
-    m1.m31 = ends[1][1];
-    m1.m32 = ends[1][2];
-    m1.m33 = 1.0f;
+    NuMtxSetTransInline(&m1.m00, ends[1]);
     NuSpecialDrawAt(&WORLD->lev_objs[158].special, &m1);
   }
 }
@@ -1048,7 +1033,7 @@ void ShopComputer::FUN_00517250() {
         if (1.0 < e) {
           e = 1.0f;
         }
-        f32 sn = NuSinApprox(0x4000 - (i32)(e * -32768.0));
+        f32 sn = NuCosApprox(-(i32)(e * -32768.0));
         f32 fade = 1.0f - ShopFabs(sn);
         u8 a = (u8)(i32)(fade * 128.0 * menu->fade);
         f32 savedDepth = depth;
@@ -1112,7 +1097,7 @@ void ShopComputer::FUN_00517b60() {
   FUN_00516e50((i32)Game_->coins, 0.5f, 0.14f, 0.6f * 0.1f, 0.008f, 1.0f);
 }
 
-static const f32 g_unk0085f674 = 0.1f;
+static const f32 kCodeTextScale = 0.1f;
 
 void ShopComputer::FUN_00517bc0() {
   if (menu == &menu_data[4]) {
@@ -1122,18 +1107,17 @@ void ShopComputer::FUN_00517bc0() {
     off.y = g_unk00944d60[1] * depth_f;
     off.z = depth_f * g_unk00944d60[2];
     VuVec pos(*(VuVec *)g_unk00944df0 + off);
-    FUN_00515570((char *)GetUnk00942d74Ptr(), &pos.x, g_unk0085f674,
+    FUN_00515570((char *)GetUnk00942d74Ptr(), &pos.x, kCodeTextScale,
                  FUN_004e8b50());
   }
 }
 
-static const f32 g_unk0085f7b8 = 0.85f;
+static const f32 kScoreY = 0.85f;
 
 void ShopComputer::FUN_00517c90(void *arg) {
   f32 v = menu ? menu->fade : 0.0f;
   if (arg)
-    FUN_00516e50((i32)arg, 0.5f, g_unk0085f7b8, 0.06000000238418579f, 0.008f,
-                 v);
+    FUN_00516e50((i32)arg, 0.5f, kScoreY, 0.06000000238418579f, 0.008f, v);
 }
 
 extern char **TTab;

@@ -506,7 +506,7 @@ char *NuIToA(i32 value, char *buffer, i32 radix);
 
 #define BeaconProgress(b) ((f32)((b)->fc > 0.0f ? (b)->f8 / (b)->fc : 0.0f))
 
-static const f32 g_unk0085f878 = 0.06f;
+static const f32 kLocationSize = 0.06f;
 static const f32 kRingWidth = 0.005f;
 
 void WorldMap::RenderLocations() {
@@ -540,7 +540,7 @@ void WorldMap::RenderLocations() {
     u32 colour = b->location->complete == 0
                      ? ((Color_00518680 *)this)->Pack(hi)
                      : ((Color_005185f0 *)this)->Pack(hi);
-    RenderSquare(loc->pos, g_unk0085f878, colour, mtl998, d1);
+    RenderSquare(loc->pos, kLocationSize, colour, mtl998, d1);
     f32 d_pop = (f32)(depth - 0.05f);
     depth = d_pop;
 

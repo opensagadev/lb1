@@ -152,8 +152,8 @@ head, then, as the repo's GitHub App (Alfred):
   becomes his one open PR from branch `alfred/refresh`, replaced by each later
   run. The machine merges it as the maintainer once `check` is green, so the
   README, the badges and lb1.dev follow main by themselves. If
-  `functions.tsv` or `config/retail-hashes.csv` changed it waits for him:
-  those decide what counts as matched.
+  `functions.tsv` changed, or a hash that `config/retail-hashes.csv` had was
+  altered or removed, it waits for him: those decide what counts as matched.
 
 Only those verdict lines leave the machine: no bytes of the exe, no
 disassembly. A check that could not run (no compiler, no exe) is no
