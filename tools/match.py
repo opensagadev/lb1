@@ -37,7 +37,6 @@ ROOT = HERE.parent
 SRC = ROOT / "src"
 BUILD = ROOT / "build"
 EXE = Path(os.environ.get("EXE") or Path(os.environ.get("ORIG") or ROOT / "orig") / "LEGOBatman.exe")
-VERSION = "gog"  # the release the exe is from
 LABEL = ""
 VC8 = Path(os.environ.get("VC8", ROOT / "toolchain/msvc8"))
 WINSDK6 = Path(os.environ.get("WINSDK6", ROOT / "toolchain/msvc8/PlatformSDK"))
