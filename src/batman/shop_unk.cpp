@@ -119,6 +119,8 @@ static i32 g_unk009cbda8 = 0;
 static f32 g_unk009cbdac = 0.0f;
 static i32 g_unk009cbdb0 = 0, g_unk009cbdb4 = 0;
 
+static const f32 kStickRepeatTime = 0.2f;
+
 void NuMtxSetRotateXYZVU0(numtx_s *matrix, NUANGVEC *angles);
 static void FUN_004e5600(i32 matrix, i32 x, i32 y, i32 z);
 
@@ -2330,7 +2332,7 @@ static void ShopStickEdges_Get(ShopStickEdges *out) {
       if (delay.time == 0.0f) {
         delay.time = 0.5f;
       } else if (delay.time == 0.5f) {
-        delay.time = 0.2f;
+        delay.time = kStickRepeatTime;
       }
       timer = 0.0f;
     } else {

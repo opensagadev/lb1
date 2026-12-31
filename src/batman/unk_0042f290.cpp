@@ -24,6 +24,8 @@ f32 g_unk00935c70 = 0.1f;
 i32 g_unk00935c74[3] = {1033476506, 0, 1053609165}; // 0.075, 0, 0.4
 f32 g_unk00935d48 = 32768.0f;
 
+static const f32 kShockTime = 1.5f;
+
 static f32 NuSinApprox(i32 angle);
 static f32 NuCosApprox(i32 angle);
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -580,7 +582,7 @@ void ElectricShock_MoveCode(GameObject_s *go, int unused, int pressed) {
       level = 1;
     }
     obj->context_variant_flags &= 0xffffffbe;
-    obj->context_timer = 1.5f;
+    obj->context_timer = kShockTime;
     obj->f988 = 0.0f;
     obj->character_context = 0x7b;
     obj->context_animation = 0x117;

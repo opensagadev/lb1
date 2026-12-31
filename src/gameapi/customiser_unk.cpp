@@ -196,6 +196,11 @@ public:
   static void Draw3D();
 };
 
+static const f32 kBoothRadius = 0.15f;
+static const f32 kBatarangOffset = 0.01f;
+static const f32 kCableWidth = 4.0f;
+static const f32 kRingRadius = 0.275f;
+
 static void CustomiserEulerToMtxUnk(f32 *m, i32 *angles) {
   f32 c0 = NuCosApprox(angles[0]);
   f32 s0 = NuSinApprox(angles[0]);
@@ -2177,11 +2182,11 @@ i32 FUN_00612da0(void) {
     f32 d = NuVecMagInline(&v.x);
     if (((CustomiserSettingsView *)&g_obj00ac9d30)->records[i].active == 0) {
       ((CustomiserSettingsView *)&g_obj00ac9d30)->records[i].active =
-          d > 0.15f &&
+          d > kBoothRadius &&
           ((CustomiserSettingsView *)&g_obj00ac9d30)->records[i].f28 > 1.0f;
       res[i] = 0;
     } else {
-      res[i] = d <= 0.15f;
+      res[i] = d <= kBoothRadius;
     }
   }
   if (((CustomiserSlots *)&g_obj00ac9d30)->state[0] == 2) {
@@ -2624,7 +2629,7 @@ void Customiser::Draw3D() {
                       ->mtx[i * 20 + 16][15]);
         q[1] = ((f32(*)[16]) &
                 ((CustomiserSettingsView *)&g_obj00ac9d30)->mtx[12])[i][1];
-        FUN_0071dd70(q, 0.275f, 0x64, 0, 0, 0, 1);
+        FUN_0071dd70(q, kRingRadius, 0x64, 0, 0, 0, 1);
       }
       if (drawn == 0) {
         continue;
@@ -2654,7 +2659,7 @@ void Customiser::Draw3D() {
              ((CustomiserSettingsView *)&g_obj00ac9d30)->mtx[12])[i][2]);
         CustomiserVec sum = pos + up;
         NuVec4Copy(&pts[2].x, &sum.x);
-        NuRndrCurve(&pts->x, 3, 1, 4.0f, 1.0f,
+        NuRndrCurve(&pts->x, 3, 1, kCableWidth, 1.0f,
                     ((CustomiserSettingsView *)&g_obj00ac9d30)->material, 0,
                     0.0f);
       }
@@ -2758,7 +2763,7 @@ void Customiser::Draw3D() {
                                     "MachineGun") == 0) {
         NuMtxPreRotateX((numtx_s *)rot, -5000);
       }
-      static CustomiserVec offset(0.01f, -0.01f, 0.005f, 1.0f);
+      static CustomiserVec offset(kBatarangOffset, -0.01f, 0.005f, 1.0f);
       if (item == NULL && NuStrICmp(NuSpecialGetName((nuhspecial_s *)special),
                                     "batarang") == 0) {
         NuMtxPreRotateZ((numtx_s *)rot, g_unk00962644);

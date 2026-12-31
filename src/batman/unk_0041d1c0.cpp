@@ -340,6 +340,8 @@ i32 g_unk009c4980 = 0;
 i32 g_unk009c49c8 = 0;
 GAMESAVE_s *Game_ = 0;
 
+static const f32 kDeathFallSpeed = -1.0f;
+
 static f32 NuFabs(f32 f);
 static f32 NuSinApprox(i32 angle);
 static f32 NuCosApprox(i32 angle);
@@ -2465,7 +2467,7 @@ void TerrainPlayer(GameObject_s *obj) {
            object->b1418_14 != 0) &&
           !(object->f1534 > 0.0f) && (object->flags1410 & 0x4000000) == 0 &&
           object->ground_flags != 0 && object->previous_ground_flags == 0 &&
-          entry_vertical_velocity < -1.0f) {
+          entry_vertical_velocity < kDeathFallSpeed) {
         FUN_0043eab0(object, 0, 0.0f);
         KillGameObject(obj, 2, 0);
       }

@@ -38,6 +38,12 @@ extern Searchlight g_unk009cdb88;
 extern Searchlight g_unk009cdbb0;
 extern Searchlight g_unk009cdbd8;
 
+static const f32 kThrownGravity = -2.0f;
+static const f32 kThrownFadeTime = 4.5f;
+static const f32 kLandedHoverHeight = 0.1f;
+static const f32 kDetonatorFadeTime = 4.0f;
+static const f32 kChopperSpeed = 10.0f;
+
 static f32 NuFabs(f32 f);
 static f32 NuFsign(f32 f);
 static i16 NuASin(f32 sin);
@@ -852,14 +858,15 @@ static void FUN_00508b40(i32 mode, GameObject_s *obj, nuvec_s *pos) {
     } else {
       NuMtxSetTranslation(&mtx, &obj->collision_position);
     }
-    MakeThrowVector(&vec, (nuvec_s *)&mtx.m30, pos, &v000, 2.0f, -2.0f);
-    if (vec.y < -2.0f)
-      vec.y = -2.0f;
+    MakeThrowVector(&vec, (nuvec_s *)&mtx.m30, pos, &v000, 2.0f,
+                    kThrownGravity);
+    if (vec.y < kThrownGravity)
+      vec.y = kThrownGravity;
     part.matrix = &mtx;
     part.velocity = &vec;
     NuSpecialGetRadius(&g_unk009cda80.f18, &centre, &part.start_radius);
     part.end_radius = part.start_radius;
-    part.gravity = -2.0f;
+    part.gravity = kThrownGravity;
     part.special = &g_unk009cda80.f18;
     part.owner = obj;
     part.recipient = 0;
@@ -872,7 +879,7 @@ static void FUN_00508b40(i32 mode, GameObject_s *obj, nuvec_s *pos) {
       part.flags = 0x18800392;
     part.impact_fn = 0;
     part.time_step = FRAMETIME;
-    part.fade_time = 4.5f;
+    part.fade_time = kThrownFadeTime;
     part.kill_fn = PartKill_ThermalDetonator;
     part.collision_fn = PartCollide_2D;
     Unk508b40Part *p = (Unk508b40Part *)AddPart(&part);
@@ -972,7 +979,7 @@ void Unk_DestroyLight_00509140(void *) {
 void FUN_00509160(void) {
   NUVEC v;
   memset(&g_unk009cdc88, 0, 0x70);
-  g_unk009cdc88.f50 = 10.0f;
+  g_unk009cdc88.f50 = kChopperSpeed;
   g_unk009cdc88.h62 |= 3;
   g_unk009cdc88.h60 = 0xc000;
   if (g_unk009cdc88.light != NULL) {
@@ -1062,7 +1069,7 @@ static void FUN_00509410(Fun509410Part *p) {
               }
             } else {
               p->flags148 &= ~2u;
-              p->f84 = 0.1f;
+              p->f84 = kLandedHoverHeight;
               if (p->b216 == 0) {
                 if (p->y > g_unk009cdc88.chopper->position.y + 0.2f) {
                   KillPart((PART_s *)p, 0);
@@ -1139,7 +1146,7 @@ static void FUN_005096b0(i32 a, GameObject_s *obj, nuvec_s *pos) {
         part.flags = 0x18800393;
         part.impact_fn = PartImpact_ThermalDetonator;
       }
-      part.fade_time = a == 0 ? 4.0f : 3.0f;
+      part.fade_time = a == 0 ? kDetonatorFadeTime : 3.0f;
       part.time_step = FRAMETIME;
       part.collision_fn = PartCollide_2D;
       Unk50a3e0Part *p = (Unk50a3e0Part *)AddPart(&part);
@@ -1183,7 +1190,8 @@ void RoofBottoms_A_Update(WORLDINFO_s *world) {
           g_unk009cdc88.descent = 1.0f;
         }
         g_unk009cdc88.chopper->hover_height_override =
-            g_unk009446d4 - (g_unk009446d4 - 0.1f) * g_unk009cdc88.descent;
+            g_unk009446d4 -
+            (g_unk009446d4 - kLandedHoverHeight) * g_unk009cdc88.descent;
       } else if (g_unk009cdc88.goto_msg->value == 2.0f) {
         g_unk009cdc88.chopper->p15fc = (void *)&g_unk009cdc88.target;
         AILOCATOR_s *loc = g_unk009cdc88.chopper->p4->process.unknown_a4;
@@ -1192,7 +1200,7 @@ void RoofBottoms_A_Update(WORLDINFO_s *world) {
         }
         g_unk009cdc88.f54 = 3.0f;
         g_unk009cdc88.f58 = 3.0f;
-        g_unk009cdc88.chopper->hover_height_override = 0.1f;
+        g_unk009cdc88.chopper->hover_height_override = kLandedHoverHeight;
       } else {
         g_unk009cdc88.chopper->p15fc = (void *)&g_unk009cdc88.target;
         AILOCATOR_s *loc = g_unk009cdc88.chopper->p4->process.unknown_a4;
@@ -1348,7 +1356,7 @@ static void FUN_0050a3e0(GameObject_s *obj, nuvec_s *pos) {
     part.time_step = FRAMETIME;
     part.impact_fn = PartImpact_ThermalDetonator;
     part.kill_fn = PartKill_ThermalDetonator;
-    part.fade_time = 4.5f;
+    part.fade_time = kThrownFadeTime;
     part.collision_fn = PartCollide_3D;
     Unk50a3e0Part *p = (Unk50a3e0Part *)AddPart(&part);
     if (p != 0) {

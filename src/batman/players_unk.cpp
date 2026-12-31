@@ -72,6 +72,8 @@ extern GameObject_s *player;
 // TCS layout, from saga-pc nu2api/numath/nuang.h
 typedef i32 NUANG;
 
+static const f32 kCapedVerticalScale = 2.25f;
+
 f32 AnimDuration(i32 character_id, i32 animation, f32 start_frame,
                  f32 end_frame, i32 subtract_blend_out);
 
@@ -873,7 +875,7 @@ i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage,
   amplitude = 0.0f;
   if (vertical_scale == 0.0f &&
       (target->p54->game_character->flags14c & 0x80000000)) {
-    vertical_scale = 2.25f;
+    vertical_scale = kCapedVerticalScale;
   }
   if (!flags) {
     flags = ObjHitObj_Flags(attacker);

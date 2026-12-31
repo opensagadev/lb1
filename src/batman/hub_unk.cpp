@@ -313,6 +313,10 @@ struct Unk00492cb0 {
   void SetPos(const f32 *v);
 };
 
+static const f32 kDoorWarpTime = 2.0f;
+static const f32 kBatLightFar = 40.0f;
+static const f32 kBatLightNear = 20.0f;
+
 inline void Unk00492cb0::SetPos(const f32 *v) {
   Vec3Tmp_492cb0 t;
   t.x = v[0];
@@ -4624,8 +4628,8 @@ void Hub_Update(WORLDINFO_s *world) {
       colour.z = g_unk0093e928 * 0.0f;
       ((Unk00492d90 *)g_unk009c8754)->SetFromSin(0.93f);
       HubLight *light = (HubLight *)g_unk009c8754;
-      light->f30 = 20.0f;
-      light->f34 = 40.0f;
+      light->f30 = kBatLightNear;
+      light->f34 = kBatLightFar;
       ((Unk00492cb0 *)light)->SetPos(&origin->x);
       light->colour = colour;
       ((Unk00492d00 *)light)->SetPos(&direction.x);
@@ -4652,8 +4656,8 @@ void Hub_Update(WORLDINFO_s *world) {
       colour.z = g_unk0093e928 * 0.0f;
       ((Unk00492d90 *)g_unk009c8758)->SetFromSin(0.93f);
       HubLight *light = (HubLight *)g_unk009c8758;
-      light->f30 = 20.0f;
-      light->f34 = 40.0f;
+      light->f30 = kBatLightNear;
+      light->f34 = kBatLightFar;
       ((Unk00492cb0 *)light)->SetPos(&origin->x);
       light->colour = colour;
       ((Unk00492d00 *)light)->SetPos(&direction.x);
@@ -4682,7 +4686,7 @@ void Hub_Update(WORLDINFO_s *world) {
     g_unk009c8724 += FRAMETIME;
     i32 mode = g_unk009c8720 == 1 ? 2 : 1;
     FUN_00492ec0(mode, g_unk009c8724 > 0.7f);
-    if (g_unk009c8724 > 2.0f) {
+    if (g_unk009c8724 > kDoorWarpTime) {
       FUN_006158c0(WORLD, (DOOR_s *)g_unk009c8728, 0, 1);
       FUN_00492ec0(g_unk009c8720 == 1 ? 1 : 2, 1);
       i32 *pair = g_unk009c8720 == 1 ? g_unk0095f684 : g_unk0095f68c;

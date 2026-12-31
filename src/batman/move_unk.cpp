@@ -58,6 +58,9 @@
 struct GIZFORCE_s;
 struct Unk0050db90Out;
 
+static const f32 kJokerCopterWaterHeight = 40.0f;
+static const f32 kManBatHoverHeight = 1.4f;
+
 extern const double g_unk00851018 = 0.5;
 f32 ForceThrowGravity = -2.5f;
 f32 ForceThrowSpeed = 5.0f;
@@ -9724,7 +9727,7 @@ void ApplyGravity(GameObject_s *obj, f32 *gravity, f32 hover_height,
              WORLD->current_level == g_unk009c9810 &&
              (u8)object->b24c == 0xff && object->character_context == 0x4f) {
     special = 1;
-    hover_height = 1.4f;
+    hover_height = kManBatHoverHeight;
   } else if ((u16)object->character_id == id_KILLERMOTH &&
              WORLD->current_level == g_unk009c9878 &&
              (u8)object->b24c == 0xff && object->character_context == 0x4f) {
@@ -9897,7 +9900,7 @@ void ApplyGravity(GameObject_s *obj, f32 *gravity, f32 hover_height,
         }
         if ((u16)object->character_id == (*(u16 *)(i16 *)&id_JOKERCOPTER) &&
             WORLD->current_level == g_unk009c9864 && (u8)object->b24c == 0xff) {
-          object->water_height = 40.0f;
+          object->water_height = kJokerCopterWaterHeight;
         }
         FUN_004b8940(object, &target_velocity);
         floor_height = object->water_height + target_velocity;

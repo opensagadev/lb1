@@ -865,6 +865,8 @@ extern nuinstanim_s *g_unk009c8ff0[4];
 extern f32 g_unk009cdff0;
 extern nuvec_s g_unk009cdfe4;
 extern const nuvec_s g_unk0085eb1c = {0.0f, -0.45f};
+static const f32 kSliderMaxOffset = 5.0f;
+static const f32 kSliderMinOffset = -0.0f;
 
 void ChemicalWorks_C_Reset(WORLDINFO_s *world) {
   (*(GIZAIMESSAGE_s **)&g_unk009c9264[0]) =
@@ -1033,19 +1035,23 @@ void ChemicalWorks_C_Update(WORLDINFO_s *world) {
             nuvec_s *draw_pos = NuSpecialGetDrawPos(&LevHSpecial[0]);
             NuVecSub(&diff, &Player[0]->collision_position, draw_pos);
             g_unk009cdff0 =
-                diff.x < (-0.0f) ? (-0.0f) : (diff.x > 5.0f ? 5.0f : diff.x);
+                diff.x < kSliderMinOffset
+                    ? kSliderMinOffset
+                    : (diff.x > kSliderMaxOffset ? kSliderMaxOffset : diff.x);
           } else if (Player[1] != 0) {
             ratio = Unk0050e0d0Ratio(Player[1]->collision_position.z, start.z,
                                      end.z, 1);
             nuvec_s *draw_pos = NuSpecialGetDrawPos(&LevHSpecial[0]);
             NuVecSub(&diff, &Player[1]->collision_position, draw_pos);
             g_unk009cdff0 =
-                diff.x < (-0.0f) ? (-0.0f) : (diff.x > 5.0f ? 5.0f : diff.x);
+                diff.x < kSliderMinOffset
+                    ? kSliderMinOffset
+                    : (diff.x > kSliderMaxOffset ? kSliderMaxOffset : diff.x);
           }
           frame = hi + (lo - hi) * ratio;
         } else {
           frame = Unk0050e0d0Rand(lo, hi);
-          g_unk009cdff0 = Unk0050e0d0Rand(5.0f, -0.0f);
+          g_unk009cdff0 = Unk0050e0d0Rand(kSliderMaxOffset, kSliderMinOffset);
         }
         Unk0050e0d0Obstacle *obstacle = (Unk0050e0d0Obstacle *)g_fa0[0];
         GameAnimSet_PlayToFrame(obstacle->set, frame, obstacle->f60,

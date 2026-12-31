@@ -53,6 +53,8 @@ u8 g_unk00ad1590 = 0;
 u8 g_unk00ad1591 = 0;
 u16 g_unk00ad1594 = 0;
 
+static const f32 kSplineEndPull = 0.01f;
+
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 static f32 NuFabs(f32 f);
 
@@ -1311,9 +1313,9 @@ void FUN_00667c30(void *world, GIZFLOCK *f) {
           radius2 = FUN_00665a30(flock->spline_radius);
           if (at_end) {
             if (dist > radius2) {
-              step.x = delta.x * 0.01f;
-              step.y = delta.y * 0.01f;
-              step.z = delta.z * 0.01f;
+              step.x = delta.x * kSplineEndPull;
+              step.y = delta.y * kSplineEndPull;
+              step.z = delta.z * kSplineEndPull;
               goto pull;
             }
             if (flock->flags & 0x40) {

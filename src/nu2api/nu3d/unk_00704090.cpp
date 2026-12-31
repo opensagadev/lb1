@@ -1753,6 +1753,7 @@ struct Unk_007054c0_s {
 Unk_007054c0_s *Unk_007054c0_s::Get() { return this; }
 
 void Cam007054d0::Init() {
+  static const f32 kDefaultFalloffEnd = 110.0f;
   f30 = 1.0f;
   f0 = 0;
   f34 = 2.0f;
@@ -1773,7 +1774,7 @@ void Cam007054d0::Init() {
   f160 = 0.8f;
   f16c = 0.0f;
   f170 = 100.0f;
-  f174 = 110.0f;
+  f174 = kDefaultFalloffEnd;
 }
 
 struct nuhspecial_s;

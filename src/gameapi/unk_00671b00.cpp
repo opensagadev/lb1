@@ -49,6 +49,15 @@ static f32 g_unk009676c0 = 1.0f;
 f32 HubBlipL[8] = {0};
 f32 g_unk00ad1a20[2] = {0};
 
+static const f32 kRandomizeSpinSpeed = 4.0f;
+static const f32 kSlotTweenTime = 2.0f;
+static const f32 kArrowScale = 0.75f;
+static const f32 kItemNameScale = 0.15f;
+static const f32 kWaitingTextSize = 0.25f;
+static const f32 kLetterScaleM = 0.9f;
+static const f32 kLetterScaleW = 0.7f;
+static const f32 kLetterSpacing = 0.05f;
+
 static f32 NuFabs(f32 f);
 static i32 NuAngSubInline(i32 a, i32 b);
 
@@ -417,7 +426,7 @@ i32 Unk6723b0View::Select(i32 arg) {
 }
 
 i32 Unk672430View::Check(i32 i) {
-  return *(f32 *)((char *)this + i * 0x60 + 0x1bc) < 2.0f;
+  return *(f32 *)((char *)this + i * 0x60 + 0x1bc) < kSlotTweenTime;
 }
 
 struct Unk672460View {
@@ -628,8 +637,8 @@ void CustomiserInternal::FUN_00672950(Unk672840Vec *pos, f32 value, i32 count) {
     p.x = pos->x + d.x;
     p.y = d.y + pos->y;
     p.z = pos->z + d.z;
-    AddGameMessage(g_unk00935e6c[0], (nuvec_s *)&p, 0.75f, 0, 0.75f, 255, 255,
-                   255, 0x87, 0.0f);
+    AddGameMessage(g_unk00935e6c[0], (nuvec_s *)&p, kArrowScale, 0, kArrowScale,
+                   255, 255, 255, 0x87, 0.0f);
     Unk672840Vec q;
     q.x = pos->x - d.x;
     q.y = pos->y - d.y;
@@ -638,8 +647,8 @@ void CustomiserInternal::FUN_00672950(Unk672840Vec *pos, f32 value, i32 count) {
     p.y = q.y;
     p.z = q.z;
     p.w = q.w;
-    AddGameMessage(g_unk00935e6c[1], (nuvec_s *)&p, 0.75f, 0, 0.75f, 255, 255,
-                   255, 0x87, 0.0f);
+    AddGameMessage(g_unk00935e6c[1], (nuvec_s *)&p, kArrowScale, 0, kArrowScale,
+                   255, 255, 255, 0x87, 0.0f);
   }
 }
 
@@ -903,8 +912,6 @@ struct Vec00674140 {
 i32 Customiser_GetSlotState_006102d0(i32 i);
 void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 
-static const f32 g_unk0086ed24 = 2.0f;
-
 struct Slot00672f50 {
   char pad0[0x1bc];
   f32 timer;
@@ -925,8 +932,8 @@ void Cls00672f50::Fn(f32 dt, i32 i) {
   __declspec(align(16)) f32 a[4];
   __declspec(align(16)) f32 b[4];
   Slot00672f50 *p = (Slot00672f50 *)((char *)this + i * 0x60);
-  if (*(f32 *)((char *)this + i * 0x60 + 0x1bc) >= g_unk0086ed24) {
-    p->timer = g_unk0086ed24;
+  if (*(f32 *)((char *)this + i * 0x60 + 0x1bc) >= kSlotTweenTime) {
+    p->timer = kSlotTweenTime;
     return;
   }
   f32 t = p->timer += dt;
@@ -1049,7 +1056,7 @@ void Cls00673340::FUN_00673100(i32 a, i32 b) {
     slots[a].yaw = cur;
     slots[a].val = cur;
   } else {
-    slots[a].timer = g_unk0086ed24;
+    slots[a].timer = kSlotTweenTime;
   }
   NewPlayerCharacter(Player[idx], slots[a].f190, Player[idx]->character_id, 0);
   Player[idx]->position = slots[a].v1a0;
@@ -1153,7 +1160,7 @@ void Cls006733f0::MenuDrawItem(nuvec_s *pos, f32 scale, i32 type, i32 pl) {
   }
   AddGameMessage(
       ((CustomiserInternal *)this)->MenuGetItemName((MenuItemType)type), pos,
-      0.15f, 0, 0.0f, 255, 255, 255, 0x87, 0.0f);
+      kItemNameScale, 0, 0.0f, 255, 255, 255, 0x87, 0.0f);
 }
 
 extern "C" void SmartTextEx(char *text, f32 x, f32 y, f32 z, f32 x_scale,
@@ -1195,7 +1202,7 @@ void Cls006735e0::MenuDrawNames() {
   static f32 sx2 = ICONX;
   static f32 sy2 = -STATSPOSY;
   f32 scale = 0.5f;
-  static f32 sc = scale * 0.75f;
+  static f32 sc = scale * kArrowScale;
   i32 red[2] = {0, 0x7f};
   i32 green[2] = {0xbf, 0xff};
   i32 blue[2] = {0xff, 0};
@@ -1208,7 +1215,7 @@ void Cls006735e0::MenuDrawNames() {
   if (count == 1 && f7c != 0) {
     pl = (pl == 0);
   }
-  f32 step = 0.05f;
+  f32 step = kLetterSpacing;
   if (NuVideoGetAspect() != 0) {
     step *= 0.8f;
   }
@@ -1245,8 +1252,8 @@ void Cls006735e0::MenuDrawNames() {
         } else if (ci > f2c[pl] && ci >= last && c[0] == ' ') {
           c[0] = '.';
         }
-        f32 sz = (c[0] == 'W' ? 0.7f : 1.0f) * 0.5;
-        sz *= c[0] == 'M' ? 0.9f : 1.0f;
+        f32 sz = (c[0] == 'W' ? kLetterScaleW : 1.0f) * 0.5;
+        sz *= c[0] == 'M' ? kLetterScaleM : 1.0f;
         SmartTextEx(c, cx, sy, 1.0f, sz, 0.5f, 0.5f, align, (u8)red[pl],
                     (u8)green[pl], (u8)blue[pl], 0.75f, 2, 0, 0,
                     (i32)(f28 * 128.0));
@@ -1260,9 +1267,10 @@ void Cls006735e0::MenuDrawNames() {
                   (u8)green[pl], (u8)blue[pl], 0.75f, 2, 0, 0,
                   (i32)(f28 * 128.0));
       if (fc0[pl] != 0 || fc8[pl] != 0) {
-        SmartTextEx("waiting...", tx, sy + 0.07f, 1.0f, 0.25f, 0.25f, 0.25f,
-                    align, (u8)red[pl], (u8)green[pl], (u8)blue[pl], 0.75f, 2,
-                    0, 0, (i32)(f28 * 128.0));
+        SmartTextEx("waiting...", tx, sy + 0.07f, 1.0f, kWaitingTextSize,
+                    kWaitingTextSize, kWaitingTextSize, align, (u8)red[pl],
+                    (u8)green[pl], (u8)blue[pl], 0.75f, 2, 0, 0,
+                    (i32)(f28 * 128.0));
       }
     }
     f32 alpha = (1.0f - f18[pl]) * f28;
@@ -1377,7 +1385,7 @@ void Cls00673ec0::RandomizeCharacter(i32 i) {
   }
   ((CUSTOMISERSLOT_s *)Unk_0060ff60(i, 0))->b3a = (u8)b;
   FUN_00611820(i, 1);
-  f188[i] = 4.0f;
+  f188[i] = kRandomizeSpinSpeed;
 }
 
 struct Cls00673fe0 {
@@ -1523,7 +1531,7 @@ void Cls00674200::Fn(i32 i, i32 d) {
     }
     CUSTOMISERSLOT_s *e = (CUSTOMISERSLOT_s *)Unk_0060ff60(i, 0);
     e->pieces[c] = (i16)r;
-    f188[i] = 4.0f;
+    f188[i] = kRandomizeSpinSpeed;
   } else {
     i32 n;
     for (n = 0; n < f2c[i]; n++) {

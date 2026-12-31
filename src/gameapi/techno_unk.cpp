@@ -26,6 +26,9 @@
 #include <stdlib.h>
 #include <string.h>
 
+static const f32 kRopeThrowTime = 0.3f;
+static const f32 kMaxClimbSpeed = 0.1f;
+
 // Material view for the rope setup (bitfields as in menu_unk.cpp).
 struct GRAPPLEMTL_s {
   u32 head; // 0x00
@@ -778,7 +781,8 @@ void FUN_005aa350(GameObject_s *obj, GameObject_s *tgt) {
   }
   if (obj->context_phase > 0 && obj->character_context == g_unk0095f4e0)
     return;
-  if (obj->context_animation == g_unk00960974 && obj->context_timer > 0.3f)
+  if (obj->context_animation == g_unk00960974 &&
+      obj->context_timer > kRopeThrowTime)
     return;
   for (i = 0; i < 11; i++)
     vtx[i].diffuse = g_unk0095ec2c;
@@ -789,7 +793,7 @@ void FUN_005aa350(GameObject_s *obj, GameObject_s *tgt) {
     VuVec dir = hook - anchor;
     f32 len = dir.Length();
     NuVecNorm((nuvec_s *)&dir, (nuvec_s *)&dir);
-    f32 t = (len / g_unk0095ed00) * (0.3f - obj->context_timer);
+    f32 t = (len / g_unk0095ed00) * (kRopeThrowTime - obj->context_timer);
     VuVec step = dir * t;
     VuVec top = step + anchor;
     vtx->pnt = *(nuvec_s *)&top.x;
@@ -1705,7 +1709,7 @@ void Grapple_MoveObject(GameObject_s *obj) {
         obj->context_duration = 0.0f;
         obj->big_jump_animation = 0;
         obj->context_variant_flags &= ~0x240;
-        obj->f988 = 0.1f;
+        obj->f988 = kMaxClimbSpeed;
         ResetAnimPacket(((ANIMPACKET_s *)&obj->anim_time), -1);
         obj->attach_offset.z = 0.3f;
       }
@@ -1897,7 +1901,7 @@ void Grapple_MoveObject(GameObject_s *obj) {
             if (!obj->grapple->disabled && obj->f988 < 0.10000000149011612) {
               obj->f988 += FRAMETIME * 0.75;
               if (obj->f988 > 0.10000000149011612) {
-                obj->f988 = 0.1f;
+                obj->f988 = kMaxClimbSpeed;
               }
             }
           } else if (down || lower) {
@@ -2191,7 +2195,7 @@ void Grapple_MoveObject(GameObject_s *obj) {
               obj->character_id, obj->context_animation, 0.0f, 0.0f, 1);
         } else {
           obj->context_animation = (i16)g_unk0096095c;
-          obj->context_timer = 0.3f;
+          obj->context_timer = kRopeThrowTime;
         }
         obj->context_duration = 0.0f;
         obj->f988 = NuFabs(obj->grapple->shadow_probe_position.y -
