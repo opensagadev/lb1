@@ -103,6 +103,12 @@ def game_names():
         return {int(r["pc_addr"], 16): r["demangled"].split("(")[0].lstrip("_") for r in csv.DictReader(f)}
 
 
+def made():
+    """The compiled shaders: tables that no C++ file defines (annotated/made.py)."""
+    import shaders
+    return shaders.made()
+
+
 def corrected(sizes):
     pass
 
