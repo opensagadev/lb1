@@ -1,14 +1,14 @@
 # LB1
 
 <!-- progress -->
-<img src="docs/badges/fuzzy.svg" alt="fuzzy match: 84.792%" width="194" height="28"> <img src="docs/badges/exact.svg" alt="exact match: 82.025%" width="194" height="28"> <img src="docs/badges/functions.svg" alt="functions matched: 15,877 / 15,989" width="294" height="28">
+<img src="docs/badges/fuzzy.svg" alt="fuzzy match: 84.812%" width="194" height="28"> <img src="docs/badges/exact.svg" alt="exact match: 84.544%" width="194" height="28"> <img src="docs/badges/functions.svg" alt="functions matched: 15,967 / 15,989" width="294" height="28">
 
 <details>
 <summary>What the numbers mean</summary>
 
 - **Fuzzy match**: the share of the original's code and data, by size, that lines up with ours. A function or variable that differs counts for the part that is the same, one that is not written for nothing.
-- **Exact match**: 4,045,124 of 4,931,583 bytes of code and data are in functions and variables that are the original's byte for byte, addresses included. One differing byte and the whole function or variable does not count. Code alone: 95.37%, data alone: 50.16%.
-- **Functions**: 15,877 of 15,989 are exact, 108 are written but not exact, 4 are not written. 1,189 of them are from the libraries that the original is linked with, such as the C runtime; 1,186 of those are exact.
+- **Exact match**: 4,169,308 of 4,931,551 bytes of code and data are in functions and variables that are the original's byte for byte, addresses included. One differing byte and the whole function or variable does not count. Code alone: 98.94%, data alone: 50.18%.
+- **Functions**: 15,967 of 15,989 are exact, 18 are written but not exact, 4 are not written. 1,189 of them are from the libraries that the original is linked with, such as the C runtime; 1,186 of those are exact.
 - Not counted are the bytes that only align the next function or variable, and the tables that the linker makes.
 
 </details>
