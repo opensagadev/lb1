@@ -45,6 +45,12 @@ struct numtl_s *g_unk029f2e6c = 0;
 extern "C" f32 NuFsqrt(f32 f);
 extern f32 PostShadowPlaneExtrusion;
 
+static inline void SscSub(nuvec_s &o, const nuvec_s &a, const nuvec_s &b) {
+  o.x = a.x - b.x;
+  o.y = a.y - b.y;
+  o.z = a.z - b.z;
+}
+
 // saga-pc's VuVec
 struct __declspec(align(16)) PostVuVec {
   union {
@@ -71,14 +77,7 @@ struct __declspec(align(16)) PostVuVec {
   }
   PostVuVec operator-(const PostVuVec &o) const {
     PostVuVec difference;
-    {
-      NUVEC &difference_ = difference.xyz;
-      const NUVEC &a = xyz;
-      const NUVEC &b = o.xyz;
-      difference_.x = a.x - b.x;
-      difference_.y = a.y - b.y;
-      difference_.z = a.z - b.z;
-    }
+    SscSub(difference.xyz, xyz, o.xyz);
     return difference;
   }
   PostVuVec operator+(const PostVuVec &o) const {
@@ -1752,8 +1751,9 @@ struct Unk_007054c0_s {
 
 Unk_007054c0_s *Unk_007054c0_s::Get() { return this; }
 
+static const f32 kDefaultFalloffEnd = 110.0f;
+
 void Cam007054d0::Init() {
-  static const f32 kDefaultFalloffEnd = 110.0f;
   f30 = 1.0f;
   f0 = 0;
   f34 = 2.0f;
@@ -2172,11 +2172,6 @@ static inline f32 SscLenSq(const nuvec_s &v) {
 }
 static inline f32 SscDot(const nuvec_s &a, const nuvec_s &b) {
   return a.x * b.x + a.y * b.y + a.z * b.z;
-}
-static inline void SscSub(nuvec_s &o, const nuvec_s &a, const nuvec_s &b) {
-  o.x = a.x - b.x;
-  o.y = a.y - b.y;
-  o.z = a.z - b.z;
 }
 
 void PostShadowComputeCapsule(const nuvec4_s *direction_,

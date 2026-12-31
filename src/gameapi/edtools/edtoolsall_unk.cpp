@@ -1610,7 +1610,7 @@ struct Unk007a4590Entry {
   u32 unknown_08;
 };
 
-i32 NewPrim;
+static i32 NewPrim = 0;
 
 // Below the constructor so that it is inlined into the dynamic initialiser.
 ClassEditor theClassEditor;
@@ -1674,7 +1674,6 @@ i32 g_unk02a115b8 = 0; // saga BaseEditor::blockDepth
 char Placeable_CurrentLedFile = 0;
 // The draw state is private to this TU here: SubRender only schedules like the
 // original when the compiler knows nothing else aliases it.
-static i32 g_unk02a115c0 = 0;
 static i32 NewMtl = 0;
 
 NUMTX *NewMtx = 0;
@@ -5076,14 +5075,14 @@ void SceneObjectHelper::SubRender() {
         continue;
       }
       Unk796a20();
-      g_unk02a115c0 = 1;
+      NewPrim = EDDRAW_PRIM_PENDING;
       NewMtl = 0;
       object->Render(NULL);
-      if (g_unk02a115c0 != 0) {
-        if (g_unk02a115c0 == 2 || g_unk02a115c0 == 3) {
+      if (NewPrim != 0) {
+        if (NewPrim == 2 || NewPrim == 3) {
           NuPrimFlushCount2();
         }
-        g_unk02a115c0 = 0;
+        NewPrim = 0;
       }
     }
   }

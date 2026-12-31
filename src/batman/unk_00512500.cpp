@@ -26,13 +26,6 @@ void LoadScreenDisplay::Unk00512530() { depth += 0.05f; }
 
 void LoadScreenDisplay::InitializePerm(char *name, variptr_u *buf,
                                        variptr_u *end) {
-  if (0) {
-    // Something in this object calls these and the call is optimised out: the
-    // original has a copy of each. Which function it is isn't known.
-    NuSinApprox(0);
-    NuCosApprox(0);
-    NuVec4Copy(0, 0);
-  }
   LoadSettings(name);
   InteractiveDisplay::InitializePerm(name, buf, end);
 }
@@ -45,6 +38,3 @@ void LoadScreenDisplay::Render() {
   depth += 0.05f;
   m_bForceAllVisible = 0;
 }
-static f32 NuSinApprox(i32 angle);
-static f32 NuCosApprox(i32 angle);
-static void NuVec4Copy(f32 *dst, f32 *src);

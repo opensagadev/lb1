@@ -577,9 +577,7 @@ extern "C" i32 NuMovieGrabBegin(void) {
   g_unk029de928 = 0;
   NuFileGetAppDirectory(app_dir);
   if (g_unk029f2ea0 != 0) {
-    // The cast sets the operand order of the sum.
-    sprintf(path, "%s_%05d.tga", g_unk009a1360,
-            (u32)g_unk029e2ad0 + g_unk029f2ea4);
+    sprintf(path, "%s_%05d.tga", g_unk009a1360, g_unk029e2ad0 + g_unk029f2ea4);
   } else {
     sprintf(path, "%s_%03d.avi", g_unk009a1360, g_unk029f2e9c);
     if (g_unk029f2eb0 == 0) {

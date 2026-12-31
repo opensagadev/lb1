@@ -39,7 +39,7 @@ starts `nix develop` itself if it has to.
 | types, functions, globals and macros by name, whole | `tools/lb.py def src/FILE NAME NAME...` |
 | score, structure, the differing spots grouped by source line, in under 40 lines (`--all`: every one) | `tools/lb.py why 0x...` |
 | the original's instructions from one offset to another | `tools/lb.py asm 0x... [FROM [TO]]` |
-| before you commit: manifest, call targets, format | `tools/lb.py end src/FILE...` |
+| before you commit: bytes, call targets, format | `tools/lb.py end src/FILE...` |
 
 1. `row`. If its last line names more pages, fetch them all in one response.
    Then one response with every other lookup you need.

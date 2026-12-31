@@ -34,9 +34,8 @@ incremental-link thunks. Anything unresolved counts as unverified.
 Exit code = number of bad relocations (capped at 255).
 
 The checking is independent of where the original's operands come from: here
-they are read from the exe (Exe); tools/manifest.py verify, which runs with no
-exe, feeds the same checks from the manifest's recorded operands and the
-hashes in tools/symbols/consts.tsv (docs/manifest.md).
+they are read from the exe (Exe). tools/manifest.py verify, which runs with no
+exe, compares hashes of whole functions and variables instead (docs/manifest.md).
 """
 import sys
 from pathlib import Path

@@ -29,9 +29,10 @@ exe: $(VC8)/bin/cl.exe vendor
 match:
 	tools/match.py $(FUNC)
 
-# check src/ against tools/symbols/manifest.tsv, as CI does (no exe needed):
-# this is the judge, see docs/pipeline.md
+# check src/ against config/retail-hashes.csv, as CI does (no exe needed): this is the
+# judge, see docs/pipeline.md. BASE=FILE, an older one: its hashes must be unchanged
 check:
+	@[ -z "$(BASE)" ] || tools/decomp.py retail --base "$(BASE)"
 	tools/manifest.py verify -s
 
 # after a rename, a move or a new function: bring config/symbols.csv up to date from
@@ -99,13 +100,13 @@ refresh: $(VC8)/bin/cl.exe
 	 else echo "refresh: no $(STATS) (make ghidra-import), tools/symbols/functions.tsv left as it is"; fi
 	@if [ -f "orig/donors/mac/LEGO Batman" ]; then tools/macnames.py; \
 	 else echo "refresh: no orig/donors/mac/LEGO Batman, tools/symbols/pc-names.csv left as it is"; fi
-	tools/manifest.py generate
+	tools/decomp.py retail
 	tools/decomp.py linkmap > build/linkmap.md && mv build/linkmap.md docs/linkmap.md
 	tools/progress.py --refresh
 	tools/decomp.py linkstat
 	@$(MAKE) -s exe || echo "refresh: src/ does not link, the whole exe match counts the last exe that did"
 	tools/decomp.py results || echo "refresh: matching.json left as it is"
-	@git status --short -- tools/symbols docs/linkmap.md docs/badges matching.json README.md
+	@git status --short -- config tools/symbols docs/linkmap.md docs/badges matching.json README.md
 
 # once per clone: pre-commit hook (format + match check) and submodules that
 # follow pull/checkout (they stay on their pinned commits)

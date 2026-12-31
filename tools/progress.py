@@ -29,7 +29,7 @@ Inputs (all tracked, so this works on a fresh clone, without the exe):
   tools/symbols/functions.tsv   every function ghidra found in game code (GAME)
   tools/symbols/sizes.tsv       sizes of functions in src/ where ghidra has
                                 none or not the real one
-  tools/symbols/manifest.tsv    the least length each function can have
+  config/retail-hashes.csv      the least length each function can have
   tools/symbols/fuzzy.tsv       stub fuzzy %, keyed by source sha1
   tools/symbols/pc-names.csv    PC <-> Mac 1.0.1 names
   docs/linkmap.md               leaked source-file anchors
@@ -71,7 +71,7 @@ SITE = "https://lb1.dev"
 EXE = Path(os.environ.get("EXE", ROOT / "orig/LEGOBatman.exe"))
 SIZES = ROOT / "tools/symbols/sizes.tsv"
 FUZZY = ROOT / "tools/symbols/fuzzy.tsv"
-MANIFEST = ROOT / "tools/symbols/manifest.tsv"
+MANIFEST = ROOT / "config/retail-hashes.csv"
 
 METHOD = {}                   # addr -> how its name was paired (tools/macnames.py)
 WEAK = ("order", "gapfill")
