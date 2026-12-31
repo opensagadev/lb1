@@ -5,8 +5,9 @@
 
 The code is the objects that make match compiles, the game's shaders (tools/shaders.py) and tools/exe/. The libraries
 come from the toolchain (make vc8, make vendor); that of Bink is made here from the names in tools/exe/binkw32.txt.
-Of orig/ only the art and text of tools/assets.py is used. It is not the original's layout: VC8's linker places
-everything itself.
+Of orig/ only the art and text of tools/assets.py is used, and what src/resources/batman.rc names: the icon, the Games
+Explorer files and the Xbox LIVE data. The resource compiler needs wine; without it the exe has no resources. It is not the
+original's layout: VC8's linker places everything itself.
 
 Next to the exe, whether it linked or not:
 
@@ -14,7 +15,9 @@ Next to the exe, whether it linked or not:
     exe-dups.txt    every symbol that several objects define. A linker keeps one of them. For inline functions it does
                     so without a word, even when they differ.
 """
+import os
 import re
+import shutil
 import struct
 import subprocess
 import sys
@@ -29,10 +32,14 @@ import assets  # noqa: E402
 import joined  # noqa: E402
 import shaders  # noqa: E402
 from annotated import linkstat, symbols  # noqa: E402
+from compare import resources  # noqa: E402
+from compare.binary import PE  # noqa: E402
 from vc8 import coff  # noqa: E402
 
 BINK = HERE / "exe/binkw32.txt"
 NVIDIA = HERE / "exe/nvidia.cpp"
+RESOURCES = match.SRC / "resources"
+BRITISH = 0x809  # Windows' number of the language, also of the computer that built the original
 NVAPI = match.VC8.parent / "nvapi/x86/nvapi.lib"
 LIBPATH = (match.VC8 / "lib", match.DXSDK / "Lib/x86", match.WINSDK6 / "Lib")
 # libcmt.lib and oldnames.lib are not here: the objects ask for them (/MT)
@@ -99,11 +106,32 @@ def compiled():
     return [*joined.join(out), ("tools/shaders.py", shaders.build()), ("tools/assets.py", assets.build()), (f"tools/exe/{NVIDIA.name}", support)]
 
 
+def compiled_resources():
+    """The object of src/resources/batman.rc, or None without wine: rc.exe and cvtres.exe call what wibo does not have."""
+    if not (wine := shutil.which("wine")):
+        print("exe.py: no wine, so the exe gets no resources (icon, version)", file=sys.stderr)
+        return None
+    folder = match.BUILD / "resources"
+    found = resources.extract(PE(match.EXE), folder, "batman.ico")
+    (folder / "batman.spa").write_bytes(found["RT_RCDATA", "SPAFILE", BRITISH])
+    env = {"WINEPREFIX": str(match.BUILD / "wine"), **os.environ, "WINEDEBUG": "-all", "WINEDLLOVERRIDES": "winemenubuilder.exe=d"}
+    res, obj = folder / "batman.res", folder / "batman.obj"
+    include = [f"/IZ:{path}" for path in (match.VC8 / "PlatformSDK/Include", match.VC8 / "include", folder)]
+    for command in (["rc.exe", *include, f"/foZ:{res}", f"Z:{RESOURCES / 'batman.rc'}"],
+                    ["cvtres.exe", "/nologo", "/machine:x86", f"/out:Z:{obj}", f"Z:{res}"]):
+        run = subprocess.run([wine, match.VC8 / "bin" / command[0], *command[1:]], env=env, capture_output=True)
+        if run.returncode:
+            sys.exit(f"exe.py: {command[0]} fails on batman.rc:\n{run.stdout.decode('latin-1')}")
+    return obj
+
+
 def link(objects, exe):
     """(whether it linked, what the linker said)."""
     if not NVAPI.is_file():
         sys.exit(f"exe.py: no {NVAPI}: make vendor")
     files = [obj for _, obj in objects] + [NVAPI, bink_library(match.BUILD / "exe-binkw32.lib")]
+    if with_resources := compiled_resources():
+        files.append(with_resources)
     response = match.BUILD / "exe-link.rsp"
     response.write_text("\n".join([
         *FLAGS,
@@ -112,7 +140,10 @@ def link(objects, exe):
         *(f"{lib}.lib" for lib in LIBS)]))
     exe.unlink(missing_ok=True)
     code, said = tool(f"@Z:{response}")
-    return not code and exe.is_file(), said
+    linked = not code and exe.is_file()
+    if linked and with_resources:
+        resources.finish(exe, RESOURCES / "batman.manifest", BRITISH)  # as the original's build did after its link
+    return linked, said
 
 
 def plain(name):
