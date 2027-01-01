@@ -9,7 +9,8 @@
 
 struct RTL_SET;
 
-struct RTLHelper : EdClassInterface { // size 0x8c
+class RTLHelper : public EdClassInterface { // size 0x8c
+  public:
     RTLHelper();
 
     virtual ~RTLHelper() {
@@ -35,7 +36,8 @@ struct RTLHelper : EdClassInterface { // size 0x8c
     char *tables[0x20]; // 0x0c
 };
 
-struct FogHelper : EdClassInterface { // size 0x8
+class FogHelper : public EdClassInterface { // size 0x8
+  public:
     FogHelper();
 
     virtual ~FogHelper() {

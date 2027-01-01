@@ -8,7 +8,7 @@
 #include "gameapi_types.h"
 #include "gamepads_unk.h"
 
-class SfxThingManager;
+class GameThingManager;
 
 i32 g_unk009676d4 = -1;
 // The movie player's state (set here, read by the per-frame callback).
@@ -16,7 +16,7 @@ f32 g_unk00ad1a40 = 0.0f;
 i32 g_unk00ad1a44 = 0;
 i32 (*g_unk00ad1a48)(void) = 0;
 f32 g_unk00ad1a4c = 0.0f;
-SfxThingManager *g_sfxThingManager = 0;
+GameThingManager *g_gameThingManager = 0;
 
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
@@ -89,7 +89,7 @@ i32 FUN_00674930(void) {
     frame.paused = Paused;
     frame.pads = pads;
     frame.controller_count = 2;
-    ((GameThings004afd60 *)g_sfxThingManager)->ProcessThings(&frame);
+    ((GameThings004afd60 *)g_gameThingManager)->ProcessThings(&frame);
     g_unk00ad1a40 = g_unk00ad1a4c + g_unk00ad1a40;
     return skipped;
 }

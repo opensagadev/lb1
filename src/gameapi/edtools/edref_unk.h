@@ -13,8 +13,8 @@ class EdStream;
 
 extern MemoryManager *g_unk02a115cc;
 
-struct EdRef : public CSListLink<EdRef> { // links at 0x04
-
+class EdRef : public CSListLink<EdRef> { // links at 0x04
+  public:
     static void *operator new(size_t, void *memory) throw() {
         return memory;
     }

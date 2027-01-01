@@ -50,7 +50,7 @@ struct Unk529c70Obj {
 struct PC_EFFECT_SURFACE {
     static void RestoreResources();
 };
-struct NuPostFilterGen;
+class NuPostFilterGen;
 extern NuPostFilterGen *g_unk029f2e18;
 extern i32 PS2_REZ_W;
 extern i32 PS2_REZ_H;

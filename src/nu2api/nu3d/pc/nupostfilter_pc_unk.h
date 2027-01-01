@@ -19,7 +19,8 @@ class NuPostFilter {
                         nushaderprogram_s *program);
 };
 
-struct NuPostFilterGen {
+class NuPostFilterGen {
+  public:
     NuPostFilterGen() : enabled(false) {
     }
 
@@ -137,7 +138,8 @@ class NuMainFilterGen : public NuPostFilterGen {
     u8 pad74[0x134 - 0x74];
 };
 
-struct NuMainFilter : NuMainFilterGen {
+class NuMainFilter : public NuMainFilterGen {
+  public:
     NuMainFilter();
     virtual void initResources();
     virtual void destroyResources();
@@ -177,7 +179,8 @@ class NuDeferredFilterGen : public NuPostFilterGen {
     };
 };
 
-struct NuDeferredFilter : NuDeferredFilterGen {
+class NuDeferredFilter : public NuDeferredFilterGen {
+  public:
     virtual void initResources();
     virtual void initTextureResources(i32 width, i32 height);
     virtual void destroyTextureResources();
@@ -187,12 +190,14 @@ struct NuDeferredFilter : NuDeferredFilterGen {
 
 struct Unk6f87a0Cam;
 
-struct NuSpeedBlurFilterGen : NuPostFilterGen {
+class NuSpeedBlurFilterGen : public NuPostFilterGen {
+  public:
     virtual void initResources();
     NUVEC4 computeBlurVec();
 };
 
-struct NuSpeedBlurFilter : NuSpeedBlurFilterGen {
+class NuSpeedBlurFilter : public NuSpeedBlurFilterGen {
+  public:
     virtual void initResources();
     virtual void initTextureResources(i32 width, i32 height);
     virtual void destroyTextureResources();
@@ -213,7 +218,8 @@ class NuMotionAccumFilterGen : public NuPostFilterGen {
     nueffecttex_s *accumulation_texture; // 0x0c
 };
 
-struct NuMotionAccumFilter : NuMotionAccumFilterGen {
+class NuMotionAccumFilter : public NuMotionAccumFilterGen {
+  public:
     virtual void initResources();
     virtual void initTextureResources(i32 width, i32 height);
     virtual void render();
@@ -232,7 +238,8 @@ class NuProcessColourFilterGen : public NuPostFilterGen {
     virtual void render();
 };
 
-struct NuProcessColourFilter : NuProcessColourFilterGen {
+class NuProcessColourFilter : public NuProcessColourFilterGen {
+  public:
     NuProcessColourFilter();
     virtual void initResources();
     virtual void initTextureResources(i32 width, i32 height);
@@ -255,7 +262,8 @@ class NuSSAOFilterGen : public NuPostFilterGen {
     virtual void render();
 };
 
-struct NuSSAOFilter : NuSSAOFilterGen {
+class NuSSAOFilter : public NuSSAOFilterGen {
+  public:
     NuSSAOFilter();
     virtual void initResources();
     virtual void initTextureResources(i32 width, i32 height);
@@ -279,7 +287,8 @@ class NuEdgeAAFilterGen : public NuPostFilterGen {
     virtual void render();
 };
 
-struct NuEdgeAAFilter : NuEdgeAAFilterGen {
+class NuEdgeAAFilter : public NuEdgeAAFilterGen {
+  public:
     virtual void initResources();
     virtual void initTextureResources(i32 width, i32 height);
     virtual void destroyTextureResources();

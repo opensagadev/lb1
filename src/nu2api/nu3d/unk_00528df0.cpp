@@ -115,7 +115,7 @@ struct Unk00528e90Vt {
 };
 
 extern "C" void PCDeviceSetTexture(u32 stage, void *texture);
-struct NuPostFilterGen;
+class NuPostFilterGen;
 extern NuPostFilterGen *g_unk029f2e18;
 
 struct PC_EFFECT_SURFACE {
