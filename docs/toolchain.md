@@ -57,12 +57,12 @@ copies.
 
 - `LIBRARIES` in `tools/settings.py` names what the game was built with, and `vc8/toolchain.json` in
   decomp-tools pins each by commit and sha256. `make vc8` puts NVIDIA's nvapi.lib (440 KB, MIT) into
-  `build/tools/nvapi/`, Microsoft's shader compiler (100 MB) into `build/tools/d3dx9/`, and the sources of Ogg and
+  `build/tools/nvapi/`, Microsoft's shader compiler (6 MB) into `build/tools/d3dx9/`, and the sources of Ogg and
   Vorbis into `src/lib/`.
 - The shaders are HLSL in `src/nu2api/nu3d/shaders/`. `tools/decomp-tools/decomp.py shaders`
   compiles them with the DLL that made the game's (`d3dx9_35.dll`, which hands
-  `ps_1_x` to `d3dx9_31.dll`), run by wibo. It needs
-  `7z`. Its header says how the `// GLOBAL:` line of a shader is written.
+  `ps_1_x` to `d3dx9_31.dll`), run by wibo. Its
+  header says how the `// GLOBAL:` line of a shader is written.
   `tools/decomp-tools/decomp.py shaders check` compares the results with `res/orig/`, and `make check`
   with `config/retail-hashes.csv`. Without the shader compiler
   `make check` only says how many it did not compare.
