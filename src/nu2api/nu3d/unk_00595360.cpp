@@ -436,10 +436,8 @@ struct Unk595a00Vtbl {
 struct Unk595a00Obj {
     Unk595a00Vtbl *vtbl;
 };
-
-extern "C" __declspec(dllimport) i32 __stdcall BinkGetRects(void *bink, i32 flags);
-
 struct FMVBINK_s;
+extern "C" __declspec(dllimport) u32 __stdcall BinkGetRects(FMVBINK_s *bink, u32 flags);
 
 void FUN_00595a00(void *a1, char *obj, FMVBINK_s *rects_) {
     char *rects = (char *)rects_;
@@ -466,7 +464,7 @@ void FUN_00595a00(void *a1, char *obj, FMVBINK_s *rects_) {
         } while (i < *(i32 *)(obj + 0x40));
     }
     Unk595a00Obj **sl = (Unk595a00Obj **)(obj + *(i32 *)(obj + 0x54) * 0x20);
-    i32 cnt = BinkGetRects(rects, 0);
+    i32 cnt = BinkGetRects(rects_, 0);
     if (cnt > 0) {
         i32 *r = (i32 *)(rects + 0x3c);
         i32 n = cnt;

@@ -109,8 +109,7 @@ void *operator new(size_t size, VirtualStackAllocator &allocator, i32 align) thr
 void operator delete(void *, VirtualStackAllocator &, i32) {
 }
 
-extern "C" void PCDeviceSetVertexShader(void *shader);
-extern "C" void PCDeviceSetPixelShader(void *shader);
+#include "pc/pcdevice_pc_unk.h"
 
 struct NuShaderObject {
     i32 marker;    // 0x0, < 0 = unused
@@ -462,9 +461,6 @@ struct ShaderPair {
     void *vs;
     void *ps;
 };
-
-extern "C" void PCDeviceSetVertexShader(void *shader);
-extern "C" void PCDeviceSetPixelShader(void *shader);
 
 void NuShaderManagerBindShader(ShaderPair *s) {
     Unk00692ef0Mgr *r = (Unk00692ef0Mgr *)PCShaderSlots;

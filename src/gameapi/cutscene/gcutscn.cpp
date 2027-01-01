@@ -1347,7 +1347,6 @@ i32 NuGCutLocatorIsVisble_3(CutLoadLocatorView *locator, f32 frame, f32 *scale, 
     return result;
 }
 
-f32 NuAnimCurve2CalcValEx(f32 *v, i32 t, i32 mode);
 i32 FUN_0073c960(f32 v);
 
 i32 NuGCutLocatorIsVisble(CUT_LOAD_LOCATOR *locator, f32 frame, NUANIM_TIME2 *time, f32 *scale, f32 *rate) {

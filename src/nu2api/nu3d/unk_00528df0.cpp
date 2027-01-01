@@ -9,6 +9,7 @@
 #include "../numath/nutrig_unk.h"
 #include "pc/d3dxmatrix_unk.h"
 #include "pc/pc_types.h"
+#include "pc/pcdevice_pc_unk.h"
 #include "pc/pcframestats.h"
 #include <stdarg.h>
 
@@ -363,8 +364,6 @@ extern "C" void NudxFw_DrawFrameStats(f32 x, f32 y) {
     PcFrameStatsReset();
 }
 
-extern "C" void PCDeviceSetGammaRamp(const struct D3DGAMMARAMP *ramp);
-
 f32 NuPowCached(f32 base, f32 exponent);
 
 extern "C" void PCDeviceSetTransform(i32 state, const void *matrix);
@@ -433,7 +432,7 @@ extern "C" void PcSetGammaPower(f32 gamma) {
         ramp[1][i] = value;
         ramp[2][i] = value;
     }
-    PCDeviceSetGammaRamp((const D3DGAMMARAMP *)ramp);
+    PCDeviceSetGammaRamp(ramp);
 }
 
 // name is a pairing hint (saga-pc-guess): verify
@@ -454,7 +453,7 @@ extern "C" void PcSetGammaContrast(f32 gamma) {
         ramp[1][i] = value;
         ramp[2][i] = value;
     }
-    PCDeviceSetGammaRamp((const D3DGAMMARAMP *)ramp);
+    PCDeviceSetGammaRamp(ramp);
 }
 
 struct NuKeyboardOwner {
@@ -482,7 +481,7 @@ void SetGamma_00529990(f32 gamma) {
         ramp.blue[i] = ramp.green[i] = ramp.red[i] = (unsigned short)v;
     }
     NuThreadCriticalSectionBegin(g_unk009d48f4);
-    PCDeviceSetGammaRamp((const D3DGAMMARAMP *)&ramp);
+    PCDeviceSetGammaRamp(&ramp);
     NuThreadCriticalSectionEnd(g_unk009d48f4);
 }
 

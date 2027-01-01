@@ -1906,8 +1906,6 @@ typedef void (*Unk0072cfb0RootFn)(NUMTX *matrix, void *data, NUVEC *values, NUVE
 
 void FUN_0072cfb0(ANI3_BUFFER *buffer, NUHGOBJ_EVAL *object, NUMTX *matrices, Unk0072cfb0RootFn root_fn, NUVEC *root_translation,
                   void *root_data);
-void FUN_0072cfb0(ANI3_BUFFER *buf, NUHGOBJ_EVAL *obj, numtx_s *a, void (*b)(numtx_s *, void *, nuvec_s *, nuvec_s *, nuvec_s *, float),
-                  nuvec_s *v, void *c);
 void FUN_006f6f20(u32 a, u32 b);
 void InitPostFilterPrograms(u32 *a, i32 b, u32 w, u32 h);
 

@@ -178,19 +178,19 @@ i32 getpointer(void) {
     return -1;
 }
 
-i32 NuPSFileClose(i32 fh) {
+extern "C" i32 NuPSFileClose(i32 fh) {
     BOOL ok = CloseHandle(g_nuPSFileHandles[fh]);
     g_nuPSFileHandles[fh] = INVALID_HANDLE_VALUE;
     return ok == FALSE;
 }
 
-i32 NuPSFileRead(i32 fh, void *buf, i32 size) {
+extern "C" i32 NuPSFileRead(i32 fh, void *buf, i32 size) {
     DWORD read = 0;
     ReadFile(g_nuPSFileHandles[fh], buf, size, &read, NULL);
     return read;
 }
 
-i32 NuPSFileWrite(i32 fh, void *buf, i32 size) {
+extern "C" i32 NuPSFileWrite(i32 fh, void *buf, i32 size) {
     DWORD written = 0;
     if (WriteFile(g_nuPSFileHandles[fh], buf, size, &written, NULL)) {
         return written;
@@ -198,7 +198,7 @@ i32 NuPSFileWrite(i32 fh, void *buf, i32 size) {
     return 0;
 }
 
-__int64 NuPSFileLSeek(i32 fh, __int64 offset, i32 whence) {
+extern "C" __int64 NuPSFileLSeek(i32 fh, __int64 offset, i32 whence) {
     LARGE_INTEGER dist;
     LARGE_INTEGER pos;
     DWORD method;
@@ -438,7 +438,7 @@ i32 NuFileDelete(char *path) {
 // the array and inside nusysdir_handles. NuThreadCreateCriticalSection allows a
 // 13th section, which lands on g_nuFileAppDirectory.
 
-i32 NuThreadCreateCriticalSection(void) {
+extern "C" i32 NuThreadCreateCriticalSection(void) {
     if (g_nuCritSecCount <= 12) {
         g_nuCritSecCount++;
         InitializeCriticalSection((CRITICAL_SECTION *)&g_nuCritSecs[g_nuCritSecCount - 1]);
@@ -448,16 +448,16 @@ i32 NuThreadCreateCriticalSection(void) {
     return 0;
 }
 
-void NuThreadDestroyCriticalSection(i32 cs) {
+extern "C" void NuThreadDestroyCriticalSection(i32 cs) {
 }
 
-void NuThreadCriticalSectionBegin(i32 cs) {
+extern "C" void NuThreadCriticalSectionBegin(i32 cs) {
     if (cs >= 1 && cs <= 12) {
         EnterCriticalSection((CRITICAL_SECTION *)&g_nuCritSecs[cs - 1]);
     }
 }
 
-void NuThreadCriticalSectionEnd(i32 cs) {
+extern "C" void NuThreadCriticalSectionEnd(i32 cs) {
     if (cs >= 1 && cs <= 12) {
         LeaveCriticalSection((CRITICAL_SECTION *)&g_nuCritSecs[cs - 1]);
     }
@@ -480,7 +480,7 @@ WIN32_FIND_DATAA nusysdir_finddata[16] = {0};
 CRITICAL_SECTION g_nuFileCritSec = {0};
 LARGE_INTEGER g_nuTimeStart = {0};
 
-i32 NuThreadCreate(LPTHREAD_START_ROUTINE func, void *param, i32 priority) {
+i32 NuThreadCreate(unsigned long(__stdcall *func)(void *), void *param, i32 priority) {
     i32 i = -1;
     for (i32 j = 0; j < 16; j++) {
         if (g_nuThreadUsed[j] == 0) {
@@ -516,7 +516,7 @@ i32 NuThreadCreate(LPTHREAD_START_ROUTINE func, void *param, i32 priority) {
     return i;
 }
 
-void NuThreadSignalSend(i32 thread) {
+extern "C" void NuThreadSignalSend(i32 thread) {
     ReleaseSemaphore(g_nuThreads[thread].signal, 1, NULL);
 }
 

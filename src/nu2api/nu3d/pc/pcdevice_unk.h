@@ -4,9 +4,8 @@
 #pragma once
 
 #include "../../nucore/common.h"
+#include "pcdevice_pc_unk.h"
 
-struct IDirect3DVertexShader9;
-struct IDirect3DPixelShader9;
 struct nueffecttex_s;
 struct GRAPHICS_RENDER_TEXTURE;
 struct UnkGraphicsRenderTexture;
@@ -15,13 +14,6 @@ struct UnkRenderTexWrap;
 struct PCEffectTexView;
 struct Unk006f4a50Tex;
 struct Unk006f48f0Arg;
-
-extern "C" void PCDeviceCreateVertexDeclaration(const void *elements, void **out);
-extern "C" void PCDeviceSetRenderState(i32 state, u32 value);
-extern "C" void PCDeviceSetVertexShader(IDirect3DVertexShader9 *shader);
-extern "C" void PCDeviceSetPixelShader(IDirect3DPixelShader9 *shader);
-extern "C" void PCDeviceSetVertexShaderConstantsF(u32 reg, const f32 *data, u32 count);
-extern "C" void PCDeviceSetPixelShaderConstantsF(u32 reg, const f32 *data, u32 count);
 
 extern "C" nueffecttex_s *NuEffectTexCreate2D(i32 width, i32 height, i32 levels, i32 format, i32 usage);
 void NuEffectTexDestroy(nueffecttex_s *tex);
