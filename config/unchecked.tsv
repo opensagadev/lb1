@@ -1,13 +1,13 @@
 # kind	digest	file	name   what src/ compiles that nothing compares with the original; docs/manifest.md
 # regenerate: tools/manifest.py allow (never automatically: a new line is a maintainer's word for it)
-data	407922b60bf226899c1b7d1d13cb5f98	src/batman/aiactions_unk.cpp	_VuMtx_Identity
-data	0d50c423696a46a52532bab2d40a6786	src/batman/aiactions_unk.cpp	_VuVec_Down
-data	8e70e1a752766e9d083253cab521d4ee	src/batman/aiactions_unk.cpp	_VuVec_Up
-data	ee1e3c5b6bda9bd612136ec39e9956e1	src/batman/aiactions_unk.cpp	_VuVec_X
-data	dd83e0169c946e786f3291f264b11c54	src/batman/aiactions_unk.cpp	_VuVec_Y
-data	abef9e0a294b113e6ac5c323bf918213	src/batman/aiactions_unk.cpp	_VuVec_Z
-data	6844d23b2c261a836459cb7dd4ff78bc	src/batman/aiactions_unk.cpp	_VuVec_Zero
 data	d02e0da119ca17ab4978cf84142b81e7	src/batman/aiactions_unk.cpp	_s_emptyString
+data	407922b60bf226899c1b7d1d13cb5f98	src/batman/cable_unk.cpp	_VuMtx_Identity
+data	0d50c423696a46a52532bab2d40a6786	src/batman/cable_unk.cpp	_VuVec_Down
+data	8e70e1a752766e9d083253cab521d4ee	src/batman/cable_unk.cpp	_VuVec_Up
+data	ee1e3c5b6bda9bd612136ec39e9956e1	src/batman/cable_unk.cpp	_VuVec_X
+data	dd83e0169c946e786f3291f264b11c54	src/batman/cable_unk.cpp	_VuVec_Y
+data	abef9e0a294b113e6ac5c323bf918213	src/batman/cable_unk.cpp	_VuVec_Z
+data	6844d23b2c261a836459cb7dd4ff78bc	src/batman/cable_unk.cpp	_VuVec_Zero
 data	e70f21a77700df8f8107c75d61f16a5a	src/batman/hub_unk.cpp	_pMissionPacket1
 data	49aa617be48e4f7bc8ba954f6d7b961a	src/batman/pc/windows.cpp	__GUID_9a5ea990_3034_4d6f_9128_01f3c61022bc
 data	c4438951a6af7085bf49fe501dbd1d8d	src/batman/pc/windows.cpp	__GUID_e7b2fb72_d728_49b3_a5f2_18ebf5f1349e
