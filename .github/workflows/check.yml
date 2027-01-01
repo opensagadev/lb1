@@ -46,7 +46,8 @@ jobs:
           # HEAD^1: of the merge commit checked out. A push to main always
           # builds: it cancels the run of the push before it.
           if [ "$EVENT" = pull_request ] && files=$(git diff --name-only --no-renames HEAD^1 HEAD) && [ -n "$files" ] &&
-             ! grep -qvE '^(docs/|site/|[^/]*\.md$|LICENSE$)' <<<"$files"; then
+             ! grep -qvE '^(docs/|site/|[^/]*\.md$|LICENSE$)' <<<"$files" &&
+             ! grep -q '^docs/functions/' <<<"$files"; then # `make check` reads those notes
             build=false
             echo "only docs changed: not compiling"
           fi
