@@ -23,6 +23,10 @@ struct EdRef : public CSListLink<EdRef> { // links at 0x04
         return g_unk02a115cc->_AllocPool(size, 1, "EdRef", 0);
     }
 
+    // Gives a ref's 0x40 bytes back to the pool. The unwind funclets of the
+    // new expressions call it.
+    static void operator delete(void *memory);
+
     EdRef() throw() {
     }
 
