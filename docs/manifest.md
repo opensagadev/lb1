@@ -16,7 +16,7 @@ make refresh   # rebuild it and the other generated files (needs the exe; mainta
 |---|---|
 | changes | finds out whether only docs changed |
 | format | `make fmt-check` |
-| match | `make check`, that no hash main has was altered, and `tools/decomp.py selfcheck`: the shared tools still find mistakes |
+| match | `make check`, that no hash main has was altered, and `tools/decomp.py selfcheck`: the shared tools still find mistakes (in a PR only if it changes more than `src/`, `config/` and docs) |
 | completeness | `tools/progress.py --complete`, and builds the site |
 | check | the required status: passes only if every job above did |
 
