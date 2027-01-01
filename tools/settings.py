@@ -145,3 +145,14 @@ PRAGMAS = {"data_seg", "const_seg"}
 
 # suffixes of files in src/ that the compiler does not read
 OTHER_FILES = (".rc", ".manifest")
+
+# `make Debug`: the same code with a log of crashes, hangs, levels and the engine's messages, and a recording of the pad
+BUILDS = {"Debug": {
+    "exe": "LEGOBatman_debug.exe",
+    "sources": ["debug/play_runtime.c", "debug/debug_build.cpp"],
+    "flags": [*LINK["flags"], "/DEBUG"],
+    "before": "joined:debug",
+}}
+
+# folders of src/ that only such a build has
+NOT_BUILT = ("debug",)
