@@ -38989,7 +38989,7 @@ address,symbol,size,ctype,unit
 0x00964968,?g_unk00964968@@3MA,4,,gameapi/lighting_unk.cpp
 0x00964a14,?g_itemTable@@3PAUSUITTABLE_s@@A,4,,gameapi/unk_006410c0.cpp
 0x00964a18,?g_unk00964a18@@3PAUSUIT_s@@A,80,,gameapi/lighting_unk.cpp
-0x00964a68,?g_unk00964a68@@3USUITTABLE_s@@A,8,,gameapi/lighting_unk.cpp
+0x00964a68,?g_unk00964a68@@3USUITTABLE_s@@A,2568,,gameapi/lighting_unk.cpp
 0x00965470,?g_unk00965470@@3HA,4,,gameapi/lighting_unk.cpp
 0x00965474,?g_unk00965474@@3HA,4,,gameapi/lighting_unk.cpp
 0x00965478,?g_unk00965478@@3HA,4,,gameapi/lighting_unk.cpp

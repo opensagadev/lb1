@@ -6089,7 +6089,7 @@ void Players_Init() {
     if (g_itemTable != 0) {
         for (index = 0; index < 2; ++index) {
             if ((((GameObject_s **)Player)[index]) != 0) {
-                ((GameObject_s **)Player)[index]->p134c = (char *)g_itemTable + 8 + index * 0x500;
+                ((GameObject_s **)Player)[index]->p134c = g_itemTable->glide_matrices[index];
             }
         }
     }

@@ -538,11 +538,11 @@ void FUN_005d03e0(GameObject_s *obj) {
                     v0.y = 0.0f;
                     v0.z = 0.0f;
                     NuVecRotateY((nuvec_s *)&v0, (nuvec_s *)&v0, obj->movement_angle);
-                    pts[0] = pts[1] = *(V3_5d03e0 *)(obj->p134c + 0x30);
+                    pts[0] = pts[1] = *(V3_5d03e0 *)&obj->p134c[0].m30;
                     NuVecAdd((nuvec_s *)pts, (nuvec_s *)pts, (nuvec_s *)&v0);
                     NuVecSub((nuvec_s *)&pts[1], (nuvec_s *)&pts[1], (nuvec_s *)&v0);
                     FUN_005d79f0((nuvec_s *)pts, 0.25f, 0xffff8080, obj->streaks1344, 0, obj);
-                    pts[0] = pts[1] = *(V3_5d03e0 *)(obj->p134c + 0x70);
+                    pts[0] = pts[1] = *(V3_5d03e0 *)&obj->p134c[1].m30;
                     NuVecAdd((nuvec_s *)pts, (nuvec_s *)pts, (nuvec_s *)&v0);
                     NuVecSub((nuvec_s *)&pts[1], (nuvec_s *)&pts[1], (nuvec_s *)&v0);
                     FUN_005d79f0((nuvec_s *)pts, 0.25f, 0xffff8080, &obj->streaks1344[1], 0, obj);
