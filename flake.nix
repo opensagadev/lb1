@@ -222,7 +222,7 @@
             ++ (with pkgs; [
               gnumake
               git # make vc8
-              p7zip # tools/shaders.py (make link)
+              p7zip # tools/decomp.py shaders (make link)
               llvmPackages.bintools-unwrapped # llvm-objdump/llvm-ar/llvm-undname on COFF .obj and .lib
               llvmPackages.clang-unwrapped # clangd + clang-format, unwrapped: no host headers leak into the LSP
             ]);

@@ -108,7 +108,7 @@ def game_names():
 
 def made():
     """The compiled shaders: tables that no C++ file defines (annotated/made.py)."""
-    import shaders
+    from annotated import shaders
     return shaders.made()
 
 

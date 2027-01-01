@@ -3,7 +3,7 @@
 
     tools/exe.py             (make link)
 
-The code is the objects that make match compiles, the game's shaders (tools/shaders.py) and tools/exe/. The libraries
+The code is the objects that make match compiles, the game's shaders (tools/decomp.py shaders) and tools/exe/. The libraries
 come from the toolchain (make vc8); that of Bink is made here from the names in tools/exe/binkw32.txt.
 Of res/orig/ only what src/resources/batman.rc names is used: the icon, the Games Explorer files and the Xbox LIVE data.
 The resource compiler needs wine; without it the exe has no resources. It is not the original's layout: VC8's linker
@@ -30,8 +30,7 @@ sys.path.insert(0, str(HERE))
 import match  # noqa: E402  (puts the shared tools on the path)
 import reloccheck  # noqa: E402
 import joined  # noqa: E402
-import shaders  # noqa: E402
-from annotated import linkstat, symbols  # noqa: E402
+from annotated import linkstat, shaders, symbols  # noqa: E402
 from compare import resources  # noqa: E402
 from compare.binary import PE  # noqa: E402
 from vc8 import coff  # noqa: E402
@@ -103,7 +102,7 @@ def compiled():
     run = match.cl(NVIDIA, f"/FoZ:{support}")
     if run.returncode:
         sys.exit(f"exe.py: {NVIDIA} does not compile:\n{run.stdout}")
-    return [*joined.join(out), ("tools/shaders.py", shaders.build()), (f"tools/exe/{NVIDIA.name}", support)]
+    return [*joined.join(out), ("tools/decomp.py shaders", shaders.build()), (f"tools/exe/{NVIDIA.name}", support)]
 
 
 def compiled_resources():
