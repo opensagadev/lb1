@@ -94,7 +94,6 @@ f32 NuFloorF(f32 x);
 
 extern const f64 g_unk00851018;
 extern const f64 g_unk00851088;
-extern const f64 g_unk0085ad50;
 extern const f64 g_unk00897c50;
 extern const f64 g_unk00897c58;
 
@@ -110,19 +109,19 @@ extern const f64 g_unk00897c58;
     cell = *p++;                                                               \
     c0.x = NuFloorF(cell);                                                     \
     c0.z = ((cell - c0.x) - g_unk00851018) * 2.0f;                             \
-    c0.x = c0.x * g_unk0085ad50 - g_unk00851088;                               \
+    c0.x = c0.x * 0.0078125 - g_unk00851088;                                   \
     cell = *p++;                                                               \
     c1.x = NuFloorF(cell);                                                     \
     c1.z = ((cell - c1.x) - g_unk00851018) * 2.0f;                             \
-    c1.x = c1.x * g_unk0085ad50 - g_unk00851088;                               \
+    c1.x = c1.x * 0.0078125 - g_unk00851088;                                   \
     cell = *p++;                                                               \
     c2.x = NuFloorF(cell);                                                     \
     c2.z = ((cell - c2.x) - g_unk00851018) * 2.0f;                             \
-    c2.x = c2.x * g_unk0085ad50 - g_unk00851088;                               \
+    c2.x = c2.x * 0.0078125 - g_unk00851088;                                   \
     cell = *p++;                                                               \
     c3.x = NuFloorF(cell);                                                     \
     c3.z = ((cell - c3.x) - g_unk00851018) * 2.0f;                             \
-    c3.x = c3.x * g_unk0085ad50 - g_unk00851088;                               \
+    c3.x = c3.x * 0.0078125 - g_unk00851088;                                   \
     t = (u) * g_unk00897c50;                                                   \
     f32 fu = t - NuFloorF(t);                                                  \
     r0.x = c0.x * (1.0f - fu) + c1.x * fu;                                     \

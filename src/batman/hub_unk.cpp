@@ -107,8 +107,6 @@ extern i16 tLEVEL;
 extern i16 tMODE;
 extern i16 tPLAY;
 
-extern const f64 g_unk00851338 = 2000000.0;
-extern const f32 g_unk008513fc = 4.0f;
 f32 HubEpisodeTitleY = -0.595f;
 f32 HubEpisodeTitleSize = 0.5f;
 f32 HubEpisodeSubtitleY = -0.745f;
@@ -1748,7 +1746,7 @@ void Unk_00495f40(WORLDINFO_s *w) {
         }
       }
       h = GameShadow(0, &e->position, 5.0f, -1);
-      if (h != g_unk00851338) {
+      if (h != 2000000.0) {
         e->position.y = h;
         e->shadow_surface = (i8)ShadowInfo();
         if (e->shadow_surface < 0 || e->shadow_surface >= 0x20) {
@@ -1858,8 +1856,8 @@ static void Hub_DrawMiniKitCount(i32 count, f32 x, f32 y, i32 total,
   }
   Text3DEx(buf, x, y, 1.0f, g_unk00965834 * g_unk0093da0c, g_unk00965834,
            g_unk00965834, 0, 0xff, 0, 0x7f, (u8)(i32)(alpha * 128.0));
-  ang = (u16)(i32)((f64)NuFmod(g_unk00a94ff0.time_elapsed, g_unk008513fc) *
-                   0.25 * 65536.0);
+  ang = (u16)(i32)((f64)NuFmod(g_unk00a94ff0.time_elapsed, 4.0f) * 0.25 *
+                   65536.0);
   v = NuSinApprox((i32)(alpha * 16384.0)) * g_unk0096582c;
   DrawPanel3DObjectNoAlpha(x, g_unk00965830 + y - g_unk00965838, 1.0f, v, v, v,
                            (u16)(i32)(NuSinApprox(ang * 2) * 1820.0), ang, 0,
@@ -1891,9 +1889,8 @@ extern "C" int sprintf(char *buf, const char *fmt, ...);
 void Hub_DrawImportantBrick(i32 object, f32 x, f32 y, f32 alpha, i32 count,
                             i32 total) {
   char text[32];
-  u16 rotation =
-      (u16)(i32)((f64)NuFmod(g_unk00a94ff0.time_elapsed, g_unk008513fc) * 0.25 *
-                 65536.0);
+  u16 rotation = (u16)(i32)((f64)NuFmod(g_unk00a94ff0.time_elapsed, 4.0f) *
+                            0.25 * 65536.0);
   f32 scale = NuSinApprox((i32)(alpha * 16384.0)) * PANEL_REDBRICKSCALE;
   if (object != -1) {
     DrawPanel3DObjectNoAlpha(

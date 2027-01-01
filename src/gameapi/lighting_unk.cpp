@@ -59,7 +59,6 @@ typedef struct PC_GLOBAL_LIGHTING_STATE { // size 0x78
   i32 specular_intensity_present;         // 0x74
 } PC_GLOBAL_LIGHTING_STATE;
 
-extern const f32 g_unk008515b0 = 20.0f;
 f32 g_unk009647e0 = 1.0f;
 f32 g_unk009647e4 = 1.0f;
 nuvec_s PanelLightingColours[3] = {
@@ -887,7 +886,7 @@ void FUN_0063f0c0(void) {
     cutscenecamchange -= 1;
     if (!(cutscenecam_fstop > 1.0f))
       return;
-    if (!(cutscenecam_fstop < g_unk008515b0))
+    if (!(cutscenecam_fstop < 20.0f))
       return;
     blk.near_distance = cutscenecam_focalLength;
     if (cutscenecam_usefocusloc != 0) {
