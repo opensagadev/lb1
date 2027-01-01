@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compile the game's Direct3D 9 shaders with Microsoft's compiler of the time.
 
-    tools/shaders.py                compile them all into build/exe-shaders.obj, which make exe links
+    tools/shaders.py                compile them all into build/exe-shaders.obj, which make link links
     tools/shaders.py check [ADDR]   and compare each one's bytes with the original exe's
 
 The game has its shaders as tables of compiled code. Their sources are src/nu2api/nu3d/shaders/*.hlsl, where one line

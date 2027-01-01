@@ -49,8 +49,8 @@ f32 NuTimeSeconds(NUTIME *t) {
 
   NuTimeGetTicksPerSecondPS(&low, &high);
 
-  ticks = t->low + t->high * 4.294967295e+09;
-  ticks_per_second = low + high * 4.294967295e+09;
+  ticks = t->low + t->high * 4294967295.0;
+  ticks_per_second = low + high * 4294967295.0;
 
   seconds = ticks / ticks_per_second;
 
@@ -66,8 +66,8 @@ f32 NuTimeMicroSeconds(NUTIME *t) {
 
   NuTimeGetTicksPerSecondPS(&low, &high);
 
-  ticks = t->low + t->high * 4.294967295e+09;
-  ticks_per_second = low + high * 4.294967295e+09;
+  ticks = t->low + t->high * 4294967295.0;
+  ticks_per_second = low + high * 4294967295.0;
 
   micros = ticks / ticks_per_second * 1000000.0;
 
@@ -83,8 +83,8 @@ f32 NuTimeMilliSeconds(NUTIME *t) {
 
   NuTimeGetTicksPerSecondPS(&low, &high);
 
-  ticks = t->low + t->high * 4.294967295e+09;
-  ticks_per_second = low + high * 4.294967295e+09;
+  ticks = t->low + t->high * 4294967295.0;
+  ticks_per_second = low + high * 4294967295.0;
 
   millis = ticks / ticks_per_second * 1000.0;
 

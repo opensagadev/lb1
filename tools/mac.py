@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The Mac twin of a PC function: its names, original source file and readable
-disassembly, from orig/donors/mac/LEGO Batman (beside $EXE).
+disassembly, from res/orig/donors/mac/LEGO Batman (beside $EXE).
 
   tools/mac.py ADDR          twin's disassembly, targets and constants named
   tools/mac.py mac:0x2196ca  same, by Mac address
@@ -28,9 +28,9 @@ def stamp(*paths):
     return " ".join(f"{s.st_mtime_ns}:{s.st_size}" for s in map(os.stat, paths))
 
 
-SCAN_KEY = stamp(os.environ["EXE"], MACBIN, os.path.join(TOP, "tools/symbols/functions.tsv"),
-                 os.path.join(TOP, "tools/symbols/mac-1.0.1.nm"), os.path.join(TOP, "tools/macnames.py"), __file__)
-TEXT_KEY = f"# {SCAN_KEY} {stamp(os.path.join(TOP, 'tools/symbols/pc-names.csv'))}\n"
+SCAN_KEY = stamp(os.environ["EXE"], MACBIN, os.path.join(TOP, "config/functions.tsv"),
+                 os.path.join(TOP, "config/mac-1.0.1.nm"), os.path.join(TOP, "tools/macnames.py"), __file__)
+TEXT_KEY = f"# {SCAN_KEY} {stamp(os.path.join(TOP, 'config/pc-names.csv'))}\n"
 
 
 def target(arg):
@@ -360,7 +360,7 @@ class Pairing:
         self.pc = pc
         self.size = {a: s for a, s, _ in self.pc.funcs}
         self.rows = {int(r["pc_addr"], 16): (int(r["mac_addr"], 16), r["method"])
-                     for r in csv.DictReader(open(ROOT / "tools/symbols/pc-names.csv")) if r["mac_addr"]}
+                     for r in csv.DictReader(open(ROOT / "config/pc-names.csv")) if r["mac_addr"]}
         self.side = mac.side
         self.short = {}
         for a in mac.raw:

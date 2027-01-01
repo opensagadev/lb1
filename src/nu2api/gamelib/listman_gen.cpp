@@ -284,7 +284,7 @@ nulstnode_s *NuLstGetByIdx(nulst_s *list, int index) {
   return node->used ? node + 1 : NULL;
 }
 
-// Body from ref/saga/src/nu2api/nucore/nulst.cpp (NuLstGetNext).
+// Body from saga/src/nu2api/nucore/nulst.cpp (NuLstGetNext).
 nulstnode_s *NuLstGetNext(nulst_s *list, nulstnode_s *node) {
   if (node) {
     node--;

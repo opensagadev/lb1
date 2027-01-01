@@ -431,8 +431,8 @@ int ClipLight738e10::FUN_00735130(ClipV4 *a, ClipV4 *b) {
     NuMtxMulH(&viewproj, &view, &proj);
     ClipV4 mn;
     ClipV4 mx;
-    mn.Set(3.4028234663852886e+38f);
-    mx.Set(-3.4028234663852886e+38f);
+    mn.Set(3.402823466e38f);
+    mx.Set(-3.402823466e38f);
     for (i32 k = 0; k != 8; k++) {
       ClipV4 p;
       NuVec4MtxTransformH((nuvec4_s *)&p, (const nuvec4_s *)&corner[k],
@@ -460,8 +460,8 @@ int ClipLight738e10::FUN_00735130(ClipV4 *a, ClipV4 *b) {
     }
     ClipV4 mn2;
     ClipV4 mx2;
-    mn2.Set(3.4028234663852886e+38f);
-    mx2.Set(-3.4028234663852886e+38f);
+    mn2.Set(3.402823466e38f);
+    mx2.Set(-3.402823466e38f);
     ClipV4 corner2[8];
     corner2[0].x = it->mn.x;
     corner2[0].y = it->mn.y;
@@ -563,8 +563,8 @@ int ClipLight738e10::FUN_00735130(ClipV4 *a, ClipV4 *b) {
     }
     ClipV4 mn;
     ClipV4 mx;
-    mn.Set(3.4028234663852886e+38f);
-    mx.Set(-3.4028234663852886e+38f);
+    mn.Set(3.402823466e38f);
+    mx.Set(-3.402823466e38f);
     for (i32 k = 0; k != 8; k++) {
       ClipV4 p;
       NuVec4MtxTransform((nuvec4_s *)&p, (NUVEC *)&corner[k],
@@ -868,8 +868,8 @@ int ClipLight738e10::FUN_00736200(ClipV4 *a, ClipV4 *b) {
     char *it = (char *)this + 0x180 + i * 0x2d0;
     ClipV4 mn;
     ClipV4 mx;
-    mn.Set(3.4028234663852886e+38f);
-    mx.Set(-3.4028234663852886e+38f);
+    mn.Set(3.402823466e38f);
+    mx.Set(-3.402823466e38f);
     for (i32 k = 0; k < 8; k++) {
       ClipV4 v;
       NuVecMtxTransform((nuvec_s *)&v, (nuvec_s *)&corner[k], (numtx_s *)it);
@@ -949,8 +949,8 @@ int ClipLight738e10::FUN_00736200(ClipV4 *a, ClipV4 *b) {
     }
     ClipV4 mn;
     ClipV4 mx;
-    mn.Set(3.4028234663852886e+38f);
-    mx.Set(-3.4028234663852886e+38f);
+    mn.Set(3.402823466e38f);
+    mx.Set(-3.402823466e38f);
     for (i32 k = 0; k < 8; k++) {
       ClipV4 v;
       NuVecMtxTransform((nuvec_s *)&v, (nuvec_s *)&corner[k], (numtx_s *)it);

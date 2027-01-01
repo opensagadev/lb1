@@ -1,5 +1,5 @@
 // gameapi/gamelib/terrain.c: the __FILE__ string in TerrainInitEx
-// (0x5632a0) names it. Starting point: ref/saga/src/legoapi/render/core/
+// (0x5632a0) names it. Starting point: saga/src/legoapi/render/core/
 // terrain.cpp (TCS era; Batman's layouts differ in places). C: the Mac
 // symbols are unmangled and its statics are local 'b'/'t'.
 //

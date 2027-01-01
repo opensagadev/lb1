@@ -1,5 +1,5 @@
 #pragma once
-// After ref/saga/src/nu2api/numath/nufloat.h. Declarations only: the inline
+// After saga/src/nu2api/numath/nufloat.h. Declarations only: the inline
 // helpers (NuFabs, ...) are header statics in nuinline_unk.h.
 
 #include "../nucore/common.h"

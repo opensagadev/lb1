@@ -1,6 +1,6 @@
 // nu2api/nucore/pc/nufile_pc.cpp: the PC device, file, thread and time layers,
 // 0x006e3020..0x006e4090, one object in the original. __FILE__ anchor at
-// 0x006e3400 (see docs/linkmap.md).
+// 0x006e3400 (see docs/mapping/linkmap.md).
 
 #include "../../../batman/pcsettings_unk.h"
 #include "../../nufile/nupsfile.h"

@@ -1,7 +1,7 @@
 import os
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import csv,pefile,struct,re
-pe=pefile.PE(ROOT+'/orig/LEGOBatman.exe');img=pe.get_memory_mapped_image()
+pe=pefile.PE(ROOT+'/res/orig/LEGOBatman.exe');img=pe.get_memory_mapped_image()
 secs={s.Name.rstrip(b'\0').decode():s for s in pe.sections}
 d=secs['.data']; lo=d.VirtualAddress; hi=lo+d.Misc_VirtualSize
 def s_at(va):
@@ -12,7 +12,7 @@ def s_at(va):
     s=img[o:e]
     return s.decode() if all(32<c<127 for c in s) else None
 mac={}
-for l in open(ROOT+'/tools/symbols/mac-1.0.1.nm'):
+for l in open(ROOT+'/config/mac-1.0.1.nm'):
     p=l.split()
     if len(p)==3 and p[2].endswith('P8nufpar_s'):
         m=re.match(r'__Z\d+(\w+)P8nufpar_s$',p[2])

@@ -1,7 +1,7 @@
 # vtable.py ADDR: find the vtable(s) holding ADDR (directly or through an
 # incremental-link jmp thunk) and print every slot, thunks resolved.
 import sys,pefile,struct
-pe=pefile.PE('orig/LEGOBatman.exe');img=pe.get_memory_mapped_image();B=0x400000
+pe=pefile.PE('res/orig/LEGOBatman.exe');img=pe.get_memory_mapped_image();B=0x400000
 t=int(sys.argv[1],16)
 # build thunk map: e9 jumps in the thunk table region (scan .text start)
 def res(v):

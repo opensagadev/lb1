@@ -16,7 +16,7 @@ make refresh   # rebuild it and the other generated files (needs the exe; mainta
 |---|---|
 | changes | finds out whether only docs changed |
 | format | `make fmt-check` |
-| match | `make check`, that no hash main has was altered, that `matching.json` is up to date (`tools/decomp.py results --check`), `tools/decomp.py selfcheck`: the shared tools still find mistakes, and that `src/` links (`make exe`, without the original's art and resources) |
+| match | `make check-source`: the format, and no more `#pragma optimize`, `asm`, local `volatile` and the like than `config/oddscan-budget.json` allows; `make check`, that no hash main has was altered, that `matching.json` is up to date (`tools/decomp.py results --check`), `tools/decomp.py selfcheck`: the shared tools still find mistakes, and that `src/` links (`make link`, without the original's art and resources) |
 | completeness | `tools/progress.py --complete`: `matching.json` calls nothing `different`; and builds the site |
 | check | the required status: passes only if every job above did |
 
@@ -36,13 +36,13 @@ Where it sits among the other generated files: `docs/pipeline.md`.
   `config/symbols.csv` names. An import has the hash of its name
 
 It is written from the exe by `tools/decomp.py retail`, a part of `make refresh`.
-The rows of functions need only the exe, `tools/symbols/functions.tsv` and
+The rows of functions need only the exe, `config/functions.tsv` and
 `starts.txt`, never `src/`, so a PR can't change what it's checked against. A
 variable that is new, or has changed size, fails until its hash is added.
 `src/` does reach `functions.tsv` between two refreshes: it is Ghidra's dump,
 and `make ghidra-import` seeds Ghidra with the starts and matched sizes in
 `src/` (merged, checked code). Read its diff before committing it.
-`tools/symbols/starts.txt` lists the starts nothing in the exe points at, and
+`config/starts.txt` lists the starts nothing in the exe points at, and
 the few the exe gets wrong.
 
 ## what src/ may not carry
@@ -62,7 +62,7 @@ Code or data that nothing compares with the original could still be run by
   path write `SOURCE_DIR "\\nu2api\\..."` instead: that is compared
 
 What exists today of the following is pinned by content in
-`tools/unchecked.tsv`; anything else fails, and so does editing one of them:
+`config/unchecked.tsv`; anything else fails, and so does editing one of them:
 
 | kind | what is pinned |
 |---|---|

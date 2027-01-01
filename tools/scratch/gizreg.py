@@ -3,11 +3,11 @@
 # print each callback slot with whether src/ has it (F); slot names from saga's
 # ADDGIZMOTYPE.fns order. Callbacks are statics, so referenced directly.
 import re,struct,csv,pefile
-pe=pefile.PE('orig/LEGOBatman.exe');img=pe.get_memory_mapped_image()
+pe=pefile.PE('res/orig/LEGOBatman.exe');img=pe.get_memory_mapped_image()
 ann={}
 for r in csv.DictReader(open('config/symbols.csv')):
     if r['size'] and r['address']: ann[int(r['address'],16)]='F'
-nm={int(r['pc_addr'],16):r['demangled'] for r in csv.DictReader(open('tools/symbols/pc-names.csv'))}
+nm={int(r['pc_addr'],16):r['demangled'] for r in csv.DictReader(open('config/pc-names.csv'))}
 SLOT=['get_max_gizmos','add_gizmos','early_update','late_update','draw','panel_draw','get_gizmo_name','get_output','get_output_name','get_num_outputs','activate','activate_rev','set_visibility','get_visibility','get_pos','using_special','bolt_hit_plat','get_best_bolt_target','bolt_hit','allocate_progress_data','clear_progress','store_progress','reset','reserve_buffer_space','load','x25','x26','x27']
 pat=bytes.fromhex('be18019600bf')
 for m in re.finditer(re.escape(pat),img):

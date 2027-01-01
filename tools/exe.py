@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Link src/ and the vendors' libraries into LEGOBatman.exe.
 
-    tools/exe.py             (make exe)
+    tools/exe.py             (make link)
 
 The code is the objects that make match compiles, the game's shaders (tools/shaders.py) and tools/exe/. The libraries
 come from the toolchain (make vc8, make vendor); that of Bink is made here from the names in tools/exe/binkw32.txt.
-Of orig/ only the art and text of tools/assets.py is used, and what src/resources/batman.rc names: the icon, the Games
+Of res/orig/ only the art and text of tools/assets.py is used, and what src/resources/batman.rc names: the icon, the Games
 Explorer files and the Xbox LIVE data. The resource compiler needs wine; without it the exe has no resources. It is not the
 original's layout: VC8's linker places everything itself. CI links with the stand-in for the original that
 tools/decomp.py selfcheck --keep leaves: that exe has neither art nor resources, and is not for playing.

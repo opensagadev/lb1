@@ -2067,7 +2067,7 @@ static void LoadAreaData_DrawAreaVillain(AREADATA_s *area, i32 fading,
             } else {
               g_unk0093ea64 = list[0];
             }
-            g_unk009c9bbc = qrand() * 1.5259021893143654e-05f * 1.5f + 1.5f;
+            g_unk009c9bbc = qrand() * 0.000015259022f * 1.5f + 1.5f;
             return;
           }
         } else if (g_unk0093ea64 == ClimbDefault ||

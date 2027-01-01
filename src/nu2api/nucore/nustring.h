@@ -1,5 +1,5 @@
 #pragma once
-// Prototypes after ref/saga/src/nu2api/nucore/nustring.h.
+// Prototypes after saga/src/nu2api/nucore/nustring.h.
 
 #include "common.h"
 

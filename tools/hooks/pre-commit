@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# LB1 pre-commit: when the name lists changed (tools/symbols/confirmed.txt, rejected.txt), re-run tools/macnames.py
-# (needs the exe, and the Mac binary in orig/donors/) and stage tools/symbols/pc-names.csv. Then the shared checks of
+# LB1 pre-commit: when the name lists changed (config/confirmed.txt, rejected.txt), re-run tools/macnames.py
+# (needs the exe, and the Mac binary in res/orig/donors/) and stage config/pc-names.csv. Then the shared checks of
 # tools/decomp-tools/annotated/hooks/pre-commit, for commits that touch src/.
 # Nothing else generated is committed here: the files derived from the exe
-# (config/retail-hashes.csv, tools/symbols/sizes.tsv, ...) would make every PR
+# (config/retail-hashes.csv, config/sizes.tsv, ...) would make every PR
 # touch tools/ and conflict with each other. The maintainer regenerates them
 # on main with `make refresh` (docs/pipeline.md). The map and todo list are
 # built by CI on push to main (.github/workflows/progress.yml).
@@ -12,16 +12,16 @@ set -euo pipefail
 [ $# -eq 0 ] || { sed -n '2,/^[^#]/s/^# \{0,1\}//p' "$0"; exit 1; }
 cd "$(git rev-parse --show-toplevel)"
 
-if ! git diff --cached --quiet --diff-filter=ACMR -- tools/symbols/confirmed.txt tools/symbols/rejected.txt; then
+if ! git diff --cached --quiet --diff-filter=ACMR -- config/confirmed.txt config/rejected.txt; then
   if ! python3 -c 'import pefile, capstone' 2>/dev/null; then
     exec nix develop --command "$0"
   fi
-  if [ -f "orig/donors/mac/LEGO Batman" ] && [ -f orig/LEGOBatman.exe ]; then
+  if [ -f "res/orig/donors/mac/LEGO Batman" ] && [ -f res/orig/LEGOBatman.exe ]; then
     echo "pre-commit: name lists changed; re-pairing Mac names"
     tools/macnames.py 2>&1 | tail -1
-    git add tools/symbols/pc-names.csv
+    git add config/pc-names.csv
   else
-    echo "pre-commit: name lists changed but orig/donors/mac/LEGO Batman or orig/LEGOBatman.exe is missing; run make refresh where both are" >&2
+    echo "pre-commit: name lists changed but res/orig/donors/mac/LEGO Batman or res/orig/LEGOBatman.exe is missing; run make refresh where both are" >&2
   fi
 fi
 exec tools/decomp-tools/annotated/hooks/pre-commit

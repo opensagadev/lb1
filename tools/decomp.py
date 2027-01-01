@@ -26,13 +26,14 @@ class Lb1(game.Game):
     helpers = {0x73c960: "__ftol2_sse", 0x73ca0b: "@__security_check_cookie@4", 0x73cb50: "_memset", 0x73cbd0: "__allshl"}
     notes = progress.NOTES
     # ghidra's dump also names library code; without one, the committed game list
-    listings = (match.ROOT / "ghidra/LEGOBatman.exe.stats.tsv", match.ROOT / "tools/symbols/functions.tsv")
-    function_tool = "tools/lb.py"
-    executable = match.BUILD / "LEGOBatman.exe"  # what `make exe` links
+    listings = (match.ROOT / "ghidra/LEGOBatman.exe.stats.tsv", match.ROOT / "config/functions.tsv")
+    function_tool = "tools/func.py"
+    vendored = ("src/lib",)
+    executable = match.BUILD / "LEGOBatman.exe"  # what `make link` links
 
     def known(self):
         sizes, names = super().known()
-        with open(match.ROOT / "tools/symbols/pc-names.csv") as f:
+        with open(match.ROOT / "config/pc-names.csv") as f:
             names.update((int(row["pc_addr"], 16), row["demangled"]) for row in csv.DictReader(f))
         return sizes, names
 

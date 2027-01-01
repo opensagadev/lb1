@@ -1,12 +1,12 @@
 import os
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import csv,pefile,struct,re,sys
-pe=pefile.PE(ROOT+'/orig/LEGOBatman.exe');img=pe.get_memory_mapped_image()
+pe=pefile.PE(ROOT+'/res/orig/LEGOBatman.exe');img=pe.get_memory_mapped_image()
 done={}
 for r in csv.DictReader(open(ROOT+'/config/symbols.csv')):
     if r['size'] and r['address']: done[int(r['address'],16)]=r['symbol'].rpartition(':')[2].lstrip('?_').split('@')[0]
 macnames=set()
-for l in open(ROOT+'/tools/symbols/mac-1.0.1.nm'):
+for l in open(ROOT+'/config/mac-1.0.1.nm'):
     p=l.split()
     if len(p)==3:
         m=re.match(r'__Z\d+(\w+?)P7AISYS',p[2]) or re.match(r'_(\w+)$',p[2])

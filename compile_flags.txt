@@ -5,11 +5,11 @@
 /TP
 /X
 -imsvc
-toolchain/msvc8/include
+build/tools/msvc8/include
 -imsvc
-toolchain/dxsdk/Include
+build/tools/dxsdk/Include
 -imsvc
-toolchain/msvc8/PlatformSDK/Include
+build/tools/msvc8/PlatformSDK/Include
 /D_WIN32
 /D_M_IX86=600
 /DWIN32

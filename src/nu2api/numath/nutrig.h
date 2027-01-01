@@ -1,5 +1,5 @@
 #pragma once
-// After ref/saga/src/nu2api/numath/nutrig.h. Declarations only: NuSinApprox
+// After saga/src/nu2api/numath/nutrig.h. Declarations only: NuSinApprox
 // and friends are header statics in nutrig_unk.h.
 
 #include "../nucore/common.h"

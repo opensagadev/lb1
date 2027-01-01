@@ -7,7 +7,7 @@ function still matching.
 ## 1. set up
 
 You need your own copy of the game from GOG: its exe is the one being
-decompiled, and Steam's is another build (`docs/recon.md`). Nothing from the
+decompiled, and Steam's is another build (`docs/mapping/recon.md`). Nothing from the
 game is in this repo and nothing ever will be. Full details are in
 `docs/setup.md`; the minimum to build and check is:
 
@@ -16,15 +16,21 @@ git clone --recurse-submodules https://github.com/opensagadev/lb1
 cd lb1
 nix develop          # or the manual path in docs/setup.md
 make hooks           # once per clone. Without nix: make setup (hooks, compiler, SDKs)
-# copy LEGOBatman.exe from your install into orig/
-make verify          # sha1 must be the one in orig/checksum.sha1
+# copy LEGOBatman.exe from your install into res/orig/
+make verify          # sha1 must be the one in config/checksum.sha1
 make match           # should end with 0 differ
 ```
 
-`toolchain/msvc8/bin/cl.exe is missing` in a clone that already had the
-compiler: it moved. Run `git submodule update --init tools/decomp-tools` and
-`make vc8` once, and delete the old `toolchain/vc8`, `vc8-rtm`, `winsdk6` and
-`dist`.
+In a clone from before the folders had the names of the other decomps, move your
+own files once:
+
+```
+mkdir -p build res
+mv orig res/orig
+mv toolchain build/tools
+mv ref build/reference       # if you have it
+git submodule update --init tools/decomp-tools
+```
 
 Ghidra (`make ghidra-import`, 30-60 min) is optional: `make new` and
 `make match` don't need it, but it is the easiest way to read the original.
@@ -39,8 +45,8 @@ Comment on the issue ([#55](https://github.com/opensagadev/lb1/issues/55), [#35]
 ```
 make match                     # every function; must end with 0 differ
 make match FUNC=0x5b2cc0       # one function
-make match-v FUNC=0x5b2cc0     # side by side even when it matches
-tools/lb.py row 0x5b2cc0       # everything known about one
+make diff FUNC=0x5b2cc0        # side by side even when it matches
+tools/func.py row 0x5b2cc0       # everything known about one
 ```
 
 - **matched** = a function with a row in `config/symbols.csv` that
@@ -54,9 +60,9 @@ tools/lb.py row 0x5b2cc0       # everything known about one
 ### which file
 
 The tree under `src/` mirrors TT's (`nu2api/`, `gameapi/`, `batman/`, see
-`docs/recon.md`), and one function goes in the file TT had it in. `make new`
+`docs/mapping/recon.md`), and one function goes in the file TT had it in. `make new`
 chose it for most of them. By hand: a source file is one contiguous run of the exe, and
-`docs/linkmap.md` brackets every address between files the exe names. If
+`docs/mapping/linkmap.md` brackets every address between files the exe names. If
 nothing pins the file, use the directory the bracket implies and a
 placeholder, `unk_<addr>.cpp`. Move it when evidence arrives, and run
 `make symbols`: the address is the function's identity, not the file.
@@ -101,8 +107,8 @@ that differ. Usual causes: operation order, a field's type (`int` against
 - Read the page of the shared [compiler notes](https://github.com/opensagadev/decomp-tools/blob/main/notes/README.md)
   (`tools/decomp-tools/notes/`) for your kind of diff before fighting the
   compiler: most diffs have been seen before. Add what you learn there.
-- `tools/lb.py why 0x...` gives the score and names the source lines behind each
-  differing spot; `tools/lb.py row 0x...` prints all there is to know before you
+- `tools/func.py why 0x...` gives the score and names the source lines behind each
+  differing spot; `tools/func.py row 0x...` prints all there is to know before you
   write. [`docs/agents.md`](docs/agents.md) has the rest of the fast tools.
 - `tools/decomp.py fingerprint 0x...` lists what your code does that the original does
   not, whatever the registers: calls, branches, reads and writes, frame. Fix
@@ -126,9 +132,10 @@ that differ. Usual causes: operation order, a field's type (`int` against
 - CI re-checks every match without the exe (`make check`, same thing locally;
   how: `docs/manifest.md`). Red means something doesn't match; Alfred's
   comment on the PR says what and how to fix it (below).
-- Renamed, moved or added something? `make symbols`, then `tools/decomp.py results`:
-  it brings `matching.json` up to date and needs no exe. CI fails without it.
-- The other generated files (`tools/symbols/*.tsv`, `*.csv`, `docs/linkmap.md`) aren't
+- Before a commit: `make proof`. It formats, brings `config/symbols.csv` and
+  `matching.json` up to date after a rename or a move, and runs the checks. It
+  needs the compiler, and compares with the exe if you have it.
+- The other generated files (`config/*.tsv`, `*.csv`, `docs/mapping/linkmap.md`) aren't
   updated in a source PR: the maintainer regenerates them on main with
   `make refresh`. What is derived from what: `docs/pipeline.md`.
 
@@ -181,7 +188,9 @@ The lines he quotes from a red `check` are `make check`'s own:
 - `GAP  ...` a stretch of the game no matched function has any longer: a
   function was changed or removed. If you renamed or moved it, run
   `make symbols` and commit `config/symbols.csv`.
-- step `matching.json`: run `tools/decomp.py results` and commit the result.
+- step `source`: a form that `config/oddscan-budget.json` counts is used more often
+  than it allows, or a float has more digits than it needs (`tools/decomp.py floatlit --fix`).
+- step `matching.json`: run `make proof` and commit the result.
 - job `format`: run `make fmt` and commit the result.
 - job `completeness`: the row of a function is gone, or `matching.json` calls something `different`; put it back.
 
@@ -225,5 +234,5 @@ The site's credits read it
 ## never commit
 
 Game files, exes or DLLs, disassembly dumps, the Ghidra project, or anything
-from leaked or confidential sources. `orig/*.exe`, `ghidra/`, `toolchain/`
-and `build/` are gitignored for a reason.
+from leaked or confidential sources. `res/orig/`, `ghidra/` and `build/`
+are gitignored for a reason.

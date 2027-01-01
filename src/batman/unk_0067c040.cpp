@@ -73,7 +73,7 @@ u8 *NuWindAllocateGrp(void) {
   }
   return 0;
 }
-// ref/saga-pc nu2api/nu3d/nuhspecial.h: the 12-byte special handle.
+// saga-pc nu2api/nu3d/nuhspecial.h: the 12-byte special handle.
 struct NuWSpecial {
   void *scene;           // 0x00
   void *special;         // 0x04

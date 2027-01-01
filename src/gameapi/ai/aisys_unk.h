@@ -185,14 +185,14 @@ struct AICREATURE_s {           // size 0xa8
   u8 pada4[4];                  // 0xa4
 };
 
-// APIOBJECT_s in ref/saga/src/legoapi/items/base/apiobject.h: a GameObject_s*
+// APIOBJECT_s in saga/src/legoapi/items/base/apiobject.h: a GameObject_s*
 // first, position at +0x5c.
 struct AISCRIPTPROCESS_s;
 
 struct AIPACKET_s;
 
 // What GameObject_s starts with (saga-pc APIOBJECT).
-// Tag kept as tools/unchecked.tsv knows it.
+// Tag kept as config/unchecked.tsv knows it.
 struct Unk_AIPacketObj { // size 0x270
   GameObject_s *obj;     // 0x00
   struct AIPACKET_s *ai; // 0x04
