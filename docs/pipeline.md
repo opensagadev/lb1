@@ -63,7 +63,7 @@ The site's map shows which bytes of the exe `src/` produces. Game code is live
 from `src/`; the rest is as of the last `make refresh` (`config/exe-map.tsv`;
 `config/link.tsv` has the totals, and `tools/decomp.py linkstat` says how each
 is counted).
-`config/data.tsv` lists every global whose address is known.
+The names of the variables on it come from `matching.json`.
 
 ## written by hand
 
@@ -91,7 +91,7 @@ Only the last row also changes in a PR.
 | `docs/mapping/linkmap.md` | exe, Ghidra's stats dump | `tools/decomp.py linkmap` (skipped without the Ghidra project) |
 | `config/sizes.tsv` | exe, `config/symbols.csv`, the compile | `tools/progress.py --refresh` |
 | `config/fuzzy.tsv` | exe, the stubs in `src/` | `tools/progress.py --refresh` |
-| `config/link.tsv`, `exe-map.tsv`, `data.tsv` | exe, `src/`, the toolchain's libraries, `sizes.tsv` | `tools/decomp.py linkstat` |
+| `config/link.tsv`, `exe-map.tsv` | exe, `src/`, the toolchain's libraries, `sizes.tsv` | `tools/decomp.py linkstat` |
 | `matching.json` | exe, `src/`, the toolchain's libraries, the exe that `make link` links | `tools/decomp.py results` |
 
 `matching.json` has the same format as in every opensaga decomp: each function and variable, exact, different or unwritten,
