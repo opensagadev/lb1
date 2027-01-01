@@ -1,5 +1,5 @@
 #pragma once
-// Audio prototypes; the C ones follow ref/saga/src/legoapi/audio/sfx.h.
+// Audio prototypes; the C ones follow saga/src/legoapi/audio/sfx.h.
 
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numusic/sfx_id.h"

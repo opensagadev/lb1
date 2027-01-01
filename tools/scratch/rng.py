@@ -2,17 +2,17 @@
 # with size, whether src/ has it (F/-) and the pc-names.csv name and method.
 import sys,csv,pefile
 lo,hi=int(sys.argv[1],16),int(sys.argv[2],16)
-pe=pefile.PE('orig/LEGOBatman.exe');img=pe.get_memory_mapped_image()
+pe=pefile.PE('res/orig/LEGOBatman.exe');img=pe.get_memory_mapped_image()
 ann={}
 for r in csv.DictReader(open('config/symbols.csv')):
     if r['size'] and r['address']:
         unit,_,name=r['symbol'].rpartition(':')
         ann[int(r['address'],16)]=('F',name.lstrip('?_').split('@@')[0],(r['unit'] or unit).split('/')[-1])
 nm={}
-for r in csv.DictReader(open('tools/symbols/pc-names.csv')):
+for r in csv.DictReader(open('config/pc-names.csv')):
     nm[int(r['pc_addr'],16)]=(r['demangled'],r['method'],r['mac_addr'])
 s=set()
-for l in open('tools/symbols/functions.tsv'):
+for l in open('config/functions.tsv'):
     if l.startswith('#'): continue
     a=int(l.split('\t')[0],16)
     if lo<=a<hi: s.add(a)

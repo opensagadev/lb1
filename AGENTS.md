@@ -16,7 +16,7 @@ exe built from `src/` alone (#468). Comment on the issue before a large change.
 make match                     # before you start: builds everything, 0 differ
                                # edit
 make match FUNC=0x6dc2d0       # one function: says matched
-tools/lb.py end src/FILE.cpp   # before the commit: neighbours, call targets, format
+tools/func.py end src/FILE.cpp   # before the commit: neighbours, call targets, format
 make match                     # changed a shared header or struct: the whole tree
 ```
 
@@ -28,9 +28,9 @@ thousand functions matched by agents: read it before your first change.
 
 ## when it differs
 
-- `tools/lb.py why 0x6dc2d0` gives the score, what to fix first and the
-  differing spots by source line; `tools/lb.py row 0x6dc2d0` everything known
-  about the function; `tools/lb.py def FILE NAME NAME...` any number of types
+- `tools/func.py why 0x6dc2d0` gives the score, what to fix first and the
+  differing spots by source line; `tools/func.py row 0x6dc2d0` everything known
+  about the function; `tools/func.py def FILE NAME NAME...` any number of types
   and declarations at once.
 - Read the `hint:` lines of `why` first: the score does not see a wrong float
   constant (`0.1` for `0.1f`) or call target. `tools/decomp.py targets 0x...` lists
@@ -69,7 +69,7 @@ the maintainer; keep it in a PR of its own.
 
 ## hard rules
 
-1. Never write to `orig/`; never commit game files, exes, DLLs or disassembly.
+1. Never write to `res/orig/`; never commit game files, exes, DLLs or disassembly.
 2. It counts only if it matches: `make match` says so, CI checks it again.
    Never write asm to get there: CI refuses it
    (`docs/manifest.md`, "Asm").
@@ -79,7 +79,7 @@ the maintainer; keep it in a PR of its own.
    open too. If a maintainer has to decide, assign @wasdhjklxyz; outside
    contributors can't assign, so mention him in the body instead. On a PR,
    Alfred requests his review where one is needed.
-4. Generated files (`tools/symbols/*.tsv`, `*.csv`, `docs/linkmap.md`) are
+4. Generated files (`config/*.tsv`, `*.csv`, `docs/mapping/linkmap.md`) are
    never edited by hand or changed in a matching PR (`docs/pipeline.md`).
 5. No test files, harnesses or CI steps. `make match` and `make check` are
    the tests.

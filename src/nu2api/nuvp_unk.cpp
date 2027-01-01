@@ -1391,7 +1391,7 @@ void FUN_0071b6c0(i32 x, i32 y, i32 w, i32 h, f32 u0, f32 v0, f32 u1, f32 v1,
                   u32 colour, void *material, i32 z) {
   f32 fx = (f32)(x * 0.0625);
   f32 fy = (f32)(y * 0.0625);
-  f32 fz = (f32)(z * 5.960465188081798e-08);
+  f32 fz = (f32)(z * 5.960465188081798e-8);
   FUN_006f5af0(16, 7, (struct PrimMtl *)material);
   PrimVtx_s *o = ((PrimStream_s *)g_unk029dbd34)->vertex_ptr;
   o->u = u0;

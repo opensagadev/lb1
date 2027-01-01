@@ -1,7 +1,7 @@
 # the game
 
 LEGO Batman: The Videogame (2008, Traveller's Tales), PC. Details and
-evidence: `docs/recon.md`.
+evidence: `docs/mapping/recon.md`.
 
 ## the code
 

@@ -1,6 +1,6 @@
 # rtti.py NAME...: print vtable(s) for RTTI class names, slots resolved through jmp thunks
 import sys,pefile,struct
-pe=pefile.PE('orig/LEGOBatman.exe');img=pe.get_memory_mapped_image();B=0x400000
+pe=pefile.PE('res/orig/LEGOBatman.exe');img=pe.get_memory_mapped_image();B=0x400000
 def res(v):
     o=v-B
     if 0<=o<len(img)-5 and img[o]==0xe9: return v+5+struct.unpack_from('<i',img,o+1)[0]

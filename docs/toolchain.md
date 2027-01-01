@@ -1,7 +1,7 @@
 # toolchain
 
 The matching compiler, how it runs on Linux, and how to try the game.
-`docs/recon.md` has the evidence for the versions named here.
+`docs/mapping/recon.md` has the evidence for the versions named here.
 
 ## the compiler: VC8 (Visual C++ 2005 SP1)
 
@@ -11,14 +11,14 @@ The matching compiler, how it runs on Linux, and how to try the game.
 make vc8            # download, verify, install; needs only git
 ```
 
-It produces, in `toolchain/` (gitignored; `LB1_TOOLCHAIN=/elsewhere` to move it):
+It produces, in `build/tools/` (gitignored; `LB1_TOOLCHAIN=/elsewhere` to move it):
 
 ```
-toolchain/msvc8/      bin/ (cl, c1, c1xx, c2, link, mspdb80 ...)
+build/tools/msvc8/      bin/ (cl, c1, c1xx, c2, link, mspdb80 ...)
                       include/ lib/ (CRT headers, libcmt/libcpmt)
                       PlatformSDK/ (Include/ Lib/: windows.h, kernel32.lib, d3d9.h ...)
-toolchain/msvc8-rtm/  bin/ (the RTM compiler, for one file, below)
-toolchain/dxsdk/      Include/ Lib/ (the DirectX SDK, below)
+build/tools/msvc8-rtm/  bin/ (the RTM compiler, for one file, below)
+build/tools/dxsdk/      Include/ Lib/ (the DirectX SDK, below)
 ```
 
 The script is `vc8/setup.py` in `tools/decomp-tools`, and saga-pc gets the same
@@ -39,12 +39,12 @@ that release. The build and clangd put its headers ahead of the Windows SDK's.
 
 ```
 make vendor         # what make vc8 lacks: NVIDIA's nvapi.lib (440 KB, MIT), Microsoft's shader compiler (100 MB)
-make exe            # link src/ into build/LEGOBatman.exe (runs make vendor)
+make link            # link src/ into build/LEGOBatman.exe (runs make vendor)
 ```
 
-`make exe` (`tools/exe.py`) links the objects of `make match` and the game's
+`make link` (`tools/exe.py`) links the objects of `make match` and the game's
 shaders with the libraries of the toolchain. Of
-`orig/` it takes only what can't be in this repository: the art and text of
+`res/orig/` it takes only what can't be in this repository: the art and text of
 `tools/assets.py` (mouse pointer, system font, shader text), and the icon, the
 Games Explorer files and the Xbox LIVE data that `src/resources/batman.rc`
 names. The resource compiler needs wine; without it the exe has no resources. It does not aim at the
@@ -59,13 +59,13 @@ Where two files of `src/` each have a copy of one variable of the original,
 copies.
 
 - `tools/vendor.json` pins what `make vendor` fetches by commit and sha256, in
-  the format of `vc8/toolchain.json`. It lands in `toolchain/nvapi/` and
-  `toolchain/d3dx9/`.
+  the format of `vc8/toolchain.json`. It lands in `build/tools/nvapi/` and
+  `build/tools/d3dx9/`.
 - The shaders are HLSL in `src/nu2api/nu3d/shaders/`. `tools/shaders.py`
   compiles them with the DLL that made the game's (`d3dx9_35.dll`, which hands
   `ps_1_x` to `d3dx9_31.dll`), run by wibo through `tools/exe/hlsl.cpp`. It needs
   `7z`. Its header says how the `// GLOBAL:` line of a shader is written.
-  `tools/shaders.py check` compares the results with `orig/`, and `make check`
+  `tools/shaders.py check` compares the results with `res/orig/`, and `make check`
   with `config/retail-hashes.csv`. Without `make vendor`
   `make check` only says how many it did not compare.
 - `tools/exe/binkw32.txt` names what the game imports from `binkw32.dll`. The
@@ -101,7 +101,7 @@ wibo $VC8/bin/cl.exe /nologo /c /O2 /Oy /GS /EHsc /MT /Gd /Gy /Z7 /D_WIN32_WINNT
 
 Guest paths are `Z:` + host path. **`/Zi` segfaults** (it spawns
 `mspdbsrv.exe`, an RPC server wibo cannot host): use `/Z7`. `link.exe` links
-under wibo, but `/DEBUG` crashes it there (`docs/exe-inventory.md`).
+under wibo, but `/DEBUG` crashes it there (`docs/mapping/exe-inventory.md`).
 
 **wine** (32-bit support needed) is the fallback for anything wibo cannot do.
 Use the Microsoft `msvcr80.dll.ms` there; wine implements activation contexts.

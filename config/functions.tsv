@@ -1,4 +1,4 @@
-# addr	size	ghidra_name  (game code of orig/LEGOBatman.exe as ghidra found it: make ghidra-import, then make refresh writes this)
+# addr	size	ghidra_name  (game code of res/orig/LEGOBatman.exe as ghidra found it: make ghidra-import, then make refresh writes this)
 00404330	147	FUN_00404330
 004043f0	28	FUN_004043f0
 00404420	32	FUN_00404420

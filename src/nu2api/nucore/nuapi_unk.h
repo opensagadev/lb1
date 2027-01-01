@@ -1,5 +1,5 @@
 #pragma once
-// nuapi (saga NUAPI, ref/saga/src/nu2api/nucore/nuapi.h): one 0xf4-byte
+// nuapi (saga NUAPI, saga/src/nu2api/nucore/nuapi.h): one 0xf4-byte
 // struct at 0x00ade648. Batman's layout differs from saga's; only fields with
 // evidence in this tree are named, the rest is u32 padding.
 

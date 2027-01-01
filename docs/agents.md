@@ -18,28 +18,28 @@ make match                 # builds every object; without it call targets go unc
 ```
 
 In a git worktree the exe, the toolchain and the submodules are missing.
-Fetch the tools first; `tools/lb.py` then finds the main checkout's exe and
+Fetch the tools first; `tools/func.py` then finds the main checkout's exe and
 toolchain by itself. For the other tools:
 
 ```
 git submodule update --init tools/decomp-tools
 main=/path/to/the/main/checkout
-export EXE=$main/orig/LEGOBatman.exe LB1_TOOLCHAIN=$main/toolchain SAGA_PC=$main/ref/saga-pc
+export EXE=$main/res/orig/LEGOBatman.exe LB1_TOOLCHAIN=$main/build/tools SAGA_PC=$main/build/reference/saga-pc
 nix develop
 ```
 
 ## the loop
 
-`tools/lb.py` puts each step in one call. It works from any directory, and
+`tools/func.py` puts each step in one call. It works from any directory, and
 starts `nix develop` itself if it has to.
 
 | Step | Command |
 |---|---|
-| everything to know before writing: name, calls, globals and how `src/` declares them, the file and its types, the note, the twin's body, where the twin differs, disassembly; `--body` adds the body `src/` has now | `tools/lb.py row 0x...` (several addresses at once for small ones) |
-| types, functions, globals and macros by name, whole | `tools/lb.py def src/FILE NAME NAME...` |
-| score, structure, the differing spots grouped by source line, in under 40 lines (`--all`: every one) | `tools/lb.py why 0x...` |
-| the original's instructions from one offset to another | `tools/lb.py asm 0x... [FROM [TO]]` |
-| before you commit: bytes, call targets, format | `tools/lb.py end src/FILE...` |
+| everything to know before writing: name, calls, globals and how `src/` declares them, the file and its types, the note, the twin's body, where the twin differs, disassembly; `--body` adds the body `src/` has now | `tools/func.py row 0x...` (several addresses at once for small ones) |
+| types, functions, globals and macros by name, whole | `tools/func.py def src/FILE NAME NAME...` |
+| score, structure, the differing spots grouped by source line, in under 40 lines (`--all`: every one) | `tools/func.py why 0x...` |
+| the original's instructions from one offset to another | `tools/func.py asm 0x... [FROM [TO]]` |
+| before you commit: bytes, call targets, format | `tools/func.py end src/FILE...` |
 
 1. `row`. If its last line names more pages, fetch them all in one response.
    Then one response with every other lookup you need.
@@ -72,7 +72,7 @@ does not see them.
 
 For a function where only registers, slots or order are left:
 
-- `tools/lb.py puzzle 0x...`: our body, its spots, wrong targets, and matched
+- `tools/func.py puzzle 0x...`: our body, its spots, wrong targets, and matched
   functions that have the original's instructions at each spot, with the
   source that made them (`tools/decomp.py like`). Copy that spelling. From an exact
   sibling, copy all its forms at once: forms noted as "no gain" alone closed
@@ -124,7 +124,7 @@ What worked in the matching rounds:
 - Their own worktree, away from the one you commit from.
 - Context grows with every task, so a fresh agent is cheaper than a long one.
 - Give each agent this page and its files.
-- Check each batch yourself (`tools/lb.py end`), commit it when it is done, and
+- Check each batch yourself (`tools/func.py end`), commit it when it is done, and
   put all batches of a round in one PR. Leave out what is in someone else's open
   PR.
 - Read the diff before committing: revert what was added only to steer the

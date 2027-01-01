@@ -1981,7 +1981,7 @@ void FUN_00738690(u32 flags, u32 *time, i32 arg2) {
   u32 now = *time;
   g_unk029f1d98 = now;
   now -= g_unk029de984;
-  NuDebugUnk006fcea0((f32)now * 9.5367431640625e-07);
+  NuDebugUnk006fcea0((f32)now * 9.5367431640625e-7);
   InitPostFilterPrograms(time, arg2, w, h);
   if (flags & 0xc) {
     (*(NuPostFilterGen **)&g_filterParams)->initResources();

@@ -1,6 +1,6 @@
 #pragma once
 // CRC-32 over a table built once; defined in crc_unk.cpp, after
-// ref/saga/src/gamelib/crc/crc.h.
+// saga/src/gamelib/crc/crc.h.
 
 #include "../nucore/common.h"
 

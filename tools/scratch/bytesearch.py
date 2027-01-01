@@ -1,7 +1,7 @@
 # bytesearch.py HEX...: find each byte pattern (hex, '??' wildcards allowed)
 # in .text and print the hit with its containing function (int3 bounds).
 import sys, re, pefile
-pe = pefile.PE('orig/LEGOBatman.exe', fast_load=True)
+pe = pefile.PE('res/orig/LEGOBatman.exe', fast_load=True)
 base = pe.OPTIONAL_HEADER.ImageBase
 s = [s for s in pe.sections if s.Name.startswith(b'.text')][0]
 data, va = s.get_data(), base + s.VirtualAddress

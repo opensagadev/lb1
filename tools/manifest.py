@@ -8,7 +8,7 @@
                                             problems.
     tools/manifest.py generate              the same as tools/decomp.py retail: write
                                             that file (needs the exe and VC8)
-    tools/manifest.py allow                 rewrite tools/unchecked.tsv: a maintainer's
+    tools/manifest.py allow                 rewrite config/unchecked.tsv: a maintainer's
                                             word for what src/ compiles unchecked
 
 A function passes when it has the hash of the original's bytes with every
@@ -31,11 +31,11 @@ sys.modules.setdefault("manifest", sys.modules[__name__])  # one copy for both, 
 import match  # noqa: E402
 
 ROOT = match.ROOT
-SYMBOLS = ROOT / "tools/symbols"
+SYMBOLS = ROOT / "config"
 HASHES = ROOT / "config/retail-hashes.csv"
 MANIFEST = ROOT / "build/manifest.tsv"
 STARTS = SYMBOLS / "starts.txt"
-UNCHECKED = ROOT / "tools/unchecked.tsv"
+UNCHECKED = ROOT / "config/unchecked.tsv"
 NOTES, ONLY_NOTES = ROOT / "brain/fn", ROOT / "brain"
 PRAGMAS = {"data_seg"}  # nuwin32_unk.cpp puts a variable in the shared section .shr
 OTHER_FILES = (".rc", ".manifest")  # src/resources/

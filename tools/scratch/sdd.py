@@ -1,7 +1,7 @@
 # sdd.py: every RTTI class's vtable slot 0 (its scalar/vector deleting dtor),
 # the dtor it calls and whether src/ has both (F/-).
 import csv,re,struct,pefile
-pe=pefile.PE('orig/LEGOBatman.exe');img=pe.get_memory_mapped_image();B=0x400000
+pe=pefile.PE('res/orig/LEGOBatman.exe');img=pe.get_memory_mapped_image();B=0x400000
 ann={}
 for r in csv.DictReader(open('config/symbols.csv')):
     if r['size'] and r['address']: ann[int(r['address'],16)]=('F',r['unit'] or r['symbol'].rpartition(':')[0])

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Run the game under wine from a private test copy.
-# Needs your own copy of the game: its exe in orig/ and the installed game data
+# Needs your own copy of the game: its exe in res/orig/ and the installed game data
 # in GAME_DIR. Nothing from the game is in this repo.
 #
 #   tools/play.sh setup     build play/game (symlinks to GAME_DIR, a copy of
@@ -51,7 +51,7 @@ fi
 EXE=${EXE:-$ROOT/orig/LEGOBatman.exe}
 PLAY=${PLAY:-$ROOT/play}
 [ "$(sha1sum <"$EXE" | cut -d' ' -f1)" = "$(cut -d' ' -f1 "$ROOT/orig/checksum.sha1")" ] ||
-  { echo "play: $EXE is not GOG's LEGOBatman.exe (orig/README.md)" >&2; exit 1; }
+  { echo "play: $EXE is not GOG's LEGOBatman.exe (res/README.md)" >&2; exit 1; }
 GAME_DIR=$(readlink -f "${GAME_DIR:-$ROOT/game}")
 export WINEPREFIX=${PLAY_PREFIX:-$PLAY/prefix}
 export WINEDEBUG=${WINEDEBUG:--all}

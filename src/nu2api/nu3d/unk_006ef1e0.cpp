@@ -161,7 +161,7 @@ void FUN_006ef3a0(i32 mode) {
   switch (mode) {
   case 0:
     NuPrimXScale = 0.003125f;
-    NuPrimYScale = -0.008928571827709675f;
+    NuPrimYScale = -0.008928572f;
     NuPrimXBias = -1.0f;
     NuPrimYBias = 1.0f;
     break;

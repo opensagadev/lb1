@@ -7,7 +7,7 @@
 
 struct GameObject_s;
 
-// CABLE_s after ref/saga/src/legoapi/legoapi_types.h; Batman's layout is
+// CABLE_s after saga/src/legoapi/legoapi_types.h; Batman's layout is
 // wider (points at +0x14, velocities at +0xd8, byte flags at +0x1f9).
 struct CABLE_s {
   GameObject_s *source; // 0x00

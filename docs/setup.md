@@ -3,7 +3,8 @@
 How to get a working environment for this project on any Linux. Nothing here
 assumes NixOS; the `nix develop` path is just the one where every version
 below is pinned for you. Everything fetched lands inside the repo in
-gitignored directories (`toolchain/`, `ghidra/`, `play/`, `build/`).
+gitignored directories (`build/`, with the compiler in `build/tools/`, `ghidra/`
+and `play/`).
 
 ## what you need
 
@@ -17,7 +18,7 @@ gitignored directories (`toolchain/`, `ghidra/`, `play/`, `build/`).
 | Ghidra extensions | ReVa 7.3.2, delinker 0.9.3, MachineLearning (bundled) | MCP for AI clients, `.obj` export, function finder |
 | binutils (`objdump`, `strings`) | any | quick looks at PE files |
 | objdiff | 3.8.3 | per-object diffing (optional) |
-| wine (WoW64 or multilib) + winetricks + a Vulkan driver | wine 11.0 | `make play`, `tools/playtest.py`, the resources of `make exe` |
+| wine (WoW64 or multilib) + winetricks + a Vulkan driver | wine 11.0 | `make play`, `tools/playtest.py`, the resources of `make link` |
 | gamescope | 3.17 | `tools/playtest.py` only |
 
 The compiler (VC8 SP1) and the DirectX SDK (August 2007) are not packages
@@ -31,12 +32,12 @@ game describes itself to them. Change a shared tool there, not here.
 
 ## the game
 
-You need your own copy from GOG. Copy its `LEGOBatman.exe` to `orig/`, don't
-symlink it. Steam's exe is another build and doesn't work (`docs/recon.md`).
+You need your own copy from GOG. Copy its `LEGOBatman.exe` to `res/orig/`, don't
+symlink it. Steam's exe is another build and doesn't work (`docs/mapping/recon.md`).
 
-`make verify` must pass. The sha1 in `orig/checksum.sha1` is the only
+`make verify` must pass. The sha1 in `config/checksum.sha1` is the only
 definition of "the binary"; if yours is another, stop and find out why.
-`orig/*.exe` is gitignored and no tool ever writes to it.
+`res/orig/*.exe` is gitignored and no tool ever writes to it.
 
 To run the game, `game` (gitignored) should point at the installed game
 directory, the one with `GAME.DAT`:
@@ -46,7 +47,7 @@ directory, the one with `GAME.DAT`:
 
 `nix develop` has every version in the table, pinned by `flake.lock`. It needs
 Nix 2.27 or later. It also downloads the compiler and the SDKs and, if there is
-no `toolchain/` yet, copies them there, so `make setup` is not needed (`make
+no `build/tools/` yet, copies them there, so `make setup` is not needed (`make
 hooks` still is). If Nix says it failed to fetch `tools/decomp-tools`, run
 `git submodule update --init tools/decomp-tools`. Run the commands in
 `CONTRIBUTING.md` section 1. For Ghidra, add:
@@ -92,7 +93,7 @@ plugin with) and `LB1_TOOLCHAIN`, `VC8`, `WINSDK6`, `DXSDK`. Wine lives in a sep
 
 `compile_flags.txt` at the repo root makes clangd parse `src/` the way VC8
 sees it: `clang-cl` mode, `_MSC_VER` 1400, and the VC8, DirectX SDK and
-Windows SDK headers from `toolchain/`. The paths are relative, so the file is
+Windows SDK headers from `build/tools/`. The paths are relative, so the file is
 committed and covers new files without a `compile_commands.json` or `bear`.
 It needs `make vc8` first, and:
 
@@ -110,14 +111,14 @@ clang is stricter than 2005 MSVC, so an occasional red squiggle in code that
 
 ## playing the game: `make play`
 
-Links `src/` into `build/LEGOBatman.exe` (`make exe`) and runs that under wine
+Links `src/` into `build/LEGOBatman.exe` (`make link`) and runs that under wine
 from `play/` (a test copy: data symlinked from `game/`, its own wine prefix,
 made on first use). Nothing from the game is in this repo; it
 only works with your own copy. `tools/play.sh run` plays the original exe.
 
 With nix alone, in the checkout: `nix build` makes `result/bin/LEGOBatman.exe`
 and `nix run` plays it. They need your exe in the nix store, for the art in it;
-once: `nix-store --add-fixed sha256 orig/LEGOBatman.exe` (the file has to have
+once: `nix-store --add-fixed sha256 res/orig/LEGOBatman.exe` (the file has to have
 that name). The settings below work with `nix run` too, and
 `PLAY=/path` moves its test copy.
 
@@ -165,14 +166,14 @@ copy of the original (`docs/toolchain.md`, "trying the game").
 (30-60 min): every function start, name, prototype, struct and global type in
 `src/`, the exact size of every matched function, Function ID over the
 statically linked CRT, and the Mac and saga-pc names for the rest (`_hint` on
-weak ones). It needs VC8, the DirectX SDK and `orig/LEGOBatman.exe`.
+weak ones). It needs VC8, the DirectX SDK and `res/orig/LEGOBatman.exe`.
 
 `make ghidra-sync` applies the same to the existing project; run it after a
 pull. It also writes `build/ghidra-c/<addr>.c`, Ghidra's pseudo-C of every
 unmatched function, which `make brief` points to. Names you give in the GUI
 survive a sync, except on functions and globals `src/` names.
 
-`EXE=orig/LEGOBatmanDemo.exe make ghidra-import` only imports the demo, as a
+`EXE=res/orig/LEGOBatmanDemo.exe make ghidra-import` only imports the demo, as a
 second program.
 
 Never open the GUI while `make ghidra-import`, `make ghidra-sync` or
@@ -233,13 +234,8 @@ Extensions installed ≠ plugins enabled. After the first `make ghidra`:
 ## reference source
 
 Optional: the decompilations of The Complete Saga for PC and for Android, both
-GPL-3.0. Matching and CI don't need them. Clone them into `ref/`, which git
-ignores, or point `SAGA_PC` and `SAGA` at clones you already have:
-
-```
-git clone https://github.com/opensagadev/saga-pc ref/saga-pc
-git clone https://github.com/opensagadev/saga ref/saga
-```
+GPL-3.0. Matching and CI don't need them. `make reference` fetches them into
+`build/reference/`, or point `SAGA_PC` and `SAGA` at clones you already have.
 
 With them `tools/decomp.py saga NAME|0xADDR` prints their body for a function,
 and `make new` pastes it for you. Copy, never symlink: our version has to
@@ -249,7 +245,7 @@ Third-party code statically linked into the game, for matching it from its
 real source (the exe says `Xiph.Org libVorbis I 20070622`):
 
 ```
-cd ref
+mkdir -p build/reference && cd build/reference
 curl -LO https://downloads.xiph.org/releases/vorbis/libvorbis-1.2.0.tar.gz  # sha256 6eb7040048e35448fe224fa3fd993eb4e49a905c57893886082f1674d43b0e73
 curl -LO https://downloads.xiph.org/releases/ogg/libogg-1.1.3.tar.gz        # sha256 bae29e79fbc50bbedf1235852094b71c8c910a1ef0cd42fe4163b7b545630b65
 tar xzf libvorbis-1.2.0.tar.gz && tar xzf libogg-1.1.3.tar.gz

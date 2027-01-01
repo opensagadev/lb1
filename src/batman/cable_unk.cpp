@@ -491,7 +491,7 @@ void UpdateCables(void) {
                   if (cable->target->p54->game_character->flags144 & 0x40) {
                     if (cable->source->p112c->bound_pad) {
                       NewRumble((nupad_s *)cable->source->p112c->bound_pad,
-                                qrand() * 1.5259021893143654e-05f * 0.3f, 0);
+                                qrand() * 0.000015259022f * 0.3f, 0);
                     }
                     release = 1;
                   }

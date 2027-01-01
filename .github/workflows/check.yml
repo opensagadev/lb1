@@ -111,11 +111,11 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: &toolchain |
-            toolchain/msvc8
-            toolchain/msvc8-rtm
-            toolchain/dxsdk
-            toolchain/nvapi
-            toolchain/d3dx9
+            build/tools/msvc8
+            build/tools/msvc8-rtm
+            build/tools/dxsdk
+            build/tools/nvapi
+            build/tools/d3dx9
           key: toolchain-${{ hashFiles('tools/decomp-tools/vc8/toolchain.json', 'tools/decomp-tools/vc8/setup.py', 'tools/decomp-tools/vc8/casefold.py', 'tools/vendor.json') }}
 
       - name: fetch the compiler
@@ -127,6 +127,9 @@ jobs:
         with:
           path: *toolchain
           key: ${{ steps.toolchain.outputs.cache-primary-key }}
+
+      - name: source
+        run: nix develop .#ci --command make check-source
 
       # The original never changes, so no hash that main has may either.
       - name: matches
@@ -170,7 +173,7 @@ jobs:
         env:
           DERIVED: build/selfcheck/standin
           EXE: build/selfcheck/standin/LEGOBatman.exe
-        run: nix develop .#ci --command make exe
+        run: nix develop .#ci --command make link
 
   # Every game function is matched and has to stay so. And what progress.yml
   # does after the merge: fail here instead of on main. For docs too, which it

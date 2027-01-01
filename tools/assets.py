@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Take the art and text that the game carries inside its exe out of your copy, for make exe.
+"""Take the art and text that the game carries inside its exe out of your copy, for make link.
 
-    tools/assets.py     write them all into build/exe-assets.obj, which make exe links
+    tools/assets.py     write them all into build/exe-assets.obj, which make link links
 
 These are game data, like the .DAT files: pictures, a font, the source text of the game's shader builder. They can't be
-in this repository, so they come from orig/LEGOBatman.exe, each checked against its SHA-256. No code is taken.
+in this repository, so they come from res/orig/LEGOBatman.exe, each checked against its SHA-256. No code is taken.
 With the stand-in that CI links with (tools/decomp.py selfcheck), which has none of them, they are zeros.
 """
 import hashlib
