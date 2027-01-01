@@ -1,8 +1,8 @@
 # Every PR, and main: the format, src/ compiled with VC8 and compared
-# with config/retail-hashes.csv (make check, docs/manifest.md), and that every game function
-# is matched. The jobs run side by side; the last one, `check`, is the required
+# with config/retail-hashes.csv (make check, docs/manifest.md), matching.json, the link, and that every game
+# function is matched. The jobs run side by side; the last one, `check`, is the required
 # status and passes only if they all did. There is no game exe here, ever.
-# A PR that keeps to src/ and config/symbols.csv (or brain/, from a maintainer) is merged by
+# A PR that keeps to src/, config/symbols.csv and matching.json (or brain/, from a maintainer) is merged by
 # tools/alfred.py on the strength of this alone, with nobody reading it. Any
 # other can change its own judge (tools/, .github/, the hashes), so it needs
 # the maintainer's review (CODEOWNERS). tools/alfred.py reads the jobs and steps
@@ -105,11 +105,13 @@ jobs:
             toolchain/msvc8
             toolchain/msvc8-rtm
             toolchain/dxsdk
-          key: toolchain-${{ hashFiles('tools/decomp-tools/vc8/toolchain.json', 'tools/decomp-tools/vc8/setup.py', 'tools/decomp-tools/vc8/casefold.py') }}
+            toolchain/nvapi
+            toolchain/d3dx9
+          key: toolchain-${{ hashFiles('tools/decomp-tools/vc8/toolchain.json', 'tools/decomp-tools/vc8/setup.py', 'tools/decomp-tools/vc8/casefold.py', 'tools/vendor.json') }}
 
       - name: fetch the compiler
         if: steps.toolchain.outputs.cache-hit != 'true'
-        run: nix develop .#ci --command make vc8
+        run: nix develop .#ci --command make vc8 vendor
 
       - if: github.ref == 'refs/heads/main' && steps.toolchain.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -132,9 +134,20 @@ jobs:
           fi
           nix develop .#ci --command make check BASE="$base"
 
+      - name: matching.json
+        run: nix develop .#ci --command tools/decomp.py results --check
+
       # A new version of decomp-tools that stopped checking would pass everything above.
       - name: shared tools find mistakes
-        run: nix develop .#ci --command tools/decomp.py selfcheck
+        run: nix develop .#ci --command tools/decomp.py selfcheck --keep
+
+      # With the stand-in for the original that the step before left, made of src/ alone: this exe has no art and no
+      # resources, so it is not for playing. Its layout is not the original's either way.
+      - name: link
+        env:
+          DERIVED: build/selfcheck/standin
+          EXE: build/selfcheck/standin/LEGOBatman.exe
+        run: nix develop .#ci --command make exe
 
   # Every game function is matched and has to stay so. And what progress.yml
   # does after the merge: fail here instead of on main. For docs too, which it

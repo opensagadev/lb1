@@ -215,7 +215,7 @@
             ];
           };
 
-          # what make check, make fmt-check and the toolchain scripts need, and
+          # what make check, make fmt-check, make exe and the toolchain scripts need, and
           # nothing else: CI uses this one (.github/workflows/check.yml)
           ci = pkgs.mkShell {
             name = "lb1-ci";
@@ -227,6 +227,7 @@
             ++ (with pkgs; [
               gnumake
               git # make vc8
+              p7zip # tools/shaders.py (make exe)
               llvmPackages.bintools-unwrapped # llvm-objdump/llvm-ar/llvm-undname on COFF .obj and .lib
               llvmPackages.clang-unwrapped # clangd + clang-format, unwrapped: no host headers leak into the LSP
             ]);
@@ -254,7 +255,6 @@
               binutils # objdump/strings on PE
               objdiff
               openssl # tools/alfred.py signs in with it
-              p7zip # tools/shaders.py (make exe)
             ]);
 
             # a checkout without a toolchain gets nix build's, as a writable

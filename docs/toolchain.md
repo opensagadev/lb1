@@ -48,7 +48,8 @@ shaders with the libraries of the toolchain. Of
 `tools/assets.py` (mouse pointer, system font, shader text), and the icon, the
 Games Explorer files and the Xbox LIVE data that `src/resources/batman.rc`
 names. The resource compiler needs wine; without it the exe has no resources. It does not aim at the
-original's layout. It fails while `src/` lacks a symbol or
+original's layout. CI links too, with the stand-in that `tools/decomp.py
+selfcheck --keep` makes of `src/`: that exe has no art and no resources. It fails while `src/` lacks a symbol or
 defines one twice, and lists them all in `build/exe-link.txt`.
 `build/exe-dups.txt` has every symbol that several
 objects define: where inline functions or vtables of one name differ, the linker
@@ -65,7 +66,7 @@ copies.
   `ps_1_x` to `d3dx9_31.dll`), run by wibo through `tools/exe/hlsl.cpp`. It needs
   `7z`. Its header says how the `// GLOBAL:` line of a shader is written.
   `tools/shaders.py check` compares the results with `orig/`, and `make check`
-  with `config/retail-hashes.csv`. CI has no `d3dx9_35.dll`, so there
+  with `config/retail-hashes.csv`. Without `make vendor`
   `make check` only says how many it did not compare.
 - `tools/exe/binkw32.txt` names what the game imports from `binkw32.dll`. The
   import library is made from it; the DLL is the player's own.

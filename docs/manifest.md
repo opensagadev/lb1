@@ -16,8 +16,8 @@ make refresh   # rebuild it and the other generated files (needs the exe; mainta
 |---|---|
 | changes | finds out whether only docs changed |
 | format | `make fmt-check` |
-| match | `make check`, that no hash main has was altered, and `tools/decomp.py selfcheck`: the shared tools still find mistakes |
-| completeness | `tools/progress.py --complete`, and builds the site |
+| match | `make check`, that no hash main has was altered, that `matching.json` is up to date (`tools/decomp.py results --check`), `tools/decomp.py selfcheck`: the shared tools still find mistakes, and that `src/` links (`make exe`, without the original's art and resources) |
+| completeness | `tools/progress.py --complete`: `matching.json` calls nothing `different`; and builds the site |
 | check | the required status: passes only if every job above did |
 
 A PR that only touches root `*.md`, `docs/`, `site/` or `LICENSE` skips

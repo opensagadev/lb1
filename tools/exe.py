@@ -7,7 +7,8 @@ The code is the objects that make match compiles, the game's shaders (tools/shad
 come from the toolchain (make vc8, make vendor); that of Bink is made here from the names in tools/exe/binkw32.txt.
 Of orig/ only the art and text of tools/assets.py is used, and what src/resources/batman.rc names: the icon, the Games
 Explorer files and the Xbox LIVE data. The resource compiler needs wine; without it the exe has no resources. It is not the
-original's layout: VC8's linker places everything itself.
+original's layout: VC8's linker places everything itself. CI links with the stand-in for the original that
+tools/decomp.py selfcheck --keep leaves: that exe has neither art nor resources, and is not for playing.
 
 Next to the exe, whether it linked or not:
 
@@ -108,6 +109,8 @@ def compiled():
 
 def compiled_resources():
     """The object of src/resources/batman.rc, or None without wine: rc.exe and cvtres.exe call what wibo does not have."""
+    if "DERIVED" in os.environ:  # the stand-in has none
+        return None
     if not (wine := shutil.which("wine")):
         print("exe.py: no wine, so the exe gets no resources (icon, version)", file=sys.stderr)
         return None

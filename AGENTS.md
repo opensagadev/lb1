@@ -46,8 +46,8 @@ thousand functions matched by agents: read it before your first change.
 
 ## when you stop
 
-- Every function keeps its row in `config/symbols.csv` (`make symbols` after a
-  rename or a move) and stays exact. A change that cannot keep one matching
+- Every function keeps its row in `config/symbols.csv` (`make symbols`, then
+  `tools/decomp.py results`, after a rename or a move) and stays exact. A change that cannot keep one matching
   does not go in: drop it, and write down why.
 - Learned something: a habit of the compiler goes into those shared notes with
   its address, by a PR to [decomp-tools](https://github.com/opensagadev/decomp-tools).
@@ -62,8 +62,8 @@ Commit through the hooks, never `--no-verify`. Title it `area: what changed`.
 `lb1-alfred[bot]` keeps one comment on the PR: read it after every push, it
 says how to fix what is red. He is a
 program; nobody reads replies (`CONTRIBUTING.md`, "Alfred").
-A PR that changes only `src/` merges itself once `check` is green and the
-branch has all of `main` (he updates it if he can: `git pull` before you push
+A PR that changes only `src/`, `config/symbols.csv` and `matching.json` merges
+itself once `check` is green and the branch has all of `main` (he updates it if he can: `git pull` before you push
 again). Anything else, `brain/` from outside contributors included, waits for
 the maintainer; keep it in a PR of its own.
 
