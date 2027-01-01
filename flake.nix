@@ -34,13 +34,13 @@
         let
           # nixpkgs wibo is 0.6.14 and cannot run VC8 (missing kernel32 stubs);
           # upstream builds need network at build time, so take the
-          # static release binary. See docs/toolchain.md.
+          # static release binary, the same as decomp-tools. See docs/toolchain.md.
           wibo = pkgs.stdenvNoCC.mkDerivation {
             pname = "wibo";
-            version = "1.3.0";
+            version = "1.3.0-opensaga.1";
             src = pkgs.fetchurl {
-              url = "https://github.com/decompals/wibo/releases/download/1.3.0/wibo-i686";
-              hash = "sha256-DIRRDxjTI2dx0xhlkAs8+ZkRVB8cLNoolfm+KHyr4ZE=";
+              url = "https://github.com/opensagadev/wibo/releases/download/1.3.0-opensaga.1/wibo-i686";
+              hash = "sha256-ib3nGYV+LU85TkB5atQQIYmJrbpLiz3l/a1p2fcG38Q=";
             };
             dontUnpack = true;
             installPhase = "install -Dm755 $src $out/bin/wibo";
