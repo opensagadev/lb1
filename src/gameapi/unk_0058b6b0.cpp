@@ -421,8 +421,8 @@ i32 EdClassInterface::v29(i32 a) {
 void EdClassInterface::v30() {
 }
 
-void ChainPush(void *p) {
-    g_unk02a115cc->FreePool(p, 0x40, false);
+void EdRef::operator delete(void *memory) {
+    g_unk02a115cc->FreePool(memory, 0x40, false);
 }
 
 i32 Unk_005895b0(void) {
