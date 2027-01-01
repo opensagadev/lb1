@@ -1253,7 +1253,6 @@ GIZTURRET_s *GizTurret_FindByName(GIZTURRETSYS_s *system, char *name) {
   }
   return turret;
 }
-int sprintf(char *buf, const char *fmt, ...);
 
 struct TurretEntryView {
   char pad0[0x10c];

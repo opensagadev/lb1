@@ -81,7 +81,7 @@ extern "C" void NuTimeBarSetRender(int);
 extern "C" i32 NuRndrSwapScreenEx(i32 mode, void (*callback)(void));
 void NuTimeBarSlotSetEx(i32 bar, i32 slot, i32 a, i32 value);
 f32 NuPostEffectTiming(int *grab);
-extern "C" void NuMovieGrabFrame(void);
+extern "C" i32 NuMovieGrabFrame(void);
 extern "C" void NuScreenDump(void);
 class NuShadowLightManagerUnk;
 

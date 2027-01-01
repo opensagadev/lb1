@@ -7,6 +7,7 @@
 #include "../numath/nuinline_unk.h"
 #include "nufmv_unk.h"
 #include "pc/pc_types.h"
+#include "pc/pcdevice_pc_unk.h"
 #include <d3d9.h>
 #include <string.h>
 
@@ -173,12 +174,8 @@ __declspec(dllimport) void __stdcall BinkSetSoundTrack(u32 total, u32 *tracks);
 void NudxFw_D3DBeginCriticalSection();                 // render lock
 void NudxFw_D3DEndCriticalSection();                   // render unlock
 void FUN_00595500(int a, char *p, unsigned char flag); // Free_Bink_textures
-extern "C" void PCDeviceReleaseTexture(IDirect3DTexture9 **tex);
 i32 FUN_00595650(struct Unk595650Dev *dev, char *obj,
                  u8 flag); // Create_Bink_textures
-extern "C" void
-PCDeviceCreateTexture(u32 width, u32 height, i32 levels, i32 usage, i32 format,
-                      i32 pool, IDirect3DTexture9 **out); // d3dCreateTexture
 
 i32 NuProcessSystemEvents(void);
 extern "C" void NuIsRenderingPossible();
@@ -472,7 +469,7 @@ bool NuFmvStreamPCBink::CreateTextures(bool all) {
       BinkRegisterFrameBuffers(bink, &textures.total_frames);
   } else {
     PCDeviceCreateTexture(bink->width, bink->height, 1, 0x200, 0x15, 0,
-                          &sm1.d3dtex);
+                          (void **)&sm1.d3dtex);
   }
   MapBinkTexturesToTIDs();
   NudxFw_D3DEndCriticalSection();

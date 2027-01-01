@@ -8,6 +8,7 @@
 #include "../nu2api/nu3d/nuhspecial.h"
 #include "../nu2api/nu3d/numtl.h"
 #include "../nu2api/nucore/common.h"
+#include "../nu2api/nucore/nufile.h"
 #include "../nu2api/nucore/numem.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/nufile/nufpar.h"
@@ -1111,13 +1112,12 @@ int NuTexRead(char *path, struct Unk6e6030Tex **cursor, void *buf_end);
 int NuSpecialFind(nugscn_s *scene, nuhspecial_s *out, char *name, i32 unused);
 numtl_s *NuMtlCreate(i32 count);
 
-extern "C" int NuFileExtConvert(char *dest, char *path, i32 size);
 i32 NuFilePakGetItem(void *hdr_ptr, char *item_name);
 i32 NuFilePakGetItemInfo(void *hdr_ptr, i32 item_handle, void **addr,
                          i32 *size);
 void *NuPtrBlockFix(void *block);
-i32 NuTexCreateNative(void *tex);
-
+struct nunativetex_s;
+i32 NuTexCreateNative(nunativetex_s *tex);
 void Customiser::LoadAll(WORLDINFO_s *world_in) {
   char converted_path[0x80];
   char path[0x80];
@@ -1232,7 +1232,7 @@ void Customiser::LoadAll(WORLDINFO_s *world_in) {
             if (item != -1 &&
                 NuFilePakGetItemInfo(texture_pack, item, &data, &size) != 0) {
               data = NuPtrBlockFix(data);
-              res->tex = NuTexCreateNative(data);
+              res->tex = NuTexCreateNative((nunativetex_s *)data);
               Unk_0060f8a0(path);
             }
           }

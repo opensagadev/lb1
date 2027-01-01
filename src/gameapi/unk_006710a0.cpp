@@ -57,7 +57,7 @@ struct numtl_s;
 
 void NuRndrRect2di(i32 x, i32 y, i32 w, i32 h, u32 colour, void *mtl);
 extern "C" void NuRndrRect(f32 x, f32 y, f32 z, f32 w, f32 h, f32 u0, f32 v0,
-                           f32 u1, f32 v1, u32 colour, numtl_s *mtl);
+                           f32 u1, f32 v1, u32 colour, void *mtl);
 
 // numtl_s view: the alpha the cross fade writes.
 

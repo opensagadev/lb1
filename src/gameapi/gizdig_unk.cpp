@@ -13,6 +13,7 @@
 #include "../nu2api/numath/nurand.h"
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numath/nutrig_unk.h"
+#include "../nu2api/numusic/sfx_id.h"
 #include "area_unk.h"
 #include "emptystring_unk.h"
 #include "gameanim_unk.h"
@@ -101,7 +102,6 @@ i32 NuFParInterpretWord(NUFPAR *parser);
 void NuFParPopCom(NUFPAR *parser);
 void NuFParDestroy(NUFPAR *parser);
 char *NuSpecialGetName(nuhspecial_s *sp);
-i32 GetSfxId(const char *name);
 
 static GIZDIG_s *GizDigFindByNameUnk0063af40(WORLDINFO_s *world, char *name) {
   GIZDIGSYS_s *system = world->giz_dig_sys;

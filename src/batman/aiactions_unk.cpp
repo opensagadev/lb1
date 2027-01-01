@@ -55,6 +55,7 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec_api.h"
 #include "../nu2api/numusic/numusic_unk.h"
+#include "../nu2api/numusic/sfx_id.h"
 #include "batman_types.h"
 #include "cable_unk.h"
 #include "gameai_unk.h"
@@ -2374,7 +2375,7 @@ static void *Condition_AnimationFinishedInit(AISYS_s *sys, char *name,
                                           : NULL;
 }
 
-float NuAnimEndFrameOld(void *data);
+extern "C" float NuAnimEndFrameOld(void *data);
 
 static f32 Condition_AnimationFinished(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                                        AIPACKET_s *packet, char *str,
@@ -10582,8 +10583,6 @@ static i32 Action_SetPathCnxFlag(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   return 1;
 }
 
-extern "C" u16 GetSfxId(char *name);
-
 static i32 Action_SetLoopingSfx(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                                 AIPACKET_s *packet, char **args, int argc,
                                 int flags, f32 time) {
@@ -10599,7 +10598,7 @@ static i32 Action_SetLoopingSfx(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   GameObject_s *obj = packet->owner->obj;
   if (obj != 0) {
     if (name != 0)
-      sfx = GetSfxId(name);
+      sfx = (u16)GetSfxId(name);
     obj->looping_sfx = sfx;
   }
   return 1;

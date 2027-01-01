@@ -44,6 +44,7 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec_api.h"
+#include "../nu2api/numusic/sfx_id.h"
 #include "adaptivedifficulty_unk.h"
 #include "attracto_unk.h"
 #include "batman_types.h"
@@ -3806,8 +3807,6 @@ void GameBlowUpBlownUpFn_Batman(GIZMOBLOWUP_s *blowup) {
     }
   }
 }
-
-i32 GetSfxId(const char *name);
 
 // from saga-pc legogame/game.cpp
 void GizObstacle_SetDefaultSFXFn_BATMAN(void *world, GIZOBSTACLE_s *obstacle) {

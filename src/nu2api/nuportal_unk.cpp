@@ -287,7 +287,7 @@ void Unk_00717a70(void) { g_unk029f2fd8 = 1; }
 
 void Unk_00717a80(void) {}
 
-extern "C" void NuTimeBarSetRender() {}
+extern "C" void NuTimeBarSetRender(i32 timer) {}
 
 extern NUMTX vmtx;
 extern NUMTX VisibilityPrimaryPlaneMatrix;
