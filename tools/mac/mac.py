@@ -2,8 +2,8 @@
 """The Mac twin of a PC function: its names, original source file and readable
 disassembly, from res/orig/donors/mac/LEGO Batman (beside $EXE).
 
-  tools/mac.py ADDR          twin's disassembly, targets and constants named
-  tools/mac.py mac:0x2196ca  same, by Mac address
+  tools/mac/mac.py ADDR          twin's disassembly, targets and constants named
+  tools/mac/mac.py mac:0x2196ca  same, by Mac address
 
 GCC inlines differently from VC8, and the pairing of a PC address can be wrong:
 the header line says how the pair was found. Where the two differ, the PC exe
@@ -16,12 +16,12 @@ pc-names.csv or this script changes.
 """
 import os, sys
 
-TOP = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+TOP = os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
 CACHE = os.path.join(TOP, "build", "mac")
 os.environ.setdefault("EXE", os.path.join(TOP, "res", "orig", "LEGOBatman.exe"))
 MACBIN = os.path.join(os.path.dirname(os.environ["EXE"]), "donors", "mac", "LEGO Batman")
 if not os.path.isfile(MACBIN):
-    sys.exit(f"mac.py: no Mac binary at {MACBIN!r} (the unstripped macOS 1.0.1 build, see tools/macnames.py)")
+    sys.exit(f"mac.py: no Mac binary at {MACBIN!r} (the unstripped macOS 1.0.1 build, see tools/mac/macnames.py)")
 
 
 def stamp(*paths):
@@ -29,7 +29,7 @@ def stamp(*paths):
 
 
 SCAN_KEY = stamp(os.environ["EXE"], MACBIN, os.path.join(TOP, "config/functions.tsv"),
-                 os.path.join(TOP, "config/mac-1.0.1.nm"), os.path.join(TOP, "tools/macnames.py"), __file__)
+                 os.path.join(TOP, "config/mac-1.0.1.nm"), os.path.join(TOP, "tools/mac/macnames.py"), __file__)
 TEXT_KEY = f"# {SCAN_KEY} {stamp(os.path.join(TOP, 'config/pc-names.csv'))}\n"
 
 
