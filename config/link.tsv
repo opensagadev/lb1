@@ -12,9 +12,9 @@ bytes	.rdata	debug	376	0
 bytes	.rdata	other	244060	19982
 bytes	.rdata	padding	1442	0
 bytes	.data	strings	8937	5512
-bytes	.data	functions	17043	14965
+bytes	.data	functions	17043	14992
 bytes	.data	eh	34	0
-bytes	.data	other	539234	390497
+bytes	.data	other	539234	390489
 bytes	.idata	all	8318	0
 bytes	.idata	padding	3970	0
 bytes	.shr	all	260	4
@@ -32,9 +32,9 @@ bytes	.bss	all	33916048	33382958
 # sym	kind	status	count  (symbols our objects refer to)
 sym	data	library	141
 sym	data	missing	127
-sym	data	ours	5885
+sym	data	ours	5880
 sym	data	spelled	28
 sym	function	library	107
 sym	function	missing	9
 sym	function	ours	7504
-sym	function	spelled	244
+sym	function	spelled	242
