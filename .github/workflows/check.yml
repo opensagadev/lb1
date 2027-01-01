@@ -107,11 +107,11 @@ jobs:
             build/tools/dxsdk
             build/tools/nvapi
             build/tools/d3dx9
-          key: toolchain-${{ hashFiles('tools/decomp-tools/vc8/toolchain.json', 'tools/decomp-tools/vc8/setup.py', 'tools/decomp-tools/vc8/casefold.py', 'tools/vendor.json') }}
+          key: toolchain-${{ hashFiles('tools/decomp-tools/vc8/toolchain.json', 'tools/decomp-tools/vc8/setup.py', 'tools/decomp-tools/vc8/casefold.py', 'tools/settings.py') }}
 
       - name: fetch the compiler
         if: steps.toolchain.outputs.cache-hit != 'true'
-        run: nix develop .#ci --command make vc8 vendor
+        run: nix develop .#ci --command make vc8
 
       - if: github.ref == 'refs/heads/main' && steps.toolchain.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0

@@ -57,18 +57,20 @@ sys.path[:0] = [str(HERE / d) for d in (".", "decomp-tools")]
 if not (HERE / "decomp-tools/annotated/counting.py").is_file():
     sys.exit("tools/decomp-tools is empty or old: run git submodule update --init tools/decomp-tools")
 
+import settings  # noqa: E402
+
 ROOT = HERE.parent
-REPO = "opensagadev/lb1"  # where the issues and the site live, also for forks
-MODULE = "LEGOBATMAN"
+REPO = settings.REPOSITORY  # where the issues and the site live, also for forks
+MODULE = settings.NAME
 # Game code in .text (docs/mapping/recon.md). The CRT and the other static libraries
 # lie between the two: the linker put the editor library (gameapi/edtools,
 # gameapi/edlevel) behind them. A function outside both is not counted,
 # and main() says so.
-GAME = ((0x00401000, 0x0073C8CB), (0x00795810, 0x007A4D18))
+GAME = settings.CODE
 FUNCS = ROOT / "config/functions.tsv"
 LINKMAP = ROOT / "docs/mapping/linkmap.md"
 SITE = "https://lb1.dev"
-EXE = Path(os.environ.get("EXE", ROOT / "res/orig/LEGOBatman.exe"))
+EXE = Path(os.environ.get("EXE", ROOT / "res/orig" / settings.EXE))
 SIZES = ROOT / "config/sizes.tsv"
 FUZZY = ROOT / "config/fuzzy.tsv"
 MANIFEST = ROOT / "config/retail-hashes.csv"
@@ -85,9 +87,9 @@ LIBRARY = {0x0053247a, 0x00532826}
 SYMBOL_FILE = ROOT / "config/symbols.csv"  # the address of every function and variable of src/
 
 # Only tools/decomp-tools reads these: its annotated/__init__.py says what they are.
-THUNKS = (0x401005, 0x402996)  # the exe's 1309 incremental-link jmp thunks
-DATA_LO = 0x850000  # docs/mapping/recon.md
-BUILT_AT = "d:\\projects\\"
+THUNKS = settings.THUNKS
+DATA_LO = settings.DATA
+BUILT_AT = settings.BUILT_AT
 SYMBOLS = ROOT / "config"
 REFERENCE = ROOT / "build/reference"  # make reference: saga-pc and saga
 NOTES = ROOT / "brain/fn"

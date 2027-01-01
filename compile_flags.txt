@@ -4,6 +4,8 @@
 -fms-extensions
 /TP
 /X
+-Isrc/lib/libogg/include
+-Isrc/lib/libvorbis/include
 -imsvc
 build/tools/msvc8/include
 -imsvc

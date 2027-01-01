@@ -33,7 +33,7 @@ No legal conclusions are drawn here.
 | SDK libraries, code | 365,910 | `make vc8`, then the link | nothing |
 | SDK libraries, data | 366,136 | same | nothing |
 | unattributed code in the library ranges | 2,563 | 1,276 B: import thunks, from the link; 1,287 B: unknown (section 2) | nothing if a library turns up, else source |
-| NVIDIA code in the game ranges, and `CONST` | 1,543 | `make vendor`: NVIDIA's public `nvapi.lib`, a later one, so not these bytes; `tools/exe/nvidia.cpp` for what it lacks | a source file for four functions |
+| NVIDIA code in the game ranges, and `CONST` | 1,543 | `make vc8`: NVIDIA's public `nvapi.lib`, a later one, so not these bytes; `tools/exe/nvidia.cpp` for what it lacks | a source file for four functions |
 | media resources: icons, GDF, two SPAFILE blobs | 1,516,358 (GOG) | `make link` takes them out of the user's exe | `src/resources/batman.rc` |
 | version and manifest resources | 1,386 (GOG) | compiled from source | `src/resources/batman.rc`, `batman.manifest` |
 | game data: strings, vtables, tables, shaders | 1,126,156 | see below | see below |
@@ -109,7 +109,7 @@ compiler emits for the game's own objects. `[likely]`
   after them) are hand-written asm that
   fill a function table, in two copies. `[confirmed]` C cannot produce them.
 - The first copy is an old `nvapi.lib`. NVIDIA publishes a current one under MIT
-  (https://github.com/NVIDIA/nvapi), and `make vendor` fetches it. It has all
+  (https://github.com/NVIDIA/nvapi), and `make vc8` fetches it. It has all
   the documented functions the game calls, but not these bytes, and not three
   undocumented ones (`0x53265c`, `0x532662`, `0x532668`, about SLI). `[confirmed]`
 - The second copy is of PerfKit's nvpmapi, a profiler; the game calls one

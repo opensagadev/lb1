@@ -41,10 +41,7 @@ PRAGMAS = {"data_seg"}  # nuwin32_unk.cpp puts a variable in the shared section 
 OTHER_FILES = (".rc", ".manifest")  # src/resources/
 # Third-party code the game really was built from, asm and all. Pinned by
 # content: an edit to one of these files is checked like any other file.
-ALLOWED = {
-    "src/lib/libvorbis/lib/os.h":  # libvorbis 1.2.0 vorbis_ftoi (x87 fistp)
-        "1b83550e5e4f2f5ebe0cf5e2c2fa8a163b4b56710a59194bbb4f70e29422fafd",
-}
+ALLOWED = {}
 # The game's own functions that were asm in its source. Each entry pins one
 # function, from its first line to the closing brace, so asm can neither
 # grow nor sit in a stub, and adding one needs a maintainer (tools/ never merges

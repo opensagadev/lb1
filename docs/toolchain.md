@@ -38,8 +38,7 @@ that release. The build and clangd put its headers ahead of the Windows SDK's.
 ## linking the exe
 
 ```
-make vendor         # what make vc8 lacks: NVIDIA's nvapi.lib (440 KB, MIT), Microsoft's shader compiler (100 MB)
-make link            # link src/ into build/LEGOBatman.exe (runs make vendor)
+make link            # link src/ into build/LEGOBatman.exe
 ```
 
 `make link` (`tools/exe.py`) links the objects of `make match` and the game's
@@ -56,15 +55,16 @@ Where two files of `src/` each have a copy of one variable of the original,
 `tools/joined.py` makes them use the same one; `build/exe-joined.txt` lists the
 copies.
 
-- `tools/vendor.json` pins what `make vendor` fetches by commit and sha256, in
-  the format of `vc8/toolchain.json`. It lands in `build/tools/nvapi/` and
-  `build/tools/d3dx9/`.
+- `LIBRARIES` in `tools/settings.py` names what the game was built with, and `vc8/toolchain.json` in
+  decomp-tools pins each by commit and sha256. `make vc8` puts NVIDIA's nvapi.lib (440 KB, MIT) into
+  `build/tools/nvapi/`, Microsoft's shader compiler (100 MB) into `build/tools/d3dx9/`, and the sources of Ogg and
+  Vorbis into `src/lib/`.
 - The shaders are HLSL in `src/nu2api/nu3d/shaders/`. `tools/shaders.py`
   compiles them with the DLL that made the game's (`d3dx9_35.dll`, which hands
   `ps_1_x` to `d3dx9_31.dll`), run by wibo through `tools/exe/hlsl.cpp`. It needs
   `7z`. Its header says how the `// GLOBAL:` line of a shader is written.
   `tools/shaders.py check` compares the results with `res/orig/`, and `make check`
-  with `config/retail-hashes.csv`. Without `make vendor`
+  with `config/retail-hashes.csv`. Without the shader compiler
   `make check` only says how many it did not compare.
 - `tools/exe/binkw32.txt` names what the game imports from `binkw32.dll`. The
   import library is made from it; the DLL is the player's own.
