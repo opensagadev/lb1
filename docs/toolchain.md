@@ -114,7 +114,7 @@ GNU objdump cannot. reccmp is not used.
 `make play` runs the exe made from `src/` under wine and `tools/play/play.sh run` the
 original (`docs/setup.md`).
 
-`make Debug` links `build/LEGOBatman_debug.exe`, the same code and `src/debug/`, with a PDB where Wine can write one;
+`make Debug` links `build/LEGOBatman_debug.exe`, the same code and `src/debug/`, with a PDB;
 `make play-debug [REPLAY=play/logs/x.rec]` runs it. `LEGOBatman_debug.map` has to be beside it for the names. It reads
 these environment variables:
 
