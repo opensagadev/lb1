@@ -477,7 +477,6 @@ struct WorldMapInfo {
   char pad548[0x554 - 0x548];
   WorldMapInfo();
 };
-extern const f32 g_unk008515b0;
 
 struct ClearView2 {
   i32 i0;

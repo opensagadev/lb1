@@ -290,7 +290,6 @@ extern NUMTX g_unk009a5fd0;
 extern OcclusionManager g_OcclusionManager;
 extern PC_EFFECT_SURFACE *PcSurfaceRegistry[256];
 extern PC_TEXTURE_ANIM_LIST *ntal_first;
-extern const char g_str0086fa9c[];
 extern f32 zx;
 extern f32 zy;
 extern i32 g_unk009a6214;
