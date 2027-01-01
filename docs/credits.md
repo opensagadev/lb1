@@ -59,7 +59,7 @@ checking the licence and the engine revision.
 | C and C++ runtime (`libcmt`, `libcpmt`) | Visual C++ 2005 SP1 | Microsoft's, not redistributable by us |
 | Windows import libraries, `uuid`, `wbemuuid` | the Platform SDK with it | same |
 | Direct3D 9, D3DX, DirectSound, DirectInput, XInput, DxErr | DirectX SDK, August 2007 | same |
-| NVAPI (`nvapi.lib`) | https://github.com/NVIDIA/nvapi , pinned in decomp-tools (`make vc8`) | MIT, © NVIDIA Corporation & affiliates; its `License.txt` is installed beside it |
+| NVAPI: the names of its functions in `src/batman/pc/nvapi_unk.cpp` | `nvapi_interface.h` of https://github.com/NVIDIA/nvapi | MIT, © NVIDIA Corporation & affiliates |
 | `d3dx9_35.dll`, `d3dx9_31.dll`: not linked, they compile the shaders | DirectX End-User Runtimes, June 2010, pinned in decomp-tools (`make vc8`) | Microsoft's, not redistributable by us |
 | Bink (`binkw32.dll`) | RAD Game Tools; only imported, from the player's copy of the game | proprietary, nothing of it is used to build |
 | libogg, libvorbis | Xiph.Org, their own sources, pinned in decomp-tools: `make vc8` fetches them into `src/lib/` | BSD |

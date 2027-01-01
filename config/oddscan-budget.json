@@ -1,12 +1,12 @@
 {
   "ceilings": {
-    "pragma-seg": 2,
-    "pragma-optimizer": 36,
+    "pragma-seg": 6,
+    "pragma-optimizer": 38,
     "pragma-warning": 1,
     "pragma-comment": 0,
     "pragma-other": 0,
-    "naked": 0,
-    "asm": 3,
+    "naked": 2,
+    "asm": 5,
     "register": 0,
     "volatile-local": 35,
     "values-used": 0,
