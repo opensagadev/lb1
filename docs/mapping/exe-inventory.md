@@ -42,8 +42,8 @@ No legal conclusions are drawn here.
 | runtime game files (`*.DAT`, `Audio/`, `Movies/`, `binkw32.dll`) | 0 | not inputs to the exe | nothing |
 | **file** | **7,557,120** (GOG) | | |
 
-`tools/progress.py --complete` counts 3,403,631 of the file's bytes as coming
-out of `src/`. Linker and compiler output includes the 671,163 B int3 gap from
+At this inventory, 3,403,631 of the file's bytes came out
+of `src/`. Linker and compiler output includes the 671,163 B int3 gap from
 `0x7a5d15` and 6,297 B of `.text$x`.
 
 The choice for game data (1,126,156 B of initialised data, plus `.shr`):

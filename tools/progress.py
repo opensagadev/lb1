@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Progress: map and todo list, from config/symbols.csv and src/.
 
-    tools/progress.py            print the summary. Reads tracked files only, so
-                                 it prints the same with or without the exe
+    tools/progress.py            print matching.json's headline numbers. Reads
+                                 tracked files only, with or without the exe
     tools/progress.py --todo     only write build/todo.md (make todo)
     tools/progress.py --complete   CI: also fail unless every game function
                                  functions.tsv and sizes.tsv list is matched
@@ -34,8 +34,6 @@ Inputs (all tracked, so this works on a fresh clone, without the exe):
   config/fuzzy.tsv       stub fuzzy %, keyed by source sha1
   config/pc-names.csv    PC <-> Mac 1.0.1 names
   docs/mapping/linkmap.md               leaked source-file anchors
-  config/link.tsv        how much of the whole exe src/ produces, per
-                                area, and what a link lacks (tools/decomp.py linkstat)
   config/exe-map.tsv     what every byte of the exe is, and which of
                                 them src/ produces (linkstat; the site's map)
   config/symbols.csv            the functions src/ has, each with its file
@@ -49,7 +47,7 @@ Inputs (all tracked, so this works on a fresh clone, without the exe):
 
 Library functions (FID/EH-named by ghidra) are excluded from the denominator.
 """
-import ast, bisect, csv, datetime, json, os, re, shutil, subprocess, sys
+import ast, bisect, csv, datetime, json, math, os, re, shutil, subprocess, sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -117,8 +115,8 @@ def read_names():
 sys.modules.setdefault("progress", sys.modules[__name__])  # one copy for both, also as a command
 from annotated import results  # noqa: E402
 from annotated.counting import *  # noqa: E402,F403
-from annotated.counting import (MATCHED, NAMED, STUB, UNKNOWN, fuzzy_scores, saga_bodies, sources, start, unmatched,
-                                write_todo)  # noqa: E402
+from annotated.counting import (MATCHED, NAMED, STUB, UNKNOWN, fuzzy_scores, load, refresh_functions, saga_bodies,
+                                sources, summary, unmatched, write_todo)  # noqa: E402
 
 
 # --- stubs: what each one waits on --------------------------------------------
@@ -183,11 +181,10 @@ def rows_of(text):
 
 
 def history(funcs, lib, samples=90):
-    """[[unix time, sha, functions matched, bytes matched, stubs, bytes of the
-    exe besides them]], oldest first: the functions main had at the last
-    commit of each day and at `samples` commits spread over its history, sized
-    as known today, and what its link.tsv said of the rest of the file (None
-    before it was measured). Empty without git, one entry in a shallow clone.
+    """[[unix time, sha, functions matched, bytes matched, stubs]], oldest
+    first: the functions main had at the last commit of each day and at
+    `samples` commits spread over its history, sized as known today. Empty
+    without git, one entry in a shallow clone.
     A commit without config/symbols.csv has them in comments in src/."""
     def git(*a):
         return subprocess.run(["git", "-C", str(ROOT), *a], capture_output=True, text=True, check=True).stdout
@@ -220,15 +217,7 @@ def history(funcs, lib, samples=90):
             if a in funcs and a not in lib and kind.get(a) != MATCHED:
                 kind[a] = STUB if line.startswith("STUB") else MATCHED
         done = [a for a, k in kind.items() if k == MATCHED]
-        rest = None
-        for path in (LINK.relative_to(ROOT), "tools/symbols/link.tsv"):  # the second is where it was before
-            try:
-                rows = [l.split("\t") for l in git("show", f"{sha}:{path}").splitlines()]
-            except subprocess.SubprocessError:
-                continue
-            rest = sum(int(r[4]) for r in rows if r[0] == "bytes" and r[1] != ".bss")  # the game's code has none there
-            break
-        out.append([int(t), sha, len(done), sum(funcs[a][0] for a in done), len(kind) - len(done), rest])
+        out.append([int(t), sha, len(done), sum(funcs[a][0] for a in done), len(kind) - len(done)])
     return out
 
 
@@ -539,9 +528,7 @@ def credits(funcs, lib, people, who=({}, {})):
     return table, sources
 
 
-# --- the whole exe: link.tsv --------------------------------------------------
-LINK = ROOT / "config/link.tsv"
-ZEROED = ".data zeroed"  # the end of .data that the file doesn't store (.bss)
+# --- the whole exe: exe-map.tsv -----------------------------------------------
 AREA_LABELS = {
     ("headers", "headers"): "PE headers",
     (".text", "game"): "game code",
@@ -566,48 +553,7 @@ AREA_LABELS = {
     (".rsrc", "RT_VERSION"): "version information",
     (".rsrc", "RT_MANIFEST"): "manifest",
     (".rsrc", "directory"): "resource directory and padding",
-    (ZEROED, "all"): "globals that start as zero, which take no room in the file",
 }
-
-
-def exe_progress(funcs, lib, by):
-    """{areas: [[section, what, size, done]], file: [done, size], steps:
-    [[title, what, done, size]]}: how much of the original file src/ gives.
-    Game code is counted now, the rest is as of the last make refresh."""
-    areas = []
-    for line in LINK.read_text(encoding="utf-8").splitlines():
-        kind, *row = line.split("\t")
-        if kind != "bytes":
-            continue
-        section, area, size, done = row[0], row[1], int(row[2]), int(row[3])
-        if (section, area) == (".text", "game"):
-            done = min(by[MATCHED][1], size)
-        section = ZEROED if section == ".bss" else section
-        label = AREA_LABELS.get((section, area)) or AREA_LABELS.get(area) or area
-        areas.append([section, label, size, done])
-    in_file = [a for a in areas if a[0] != ZEROED]
-
-    def share(pick):
-        got = [a for a in areas if pick(a[0])]
-        return sum(a[3] for a in got), sum(a[2] for a in got)
-
-    rest = lambda s: s not in (".text", ".rdata", ".data")
-    text = lambda label: next((a[3], a[2]) for a in in_file if a[0] == ".text" and a[1] == label)
-    linker = [a for a in in_file if rest(a[0]) or a[1] in (AREA_LABELS[".text", "thunks"],
-                                                           AREA_LABELS[".text", "padding"])]
-    file = (sum(a[3] for a in in_file), sum(a[2] for a in in_file))
-    steps = [
-        ["The game's code", "every function, byte for byte", *text(AREA_LABELS[".text", "game"])],
-        ["Read-only data", ".rdata: strings, constants, vtables, exception tables", *share(lambda s: s == ".rdata")],
-        ["Globals", ".data: the ones that start with a value", *share(lambda s: s == ".data")],
-        ["Zeroed globals", "defined at the right address and size; they take no room in the file",
-         *share(lambda s: s == ZEROED)],
-        ["Libraries", "Microsoft's and NVIDIA's code: linked in, not compared yet",
-         *text(AREA_LABELS[".text", "libraries"])],
-        ["The linker's share", "headers, resources, import and jump tables, padding",
-         sum(a[3] for a in linker), sum(a[2] for a in linker)],
-    ]
-    return {"areas": areas, "file": file, "steps": steps}
 
 
 MAP = ROOT / "config/exe-map.tsv"
@@ -672,12 +618,29 @@ def exe_map(units):
     return {"sections": sections, "kinds": list(kinds), "runs": rows}
 
 
-def write_badges(out, exact, file):
-    """The badges at /badges/, for other pages: the README's own three, and two more."""
+def two_decimals(value):
+    """A percentage to two decimals, cut off, never rounded up: as everywhere."""
+    return f"{math.floor(value * 100 + 1e-9) / 100:.2f}%"
+
+
+def print_numbers(exact):
+    print(f"Exact match: {two_decimals(exact['exact_match_percent'])} "
+          f"({exact['exact_match_bytes']:,} of {exact['total_bytes']:,} bytes of code and data)")
+    print(f"Whole exe: {two_decimals(exact['executable_match_percent'])}")
+    print(f"Functions: {exact['exact_functions']:,} of {exact['functions']:,}")
+
+
+def write_badges(out, exact):
+    """The badges at /badges/, which README.md shows: matching.json's three headline numbers."""
     from report import badges
-    shutil.copytree(ROOT / "docs/badges", out / "badges", dirs_exist_ok=True)
-    shown = [badges.percent("data", "data", 100 * exact["exact_data_bytes"] / exact["data_bytes"]),
-             badges.percent("exe", "whole exe", 100 * file[0] / file[1])]
+
+    def percent(name, label, value):
+        return badges.Badge(name, label, two_decimals(value), value)
+
+    (out / "badges").mkdir(parents=True, exist_ok=True)
+    shown = [percent("exact", "exact match", exact["exact_match_percent"]),
+             percent("executable", "whole exe", exact["executable_match_percent"]),
+             badges.count("functions", "functions", exact["exact_functions"], exact["functions"])]
     for name, text in badges.files(shown).items():
         (out / "badges" / Path(name).name).write_text(text)
 
@@ -771,7 +734,7 @@ def shown(names):
     return where, src_name
 
 
-def write_site(out, funcs, lib, names, state, saga, total, by, pct, hist, who, paid, log):
+def write_site(out, funcs, lib, names, state, saga, total, by, hist, who, paid, log, matching):
     where, src_name = shown(names)
     code = {MATCHED: "m", STUB: "s", NAMED: "n", UNKNOWN: "u"}
     fuzzy = fuzzy_scores(stale=True)
@@ -822,7 +785,7 @@ def write_site(out, funcs, lib, names, state, saga, total, by, pct, hist, who, p
         sha = None
     data = {
         "generated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "sha": sha, "repo": REPO,
-        "total": total, "pct": pct,
+        "total": total,
         "counts": {k: by[k][0] for k in (MATCHED, STUB, NAMED, UNKNOWN)},
         "bytes": {k: by[k][1] for k in (MATCHED, STUB, NAMED, UNKNOWN)},
         # a function row: addr, size, state (m s n u l), name, unit it is
@@ -847,78 +810,90 @@ def write_site(out, funcs, lib, names, state, saga, total, by, pct, hist, who, p
         # [name, url, functions, bytes]: code that was someone else's before we matched it
         "sources": paid[1],
     }
-    data["exe"] = exe_progress(funcs, lib, by)
     data["map"] = exe_map(units)
-    # the README's numbers
-    data["exact"] = json.loads((ROOT / "matching.json").read_text())["progress"]
+    # the headline numbers
+    data["exact"] = matching["progress"]
     shutil.copytree(ROOT / "site", out, dirs_exist_ok=True)
     (out / "data.json").write_text(json.dumps(data, separators=(",", ":")))
-    write_badges(out, data["exact"], data["exe"]["file"])
-    write_report(out, funcs, lib, names, state, where, home, src_name, fuzzy)
+    write_badges(out, data["exact"])
+    write_report(out, matching)
 
 
 # --- report.json: objdiff progress report (recomp.fyi, decomp.dev) --------------
-# Same numbers as data.json, in objdiff's report format (version 2, JSON): one
-# unit per source file, todo functions under the file they probably belong to
-# (homes()) or "unassigned". link.tsv counts data per area of the exe, not per
-# unit, so every data measure here is 0.
+# matching.json in objdiff's report format (version 2, JSON), so its totals are
+# the site's and the README's: code and data by size, the libraries' included.
+# One unit per source file or library object, "unassigned" for what has none.
 # CI uploads it as the artifact LEGOBatman_report (progress.yml).
-def write_report(out, funcs, lib, names, state, where, home, src_name, fuzzy):
-    def measures(items, units=()):
-        """items: [(size, fuzzy %, matched)]; units: [complete?] of the units under it."""
-        code = sum(s for s, _, _ in items)
-        done = sum(s for s, _, m in items if m)
-        fz = sum(s * p for s, p, _ in items)
-        cu = [u for u in units if u]
-        n = len(items)
-        pc = lambda x, t: round(100.0 * x / t, 4) if t else 0.0
-        return {
-            "fuzzy_match_percent": round(fz / code, 4) if code else 0.0,
-            "total_code": code, "matched_code": done, "matched_code_percent": pc(done, code),
-            "total_data": 0, "matched_data": 0, "matched_data_percent": 0.0,
-            "total_functions": n, "matched_functions": sum(1 for _, _, m in items if m),
-            "matched_functions_percent": pc(sum(1 for _, _, m in items if m), n),
-            "complete_code": 0, "complete_code_percent": 0.0,
-            "complete_data": 0, "complete_data_percent": 0.0,
-            "total_units": len(units), "complete_units": len(cu),
-        }
+def write_report(out, matching):
+    from compare import share
+    totals, program = matching["progress"], matching["program"]
+    kinds = ("code", "data")
+    units = defaultdict(lambda: {"functions": [], "complete": True,
+                                 **{k: {"total": 0, "matched": 0, "fuzzy": 0.0} for k in kinds}})
 
-    by_unit = defaultdict(list)  # unit name -> [(addr, size, fuzzy %, matched)]
-    for a, (size, gname) in sorted(funcs.items()):
-        if a in lib:
-            continue
-        m = state[a] == MATCHED
-        p = 100.0 if m else fuzzy[a][0] if state[a] == STUB and a in fuzzy else 0.0
-        by_unit[where.get(a) or home.get(a) or "unassigned"].append((a, size, p, m))
-    annotated = set(where.values())
-    units, all_items, flags = [], [], []
-    for name in sorted(by_unit):
-        fs = by_unit[name]
-        items = [(s, p, m) for _, s, p, m in fs]
-        complete = name in annotated and all(m for _, _, _, m in fs)
-        ms = measures(items, [complete])
-        if complete:
-            ms["complete_code"], ms["complete_code_percent"] = ms["total_code"], 100.0
-        sec = {"name": ".text", "size": ms["total_code"], "fuzzy_match_percent": ms["fuzzy_match_percent"]}
-        funcs_out = []
-        for a, s, p, _ in fs:
-            n = src_name.get(a) or names.get(a) or funcs[a][1]
-            funcs_out.append({"name": n, "size": s, "fuzzy_match_percent": round(p, 4),
-                              "metadata": {"virtual_address": a}})
-        meta = {"complete": complete}
-        if name in annotated:
-            meta["source_path"] = name
-        units.append({"name": name, "measures": ms, "sections": [sec], "functions": funcs_out, "metadata": meta})
-        all_items += items
-        flags.append(complete)
-    total = measures(all_items, flags)
-    for u in units:
-        if u["metadata"]["complete"]:
-            total["complete_code"] += u["measures"]["total_code"]
-    total["complete_code_percent"] = round(100.0 * total["complete_code"] / total["total_code"], 4) \
-        if total["total_code"] else 0.0
+    def add(unit, kind, size, matched, score):
+        tally = units[unit][kind]
+        tally["total"] += size
+        tally["matched"] += size * matched
+        tally["fuzzy"] += size * score
+
+    for kind, rows in zip(kinds, (matching["functions"], matching["data"])):
+        # what is counted of this kind: rows can overlap and reach into the linker's tables, no byte counts twice
+        spans = share.without(*([(int(a, 16), int(b, 16)) for a, b in program[k]] for k in (kind, "linker")))
+        starts, end = [a for a, _ in spans], 0
+        for address, r in sorted(((int(r["address"], 16), r) for r in rows), key=lambda x: x[0]):
+            low, end = max(address, end), max(end, address + r["target_size"])
+            i = max(bisect.bisect_right(starts, low) - 1, 0)
+            size = 0
+            while i < len(spans) and spans[i][0] < end:
+                size += max(0, min(end, spans[i][1]) - max(low, spans[i][0]))
+                i += 1
+            unit = r["units"][0] if r["units"] else "unassigned"
+            add(unit, kind, size, r["exact_match"], r["objdiff_percent"])
+            units[unit]["complete"] &= r["exact_match"]
+            if kind == "code":
+                units[unit]["functions"].append(r)
+        # the bytes no row has
+        add("unassigned", kind, totals[f"{kind}_bytes"] - sum(u[kind]["total"] for u in units.values()),
+            0, 0.0)
+
+    def percent(x, total):  # x: 100 times the part; two decimals, cut off
+        return 100 * x // total / 100 if total else 0.0
+
+    def measures(group):
+        """objdiff's measures of some units."""
+        m = {k: {f: sum(u[k][f] for u in group) for f in ("total", "matched", "fuzzy")} for k in kinds}
+        functions = [f for u in group for f in u["functions"]]
+        exact = sum(f["exact_match"] for f in functions)
+        done = [u for u in group if u["complete"]]
+        out = {"fuzzy_match_percent": percent(m["code"]["fuzzy"], m["code"]["total"]),
+               "total_functions": len(functions), "matched_functions": exact,
+               "matched_functions_percent": percent(100 * exact, len(functions)),
+               "total_units": len(group), "complete_units": len(done)}
+        for k in kinds:
+            complete = sum(u[k]["total"] for u in done)
+            out |= {f"total_{k}": m[k]["total"], f"matched_{k}": m[k]["matched"],
+                    f"matched_{k}_percent": percent(100 * m[k]["matched"], m[k]["total"]),
+                    f"complete_{k}": complete, f"complete_{k}_percent": percent(100 * complete, m[k]["total"])}
+        return out
+
+    report = []
+    for name, u in sorted(units.items()):
+        source = name.startswith("src/")
+        u["complete"] = bool(u["complete"]) and source
+        ms = measures([u])
+        sections = [{"name": section, "size": u[k]["total"],
+                     "fuzzy_match_percent": percent(u[k]["fuzzy"], u[k]["total"])}
+                    for section, k in ((".text", "code"), (".data", "data")) if u[k]["total"]]
+        functions = [{"name": f["name"], "size": f["target_size"],
+                      "fuzzy_match_percent": percent(f["objdiff_percent"], 1),
+                      "metadata": {"virtual_address": int(f["address"], 16)}} for f in u["functions"]]
+        meta = {"complete": u["complete"]} | ({"source_path": name} if source else {})
+        report.append({"name": name, "measures": ms, "sections": sections, "functions": functions,
+                       "metadata": meta})
     (out / "report.json").write_text(json.dumps(
-        {"measures": total, "units": units, "version": 2, "categories": []}, separators=(",", ":")))
+        {"measures": measures(list(units.values())), "units": report, "version": 2, "categories": []},
+        separators=(",", ":")))
 
 
 def write_todo_list(path, funcs, state, names, by):
@@ -959,8 +934,20 @@ def write_todo_list(path, funcs, state, names, by):
 
 
 def main(argv):
-    funcs, lib, names, state, total, by, pct = start(argv, lambda funcs, lib, by: [
-        ("LEGOBatman.exe", *exe_progress(funcs, lib, by)["file"])])
+    # not the shared start(): it prints its own percentages
+    if "--functions" in argv:
+        refresh_functions(argv[argv.index("--functions") + 1])
+        return
+    refresh = "--refresh" in argv
+    if refresh and not EXE.exists():
+        sys.exit(f"progress: --refresh measures the original; {EXE} is missing")
+    funcs, lib, names, state = load(refresh=refresh)
+    total, by, _ = summary(funcs, lib, state)
+    matching = json.loads((ROOT / "matching.json").read_text())
+    print_numbers(matching["progress"])
+    if outside := sorted(a for a in state if a not in funcs):
+        print(f"NOT COUNTED: {len(outside)} annotated functions outside the game code this counts "
+              f"(GAME in tools/progress.py), first {outside[0]:08x}.")
     if "--todo" in argv:
         write_todo_list(ROOT / "build/todo.md", funcs, state, names, by)
     if "--write" in argv:
@@ -969,8 +956,8 @@ def main(argv):
         out.mkdir(parents=True, exist_ok=True)
         who = crew(argv[argv.index("--contributors") + 1] if "--contributors" in argv else None)
         accounts = authors(argv[argv.index("--authors") + 1] if "--authors" in argv else None)
-        write_site(out, funcs, lib, names, state, saga_bodies(), total, by, pct, history(funcs, lib), who,
-                   credits(funcs, lib, who[0], accounts), changes(who[0], accounts))
+        write_site(out, funcs, lib, names, state, saga_bodies(), total, by, history(funcs, lib), who,
+                   credits(funcs, lib, who[0], accounts), changes(who[0], accounts), matching)
         write_todo_list(out / "todo.md", funcs, state, names, by)
         print(f"site: {out}/index.html, todo: {out}/todo.md")
     if "--complete" in argv and (left := sorted({*unmatched(state), *results.unfinished()})):

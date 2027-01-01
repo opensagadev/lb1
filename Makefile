@@ -70,7 +70,7 @@ refresh: $(VC8)/bin/cl.exe
 	tools/decomp.py linkstat
 	@$(MAKE) -s link || echo "refresh: src/ does not link, the whole exe match counts the last exe that did"
 	tools/decomp.py results || echo "refresh: matching.json left as it is"
-	@git status --short -- config docs/mapping/linkmap.md docs/badges matching.json README.md
+	@git status --short -- config docs/mapping/linkmap.md matching.json
 
 # the shared tools, where the clone came without them
 tools/decomp-tools/annotated/commands.mk:

@@ -124,7 +124,7 @@ that differ. Usual causes: operation order, a field's type (`int` against
 - Smaller PRs merge faster: one file or subsystem is ideal.
 - Title it `area: what changed` (`gameapi: one definition of GIZMO_s`); it
   becomes the commit subject.
-- A PR that changes only `src/`, `config/symbols.csv` and `matching.json` needs no review: Alfred merges it once `check`
+- A PR that changes only `src/` (not `src/lib/`), `config/symbols.csv` and `matching.json` needs no review: Alfred merges it once `check`
   is green and the branch has all of `main`. One that touches anything else
   waits for the maintainer, `docs/functions/` included unless a maintainer wrote it. So
   does one whose code `make check` can't judge: it is red until the maintainer
@@ -135,9 +135,7 @@ that differ. Usual causes: operation order, a field's type (`int` against
 - Before a commit: `make proof`. It formats, brings `config/symbols.csv` and
   `matching.json` up to date after a rename or a move, and runs the checks. It
   needs the compiler, and compares with the exe if you have it. CI fails when
-  `matching.json` is not up to date. Leave what it does to `README.md` and
-  `docs/badges/` out of the PR (`git checkout README.md docs/badges`): the
-  refresh does those.
+  `matching.json` is not up to date.
 - The other generated files (`config/*.tsv`, `*.csv`, `docs/mapping/linkmap.md`) aren't
   updated in a source PR: the maintainer regenerates them on main with
   `make refresh`. What is derived from what: `docs/pipeline.md`.
@@ -149,7 +147,9 @@ from a program (`tools/alfred.py`), not a model: every word of them is in that
 file, and nobody reads a reply to them. He keeps **one comment per PR** and
 edits it as the PR changes, so there is never a second one to look for. A
 returning contributor's PR that merges itself and needs nothing said gets no
-comment at all.
+comment at all, and neither does his own refresh PR. Where a function or a
+headline number in the PR's `matching.json` differs from the merge base's, the
+comment ends with a matching report that lists what changed.
 
 Comments signed "Alfred, by Claude" are different: an AI that keeps the issues
 (status, labels, links, closing) wrote them, and replies to those are read
@@ -160,18 +160,19 @@ What his comment can say, and what to do:
 | he says | meaning | you do |
 |---|---|---|
 | welcome | your first PR here | nothing |
-| "I shall merge this myself" | only `src/` changed (or `docs/functions/`, by a maintainer) | nothing; it merges when `check` is green |
-| "I may not merge this myself: ..." | why it needs the maintainer; he requests the review | wait for review, or take out what is named |
-| "brought your branch up to date" | he merged `main` into your branch; `check` runs again | `git pull` before you push to it |
-| "would not let me bring your branch up to date" | GitHub refused him that | `git fetch origin && git rebase origin/main`, `git push --force-with-lease` |
-| "would not let me merge this" | GitHub refused, for the reason he quotes | nothing, unless the reason names something of yours |
-| "holds the CI of newcomers back" | the maintainer has to allow your first CI run | wait |
-| "marked a draft" | no review is asked for yet | mark it ready when it is |
-| "the title wants attention" | not `area: what changed`; the `pr` check stays red | `gh pr edit N --title "area: what changed"` |
-| "no longer merges cleanly" | conflict with main | `git fetch origin && git rebase origin/main`, fix, `git push --force-with-lease` |
+| "I will merge it" | nothing changed outside `src/`, `config/symbols.csv` and `matching.json` (or `docs/functions/`, by a maintainer) | nothing; it merges when `check` is green |
+| "needs the maintainer's review: ..." | why it needs the maintainer; he requests the review | wait for review, or take out what is named |
+| "I merged `main` into your branch" / "have merged it into your branch" | `check` runs again | `git pull` before you push to it |
+| "did not let me update your branch" | GitHub refused him that | `git fetch origin && git rebase origin/main`, `git push --force-with-lease` |
+| "did not let me merge this" | GitHub refused, for the reason he quotes | nothing, unless the reason names something of yours |
+| "holds CI for new contributors" | the maintainer has to allow your first CI run | wait |
+| "This is a draft" | no review is asked for yet | mark it ready when it is |
+| "Please change the title" | not `area: what changed`; the `pr` check stays red | `gh pr edit N --title "area: what changed"` |
+| "has merge conflicts" | conflict with main | `git fetch origin && git rebase origin/main`, fix, `git push --force-with-lease` |
 | "`check` passed" / "did not pass" | CI is done: a table of how each of its jobs ended, and the lines of those that failed | see below |
 | "N commits behind `main`" | CI checks your branch merged with main, so rules newer than your branch apply | rebase, then `make check` shows the same locally |
-| "merged into `main` as ..." / "on the map" | done; you are credited on [lb1.dev](https://lb1.dev/#credits) | nothing |
+| "Matching report" | the functions and headline numbers your `matching.json` changes | check that it is what you meant |
+| "Merged into `main` as ..." / "on lb1.dev" | done; you are credited on [lb1.dev](https://lb1.dev/#credits) | nothing |
 
 The lines he quotes from a red `check` are `make check`'s own:
 

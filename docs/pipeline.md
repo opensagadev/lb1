@@ -46,8 +46,9 @@ merge.
 
 ## what is counted
 
-`make progress` and https://lb1.dev show matched bytes over bytes of game
-code, not a function count: every function Ghidra found in the game runs of
+`make progress` prints the numbers https://lb1.dev shows, from
+`matching.json`: exact match, whole exe and functions. The game's functions
+are every function Ghidra found in the game runs of
 `.text` (`GAME` in `tools/progress.py`) that isn't a named library function
 (`config/functions.tsv`), corrected where Ghidra has a size wrong or
 missed one (`config/sizes.tsv`). A matched function counts the bytes
@@ -58,11 +59,10 @@ outside the game runs is checked like the rest and not counted;
 `make match` prints `N/M bytes matched` over the functions with a row it
 compiled.
 
-The site's headline and map are the other count: bytes that `src/` produces
-at the original's address, over the size of the file or section. Game code is
-live from `src/`; data, zeroed globals and the symbols a
-link would lack are as of the last `make refresh` (`config/link.tsv`,
-and `exe-map.tsv` for the map; `tools/decomp.py linkstat` says how each is counted).
+The site's map shows which bytes of the exe `src/` produces. Game code is live
+from `src/`; the rest is as of the last `make refresh` (`config/exe-map.tsv`;
+`config/link.tsv` has the totals, and `tools/decomp.py linkstat` says how each
+is counted).
 `config/data.tsv` lists every global whose address is known.
 
 ## written by hand
@@ -92,13 +92,14 @@ Only the last row also changes in a PR.
 | `config/sizes.tsv` | exe, `config/symbols.csv`, the compile | `tools/progress.py --refresh` |
 | `config/fuzzy.tsv` | exe, the stubs in `src/` | `tools/progress.py --refresh` |
 | `config/link.tsv`, `exe-map.tsv`, `data.tsv` | exe, `src/`, the toolchain's libraries, `sizes.tsv` | `tools/decomp.py linkstat` |
-| `matching.json`, `docs/badges/`, the numbers in `README.md` | exe, `src/`, the toolchain's libraries, the exe that `make link` links | `tools/decomp.py results` |
+| `matching.json` | exe, `src/`, the toolchain's libraries, the exe that `make link` links | `tools/decomp.py results` |
 
 `matching.json` has the same format as in every opensaga decomp: each function and variable, exact, different or unwritten,
 and three percentages. Fuzzy and exact match are over all code and data, the libraries' included, and whole exe match compares
 the linked exe with the original byte by byte. A PR that renames, moves or adds something brings `matching.json` up to date
-with `tools/decomp.py results`, which needs the compiler but no exe. CI runs it too and fails when the file is another one. `README.md` and the badges are left to the refresh. The whole exe match only
-changes with a refresh, and so do the sizes of the original in `program`: CI refuses a PR that merges itself and changes them. `.github/workflows/matching-report.yml` comments on a PR with what changed in the file.
+with `tools/decomp.py results`, which needs the compiler but no exe. CI runs it too and fails when the file is another one. The whole exe match only
+changes with a refresh, and so do the sizes of the original in `program`: CI refuses a PR that merges itself and changes them, unless it is the refresh's own. Alfred's comment on a PR lists what changed in the file.
+The site, the README's badges (`https://lb1.dev/badges/*.svg`) and `report.json` are made from it on each deploy.
 
 The hashes of functions never depend on `src/`, and CI fails when a hash that main
 has was altered, so a PR can't change what it is judged against. A PR that changes only `src/`, `config/symbols.csv` and `matching.json` merges itself when `check` is
@@ -132,8 +133,8 @@ they feed the site and `make next`:
   Ghidra's size and the shortest one with a hash, and no start of Ghidra's inside
   it counts, so a merged match or a fixed length shows without waiting for a
   refresh. That can be short of the real size (a switch's jump table) and is
-  never over it. After `make refresh` the matched bytes of `make progress`
-  equal `tools/match.py`'s to the byte.
+  never over it. After `make refresh` the matched bytes `tools/progress.py`
+  counts equal `tools/match.py`'s to the byte.
 `make refresh` followed by an empty `git status` means nothing was stale.
 
 ## the audit
@@ -153,7 +154,7 @@ head, then, as the repo's GitHub App (Alfred):
 - on success, runs `make refresh`. If a tracked file changed, the diff
   becomes his one open PR from branch `alfred/refresh`, replaced by each later
   run. The machine merges it as the maintainer once `check` is green, so the
-  README, the badges and lb1.dev follow main by themselves. If
+  numbers that need the exe follow main by themselves. If
   `functions.tsv` changed, or a hash that `config/retail-hashes.csv` had was
   altered or removed, it waits for him: those decide what counts as matched.
 
