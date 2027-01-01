@@ -5,8 +5,6 @@ all: build
 
 TOOLCHAIN ?= $(or $(LB1_TOOLCHAIN),build/tools)
 PARTS     := msvc8-rtm wibo
-# the site and todo.md in build/site/, as CI publishes them (python3 -m http.server -d build/site)
-PROGRESS  := --write
 include tools/decomp-tools/annotated/commands.mk
 
 build: link
@@ -70,7 +68,7 @@ refresh: $(VC8)/bin/cl.exe
 	tools/decomp.py linkstat
 	@$(MAKE) -s link || echo "refresh: src/ does not link, the whole exe match counts the last exe that did"
 	tools/decomp.py results || echo "refresh: matching.json left as it is"
-	@git status --short -- config docs/mapping/linkmap.md matching.json
+	@git status --short -- config docs/mapping/linkmap.md docs/badges README.md matching.json
 
 # the shared tools, where the clone came without them
 tools/decomp-tools/annotated/commands.mk:

@@ -2,8 +2,8 @@
 # with config/retail-hashes.csv (make check, docs/manifest.md), matching.json, the link, and that every game
 # function is matched. The jobs run side by side; the last one, `check`, is the required
 # status and passes only if they all did. There is no game exe here, ever.
-# A PR that keeps to src/, config/symbols.csv and matching.json (or docs/functions/, from a maintainer) is merged by
-# tools/alfred.py on the strength of this alone, with nobody reading it. Any
+# A PR that keeps to src/, config/symbols.csv, matching.json and its numbers in README.md and docs/badges/ (or
+# docs/functions/, from a maintainer) is merged by tools/alfred.py on the strength of this alone, with nobody reading it. Any
 # other can change its own judge (tools/, .github/, the hashes), so it needs
 # the maintainer's review (CODEOWNERS). tools/alfred.py reads the jobs and steps
 # by name for his note on the PR.
@@ -158,8 +158,8 @@ jobs:
             github.event.pull_request.head.repo.full_name == github.repository }}
         run: |
           nix develop .#ci --command tools/decomp.py results
-          git diff --exit-code matching.json || { echo "::error::run tools/decomp.py results and commit matching.json"; exit 1; }
-          if [ "$EVENT" = pull_request ] && [ "$REFRESH" != true ] && ! git diff --name-only --no-renames HEAD^1 HEAD | grep -qvE '^(src/|docs/functions/|config/symbols\.csv$|matching\.json$)'; then
+          git diff --exit-code matching.json README.md docs/badges || { echo "::error::run tools/decomp.py results and commit what it changes"; exit 1; }
+          if [ "$EVENT" = pull_request ] && [ "$REFRESH" != true ] && ! git diff --name-only --no-renames HEAD^1 HEAD | grep -qvE '^(src/|docs/functions/|config/symbols\.csv$|matching\.json$|README\.md$|docs/badges/)'; then
             needs_exe='[.program, (.progress | with_entries(select(.key | startswith("executable_"))))]'
             diff <(git show HEAD^1:matching.json | jq "$needs_exe") <(jq "$needs_exe" matching.json) ||
               { echo "::error::\`program\` and \`executable_*\` of matching.json only change with a refresh: take them from main"; exit 1; }
@@ -176,9 +176,8 @@ jobs:
         if: needs.changes.outputs.selfcheck == 'true'
         run: nix develop .#ci --command make link
 
-  # Every game function is matched and has to stay so. And what progress.yml
-  # does after the merge: fail here instead of on main. For docs too, which it
-  # reads.
+  # Every game function is matched and has to stay so, and README.md and docs/badges/ have the numbers of matching.json.
+  # For docs too, since a PR that changes only those numbers merges itself.
   completeness:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -186,17 +185,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: 0 # the site's chart is the history
       - name: the shared tools
         run: git submodule update --init --depth 1 tools/decomp-tools
       - name: progress
         run: python3 tools/progress.py --complete
-      - name: site
-        run: |
-          echo '[]' >"$RUNNER_TEMP/contributors.json"
-          echo '{"shas": {}, "prs": {}}' >"$RUNNER_TEMP/authors.json"
-          python3 tools/progress.py --write "$RUNNER_TEMP/site" --contributors "$RUNNER_TEMP/contributors.json" \
-            --authors "$RUNNER_TEMP/authors.json"
 
   # The required status. always(): were it skipped because a job before it
   # failed, GitHub would count it as passed.

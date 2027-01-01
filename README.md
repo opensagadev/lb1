@@ -1,16 +1,19 @@
 # LB1
 
-<img src="https://lb1.dev/badges/exact.svg" alt="exact match" height="28"> <img src="https://lb1.dev/badges/executable.svg" alt="whole exe" height="28"> <img src="https://lb1.dev/badges/functions.svg" alt="functions" height="28">
+<!-- progress -->
+<img src="docs/badges/fuzzy.svg" alt="fuzzy match: 98.743%" width="194" height="28"> <img src="docs/badges/exact.svg" alt="exact match: 98.743%" width="194" height="28"> <img src="docs/badges/executable.svg" alt="whole exe match: 2.212%" width="218" height="28"> <img src="docs/badges/functions.svg" alt="functions matched: 16,212 / 16,214" width="294" height="28"> [![build](https://img.shields.io/github/actions/workflow/status/opensagadev/lb1/check.yml?branch=main&style=for-the-badge&label=build)](https://github.com/opensagadev/lb1/actions/workflows/check.yml)
 
 <details>
 <summary>What the numbers mean</summary>
 
-- **Exact match**: the share of the original's code and data, by size, that is in functions and variables identical to the original byte for byte, addresses included. One differing byte and the whole function or variable does not count.
-- **Whole exe**: the share of the linked program's bytes that are the original's at the same place in the file, leaving out the fields that say when it was linked. It stays low until the end: anything missing or of another size moves everything behind it.
-- **Functions**: how many functions are exact, out of all of them, the linked libraries' included.
+- **Fuzzy match**: the share of the original's code and data, by size, that lines up with ours. A function or variable that differs counts for the part that is the same, one that is not written for nothing.
+- **Exact match**: 4,646,670 of 4,705,800 bytes of code and data are in functions and variables that are the original's byte for byte, addresses included. One differing byte and the whole function or variable does not count. Code alone: 99.66%, data alone: 96.13%.
+- **Whole exe match**: 167,138 of 7,557,088 bytes of the linked program are the same as the original's at the same place in the file. Only the four fields that say when it was linked are left out: the two time stamps, the checksum and the identity of the PDB file. It stays low until the end: what is missing or has another size moves everything behind it to another place.
+- **Functions**: 16,212 of 16,214 are exact, 2 are not written. 1,249 of them are from the libraries that the original is linked with, such as the C runtime; 1,247 of those are exact.
 - Not counted are the bytes that only align the next function or variable, and the tables that the linker makes.
 
 </details>
+<!-- /progress -->
 
 LB1 is a matching decompilation of **LEGO® Batman™: The Videogame** (Windows,
 2008): C and C++ source that the original compiler turns back into the exact
@@ -94,7 +97,7 @@ code is judged by the same check.
 | `tools/` | matching, analysis and progress scripts |
 | `docs/` | setup, toolchain and pipeline, and what is known about the [game](docs/game.md), its [types](docs/types.md) and single [functions](docs/functions/README.md) |
 | `res/orig/` | where your own copy of the exe goes (ignored by git) |
-| `site/` | the source of [lb1.dev](https://lb1.dev) |
+| `site/` | everything of [lb1.dev](https://lb1.dev) |
 
 ## Related projects and credits
 

@@ -1,25 +1,49 @@
-# Builds the progress site (site/ + data.json + badges/ + report.json +
-# todo.md, tools/progress.py --write) on every push to main and publishes it to GitHub
+# Builds the progress site (site/build.py) on every push to main and publishes it to GitHub
 # Pages. Nothing generated is committed, so PRs never conflict on it and
 # nothing but humans' merges ever writes to main. No exe or compiler here:
-# tools/progress.py reads the sizes and stub-score caches in config/,
+# it reads the sizes and stub-score caches in config/,
 # which `make refresh` regenerates where the exe is (docs/pipeline.md).
+# A PR that changes the site, or the tools it is built with, only builds it. `check` does not depend on this.
 # One-time setup: repo Settings > Pages > Source: GitHub Actions.
 name: progress
 
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
+    paths: [site/**, tools/**, matching.json, .github/workflows/progress.yml]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pull-requests: read # merged PRs: the contributor wall and the credits
-  pages: write
-  id-token: write
 
 jobs:
+  build:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the chart is main's history
+          persist-credentials: false
+      - name: the shared tools
+        run: git submodule update --init --depth 1 tools/decomp-tools
+      - name: site
+        run: |
+          echo '[]' >"$RUNNER_TEMP/contributors.json"
+          echo '{"shas": {}, "prs": {}}' >"$RUNNER_TEMP/authors.json"
+          python3 site/build.py "$RUNNER_TEMP/site" --contributors "$RUNNER_TEMP/contributors.json" \
+            --authors "$RUNNER_TEMP/authors.json"
+
   progress:
+    if: github.event_name != 'pull_request'
+    permissions:
+      contents: read
+      pull-requests: read # merged PRs: the contributor wall and the credits
+      pages: write
+      id-token: write
     # a newer run builds the newest main, so it replaces whatever is running
     concurrency:
       group: progress
@@ -67,7 +91,7 @@ jobs:
                     | from_entries) }' > "$RUNNER_TEMP/authors.json" ||
             echo '{"shas": {}, "prs": {}}' > "$RUNNER_TEMP/authors.json"
       - run: >-
-          python3 tools/progress.py --write _site --contributors "$RUNNER_TEMP/contributors.json"
+          python3 site/build.py _site --contributors "$RUNNER_TEMP/contributors.json"
           --authors "$RUNNER_TEMP/authors.json"
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
