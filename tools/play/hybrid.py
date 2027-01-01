@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Link src/ into a private copy of the game, so the exe runs our code.
 
-    tools/hybrid.py [--crash] [--no-stubs] [--skip ADDR[,ADDR...]] [--replay REC]
+    tools/play/hybrid.py [--crash] [--no-stubs] [--skip ADDR[,ADDR...]] [--replay REC]
 
 Writes play/game/LB1.exe and build/hybrid.map (new address, original address,
 size, kind, name); res/orig/ is only read. All of src/ is compiled and appended to
@@ -10,13 +10,13 @@ the original as a section .lb1, then:
   matched  code that matches, relocated with the original's own operands. The
            original body becomes a jmp to it and int3. One under 5 bytes (no
            room) or holding a catch block is left as it was, as is any that
-           --skip or tools/hybrid-skip.txt names
+           --skip or tools/play/hybrid-skip.txt names
   stub     code that does not, whose symbols all resolve: a jmp to it. Not a static
            one, nor one that calls another file's static function: VC8 picks a
            static function's registers itself, so only matched bytes agree with
            the original's. Nor one under half the original's size: that body is
            a placeholder. Any other that breaks the game goes in
-           tools/hybrid-skip.txt
+           tools/play/hybrid-skip.txt
   missing  everything else runs the original's code. --crash: a message box at
            the first one no earlier log names
 
@@ -25,8 +25,8 @@ Every build names a new session, play/logs/<time>. The game writes <time>.log
 or hang happened in) and <time>.rec (the pad of every frame). --replay plays a
 .rec back, then hands over the pad.
 
-tools/hybrid_rt.c is the part that runs inside the exe. GAME_EXE=LB1.exe
-tools/play.sh run starts it; tools/playtest.py runs it unattended. This is
+tools/play/hybrid_rt.c is the part that runs inside the exe. GAME_EXE=LB1.exe
+tools/play/play.sh run starts it; tools/play/playtest.py runs it unattended. This is
 for looking at;
 only matching bytes count.
 
@@ -36,7 +36,7 @@ from collections import Counter, defaultdict
 from functools import partial
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import match  # noqa: E402
 import reloccheck  # noqa: E402
 import pefile  # noqa: E402
@@ -47,8 +47,8 @@ OUT = PLAY / "game/LB1.exe"
 LOGS = PLAY / "logs"
 MAP = match.BUILD / "hybrid.map"
 SYMBOLS = match.ROOT / "config"
-SKIP = match.ROOT / "tools/hybrid-skip.txt"
-RUNTIME = match.ROOT / "tools/hybrid_rt.c"
+SKIP = match.ROOT / "tools/play/hybrid-skip.txt"
+RUNTIME = match.ROOT / "tools/play/hybrid_rt.c"
 FRAME = 0x6e0210  # NuFrameEnd: the runtime gets in front of it
 # what hybrid_rt.c uses of the original's
 RUNTIME_USES = {"_lb1_pad_record": 0xade69c, "_lb1_frame_time": 0xade688, "_lb1_forced_time": 0xade690,

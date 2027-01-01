@@ -75,7 +75,7 @@ SIZES = ROOT / "config/sizes.tsv"
 FUZZY = ROOT / "config/fuzzy.tsv"
 MANIFEST = ROOT / "config/retail-hashes.csv"
 
-METHOD = {}                   # addr -> how its name was paired (tools/macnames.py)
+METHOD = {}                   # addr -> how its name was paired (tools/mac/macnames.py)
 WEAK = ("order", "gapfill")
 # Static-library code inside GAME that ghidra left as FUN_:
 # 0x532826 NvAPI_Initialize of NVIDIA's nvapi.lib. Hand-written asm (pushad,

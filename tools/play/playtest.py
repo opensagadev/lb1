@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Run tools/hybrid.py's exe unattended, without a window, and say how it went.
+"""Run tools/play/hybrid.py's exe unattended, without a window, and say how it went.
 
-    tools/playtest.py [--secs N] [--replay REC] [--bisect]
+    tools/play/playtest.py [--secs N] [--replay REC] [--bisect]
                       [--skip ADDR[,ADDR...]] [--no-stubs]
 
 The game runs for --secs in gamescope's headless backend, fed the recording of
@@ -18,7 +18,7 @@ session, 120 at least. Verdict, from the session's log:
 
 Exits 0 only if alive. --bisect: if it is not, find the functions behind it by
 leaving parts of them to the original, and print the lines that keep them out in
-tools/hybrid-skip.txt. It looks at the linked STUBs, or, if it fails the same
+tools/play/hybrid-skip.txt. It looks at the linked STUBs, or, if it fails the same
 way without them, at the moved matched functions. Only the first run's failure
 counts, the same verdict in the same function. One culprit takes a run or two
 for every doubling, each further one as much again.
@@ -36,10 +36,10 @@ def run(build, secs, replay, skip=(), no_stubs=False):
     log, linked, moved = hybrid.link_exe(build, skip, no_stubs, replay=replay, limit=secs, quiet=True)
     env = os.environ | {"HEADLESS": "1", "GAME_EXE": "LB1.exe"}
     # a first run makes the prefix: not on the game's time, and never killed halfway
-    if subprocess.run([match.ROOT / "tools/play.sh", "prepare"], env=env).returncode:
-        sys.exit("playtest: tools/play.sh prepare failed")
+    if subprocess.run([match.ROOT / "tools/play/play.sh", "prepare"], env=env).returncode:
+        sys.exit("playtest: tools/play/play.sh prepare failed")
     with open(OUT, "wb") as out:
-        game = subprocess.Popen([match.ROOT / "tools/play.sh", "run"], env=env, stdout=out,
+        game = subprocess.Popen([match.ROOT / "tools/play/play.sh", "run"], env=env, stdout=out,
                                 stderr=subprocess.STDOUT, start_new_session=True)
         try:
             game.wait(secs + 120)  # the runtime ends itself; this is for wine not starting it
@@ -134,7 +134,7 @@ def bisect(build, secs, replay, skip, no_stubs, linked, moved, target):
 
 
 def main(argv):
-    ap = argparse.ArgumentParser(description="Play tools/hybrid.py's exe unattended (see the top of this file).")
+    ap = argparse.ArgumentParser(description="Play tools/play/hybrid.py's exe unattended (see the top of this file).")
     ap.add_argument("--secs", type=int, help="how long the game runs")
     ap.add_argument("--replay", help="a play/logs/*.rec to feed it first")
     ap.add_argument("--bisect", action="store_true", help="find the function behind a failure")

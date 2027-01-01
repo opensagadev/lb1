@@ -3,10 +3,10 @@
 # Needs your own copy of the game: its exe in res/orig/ and the installed game data
 # in GAME_DIR. Nothing from the game is in this repo.
 #
-#   tools/play.sh setup     build play/game (symlinks to GAME_DIR, a copy of
+#   tools/play/play.sh setup     build play/game (symlinks to GAME_DIR, a copy of
 #                           the exe) and the wine prefix
-#   tools/play.sh prepare   setup if that is not done yet, and DXVK; no game
-#   tools/play.sh run [...] prepare, then start the game (extra args go to it)
+#   tools/play/play.sh prepare   setup if that is not done yet, and DXVK; no game
+#   tools/play/play.sh run [...] prepare, then start the game (extra args go to it)
 #
 # Settings (environment):
 #   WINDOW=1280x720    window size (default), the game's own -Windowed mode:
@@ -23,15 +23,15 @@
 #   PLAY_PREFIX=...    wine prefix to use (default play/prefix)
 #   GAME_DIR=...       installed game directory (default ./game)
 #   GAME_EXE=LEGOBatman.exe
-#                      the exe in play/game to start (tools/hybrid.py: LB1.exe),
+#                      the exe in play/game to start (tools/play/hybrid.py: LB1.exe),
 #                      or the path of one to copy there (make play)
 #   HEADLESS=1         no window: run inside gamescope's headless backend
-#                      (tools/playtest.py)
+#                      (tools/play/playtest.py)
 #
 # The exe and anything you drop next to it (e.g. a test dinput8.dll) live
 # only in play/game; the installed game is never written.
 set -euo pipefail
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
+ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 WINE=${WINE:-wine}
 WINETRICKS=${WINETRICKS:-winetricks}
 

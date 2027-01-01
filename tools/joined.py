@@ -9,7 +9,7 @@ The list gets empty when the files are joined (#12). Only symbols change, no cod
 import struct
 from collections import defaultdict
 
-import hybrid
+from play import hybrid
 import match
 from vc8.coff import DIR32, EXTERNAL, REL32, STATIC, parse
 
