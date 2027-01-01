@@ -23,7 +23,8 @@ class NuFmvRefCountedObject {
 };
 
 // vtable 0x8686c4
-struct NuFmvBuffer : public NuFmvRefCountedObject {
+class NuFmvBuffer : public NuFmvRefCountedObject {
+  public:
     NuFmvBuffer();
     virtual bool Init(Unk595110Varip *buf, char *end, i32 unused);
     virtual void Unlock();

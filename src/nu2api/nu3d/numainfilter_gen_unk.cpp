@@ -1916,7 +1916,8 @@ struct PC_EFFECT_SURFACE {
     ~PC_EFFECT_SURFACE();
 };
 
-struct NuEdgeAAFilter : NuEdgeAAFilterGen {
+class NuEdgeAAFilter : public NuEdgeAAFilterGen {
+  public:
     virtual void initResources();
     virtual void initTextureResources(i32 width, i32 height);
     virtual void destroyTextureResources();
@@ -1925,12 +1926,14 @@ struct NuEdgeAAFilter : NuEdgeAAFilterGen {
     PC_EFFECT_SURFACE attachment; // 0x0c
 };
 
-struct NuMainFilter : NuPostFilterGen {
+class NuMainFilter : public NuPostFilterGen {
+  public:
     NuMainFilter();
     void FUN_006e8540(i32 width, i32 height);
 };
 
-struct NuMotionAccumFilter : NuMotionAccumFilterGen {
+class NuMotionAccumFilter : public NuMotionAccumFilterGen {
+  public:
     virtual void initResources();
     virtual void initTextureResources(i32 width, i32 height);
     virtual void render();
@@ -1938,20 +1941,23 @@ struct NuMotionAccumFilter : NuMotionAccumFilterGen {
 
 // The vtable pointer is stored after the members a constructor sets, so
 // those belong to the Gen class of the filter.
-struct NuMotionFilter : NuMotionFilterGen {
+class NuMotionFilter : public NuMotionFilterGen {
+  public:
     NuMotionFilter();
 };
 
 extern u32 NuPostEffectInitialisedFlags;
 
-struct NuProcessColourFilter : NuPostFilterGen {
+class NuProcessColourFilter : public NuPostFilterGen {
+  public:
     NuProcessColourFilter();
     void FUN_006e8cb0(i32 width, i32 height);
 };
 
 // The post filter set-up: each filter is bump-allocated from the permanent
 // buffer (16-byte aligned) and constructed in place.
-struct NuSSAOFilter : NuPostFilterGen {
+class NuSSAOFilter : public NuPostFilterGen {
+  public:
     NuSSAOFilter();
 };
 
@@ -3101,15 +3107,15 @@ template <class T> static void DestroyPostFilter(T *&filter) {
     }
 }
 
-struct NuMainFilter;
-struct NuMotionFilter;
-struct NuMotionAccumFilter;
-struct NuSpeedBlurFilter;
-struct NuProcessColourFilter;
-struct NuSSAOFilter;
-struct NuEdgeAAFilter;
-struct NuDeferredFilter;
-struct NuCopyFilter;
+class NuMainFilter;
+class NuMotionFilter;
+class NuMotionAccumFilter;
+class NuSpeedBlurFilter;
+class NuProcessColourFilter;
+class NuSSAOFilter;
+class NuEdgeAAFilter;
+class NuDeferredFilter;
+class NuCopyFilter;
 #include "../numath/nuplane.h"
 #include "nuspecial.h"
 #include "pc/pc_types.h"

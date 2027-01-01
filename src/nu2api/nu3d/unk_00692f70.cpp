@@ -30,7 +30,8 @@ struct PC_SHADER_LAYER_WORD {
     u32 selectors;
 };
 
-struct ShaderManagerHLSL {
+class ShaderManagerHLSL {
+  public:
     ShaderManagerHLSL(VirtualStackAllocator &a) throw();
     void BuildPrecompiledShader(PC_SHADER_LAYER_WORD layers, const char *vertex_text, i32 vertex_length, const char *pixel_text,
                                 i32 pixel_length);
@@ -111,7 +112,8 @@ void operator delete(void *, VirtualStackAllocator &, i32) {
 
 #include "pc/pcdevice_pc_unk.h"
 
-struct NuShaderObject {
+class NuShaderObject {
+  public:
     i32 marker;    // 0x0, < 0 = unused
     i32 ref_count; // 0x4
     u32 key;       // 0x8

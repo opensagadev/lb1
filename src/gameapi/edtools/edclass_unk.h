@@ -7,11 +7,12 @@
 #include <stddef.h>
 
 struct EdClass;
-struct EdRef;
+class EdRef;
 class EdStream;
 struct VuVec;
 
-struct EdClassInterface {
+class EdClassInterface {
+  public:
     EdClassInterface() : object_class(NULL) {
     }
 

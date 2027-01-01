@@ -2363,7 +2363,7 @@ struct Unk714ef0Light {
     numtx_s mtx;
 };
 
-struct NuPostFilterGen;
+class NuPostFilterGen;
 
 extern i32 g_unk029dbc24;
 

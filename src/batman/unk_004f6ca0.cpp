@@ -2211,7 +2211,7 @@ void *GameBufferAlloc(variptr_u *buf, variptr_u *buf_end, i32 size);
 void FUN_004a77c0(u32 *p);
 void LevelObjects_InitForGame(LEVELOBJECT *tab, VARIPTR *buf, VARIPTR *buf_end, i32 max, i32 name_table_size);
 void LevelSplines_InitForGame(LEVELSPLINE *splines);
-void SfxThingManager_Create(void);
+void GameThingManager_Create(void);
 void RegisterLswGizmoTypes(variptr_u *buffer, variptr_u *buffer_end);
 void GameAnimSys_AllocateLevelProgressData(variptr_u *buf, variptr_u *buf_end, i32 capacity, i32 level_count);
 void FUN_00481af0(void);
@@ -2390,8 +2390,8 @@ extern SGO_Action_s *g_unk00941cb0;
 extern EXTRAACTIONDATA_s g_unk00941cb8[38];
 struct GIZAIMESSAGESYS_s;
 extern GIZAIMESSAGESYS_s *gizaimessagesys;
-class SfxThingManager;
-extern SfxThingManager *g_sfxThingManager;
+class GameThingManager;
+extern GameThingManager *g_gameThingManager;
 extern vufnt_s *SmartTextFont;
 extern vufnt_s *QFont2D;
 
@@ -2441,7 +2441,7 @@ static void Unk_004f7d80(i32 show_legal) {
     LevelSplines_InitForGame(g_unk009371d8);
     LoadPermLoadSaveIconScene();
     theMemoryManager->Initialise(*THINGS_BUF, *THINGS_END, 0x200);
-    SfxThingManager_Create();
+    GameThingManager_Create();
     RegisterLswGizmoTypes(THINGS_BUF, THINGS_END);
     GameAnimSys_AllocateLevelProgressData(THINGS_BUF, THINGS_END, 0x280, 0xc);
     ((void (*)(variptr_u *, variptr_u *))FUN_00481af0)(THINGS_BUF, THINGS_END);
@@ -2485,7 +2485,7 @@ static void Unk_004f7d80(i32 show_legal) {
     Unk_004f7920();
     Game_Configure("stuff\\game.txt", THINGS_BUF, permbuffer_end, 1);
     ((void (*)(variptr_u *, variptr_u))CopyTables_005f9550)(THINGS_BUF, permbuffer_end);
-    ((void(__fastcall *)(void *))Unk_00674c00)(g_sfxThingManager);
+    ((void(__fastcall *)(void *))Unk_00674c00)(g_gameThingManager);
     Unk_004db8e0();
 
     PC_CONTROL_CONFIG config;

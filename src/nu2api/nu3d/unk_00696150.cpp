@@ -537,7 +537,7 @@ void NuShaderObjectInit(NUSHADEROBJECT *shader, const u32 *key, i32 index, const
     shader->version = version;
 }
 
-struct NuShaderObject;
+class NuShaderObject;
 void NuShaderObjectBaseUnInit(NuShaderObject *);
 
 void FUN_00696100(void *shader) {
@@ -612,7 +612,8 @@ void PC_SHADER_PARAMETER_LOCAL::SetMatrixValue(i32 first_element, const f32 *val
     SetMatrixValues(first_element, 1, values);
 }
 
-struct NuShaderObject {                           // size 0x4d8
+class NuShaderObject { // size 0x4d8
+  public:
     i32 marker;                                   // 0x000
     i32 ref_count;                                // 0x004
     u32 key;                                      // 0x008

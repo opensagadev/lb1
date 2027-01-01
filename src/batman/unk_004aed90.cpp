@@ -314,8 +314,8 @@ extern i32 g_unk00aaf944;
 extern i32 g_unk00aaf888;
 extern i32 screendump;
 extern i32 Grass_Available;
-class SfxThingManager;
-extern SfxThingManager *g_sfxThingManager;
+class GameThingManager;
+extern GameThingManager *g_gameThingManager;
 extern SHADOWMTL_s *CharShadowMtl;
 struct LEVELDATA_s;
 extern LEVELDATA_s *TITLES_LDATA;
@@ -464,7 +464,7 @@ static __declspec(noinline) void NuMainUpdateFrame(WORLDINFO_s *world, i32 *fram
     packet.paused = Paused;
     packet.pads = pads;
     packet.controller_count = 2;
-    ((GameThings004afd60 *)g_sfxThingManager)->ProcessThings(&packet);
+    ((GameThings004afd60 *)g_gameThingManager)->ProcessThings(&packet);
     if (g_unk00a27b4c == 0) {
         if (Paused != 0 && GameMenu[g_unk0099d384].menu == 4) {
             Unk_00535a60((*(Options004aee90 *)&TempOptions.a).dolby_surround, 0);
@@ -755,7 +755,7 @@ static __declspec(noinline) void NuMainRenderWorld(WORLDINFO_s *world) {
         NuWindDraw();
         NuFadeObjDraw();
     }
-    ((GameThings004afd60 *)g_sfxThingManager)->RenderThings(0);
+    ((GameThings004afd60 *)g_gameThingManager)->RenderThings(0);
     FUN_0061b7c0(world);
     FUN_0071de40((i32)CharShadowMtl);
     FUN_00722880(paused);

@@ -4180,8 +4180,8 @@ extern f32 g_unk00a96d18;
 extern f32 g_unk00a96d1c;
 extern f32 g_unk00a96d20;
 extern f32 g_unk0095e83c;
-class SfxThingManager;
-extern SfxThingManager *g_sfxThingManager;
+class GameThingManager;
+extern GameThingManager *g_gameThingManager;
 int Ret6_004f6840();
 extern i32 (*g_unk009431a0)(void);
 
@@ -4703,7 +4703,7 @@ void FUN_004ac000(void) {
         FadeSys.Update();
         FadeSys.Draw();
         NuRndrBeginScene(1);
-        ((Unk00ad1a50 *)g_sfxThingManager)->v28(0);
+        ((Unk00ad1a50 *)g_gameThingManager)->v28(0);
         NuRndrEndScene();
         if (g_unk0093ea20 != 0 && g_unk009c9298 < 0.1f && (FadeSys.current == -1 || FadeSys.current == 3)) {
             FADETYPE type;

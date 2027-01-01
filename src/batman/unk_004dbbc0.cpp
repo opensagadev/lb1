@@ -1410,8 +1410,8 @@ struct Unk4e2520Disp {
     virtual void v9();
     virtual void v10(i32 a);
 };
-class SfxThingManager;
-extern SfxThingManager *g_sfxThingManager;
+class GameThingManager;
+extern GameThingManager *g_gameThingManager;
 struct LEVELDATA_s;
 extern LEVELDATA_s *TITLES_LDATA;
 extern i32 g_unk029dbd40;
@@ -1768,7 +1768,7 @@ void FUN_004e2520(void) {
     DrawPauseFade();
     DrawPanel();
     FadeSys.Update();
-    ((Unk4e2520Disp *)g_sfxThingManager)->v10(0);
+    ((Unk4e2520Disp *)g_gameThingManager)->v10(0);
     NuRndrEndScene();
     FadeSys.Draw();
     if (WORLD != 0 && WORLD->current_level == TITLES_LDATA) {

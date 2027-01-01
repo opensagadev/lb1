@@ -177,7 +177,7 @@ void FUN_007208b0(NUDISPLAY_LIST_VIEW *sc);
 i64 NuFileOpenSize(i32 file);
 i32 NuFileRead(i32 file, void *dest, i32 size);
 
-struct NuPostFilterGen;
+class NuPostFilterGen;
 
 void NuVec4MtxTransform(nuvec4_s *out, const nuvec_s *v, const numtx_s *m);
 

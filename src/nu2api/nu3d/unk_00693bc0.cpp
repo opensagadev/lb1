@@ -248,7 +248,7 @@ void NuShaderObjectInit(char *shader) {
     }
 }
 
-struct NuShaderObject;
+class NuShaderObject;
 void NuShaderObjectDestroy(NuShaderObject *shader);
 
 void FUN_00694260(void *shader) {
