@@ -753,7 +753,7 @@ def shown(names):
         if path not in pieces:
             pieces[path] = written_in(path, texts)
         for key in ((n, end) for end in "{;" for n in dict.fromkeys((name, name.split("::")[-1]))):
-            found = [(piece, whole) for piece in pieces[path] for whole in defined[piece].get(key, [])]
+            found = [(piece, whole) for piece in pieces[path] for whole in defined.get(piece, {}).get(key, [])]
             if found:
                 break
         if len(found) in (1, len(addrs)):
