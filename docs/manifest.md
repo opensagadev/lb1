@@ -16,7 +16,7 @@ make refresh   # rebuild it and the other generated files (needs the exe; mainta
 |---|---|
 | changes | finds out whether only docs changed |
 | format | `make fmt-check` |
-| match | `make check`, that no hash main has was altered, that `matching.json` is up to date (`tools/decomp.py results --check`), `tools/decomp.py selfcheck`: the shared tools still find mistakes, and that `src/` links (`make exe`, without the original's art and resources) |
+| match | `make check`, that no hash main has was altered, that `matching.json` is what `tools/decomp.py results` writes, `tools/decomp.py selfcheck`: the shared tools still find mistakes, and that `src/` links (`make exe`, without the original's art and resources). In a PR the last two run only if it changes more than `src/`, `config/` and docs |
 | completeness | `tools/progress.py --complete`: `matching.json` calls nothing `different`; and builds the site |
 | check | the required status: passes only if every job above did |
 

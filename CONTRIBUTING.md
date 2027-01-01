@@ -128,6 +128,7 @@ that differ. Usual causes: operation order, a field's type (`int` against
   comment on the PR says what and how to fix it (below).
 - Renamed, moved or added something? `make symbols`, then `tools/decomp.py results`:
   it brings `matching.json` up to date and needs no exe. CI fails without it.
+  Leave what it does to `README.md` and `docs/badges/` out of the PR (`git checkout README.md docs/badges`): the refresh does those.
 - The other generated files (`tools/symbols/*.tsv`, `*.csv`, `docs/linkmap.md`) aren't
   updated in a source PR: the maintainer regenerates them on main with
   `make refresh`. What is derived from what: `docs/pipeline.md`.
