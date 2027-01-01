@@ -1761,7 +1761,8 @@ struct NuProxyAttachment {
     bool resolved;                     // 0x09
 };
 
-struct NuMotionFilterGen : NuPostFilterGen {
+class NuMotionFilterGen : public NuPostFilterGen {
+  public:
     NuMotionFilterGen();
     // The destructor is implicit: a written one stores the class's own vtable
     // pointer, which the original does not.

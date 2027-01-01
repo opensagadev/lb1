@@ -256,7 +256,8 @@ struct RTL_FOG_VIEW {
     nuvec_s position; // 0x20
 };
 
-struct EdRefFog : EdRef {
+class EdRefFog : public EdRef {
+  public:
     EdRefFog(char *type_name, char *member_name, i32 offset, i32 member_size, i32 member_attributes, EdControl *control);
     virtual void GetMemberData(void *object, i32 type, void *data, i32 size);
     virtual void SetMemberData(void *object, i32 type, void *data, i32 size, i16 *changed);
@@ -285,7 +286,8 @@ struct RTL_LIGHT_VIEW {
     i8 modifier;
 };
 
-struct EdRefRTL : EdRef {
+class EdRefRTL : public EdRef {
+  public:
     EdRefRTL(char *type_name, char *member_name, i32 offset, i32 member_size, i32 member_attributes, EdControl *control);
     virtual void GetMemberData(void *object, i32 type, void *data, i32 size);
     virtual void SetMemberData(void *object, i32 type, void *data, i32 size, i16 *changed);

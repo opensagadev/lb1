@@ -43,7 +43,8 @@ struct NuPostFilterGen {
     bool enabled; // 0x04
 };
 
-struct NuPostFilter : NuPostFilterGen {
+class NuPostFilter : public NuPostFilterGen {
+  public:
     NuPostFilter();
 
     virtual ~NuPostFilter() {
@@ -76,7 +77,8 @@ struct NuBloomParameters { // only the fields used
     f32 direction_bias;       // 0x48
 };
 
-struct NuMainFilterGen : NuPostFilterGen {
+class NuMainFilterGen : public NuPostFilterGen {
+  public:
     NuMainFilterGen();
 
     virtual ~NuMainFilterGen() {
@@ -143,7 +145,8 @@ struct NuMainFilterGen : NuPostFilterGen {
     i32 unk130;                        // 0x130
 };
 
-struct NuMotionAccumFilterGen : NuPostFilterGen {
+class NuMotionAccumFilterGen : public NuPostFilterGen {
+  public:
     NuMotionAccumFilterGen();
 
     virtual ~NuMotionAccumFilterGen() {
@@ -204,7 +207,8 @@ struct NuSpeedBlurFilter : NuSpeedBlurFilterGen {
     void FUN_006e8c70(i32 width, i32 height);
 };
 
-struct NuProcessColourFilterGen : NuPostFilterGen {
+class NuProcessColourFilterGen : public NuPostFilterGen {
+  public:
     NuProcessColourFilterGen();
     virtual void initResources();
     virtual void destroyResources();
@@ -218,7 +222,8 @@ struct NuProcessColourFilterGen : NuPostFilterGen {
     bool b14;               // 0x14
 };
 
-struct NuEdgeAAFilterGen : NuPostFilterGen {
+class NuEdgeAAFilterGen : public NuPostFilterGen {
+  public:
     NuEdgeAAFilterGen();
 
     virtual ~NuEdgeAAFilterGen() {
@@ -233,7 +238,8 @@ struct NuEdgeAAFilterGen : NuPostFilterGen {
     i32 program; // 0x08
 };
 
-struct NuSSAOFilterGen : NuPostFilterGen {
+class NuSSAOFilterGen : public NuPostFilterGen {
+  public:
     NuSSAOFilterGen();
     virtual void initResources();
     virtual void destroyResources();
@@ -244,7 +250,8 @@ struct NuSSAOFilterGen : NuPostFilterGen {
     i32 program; // 0x08
 };
 
-struct NuDeferredFilterGen : NuPostFilterGen {
+class NuDeferredFilterGen : public NuPostFilterGen {
+  public:
     NuDeferredFilterGen();
 
     virtual ~NuDeferredFilterGen() {
