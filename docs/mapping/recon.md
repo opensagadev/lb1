@@ -180,7 +180,7 @@ HLSL source is embedded and compiled at run time through `D3DXCompileShader`
 
 ## scope numbers
 
-Game code is two runs of `.text` (`GAME` in `tools/progress.py`):
+Game code is two runs of `.text` (`CODE` in `tools/settings.py`):
 
 - `0x401000` to `0x73c8cb`, up to the first CRT function;
 - `0x795810` to `0x7a4d18`, behind the CRT, the strsafe helpers and a table of

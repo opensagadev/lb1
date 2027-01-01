@@ -1,5 +1,5 @@
 // batman/job_occlusion.cpp. The original compiled this file without
-// optimisation and without /Gy (UNOPTIMISED in tools/match.py): its plain
+// optimisation and without /Gy (EXCEPTIONS in tools/settings.py): its plain
 // functions share one section and the inline ones follow it.
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nustream/nustreamprocess_unk.h"

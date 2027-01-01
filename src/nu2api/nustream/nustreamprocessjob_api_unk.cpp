@@ -1,5 +1,5 @@
 // nustream/, file unknown: what the game calls to run a job.
-// Compiled without optimisation (UNOPTIMISED in tools/match.py).
+// Compiled without optimisation (EXCEPTIONS in tools/settings.py).
 #include "../numath/nuinline_unk.h"
 #include "nustreamprocess_unk.h"
 #include <string.h>

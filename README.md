@@ -1,14 +1,14 @@
 # LB1
 
 <!-- progress -->
-<img src="docs/badges/fuzzy.svg" alt="fuzzy match: 99.036%" width="194" height="28"> <img src="docs/badges/exact.svg" alt="exact match: 99.036%" width="194" height="28"> <img src="docs/badges/executable.svg" alt="whole exe match: 2.199%" width="218" height="28"> <img src="docs/badges/functions.svg" alt="functions matched: 16,428 / 16,430" width="294" height="28"> [![build](https://img.shields.io/github/actions/workflow/status/opensagadev/lb1/check.yml?branch=main&style=for-the-badge&label=build)](https://github.com/opensagadev/lb1/actions/workflows/check.yml)
+<img src="docs/badges/fuzzy.svg" alt="fuzzy match: 99.036%" width="194" height="28"> <img src="docs/badges/exact.svg" alt="exact match: 99.036%" width="194" height="28"> <img src="docs/badges/executable.svg" alt="whole exe match: 2.192%" width="218" height="28"> <img src="docs/badges/functions.svg" alt="functions matched: 16,428 / 16,430" width="294" height="28"> [![build](https://img.shields.io/github/actions/workflow/status/opensagadev/lb1/build.yml?branch=main&style=for-the-badge&label=build)](https://github.com/opensagadev/lb1/actions/workflows/build.yml)
 
 <details>
 <summary>What the numbers mean</summary>
 
 - **Fuzzy match**: the share of the original's code and data, by size, that lines up with ours. A function or variable that differs counts for the part that is the same, one that is not written for nothing.
 - **Exact match**: 4,660,162 of 4,705,543 bytes of code and data are in functions and variables that are the original's byte for byte, addresses included. One differing byte and the whole function or variable does not count. Code alone: 99.93%, data alone: 96.49%.
-- **Whole exe match**: 166,175 of 7,557,088 bytes of the linked program are the same as the original's at the same place in the file. Only the four fields that say when it was linked are left out: the two time stamps, the checksum and the identity of the PDB file. It stays low until the end: what is missing or has another size moves everything behind it to another place.
+- **Whole exe match**: 165,648 of 7,557,088 bytes of the linked program are the same as the original's at the same place in the file. Only the four fields that say when it was linked are left out: the two time stamps, the checksum and the identity of the PDB file. It stays low until the end: what is missing or has another size moves everything behind it to another place.
 - **Functions**: 16,428 of 16,430 are exact, 2 are not written. 1,459 of them are from the libraries that the original is linked with, such as the C runtime; 1,457 of those are exact.
 - Not counted are the bytes that only align the next function or variable, and the tables that the linker makes.
 

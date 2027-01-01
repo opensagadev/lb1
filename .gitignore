@@ -5,7 +5,7 @@ demo
 /ghidra/
 .venv/
 /build/
-# Ogg and Vorbis, which tools/match.py fetches
+# Ogg and Vorbis, which make vc8 fetches
 /src/lib/
 __pycache__/
 /play/

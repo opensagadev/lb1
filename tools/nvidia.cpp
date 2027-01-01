@@ -1,6 +1,6 @@
 // The NVIDIA functions the game calls that no public library has. In the
 // original they are hand-written stubs from NVIDIA's own libraries, so they are
-// not in src/; tools/exe.py links this file in their place. It is C++ only
+// not in src/; tools/joined.py links this file in their place. It is C++ only
 // because src/batman/pc/d3dCore.cpp declares them so: the names and parameters
 // here have to be the ones there.
 #include <windows.h>

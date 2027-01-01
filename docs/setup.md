@@ -11,9 +11,9 @@ and `play/`).
 | tool | version used here | why |
 |---|---|---|
 | git, GNU make, coreutils | any | repo, `make` targets, downloads, `sha1sum`/`sha256sum` |
-| Python 3 + the packages in `tools/requirements.txt` | 3.14 (≥3.10) | `tools/*.py` and the git hooks |
+| Python 3 + the packages in `tools/decomp-tools/requirements.txt` | 3.14 (≥3.10) | `tools/*.py` and the git hooks |
 | wibo | **1.3.0** (static release binary) | runs the Windows `cl.exe` on Linux without wine |
-| clang-format | **18.1.8** (from `tools/requirements.txt`) | `make fmt` and the hook; other versions format differently. The style is [decomp-tools'](../tools/decomp-tools/source/clang-format), the same in every game |
+| clang-format | **18.1.8** (from `tools/decomp-tools/requirements.txt`) | `make fmt` and the hook; other versions format differently. The style is [decomp-tools'](../tools/decomp-tools/source/clang-format), the same in every game |
 | LLVM: clangd, llvm-objdump, llvm-ar | 17+ (21 here) | LSP, reading COFF `.obj`/`.lib` |
 | Ghidra + JDK | **12.2** + 25 | disassembly / decompilation; project in `ghidra/` |
 | Ghidra extensions | ReVa 7.3.2, delinker 0.9.3, MachineLearning (bundled) | MCP for AI clients, `.obj` export, function finder |
@@ -28,8 +28,9 @@ file against a pinned hash. See `docs/toolchain.md`.
 
 The tools that work the same in every TT Games decompilation are in
 [decomp-tools](https://github.com/opensagadev/decomp-tools), the submodule
-`tools/decomp-tools`: `tools/decomp.py` lists and runs them, and is where this
-game describes itself to them. Change a shared tool there, not here.
+`tools/decomp-tools`: `tools/decomp-tools/decomp.py` lists and runs them, and
+`tools/settings.py` describes this game to them. `Makefile` is a link into it too; the targets only this game has are in
+`tools/extra.mk`. Change a shared tool there, not here.
 
 ## the game
 
@@ -60,7 +61,7 @@ make ghidra                   # open the GUI (see "one-time ghidra GUI setup")
 
 The devshell also exports `ANALYZE_HEADLESS`/`GHIDRA_RUN` (nix wraps ghidra
 in exec shims), `GHIDRA_INSTALL_DIR`/`JAVAC` (what `make ghidra` builds its
-plugin with) and `LB1_TOOLCHAIN`, `VC8`, `WINSDK6`, `DXSDK`. Wine lives in a separate shell
+plugin with) and `TOOLCHAIN`, `VC8`, `WINSDK6`, `DXSDK`. Wine lives in a separate shell
 (`nix develop .#play`, with gamescope) that `tools/play/play.sh` enters by itself, so nobody else downloads it.
 
 ## path B: manual
@@ -69,7 +70,7 @@ plugin with) and `LB1_TOOLCHAIN`, `VC8`, `WINSDK6`, `DXSDK`. Wine lives in a sep
    llvm-objdump, llvm-ar), lld (`lld-link`, for `make ghidra-import`),
    binutils.
 2. **`make setup`**: the git hooks, the compiler and the SDKs, wibo, and the
-   Python packages of `tools/requirements.txt` in `.venv/`.
+   Python packages of `tools/decomp-tools/requirements.txt` in `.venv/`.
 3. **`. .venv/bin/activate`**, in every new shell. Keep it active when you
    commit: the hooks run Python, and without these modules they try
    `nix develop` instead.
@@ -107,7 +108,7 @@ It needs `make vc8` first, and:
 
 clang is stricter than 2005 MSVC, so an occasional red squiggle in code that
 `make match` accepts is expected. If you moved the toolchain with
-`LB1_TOOLCHAIN`, edit the three `-imsvc` lines locally.
+`TOOLCHAIN`, edit the three `-imsvc` lines locally.
 
 ## playing the game: `make play`
 
@@ -237,7 +238,7 @@ Optional: the decompilations of The Complete Saga for PC and for Android, both
 GPL-3.0. Matching and CI don't need them. `make reference` fetches them into
 `build/reference/`, or point `SAGA_PC` and `SAGA` at clones you already have.
 
-With them `tools/decomp.py saga NAME|0xADDR` prints their body for a function,
+With them `tools/decomp-tools/decomp.py saga NAME|0xADDR` prints their body for a function,
 and `make new` pastes it for you. Copy, never symlink: our version has to
 diverge for VC8 and the 2008 layouts.
 

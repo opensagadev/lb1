@@ -18,28 +18,29 @@ make match                 # builds every object; without it call targets go unc
 ```
 
 In a git worktree the exe, the toolchain and the submodules are missing.
-Fetch the tools first; `tools/func.py` then finds the main checkout's exe and
+Fetch the tools first; `tools/decomp-tools/decomp.py func` then finds the main checkout's exe and
 toolchain by itself. For the other tools:
 
 ```
 git submodule update --init tools/decomp-tools
 main=/path/to/the/main/checkout
-export EXE=$main/res/orig/LEGOBatman.exe LB1_TOOLCHAIN=$main/build/tools SAGA_PC=$main/build/reference/saga-pc
+export EXE=$main/res/orig/LEGOBatman.exe TOOLCHAIN=$main/build/tools SAGA_PC=$main/build/reference/saga-pc
+export VC8=$TOOLCHAIN/msvc8 WINSDK6=$TOOLCHAIN/msvc8/PlatformSDK DXSDK=$TOOLCHAIN/dxsdk
 nix develop
 ```
 
 ## the loop
 
-`tools/func.py` puts each step in one call. It works from any directory, and
+`tools/decomp-tools/decomp.py func` puts each step in one call. It works from any directory, and
 starts `nix develop` itself if it has to.
 
 | Step | Command |
 |---|---|
-| everything to know before writing: name, calls, globals and how `src/` declares them, the file and its types, the note, the twin's body, where the twin differs, disassembly; `--body` adds the body `src/` has now | `tools/func.py row 0x...` (several addresses at once for small ones) |
-| types, functions, globals and macros by name, whole | `tools/func.py def src/FILE NAME NAME...` |
-| score, structure, the differing spots grouped by source line, in under 40 lines (`--all`: every one) | `tools/func.py why 0x...` |
-| the original's instructions from one offset to another | `tools/func.py asm 0x... [FROM [TO]]` |
-| before you commit: bytes, call targets, format | `tools/func.py end src/FILE...` |
+| everything to know before writing: name, calls, globals and how `src/` declares them, the file and its types, the note, the twin's body, where the twin differs, disassembly; `--body` adds the body `src/` has now | `tools/decomp-tools/decomp.py func row 0x...` (several addresses at once for small ones) |
+| types, functions, globals and macros by name, whole | `tools/decomp-tools/decomp.py func def src/FILE NAME NAME...` |
+| score, structure, the differing spots grouped by source line, in under 40 lines (`--all`: every one) | `tools/decomp-tools/decomp.py func why 0x...` |
+| the original's instructions from one offset to another | `tools/decomp-tools/decomp.py func asm 0x... [FROM [TO]]` |
+| before you commit: bytes, call targets, format | `tools/decomp-tools/decomp.py func end src/FILE...` |
 
 1. `row`. If its last line names more pages, fetch them all in one response.
    Then one response with every other lookup you need.
@@ -64,7 +65,7 @@ Later differences follow from earlier ones, so go in this order:
 4. stack frame and saved registers
 5. register choice and instruction order
 
-Wrong targets come before all of it: `tools/decomp.py targets 0x...` finds the
+Wrong targets come before all of it: `tools/decomp-tools/decomp.py targets 0x...` finds the
 `0.1` that should be `0.1f`, the swapped callee, the swapped global. The score
 does not see them.
 
@@ -72,19 +73,19 @@ does not see them.
 
 For a function where only registers, slots or order are left:
 
-- `tools/func.py puzzle 0x...`: our body, its spots, wrong targets, and matched
+- `tools/decomp-tools/decomp.py func puzzle 0x...`: our body, its spots, wrong targets, and matched
   functions that have the original's instructions at each spot, with the
-  source that made them (`tools/decomp.py like`). Copy that spelling. From an exact
+  source that made them (`tools/decomp-tools/decomp.py like`). Copy that spelling. From an exact
   sibling, copy all its forms at once: forms noted as "no gain" alone closed
   0x70cb80 from 57.8 together.
-- `tools/decomp.py spell 0x... <<'E'`: scores many spellings in one call, and every
+- `tools/decomp-tools/decomp.py spell 0x... <<'E'`: scores many spellings in one call, and every
   combination of them, mostly in one compile. Put ten ideas in one call, not
   one idea in ten. `--show N` prints row N's differing instructions. Five
   calls without a gain: stop.
 - `tools/mac/mac.py 0x...`: the Mac twin's names, source file and disassembly.
   Reading it closed DoInput (80.1), RenderPointer (49.3) and DebrisDraw; where
   the two differ, the PC exe decides. The find is from discussion #526.
-- `tools/decomp.py permute 0x...`: run it unattended. It can change behaviour or
+- `tools/decomp-tools/decomp.py permute 0x...`: run it unattended. It can change behaviour or
   store order: check every gain against the disassembly.
 
 Then the page in `tools/decomp-tools/notes/` for the kind of diff
@@ -112,7 +113,7 @@ is in another file:
 Nothing is left to match. The work is the cleanup in
 [#35](https://github.com/opensagadev/lb1/issues/35), [#55](https://github.com/opensagadev/lb1/issues/55),
 [#12](https://github.com/opensagadev/lb1/issues/12) and [#468](https://github.com/opensagadev/lb1/issues/468);
-`tools/decomp.py protos` lists the functions with more than one prototype.
+`tools/decomp-tools/decomp.py protos` lists the functions with more than one prototype.
 
 ## several agents at once
 
@@ -124,7 +125,7 @@ What worked in the matching rounds:
 - Their own worktree, away from the one you commit from.
 - Context grows with every task, so a fresh agent is cheaper than a long one.
 - Give each agent this page and its files.
-- Check each batch yourself (`tools/func.py end`), commit it when it is done, and
+- Check each batch yourself (`tools/decomp-tools/decomp.py func end`), commit it when it is done, and
   put all batches of a round in one PR. Leave out what is in someone else's open
   PR.
 - Read the diff before committing: revert what was added only to steer the

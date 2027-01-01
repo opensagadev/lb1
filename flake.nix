@@ -46,7 +46,7 @@
             installPhase = "install -Dm755 $src $out/bin/wibo";
           };
 
-          # the version of tools/requirements.txt, which nixpkgs no longer has: others format differently
+          # the version of tools/decomp-tools/requirements.txt, which nixpkgs no longer has: others format differently
           clang-format = pkgs.stdenv.mkDerivation {
             pname = "clang-format";
             version = "18.1.8";
@@ -93,7 +93,7 @@
             buildPhase = ''
               mkdir -p game/tools
               cp ${./tools/settings.py} game/tools/settings.py
-              python3 ${decomp-tools}/vc8/setup.py $out --game game msvc8-rtm
+              python3 ${decomp-tools}/vc8/setup.py $out --game game
               mv game/src/lib $out/lib
             '';
             dontInstall = true;
@@ -123,7 +123,7 @@
           inherit (toolsFor pkgs) python wibo toolchain;
 
           # The icon and the other resources of the exe are not in this repository, so
-          # tools/exe.py takes them out of your own copy (no code is taken).
+          # make link takes them out of your own copy (no code is taken).
           original = pkgs.requireFile {
             name = "LEGOBatman.exe";
             sha256 = "sha256-mBOD2MhCqRnf7PYcr4CKJ3RcOvOfT6YZfj2oj15shC8=";
@@ -154,7 +154,7 @@
             nativeBuildInputs = [
               python
               wibo
-              pkgs.gitMinimal # tools/match.py asks it which files there are
+              pkgs.gitMinimal # the tools ask it which files there are
               pkgs.p7zip
               pkgs.llvmPackages.bintools-unwrapped
             ];
@@ -166,7 +166,7 @@
               mv build/tools/lib src/lib
               python3 tools/decomp-tools/vc8/casefold.py build/tools src
               ln -s ${original} res/orig/LEGOBatman.exe
-              python3 tools/exe.py
+              python3 tools/decomp-tools/decomp.py link
             '';
             installPhase = "install -Dm755 build/LEGOBatman.exe $out/bin/LEGOBatman.exe";
             dontFixup = true;
@@ -238,7 +238,7 @@
           };
 
           # what make check, make fmt-check, make link and the toolchain scripts need, and
-          # nothing else: CI uses this one (.github/workflows/check.yml)
+          # nothing else
           ci = pkgs.mkShell {
             name = "lb1-ci";
 
@@ -250,18 +250,18 @@
             ++ (with pkgs; [
               gnumake
               git # make vc8
-              p7zip # tools/decomp.py shaders (make link)
+              p7zip # tools/decomp-tools/decomp.py shaders (make link)
               llvmPackages.bintools-unwrapped # llvm-objdump/llvm-ar/llvm-undname on COFF .obj and .lib
               llvmPackages.clang-unwrapped # clangd, unwrapped: no host headers leak into the LSP
             ]);
 
             # where the compiler is (repo-local, gitignored);
-            # export LB1_TOOLCHAIN before nix develop to keep it elsewhere
+            # export TOOLCHAIN before nix develop to keep it elsewhere
             shellHook = ''
-              export LB1_TOOLCHAIN="''${LB1_TOOLCHAIN:-$(git rev-parse --show-toplevel 2>/dev/null || pwd)/build/tools}"
-              export VC8="$LB1_TOOLCHAIN/msvc8"
-              export WINSDK6="$LB1_TOOLCHAIN/msvc8/PlatformSDK"
-              export DXSDK="$LB1_TOOLCHAIN/dxsdk"
+              export TOOLCHAIN="''${TOOLCHAIN:-$(git rev-parse --show-toplevel 2>/dev/null || pwd)/build/tools}"
+              export VC8="$TOOLCHAIN/msvc8"
+              export WINSDK6="$TOOLCHAIN/msvc8/PlatformSDK"
+              export DXSDK="$TOOLCHAIN/dxsdk"
             '';
           };
 
@@ -274,24 +274,23 @@
             ]
             ++ (with pkgs; [
               file
-              gdb # tools/decomp.py c2trace
+              gdb # tools/decomp-tools/decomp.py c2trace
               binutils # objdump/strings on PE
               objdiff
               openssl # tools/alfred.py signs in with it
             ]);
 
             # a checkout without a toolchain gets nix build's, as a writable
-            # copy with make vc8's case links: clangd needs both. CI's shell
-            # doesn't: it keeps the toolchain it cached (make vc8)
+            # copy with make vc8's case links: clangd needs both
             shellHook = ''
               root=$(git rev-parse --show-toplevel 2>/dev/null || pwd)
-              if [ -f "$root/tools/match.py" ] && [ ! -e "$LB1_TOOLCHAIN" ]; then
-                echo "lb1: copying the compiler and the SDKs to $LB1_TOOLCHAIN" >&2
-                new="$LB1_TOOLCHAIN.$$"
+              if [ -f "$root/tools/settings.py" ] && [ ! -e "$TOOLCHAIN" ]; then
+                echo "lb1: copying the compiler and the SDKs to $TOOLCHAIN" >&2
+                new="$TOOLCHAIN.$$"
                 mkdir -p "$(dirname "$new")" &&
                   cp -r --no-preserve=mode ${toolchain} "$new" &&
                   python3 ${decomp-tools}/vc8/casefold.py "$new" "$root/src" >&2 &&
-                  mv -T "$new" "$LB1_TOOLCHAIN" ||
+                  mv -T "$new" "$TOOLCHAIN" ||
                   rm -rf "$new"
               fi
             '';

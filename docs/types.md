@@ -1,7 +1,7 @@
 # shared types and prototypes
 
 One definition per type and one prototype per function is the goal (#55).
-`src/` is not there yet. `tools/decomp.py protos` lists names declared with more than
+`src/` is not there yet. `tools/decomp-tools/decomp.py protos` lists names declared with more than
 one prototype (`--engine`: only the engine).
 
 ## replacing a partial view
@@ -9,7 +9,7 @@ one prototype (`--engine`: only the engine).
 A type with several different bodies is a set of partial views, not a copy.
 
 - [confirmed] Replace the view with an `#include` of the full header, then run
-  `tools/match.py <file>` on each file. The compile errors name what the view
+  `tools/decomp-tools/decomp.py match <file>` on each file. The compile errors name what the view
   had that the header lacks. Copies of one `nufpar_s` differed only by padding
   style, `name` for `file_name` and `jump`/`jump_ctx` (an anonymous union fixes
   both).

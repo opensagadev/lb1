@@ -16,7 +16,7 @@ exe built from `src/` alone (#468). Comment on the issue before a large change.
 make match                     # before you start: builds everything, 0 differ
                                # edit
 make match FUNC=0x6dc2d0       # one function: says matched
-tools/func.py end src/FILE.cpp   # before the commit: neighbours, call targets, format
+tools/decomp-tools/decomp.py func end src/FILE.cpp   # before the commit: neighbours, call targets, format
 make match                     # changed a shared header or struct: the whole tree
 ```
 
@@ -28,26 +28,26 @@ thousand functions matched by agents: read it before your first change.
 
 ## when it differs
 
-- `tools/func.py why 0x6dc2d0` gives the score, what to fix first and the
-  differing spots by source line; `tools/func.py row 0x6dc2d0` everything known
-  about the function; `tools/func.py def FILE NAME NAME...` any number of types
+- `tools/decomp-tools/decomp.py func why 0x6dc2d0` gives the score, what to fix first and the
+  differing spots by source line; `tools/decomp-tools/decomp.py func row 0x6dc2d0` everything known
+  about the function; `tools/decomp-tools/decomp.py func def FILE NAME NAME...` any number of types
   and declarations at once.
 - Read the `hint:` lines of `why` first: the score does not see a wrong float
-  constant (`0.1` for `0.1f`) or call target. `tools/decomp.py targets 0x...` lists
+  constant (`0.1` for `0.1f`) or call target. `tools/decomp-tools/decomp.py targets 0x...` lists
   those for a whole function.
 - **Fix in this order**: call targets, calls, branches, reads and writes,
   frame. Registers and order last, most follow from the rest.
 - Read the page in `tools/decomp-tools/notes/` for your kind of diff (its
   README is the index). Pages are long: find the `##` section, don't load the
   whole file.
-- Only registers, stack slots or order differ? `tools/decomp.py permute 0x...`,
-  `tools/decomp.py spell 0x...` (many spellings in one call), `tools/decomp.py statics
-  src/FILE` and `tools/decomp.py c2trace registers|slots|operands 0x...`.
+- Only registers, stack slots or order differ? `tools/decomp-tools/decomp.py permute 0x...`,
+  `tools/decomp-tools/decomp.py spell 0x...` (many spellings in one call), `tools/decomp-tools/decomp.py statics
+  src/FILE` and `tools/decomp-tools/decomp.py c2trace registers|slots|operands 0x...`.
 
 ## when you stop
 
 - Every function keeps its row in `config/symbols.csv` (`make symbols`, then
-  `tools/decomp.py results`, after a rename or a move) and stays exact. A change that cannot keep one matching
+  `tools/decomp-tools/decomp.py results`, after a rename or a move) and stays exact. A change that cannot keep one matching
   does not go in: drop it, and write down why.
 - Learned something: a habit of the compiler goes into those shared notes with
   its address, by a PR to [decomp-tools](https://github.com/opensagadev/decomp-tools).
@@ -63,7 +63,7 @@ Commit through the hooks, never `--no-verify`. Title it `area: what changed`.
 says how to fix what is red. He is a
 program; nobody reads replies (`CONTRIBUTING.md`, "Alfred").
 A PR that changes only `src/`, `config/symbols.csv` and `matching.json` merges
-itself once `check` is green and the branch has all of `main` (he updates it if he can: `git pull` before you push
+itself once `build` is green and the branch has all of `main` (he updates it if he can: `git pull` before you push
 again). Anything else, `docs/functions/` from outside contributors included, waits for
 the maintainer; keep it in a PR of its own.
 

@@ -1,5 +1,5 @@
 // The game's resources. The icon, the Games Explorer files (gdf_*.xml, thumbnail.png) and the Xbox LIVE data (batman.spa)
-// are taken from your copy of the game when the exe is linked (tools/exe.py).
+// are taken from your copy of the game when the exe is linked (make link).
 #include <winver.h>
 
 #pragma code_page(1252)

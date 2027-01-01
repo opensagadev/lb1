@@ -11,7 +11,7 @@ The matching compiler, how it runs on Linux, and how to try the game.
 make vc8            # download, verify, install; needs only git
 ```
 
-It produces, in `build/tools/` (gitignored; `LB1_TOOLCHAIN=/elsewhere` to move it):
+It produces, in `build/tools/` (gitignored; `TOOLCHAIN=/elsewhere` to move it):
 
 ```
 build/tools/msvc8/      bin/ (cl, c1, c1xx, c2, link, mspdb80 ...)
@@ -26,11 +26,11 @@ compiler from it. It checks every file against `vc8/toolchain.json` there, so
 two contributors hold the same bytes. Compilers are not redistributable, so the
 repos hold hashes, never the files.
 
-**One file is built with VC8 RTM** (14.00.50727.42, `RTM_SRCS` in
-`tools/match.py`): `batman/pc/unk_00531fd0.cpp`, where SP1 turns a
+**One file is built with VC8 RTM** (14.00.50727.42, `COMPILERS` in
+`tools/settings.py`): `batman/pc/unk_00531fd0.cpp`, where SP1 turns a
 `mov eax, 1` into `lea eax, [ebx+1]`. The exe's Rich header records build
 50727 for both, so only matching tells them apart. Headers and libs are SP1's.
-`tools/decomp.py c2trace` still traces SP1's `c2.dll`.
+`tools/decomp-tools/decomp.py c2trace` still traces SP1's `c2.dll`.
 
 **DirectX SDK, August 2007**: the exe imports `d3dx9_35.dll`, first shipped in
 that release. The build and clangd put its headers ahead of the Windows SDK's.
@@ -41,14 +41,14 @@ that release. The build and clangd put its headers ahead of the Windows SDK's.
 make link            # link src/ into build/LEGOBatman.exe
 ```
 
-`make link` (`tools/exe.py`) links the objects of `make match` and the game's
+`make link` (`LINK` in `tools/settings.py`) links the objects of `make match` and the game's
 shaders with the libraries of the toolchain. Of
 `res/orig/` it takes only the icon, the Games Explorer files and the Xbox LIVE data that
-`src/resources/batman.rc` names. The resource compiler needs wine; without it the exe has no resources. It does not
-aim at the original's layout. Without the original, as in CI, it links with the stand-in that `tools/decomp.py
+`src/resources/batman.rc` names. The resource compiler needs wine; without it the exe has no resources. It links them in
+the order of the original, and doesn't reach its layout yet. Without the original, as in CI, it links with the stand-in that `tools/decomp-tools/decomp.py
 selfcheck --stand-in` makes of `src/`: that exe has no resources. It fails while `src/` lacks a symbol or
-defines one twice, and lists them all in `build/exe-link.txt`.
-`build/exe-dups.txt` has every symbol that several
+defines one twice. `tools/decomp-tools/decomp.py link --report` lists
+them all in `build/link.txt`, and every symbol that several
 objects define: where inline functions or vtables of one name differ, the linker
 keeps the first and says nothing.
 Where two files of `src/` each have a copy of one variable of the original,
@@ -59,26 +59,26 @@ copies.
   decomp-tools pins each by commit and sha256. `make vc8` puts NVIDIA's nvapi.lib (440 KB, MIT) into
   `build/tools/nvapi/`, Microsoft's shader compiler (100 MB) into `build/tools/d3dx9/`, and the sources of Ogg and
   Vorbis into `src/lib/`.
-- The shaders are HLSL in `src/nu2api/nu3d/shaders/`. `tools/decomp.py shaders`
+- The shaders are HLSL in `src/nu2api/nu3d/shaders/`. `tools/decomp-tools/decomp.py shaders`
   compiles them with the DLL that made the game's (`d3dx9_35.dll`, which hands
   `ps_1_x` to `d3dx9_31.dll`), run by wibo. It needs
   `7z`. Its header says how the `// GLOBAL:` line of a shader is written.
-  `tools/decomp.py shaders check` compares the results with `res/orig/`, and `make check`
+  `tools/decomp-tools/decomp.py shaders check` compares the results with `res/orig/`, and `make check`
   with `config/retail-hashes.csv`. Without the shader compiler
   `make check` only says how many it did not compare.
-- `tools/exe/binkw32.txt` names what the game imports from `binkw32.dll`. The
+- `tools/imports/binkw32.def` names what the game imports from `binkw32.dll`. The
   import library is made from it; the DLL is the player's own.
-- `tools/exe/nvidia.cpp` stands in for four NVIDIA functions that no public
+- `tools/nvidia.cpp` stands in for four NVIDIA functions that no public
   library has.
 
 ## flags
 
-`CFLAGS` in `tools/match.py` is the one place: `/O2 /Oy /GS /EHsc /MT /Gd /Gy
+`CFLAGS` in `tools/settings.py` is the one place: `/O2 /Oy /GS /EHsc /MT /Gd /Gy
 /Z7 /D_WIN32_WINNT=0x0501` (the Windows XP API). C files have no `/EHsc`, and the libvorbis sources in `src/lib/` mostly
 build with `/GS-` (same file has the list).
 
 Five files were compiled without optimisation, `/Od` instead of `/O2`
-(`UNOPTIMISED`): the occlusion job and the four stream process files in
+(`EXCEPTIONS`): the occlusion job and the four stream process files in
 `nu2api/nustream/`. The compiler then writes the functions in the order of the
 source, each followed by the inline functions it is the first to use. `/O2` with
 `#pragma optimize("", off)` gives the same bytes in another order.

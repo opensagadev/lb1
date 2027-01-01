@@ -10,19 +10,21 @@ make check     # what CI runs (needs VC8, not the exe)
 make refresh   # rebuild it and the other generated files (needs the exe; maintainers)
 ```
 
-`.github/workflows/check.yml` runs it as separate jobs, side by side:
+`.github/workflows/build.yml` is the same in every opensaga decomp. Its steps are in
+`tools/decomp-tools/.github/actions/check/`, and run as separate jobs, side by side:
 
 | job | runs |
 |---|---|
-| changes | finds out whether only docs changed |
-| format | `make fmt-check` |
-| match | `make check-source`: the format, and no more `#pragma optimize`, `asm`, local `volatile` and the like than `config/oddscan-budget.json` allows; `make check`, that no hash main has was altered, that `matching.json` is what `tools/decomp.py results` writes, `tools/decomp.py selfcheck`: the shared tools still find mistakes, and that `src/` links (`make link`, without the original's resources). In a PR the last two run only if it changes more than `src/`, `config/` and docs |
-| completeness | `tools/progress.py --complete`: `matching.json` calls nothing `different`, and `README.md` and `docs/badges/` have its numbers |
-| check | the required status: passes only if every job above did |
+| check (source) | `make check-source`: the format, and no more `#pragma optimize`, `asm`, local `volatile` and the like than `config/oddscan-budget.json` allows |
+| check (matches) | that no hash main has was altered, that `matching.json`, `README.md` and `docs/badges/` are what `results` makes of `src/`, which compares everything as `make check` does, and that `src/` links (`make link`, without the original's resources) |
+| check (tools) | `selfcheck`: the shared tools still find mistakes. Only when the version of `tools/decomp-tools` changes |
+| build | the required status: passes only if every job above did |
 
-A PR that only touches root `*.md`, `docs/`, `site/` or `LICENSE` skips
-format and match; the rest still run and `check` reports. A push to main
-is always checked in full.
+A PR that only touches root `*.md` (not `README.md`), `docs/` (not `docs/functions/` and `docs/badges/`) or `LICENSE`
+compiles nothing, and `build` still reports.
+
+Before Alfred merges a PR himself he also looks at its `matching.json`: no function may be less than exact that was
+exact on main, and the sizes of the original may not change (`lost()` in `tools/alfred.py`).
 
 Where it sits among the other generated files: `docs/pipeline.md`.
 
@@ -35,7 +37,7 @@ Where it sits among the other generated files: `docs/pipeline.md`.
 - every string literal, float constant, import and thunk that
   `config/symbols.csv` names. An import has the hash of its name
 
-It is written from the exe by `tools/decomp.py retail`, a part of `make refresh`.
+It is written from the exe by `tools/decomp-tools/decomp.py retail`, a part of `make refresh`.
 The rows of functions need only the exe, `config/functions.tsv` and
 `starts.txt`, never `src/`, so a PR can't change what it's checked against. A
 variable that is new, or has changed size, fails until its hash is added.
@@ -74,7 +76,7 @@ What exists today of the following is pinned by content in
 | `path` | a statement with `__FILE__` in it, however it is spelled, and how the function it is passed to is declared |
 | `dup` | a name defined in more than one file |
 
-`tools/manifest.py allow` rewrites the file. Nothing runs it automatically, and
+`tools/decomp-tools/decomp.py manifest allow` rewrites the file. Nothing runs it automatically, and
 a changed line is the maintainer's to review. So a PR that adds, edits or
 renames a function without a row in `config/symbols.csv`, or names an address
 for the first time without a row, isn't a PR that merges itself.
@@ -93,7 +95,7 @@ are compared too, from the library's own file. And no game code may be left out:
 `config/symbols.csv` also has rows for what has no name in the source: string
 literals (`??_C@...`), float constants (`__real@...`), imports (`__imp_...`), and
 the incremental-link thunks (`@ILT+N(NAME)`) through which the original calls some
-functions. `tools/decomp.py retail` keeps those up to date. Two names for one
+functions. `tools/decomp-tools/decomp.py retail` keeps those up to date. Two names for one
 address have a row each; the one without a size is the second.
 
 A hash only tells that something differs. `DIFF` says which function, and what is
@@ -104,7 +106,7 @@ matched functions of one `.cpp` must sit in one address range that no other
 file's functions interleave with. `make check` fails with `LAYOUT` naming both
 files and the functions that cross. Files that don't hold yet (names from the
 Mac build that mix several originals, functions filed in the wrong place) are
-listed with a measurement in `LAYOUT_EXEMPT` in `tools/manifest.py`; split the
+listed with a measurement in `LAYOUT_EXEMPT` in `tools/settings.py`; split the
 file and delete its entry (an entry that no longer interleaves is an error).
 Folded inlines and templates that land elsewhere go in the same table.
 
@@ -121,7 +123,7 @@ with "matched" in it), because what it says blocks the function is history.
 
 **Asm:** "the compiler won't give me these bytes" is not a reason for asm. That
 function stays C, and doesn't merge until it matches. The exceptions are
-listed in `ASM` in `tools/manifest.py`, for functions that were asm in the
+listed in `ASM` in `tools/settings.py`, for functions that were asm in the
 game's own source. An entry pins one exact function by hash, so changing a
 single character of it fails CI, and it has to match. Only the maintainer adds
 one, in a PR that shows both of these:

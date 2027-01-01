@@ -1,6 +1,6 @@
 // nustream/, file unknown: starting and stopping the stream process manager,
 // its binaries and jobs.
-// Compiled without optimisation (UNOPTIMISED in tools/match.py).
+// Compiled without optimisation (EXCEPTIONS in tools/settings.py).
 #include "../nucore/nuthread.h"
 #include "../numath/nuinline_unk.h"
 #include "nustreamprocess_unk.h"
