@@ -12,14 +12,14 @@ and `play/`).
 |---|---|---|
 | git, GNU make, coreutils | any | repo, `make` targets, downloads, `sha1sum`/`sha256sum` |
 | Python 3 + the packages in `tools/decomp-tools/requirements.txt` | 3.14 (≥3.10) | `tools/*.py` and the git hooks |
-| wibo | **1.3.0** (static release binary) | runs the Windows `cl.exe` on Linux without wine |
+| wibo | **1.3.0-opensaga.1** (static release binary) | runs the Windows `cl.exe` on Linux without wine |
 | clang-format | **18.1.8** (from `tools/decomp-tools/requirements.txt`) | `make fmt` and the hook; other versions format differently. The style is [decomp-tools'](../tools/decomp-tools/source/clang-format), the same in every game |
 | LLVM: clangd, llvm-objdump, llvm-ar | 17+ (21 here) | LSP, reading COFF `.obj`/`.lib` |
 | Ghidra + JDK | **12.2** + 25 | disassembly / decompilation; project in `ghidra/` |
 | Ghidra extensions | ReVa 7.3.2, delinker 0.9.3, MachineLearning (bundled) | MCP for AI clients, `.obj` export, function finder |
 | binutils (`objdump`, `strings`) | any | quick looks at PE files |
 | objdiff | 3.8.3 | per-object diffing (optional) |
-| wine (WoW64 or multilib) + winetricks + a Vulkan driver | wine 11.0 | `make play`, `tools/play/playtest.py`, the resources of `make link` |
+| wine (WoW64 or multilib) + winetricks + a Vulkan driver | wine 11.0 | `make play`, `tools/play/playtest.py` |
 | gamescope | 3.17 | `tools/play/playtest.py` only |
 
 The compiler (VC8 SP1) and the DirectX SDK (August 2007) are not packages

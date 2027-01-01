@@ -44,7 +44,7 @@ make link            # link src/ into build/LEGOBatman.exe
 `make link` (`LINK` in `tools/settings.py`) links the objects of `make match` and the game's
 shaders with the libraries of the toolchain. Of
 `res/orig/` it takes only the icon, the Games Explorer files and the Xbox LIVE data that
-`src/resources/batman.rc` names. The resource compiler needs wine; without it the exe has no resources. It links them in
+`src/resources/batman.rc` names. It links them in
 the order of the original, and doesn't reach its layout yet. Without the original, as in CI, it links with the stand-in that `tools/decomp-tools/decomp.py
 selfcheck --stand-in` makes of `src/`: that exe has no resources. It fails while `src/` lacks a symbol or
 defines one twice. `tools/decomp-tools/decomp.py link --report` lists
@@ -82,7 +82,7 @@ source, each followed by the inline functions it is the first to use. `/O2` with
 
 ## running it on Linux
 
-**wibo** (in the devshell, static 1.3.0 release binary; nixpkgs' 0.6.14 lacks
+**wibo** (in the devshell, static release binary 1.3.0-opensaga.1 of [opensagadev/wibo](https://github.com/opensagadev/wibo); nixpkgs' 0.6.14 lacks
 kernel32 stubs VC8 needs). No prefix, no registry, starts instantly.
 [decomp.me](https://decomp.me) runs MSVC on it too and has `msvc8.0p`, a
 second opinion on a flag guess.
@@ -94,12 +94,9 @@ wibo $VC8/bin/cl.exe /nologo /c /O2 /Oy /GS /EHsc /MT /Gd /Gy /Z7 /D_WIN32_WINNT
      /Fo"Z:out.obj" "Z:in.cpp"
 ```
 
-Guest paths are `Z:` + host path. **`/Zi` segfaults** (it spawns
-`mspdbsrv.exe`, an RPC server wibo cannot host): use `/Z7`. `link.exe` links
-under wibo, but `/DEBUG` crashes it there (`docs/mapping/exe-inventory.md`).
-
-**wine** (32-bit support needed) is the fallback for anything wibo cannot do.
-Use the Microsoft `msvcr80.dll.ms` there; wine implements activation contexts.
+Guest paths are `Z:` + host path. Use `/Z7`, not `/Zi`: with that
+all files would write their debug data into one PDB. wibo also runs the resource
+compiler, and `link.exe` with `/DEBUG`, which writes the PDB.
 
 ## object-level diffs
 
