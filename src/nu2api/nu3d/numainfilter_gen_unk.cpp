@@ -983,7 +983,7 @@ nueffecttex_s *Unk_006fe590(void) {
     return (nueffecttex_s *)g_unk029dbc0c;
 }
 
-NuPostFilter::NuPostFilter() {
+inline NuPostFilter::NuPostFilter() {
 }
 
 void NuMainFilterGen::initTextureResources(i32 width, i32 height) {
@@ -1752,35 +1752,6 @@ void Unk_006ff070_s::Set(i32 v) {
 
 // NuPostFilterGen's destructor body, as emitted for five filters' destructors.
 
-struct NuFramebuffer;
-
-struct NuProxyAttachment {
-    UnkGraphicsRenderTexture *texture; // 0x00
-    i32 kind;                          // 0x04
-    bool enabled;                      // 0x08
-    bool resolved;                     // 0x09
-};
-
-class NuMotionFilterGen : public NuPostFilterGen {
-  public:
-    NuMotionFilterGen();
-    // The destructor is implicit: a written one stores the class's own vtable
-    // pointer, which the original does not.
-    virtual void initResources();
-    virtual void destroyResources();
-    virtual void render();
-
-    NuDataPort<NuFramebuffer *> out_framebuffer;     // 0x08
-    NuDataPort<NuProxyAttachment *> color_buffer;    // 0x10
-    NuDataPort<NuProxyAttachment *> velocity_buffer; // 0x18
-    NuDataPort<NuProxyAttachment *> depth_buffer;    // 0x20
-    Unk006fe510Shaders *programs[1];                 // 0x28
-    u8 pad2c[0xb0 - 0x2c];
-    f32 scale;   // 0xb0
-    f32 maximum; // 0xb4
-    f32 falloff; // 0xb8
-};
-
 NuMotionFilterGen::NuMotionFilterGen() : scale(0.0f), maximum(0.0f), falloff(1.0f) {
 }
 
@@ -1910,56 +1881,12 @@ void FUN_0072cfb0(ANI3_BUFFER *buffer, NUHGOBJ_EVAL *object, NUMTX *matrices, Un
 void FUN_006f6f20(u32 a, u32 b);
 void InitPostFilterPrograms(u32 *a, i32 b, u32 w, u32 h);
 
-struct PC_EFFECT_SURFACE {
-    char pad[0x1c];
-    PC_EFFECT_SURFACE();
-    ~PC_EFFECT_SURFACE();
-};
-
-class NuEdgeAAFilter : public NuEdgeAAFilterGen {
-  public:
-    virtual void initResources();
-    virtual void initTextureResources(i32 width, i32 height);
-    virtual void destroyTextureResources();
-    virtual void render();
-
-    PC_EFFECT_SURFACE attachment; // 0x0c
-};
-
-class NuMainFilter : public NuPostFilterGen {
-  public:
-    NuMainFilter();
-    void FUN_006e8540(i32 width, i32 height);
-};
-
-class NuMotionAccumFilter : public NuMotionAccumFilterGen {
-  public:
-    virtual void initResources();
-    virtual void initTextureResources(i32 width, i32 height);
-    virtual void render();
-};
-
-// The vtable pointer is stored after the members a constructor sets, so
-// those belong to the Gen class of the filter.
-class NuMotionFilter : public NuMotionFilterGen {
-  public:
-    NuMotionFilter();
-};
-
 extern u32 NuPostEffectInitialisedFlags;
 
-class NuProcessColourFilter : public NuPostFilterGen {
-  public:
-    NuProcessColourFilter();
-    void FUN_006e8cb0(i32 width, i32 height);
-};
-
 // The post filter set-up: each filter is bump-allocated from the permanent
-// buffer (16-byte aligned) and constructed in place.
-class NuSSAOFilter : public NuPostFilterGen {
-  public:
-    NuSSAOFilter();
-};
+// buffer (16-byte aligned) and constructed in place. The vtable pointer is
+// stored after the members a constructor sets, so those belong to the Gen class
+// of the filter.
 
 extern char g_unk029ecfa0[0x800];
 VirtualStackAllocator g_unk029f3648(g_unk029ecfa0, sizeof(g_unk029ecfa0));
@@ -2154,10 +2081,6 @@ void __fastcall Unk_006ff0a0(NuPostFilterGen *self) {
     self->NuPostFilterGen::~NuPostFilterGen();
 }
 
-void __fastcall Unk_006ff0b0(NuPostFilterGen *self) {
-    self->NuPostFilterGen::~NuPostFilterGen();
-}
-
 void __fastcall Unk_006ff0c0(NuPostFilterGen *self) {
     self->NuPostFilterGen::~NuPostFilterGen();
 }
@@ -2221,11 +2144,6 @@ struct FilterParamsDst {
     u32 d, e;
 };
 
-struct Unk006ff790Filter18 : NuPostFilterGen {
-    u8 pad08[0x14 - 0x8];
-    u8 f14; // 0x14
-};
-
 static __inline void Mark6ff170(char *base, char *b) {
     if (*b == 0) {
         *(i32 *)(base + 0x58) += 1;
@@ -2260,7 +2178,7 @@ void FUN_006ff170(i32 flag) {
             g_unk029f2e20->enabled = true;
             break;
         case 0x200:
-            ((Unk006ff790Filter18 *)g_unk029f2e18)->enabled = true;
+            g_unk029f2e18->enabled = true;
             break;
         case 0x400:
             g_unk029f2e1c->enabled = true;
@@ -2300,7 +2218,7 @@ void FUN_006ff260(i32 flag) {
             g_unk029f2e20->enabled = false;
             break;
         case 0x200:
-            ((Unk006ff790Filter18 *)g_unk029f2e18)->enabled = false;
+            g_unk029f2e18->enabled = false;
             break;
         case 0x400:
             g_unk029f2e1c->enabled = false;
@@ -2331,7 +2249,7 @@ i32 FUN_006ff350(i32 flag) {
         case 0x100:
             return g_unk029f2e20->isEnabled() ? 1 : 0;
         case 0x200:
-            return ((Unk006ff790Filter18 *)g_unk029f2e18)->isEnabled() ? 1 : 0;
+            return g_unk029f2e18->isEnabled() ? 1 : 0;
         case 0x400:
             return g_unk029f2e1c->isEnabled() ? 1 : 0;
     }
@@ -2499,7 +2417,7 @@ void FUN_006ff650(Unk6ff650Params *p) {
             ok = 1;
         }
     }
-    Unk6ff650Obj *o = (Unk6ff650Obj *)(Unk006ff790Filter18 *)g_unk029f2e18;
+    Unk6ff650Obj *o = (Unk6ff650Obj *)g_unk029f2e18;
     if (o != 0) {
         o->flag = ok;
         if (!ok) {
@@ -2514,7 +2432,7 @@ void FUN_006ff650(Unk6ff650Params *p) {
             g_unk02a0f9b0.f18 = p->f18;
             g_unk02a0f9b0.f1c = p->f1c;
             g_unk02a0f9b0.f20 = p->f20;
-            ((Unk6ff650Obj *)(Unk006ff790Filter18 *)g_unk029f2e18)->ptr = &g_unk02a0f9b0;
+            ((Unk6ff650Obj *)g_unk029f2e18)->ptr = &g_unk02a0f9b0;
         }
     }
 }
@@ -2544,9 +2462,8 @@ void FUN_006ff790(i32 final_pass) {
         active[n] = g_unk029f2e08;
         n++;
     }
-    if ((Unk006ff790Filter18 *)g_unk029f2e18 && ((Unk006ff790Filter18 *)g_unk029f2e18)->isEnabled() &&
-        ((Unk006ff790Filter18 *)g_unk029f2e18)->f14 == 0) {
-        active[n] = (Unk006ff790Filter18 *)g_unk029f2e18;
+    if (g_unk029f2e18 && g_unk029f2e18->isEnabled() && !((NuProcessColourFilter *)g_unk029f2e18)->b14) {
+        active[n] = g_unk029f2e18;
         n++;
     }
     if ((NuPostFilterGen *)g_filterParams && ((NuPostFilterGen *)g_filterParams)->isEnabled()) {
@@ -2601,8 +2518,8 @@ void FUN_006ff990() {
     if (g_unk029f2e14) {
         ((NuSpeedBlurFilter *)g_unk029f2e14)->FUN_006e8c70(a, b);
     }
-    if ((Unk006ff790Filter18 *)g_unk029f2e18) {
-        ((NuProcessColourFilter *)(Unk006ff790Filter18 *)g_unk029f2e18)->FUN_006e8cb0(a, b);
+    if (g_unk029f2e18) {
+        ((NuProcessColourFilter *)g_unk029f2e18)->FUN_006e8cb0(a, b);
     }
     if (g_unk029f2e08) {
         ((NuDeferredFilter *)g_unk029f2e08)->FUN_006e87e0(a, b);
@@ -3107,15 +3024,6 @@ template <class T> static void DestroyPostFilter(T *&filter) {
     }
 }
 
-class NuMainFilter;
-class NuMotionFilter;
-class NuMotionAccumFilter;
-class NuSpeedBlurFilter;
-class NuProcessColourFilter;
-class NuSSAOFilter;
-class NuEdgeAAFilter;
-class NuDeferredFilter;
-class NuCopyFilter;
 #include "../numath/nuplane.h"
 #include "nuspecial.h"
 #include "pc/pc_types.h"
