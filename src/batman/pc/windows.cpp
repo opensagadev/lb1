@@ -402,7 +402,6 @@ char *ParseArgumentToken(char *p, char delim, char **out) {
   return p;
 }
 extern char PcExecutableFilename[1024];
-extern i32 g_unk0094b0c4;
 
 void NuPCProcessCommandLineArguments(char *cmd) {
   i32 i;
@@ -452,7 +451,7 @@ void NuPCProcessCommandLineArguments(char *cmd) {
       if (errno == ERANGE || t > 0x5a || t < 0) {
         t = 0x5a;
       }
-      g_unk0094b0c4 = t;
+      g_PCSettings.timeout = t;
     } else if (NuStrICmp(((char **)g_009d01a0)[g_unk0094c3f4],
                          "-AllowCrashDump") != 0) {
       if (NuStrICmp(((char **)g_009d01a0)[g_unk0094c3f4], "-Windowed") == 0) {

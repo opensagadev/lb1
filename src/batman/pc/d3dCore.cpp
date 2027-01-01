@@ -2276,8 +2276,6 @@ void CD3DCoreStretch::FUN_0052d300(struct GRAPHICS_RENDER_TEXTURE *texture) {
                    (D3DTEXTUREFILTERTYPE)((diff != 0) + 1));
 }
 
-extern u8 g_unk0094b0c8;
-extern i32 g_unk0094b0cc;
 extern HWND g_hwnd;
 void FUN_005333e0();
 extern "C" i32 PCDeviceTestCooperativeLevel();
@@ -2779,7 +2777,7 @@ void CD3DCore::FUN_0052e140() { FUN_0052dda0(1); }
 
 void CD3DCorePresent::FUN_0052e150(const RECT *a, const RECT *b, HWND c,
                                    const RGNDATA *d) {
-  if (g_unk0094b0c8 != 0 && g_unk0094b0cc != 0) {
+  if (g_PCSettings.open_automate && g_PCSettings.benchmarking != 0) {
     FUN_005333e0();
   }
   i32 hr = dev->Present(a, b, c, d);
