@@ -20098,6 +20098,7 @@ address,symbol,size,ctype,unit
 0x00858984,batman/unk_004782f0.cpp:_kPercentStartX,4,,
 0x0085898c,batman/unk_004782f0.cpp:_kPercentX,4,,
 0x00858990,batman/unk_004782f0.cpp:_kRewardFadeTime,4,,
+0x00858994,batman/unk_004782f0.cpp:_kPanelZ,4,,
 0x008589c4,??_C@_02DPKJAMEF@?$CFd?$AA@,3,,
 0x008589c8,??_C@_0BG@BACHFBGC@stuff?2status?2villain_?$AA@,22,,
 0x008589e4,??_C@_0BD@JDKANKBG@stuff?2status?2hero_?$AA@,19,,
@@ -24561,7 +24562,19 @@ address,symbol,size,ctype,unit
 0x00869f6c,??_C@_0M@KIPBNKBP@?$CF?$CF?5Complete?$AA@,12,,
 0x00869f78,__real@3f28f5c3,4,,
 0x00869f7c,__real@3e28f5c3,4,,
+0x00869f80,??_C@_09DMBFLJMP@Push?5Only?$AA@,10,,
+0x00869f8c,??_C@_0BF@MHFAHMGF@In?5Box?5and?5on?5ground?$AA@,21,,
+0x00869fa4,??_C@_06NFEPLOFA@In?5Box?$AA@,7,,
+0x00869fac,??_C@_0M@EGOGMKLG@Techno?5Only?$AA@,12,,
+0x00869fb8,??_C@_0L@OJMNLFFA@No?5Trigger?$AA@,11,,
+0x00869fc4,??_C@_0BA@JBHNCGDN@ProximityGround?$AA@,16,,
 0x00869fd4,??_C@_09IAKIBBN@Proximity?$AA@,10,,
+0x00869fe0,??_C@_09JLCJHCBH@AutoStart?$AA@,10,,
+0x00869fec,??_C@_0BM@DJDJHANF@Open?1Close?$CIInstant?5Reverse?$CJ?$AA@,28,,
+0x0086a008,??_C@_0BF@NAMMJGOD@Play?5Once?5Then?5Reset?$AA@,21,,
+0x0086a020,??_C@_07LHLKDFLL@Looping?$AA@,8,,
+0x0086a028,??_C@_0L@DFJHFFIF@Open?1Close?$AA@,11,,
+0x0086a034,??_C@_09COGKPGKJ@Play?5Once?$AA@,10,,
 0x0086a040,??_C@_0M@HDJPME@GizObstacle?$AA@,12,,
 0x0086a04c,??_C@_0BD@BOCJLNM@WithinActiveFrames?$AA@,19,,
 0x0086a060,??_C@_09KDBKJCNL@Destroyed?$AA@,10,,
@@ -37667,6 +37680,30 @@ address,symbol,size,ctype,unit
 0x0092e7cc,??_R3Fade@@8,16,,gameapi/screen_unk.cpp
 0x0092e7dc,??_R2Fade@@8,9,,gameapi/screen_unk.cpp
 0x0092e7e8,??_R1A@?0A@EA@Fade@@8,28,,gameapi/screen_unk.cpp
+0x0092e804,??_R4BlackWipe@@6B@,20,,gameapi/screen_unk.cpp
+0x0092e818,??_R3BlackWipe@@8,16,,gameapi/screen_unk.cpp
+0x0092e828,??_R2BlackWipe@@8,9,,gameapi/screen_unk.cpp
+0x0092e834,??_R1A@?0A@EA@BlackWipe@@8,28,,gameapi/screen_unk.cpp
+0x0092e850,??_R4StillScreenWipe@@6B@,20,,gameapi/screen_unk.cpp
+0x0092e864,??_R3StillScreenWipe@@8,16,,gameapi/screen_unk.cpp
+0x0092e874,??_R2StillScreenWipe@@8,9,,gameapi/screen_unk.cpp
+0x0092e880,??_R1A@?0A@EA@StillScreenWipe@@8,28,,gameapi/screen_unk.cpp
+0x0092e89c,??_R4CrossFade@@6B@,20,,gameapi/screen_unk.cpp
+0x0092e8b0,??_R3CrossFade@@8,16,,gameapi/screen_unk.cpp
+0x0092e8c0,??_R2CrossFade@@8,9,,gameapi/screen_unk.cpp
+0x0092e8cc,??_R1A@?0A@EA@CrossFade@@8,28,,gameapi/screen_unk.cpp
+0x0092e8e8,??_R4BlackCrossFade@@6B@,20,,gameapi/screen_unk.cpp
+0x0092e8fc,??_R3BlackCrossFade@@8,16,,gameapi/screen_unk.cpp
+0x0092e90c,??_R2BlackCrossFade@@8,9,,gameapi/screen_unk.cpp
+0x0092e918,??_R1A@?0A@EA@BlackCrossFade@@8,28,,gameapi/screen_unk.cpp
+0x0092e934,??_R4SpinWipe@@6B@,20,,gameapi/screen_unk.cpp
+0x0092e948,??_R3SpinWipe@@8,16,,gameapi/screen_unk.cpp
+0x0092e958,??_R2SpinWipe@@8,9,,gameapi/screen_unk.cpp
+0x0092e964,??_R1A@?0A@EA@SpinWipe@@8,28,,gameapi/screen_unk.cpp
+0x0092e980,??_R4StillScreen@@6B@,20,,gameapi/screen_unk.cpp
+0x0092e994,??_R3StillScreen@@8,16,,gameapi/screen_unk.cpp
+0x0092e9a4,??_R2StillScreen@@8,9,,gameapi/screen_unk.cpp
+0x0092e9b0,??_R1A@?0A@EA@StillScreen@@8,28,,gameapi/screen_unk.cpp
 0x0092e9cc,??_R4GameThingManager@@6B@,20,,gameapi/unk_00674ba0.cpp
 0x0092e9e0,??_R3GameThingManager@@8,16,,gameapi/unk_00674ba0.cpp
 0x0092e9f0,??_R2GameThingManager@@8,9,,gameapi/unk_00674ba0.cpp
@@ -37779,6 +37816,18 @@ address,symbol,size,ctype,unit
 0x0092f794,??_R3KnotHelper@@8,16,,gameapi/edtools/edtoolsall_unk.cpp
 0x0092f7a4,??_R2KnotHelper@@8,9,,gameapi/edtools/edtoolsall_unk.cpp
 0x0092f7b0,??_R1A@?0A@EA@KnotHelper@@8,28,,gameapi/edtools/edtoolsall_unk.cpp
+0x0092f7cc,??_R4EdSubSystem@@6B@,20,,gameapi/edtools/edtoolsall_unk.cpp
+0x0092f7e0,??_R3EdSubSystem@@8,16,,gameapi/edtools/edtoolsall_unk.cpp
+0x0092f7f0,??_R2EdSubSystem@@8,13,,gameapi/edtools/edtoolsall_unk.cpp
+0x0092f800,??_R1A@?0A@EA@EdSubSystem@@8,28,,gameapi/edtools/edtoolsall_unk.cpp
+0x0092f81c,??_R13?0A@EA@MemBufferAllocator@@8,28,,gameapi/edtools/edtoolsall_unk.cpp
+0x0092f838,??_R3MemBufferAllocator@@8,16,,gameapi/edtools/edtoolsall_unk.cpp
+0x0092f848,??_R2MemBufferAllocator@@8,5,,gameapi/edtools/edtoolsall_unk.cpp
+0x0092f850,??_R1A@?0A@EA@MemBufferAllocator@@8,28,,gameapi/edtools/edtoolsall_unk.cpp
+0x0092f86c,??_R13?0A@EA@?$CSListLink@VEdSubSystem@@@@8,28,,gameapi/edtools/edtoolsall_unk.cpp
+0x0092f888,??_R3?$CSListLink@VEdSubSystem@@@@8,16,,gameapi/edtools/edtoolsall_unk.cpp
+0x0092f898,??_R2?$CSListLink@VEdSubSystem@@@@8,5,,gameapi/edtools/edtoolsall_unk.cpp
+0x0092f8a0,??_R1A@?0A@EA@?$CSListLink@VEdSubSystem@@@@8,28,,gameapi/edtools/edtoolsall_unk.cpp
 0x0092f8bc,??_R4SplinePointBlock@@6B@,20,,gameapi/edtools/edtoolsall_unk.cpp
 0x0092f8d0,??_R3SplinePointBlock@@8,16,,gameapi/edtools/edtoolsall_unk.cpp
 0x0092f8e0,??_R2SplinePointBlock@@8,9,,gameapi/edtools/edtoolsall_unk.cpp
@@ -37856,6 +37905,14 @@ address,symbol,size,ctype,unit
 0x0092fe74,??_R3SplineHelper@@8,16,,gameapi/edtools/edtoolsall_unk.cpp
 0x0092fe84,??_R2SplineHelper@@8,13,,gameapi/edtools/edtoolsall_unk.cpp
 0x0092fe94,??_R1A@?0A@EA@SplineHelper@@8,28,,gameapi/edtools/edtoolsall_unk.cpp
+0x0092feb0,??_R4SceneObjectHelper@@6BPlaceableInterface@@@,20,,gameapi/edtools/edtoolsall_unk.cpp
+0x0092fec4,??_R3SceneObjectHelper@@8,16,,gameapi/edtools/edtoolsall_unk.cpp
+0x0092fed4,??_R2SceneObjectHelper@@8,25,,gameapi/edtools/edtoolsall_unk.cpp
+0x0092fef0,??_R1A@?0A@EA@SceneObjectHelper@@8,28,,gameapi/edtools/edtoolsall_unk.cpp
+0x0092ff0c,??_R1M@?0A@EA@EdSubSystem@@8,28,,gameapi/edtools/edtoolsall_unk.cpp
+0x0092ff28,??_R1BA@?0A@EA@MemBufferAllocator@@8,28,,gameapi/edtools/edtoolsall_unk.cpp
+0x0092ff44,??_R1BA@?0A@EA@?$CSListLink@VEdSubSystem@@@@8,28,,gameapi/edtools/edtoolsall_unk.cpp
+0x0092ff60,??_R4SceneObjectHelper@@6BEdSubSystem@@@,20,,gameapi/edtools/edtoolsall_unk.cpp
 0x0092ff74,??_R4LevelEditor@@6B@,20,,gameapi/edtools/edtoolsall_unk.cpp
 0x0092ff88,??_R3LevelEditor@@8,16,,gameapi/edtools/edtoolsall_unk.cpp
 0x0092ff98,??_R2LevelEditor@@8,9,,gameapi/edtools/edtoolsall_unk.cpp
@@ -38041,6 +38098,7 @@ address,symbol,size,ctype,unit
 0x009331e0,batman/pccontrol_unk.cpp:_VuVec_Zero,16,,
 0x009331f0,batman/pccontrol_unk.cpp:_VuMtx_Identity,64,,
 0x00933230,?PcControlScreen@@3UPC_CONTROL_SCREEN@@A,3780,,batman/pccontrol_unk.cpp
+0x00934460,batman/pcbatman.cpp:__bad_alloc_Message,4,,
 0x0093446c,?g_unk0093446c@@3HA,4,,batman/pcbatman.cpp
 0x0093447c,?g_unk0093447c@@3HA,4,,batman/pcbatman.cpp
 0x00934480,?CHARACTERBUFFERSIZE@@3HA,4,,batman/pcbatman.cpp
@@ -38052,6 +38110,7 @@ address,symbol,size,ctype,unit
 0x009344e0,batman/pcbatman.cpp:_VuVec_Zero,16,,
 0x009344f0,batman/pcbatman.cpp:_VuMtx_Identity,64,,
 0x0093455c,?g_unk0093455c@@3PAPADA,28,,batman/pcbatman.cpp
+0x00934580,batman/unk_004091a0.cpp:__bad_alloc_Message,4,,
 0x00934590,batman/unk_004091a0.cpp:_VuVec_X,16,,
 0x009345a0,batman/unk_004091a0.cpp:_VuVec_Y,16,,
 0x009345b0,batman/unk_004091a0.cpp:_VuVec_Z,16,,
@@ -38059,6 +38118,7 @@ address,symbol,size,ctype,unit
 0x009345d0,batman/unk_004091a0.cpp:_VuVec_Down,16,,
 0x009345e0,batman/unk_004091a0.cpp:_VuVec_Zero,16,,
 0x009345f0,batman/unk_004091a0.cpp:_VuMtx_Identity,64,,
+0x00934660,batman/unk_00409200.cpp:__bad_alloc_Message,4,,
 0x00934670,batman/unk_00409200.cpp:_VuVec_X,16,,
 0x00934680,batman/unk_00409200.cpp:_VuVec_Y,16,,
 0x00934690,batman/unk_00409200.cpp:_VuVec_Z,16,,
@@ -38066,6 +38126,7 @@ address,symbol,size,ctype,unit
 0x009346b0,batman/unk_00409200.cpp:_VuVec_Down,16,,
 0x009346c0,batman/unk_00409200.cpp:_VuVec_Zero,16,,
 0x009346d0,batman/unk_00409200.cpp:_VuMtx_Identity,64,,
+0x00934740,batman/unk_0040a860.cpp:__bad_alloc_Message,4,,
 0x00934750,?g_unk00934750@@3PAURemoteNumberText_unk@@A,60,,batman/unk_0040a860.cpp
 0x0093478c,batman/unk_0040a860.cpp:_Attracto_OutputName,4,,
 0x00934790,batman/unk_0040a860.cpp:_VuVec_X,16,,
@@ -38076,6 +38137,7 @@ address,symbol,size,ctype,unit
 0x009347e0,batman/unk_0040a860.cpp:_VuVec_Zero,16,,
 0x009347f0,batman/unk_0040a860.cpp:_VuMtx_Identity,64,,
 0x00934874,batman/unk_0040a860.cpp:?name@?1??Attractos_RegisterGizmo@@YAPAUADDGIZMOTYPE_s@@H@Z@4PADA,4,,
+0x00934880,batman/unk_0040d270.cpp:__bad_alloc_Message,4,,
 0x00934884,?g_unk00934884@@3HA,4,,batman/unk_0040d270.cpp
 0x00934888,?g_unk00934888@@3MA,4,,batman/unk_0040d270.cpp
 0x0093488c,?g_unk0093488c@@3MA,4,,batman/unk_0040d270.cpp
@@ -38087,6 +38149,7 @@ address,symbol,size,ctype,unit
 0x009348e0,batman/unk_0040d270.cpp:_VuVec_Down,16,,
 0x009348f0,batman/unk_0040d270.cpp:_VuVec_Zero,16,,
 0x00934900,batman/unk_0040d270.cpp:_VuMtx_Identity,64,,
+0x00934970,batman/unk_004117f0.cpp:__bad_alloc_Message,4,,
 0x00934974,?BatmanJumpDistance@@3PAMA,12,,batman/unk_004117f0.cpp
 0x00934980,?g_unk00934980@@3MA,4,,batman/unk_004117f0.cpp
 0x00934984,?g_unk00934984@@3MA,4,,batman/unk_004117f0.cpp
@@ -38103,6 +38166,7 @@ address,symbol,size,ctype,unit
 0x00934a60,batman/unk_004117f0.cpp:_VuVec_Down,16,,
 0x00934a70,batman/unk_004117f0.cpp:_VuVec_Zero,16,,
 0x00934a80,batman/unk_004117f0.cpp:_VuMtx_Identity,64,,
+0x00934b10,batman/sockpar_unk.cpp:__bad_alloc_Message,4,,
 0x00934b14,?g_unk00934b14@@3PAUnufpcomjmp_s@@A,24,,batman/sockpar_unk.cpp
 0x00934b30,batman/sockpar_unk.cpp:_VuVec_X,16,,
 0x00934b40,batman/sockpar_unk.cpp:_VuVec_Y,16,,
@@ -38111,6 +38175,7 @@ address,symbol,size,ctype,unit
 0x00934b70,batman/sockpar_unk.cpp:_VuVec_Down,16,,
 0x00934b80,batman/sockpar_unk.cpp:_VuVec_Zero,16,,
 0x00934b90,batman/sockpar_unk.cpp:_VuMtx_Identity,64,,
+0x00934c00,batman/unk_00415b90.cpp:__bad_alloc_Message,4,,
 0x00934c04,?g_unk00934c04@@3UGizForceBoltSys@@A,36,,batman/unk_00415b90.cpp
 0x00934c28,?g_unk00934c28@@3PAUBTFixUp_s@@A,644,,batman/unk_00415b90.cpp
 0x00934eb0,batman/unk_00415b90.cpp:_VuVec_X,16,,
@@ -38120,6 +38185,7 @@ address,symbol,size,ctype,unit
 0x00934ef0,batman/unk_00415b90.cpp:_VuVec_Down,16,,
 0x00934f00,batman/unk_00415b90.cpp:_VuVec_Zero,16,,
 0x00934f10,batman/unk_00415b90.cpp:_VuMtx_Identity,64,,
+0x00935000,batman/cable_unk.cpp:__bad_alloc_Message,4,,
 0x00935004,?g_unk00935004@@3PAHA,16,,batman/cable_unk.cpp
 0x00935014,?g_unk00935014@@3MA,4,,batman/cable_unk.cpp
 0x00935018,?g_unk00935018@@3MA,4,,batman/cable_unk.cpp
@@ -38150,6 +38216,7 @@ address,symbol,size,ctype,unit
 0x00935134,?g_unk00935134@@3MA,4,,batman/cable_unk.cpp
 0x00935138,?g_unk00935138@@3MA,4,,batman/cable_unk.cpp
 0x0093513c,?g_unk0093513c@@3MA,4,,batman/cable_unk.cpp
+0x00935140,batman/unk_00418d80.cpp:__bad_alloc_Message,4,,
 0x00935144,?g_unk00935144@@3MA,4,,batman/unk_00418d80.cpp
 0x00935148,?g_unk00935148@@3MA,4,,batman/unk_00418d80.cpp
 0x0093514c,?g_unk0093514c@@3Unuvec_s@@A,12,,batman/unk_00418d80.cpp
@@ -38165,6 +38232,7 @@ address,symbol,size,ctype,unit
 0x009351e0,batman/unk_00418d80.cpp:_VuVec_Down,16,,
 0x009351f0,batman/unk_00418d80.cpp:_VuVec_Zero,16,,
 0x00935200,batman/unk_00418d80.cpp:_VuMtx_Identity,64,,
+0x00935280,batman/charconfig_batman_unk.cpp:__bad_alloc_Message,4,,
 0x00935284,?g_unk00935284@@3HA,4,,batman/charconfig_batman_unk.cpp
 0x00935288,?g_unk00935288@@3PAUnufpcomjmp_s@@A,40,,batman/charconfig_batman_unk.cpp
 0x009352c0,batman/charconfig_batman_unk.cpp:_VuVec_X,16,,
@@ -38174,6 +38242,7 @@ address,symbol,size,ctype,unit
 0x00935300,batman/charconfig_batman_unk.cpp:_VuVec_Down,16,,
 0x00935310,batman/charconfig_batman_unk.cpp:_VuVec_Zero,16,,
 0x00935320,batman/charconfig_batman_unk.cpp:_VuMtx_Identity,64,,
+0x00935390,batman/unk_0041d1c0.cpp:__bad_alloc_Message,4,,
 0x00935394,?DrawGameObjectsFarClip@@3MA,4,,batman/unk_0041d1c0.cpp
 0x00935398,?DrawGameObjectsVehicleFarClip@@3MA,4,,batman/unk_0041d1c0.cpp
 0x0093539c,?g_unk0093539c@@3MA,4,,batman/unk_0041d1c0.cpp
@@ -38323,6 +38392,7 @@ address,symbol,size,ctype,unit
 0x00935b64,?g_unk00935b64@@3PAEA,4,,batman/unk_0041d1c0.cpp
 0x00935b68,?g_unk00935b68@@3PAEA,4,,batman/unk_0041d1c0.cpp
 0x00935b6c,?g_unk00935b6c@@3PAEA,3,,batman/unk_0041d1c0.cpp
+0x00935b70,batman/unk_0042dc90.cpp:__bad_alloc_Message,4,,
 0x00935b74,?g_unk00935b74@@3HA,4,,batman/unk_0042dc90.cpp
 0x00935b78,?g_unk00935b78@@3HA,4,,batman/unk_0042dc90.cpp
 0x00935b7c,?DropInPendingPlayer@@3CA,1,,batman/unk_0042dc90.cpp
@@ -38336,6 +38406,7 @@ address,symbol,size,ctype,unit
 0x00935be0,batman/unk_0042dc90.cpp:_VuMtx_Identity,64,,
 0x00935c58,?g_unk00935c58@@3PAEA,2,,batman/unk_0042dc90.cpp
 0x00935c5c,?g_unk00935c5c@@3PAFA,4,,batman/unk_0042dc90.cpp
+0x00935c60,batman/unk_0042f290.cpp:__bad_alloc_Message,4,,
 0x00935c64,?g_unk00935c64@@3MA,4,,batman/unk_0042f290.cpp
 0x00935c68,?g_unk00935c68@@3MA,4,,batman/unk_0042f290.cpp
 0x00935c6c,?g_unk00935c6c@@3MA,4,,batman/unk_0042f290.cpp
@@ -38349,6 +38420,7 @@ address,symbol,size,ctype,unit
 0x00935cd0,batman/unk_0042f290.cpp:_VuVec_Zero,16,,
 0x00935ce0,batman/unk_0042f290.cpp:_VuMtx_Identity,64,,
 0x00935d48,?g_unk00935d48@@3MA,4,,batman/unk_0042f290.cpp
+0x00935d50,batman/unk_00430b90.cpp:__bad_alloc_Message,4,,
 0x00935d60,batman/unk_00430b90.cpp:_VuVec_X,16,,
 0x00935d70,batman/unk_00430b90.cpp:_VuVec_Y,16,,
 0x00935d80,batman/unk_00430b90.cpp:_VuVec_Z,16,,
@@ -38356,6 +38428,7 @@ address,symbol,size,ctype,unit
 0x00935da0,batman/unk_00430b90.cpp:_VuVec_Down,16,,
 0x00935db0,batman/unk_00430b90.cpp:_VuVec_Zero,16,,
 0x00935dc0,batman/unk_00430b90.cpp:_VuMtx_Identity,64,,
+0x00935e30,batman/unk_00431950.cpp:__bad_alloc_Message,4,,
 0x00935e34,?g_unk00935e34@@3HA,4,,batman/unk_00431950.cpp
 0x00935e38,?g_unk00935e38@@3HA,4,,batman/unk_00431950.cpp
 0x00935e3c,?g_unk00935e3c@@3MA,4,,batman/unk_00431950.cpp
@@ -38407,6 +38480,7 @@ address,symbol,size,ctype,unit
 0x00939c50,batman/unk_004395a0.cpp:_VuVec_Down,16,,
 0x00939c60,batman/unk_004395a0.cpp:_VuVec_Zero,16,,
 0x00939c70,batman/unk_004395a0.cpp:_VuMtx_Identity,64,,
+0x00939e50,batman/players_unk.cpp:__bad_alloc_Message,4,,
 0x00939e58,?g_unk00939e58@@3HA,4,,batman/players_unk.cpp
 0x00939e60,?g_unk00939e60@@3MA,4,,batman/players_unk.cpp
 0x00939e64,?g_unk00939e64@@3HA,4,,batman/players_unk.cpp
@@ -38447,6 +38521,7 @@ address,symbol,size,ctype,unit
 0x0093a030,batman/gameai_unk.cpp:_VuMtx_Identity,64,,
 0x0093a0a4,?g_unk0093a0a4@@3MA,4,,batman/aiactions_unk.cpp
 0x0093a0a8,?AIProcessor_OutputName@@3PADA,84,,batman/aiactions_unk.cpp
+0x0093a100,batman/aiactions_unk.cpp:__bad_alloc_Message,4,,
 0x0093a104,?g_unk0093a104@@3HA,4,,batman/aiactions_unk.cpp
 0x0093a108,?g_unk0093a108@@3HA,4,,batman/aiactions_unk.cpp
 0x0093a110,?idealgoalrange@@3MA,4,,batman/aiactions_unk.cpp
@@ -38468,6 +38543,7 @@ address,symbol,size,ctype,unit
 0x0093b8b0,batman/aiactions_unk.cpp:_VuVec_Down,16,,
 0x0093b8c0,batman/aiactions_unk.cpp:_VuVec_Zero,16,,
 0x0093b8d0,batman/aiactions_unk.cpp:_VuMtx_Identity,64,,
+0x0093bde0,batman/unk_00477dd0.cpp:__bad_alloc_Message,4,,
 0x0093bde8,?g_unk0093bde8@@3PAUHINT@@A,1652,,batman/unk_00477dd0.cpp
 0x0093c460,batman/unk_00477dd0.cpp:_VuVec_X,16,,
 0x0093c470,batman/unk_00477dd0.cpp:_VuVec_Y,16,,
@@ -38476,6 +38552,7 @@ address,symbol,size,ctype,unit
 0x0093c4a0,batman/unk_00477dd0.cpp:_VuVec_Down,16,,
 0x0093c4b0,batman/unk_00477dd0.cpp:_VuVec_Zero,16,,
 0x0093c4c0,batman/unk_00477dd0.cpp:_VuMtx_Identity,64,,
+0x0093c670,batman/status_unk.cpp:__bad_alloc_Message,4,,
 0x0093c674,?dat_0093c674@@3PAUIndexEntryView@@A,40,,batman/status_unk.cpp
 0x0093c6a0,batman/status_unk.cpp:_VuVec_X,16,,
 0x0093c6b0,batman/status_unk.cpp:_VuVec_Y,16,,
@@ -38484,6 +38561,7 @@ address,symbol,size,ctype,unit
 0x0093c6e0,batman/status_unk.cpp:_VuVec_Down,16,,
 0x0093c6f0,batman/status_unk.cpp:_VuVec_Zero,16,,
 0x0093c700,batman/status_unk.cpp:_VuMtx_Identity,64,,
+0x0093c770,batman/unk_004782f0.cpp:__bad_alloc_Message,4,,
 0x0093c774,?g_unk0093c774@@3MA,4,,batman/unk_004782f0.cpp
 0x0093c778,?g_unk0093c778@@3MA,4,,batman/unk_004782f0.cpp
 0x0093c780,?g_unk0093c780@@3MA,4,,batman/unk_004782f0.cpp
@@ -38507,6 +38585,7 @@ address,symbol,size,ctype,unit
 0x0093cc50,?g_unk0093cc50@@3MA,4,,batman/unk_004782f0.cpp
 0x0093cd50,?g_unk0093cd50@@3Unuvec_s@@A,12,,batman/unk_004782f0.cpp
 0x0093cd60,?g_unk0093cd60@@3MA,4,,batman/unk_004782f0.cpp
+0x0093cd70,batman/unk_00481b80.cpp:__bad_alloc_Message,4,,
 0x0093cd78,?g_gizActionDefs@@3PAUGIZACTIONDEFN_s@@A,456,,batman/unk_00481b80.cpp
 0x0093cf40,batman/unk_00481b80.cpp:_VuVec_X,16,,
 0x0093cf50,batman/unk_00481b80.cpp:_VuVec_Y,16,,
@@ -38515,6 +38594,7 @@ address,symbol,size,ctype,unit
 0x0093cf80,batman/unk_00481b80.cpp:_VuVec_Down,16,,
 0x0093cf90,batman/unk_00481b80.cpp:_VuVec_Zero,16,,
 0x0093cfa0,batman/unk_00481b80.cpp:_VuMtx_Identity,64,,
+0x0093d060,batman/unk_00485150.cpp:__bad_alloc_Message,4,,
 0x0093d064,?bombgen_gizmotype_id@@3HA,4,,batman/unk_00485150.cpp
 0x0093d070,batman/unk_00485150.cpp:_VuVec_X,16,,
 0x0093d080,batman/unk_00485150.cpp:_VuVec_Y,16,,
@@ -38524,6 +38604,7 @@ address,symbol,size,ctype,unit
 0x0093d0c0,batman/unk_00485150.cpp:_VuVec_Zero,16,,
 0x0093d0d0,batman/unk_00485150.cpp:_VuMtx_Identity,64,,
 0x0093d134,batman/unk_00485150.cpp:?name@?4??GizBombGen_RegisterGizmo@@YAPAUADDGIZMOTYPE_s@@H@Z@4PADA,4,,
+0x0093d140,batman/gizactions_unk.cpp:__bad_alloc_Message,4,,
 0x0093d144,?force_gizmotype_id@@3HA,4,,batman/gizactions_unk.cpp
 0x0093d148,?GizForceSFX_load_version@@3HA,4,,batman/gizactions_unk.cpp
 0x0093d14c,?GizForceSFX_ConfigKeywords@@3PAUnufpcomjmp_s@@A,40,,batman/gizactions_unk.cpp
@@ -38536,6 +38617,7 @@ address,symbol,size,ctype,unit
 0x0093d1e0,batman/gizactions_unk.cpp:_VuMtx_Identity,64,,
 0x0093d24c,?g_unk0093d24c@@3MA,4,,batman/gizactions_unk.cpp
 0x0093d250,batman/gizactions_unk.cpp:?name@?1??GizForce_RegisterGizmo@@YAPAUADDGIZMOTYPE_s@@H@Z@4PADA,4,,
+0x0093d260,batman/unk_0048a7c0.cpp:__bad_alloc_Message,4,,
 0x0093d270,batman/unk_0048a7c0.cpp:_VuVec_X,16,,
 0x0093d280,batman/unk_0048a7c0.cpp:_VuVec_Y,16,,
 0x0093d290,batman/unk_0048a7c0.cpp:_VuVec_Z,16,,
@@ -38543,6 +38625,7 @@ address,symbol,size,ctype,unit
 0x0093d2b0,batman/unk_0048a7c0.cpp:_VuVec_Down,16,,
 0x0093d2c0,batman/unk_0048a7c0.cpp:_VuVec_Zero,16,,
 0x0093d2d0,batman/unk_0048a7c0.cpp:_VuMtx_Identity,64,,
+0x0093d340,batman/powerup_unk.cpp:__bad_alloc_Message,4,,
 0x0093d344,?g_unk0093d344@@3MA,4,,batman/powerup_unk.cpp
 0x0093d348,?g_unk0093d348@@3PAUUnk0093d348@@A,600,,batman/powerup_unk.cpp
 0x0093d5a0,?CoinTab@@3PAEA,4,,batman/powerup_unk.cpp
@@ -38557,6 +38640,7 @@ address,symbol,size,ctype,unit
 0x0093d600,batman/powerup_unk.cpp:_VuVec_Down,16,,
 0x0093d610,batman/powerup_unk.cpp:_VuVec_Zero,16,,
 0x0093d620,batman/powerup_unk.cpp:_VuMtx_Identity,64,,
+0x0093d700,batman/unk_0048eee0.cpp:__bad_alloc_Message,4,,
 0x0093d704,?g_unk0093d704@@3MA,4,,batman/unk_0048eee0.cpp
 0x0093d708,?g_unk0093d708@@3MA,4,,batman/unk_0048eee0.cpp
 0x0093d70c,?g_unk0093d70c@@3MA,4,,batman/unk_0048eee0.cpp
@@ -38569,6 +38653,7 @@ address,symbol,size,ctype,unit
 0x0093d790,batman/unk_0048eee0.cpp:_VuVec_Down,16,,
 0x0093d7a0,batman/unk_0048eee0.cpp:_VuVec_Zero,16,,
 0x0093d7b0,batman/unk_0048eee0.cpp:_VuMtx_Identity,64,,
+0x0093d820,batman/unk_004916c0.cpp:__bad_alloc_Message,4,,
 0x0093d824,?g_unk0093d824@@3MA,4,,batman/unk_004916c0.cpp
 0x0093d830,batman/unk_004916c0.cpp:_VuVec_X,16,,
 0x0093d840,batman/unk_004916c0.cpp:_VuVec_Y,16,,
@@ -38577,6 +38662,7 @@ address,symbol,size,ctype,unit
 0x0093d870,batman/unk_004916c0.cpp:_VuVec_Down,16,,
 0x0093d880,batman/unk_004916c0.cpp:_VuVec_Zero,16,,
 0x0093d890,batman/unk_004916c0.cpp:_VuMtx_Identity,64,,
+0x0093d900,batman/unk_00492130.cpp:__bad_alloc_Message,4,,
 0x0093d910,batman/unk_00492130.cpp:_VuVec_X,16,,
 0x0093d920,batman/unk_00492130.cpp:_VuVec_Y,16,,
 0x0093d930,batman/unk_00492130.cpp:_VuVec_Z,16,,
@@ -38643,6 +38729,7 @@ address,symbol,size,ctype,unit
 0x0093e640,batman/hub_unk.cpp:_VuMtx_Identity,64,,
 0x0093e924,?g_unk0093e924@@3MA,4,,batman/hub_unk.cpp
 0x0093e928,batman/hub_unk.cpp:_g_unk0093e928,4,,
+0x0093e930,batman/gameobjects_unk.cpp:__bad_alloc_Message,4,,
 0x0093e940,batman/gameobjects_unk.cpp:_VuVec_X,16,,
 0x0093e950,batman/gameobjects_unk.cpp:_VuVec_Y,16,,
 0x0093e960,batman/gameobjects_unk.cpp:_VuVec_Z,16,,
@@ -38650,6 +38737,7 @@ address,symbol,size,ctype,unit
 0x0093e980,batman/gameobjects_unk.cpp:_VuVec_Down,16,,
 0x0093e990,batman/gameobjects_unk.cpp:_VuVec_Zero,16,,
 0x0093e9a0,batman/gameobjects_unk.cpp:_VuMtx_Identity,64,,
+0x0093ea10,batman/credits_unk.cpp:__bad_alloc_Message,4,,
 0x0093ea14,?g_unk0093ea14@@3MA,4,,batman/credits_unk.cpp
 0x0093ea18,?g_unk0093ea18@@3MA,4,,batman/credits_unk.cpp
 0x0093ea1c,?g_unk0093ea1c@@3HA,4,,batman/credits_unk.cpp
@@ -38683,6 +38771,7 @@ address,symbol,size,ctype,unit
 0x0093fb10,batman/credits_unk.cpp:_VuMtx_Identity,64,,
 0x0093fee0,?g_unk0093fee0@@3MA,4,,batman/credits_unk.cpp
 0x0093fee4,?g_unk0093fee4@@3IA,4,,batman/credits_unk.cpp
+0x0093fef0,batman/unk_004aed90.cpp:__bad_alloc_Message,4,,
 0x0093fef4,?g_unk0093fef4@@3PADA,4,,batman/unk_004aed90.cpp
 0x0093fef8,?g_unk0093fef8@@3PADA,12,,batman/unk_004aed90.cpp
 0x0093ff38,?g_unk0093ff38@@3PADA,4,,batman/unk_004aed90.cpp
@@ -38695,6 +38784,7 @@ address,symbol,size,ctype,unit
 0x0093ffb0,batman/unk_004aed90.cpp:_VuVec_Down,16,,
 0x0093ffc0,batman/unk_004aed90.cpp:_VuVec_Zero,16,,
 0x0093ffd0,batman/unk_004aed90.cpp:_VuMtx_Identity,64,,
+0x00940050,batman/unk_004b18d0.cpp:__bad_alloc_Message,4,,
 0x00940054,batman/unk_004b18d0.cpp:_g_unk00940054,4,,
 0x00940058,?g_unk00940058@@3PAEA,8,,batman/unk_004b18d0.cpp
 0x00940064,?MenuSaveSlotsWidth@@3MA,4,,batman/unk_004b18d0.cpp
@@ -38717,6 +38807,7 @@ address,symbol,size,ctype,unit
 0x00940400,batman/unk_004b18d0.cpp:_VuMtx_Identity,64,,
 0x00940528,?g_unk00940528@@3MA,4,,batman/unk_004b18d0.cpp
 0x0094052c,?g_unk0094052c@@3MA,4,,batman/unk_004b18d0.cpp
+0x00940530,batman/unk_004b5e80.cpp:__bad_alloc_Message,4,,
 0x00940534,?Unk940534@@3MA,4,,batman/unk_004b5e80.cpp
 0x00940538,?Unk940538@@3MA,4,,batman/unk_004b5e80.cpp
 0x0094053c,?Unk94053c@@3MA,4,,batman/unk_004b5e80.cpp
@@ -38728,6 +38819,7 @@ address,symbol,size,ctype,unit
 0x00940590,batman/unk_004b5e80.cpp:_VuVec_Down,16,,
 0x009405a0,batman/unk_004b5e80.cpp:_VuVec_Zero,16,,
 0x009405b0,batman/unk_004b5e80.cpp:_VuMtx_Identity,64,,
+0x00940620,batman/unk_004b69c0.cpp:__bad_alloc_Message,4,,
 0x00940624,?MissionIconBaseSize@@3MA,4,,batman/unk_004b69c0.cpp
 0x00940628,?MissionIconSelectedSize@@3MA,4,,batman/unk_004b69c0.cpp
 0x0094062c,?MissionIconGap@@3MA,4,,batman/unk_004b69c0.cpp
@@ -38746,6 +38838,7 @@ address,symbol,size,ctype,unit
 0x00940690,batman/unk_004b69c0.cpp:_VuVec_Down,16,,
 0x009406a0,batman/unk_004b69c0.cpp:_VuVec_Zero,16,,
 0x009406b0,batman/unk_004b69c0.cpp:_VuMtx_Identity,64,,
+0x00940720,batman/move_unk.cpp:__bad_alloc_Message,4,,
 0x00940728,?ForceThrowGravity@@3MA,4,,batman/move_unk.cpp
 0x0094072c,?ForceThrowSpeed@@3MA,4,,batman/move_unk.cpp
 0x00940740,?ForcePush_Speed@@3MA,4,,batman/move_unk.cpp
@@ -38809,6 +38902,7 @@ address,symbol,size,ctype,unit
 0x00942454,?g_unk00942454@@3MA,4,,batman/move_unk.cpp
 0x00942458,batman/move_unk.cpp:?hack_shoot_delay@?1??ShootCode@@YAHPAUGameObject_s@@HHHHH@Z@4MA,4,,
 0x0094245c,?g_unk0094245c@@3MA,4,,batman/move_unk.cpp
+0x00942460,batman/unk_004db840.cpp:__bad_alloc_Message,4,,
 0x00942470,batman/unk_004db840.cpp:_VuVec_X,16,,
 0x00942480,batman/unk_004db840.cpp:_VuVec_Y,16,,
 0x00942490,batman/unk_004db840.cpp:_VuVec_Z,16,,
@@ -38816,6 +38910,7 @@ address,symbol,size,ctype,unit
 0x009424b0,batman/unk_004db840.cpp:_VuVec_Down,16,,
 0x009424c0,batman/unk_004db840.cpp:_VuVec_Zero,16,,
 0x009424d0,batman/unk_004db840.cpp:_VuMtx_Identity,64,,
+0x00942540,batman/unk_004db880.cpp:__bad_alloc_Message,4,,
 0x00942550,batman/unk_004db880.cpp:_VuVec_X,16,,
 0x00942560,batman/unk_004db880.cpp:_VuVec_Y,16,,
 0x00942570,batman/unk_004db880.cpp:_VuVec_Z,16,,
@@ -38830,6 +38925,7 @@ address,symbol,size,ctype,unit
 0x009426f0,batman/unk_004db8b0.cpp:_VuVec_Down,16,,
 0x00942700,batman/unk_004db8b0.cpp:_VuVec_Zero,16,,
 0x00942710,batman/unk_004db8b0.cpp:_VuMtx_Identity,64,,
+0x00942790,batman/unk_004dbbc0.cpp:__bad_alloc_Message,4,,
 0x00942794,?g_unk00942794@@3MA,4,,batman/unk_004dbbc0.cpp
 0x00942798,?g_unk00942798@@3MA,4,,batman/unk_004dbbc0.cpp
 0x0094279c,?HudNameScale@@3MA,4,,batman/unk_004dbbc0.cpp
@@ -38904,6 +39000,7 @@ address,symbol,size,ctype,unit
 0x009428e0,batman/unk_004dbbc0.cpp:_VuVec_Down,16,,
 0x009428f0,batman/unk_004dbbc0.cpp:_VuVec_Zero,16,,
 0x00942900,batman/unk_004dbbc0.cpp:_VuMtx_Identity,64,,
+0x009429c0,batman/unk_004e26d0.cpp:__bad_alloc_Message,4,,
 0x009429c4,?g_unk009429c4@@3HA,4,,batman/unk_004e26d0.cpp
 0x009429c8,?g_unk009429c8@@3HA,4,,batman/unk_004e26d0.cpp
 0x009429cc,?g_unk009429cc@@3HA,4,,batman/unk_004e26d0.cpp
@@ -38916,6 +39013,7 @@ address,symbol,size,ctype,unit
 0x00942a60,batman/unk_004e26d0.cpp:_VuVec_Down,16,,
 0x00942a70,batman/unk_004e26d0.cpp:_VuVec_Zero,16,,
 0x00942a80,batman/unk_004e26d0.cpp:_VuMtx_Identity,64,,
+0x00942b00,batman/radio_unk.cpp:__bad_alloc_Message,4,,
 0x00942b04,?g_unk00942b04@@3MA,4,,batman/radio_unk.cpp
 0x00942b08,?g_unk00942b08@@3MA,4,,batman/radio_unk.cpp
 0x00942b0c,?g_unk00942b0c@@3MA,4,,batman/radio_unk.cpp
@@ -38926,6 +39024,7 @@ address,symbol,size,ctype,unit
 0x00942b50,batman/radio_unk.cpp:_VuVec_Down,16,,
 0x00942b60,batman/radio_unk.cpp:_VuVec_Zero,16,,
 0x00942b70,batman/radio_unk.cpp:_VuMtx_Identity,64,,
+0x00942be0,batman/unk_004e3870.cpp:__bad_alloc_Message,4,,
 0x00942bf0,batman/unk_004e3870.cpp:_VuVec_X,16,,
 0x00942c00,batman/unk_004e3870.cpp:_VuVec_Y,16,,
 0x00942c10,batman/unk_004e3870.cpp:_VuVec_Z,16,,
@@ -38933,6 +39032,7 @@ address,symbol,size,ctype,unit
 0x00942c30,batman/unk_004e3870.cpp:_VuVec_Down,16,,
 0x00942c40,batman/unk_004e3870.cpp:_VuVec_Zero,16,,
 0x00942c50,batman/unk_004e3870.cpp:_VuMtx_Identity,64,,
+0x00942cc0,batman/shop_unk.cpp:__bad_alloc_Message,4,,
 0x00942cc4,?g_unk00942cc4@@3HA,4,,batman/shop_unk.cpp
 0x00942cc8,?g_unk00942cc8@@3HA,4,,batman/shop_unk.cpp
 0x00942ccc,?g_unk00942ccc@@3HA,4,,batman/shop_unk.cpp
@@ -38977,6 +39077,7 @@ address,symbol,size,ctype,unit
 0x00942e80,?g_unk00942e80@@3MA,4,,batman/shop_unk.cpp
 0x00942e84,?g_unk00942e84@@3MA,4,,batman/shop_unk.cpp
 0x00942e88,?g_unk00942e88@@3MA,4,,batman/shop_unk.cpp
+0x00942e90,batman/unk_004efef0.cpp:__bad_alloc_Message,4,,
 0x00942e94,?g_unk00942e94@@3MA,4,,batman/unk_004efef0.cpp
 0x00942ea0,batman/unk_004efef0.cpp:_VuVec_X,16,,
 0x00942eb0,batman/unk_004efef0.cpp:_VuVec_Y,16,,
@@ -38986,6 +39087,7 @@ address,symbol,size,ctype,unit
 0x00942ef0,batman/unk_004efef0.cpp:_VuVec_Zero,16,,
 0x00942f00,batman/unk_004efef0.cpp:_VuMtx_Identity,64,,
 0x00942f64,batman/unk_004efef0.cpp:?name@?1??Signals_RegisterGizmo@@YAPAUADDGIZMOTYPE_s@@H@Z@4PADA,4,,
+0x00942f70,batman/unk_004f28c0.cpp:__bad_alloc_Message,4,,
 0x00942f80,batman/unk_004f28c0.cpp:_VuVec_X,16,,
 0x00942f90,batman/unk_004f28c0.cpp:_VuVec_Y,16,,
 0x00942fa0,batman/unk_004f28c0.cpp:_VuVec_Z,16,,
@@ -39031,6 +39133,7 @@ address,symbol,size,ctype,unit
 0x00943338,??_R0?AVShopComputer@@@8,27,,batman/unk_004f6ca0.cpp
 0x00943358,??_R0?AVSecurityCamera@@@8,29,,batman/unk_004f6ca0.cpp
 0x0094337c,??_R0?AVLightFlickerOverlay@@@8,34,,batman/unk_004f6ca0.cpp
+0x009433b0,batman/unk_004f9850.cpp:__bad_alloc_Message,4,,
 0x009433b8,?g_unk009433b8@@3PAUTEXTENTRY@@A,2168,,batman/unk_004f9850.cpp
 0x00943c30,batman/unk_004f9850.cpp:_VuVec_X,16,,
 0x00943c40,batman/unk_004f9850.cpp:_VuVec_Y,16,,
@@ -39040,6 +39143,7 @@ address,symbol,size,ctype,unit
 0x00943c80,batman/unk_004f9850.cpp:_VuVec_Zero,16,,
 0x00943c90,batman/unk_004f9850.cpp:_VuMtx_Identity,64,,
 0x00943cd0,?g_unk00943cd0@@3PAULANGUAGEDATA_s@@A,56,,batman/unk_004f9850.cpp
+0x00943ef0,batman/thermaldetonators_unk.cpp:__bad_alloc_Message,4,,
 0x00943f00,batman/thermaldetonators_unk.cpp:_VuVec_X,16,,
 0x00943f10,batman/thermaldetonators_unk.cpp:_VuVec_Y,16,,
 0x00943f20,batman/thermaldetonators_unk.cpp:_VuVec_Z,16,,
@@ -39047,6 +39151,7 @@ address,symbol,size,ctype,unit
 0x00943f40,batman/thermaldetonators_unk.cpp:_VuVec_Down,16,,
 0x00943f50,batman/thermaldetonators_unk.cpp:_VuVec_Zero,16,,
 0x00943f60,batman/thermaldetonators_unk.cpp:_VuMtx_Identity,64,,
+0x00943fd0,batman/unk_004fbc90.cpp:__bad_alloc_Message,4,,
 0x00943fd4,?g_unk00943fd4@@3PAUTORPEDO_TYPE_s@@A,40,,batman/unk_004fbc90.cpp
 0x00943ffc,?g_unk00943ffc@@3MA,4,,batman/unk_004fbc90.cpp
 0x00944000,?g_unk00944000@@3MA,4,,batman/unk_004fbc90.cpp
@@ -39058,6 +39163,7 @@ address,symbol,size,ctype,unit
 0x00944060,batman/unk_004fbc90.cpp:_VuVec_Zero,16,,
 0x00944070,batman/unk_004fbc90.cpp:_VuMtx_Identity,64,,
 0x009440dc,?g_unk009440dc@@3MA,4,,batman/unk_004fbc90.cpp
+0x009440e0,batman/unk_004ff120.cpp:__bad_alloc_Message,4,,
 0x009440e4,?g_unk009440e4@@3PAUTRANSFORM_TYPE_s@@A,24,,batman/unk_004ff120.cpp
 0x00944100,batman/unk_004ff120.cpp:_VuVec_X,16,,
 0x00944110,batman/unk_004ff120.cpp:_VuVec_Y,16,,
@@ -39068,6 +39174,7 @@ address,symbol,size,ctype,unit
 0x00944160,batman/unk_004ff120.cpp:_VuMtx_Identity,64,,
 0x009441c8,?g_unk009441c8@@3FA,2,,batman/unk_004ff120.cpp
 0x009441cc,?g_unk009441cc@@3MA,4,,batman/unk_004ff120.cpp
+0x009441d0,batman/unk_00500e50.cpp:__bad_alloc_Message,4,,
 0x009441e0,batman/unk_00500e50.cpp:_VuVec_X,16,,
 0x009441f0,batman/unk_00500e50.cpp:_VuVec_Y,16,,
 0x00944200,batman/unk_00500e50.cpp:_VuVec_Z,16,,
@@ -39075,6 +39182,7 @@ address,symbol,size,ctype,unit
 0x00944220,batman/unk_00500e50.cpp:_VuVec_Down,16,,
 0x00944230,batman/unk_00500e50.cpp:_VuVec_Zero,16,,
 0x00944240,batman/unk_00500e50.cpp:_VuMtx_Identity,64,,
+0x009442b0,batman/unk_005010c0.cpp:__bad_alloc_Message,4,,
 0x009442c0,batman/unk_005010c0.cpp:_VuVec_X,16,,
 0x009442d0,batman/unk_005010c0.cpp:_VuVec_Y,16,,
 0x009442e0,batman/unk_005010c0.cpp:_VuVec_Z,16,,
@@ -39082,6 +39190,7 @@ address,symbol,size,ctype,unit
 0x00944300,batman/unk_005010c0.cpp:_VuVec_Down,16,,
 0x00944310,batman/unk_005010c0.cpp:_VuVec_Zero,16,,
 0x00944320,batman/unk_005010c0.cpp:_VuMtx_Identity,64,,
+0x00944390,batman/unk_00501900.cpp:__bad_alloc_Message,4,,
 0x00944394,?g_unk00944394@@3PAUnuvec_s@@A,48,,batman/unk_00501900.cpp
 0x009443c4,batman/unk_00501900.cpp:_g_unk009443c4,4,,
 0x009443c8,batman/unk_00501900.cpp:_g_unk009443c8,4,,
@@ -39140,6 +39249,7 @@ address,symbol,size,ctype,unit
 0x009446d4,?g_unk009446d4@@3MA,4,,batman/levels_unk.cpp
 0x009446d8,?g_unk009446d8@@3MA,4,,batman/levels_unk.cpp
 0x00944714,?g_unk00944714@@3MA,4,,batman/levels_unk.cpp
+0x00944720,batman/unk_0050bda0.cpp:__bad_alloc_Message,4,,
 0x00944724,?g_unk00944724@@3MA,4,,batman/unk_0050bda0.cpp
 0x00944728,batman/unk_0050bda0.cpp:_g_unk00944728,4,,
 0x0094472c,batman/unk_0050bda0.cpp:_g_unk0094472c,4,,
@@ -39157,6 +39267,7 @@ address,symbol,size,ctype,unit
 0x009447c0,batman/unk_0050bda0.cpp:_VuMtx_Identity,64,,
 0x0094482c,?g_unk0094482c@@3MA,4,,batman/levels_unk.cpp
 0x00944830,?g_unk00944830@@3MA,4,,batman/levels_unk.cpp
+0x00944840,batman/unk_00511810.cpp:__bad_alloc_Message,4,,
 0x00944850,batman/unk_00511810.cpp:_VuVec_X,16,,
 0x00944860,batman/unk_00511810.cpp:_VuVec_Y,16,,
 0x00944870,batman/unk_00511810.cpp:_VuVec_Z,16,,
@@ -39164,6 +39275,7 @@ address,symbol,size,ctype,unit
 0x00944890,batman/unk_00511810.cpp:_VuVec_Down,16,,
 0x009448a0,batman/unk_00511810.cpp:_VuVec_Zero,16,,
 0x009448b0,batman/unk_00511810.cpp:_VuMtx_Identity,64,,
+0x00944920,batman/unk_00511a40.cpp:__bad_alloc_Message,4,,
 0x00944924,batman/unk_00511a40.cpp:_g_unk00944924,4,,
 0x00944930,batman/unk_00511a40.cpp:_VuVec_X,16,,
 0x00944940,batman/unk_00511a40.cpp:_VuVec_Y,16,,
@@ -39174,6 +39286,7 @@ address,symbol,size,ctype,unit
 0x00944990,batman/unk_00511a40.cpp:_VuMtx_Identity,64,,
 0x00944a08,?g_unk00944a08@@3MA,4,,batman/levels_unk.cpp
 0x00944a0c,?g_unk00944a0c@@3MA,4,,batman/levels_unk.cpp
+0x00944a10,batman/unk_00512030.cpp:__bad_alloc_Message,4,,
 0x00944a20,batman/unk_00512030.cpp:_VuVec_X,16,,
 0x00944a30,batman/unk_00512030.cpp:_VuVec_Y,16,,
 0x00944a40,batman/unk_00512030.cpp:_VuVec_Z,16,,
@@ -39181,6 +39294,7 @@ address,symbol,size,ctype,unit
 0x00944a60,batman/unk_00512030.cpp:_VuVec_Down,16,,
 0x00944a70,batman/unk_00512030.cpp:_VuVec_Zero,16,,
 0x00944a80,batman/unk_00512030.cpp:_VuMtx_Identity,64,,
+0x00944b00,batman/unk_00512500.cpp:__bad_alloc_Message,4,,
 0x00944b10,batman/unk_00512500.cpp:_VuVec_X,16,,
 0x00944b20,batman/unk_00512500.cpp:_VuVec_Y,16,,
 0x00944b30,batman/unk_00512500.cpp:_VuVec_Z,16,,
@@ -39188,6 +39302,7 @@ address,symbol,size,ctype,unit
 0x00944b50,batman/unk_00512500.cpp:_VuVec_Down,16,,
 0x00944b60,batman/unk_00512500.cpp:_VuVec_Zero,16,,
 0x00944b70,batman/unk_00512500.cpp:_VuMtx_Identity,64,,
+0x00944bf0,batman/levels_unk.cpp:__bad_alloc_Message,4,,
 0x00944bf4,?m_noFocusCameraTime@SecurityCamera@@2MA,4,,batman/levels_unk.cpp
 0x00944c00,batman/levels_unk.cpp:_VuVec_X,16,,
 0x00944c10,batman/levels_unk.cpp:_VuVec_Y,16,,
@@ -39197,6 +39312,7 @@ address,symbol,size,ctype,unit
 0x00944c50,batman/levels_unk.cpp:_VuVec_Zero,16,,
 0x00944c60,batman/levels_unk.cpp:_VuMtx_Identity,64,,
 0x00944ca0,?g_unk00944ca0@@3PAMA,16,,batman/levels_unk.cpp
+0x00944ce0,batman/unk_00514310.cpp:__bad_alloc_Message,4,,
 0x00944ce4,?g_shopIconNames@@3PAPADA,28,,batman/unk_00514310.cpp
 0x00944d00,?g_unk00944d00@@3PAUnufpcomjmp_s@@A,56,,batman/unk_00514310.cpp
 0x00944d40,batman/unk_00514310.cpp:_VuVec_X,16,,
@@ -39209,6 +39325,7 @@ address,symbol,size,ctype,unit
 0x00944df0,?g_unk00944df0@@3PAMA,16,,batman/unk_00514310.cpp
 0x00944e3c,?g_unk00944e3c@@3MA,4,,batman/unk_00514310.cpp
 0x00944e40,?g_unk00944e40@@3PAEA,8,,batman/unk_00514310.cpp
+0x00944e50,batman/worldmap_unk.cpp:__bad_alloc_Message,4,,
 0x00944e54,?g_unk00944e54@@3PAPADA,28,,batman/worldmap_unk.cpp
 0x00944e70,batman/worldmap_unk.cpp:_VuVec_X,16,,
 0x00944e80,batman/worldmap_unk.cpp:_VuVec_Y,16,,
@@ -39304,7 +39421,21 @@ address,symbol,size,ctype,unit
 0x0094c3d4,?PcToggleKeys@@3UPC_STICKYKEYS@@A,8,,batman/pc/windows.cpp
 0x0094c3dc,?PcFilterKeys@@3UPC_FILTERKEYS@@A,24,,batman/pc/windows.cpp
 0x0094c3f4,batman/pc/windows.cpp:_g_unk0094c3f4,4,,
+0x0094c400,batman/pc/windows.cpp:_VuVec_X,16,,
+0x0094c410,batman/pc/windows.cpp:_VuVec_Y,16,,
+0x0094c420,batman/pc/windows.cpp:_VuVec_Z,16,,
+0x0094c430,batman/pc/windows.cpp:_VuVec_Up,16,,
+0x0094c440,batman/pc/windows.cpp:_VuVec_Down,16,,
+0x0094c450,batman/pc/windows.cpp:_VuVec_Zero,16,,
+0x0094c460,batman/pc/windows.cpp:_VuMtx_Identity,64,,
 0x0094c4a0,nu2api/nu3d/nuscratch_android_unk.cpp:_ps2_scratch_free,4,,
+0x0094c500,nu2api/nu3d/nuscratch_android_unk.cpp:_VuVec_X,16,,
+0x0094c510,nu2api/nu3d/nuscratch_android_unk.cpp:_VuVec_Y,16,,
+0x0094c520,nu2api/nu3d/nuscratch_android_unk.cpp:_VuVec_Z,16,,
+0x0094c530,nu2api/nu3d/nuscratch_android_unk.cpp:_VuVec_Up,16,,
+0x0094c540,nu2api/nu3d/nuscratch_android_unk.cpp:_VuVec_Down,16,,
+0x0094c550,nu2api/nu3d/nuscratch_android_unk.cpp:_VuVec_Zero,16,,
+0x0094c560,nu2api/nu3d/nuscratch_android_unk.cpp:_VuMtx_Identity,64,,
 0x0094c5a0,?g_dmaTag0094c5a0@@3UDmaTagPc@@A,16,,nu2api/nu3d/nuscratch_android_unk.cpp
 0x0094c5b0,?g_pcStrings_lang3@@3PAUPCStringEntry@@A,328,,nu2api/nu3d/unk_00528c90.cpp
 0x0094c6f8,?g_pcStrings_default@@3PAUPCStringEntry@@A,328,,nu2api/nu3d/unk_00528c90.cpp
@@ -39320,6 +39451,13 @@ address,symbol,size,ctype,unit
 0x0094cef0,nu2api/nu3d/unk_00528c90.cpp:_VuVec_Down,16,,
 0x0094cf00,nu2api/nu3d/unk_00528c90.cpp:_VuVec_Zero,16,,
 0x0094cf10,nu2api/nu3d/unk_00528c90.cpp:_VuMtx_Identity,64,,
+0x0094cf50,nu2api/nu3d/unk_00528df0.cpp:_VuVec_X,16,,
+0x0094cf60,nu2api/nu3d/unk_00528df0.cpp:_VuVec_Y,16,,
+0x0094cf70,nu2api/nu3d/unk_00528df0.cpp:_VuVec_Z,16,,
+0x0094cf80,nu2api/nu3d/unk_00528df0.cpp:_VuVec_Up,16,,
+0x0094cf90,nu2api/nu3d/unk_00528df0.cpp:_VuVec_Down,16,,
+0x0094cfa0,nu2api/nu3d/unk_00528df0.cpp:_VuVec_Zero,16,,
+0x0094cfb0,nu2api/nu3d/unk_00528df0.cpp:_VuMtx_Identity,64,,
 0x0094cff0,?g_unk0094cff0@@3PAU_D3DVERTEXELEMENT9@@A,48,,batman/pc/d3dCore.cpp
 0x0094d020,?g_unk0094d020@@3PAU_D3DVERTEXELEMENT9@@A,32,,batman/pc/d3dCore.cpp
 0x0094d040,?PCGraphicsMultisampleTypes@@3PAIA,20,,batman/pc/d3dCore.cpp
@@ -39332,6 +39470,13 @@ address,symbol,size,ctype,unit
 0x0094d2d0,batman/pc/d3dCore.cpp:_VuVec_Zero,16,,
 0x0094d2e0,batman/pc/d3dCore.cpp:_VuMtx_Identity,64,,
 0x0094d324,?PCDeviceStateCacheEnabled@@3EA,1,,nu2api/nuwin32/d3dCalls_unk.cpp
+0x0094d3a0,nu2api/nuwin32/d3dCalls_unk.cpp:_VuVec_X,16,,
+0x0094d3b0,nu2api/nuwin32/d3dCalls_unk.cpp:_VuVec_Y,16,,
+0x0094d3c0,nu2api/nuwin32/d3dCalls_unk.cpp:_VuVec_Z,16,,
+0x0094d3d0,nu2api/nuwin32/d3dCalls_unk.cpp:_VuVec_Up,16,,
+0x0094d3e0,nu2api/nuwin32/d3dCalls_unk.cpp:_VuVec_Down,16,,
+0x0094d3f0,nu2api/nuwin32/d3dCalls_unk.cpp:_VuVec_Zero,16,,
+0x0094d400,nu2api/nuwin32/d3dCalls_unk.cpp:_VuMtx_Identity,64,,
 0x0094d440,?CpuVendorAmd@@3UCpuVendorWords@@A,12,,nu2api/nuwin32/d3dCalls_unk.cpp
 0x0094d450,?CpuVendorCyrix@@3UCpuVendorWords@@A,12,,nu2api/nuwin32/d3dCalls_unk.cpp
 0x0094d460,?CpuVendorName@@3UCpuVendorWords@@A,12,,nu2api/nuwin32/d3dCalls_unk.cpp
@@ -39384,7 +39529,28 @@ address,symbol,size,ctype,unit
 0x0094dcd0,nu2api/numusic/numusic_unk.cpp:_VuVec_Down,16,,
 0x0094dce0,nu2api/numusic/numusic_unk.cpp:_VuVec_Zero,16,,
 0x0094dcf0,nu2api/numusic/numusic_unk.cpp:_VuMtx_Identity,64,,
+0x0094dd70,batman/soundqueue_unk.cpp:_VuVec_X,16,,
+0x0094dd80,batman/soundqueue_unk.cpp:_VuVec_Y,16,,
+0x0094dd90,batman/soundqueue_unk.cpp:_VuVec_Z,16,,
+0x0094dda0,batman/soundqueue_unk.cpp:_VuVec_Up,16,,
+0x0094ddb0,batman/soundqueue_unk.cpp:_VuVec_Down,16,,
+0x0094ddc0,batman/soundqueue_unk.cpp:_VuVec_Zero,16,,
+0x0094ddd0,batman/soundqueue_unk.cpp:_VuMtx_Identity,64,,
 0x0094de10,??_R0?AVWavReader@@@8,24,,batman/pc/oggreader.cpp
+0x0094de30,batman/wavreader_unk.cpp:_VuVec_X,16,,
+0x0094de40,batman/wavreader_unk.cpp:_VuVec_Y,16,,
+0x0094de50,batman/wavreader_unk.cpp:_VuVec_Z,16,,
+0x0094de60,batman/wavreader_unk.cpp:_VuVec_Up,16,,
+0x0094de70,batman/wavreader_unk.cpp:_VuVec_Down,16,,
+0x0094de80,batman/wavreader_unk.cpp:_VuVec_Zero,16,,
+0x0094de90,batman/wavreader_unk.cpp:_VuMtx_Identity,64,,
+0x0094df10,batman/pc/oggreader.cpp:_VuVec_X,16,,
+0x0094df20,batman/pc/oggreader.cpp:_VuVec_Y,16,,
+0x0094df30,batman/pc/oggreader.cpp:_VuVec_Z,16,,
+0x0094df40,batman/pc/oggreader.cpp:_VuVec_Up,16,,
+0x0094df50,batman/pc/oggreader.cpp:_VuVec_Down,16,,
+0x0094df60,batman/pc/oggreader.cpp:_VuVec_Zero,16,,
+0x0094df70,batman/pc/oggreader.cpp:_VuMtx_Identity,64,,
 0x0094dfb0,??_R0?AVOggReader@@@8,24,,batman/pc/oggreader.cpp
 0x0094e008,_analysis_noisy,4,,lib/libvorbis/lib/analysis.c
 0x0094e010,lib/libvorbis/lib/psy.c:_ATH,352,,
@@ -39488,6 +39654,7 @@ address,symbol,size,ctype,unit
 0x0095d1c0,gameapi/unk_00584760.cpp:_VuVec_Down,16,,
 0x0095d1d0,gameapi/unk_00584760.cpp:_VuVec_Zero,16,,
 0x0095d1e0,gameapi/unk_00584760.cpp:_VuMtx_Identity,64,,
+0x0095d220,gameapi/unk_0058b6b0.cpp:__bad_alloc_Message,4,,
 0x0095d224,?g_unk0095d224@@3MA,4,,gameapi/unk_0058b6b0.cpp
 0x0095d228,?g_unk0095d228@@3MA,4,,gameapi/unk_0058b6b0.cpp
 0x0095d22c,?g_unk0095d22c@@3MA,4,,gameapi/unk_0058b6b0.cpp
@@ -39504,6 +39671,13 @@ address,symbol,size,ctype,unit
 0x0095d2a8,?g_unk0095d2a8@@3PAPADA,64,,gameapi/unk_0058b6b0.cpp
 0x0095d2e8,?rtlwob@@3MA,4,,gameapi/unk_0058b6b0.cpp
 0x0095d2ec,?rtltimer1adv@@3MA,4,,gameapi/unk_0058b6b0.cpp
+0x0095d2f0,gameapi/unk_0058b6b0.cpp:_VuVec_X,16,,
+0x0095d300,gameapi/unk_0058b6b0.cpp:_VuVec_Y,16,,
+0x0095d310,gameapi/unk_0058b6b0.cpp:_VuVec_Z,16,,
+0x0095d320,gameapi/unk_0058b6b0.cpp:_VuVec_Up,16,,
+0x0095d330,gameapi/unk_0058b6b0.cpp:_VuVec_Down,16,,
+0x0095d340,gameapi/unk_0058b6b0.cpp:_VuVec_Zero,16,,
+0x0095d350,gameapi/unk_0058b6b0.cpp:_VuMtx_Identity,64,,
 0x0095d390,?theRTLHelper@@3VRTLHelper@@A,140,,gameapi/unk_0058b6b0.cpp
 0x0095d41c,?theFogHelper@@3VFogHelper@@A,8,,gameapi/unk_0058b6b0.cpp
 0x0095d424,??_R0?AVEdClassInterface@@@8,31,,gameapi/edtools/edtoolsall_unk.cpp
@@ -39579,6 +39753,7 @@ address,symbol,size,ctype,unit
 0x0095db00,gameapi/edtools/edfile_unk.cpp:_VuVec_Down,16,,
 0x0095db10,gameapi/edtools/edfile_unk.cpp:_VuVec_Zero,16,,
 0x0095db20,gameapi/edtools/edfile_unk.cpp:_VuMtx_Identity,64,,
+0x0095db60,batman/unk_0059d660.cpp:__bad_alloc_Message,4,,
 0x0095db64,?Text_ErrString@@3PADA,4,,batman/unk_0059d660.cpp
 0x0095db68,?txt_NULL@@3PADA,4,,batman/unk_0059d660.cpp
 0x0095db6c,?txt_UNKNOWN@@3PADA,4,,batman/unk_0059d660.cpp
@@ -39615,6 +39790,7 @@ address,symbol,size,ctype,unit
 0x0095dc30,batman/unk_0059d660.cpp:_VuVec_Zero,16,,
 0x0095dc40,batman/unk_0059d660.cpp:_VuMtx_Identity,64,,
 0x0095dc80,?g_unk0095dc80@@3PAULANGUAGEDATA_s@@A,56,,batman/unk_0059d660.cpp
+0x0095dcc0,gameapi/unk_0059ef30.cpp:__bad_alloc_Message,4,,
 0x0095dcd0,gameapi/unk_0059ef30.cpp:_VuVec_X,16,,
 0x0095dce0,gameapi/unk_0059ef30.cpp:_VuVec_Y,16,,
 0x0095dcf0,gameapi/unk_0059ef30.cpp:_VuVec_Z,16,,
@@ -39622,6 +39798,7 @@ address,symbol,size,ctype,unit
 0x0095dd10,gameapi/unk_0059ef30.cpp:_VuVec_Down,16,,
 0x0095dd20,gameapi/unk_0059ef30.cpp:_VuVec_Zero,16,,
 0x0095dd30,gameapi/unk_0059ef30.cpp:_VuMtx_Identity,64,,
+0x0095dd70,gameapi/unk_0059f120.cpp:__bad_alloc_Message,4,,
 0x0095dd74,?sticky_attack_timeout@@3PAMA,8,,gameapi/unk_0059f120.cpp
 0x0095dd7c,?g_unk0095dd7c@@3PAHA,24,,gameapi/unk_0059f120.cpp
 0x0095dd94,?GameAudio@@3PAUGAMEAUDIO@@A,4,,gameapi/unk_0059f120.cpp
@@ -39640,6 +39817,7 @@ address,symbol,size,ctype,unit
 0x0095e510,gameapi/unk_0059f120.cpp:_VuVec_Down,16,,
 0x0095e520,gameapi/unk_0059f120.cpp:_VuVec_Zero,16,,
 0x0095e530,gameapi/unk_0059f120.cpp:_VuMtx_Identity,64,,
+0x0095e570,batman/unk_005a1020.cpp:__bad_alloc_Message,4,,
 0x0095e580,batman/unk_005a1020.cpp:_VuVec_X,16,,
 0x0095e590,batman/unk_005a1020.cpp:_VuVec_Y,16,,
 0x0095e5a0,batman/unk_005a1020.cpp:_VuVec_Z,16,,
@@ -39647,6 +39825,7 @@ address,symbol,size,ctype,unit
 0x0095e5c0,batman/unk_005a1020.cpp:_VuVec_Down,16,,
 0x0095e5d0,batman/unk_005a1020.cpp:_VuVec_Zero,16,,
 0x0095e5e0,batman/unk_005a1020.cpp:_VuMtx_Identity,64,,
+0x0095e620,gameapi/unk_005a16e0.cpp:__bad_alloc_Message,4,,
 0x0095e624,?GameCam@@3PAUGAMECAMERA_s@@A,4,,gameapi/unk_005a16e0.cpp
 0x0095e628,?g_unk0095e628@@3HA,4,,gameapi/unk_005a16e0.cpp
 0x0095e62c,?g_unk0095e62c@@3HA,4,,gameapi/unk_005a16e0.cpp
@@ -39665,6 +39844,7 @@ address,symbol,size,ctype,unit
 0x0095e6c0,gameapi/unk_005a16e0.cpp:_VuVec_Down,16,,
 0x0095e6d0,gameapi/unk_005a16e0.cpp:_VuVec_Zero,16,,
 0x0095e6e0,gameapi/unk_005a16e0.cpp:_VuMtx_Identity,64,,
+0x0095e720,gameapi/gamepads_unk.cpp:__bad_alloc_Message,4,,
 0x0095e724,?g_unk0095e724@@3IA,4,,gameapi/gamepads_unk.cpp
 0x0095e728,?g_unk0095e728@@3IA,4,,gameapi/gamepads_unk.cpp
 0x0095e72c,?g_unk0095e72c@@3IA,4,,gameapi/gamepads_unk.cpp
@@ -39689,6 +39869,7 @@ address,symbol,size,ctype,unit
 0x0095e7d0,gameapi/gamepads_unk.cpp:_VuVec_Down,16,,
 0x0095e7e0,gameapi/gamepads_unk.cpp:_VuVec_Zero,16,,
 0x0095e7f0,gameapi/gamepads_unk.cpp:_VuMtx_Identity,64,,
+0x0095e830,gameapi/screen_unk.cpp:__bad_alloc_Message,4,,
 0x0095e834,?g_unk0095e834@@3HA,4,,gameapi/screen_unk.cpp
 0x0095e838,?g_backdropColourBlend@@3MA,4,,gameapi/screen_unk.cpp
 0x0095e83c,?g_unk0095e83c@@3MA,4,,gameapi/screen_unk.cpp
@@ -39719,6 +39900,7 @@ address,symbol,size,ctype,unit
 0x0095e9dc,??_R0?AVStillScreen@@@8,26,,gameapi/screen_unk.cpp
 0x0095e9f8,?g_unk0095e9f8@@3HA,4,,gameapi/screen_unk.cpp
 0x0095e9fc,?g_unk0095e9fc@@3HA,4,,gameapi/screen_unk.cpp
+0x0095ea00,gameapi/unk_005a63a0.cpp:__bad_alloc_Message,4,,
 0x0095ea04,?g_unk0095ea04@@3PAUTECHNOTYPE@@A,4,,gameapi/unk_005a63a0.cpp
 0x0095ea08,?g_unk0095ea08@@3PAUTECHNOTYPE@@A,320,,gameapi/unk_005a63a0.cpp
 0x0095eb48,?g_unk0095eb48@@3PAPAUTECHNOTYPE@@A,4,,gameapi/unk_005a63a0.cpp
@@ -39732,6 +39914,7 @@ address,symbol,size,ctype,unit
 0x0095ebb0,gameapi/unk_005a63a0.cpp:_VuVec_Zero,16,,
 0x0095ebc0,gameapi/unk_005a63a0.cpp:_VuMtx_Identity,64,,
 0x0095ec00,gameapi/unk_005a63a0.cpp:?name@?1??Technos_RegisterGizmo@@YAPAUADDGIZMOTYPE_s@@H@Z@4PADA,4,,
+0x0095ec10,gameapi/techno_unk.cpp:__bad_alloc_Message,4,,
 0x0095ec14,?GrapplePointOffset@@3Unuvec_s@@A,12,,gameapi/techno_unk.cpp
 0x0095ec20,?g_unk0095ec20@@3HA,4,,gameapi/techno_unk.cpp
 0x0095ec24,?g_unk0095ec24@@3HA,4,,gameapi/techno_unk.cpp
@@ -39750,6 +39933,7 @@ address,symbol,size,ctype,unit
 0x0095ecc0,gameapi/techno_unk.cpp:_VuMtx_Identity,64,,
 0x0095ed00,?g_unk0095ed00@@3MA,4,,gameapi/techno_unk.cpp
 0x0095ed04,gameapi/techno_unk.cpp:?name@?1??Grapples_RegisterGizmo@@YAPAUADDGIZMOTYPE_s@@H@Z@4PADA,4,,
+0x0095ed10,gameapi/utilities_unk.cpp:__bad_alloc_Message,4,,
 0x0095ed14,?v100@@3Unuvec_s@@A,12,,gameapi/utilities_unk.cpp
 0x0095ed20,?v010@@3Unuvec_s@@A,12,,gameapi/utilities_unk.cpp
 0x0095ed2c,?v001@@3Unuvec_s@@A,12,,gameapi/utilities_unk.cpp
@@ -39770,6 +39954,7 @@ address,symbol,size,ctype,unit
 0x0095ee00,gameapi/utilities_unk.cpp:_VuMtx_Identity,64,,
 0x0095ee40,?g_unk0095ee40@@3HA,4,,gameapi/utilities_unk.cpp
 0x0095ee44,?g_unk0095ee44@@3MA,4,,gameapi/utilities_unk.cpp
+0x0095ee50,gameapi/unk_005b2cc0.cpp:__bad_alloc_Message,4,,
 0x0095ee54,?LEGOTHINGSSCENE_TER_SPINBASE@@3HA,4,,gameapi/unk_005b2cc0.cpp
 0x0095ee58,?LEGOTHINGSSCENE_TER_SPINARM@@3HA,4,,gameapi/unk_005b2cc0.cpp
 0x0095ee5c,?GizSpinnerGDeb_Fail@@3PAFA,6,,gameapi/unk_005b2cc0.cpp
@@ -39782,7 +39967,10 @@ address,symbol,size,ctype,unit
 0x0095eec0,gameapi/unk_005b2cc0.cpp:_VuVec_Down,16,,
 0x0095eed0,gameapi/unk_005b2cc0.cpp:_VuVec_Zero,16,,
 0x0095eee0,gameapi/unk_005b2cc0.cpp:_VuMtx_Identity,64,,
+0x0095ef20,gameapi/unk_005b6c30.cpp:__bad_alloc_Message,4,,
 0x0095ef24,?obstacle_gizmotype_id@@3HA,4,,gameapi/unk_005b6c30.cpp
+0x0095ef2c,?ObstaclePlayTypeNames_unk@@3PAPADA,24,,gameapi/unk_005b6c30.cpp
+0x0095ef44,?ObstacleTriggerTypeNames_unk@@3PAPADA,36,,gameapi/unk_005b6c30.cpp
 0x0095ef68,?GizObstacleUpdateFns@@3PAP6AXPAUGIZOBSTACLE_s@@@ZA,32,,gameapi/unk_005b6c30.cpp
 0x0095ef90,gameapi/unk_005b6c30.cpp:_VuVec_X,16,,
 0x0095efa0,gameapi/unk_005b6c30.cpp:_VuVec_Y,16,,
@@ -39792,6 +39980,7 @@ address,symbol,size,ctype,unit
 0x0095efe0,gameapi/unk_005b6c30.cpp:_VuVec_Zero,16,,
 0x0095eff0,gameapi/unk_005b6c30.cpp:_VuMtx_Identity,64,,
 0x0095f030,gameapi/unk_005b6c30.cpp:?name@?1??GizObstacles_RegisterGizmo@@YAPAUADDGIZMOTYPE_s@@H@Z@4PADA,4,,
+0x0095f040,batman/unk_005b9e10.cpp:__bad_alloc_Message,4,,
 0x0095f044,?g_unk0095f044@@3MA,4,,batman/unk_005b9e10.cpp
 0x0095f048,?lever_gizmotype_id@@3HA,4,,batman/unk_005b9e10.cpp
 0x0095f04c,?g_unk0095f04c@@3HA,4,,batman/unk_005b9e10.cpp
@@ -39814,6 +40003,7 @@ address,symbol,size,ctype,unit
 0x0095f1f0,gameapi/gizmo_unk.cpp:_VuVec_Zero,16,,
 0x0095f200,gameapi/gizmo_unk.cpp:_VuMtx_Identity,64,,
 0x0095f240,?GizmoInfoVersion@@3HA,4,,gameapi/gizmo_unk.cpp
+0x0095f250,batman/unk_005bd6c0.cpp:__bad_alloc_Message,4,,
 0x0095f260,batman/unk_005bd6c0.cpp:_VuVec_X,16,,
 0x0095f270,batman/unk_005bd6c0.cpp:_VuVec_Y,16,,
 0x0095f280,batman/unk_005bd6c0.cpp:_VuVec_Z,16,,
@@ -39821,6 +40011,7 @@ address,symbol,size,ctype,unit
 0x0095f2a0,batman/unk_005bd6c0.cpp:_VuVec_Down,16,,
 0x0095f2b0,batman/unk_005bd6c0.cpp:_VuVec_Zero,16,,
 0x0095f2c0,batman/unk_005bd6c0.cpp:_VuMtx_Identity,64,,
+0x0095f300,batman/unk_005bd700.cpp:__bad_alloc_Message,4,,
 0x0095f304,?SuperStoryEpisode@@3HA,4,,batman/unk_005bd700.cpp
 0x0095f308,?pause_i_pad@@3HA,4,,batman/unk_005bd700.cpp
 0x0095f30c,?g_unk0095f30c@@3HA,4,,batman/unk_005bd700.cpp
@@ -39833,6 +40024,7 @@ address,symbol,size,ctype,unit
 0x0095f360,batman/unk_005bd700.cpp:_VuVec_Down,16,,
 0x0095f370,batman/unk_005bd700.cpp:_VuVec_Zero,16,,
 0x0095f380,batman/unk_005bd700.cpp:_VuMtx_Identity,64,,
+0x0095f3c0,batman/unk_005be590.cpp:__bad_alloc_Message,4,,
 0x0095f3d0,batman/unk_005be590.cpp:_VuVec_X,16,,
 0x0095f3e0,batman/unk_005be590.cpp:_VuVec_Y,16,,
 0x0095f3f0,batman/unk_005be590.cpp:_VuVec_Z,16,,
@@ -39840,6 +40032,7 @@ address,symbol,size,ctype,unit
 0x0095f410,batman/unk_005be590.cpp:_VuVec_Down,16,,
 0x0095f420,batman/unk_005be590.cpp:_VuVec_Zero,16,,
 0x0095f430,batman/unk_005be590.cpp:_VuMtx_Identity,64,,
+0x0095f470,gameapi/gameobjects_unk.cpp:__bad_alloc_Message,4,,
 0x0095f474,?g_unk0095f474@@3HA,4,,gameapi/gameobjects_unk.cpp
 0x0095f478,?g_unk0095f478@@3HA,4,,gameapi/gameobjects_unk.cpp
 0x0095f47c,?g_unk0095f47c@@3HA,4,,gameapi/gameobjects_unk.cpp
@@ -39931,6 +40124,7 @@ address,symbol,size,ctype,unit
 0x0095f610,gameapi/unk_005c1190.cpp:_VuVec_Down,16,,
 0x0095f620,gameapi/unk_005c1190.cpp:_VuVec_Zero,16,,
 0x0095f630,gameapi/unk_005c1190.cpp:_VuMtx_Identity,64,,
+0x0095f670,gameapi/unk_005c1260.cpp:__bad_alloc_Message,4,,
 0x0095f674,?g_unk0095f674@@3HA,4,,gameapi/unk_005c1260.cpp
 0x0095f678,?g_unk0095f678@@3HA,4,,gameapi/unk_005c1260.cpp
 0x0095f67c,?PlayerID@@3PAHA,8,,gameapi/unk_005c1260.cpp
@@ -39960,6 +40154,7 @@ address,symbol,size,ctype,unit
 0x0095f760,gameapi/unk_005c1260.cpp:_VuVec_Down,16,,
 0x0095f770,gameapi/unk_005c1260.cpp:_VuVec_Zero,16,,
 0x0095f780,gameapi/unk_005c1260.cpp:_VuMtx_Identity,64,,
+0x0095f7c0,batman/unk_005c3620.cpp:__bad_alloc_Message,4,,
 0x0095f7d0,batman/unk_005c3620.cpp:_VuVec_X,16,,
 0x0095f7e0,batman/unk_005c3620.cpp:_VuVec_Y,16,,
 0x0095f7f0,batman/unk_005c3620.cpp:_VuVec_Z,16,,
@@ -39969,6 +40164,7 @@ address,symbol,size,ctype,unit
 0x0095f830,batman/unk_005c3620.cpp:_VuMtx_Identity,64,,
 0x0095f870,?g_unk0095f870@@3PAMA,16,,batman/unk_005c3620.cpp
 0x0095f880,?g_unk0095f880@@3EA,1,,batman/unk_005c3620.cpp
+0x0095f890,gameapi/terrain_unk.cpp:__bad_alloc_Message,4,,
 0x0095f894,?WORLD@@3PAUWORLDINFO_s@@A,4,,gameapi/terrain_unk.cpp
 0x0095f898,?LWORLD@@3PAUWORLDINFO_s@@A,4,,gameapi/terrain_unk.cpp
 0x0095f89c,?g_unk0095f89c@@3HA,4,,gameapi/terrain_unk.cpp
@@ -39982,6 +40178,7 @@ address,symbol,size,ctype,unit
 0x0095f8f0,gameapi/terrain_unk.cpp:_VuVec_Down,16,,
 0x0095f900,gameapi/terrain_unk.cpp:_VuVec_Zero,16,,
 0x0095f910,gameapi/terrain_unk.cpp:_VuMtx_Identity,64,,
+0x0095f950,gameapi/unk_005c9aa0.cpp:__bad_alloc_Message,4,,
 0x0095f954,?g_unk0095f954@@3PAFA,4,,gameapi/unk_005c9aa0.cpp
 0x0095f958,?g_unk0095f958@@3USHARDSYS_s@@A,12,,gameapi/unk_005c9aa0.cpp
 0x0095f964,?ShardSys@@3PAUSHARDSYS_s@@A,4,,gameapi/unk_005c9aa0.cpp
@@ -39994,6 +40191,7 @@ address,symbol,size,ctype,unit
 0x0095f9c0,gameapi/unk_005c9aa0.cpp:_VuVec_Zero,16,,
 0x0095f9d0,gameapi/unk_005c9aa0.cpp:_VuMtx_Identity,64,,
 0x0095fa10,gameapi/unk_005c9aa0.cpp:_Shard_Name,4,,
+0x0095fa20,gameapi/unk_005caa20.cpp:__bad_alloc_Message,4,,
 0x0095fa24,?GIZBUILDITWOBBLEJUMPHEIGHT@@3MA,4,,gameapi/unk_005caa20.cpp
 0x0095fa28,?g_unk0095fa28@@3HA,4,,gameapi/unk_005caa20.cpp
 0x0095fa2c,?g_unk0095fa2c@@3PAFA,16,,gameapi/unk_005caa20.cpp
@@ -40007,6 +40205,7 @@ address,symbol,size,ctype,unit
 0x0095faa0,gameapi/unk_005caa20.cpp:_VuMtx_Identity,64,,
 0x0095fae0,gameapi/unk_005caa20.cpp:?shown_piece@?1??GizBuildIts_LateUpdate@@YAXPAX0M@Z@4HA,4,,
 0x0095fae4,gameapi/unk_005caa20.cpp:?name@?1??GizBuildIts_RegisterGizmo@@YAPAUADDGIZMOTYPE_s@@H@Z@4PADA,4,,
+0x0095faf0,gameapi/cheats_unk.cpp:__bad_alloc_Message,4,,
 0x0095faf4,?CheatSystem@@3PAUCHEATSYSTEM_s@@A,4,,gameapi/cheats_unk.cpp
 0x0095faf8,?CHEAT_POWERUPTIME@@3MA,4,,gameapi/cheats_unk.cpp
 0x0095fafc,?g_unk0095fafc@@3MA,4,,gameapi/cheats_unk.cpp
@@ -40025,6 +40224,7 @@ address,symbol,size,ctype,unit
 0x0095fb60,gameapi/cheats_unk.cpp:_VuVec_Down,16,,
 0x0095fb70,gameapi/cheats_unk.cpp:_VuVec_Zero,16,,
 0x0095fb80,gameapi/cheats_unk.cpp:_VuMtx_Identity,64,,
+0x0095fbc0,gameapi/unk_005cf5a0.cpp:__bad_alloc_Message,4,,
 0x0095fbc4,?g_unk0095fbc4@@3MA,4,,gameapi/unk_005cf5a0.cpp
 0x0095fbc8,?g_unk0095fbc8@@3MA,4,,gameapi/unk_005cf5a0.cpp
 0x0095fbcc,?g_unk0095fbcc@@3MA,4,,gameapi/unk_005cf5a0.cpp
@@ -40040,6 +40240,7 @@ address,symbol,size,ctype,unit
 0x0095fc30,gameapi/unk_005cf5a0.cpp:_VuVec_Down,16,,
 0x0095fc40,gameapi/unk_005cf5a0.cpp:_VuVec_Zero,16,,
 0x0095fc50,gameapi/unk_005cf5a0.cpp:_VuMtx_Identity,64,,
+0x0095fc90,gameapi/gamemessages_unk.cpp:__bad_alloc_Message,4,,
 0x0095fc94,?g_unk0095fc94@@3MA,4,,gameapi/gamemessages_unk.cpp
 0x0095fc98,?AddGameMsg_Default@@3UADDGAMEMSG_s@@A,80,,gameapi/gamemessages_unk.cpp
 0x0095fce8,?g_unk0095fce8@@3MA,4,,gameapi/gamemessages_unk.cpp
@@ -40050,6 +40251,7 @@ address,symbol,size,ctype,unit
 0x0095fd30,gameapi/gamemessages_unk.cpp:_VuVec_Down,16,,
 0x0095fd40,gameapi/gamemessages_unk.cpp:_VuVec_Zero,16,,
 0x0095fd50,gameapi/gamemessages_unk.cpp:_VuMtx_Identity,64,,
+0x0095fd90,gameapi/unk_005d4550.cpp:__bad_alloc_Message,4,,
 0x0095fd94,?g_unk0095fd94@@3HA,4,,gameapi/unk_005d4550.cpp
 0x0095fd98,?g_unk0095fd98@@3HA,4,,gameapi/unk_005d4550.cpp
 0x0095fd9c,?PushBlockHintId@@3HA,4,,gameapi/unk_005d4550.cpp
@@ -40138,6 +40340,7 @@ address,symbol,size,ctype,unit
 0x0095ff30,gameapi/unk_005d4550.cpp:_VuVec_Down,16,,
 0x0095ff40,gameapi/unk_005d4550.cpp:_VuVec_Zero,16,,
 0x0095ff50,gameapi/unk_005d4550.cpp:_VuMtx_Identity,64,,
+0x0095ff90,gameapi/unk_005d5570.cpp:__bad_alloc_Message,4,,
 0x0095ff94,?g_unk0095ff94@@3MA,4,,gameapi/unk_005d5570.cpp
 0x0095ffa0,gameapi/unk_005d5570.cpp:_VuVec_X,16,,
 0x0095ffb0,gameapi/unk_005d5570.cpp:_VuVec_Y,16,,
@@ -40149,6 +40352,7 @@ address,symbol,size,ctype,unit
 0x00960040,?g_unk00960040@@3MA,4,,gameapi/unk_005d5570.cpp
 0x00960044,?g_unk00960044@@3MA,4,,gameapi/unk_005d5570.cpp
 0x00960048,?g_unk00960048@@3MA,4,,gameapi/unk_005d5570.cpp
+0x00960050,gameapi/unk_005d77a0.cpp:__bad_alloc_Message,4,,
 0x00960054,?g_unk00960054@@3MA,4,,gameapi/unk_005d77a0.cpp
 0x00960060,gameapi/unk_005d77a0.cpp:_VuVec_X,16,,
 0x00960070,gameapi/unk_005d77a0.cpp:_VuVec_Y,16,,
@@ -40157,6 +40361,7 @@ address,symbol,size,ctype,unit
 0x009600a0,gameapi/unk_005d77a0.cpp:_VuVec_Down,16,,
 0x009600b0,gameapi/unk_005d77a0.cpp:_VuVec_Zero,16,,
 0x009600c0,gameapi/unk_005d77a0.cpp:_VuMtx_Identity,64,,
+0x00960100,gameapi/gizmoblowups_unk.cpp:__bad_alloc_Message,4,,
 0x00960104,?blowup_gizmotype_id@@3HA,4,,gameapi/gizmoblowups_unk.cpp
 0x00960108,?g_unk00960108@@3HA,4,,gameapi/gizmoblowups_unk.cpp
 0x0096010c,?g_unk0096010c@@3HA,4,,gameapi/gizmoblowups_unk.cpp
@@ -40181,6 +40386,7 @@ address,symbol,size,ctype,unit
 0x00960330,gameapi/unk_005dfa20.cpp:_VuVec_Down,16,,
 0x00960340,gameapi/unk_005dfa20.cpp:_VuVec_Zero,16,,
 0x00960350,gameapi/unk_005dfa20.cpp:_VuMtx_Identity,64,,
+0x00960390,gameapi/unk_005dfcd0.cpp:__bad_alloc_Message,4,,
 0x00960394,?ledge_gizmotype_id@@3HA,4,,gameapi/unk_005dfcd0.cpp
 0x00960398,?LedgeTypes@@3PAULEDGETYPE_s@@A,512,,gameapi/unk_005dfcd0.cpp
 0x00960598,gameapi/unk_005dfcd0.cpp:_Ledge_OutputNames,8,,
@@ -40194,6 +40400,7 @@ address,symbol,size,ctype,unit
 0x00960600,gameapi/unk_005dfcd0.cpp:_VuVec_Zero,16,,
 0x00960610,gameapi/unk_005dfcd0.cpp:_VuMtx_Identity,64,,
 0x00960650,gameapi/unk_005dfcd0.cpp:?name@?1??Ledges_RegisterGizmo@@YAPAUADDGIZMOTYPE_s@@H@Z@4PADA,4,,
+0x00960660,gameapi/unk_005e20a0.cpp:__bad_alloc_Message,4,,
 0x00960664,?g_unk00960664@@3HA,4,,gameapi/unk_005e20a0.cpp
 0x00960670,gameapi/unk_005e20a0.cpp:_VuVec_X,16,,
 0x00960680,gameapi/unk_005e20a0.cpp:_VuVec_Y,16,,
@@ -40202,6 +40409,7 @@ address,symbol,size,ctype,unit
 0x009606b0,gameapi/unk_005e20a0.cpp:_VuVec_Down,16,,
 0x009606c0,gameapi/unk_005e20a0.cpp:_VuVec_Zero,16,,
 0x009606d0,gameapi/unk_005e20a0.cpp:_VuMtx_Identity,64,,
+0x00960710,gameapi/unk_005e23b0.cpp:__bad_alloc_Message,4,,
 0x00960714,?g_unk00960714@@3MA,4,,gameapi/unk_005e23b0.cpp
 0x00960718,?g_unk00960718@@3HA,4,,gameapi/unk_005e23b0.cpp
 0x0096071c,?g_unk0096071c@@3MA,4,,gameapi/unk_005e23b0.cpp
@@ -40217,8 +40425,17 @@ address,symbol,size,ctype,unit
 0x00960780,gameapi/unk_005e23b0.cpp:_VuVec_Down,16,,
 0x00960790,gameapi/unk_005e23b0.cpp:_VuVec_Zero,16,,
 0x009607a0,gameapi/unk_005e23b0.cpp:_VuMtx_Identity,64,,
+0x009607e0,gameapi/unk_005e5e60.cpp:__bad_alloc_Message,4,,
 0x009607e4,_Tube_OutputName,4,,gameapi/unk_005e4da0.cpp
+0x009607f0,gameapi/unk_005e5e60.cpp:_VuVec_X,16,,
+0x00960800,gameapi/unk_005e5e60.cpp:_VuVec_Y,16,,
+0x00960810,gameapi/unk_005e5e60.cpp:_VuVec_Z,16,,
+0x00960820,gameapi/unk_005e5e60.cpp:_VuVec_Up,16,,
+0x00960830,gameapi/unk_005e5e60.cpp:_VuVec_Down,16,,
+0x00960840,gameapi/unk_005e5e60.cpp:_VuVec_Zero,16,,
+0x00960850,gameapi/unk_005e5e60.cpp:_VuMtx_Identity,64,,
 0x00960890,gameapi/unk_005e4da0.cpp:?name@?1??Tubes_RegisterGizmo@@YAPAUADDGIZMOTYPE_s@@H@Z@4PADA,4,,
+0x009608a0,gameapi/unk_005e4da0.cpp:__bad_alloc_Message,4,,
 0x009608a4,?ClimbDefault@@3FA,2,,gameapi/unk_005e4da0.cpp
 0x009608a8,?ClimbAlt@@3FA,2,,gameapi/unk_005e4da0.cpp
 0x009608ac,?g_unk009608ac@@3FA,2,,gameapi/unk_005e4da0.cpp
@@ -40395,6 +40612,7 @@ address,symbol,size,ctype,unit
 0x00960be8,gameapi/unk_005e5e60.cpp:_HairMovementRecoverRate,4,,
 0x00960bec,gameapi/unk_005e5e60.cpp:_HairMovementFallRate,4,,
 0x00960bf0,gameapi/unk_005e5e60.cpp:_HairMovementFallAngle,4,,
+0x00960c00,gameapi/bolts_unk.cpp:__bad_alloc_Message,4,,
 0x00960c04,?g_unk00960c04@@3HA,4,,gameapi/bolts_unk.cpp
 0x00960c08,?g_unk00960c08@@3HA,4,,gameapi/bolts_unk.cpp
 0x00960c0c,?g_unk00960c0c@@3HA,4,,gameapi/bolts_unk.cpp
@@ -40423,6 +40641,13 @@ address,symbol,size,ctype,unit
 0x00960f10,?BoltType_ConfigKeywords@@3PAUnufpcomjmp_s@@A,352,,gameapi/bolts_unk.cpp
 0x00961070,?BoltSys_Default@@3UGizForceBoltSys@@A,36,,gameapi/bolts_unk.cpp
 0x00961094,?BoltSys@@3PAUGizForceBoltSys@@A,4,,gameapi/bolts_unk.cpp
+0x009610a0,gameapi/bolts_unk.cpp:_VuVec_X,16,,
+0x009610b0,gameapi/bolts_unk.cpp:_VuVec_Y,16,,
+0x009610c0,gameapi/bolts_unk.cpp:_VuVec_Z,16,,
+0x009610d0,gameapi/bolts_unk.cpp:_VuVec_Up,16,,
+0x009610e0,gameapi/bolts_unk.cpp:_VuVec_Down,16,,
+0x009610f0,gameapi/bolts_unk.cpp:_VuVec_Zero,16,,
+0x00961100,gameapi/bolts_unk.cpp:_VuMtx_Identity,64,,
 0x00961144,?g_unk00961144@@3HA,4,,gameapi/bolts_unk.cpp
 0x00961148,?g_playeritem_961148@@3MA,4,,gameapi/playeritems_unk.cpp
 0x0096114c,?g_unk0096114c@@3MA,4,,gameapi/playeritems_unk.cpp
@@ -40436,11 +40661,35 @@ address,symbol,size,ctype,unit
 0x00961174,?g_unk00961174@@3MA,4,,gameapi/playeritems_unk.cpp
 0x00961178,?g_unk00961178@@3HA,4,,gameapi/playeritems_unk.cpp
 0x0096117c,?g_unk0096117c@@3PAY01MA,32,,gameapi/playeritems_unk.cpp
+0x009611a0,gameapi/playeritems_unk.cpp:_VuVec_X,16,,
+0x009611b0,gameapi/playeritems_unk.cpp:_VuVec_Y,16,,
+0x009611c0,gameapi/playeritems_unk.cpp:_VuVec_Z,16,,
+0x009611d0,gameapi/playeritems_unk.cpp:_VuVec_Up,16,,
+0x009611e0,gameapi/playeritems_unk.cpp:_VuVec_Down,16,,
+0x009611f0,gameapi/playeritems_unk.cpp:_VuVec_Zero,16,,
+0x00961200,gameapi/playeritems_unk.cpp:_VuMtx_Identity,64,,
+0x00961240,gameapi/area_unk.cpp:__bad_alloc_Message,4,,
 0x00961244,gameapi/area_unk.cpp:_g_unk00961244,4,,
+0x00961250,gameapi/area_unk.cpp:_VuVec_X,16,,
+0x00961260,gameapi/area_unk.cpp:_VuVec_Y,16,,
+0x00961270,gameapi/area_unk.cpp:_VuVec_Z,16,,
+0x00961280,gameapi/area_unk.cpp:_VuVec_Up,16,,
+0x00961290,gameapi/area_unk.cpp:_VuVec_Down,16,,
+0x009612a0,gameapi/area_unk.cpp:_VuVec_Zero,16,,
+0x009612b0,gameapi/area_unk.cpp:_VuMtx_Identity,64,,
+0x009612f0,gameapi/unk_005f7760.cpp:__bad_alloc_Message,4,,
 0x009612f4,?g_unk009612f4@@3HA,4,,gameapi/area_unk.cpp
 0x009612f8,?g_unk009612f8@@3HA,4,,gameapi/area_unk.cpp
 0x009612fc,?g_unk009612fc@@3MA,4,,gameapi/unk_005f7760.cpp
+0x00961300,gameapi/unk_005f7760.cpp:_VuVec_X,16,,
+0x00961310,gameapi/unk_005f7760.cpp:_VuVec_Y,16,,
+0x00961320,gameapi/unk_005f7760.cpp:_VuVec_Z,16,,
+0x00961330,gameapi/unk_005f7760.cpp:_VuVec_Up,16,,
+0x00961340,gameapi/unk_005f7760.cpp:_VuVec_Down,16,,
+0x00961350,gameapi/unk_005f7760.cpp:_VuVec_Zero,16,,
+0x00961360,gameapi/unk_005f7760.cpp:_VuMtx_Identity,64,,
 0x009613a0,gameapi/unk_005f7760.cpp:_g_unk009613a0,4,,
+0x009613b0,gameapi/unk_005f8a10.cpp:__bad_alloc_Message,4,,
 0x009613b4,?g_unk009613b4@@3IA,4,,gameapi/unk_005f8a10.cpp
 0x009613b8,?SurfaceTypes@@3PAUTERRSURFACE_s@@A,896,,gameapi/unk_005f8a10.cpp
 0x00961738,?LayerTypes@@3PAUTERRSURFACE_s@@A,476,,gameapi/unk_005f8a10.cpp
@@ -40451,6 +40700,7 @@ address,symbol,size,ctype,unit
 0x00961960,gameapi/unk_005f8a10.cpp:_VuVec_Down,16,,
 0x00961970,gameapi/unk_005f8a10.cpp:_VuVec_Zero,16,,
 0x00961980,gameapi/unk_005f8a10.cpp:_VuMtx_Identity,64,,
+0x009619c0,gameapi/unk_005fa110.cpp:__bad_alloc_Message,4,,
 0x009619c4,?g_unk009619c4@@3HA,4,,gameapi/unk_005fa110.cpp
 0x009619c8,?g_unk009619c8@@3FA,2,,gameapi/unk_005fa110.cpp
 0x009619cc,?g_unk009619cc@@3FA,2,,gameapi/unk_005fa110.cpp
@@ -40461,6 +40711,7 @@ address,symbol,size,ctype,unit
 0x00961a10,gameapi/unk_005fa110.cpp:_VuVec_Down,16,,
 0x00961a20,gameapi/unk_005fa110.cpp:_VuVec_Zero,16,,
 0x00961a30,gameapi/unk_005fa110.cpp:_VuMtx_Identity,64,,
+0x00961a70,gameapi/unk_005fcc10.cpp:__bad_alloc_Message,4,,
 0x00961a74,?g_unk00961a74@@3UZIPUPSTATE@@A,56,,gameapi/unk_005fcc10.cpp
 0x00961aac,?ZipUp_State@@3PAUZIPUPSTATE@@A,4,,gameapi/unk_005fcc10.cpp
 0x00961ab0,?zipup_gizmotype_id@@3HA,4,,gameapi/unk_005fcc10.cpp
@@ -40478,6 +40729,7 @@ address,symbol,size,ctype,unit
 0x00961b68,gameapi/unk_005fcc10.cpp:_ZipUpSwingDuration,4,,
 0x00961b6c,gameapi/unk_005fcc10.cpp:?name@?1??ZipUps_RegisterGizmo@@YAPAUADDGIZMOTYPE_s@@H@Z@4PADA,4,,
 0x00961b70,?g_unk00961b70@@3IA,4,,gameapi/unk_005fcc10.cpp
+0x00961b80,batman/unk_00600090.cpp:__bad_alloc_Message,4,,
 0x00961b90,batman/unk_00600090.cpp:_VuVec_X,16,,
 0x00961ba0,batman/unk_00600090.cpp:_VuVec_Y,16,,
 0x00961bb0,batman/unk_00600090.cpp:_VuVec_Z,16,,
@@ -40497,6 +40749,7 @@ address,symbol,size,ctype,unit
 0x00961db0,gameapi/grabber_unk.cpp:_g_unk00961db0,4,,
 0x00961db4,?g_unk00961db4@@3HA,4,,gameapi/grabber_unk.cpp
 0x00961db8,?g_unk00961db8@@3HA,4,,gameapi/grabber_unk.cpp
+0x00961dc0,gameapi/unk_00603a00.cpp:__bad_alloc_Message,4,,
 0x00961dd0,gameapi/unk_00603a00.cpp:_VuVec_X,16,,
 0x00961de0,gameapi/unk_00603a00.cpp:_VuVec_Y,16,,
 0x00961df0,gameapi/unk_00603a00.cpp:_VuVec_Z,16,,
@@ -40504,6 +40757,7 @@ address,symbol,size,ctype,unit
 0x00961e10,gameapi/unk_00603a00.cpp:_VuVec_Down,16,,
 0x00961e20,gameapi/unk_00603a00.cpp:_VuVec_Zero,16,,
 0x00961e30,gameapi/unk_00603a00.cpp:_VuMtx_Identity,64,,
+0x00961e70,gameapi/unk_00605610.cpp:__bad_alloc_Message,4,,
 0x00961e74,?g_unk00961e74@@3UWHIPPERSTATE_s@@A,48,,gameapi/unk_00605610.cpp
 0x00961ea4,?Whipper_State@@3PAUWHIPPERSTATE_s@@A,4,,gameapi/unk_00605610.cpp
 0x00961ea8,?Whipper_OutputNames@@3PAPADA,4,,gameapi/unk_00605610.cpp
@@ -40520,6 +40774,7 @@ address,symbol,size,ctype,unit
 0x00961f20,gameapi/unk_00605610.cpp:_VuVec_Zero,16,,
 0x00961f30,gameapi/unk_00605610.cpp:_VuMtx_Identity,64,,
 0x00961f70,gameapi/unk_00605610.cpp:?name@?1??Whippers_RegisterGizmo@@YAPAUADDGIZMOTYPE_s@@H@Z@4PADA,4,,
+0x00961f80,batman/unk_00608ad0.cpp:__bad_alloc_Message,4,,
 0x00961f84,batman/unk_00608ad0.cpp:_g_unk00961f84,4,,
 0x00961f98,batman/unk_00608ad0.cpp:_g_unk00961f98,4,,
 0x00961f9c,?PushBlock_OutputNameBuf@@3PADA,20,,batman/unk_00608ad0.cpp
@@ -40542,6 +40797,7 @@ address,symbol,size,ctype,unit
 0x00962074,batman/unk_00608ad0.cpp:?name@?1??PushBlocks_RegisterGizmo@@YAPAUADDGIZMOTYPE_s@@H@Z@4PADA,4,,
 0x00962078,?g_unk00962078@@3MA,4,,batman/unk_00608ad0.cpp
 0x0096207c,batman/unk_00608ad0.cpp:_g_unk0096207c,4,,
+0x00962080,batman/unk_0060d0a0.cpp:__bad_alloc_Message,4,,
 0x00962084,?g_unk00962084@@3HA,4,,batman/unk_0060d0a0.cpp
 0x00962088,?g_unk00962088@@3HA,4,,batman/unk_0060d0a0.cpp
 0x0096208c,?g_unk0096208c@@3HA,4,,batman/unk_0060d0a0.cpp
@@ -40618,6 +40874,7 @@ address,symbol,size,ctype,unit
 0x009624a0,batman/unk_0060d0a0.cpp:_VuVec_Down,16,,
 0x009624b0,batman/unk_0060d0a0.cpp:_VuVec_Zero,16,,
 0x009624c0,batman/unk_0060d0a0.cpp:_VuMtx_Identity,64,,
+0x00962500,gameapi/customiser_unk.cpp:__bad_alloc_Message,4,,
 0x00962504,?g_unk00962504@@3HA,4,,gameapi/customiser_unk.cpp
 0x00962508,?g_unk00962508@@3HA,4,,gameapi/customiser_unk.cpp
 0x0096250c,?g_unk0096250c@@3HA,4,,gameapi/customiser_unk.cpp
@@ -40632,6 +40889,7 @@ address,symbol,size,ctype,unit
 0x00962600,gameapi/customiser_unk.cpp:_VuMtx_Identity,64,,
 0x00962640,?g_unk00962640@@3HA,4,,gameapi/customiser_unk.cpp
 0x00962644,?g_unk00962644@@3HA,4,,gameapi/customiser_unk.cpp
+0x00962650,gameapi/doors_unk.cpp:__bad_alloc_Message,4,,
 0x00962654,?Door_NextSock@@3HA,4,,gameapi/doors_unk.cpp
 0x00962658,?Door_ConfigKeywords@@3PAUnufpcomjmp_s@@A,176,,gameapi/doors_unk.cpp
 0x00962708,?door_gizmotype_id@@3HA,4,,gameapi/doors_unk.cpp
@@ -40642,6 +40900,7 @@ address,symbol,size,ctype,unit
 0x00962750,gameapi/doors_unk.cpp:_VuVec_Down,16,,
 0x00962760,gameapi/doors_unk.cpp:_VuVec_Zero,16,,
 0x00962770,gameapi/doors_unk.cpp:_VuMtx_Identity,64,,
+0x009627b0,gameapi/unk_00616290.cpp:__bad_alloc_Message,4,,
 0x009627c0,gameapi/unk_00616290.cpp:_VuVec_X,16,,
 0x009627d0,gameapi/unk_00616290.cpp:_VuVec_Y,16,,
 0x009627e0,gameapi/unk_00616290.cpp:_VuVec_Z,16,,
@@ -40650,6 +40909,7 @@ address,symbol,size,ctype,unit
 0x00962810,gameapi/unk_00616290.cpp:_VuVec_Zero,16,,
 0x00962820,gameapi/unk_00616290.cpp:_VuMtx_Identity,64,,
 0x00962860,?g_unk00962860@@3UCUT_LOAD_SUBTITLE@@A,40,,gameapi/cutscene_unk.cpp
+0x00962890,gameapi/hubareainfo_unk.cpp:__bad_alloc_Message,4,,
 0x00962894,?hub_new_level@@3HA,4,,gameapi/hubareainfo_unk.cpp
 0x00962898,?last_hub_area@@3HA,4,,gameapi/hubareainfo_unk.cpp
 0x0096289c,?hub_from_superstory@@3HA,4,,gameapi/hubareainfo_unk.cpp
@@ -40664,6 +40924,7 @@ address,symbol,size,ctype,unit
 0x009628f0,gameapi/hubareainfo_unk.cpp:_VuVec_Down,16,,
 0x00962900,gameapi/hubareainfo_unk.cpp:_VuVec_Zero,16,,
 0x00962910,gameapi/hubareainfo_unk.cpp:_VuMtx_Identity,64,,
+0x00962950,gameapi/cutscene_unk.cpp:__bad_alloc_Message,4,,
 0x00962954,?g_unk00962954@@3HA,4,,gameapi/cutscene_unk.cpp
 0x00962958,?g_unk00962958@@3UDcoCutScene@@A,12,,gameapi/cutscene_unk.cpp
 0x00962964,?CutSceneSys@@3PAUDcoCutScene@@A,4,,gameapi/cutscene_unk.cpp
@@ -40692,6 +40953,7 @@ address,symbol,size,ctype,unit
 0x00962bf0,gameapi/cutscene_unk.cpp:_VuVec_Down,16,,
 0x00962c00,gameapi/cutscene_unk.cpp:_VuVec_Zero,16,,
 0x00962c10,gameapi/cutscene_unk.cpp:_VuMtx_Identity,64,,
+0x00962c50,gameapi/characters_unk.cpp:__bad_alloc_Message,4,,
 0x00962c54,?g_unk00962c54@@3HA,4,,gameapi/characters_unk.cpp
 0x00962c58,?IconPath@@3PADA,64,,gameapi/characters_unk.cpp
 0x00962c98,?g_unk00962c98@@3PADA,26,,gameapi/characters_unk.cpp
@@ -40706,6 +40968,7 @@ address,symbol,size,ctype,unit
 0x00962f70,gameapi/characters_unk.cpp:_VuMtx_Identity,64,,
 0x00962fb0,?g_unk00962fb0@@3MA,4,,gameapi/characters_unk.cpp
 0x00962fb4,?g_hoseUseCharTexture@@3HA,4,,gameapi/characters_unk.cpp
+0x00962fc0,gameapi/charconfig_unk.cpp:__bad_alloc_Message,4,,
 0x00962fc4,?g_unk00962fc4@@3HA,4,,gameapi/charconfig_unk.cpp
 0x00962fc8,?vehicle_timebase_dist@@3PAMA,16,,gameapi/charconfig_unk.cpp
 0x00962fd8,?vehicle_timebase_nframes@@3PAHA,16,,gameapi/charconfig_unk.cpp
@@ -40720,6 +40983,7 @@ address,symbol,size,ctype,unit
 0x00963aa0,gameapi/charconfig_unk.cpp:_VuVec_Down,16,,
 0x00963ab0,gameapi/charconfig_unk.cpp:_VuVec_Zero,16,,
 0x00963ac0,gameapi/charconfig_unk.cpp:_VuMtx_Identity,64,,
+0x00963b00,gameapi/unk_00629720.cpp:__bad_alloc_Message,4,,
 0x00963b04,?g_unk00963b04@@3HA,4,,gameapi/unk_00629720.cpp
 0x00963b08,?SecurityDoor_OutputName@@3PADA,4,,gameapi/unk_00629720.cpp
 0x00963b10,gameapi/unk_00629720.cpp:_VuVec_X,16,,
@@ -40730,6 +40994,7 @@ address,symbol,size,ctype,unit
 0x00963b60,gameapi/unk_00629720.cpp:_VuVec_Zero,16,,
 0x00963b70,gameapi/unk_00629720.cpp:_VuMtx_Identity,64,,
 0x00963bb0,gameapi/unk_00629720.cpp:?name@?1??SecurityDoors_RegisterGizmo@@YAPAUADDGIZMOTYPE_s@@H@Z@4PADA,4,,
+0x00963bc0,gameapi/unk_0062bf20.cpp:__bad_alloc_Message,4,,
 0x00963bc4,?ForceGlowTime@@3MA,4,,gameapi/unk_0062bf20.cpp
 0x00963bc8,?ForceGlowHoldDuration@@3MA,4,,gameapi/unk_0062bf20.cpp
 0x00963bd4,?g_unk0062c310Table@@3PAUUnk0062c310Entry@@A,468,,gameapi/unk_0062bf20.cpp
@@ -40740,6 +41005,7 @@ address,symbol,size,ctype,unit
 0x00963df0,gameapi/unk_0062bf20.cpp:_VuVec_Down,16,,
 0x00963e00,gameapi/unk_0062bf20.cpp:_VuVec_Zero,16,,
 0x00963e10,gameapi/unk_0062bf20.cpp:_VuMtx_Identity,64,,
+0x00963e50,gameapi/unk_0062cfe0.cpp:__bad_alloc_Message,4,,
 0x00963e54,?g_unk00963e54@@3HA,4,,gameapi/unk_0062cfe0.cpp
 0x00963e60,gameapi/unk_0062cfe0.cpp:_VuVec_X,16,,
 0x00963e70,gameapi/unk_0062cfe0.cpp:_VuVec_Y,16,,
@@ -40748,6 +41014,7 @@ address,symbol,size,ctype,unit
 0x00963ea0,gameapi/unk_0062cfe0.cpp:_VuVec_Down,16,,
 0x00963eb0,gameapi/unk_0062cfe0.cpp:_VuVec_Zero,16,,
 0x00963ec0,gameapi/unk_0062cfe0.cpp:_VuMtx_Identity,64,,
+0x00963f00,gameapi/unk_0062d790.cpp:__bad_alloc_Message,4,,
 0x00963f10,gameapi/unk_0062d790.cpp:_VuVec_X,16,,
 0x00963f20,gameapi/unk_0062d790.cpp:_VuVec_Y,16,,
 0x00963f30,gameapi/unk_0062d790.cpp:_VuVec_Z,16,,
@@ -40755,6 +41022,7 @@ address,symbol,size,ctype,unit
 0x00963f50,gameapi/unk_0062d790.cpp:_VuVec_Down,16,,
 0x00963f60,gameapi/unk_0062d790.cpp:_VuVec_Zero,16,,
 0x00963f70,gameapi/unk_0062d790.cpp:_VuMtx_Identity,64,,
+0x00963fb0,gameapi/specialmove_unk.cpp:__bad_alloc_Message,4,,
 0x00963fb4,?g_unk00963fb4@@3MA,4,,gameapi/specialmove_unk.cpp
 0x00963fc0,gameapi/specialmove_unk.cpp:_VuVec_X,16,,
 0x00963fd0,gameapi/specialmove_unk.cpp:_VuVec_Y,16,,
@@ -40763,6 +41031,7 @@ address,symbol,size,ctype,unit
 0x00964000,gameapi/specialmove_unk.cpp:_VuVec_Down,16,,
 0x00964010,gameapi/specialmove_unk.cpp:_VuVec_Zero,16,,
 0x00964020,gameapi/specialmove_unk.cpp:_VuMtx_Identity,64,,
+0x00964060,gameapi/unk_00630ff0.cpp:__bad_alloc_Message,4,,
 0x00964064,?g_unk00964064@@3MA,4,,gameapi/unk_00630ff0.cpp
 0x00964068,?g_unk00964068@@3MA,4,,gameapi/unk_00630ff0.cpp
 0x0096406c,?g_unk0096406c@@3MA,4,,gameapi/unk_00630ff0.cpp
@@ -40777,6 +41046,7 @@ address,symbol,size,ctype,unit
 0x009640c0,gameapi/unk_00630ff0.cpp:_VuVec_Down,16,,
 0x009640d0,gameapi/unk_00630ff0.cpp:_VuVec_Zero,16,,
 0x009640e0,gameapi/unk_00630ff0.cpp:_VuMtx_Identity,64,,
+0x00964120,gameapi/unk_00631d00.cpp:__bad_alloc_Message,4,,
 0x00964124,?ShoveMaximumSpeed@@3MA,4,,gameapi/unk_00631d00.cpp
 0x00964128,?ShoveMaximumPenetration@@3MA,4,,gameapi/unk_00631d00.cpp
 0x0096412c,?ShoveCollisionExpansion@@3MA,4,,gameapi/unk_00631d00.cpp
@@ -40787,6 +41057,7 @@ address,symbol,size,ctype,unit
 0x00964180,gameapi/unk_00631d00.cpp:_VuVec_Down,16,,
 0x00964190,gameapi/unk_00631d00.cpp:_VuVec_Zero,16,,
 0x009641a0,gameapi/unk_00631d00.cpp:_VuMtx_Identity,64,,
+0x009641e0,gameapi/unk_006320a0.cpp:__bad_alloc_Message,4,,
 0x009641e4,?g_unk009641e4@@3MA,4,,gameapi/unk_006320a0.cpp
 0x009641e8,?g_unk009641e8@@3MA,4,,gameapi/unk_006320a0.cpp
 0x009641ec,?g_unk009641ec@@3MA,4,,gameapi/unk_006320a0.cpp
@@ -40802,6 +41073,7 @@ address,symbol,size,ctype,unit
 0x00964260,gameapi/unk_006320a0.cpp:_VuVec_Zero,16,,
 0x00964270,gameapi/unk_006320a0.cpp:_VuMtx_Identity,64,,
 0x009642b0,?g_unk009642b0@@3MA,4,,gameapi/unk_006320a0.cpp
+0x009642c0,gameapi/unk_006334c0.cpp:__bad_alloc_Message,4,,
 0x009642c4,?pickup_gizmotype_id@@3HA,4,,gameapi/unk_006334c0.cpp
 0x009642c8,?g_unk009642c8@@3MA,4,,gameapi/unk_006334c0.cpp
 0x009642cc,?AreaPickupScale@@3MA,4,,gameapi/unk_006334c0.cpp
@@ -40827,6 +41099,7 @@ address,symbol,size,ctype,unit
 0x00964370,gameapi/unk_006334c0.cpp:_VuVec_Zero,16,,
 0x00964380,gameapi/unk_006334c0.cpp:_VuMtx_Identity,64,,
 0x009643c0,gameapi/unk_006334c0.cpp:?name@?1??GizmoPickups_RegisterGizmo@@YAPAUADDGIZMOTYPE_s@@H@Z@4PADA,4,,
+0x009643d0,gameapi/unk_00636e40.cpp:__bad_alloc_Message,4,,
 0x009643e0,gameapi/unk_00636e40.cpp:_VuVec_X,16,,
 0x009643f0,gameapi/unk_00636e40.cpp:_VuVec_Y,16,,
 0x00964400,gameapi/unk_00636e40.cpp:_VuVec_Z,16,,
@@ -40834,6 +41107,7 @@ address,symbol,size,ctype,unit
 0x00964420,gameapi/unk_00636e40.cpp:_VuVec_Down,16,,
 0x00964430,gameapi/unk_00636e40.cpp:_VuVec_Zero,16,,
 0x00964440,gameapi/unk_00636e40.cpp:_VuMtx_Identity,64,,
+0x00964480,gameapi/unk_00637620.cpp:__bad_alloc_Message,4,,
 0x00964484,?g_unk00964484@@3HA,4,,gameapi/unk_00637620.cpp
 0x00964488,?g_unk00964488@@3MA,4,,gameapi/unk_00637620.cpp
 0x0096448c,?g_unk0096448c@@3MA,4,,gameapi/unk_00637620.cpp
@@ -40849,6 +41123,7 @@ address,symbol,size,ctype,unit
 0x009644f0,gameapi/unk_00637620.cpp:_VuVec_Down,16,,
 0x00964500,gameapi/unk_00637620.cpp:_VuVec_Zero,16,,
 0x00964510,gameapi/unk_00637620.cpp:_VuMtx_Identity,64,,
+0x00964550,gameapi/unk_00638f40.cpp:__bad_alloc_Message,4,,
 0x00964560,gameapi/unk_00638f40.cpp:_VuVec_X,16,,
 0x00964570,gameapi/unk_00638f40.cpp:_VuVec_Y,16,,
 0x00964580,gameapi/unk_00638f40.cpp:_VuVec_Z,16,,
@@ -40871,6 +41146,7 @@ address,symbol,size,ctype,unit
 0x00964670,gameapi/unk_00639300.cpp:_VuVec_Down,16,,
 0x00964680,gameapi/unk_00639300.cpp:_VuVec_Zero,16,,
 0x00964690,gameapi/unk_00639300.cpp:_VuMtx_Identity,64,,
+0x009646d0,gameapi/gizdig_unk.cpp:__bad_alloc_Message,4,,
 0x009646d4,?g_unk009646d4@@3MA,4,,gameapi/gizdig_unk.cpp
 0x009646d8,?dig_gizmotype_id@@3HA,4,,gameapi/gizdig_unk.cpp
 0x009646e0,?GizDigSFX_load_version@@3HA,4,,gameapi/gizdig_unk.cpp
@@ -40887,6 +41163,7 @@ address,symbol,size,ctype,unit
 0x009647c0,?g_unk009647c0@@3MA,4,,gameapi/gizdig_unk.cpp
 0x009647c4,?g_unk009647c4@@3MA,4,,gameapi/gizdig_unk.cpp
 0x009647c8,gameapi/gizdig_unk.cpp:?name@?1??GizDig_RegisterGizmo@@YAPAUADDGIZMOTYPE_s@@H@Z@4PADA,4,,
+0x009647d0,gameapi/lighting_unk.cpp:__bad_alloc_Message,4,,
 0x009647e0,?g_unk009647e0@@3MA,4,,gameapi/lighting_unk.cpp
 0x009647e4,?g_unk009647e4@@3MA,4,,gameapi/lighting_unk.cpp
 0x009647e8,?PanelLightingColours@@3PAUnuvec_s@@A,36,,gameapi/lighting_unk.cpp
@@ -40932,6 +41209,7 @@ address,symbol,size,ctype,unit
 0x009649b0,gameapi/unk_0063fe80.cpp:_VuVec_Down,16,,
 0x009649c0,gameapi/unk_0063fe80.cpp:_VuVec_Zero,16,,
 0x009649d0,gameapi/unk_0063fe80.cpp:_VuMtx_Identity,64,,
+0x00964a10,gameapi/unk_006410c0.cpp:__bad_alloc_Message,4,,
 0x00964a14,?g_itemTable@@3PAUSUITTABLE_s@@A,4,,gameapi/unk_006410c0.cpp
 0x00964a18,?g_unk00964a18@@3PAUSUIT_s@@A,80,,gameapi/lighting_unk.cpp
 0x00964a68,?g_unk00964a68@@3USUITTABLE_s@@A,2568,,gameapi/lighting_unk.cpp
@@ -40996,6 +41274,7 @@ address,symbol,size,ctype,unit
 0x009656a0,gameapi/unk_00642350.cpp:_VuVec_Down,16,,
 0x009656b0,gameapi/unk_00642350.cpp:_VuVec_Zero,16,,
 0x009656c0,gameapi/unk_00642350.cpp:_VuMtx_Identity,64,,
+0x00965700,gameapi/unk_00642660.cpp:__bad_alloc_Message,4,,
 0x00965704,?g_unk00965704@@3MA,4,,gameapi/unk_00642660.cpp
 0x00965708,?g_unk00965708@@3MA,4,,gameapi/unk_00642660.cpp
 0x0096570c,?g_unk0096570c@@3MA,4,,gameapi/unk_00642660.cpp
@@ -41021,6 +41300,7 @@ address,symbol,size,ctype,unit
 0x009657a0,gameapi/unk_00642660.cpp:_VuVec_Down,16,,
 0x009657b0,gameapi/unk_00642660.cpp:_VuVec_Zero,16,,
 0x009657c0,gameapi/unk_00642660.cpp:_VuMtx_Identity,64,,
+0x00965800,gameapi/carrying_unk.cpp:__bad_alloc_Message,4,,
 0x00965804,?minikit_direction_names@@3PAPADA,24,,gameapi/carrying_unk.cpp
 0x0096581c,?g_unk0096581c@@3MA,4,,gameapi/carrying_unk.cpp
 0x00965820,?g_unk00965820@@3MA,4,,gameapi/carrying_unk.cpp
@@ -41040,6 +41320,7 @@ address,symbol,size,ctype,unit
 0x009658b0,gameapi/carrying_unk.cpp:_VuVec_Down,16,,
 0x009658c0,gameapi/carrying_unk.cpp:_VuVec_Zero,16,,
 0x009658d0,gameapi/carrying_unk.cpp:_VuMtx_Identity,64,,
+0x00965910,gameapi/arcade_unk.cpp:__bad_alloc_Message,4,,
 0x00965914,gameapi/arcade_unk.cpp:_Arcade_NeedTwoPlayers_Scale,4,,
 0x00965918,?g_unk00965918@@3MA,4,,gameapi/arcade_unk.cpp
 0x00965920,gameapi/arcade_unk.cpp:_VuVec_X,16,,
@@ -41049,6 +41330,7 @@ address,symbol,size,ctype,unit
 0x00965960,gameapi/arcade_unk.cpp:_VuVec_Down,16,,
 0x00965970,gameapi/arcade_unk.cpp:_VuVec_Zero,16,,
 0x00965980,gameapi/arcade_unk.cpp:_VuMtx_Identity,64,,
+0x009659c0,gameapi/unk_00648920.cpp:__bad_alloc_Message,4,,
 0x009659d0,gameapi/unk_00648920.cpp:_VuVec_X,16,,
 0x009659e0,gameapi/unk_00648920.cpp:_VuVec_Y,16,,
 0x009659f0,gameapi/unk_00648920.cpp:_VuVec_Z,16,,
@@ -41056,6 +41338,7 @@ address,symbol,size,ctype,unit
 0x00965a10,gameapi/unk_00648920.cpp:_VuVec_Down,16,,
 0x00965a20,gameapi/unk_00648920.cpp:_VuVec_Zero,16,,
 0x00965a30,gameapi/unk_00648920.cpp:_VuMtx_Identity,64,,
+0x00965a70,gameapi/unk_00649750.cpp:__bad_alloc_Message,4,,
 0x00965a74,?g_unk00965a74@@3PAGA,4,,gameapi/unk_00649750.cpp
 0x00965a78,?g_unk00965a78@@3PAGA,4,,gameapi/unk_00649750.cpp
 0x00965a7c,?g_unk00965a7c@@3MA,4,,gameapi/unk_00649750.cpp
@@ -41068,6 +41351,7 @@ address,symbol,size,ctype,unit
 0x00965ae0,gameapi/unk_00649750.cpp:_VuVec_Zero,16,,
 0x00965af0,gameapi/unk_00649750.cpp:_VuMtx_Identity,64,,
 0x00965b30,gameapi/unk_00649750.cpp:?name@?1??TightRopes_RegisterGizmo@@YAPAUADDGIZMOTYPE_s@@H@Z@4PADA,4,,
+0x00965b40,gameapi/gamestatus_lsw_unk.cpp:__bad_alloc_Message,4,,
 0x00965b44,?g_unk00965b44@@3MA,4,,gameapi/gamestatus_lsw_unk.cpp
 0x00965b48,?g_unk00965b48@@3MA,4,,gameapi/gamestatus_lsw_unk.cpp
 0x00965b4c,?g_unk00965b4c@@3MA,4,,gameapi/gamestatus_lsw_unk.cpp
@@ -41093,6 +41377,7 @@ address,symbol,size,ctype,unit
 0x00965bd0,gameapi/gamestatus_lsw_unk.cpp:_VuVec_Down,16,,
 0x00965be0,gameapi/gamestatus_lsw_unk.cpp:_VuVec_Zero,16,,
 0x00965bf0,gameapi/gamestatus_lsw_unk.cpp:_VuMtx_Identity,64,,
+0x00965c30,gameapi/unk_006511d0.cpp:__bad_alloc_Message,4,,
 0x00965c34,gameapi/unk_006511d0.cpp:_Credits_Duration,4,,
 0x00965c38,gameapi/unk_006511d0.cpp:_CreditsThreeColumns,4,,
 0x00965c40,gameapi/unk_006511d0.cpp:_CreditsTypes,144,,
@@ -41103,6 +41388,7 @@ address,symbol,size,ctype,unit
 0x00965d10,gameapi/unk_006511d0.cpp:_VuVec_Down,16,,
 0x00965d20,gameapi/unk_006511d0.cpp:_VuVec_Zero,16,,
 0x00965d30,gameapi/unk_006511d0.cpp:_VuMtx_Identity,64,,
+0x00965d70,gameapi/supercounter_unk.cpp:__bad_alloc_Message,4,,
 0x00965d80,gameapi/supercounter_unk.cpp:_VuVec_X,16,,
 0x00965d90,gameapi/supercounter_unk.cpp:_VuVec_Y,16,,
 0x00965da0,gameapi/supercounter_unk.cpp:_VuVec_Z,16,,
@@ -41110,6 +41396,7 @@ address,symbol,size,ctype,unit
 0x00965dc0,gameapi/supercounter_unk.cpp:_VuVec_Down,16,,
 0x00965dd0,gameapi/supercounter_unk.cpp:_VuVec_Zero,16,,
 0x00965de0,gameapi/supercounter_unk.cpp:_VuMtx_Identity,64,,
+0x00965e20,gameapi/gizflow_unk.cpp:__bad_alloc_Message,4,,
 0x00965e24,?flowbox_callbacks@@3PAUFLOWBOX_CALLBACKS@@A,36,,gameapi/gizflow_unk.cpp
 0x00965e48,?ConditionTypes@@3PAUFLOWCONDITIONTYPE@@A,84,,gameapi/gizflow_unk.cpp
 0x00965e9c,?cfgtab_gitcount@@3PAUnufpcomjmp_s@@A,16,,gameapi/gizflow_unk.cpp
@@ -41126,6 +41413,7 @@ address,symbol,size,ctype,unit
 0x00966010,gameapi/gizflow_unk.cpp:_VuVec_Zero,16,,
 0x00966020,gameapi/gizflow_unk.cpp:_VuMtx_Identity,64,,
 0x00966060,?g_unk00966060@@3EA,1,,gameapi/gizflow_unk.cpp
+0x00966070,gameapi/faders_unk.cpp:__bad_alloc_Message,4,,
 0x00966080,gameapi/faders_unk.cpp:_VuVec_X,16,,
 0x00966090,gameapi/faders_unk.cpp:_VuVec_Y,16,,
 0x009660a0,gameapi/faders_unk.cpp:_VuVec_Z,16,,
@@ -41133,6 +41421,7 @@ address,symbol,size,ctype,unit
 0x009660c0,gameapi/faders_unk.cpp:_VuVec_Down,16,,
 0x009660d0,gameapi/faders_unk.cpp:_VuVec_Zero,16,,
 0x009660e0,gameapi/faders_unk.cpp:_VuMtx_Identity,64,,
+0x00966120,gameapi/ripples_unk.cpp:__bad_alloc_Message,4,,
 0x00966124,?RippleEffectNames@@3PAPADA,8,,gameapi/ripples_unk.cpp
 0x00966130,?RippleEffect_ConfigKeywords@@3PAUnufpcomjmp_s@@A,64,,gameapi/ripples_unk.cpp
 0x00966170,gameapi/ripples_unk.cpp:_VuVec_X,16,,
@@ -41154,6 +41443,7 @@ address,symbol,size,ctype,unit
 0x009662e0,?g_unk009662e0@@3EA,1,,gameapi/unk_00656720.cpp
 0x009662e4,?g_unk009662e4@@3EA,1,,gameapi/unk_00656720.cpp
 0x009662e8,?g_unk009662e8@@3EA,1,,gameapi/unk_00656720.cpp
+0x009662f0,gameapi/unk_00657370.cpp:__bad_alloc_Message,4,,
 0x00966300,gameapi/unk_00657370.cpp:_VuVec_X,16,,
 0x00966310,gameapi/unk_00657370.cpp:_VuVec_Y,16,,
 0x00966320,gameapi/unk_00657370.cpp:_VuVec_Z,16,,
@@ -41161,6 +41451,7 @@ address,symbol,size,ctype,unit
 0x00966340,gameapi/unk_00657370.cpp:_VuVec_Down,16,,
 0x00966350,gameapi/unk_00657370.cpp:_VuVec_Zero,16,,
 0x00966360,gameapi/unk_00657370.cpp:_VuMtx_Identity,64,,
+0x009663a0,gameapi/backdrop_unk.cpp:__bad_alloc_Message,4,,
 0x009663a8,?g_unk009663a8@@3PAUnufpcomjmp_s@@A,104,,gameapi/backdrop_unk.cpp
 0x00966410,?g_unk00966410@@3PAUnufpcomjmp_s@@A,32,,gameapi/backdrop_unk.cpp
 0x00966430,gameapi/backdrop_unk.cpp:_VuVec_X,16,,
@@ -41170,6 +41461,7 @@ address,symbol,size,ctype,unit
 0x00966470,gameapi/backdrop_unk.cpp:_VuVec_Down,16,,
 0x00966480,gameapi/backdrop_unk.cpp:_VuVec_Zero,16,,
 0x00966490,gameapi/backdrop_unk.cpp:_VuMtx_Identity,64,,
+0x009664d0,gameapi/traffic_unk.cpp:__bad_alloc_Message,4,,
 0x009664d4,?g_unk009664d4@@3HA,4,,gameapi/traffic_unk.cpp
 0x009664d8,?TrafficAnim_ConfigKeywords@@3PAUnufpcomjmp_s@@A,16,,gameapi/traffic_unk.cpp
 0x009664e8,?g_unk009664e8@@3PAUnufpcomjmp_s@@A,48,,gameapi/traffic_unk.cpp
@@ -41180,6 +41472,7 @@ address,symbol,size,ctype,unit
 0x00966560,gameapi/traffic_unk.cpp:_VuVec_Down,16,,
 0x00966570,gameapi/traffic_unk.cpp:_VuVec_Zero,16,,
 0x00966580,gameapi/traffic_unk.cpp:_VuMtx_Identity,64,,
+0x009665c0,gameapi/unk_00659900.cpp:__bad_alloc_Message,4,,
 0x009665c4,?g_unk009665c4@@3HA,4,,gameapi/unk_00659900.cpp
 0x009665d0,gameapi/unk_00659900.cpp:_VuVec_X,16,,
 0x009665e0,gameapi/unk_00659900.cpp:_VuVec_Y,16,,
@@ -41188,6 +41481,7 @@ address,symbol,size,ctype,unit
 0x00966610,gameapi/unk_00659900.cpp:_VuVec_Down,16,,
 0x00966620,gameapi/unk_00659900.cpp:_VuVec_Zero,16,,
 0x00966630,gameapi/unk_00659900.cpp:_VuMtx_Identity,64,,
+0x00966670,gameapi/losehat_unk.cpp:__bad_alloc_Message,4,,
 0x00966680,gameapi/losehat_unk.cpp:_VuVec_X,16,,
 0x00966690,gameapi/losehat_unk.cpp:_VuVec_Y,16,,
 0x009666a0,gameapi/losehat_unk.cpp:_VuVec_Z,16,,
@@ -41195,6 +41489,7 @@ address,symbol,size,ctype,unit
 0x009666c0,gameapi/losehat_unk.cpp:_VuVec_Down,16,,
 0x009666d0,gameapi/losehat_unk.cpp:_VuVec_Zero,16,,
 0x009666e0,gameapi/losehat_unk.cpp:_VuMtx_Identity,64,,
+0x00966720,gameapi/unk_0065c380.cpp:__bad_alloc_Message,4,,
 0x00966724,?g_unk00966724@@3HA,4,,gameapi/unk_0065c380.cpp
 0x00966728,?g_unk00966728@@3HA,4,,gameapi/unk_0065c380.cpp
 0x0096672c,?g_unk0096672c@@3HA,4,,gameapi/unk_0065c380.cpp
@@ -41206,6 +41501,7 @@ address,symbol,size,ctype,unit
 0x00966790,gameapi/unk_0065c380.cpp:_VuVec_Down,16,,
 0x009667a0,gameapi/unk_0065c380.cpp:_VuVec_Zero,16,,
 0x009667b0,gameapi/unk_0065c380.cpp:_VuMtx_Identity,64,,
+0x009667f0,gameapi/unk_0065c470.cpp:__bad_alloc_Message,4,,
 0x009667f4,?g_unk009667f4@@3MA,4,,gameapi/unk_0065c470.cpp
 0x009667f8,?g_unk009667f8@@3MA,4,,gameapi/unk_0065c470.cpp
 0x009667fc,?g_unk009667fc@@3MA,4,,gameapi/unk_0065c470.cpp
@@ -41219,6 +41515,7 @@ address,symbol,size,ctype,unit
 0x00966850,gameapi/unk_0065c470.cpp:_VuVec_Down,16,,
 0x00966860,gameapi/unk_0065c470.cpp:_VuVec_Zero,16,,
 0x00966870,gameapi/unk_0065c470.cpp:_VuMtx_Identity,64,,
+0x009668b0,gameapi/unk_0065d870.cpp:__bad_alloc_Message,4,,
 0x009668c0,gameapi/unk_0065d870.cpp:_VuVec_X,16,,
 0x009668d0,gameapi/unk_0065d870.cpp:_VuVec_Y,16,,
 0x009668e0,gameapi/unk_0065d870.cpp:_VuVec_Z,16,,
@@ -41226,6 +41523,7 @@ address,symbol,size,ctype,unit
 0x00966900,gameapi/unk_0065d870.cpp:_VuVec_Down,16,,
 0x00966910,gameapi/unk_0065d870.cpp:_VuVec_Zero,16,,
 0x00966920,gameapi/unk_0065d870.cpp:_VuMtx_Identity,64,,
+0x00966960,gameapi/unk_0065e640.cpp:__bad_alloc_Message,4,,
 0x00966964,?g_unk00966964@@3PADA,4,,gameapi/unk_0065e640.cpp
 0x00966968,?g_unk00966968@@3HA,4,,gameapi/unk_0065e640.cpp
 0x0096696c,?g_unk0096696c@@3HA,4,,gameapi/unk_0065e640.cpp
@@ -41236,6 +41534,7 @@ address,symbol,size,ctype,unit
 0x009669b0,gameapi/unk_0065e640.cpp:_VuVec_Down,16,,
 0x009669c0,gameapi/unk_0065e640.cpp:_VuVec_Zero,16,,
 0x009669d0,gameapi/unk_0065e640.cpp:_VuMtx_Identity,64,,
+0x00966a10,gameapi/gizturret_unk.cpp:__bad_alloc_Message,4,,
 0x00966a14,?turret_gizmotype_id@@3HA,4,,gameapi/gizturret_unk.cpp
 0x00966a18,?g_unk00966a18@@3EA,1,,gameapi/gizturret_unk.cpp
 0x00966a1c,?g_unk00966a1c@@3HA,4,,gameapi/gizturret_unk.cpp
@@ -41249,6 +41548,7 @@ address,symbol,size,ctype,unit
 0x00966a90,gameapi/gizturret_unk.cpp:_VuMtx_Identity,64,,
 0x00966ad0,?g_unk00966ad0@@3GA,2,,gameapi/gizturret_unk.cpp
 0x00966ad4,gameapi/gizturret_unk.cpp:?name@?1??GizTurrets_RegisterGizmo@@YAPAUADDGIZMOTYPE_s@@H@Z@4PADA,4,,
+0x00966ae0,gameapi/unk_006629e0.cpp:__bad_alloc_Message,4,,
 0x00966ae4,_gizSpec_prefix,5,,gameapi/unk_006629e0.cpp
 0x00966aec,?gizspecial_gizmotype_id@@3HA,4,,gameapi/unk_006629e0.cpp
 0x00966af0,gameapi/unk_006629e0.cpp:_VuVec_X,16,,
@@ -41258,6 +41558,7 @@ address,symbol,size,ctype,unit
 0x00966b30,gameapi/unk_006629e0.cpp:_VuVec_Down,16,,
 0x00966b40,gameapi/unk_006629e0.cpp:_VuVec_Zero,16,,
 0x00966b50,gameapi/unk_006629e0.cpp:_VuMtx_Identity,64,,
+0x00966b90,gameapi/unk_006632b0.cpp:__bad_alloc_Message,4,,
 0x00966b94,?gizaimessage_gizmotype_id@@3HA,4,,gameapi/unk_006632b0.cpp
 0x00966b98,gameapi/unk_006632b0.cpp:_gizaimessage_prefix,5,,
 0x00966ba0,gameapi/unk_006632b0.cpp:_VuVec_X,16,,
@@ -41267,6 +41568,7 @@ address,symbol,size,ctype,unit
 0x00966be0,gameapi/unk_006632b0.cpp:_VuVec_Down,16,,
 0x00966bf0,gameapi/unk_006632b0.cpp:_VuVec_Zero,16,,
 0x00966c00,gameapi/unk_006632b0.cpp:_VuMtx_Identity,64,,
+0x00966c40,gameapi/unk_00663810.cpp:__bad_alloc_Message,4,,
 0x00966c44,?g_unk00966c44@@3MA,4,,gameapi/unk_00663810.cpp
 0x00966c48,?g_unk00966c48@@3MA,4,,gameapi/unk_00663810.cpp
 0x00966c50,gameapi/unk_00663810.cpp:_VuVec_X,16,,
@@ -41276,6 +41578,7 @@ address,symbol,size,ctype,unit
 0x00966c90,gameapi/unk_00663810.cpp:_VuVec_Down,16,,
 0x00966ca0,gameapi/unk_00663810.cpp:_VuVec_Zero,16,,
 0x00966cb0,gameapi/unk_00663810.cpp:_VuMtx_Identity,64,,
+0x00966cf0,gameapi/unk_00664990.cpp:__bad_alloc_Message,4,,
 0x00966cf4,?g_unk00966cf4@@3MA,4,,gameapi/unk_00664990.cpp
 0x00966cf8,?g_unk00966cf8@@3MA,4,,gameapi/unk_00664990.cpp
 0x00966cfc,?g_unk00966cfc@@3MA,4,,gameapi/unk_00664990.cpp
@@ -41289,6 +41592,7 @@ address,symbol,size,ctype,unit
 0x00966d50,gameapi/unk_00664990.cpp:_VuVec_Down,16,,
 0x00966d60,gameapi/unk_00664990.cpp:_VuVec_Zero,16,,
 0x00966d70,gameapi/unk_00664990.cpp:_VuMtx_Identity,64,,
+0x00966db0,gameapi/gizflock_unk.cpp:__bad_alloc_Message,4,,
 0x00966db4,?flock_gizmotype_id@@3HA,4,,gameapi/gizflock_unk.cpp
 0x00966db8,?g_unk00966db8@@3PAPAXA,16,,gameapi/gizflock_unk.cpp
 0x00966dd0,gameapi/gizflock_unk.cpp:_VuVec_X,16,,
@@ -41298,6 +41602,7 @@ address,symbol,size,ctype,unit
 0x00966e10,gameapi/gizflock_unk.cpp:_VuVec_Down,16,,
 0x00966e20,gameapi/gizflock_unk.cpp:_VuVec_Zero,16,,
 0x00966e30,gameapi/gizflock_unk.cpp:_VuMtx_Identity,64,,
+0x00966e70,gameapi/unk_0066c250.cpp:__bad_alloc_Message,4,,
 0x00966e74,gameapi/unk_0066c250.cpp:_Teleport_Prefix,4,,
 0x00966e78,gameapi/unk_0066c250.cpp:_g_unk00966e78,4,,
 0x00966e7c,gameapi/unk_0066c250.cpp:_Teleport_OutputNames,8,,
@@ -41310,6 +41615,7 @@ address,symbol,size,ctype,unit
 0x00966ee0,gameapi/unk_0066c250.cpp:_VuVec_Zero,16,,
 0x00966ef0,gameapi/unk_0066c250.cpp:_VuMtx_Identity,64,,
 0x00966f30,?g_unk00966f30@@3Unuvec_s@@A,12,,gameapi/unk_0066c250.cpp
+0x00966f40,gameapi/unk_0066dda0.cpp:__bad_alloc_Message,4,,
 0x00966f50,gameapi/unk_0066dda0.cpp:_VuVec_X,16,,
 0x00966f60,gameapi/unk_0066dda0.cpp:_VuVec_Y,16,,
 0x00966f70,gameapi/unk_0066dda0.cpp:_VuVec_Z,16,,
@@ -41317,6 +41623,7 @@ address,symbol,size,ctype,unit
 0x00966f90,gameapi/unk_0066dda0.cpp:_VuVec_Down,16,,
 0x00966fa0,gameapi/unk_0066dda0.cpp:_VuVec_Zero,16,,
 0x00966fb0,gameapi/unk_0066dda0.cpp:_VuMtx_Identity,64,,
+0x00966ff0,gameapi/unk_0066e460.cpp:__bad_alloc_Message,4,,
 0x00966ff4,?plug_gizmotype_id@@3HA,4,,gameapi/unk_0066e460.cpp
 0x00966ff8,gameapi/unk_0066e460.cpp:_Plug_OutputNames,28,,
 0x00967020,gameapi/unk_0066e460.cpp:_VuVec_X,16,,
@@ -41327,6 +41634,7 @@ address,symbol,size,ctype,unit
 0x00967070,gameapi/unk_0066e460.cpp:_VuVec_Zero,16,,
 0x00967080,gameapi/unk_0066e460.cpp:_VuMtx_Identity,64,,
 0x009670c0,gameapi/unk_0066e460.cpp:_Plug_Name,4,,
+0x009670d0,gameapi/unk_0066f130.cpp:__bad_alloc_Message,4,,
 0x009670d4,?g_unk009670d4@@3PADA,4,,gameapi/unk_0066f130.cpp
 0x009670e0,gameapi/unk_0066f130.cpp:_VuVec_X,16,,
 0x009670f0,gameapi/unk_0066f130.cpp:_VuVec_Y,16,,
@@ -41336,6 +41644,7 @@ address,symbol,size,ctype,unit
 0x00967130,gameapi/unk_0066f130.cpp:_VuVec_Zero,16,,
 0x00967140,gameapi/unk_0066f130.cpp:_VuMtx_Identity,64,,
 0x00967180,gameapi/unk_0066f130.cpp:?name@?1??Portal_GetOutputName@@YAPADPAUGIZMO_s@@H@Z@4PADA,64,,
+0x009671c0,gameapi/unk_0066f540.cpp:__bad_alloc_Message,4,,
 0x009671d0,gameapi/unk_0066f540.cpp:_VuVec_X,16,,
 0x009671e0,gameapi/unk_0066f540.cpp:_VuVec_Y,16,,
 0x009671f0,gameapi/unk_0066f540.cpp:_VuVec_Z,16,,
@@ -41345,6 +41654,7 @@ address,symbol,size,ctype,unit
 0x00967230,gameapi/unk_0066f540.cpp:_VuMtx_Identity,64,,
 0x00967270,gameapi/unk_0066f540.cpp:_edGizShadow_Name,4,,
 0x00967274,gameapi/unk_0066f540.cpp:_edGizShadow_OutputName,4,,
+0x00967280,gameapi/unk_0066fa60.cpp:__bad_alloc_Message,4,,
 0x00967284,?gizrandom_gizmotype_id@@3HA,4,,gameapi/unk_0066fa60.cpp
 0x00967290,gameapi/unk_0066fa60.cpp:_VuVec_X,16,,
 0x009672a0,gameapi/unk_0066fa60.cpp:_VuVec_Y,16,,
@@ -41353,6 +41663,7 @@ address,symbol,size,ctype,unit
 0x009672d0,gameapi/unk_0066fa60.cpp:_VuVec_Down,16,,
 0x009672e0,gameapi/unk_0066fa60.cpp:_VuVec_Zero,16,,
 0x009672f0,gameapi/unk_0066fa60.cpp:_VuMtx_Identity,64,,
+0x00967330,gameapi/unk_0066fe00.cpp:__bad_alloc_Message,4,,
 0x00967338,?giztimer_gizmotype_id@@3HA,4,,gameapi/unk_0066fe00.cpp
 0x00967340,gameapi/unk_0066fe00.cpp:_VuVec_X,16,,
 0x00967350,gameapi/unk_0066fe00.cpp:_VuVec_Y,16,,
@@ -41361,6 +41672,7 @@ address,symbol,size,ctype,unit
 0x00967380,gameapi/unk_0066fe00.cpp:_VuVec_Down,16,,
 0x00967390,gameapi/unk_0066fe00.cpp:_VuVec_Zero,16,,
 0x009673a0,gameapi/unk_0066fe00.cpp:_VuMtx_Identity,64,,
+0x009673e0,gameapi/unk_00670230.cpp:__bad_alloc_Message,4,,
 0x009673e4,?minicut_gizmotype_id@@3HA,4,,gameapi/unk_00670230.cpp
 0x009673f0,gameapi/unk_00670230.cpp:_VuVec_X,16,,
 0x00967400,gameapi/unk_00670230.cpp:_VuVec_Y,16,,
@@ -41369,6 +41681,7 @@ address,symbol,size,ctype,unit
 0x00967430,gameapi/unk_00670230.cpp:_VuVec_Down,16,,
 0x00967440,gameapi/unk_00670230.cpp:_VuVec_Zero,16,,
 0x00967450,gameapi/unk_00670230.cpp:_VuMtx_Identity,64,,
+0x00967490,gameapi/unk_006710a0.cpp:__bad_alloc_Message,4,,
 0x00967494,?FRAMES_TO_WAIT@@3HA,4,,gameapi/unk_006710a0.cpp
 0x00967498,?g_unk00967498@@3HA,4,,gameapi/unk_006710a0.cpp
 0x0096749c,?g_unk0096749c@@3HA,4,,gameapi/unk_006710a0.cpp
@@ -41383,6 +41696,7 @@ address,symbol,size,ctype,unit
 0x00967500,gameapi/unk_006710a0.cpp:_VuVec_Zero,16,,
 0x00967510,gameapi/unk_006710a0.cpp:_VuMtx_Identity,64,,
 0x00967550,?g_unk00967550@@3PAHA,16,,gameapi/unk_006710a0.cpp
+0x00967560,gameapi/unk_00671b00.cpp:__bad_alloc_Message,4,,
 0x00967568,?g_unk00967568@@3PAPADA,64,,gameapi/unk_00671b00.cpp
 0x009675a8,?g_nameFlags006721f0@@3PAUNameFlag006721f0@@A,120,,gameapi/unk_00671b00.cpp
 0x00967620,gameapi/unk_00671b00.cpp:_VuVec_X,16,,
@@ -41393,6 +41707,7 @@ address,symbol,size,ctype,unit
 0x00967670,gameapi/unk_00671b00.cpp:_VuVec_Zero,16,,
 0x00967680,gameapi/unk_00671b00.cpp:_VuMtx_Identity,64,,
 0x009676c0,gameapi/unk_00671b00.cpp:_g_unk009676c0,4,,
+0x009676d0,gameapi/unk_00674810.cpp:__bad_alloc_Message,4,,
 0x009676d4,?g_unk009676d4@@3HA,4,,gameapi/unk_00674810.cpp
 0x009676e0,gameapi/unk_00674810.cpp:_VuVec_X,16,,
 0x009676f0,gameapi/unk_00674810.cpp:_VuVec_Y,16,,
@@ -41401,6 +41716,7 @@ address,symbol,size,ctype,unit
 0x00967720,gameapi/unk_00674810.cpp:_VuVec_Down,16,,
 0x00967730,gameapi/unk_00674810.cpp:_VuVec_Zero,16,,
 0x00967740,gameapi/unk_00674810.cpp:_VuMtx_Identity,64,,
+0x00967780,gameapi/unk_00674ba0.cpp:__bad_alloc_Message,4,,
 0x00967790,gameapi/unk_00674ba0.cpp:_VuVec_X,16,,
 0x009677a0,gameapi/unk_00674ba0.cpp:_VuVec_Y,16,,
 0x009677b0,gameapi/unk_00674ba0.cpp:_VuVec_Z,16,,
@@ -41409,6 +41725,7 @@ address,symbol,size,ctype,unit
 0x009677e0,gameapi/unk_00674ba0.cpp:_VuVec_Zero,16,,
 0x009677f0,gameapi/unk_00674ba0.cpp:_VuMtx_Identity,64,,
 0x00967830,??_R0?AVGameThingManager@@@8,31,,gameapi/unk_00674ba0.cpp
+0x00967850,gameapi/unk_00674ce0.cpp:__bad_alloc_Message,4,,
 0x00967860,gameapi/unk_00674ce0.cpp:_VuVec_X,16,,
 0x00967870,gameapi/unk_00674ce0.cpp:_VuVec_Y,16,,
 0x00967880,gameapi/unk_00674ce0.cpp:_VuVec_Z,16,,
@@ -41416,6 +41733,7 @@ address,symbol,size,ctype,unit
 0x009678a0,gameapi/unk_00674ce0.cpp:_VuVec_Down,16,,
 0x009678b0,gameapi/unk_00674ce0.cpp:_VuVec_Zero,16,,
 0x009678c0,gameapi/unk_00674ce0.cpp:_VuMtx_Identity,64,,
+0x00967900,gameapi/unk_00675470.cpp:__bad_alloc_Message,4,,
 0x00967910,gameapi/unk_00675470.cpp:_VuVec_X,16,,
 0x00967920,gameapi/unk_00675470.cpp:_VuVec_Y,16,,
 0x00967930,gameapi/unk_00675470.cpp:_VuVec_Z,16,,
@@ -41423,6 +41741,7 @@ address,symbol,size,ctype,unit
 0x00967950,gameapi/unk_00675470.cpp:_VuVec_Down,16,,
 0x00967960,gameapi/unk_00675470.cpp:_VuVec_Zero,16,,
 0x00967970,gameapi/unk_00675470.cpp:_VuMtx_Identity,64,,
+0x009679b0,gameapi/unk_00676270.cpp:__bad_alloc_Message,4,,
 0x009679c0,gameapi/unk_00676270.cpp:_VuVec_X,16,,
 0x009679d0,gameapi/unk_00676270.cpp:_VuVec_Y,16,,
 0x009679e0,gameapi/unk_00676270.cpp:_VuVec_Z,16,,
@@ -41430,6 +41749,7 @@ address,symbol,size,ctype,unit
 0x00967a00,gameapi/unk_00676270.cpp:_VuVec_Down,16,,
 0x00967a10,gameapi/unk_00676270.cpp:_VuVec_Zero,16,,
 0x00967a20,gameapi/unk_00676270.cpp:_VuMtx_Identity,64,,
+0x00967a60,gameapi/unk_006763a0.cpp:__bad_alloc_Message,4,,
 0x00967a64,gameapi/unk_006763a0.cpp:_Puzzle_Prefix,4,,
 0x00967a6c,gameapi/unk_006763a0.cpp:_g_unk00967a6c,4,,
 0x00967a70,gameapi/unk_006763a0.cpp:_g_unk00967a70,4,,
@@ -41445,6 +41765,7 @@ address,symbol,size,ctype,unit
 0x00967ad0,gameapi/unk_006763a0.cpp:_VuVec_Down,16,,
 0x00967ae0,gameapi/unk_006763a0.cpp:_VuVec_Zero,16,,
 0x00967af0,gameapi/unk_006763a0.cpp:_VuMtx_Identity,64,,
+0x00967b30,batman/unk_00679810.cpp:__bad_alloc_Message,4,,
 0x00967b38,?g_unk00967b38@@3PAUnufpcomjmp_s@@A,136,,batman/unk_00679810.cpp
 0x00967bc0,batman/unk_00679810.cpp:_VuVec_X,16,,
 0x00967bd0,batman/unk_00679810.cpp:_VuVec_Y,16,,
@@ -41455,6 +41776,7 @@ address,symbol,size,ctype,unit
 0x00967c20,batman/unk_00679810.cpp:_VuMtx_Identity,64,,
 0x00967c60,?g_unk00967c60@@3PAMA,16,,batman/unk_00679810.cpp
 0x00967c74,?g_unk00967c74@@3MA,4,,batman/unk_00679810.cpp
+0x00967c80,batman/unk_0067a7e0.cpp:__bad_alloc_Message,4,,
 0x00967c90,batman/unk_0067a7e0.cpp:_VuVec_X,16,,
 0x00967ca0,batman/unk_0067a7e0.cpp:_VuVec_Y,16,,
 0x00967cb0,batman/unk_0067a7e0.cpp:_VuVec_Z,16,,
@@ -41470,6 +41792,7 @@ address,symbol,size,ctype,unit
 0x00967d80,batman/unk_0067a9e0.cpp:_VuVec_Down,16,,
 0x00967d90,batman/unk_0067a9e0.cpp:_VuVec_Zero,16,,
 0x00967da0,batman/unk_0067a9e0.cpp:_VuMtx_Identity,64,,
+0x00967de0,batman/unk_0067aba0.cpp:__bad_alloc_Message,4,,
 0x00967de4,?g_unk00967de4@@3FA,2,,batman/unk_0067aba0.cpp
 0x00967df0,batman/unk_0067aba0.cpp:_VuVec_X,16,,
 0x00967e00,batman/unk_0067aba0.cpp:_VuVec_Y,16,,
@@ -41478,6 +41801,7 @@ address,symbol,size,ctype,unit
 0x00967e30,batman/unk_0067aba0.cpp:_VuVec_Down,16,,
 0x00967e40,batman/unk_0067aba0.cpp:_VuVec_Zero,16,,
 0x00967e50,batman/unk_0067aba0.cpp:_VuMtx_Identity,64,,
+0x00967eb0,batman/unk_0067ae40.cpp:__bad_alloc_Message,4,,
 0x00967eb4,?g_unk00967eb4@@3HA,4,,batman/unk_0067aba0.cpp
 0x00967ec0,batman/unk_0067ae40.cpp:_VuVec_X,16,,
 0x00967ed0,batman/unk_0067ae40.cpp:_VuVec_Y,16,,
@@ -41532,6 +41856,13 @@ address,symbol,size,ctype,unit
 0x009682c0,nu2api/gamelib/unk_0067d2a0.cpp:_VuVec_Down,16,,
 0x009682d0,nu2api/gamelib/unk_0067d2a0.cpp:_VuVec_Zero,16,,
 0x009682e0,nu2api/gamelib/unk_0067d2a0.cpp:_VuMtx_Identity,64,,
+0x00968320,nu2api/gamelib/listman_gen.cpp:_VuVec_X,16,,
+0x00968330,nu2api/gamelib/listman_gen.cpp:_VuVec_Y,16,,
+0x00968340,nu2api/gamelib/listman_gen.cpp:_VuVec_Z,16,,
+0x00968350,nu2api/gamelib/listman_gen.cpp:_VuVec_Up,16,,
+0x00968360,nu2api/gamelib/listman_gen.cpp:_VuVec_Down,16,,
+0x00968370,nu2api/gamelib/listman_gen.cpp:_VuVec_Zero,16,,
+0x00968380,nu2api/gamelib/listman_gen.cpp:_VuMtx_Identity,64,,
 0x009683c0,nu2api/gamelib/unk_0067e240.cpp:_tSockCAM,4,,
 0x009683c4,nu2api/gamelib/unk_0067e240.cpp:_tSockA,4,,
 0x009683c8,nu2api/gamelib/unk_0067e240.cpp:_tSockB,4,,
@@ -41560,10 +41891,38 @@ address,symbol,size,ctype,unit
 0x009686f0,_numtx_identity,,,
 0x00968730,?global_rand@@3UNURAND@@A,4,,nu2api/numath/numath_includes.cpp
 0x00968738,?ang@@3PAGA,1026,,nu2api/numath/numath_includes.cpp
+0x00968b40,nu2api/numath/numath_includes.cpp:_VuVec_X,16,,
+0x00968b50,nu2api/numath/numath_includes.cpp:_VuVec_Y,16,,
+0x00968b60,nu2api/numath/numath_includes.cpp:_VuVec_Z,16,,
+0x00968b70,nu2api/numath/numath_includes.cpp:_VuVec_Up,16,,
+0x00968b80,nu2api/numath/numath_includes.cpp:_VuVec_Down,16,,
+0x00968b90,nu2api/numath/numath_includes.cpp:_VuVec_Zero,16,,
+0x00968ba0,nu2api/numath/numath_includes.cpp:_VuMtx_Identity,64,,
 0x00968be0,?NuPowFirstTime@@3HA,4,,nu2api/numath/numath_includes.cpp
 0x00968be4,nu2api/numath/numath_includes.cpp:_NuLog10FirstTime,4,,
 0x00968be8,nu2api/numath/numath_includes.cpp:_NuExp10FirstTime,4,,
+0x00968c20,nu2api/numath/nufloat_unk.cpp:_VuVec_X,16,,
+0x00968c30,nu2api/numath/nufloat_unk.cpp:_VuVec_Y,16,,
+0x00968c40,nu2api/numath/nufloat_unk.cpp:_VuVec_Z,16,,
+0x00968c50,nu2api/numath/nufloat_unk.cpp:_VuVec_Up,16,,
+0x00968c60,nu2api/numath/nufloat_unk.cpp:_VuVec_Down,16,,
+0x00968c70,nu2api/numath/nufloat_unk.cpp:_VuVec_Zero,16,,
+0x00968c80,nu2api/numath/nufloat_unk.cpp:_VuMtx_Identity,64,,
+0x00968cc0,nu2api/numath/nuvec4_unk.cpp:_VuVec_X,16,,
+0x00968cd0,nu2api/numath/nuvec4_unk.cpp:_VuVec_Y,16,,
+0x00968ce0,nu2api/numath/nuvec4_unk.cpp:_VuVec_Z,16,,
+0x00968cf0,nu2api/numath/nuvec4_unk.cpp:_VuVec_Up,16,,
+0x00968d00,nu2api/numath/nuvec4_unk.cpp:_VuVec_Down,16,,
+0x00968d10,nu2api/numath/nuvec4_unk.cpp:_VuVec_Zero,16,,
+0x00968d20,nu2api/numath/nuvec4_unk.cpp:_VuMtx_Identity,64,,
 0x00968d60,?g_unk00968d60@@3PADA,256,,nu2api/nu3d/unk_00692f70.cpp
+0x00968e60,nu2api/nu3d/unk_00693590.cpp:_VuVec_X,16,,
+0x00968e70,nu2api/nu3d/unk_00693590.cpp:_VuVec_Y,16,,
+0x00968e80,nu2api/nu3d/unk_00693590.cpp:_VuVec_Z,16,,
+0x00968e90,nu2api/nu3d/unk_00693590.cpp:_VuVec_Up,16,,
+0x00968ea0,nu2api/nu3d/unk_00693590.cpp:_VuVec_Down,16,,
+0x00968eb0,nu2api/nu3d/unk_00693590.cpp:_VuVec_Zero,16,,
+0x00968ec0,nu2api/nu3d/unk_00693590.cpp:_VuMtx_Identity,64,,
 0x00968f00,?g_unk00968f00@@3MA,4,,nu2api/nu3d/unk_00692f70.cpp
 0x00968f10,nu2api/nu3d/unk_00692f70.cpp:_VuVec_X,16,,
 0x00968f20,nu2api/nu3d/unk_00692f70.cpp:_VuVec_Y,16,,
@@ -41572,14 +41931,78 @@ address,symbol,size,ctype,unit
 0x00968f50,nu2api/nu3d/unk_00692f70.cpp:_VuVec_Down,16,,
 0x00968f60,nu2api/nu3d/unk_00692f70.cpp:_VuVec_Zero,16,,
 0x00968f70,nu2api/nu3d/unk_00692f70.cpp:_VuMtx_Identity,64,,
+0x00968fc0,nu2api/nu3d/unk_00693bc0.cpp:_VuVec_X,16,,
+0x00968fd0,nu2api/nu3d/unk_00693bc0.cpp:_VuVec_Y,16,,
+0x00968fe0,nu2api/nu3d/unk_00693bc0.cpp:_VuVec_Z,16,,
+0x00968ff0,nu2api/nu3d/unk_00693bc0.cpp:_VuVec_Up,16,,
+0x00969000,nu2api/nu3d/unk_00693bc0.cpp:_VuVec_Down,16,,
+0x00969010,nu2api/nu3d/unk_00693bc0.cpp:_VuVec_Zero,16,,
+0x00969020,nu2api/nu3d/unk_00693bc0.cpp:_VuMtx_Identity,64,,
+0x00969060,nu2api/nu3d/unk_006949d0.cpp:_VuVec_X,16,,
+0x00969070,nu2api/nu3d/unk_006949d0.cpp:_VuVec_Y,16,,
+0x00969080,nu2api/nu3d/unk_006949d0.cpp:_VuVec_Z,16,,
+0x00969090,nu2api/nu3d/unk_006949d0.cpp:_VuVec_Up,16,,
+0x009690a0,nu2api/nu3d/unk_006949d0.cpp:_VuVec_Down,16,,
+0x009690b0,nu2api/nu3d/unk_006949d0.cpp:_VuVec_Zero,16,,
+0x009690c0,nu2api/nu3d/unk_006949d0.cpp:_VuMtx_Identity,64,,
 0x00969100,_g_unk00969100,198796,,nu2api/nu3d/shader_source_unk.c
 0x0099998c,?ShaderProgramHashPC@@3PAIA,16,,nu2api/nu3d/unk_00695180.cpp
+0x009999a0,nu2api/nu3d/unk_00695180.cpp:_VuVec_X,16,,
+0x009999b0,nu2api/nu3d/unk_00695180.cpp:_VuVec_Y,16,,
+0x009999c0,nu2api/nu3d/unk_00695180.cpp:_VuVec_Z,16,,
+0x009999d0,nu2api/nu3d/unk_00695180.cpp:_VuVec_Up,16,,
+0x009999e0,nu2api/nu3d/unk_00695180.cpp:_VuVec_Down,16,,
+0x009999f0,nu2api/nu3d/unk_00695180.cpp:_VuVec_Zero,16,,
+0x00999a00,nu2api/nu3d/unk_00695180.cpp:_VuMtx_Identity,64,,
 0x00999a40,??_R0?AVShaderBuilderGen@@@8,31,,nu2api/nu3d/unk_00695180.cpp
 0x00999a60,??_R0?AVHLSLShaderBuilder@@@8,32,,nu2api/nu3d/unk_00695180.cpp
 0x00999a80,??_R0?AV?$ShaderManagerTemplate@VNuShaderObject@@@@@8,56,,nu2api/nu3d/unk_00695180.cpp
 0x00999ab8,??_R0?AVShaderManagerHLSL@@@8,32,,nu2api/nu3d/unk_00695180.cpp
+0x00999b80,nu2api/nu3d/unk_00696150.cpp:_VuVec_X,16,,
+0x00999b90,nu2api/nu3d/unk_00696150.cpp:_VuVec_Y,16,,
+0x00999ba0,nu2api/nu3d/unk_00696150.cpp:_VuVec_Z,16,,
+0x00999bb0,nu2api/nu3d/unk_00696150.cpp:_VuVec_Up,16,,
+0x00999bc0,nu2api/nu3d/unk_00696150.cpp:_VuVec_Down,16,,
+0x00999bd0,nu2api/nu3d/unk_00696150.cpp:_VuVec_Zero,16,,
+0x00999be0,nu2api/nu3d/unk_00696150.cpp:_VuMtx_Identity,64,,
 0x00999c20,?g_unk00999c20@@3PAPBDA,88,,nu2api/nu3d/unk_00696150.cpp
+0x00999c80,nu2api/nu3d/unk_00698500.cpp:_VuVec_X,16,,
+0x00999c90,nu2api/nu3d/unk_00698500.cpp:_VuVec_Y,16,,
+0x00999ca0,nu2api/nu3d/unk_00698500.cpp:_VuVec_Z,16,,
+0x00999cb0,nu2api/nu3d/unk_00698500.cpp:_VuVec_Up,16,,
+0x00999cc0,nu2api/nu3d/unk_00698500.cpp:_VuVec_Down,16,,
+0x00999cd0,nu2api/nu3d/unk_00698500.cpp:_VuVec_Zero,16,,
+0x00999ce0,nu2api/nu3d/unk_00698500.cpp:_VuMtx_Identity,64,,
+0x00999d20,nu2api/nu3d/unk_00699ed0.cpp:_VuVec_X,16,,
+0x00999d30,nu2api/nu3d/unk_00699ed0.cpp:_VuVec_Y,16,,
+0x00999d40,nu2api/nu3d/unk_00699ed0.cpp:_VuVec_Z,16,,
+0x00999d50,nu2api/nu3d/unk_00699ed0.cpp:_VuVec_Up,16,,
+0x00999d60,nu2api/nu3d/unk_00699ed0.cpp:_VuVec_Down,16,,
+0x00999d70,nu2api/nu3d/unk_00699ed0.cpp:_VuVec_Zero,16,,
+0x00999d80,nu2api/nu3d/unk_00699ed0.cpp:_VuMtx_Identity,64,,
+0x00999dc0,nu2api/nu3d/unk_0069e0e0.cpp:__bad_alloc_Message,4,,
+0x00999dd0,nu2api/nu3d/unk_0069e0e0.cpp:_VuVec_X,16,,
+0x00999de0,nu2api/nu3d/unk_0069e0e0.cpp:_VuVec_Y,16,,
+0x00999df0,nu2api/nu3d/unk_0069e0e0.cpp:_VuVec_Z,16,,
+0x00999e00,nu2api/nu3d/unk_0069e0e0.cpp:_VuVec_Up,16,,
+0x00999e10,nu2api/nu3d/unk_0069e0e0.cpp:_VuVec_Down,16,,
+0x00999e20,nu2api/nu3d/unk_0069e0e0.cpp:_VuVec_Zero,16,,
+0x00999e30,nu2api/nu3d/unk_0069e0e0.cpp:_VuMtx_Identity,64,,
+0x00999e70,nu2api/nu3d/unk_0069c7c0.cpp:_VuVec_X,16,,
+0x00999e80,nu2api/nu3d/unk_0069c7c0.cpp:_VuVec_Y,16,,
+0x00999e90,nu2api/nu3d/unk_0069c7c0.cpp:_VuVec_Z,16,,
+0x00999ea0,nu2api/nu3d/unk_0069c7c0.cpp:_VuVec_Up,16,,
+0x00999eb0,nu2api/nu3d/unk_0069c7c0.cpp:_VuVec_Down,16,,
+0x00999ec0,nu2api/nu3d/unk_0069c7c0.cpp:_VuVec_Zero,16,,
+0x00999ed0,nu2api/nu3d/unk_0069c7c0.cpp:_VuMtx_Identity,64,,
 0x00999f10,?ShaderUniformRecords@@3PAUShaderUniformRecord@@A,10856,,nu2api/nu3d/unk_00696150.cpp
+0x0099c980,nu2api/nu3d/unk_0069c860.cpp:_VuVec_X,16,,
+0x0099c990,nu2api/nu3d/unk_0069c860.cpp:_VuVec_Y,16,,
+0x0099c9a0,nu2api/nu3d/unk_0069c860.cpp:_VuVec_Z,16,,
+0x0099c9b0,nu2api/nu3d/unk_0069c860.cpp:_VuVec_Up,16,,
+0x0099c9c0,nu2api/nu3d/unk_0069c860.cpp:_VuVec_Down,16,,
+0x0099c9d0,nu2api/nu3d/unk_0069c860.cpp:_VuVec_Zero,16,,
+0x0099c9e0,nu2api/nu3d/unk_0069c860.cpp:_VuMtx_Identity,64,,
 0x0099ca20,?PCShaderWaterThetaStep@@3MA,4,,nu2api/nu3d/unk_0069c920.cpp
 0x0099ca30,nu2api/nu3d/unk_0069c920.cpp:_VuVec_X,16,,
 0x0099ca40,nu2api/nu3d/unk_0069c920.cpp:_VuVec_Y,16,,
@@ -41602,6 +42025,7 @@ address,symbol,size,ctype,unit
 0x0099cc4c,??_R0?AVexception@std@@@8,28,,libcmt.lib:frame.obj
 0x0099cc68,??_R0?AVlogic_error@std@@@8,30,,libcpmt.lib:string.obj
 0x0099cc88,??_R0?AVlength_error@std@@@8,31,,libcpmt.lib:string.obj
+0x0099ccb0,gameapi/ai/aisys/AIBugPit.cpp:__bad_alloc_Message,4,,
 0x0099ccb4,?g_unk00ad99dcb4@@3HA,4,,gameapi/ai/aisys/AIBugPit.cpp
 0x0099ccb8,?g_unk0099ccb8@@3PAUnufpcomjmp_s@@A,40,,gameapi/ai/aisys/AIBugPit.cpp
 0x0099cce0,?g_unk0099cce0@@3PAUnufpcomjmp_s@@A,72,,gameapi/ai/aisys/AIBugPit.cpp
@@ -41622,6 +42046,13 @@ address,symbol,size,ctype,unit
 0x0099d2bc,?new_retreat@@3HA,4,,gameapi/ai/aisys/AIBugPit.cpp
 0x0099d2c0,?g_aiSysNextGen@@3HA,4,,gameapi/ai/aisys/AIBugPit.cpp
 0x0099d2c4,?g_unk0099d2c4@@3HA,4,,gameapi/ai/aisys/AIBugPit.cpp
+0x0099d2d0,gameapi/ai/aisys/AIBugPit.cpp:_VuVec_X,16,,
+0x0099d2e0,gameapi/ai/aisys/AIBugPit.cpp:_VuVec_Y,16,,
+0x0099d2f0,gameapi/ai/aisys/AIBugPit.cpp:_VuVec_Z,16,,
+0x0099d300,gameapi/ai/aisys/AIBugPit.cpp:_VuVec_Up,16,,
+0x0099d310,gameapi/ai/aisys/AIBugPit.cpp:_VuVec_Down,16,,
+0x0099d320,gameapi/ai/aisys/AIBugPit.cpp:_VuVec_Zero,16,,
+0x0099d330,gameapi/ai/aisys/AIBugPit.cpp:_VuMtx_Identity,64,,
 0x0099d370,?g_bugPitFarDist@@3MA,4,,gameapi/ai/aisys/AIBugPit.cpp
 0x0099d374,?AIPathDefaultChecks@@3HA,4,,gameapi/ai/aisys/AIBugPit.cpp
 0x0099d380,?MenuSFX@@3HA,4,,gameapi/menu_unk.cpp
@@ -41739,7 +42170,15 @@ address,symbol,size,ctype,unit
 0x0099e070,?Unk0099e070@@3HA,4,,gameapi/menu_unk.cpp
 0x0099e074,?g_unk0099e074@@3HA,4,,gameapi/menu_unk.cpp
 0x0099e078,?Unk0099e078@@3HA,4,,gameapi/menu_unk.cpp
+0x0099e080,gameapi/menu_unk.cpp:_VuVec_X,16,,
+0x0099e090,gameapi/menu_unk.cpp:_VuVec_Y,16,,
+0x0099e0a0,gameapi/menu_unk.cpp:_VuVec_Z,16,,
+0x0099e0b0,gameapi/menu_unk.cpp:_VuVec_Up,16,,
+0x0099e0c0,gameapi/menu_unk.cpp:_VuVec_Down,16,,
+0x0099e0d0,gameapi/menu_unk.cpp:_VuVec_Zero,16,,
+0x0099e0e0,gameapi/menu_unk.cpp:_VuMtx_Identity,64,,
 0x0099e120,?g_getbutton_buf@@3PADA,80,,gameapi/menu_unk.cpp
+0x0099e170,gameapi/cutscene/gcutscn.cpp:__bad_alloc_Message,4,,
 0x0099e174,?g_unk0099e174@@3HA,4,,gameapi/cutscene/gcutscn.cpp
 0x0099e178,?g_unk0099e178@@3HA,4,,gameapi/cutscene/gcutscn.cpp
 0x0099e17c,?g_unk0099e17c@@3HA,4,,gameapi/cutscene/gcutscn.cpp
@@ -41751,6 +42190,13 @@ address,symbol,size,ctype,unit
 0x0099e198,?CutLocatorSfxFilter@@3PADA,4,,gameapi/cutscene/gcutscn.cpp
 0x0099e19c,?CutLocatorFilter@@3PADA,4,,gameapi/cutscene/gcutscn.cpp
 0x0099e1a0,?CutLocatorScaleFilter@@3PADA,4,,gameapi/cutscene/gcutscn.cpp
+0x0099e1d0,gameapi/cutscene/gcutscn.cpp:_VuVec_X,16,,
+0x0099e1e0,gameapi/cutscene/gcutscn.cpp:_VuVec_Y,16,,
+0x0099e1f0,gameapi/cutscene/gcutscn.cpp:_VuVec_Z,16,,
+0x0099e200,gameapi/cutscene/gcutscn.cpp:_VuVec_Up,16,,
+0x0099e210,gameapi/cutscene/gcutscn.cpp:_VuVec_Down,16,,
+0x0099e220,gameapi/cutscene/gcutscn.cpp:_VuVec_Zero,16,,
+0x0099e230,gameapi/cutscene/gcutscn.cpp:_VuMtx_Identity,64,,
 0x0099e270,?g_unk0099e270@@3HA,4,,nu2api/nucore/nucore_includes.cpp
 0x0099e274,nu2api/nucore/nucore_includes.cpp:_blkcnt,4,,
 0x0099e278,nu2api/nucore/nucore_includes.cpp:_wblkcnt,4,,
@@ -41776,6 +42222,13 @@ address,symbol,size,ctype,unit
 0x0099e30c,?NuBlankString@@3PAGA,4,,nu2api/nucore/nucore_includes.cpp
 0x0099e310,nu2api/nucore/nucore_includes.cpp:_bad_equiv,32,,
 0x0099e330,?bad_fluff@@3PAGA,4,,nu2api/nucore/nucore_includes.cpp
+0x0099e340,nu2api/nucore/nucore_includes.cpp:_VuVec_X,16,,
+0x0099e350,nu2api/nucore/nucore_includes.cpp:_VuVec_Y,16,,
+0x0099e360,nu2api/nucore/nucore_includes.cpp:_VuVec_Z,16,,
+0x0099e370,nu2api/nucore/nucore_includes.cpp:_VuVec_Up,16,,
+0x0099e380,nu2api/nucore/nucore_includes.cpp:_VuVec_Down,16,,
+0x0099e390,nu2api/nucore/nucore_includes.cpp:_VuVec_Zero,16,,
+0x0099e3a0,nu2api/nucore/nucore_includes.cpp:_VuMtx_Identity,64,,
 0x0099e3e0,nu2api/nucore/numem_gen.cpp:_blk_hdr,13,,
 0x0099e3f0,nu2api/nucore/numem_gen.cpp:_blk_end,13,,
 0x0099e400,nu2api/nucore/numem_gen.cpp:_VuVec_X,16,,
@@ -42130,6 +42583,7 @@ address,symbol,size,ctype,unit
 0x009a8198,__days,52,,libcmt.lib:days.obj
 0x009a81d4,??_R0?AVinvalid_argument@std@@@8,35,,libcpmt.lib:string.obj
 0x009a81f8,??_R0?AVout_of_range@std@@@8,31,,libcpmt.lib:string.obj
+0x009a8220,gameapi/edtools/edtoolsall_unk.cpp:__bad_alloc_Message,4,,
 0x009a8224,?g_unk009a8224@@3MA,4,,gameapi/edtools/edtoolsall_unk.cpp
 0x009a8228,?EdLevelFileExtension@@3PADA,4,,gameapi/edtools/edtoolsall_unk.cpp
 0x009a822c,?BezierLineTolerance@@3MA,4,,gameapi/edtools/edtoolsall_unk.cpp
@@ -42154,6 +42608,8 @@ address,symbol,size,ctype,unit
 0x009a8564,??_R0?AVPlaceableInterface@@@8,33,,gameapi/edtools/edtoolsall_unk.cpp
 0x009a8588,??_R0?AVKnotHelper@@@8,25,,gameapi/edtools/edtoolsall_unk.cpp
 0x009a85a4,??_R0?AVEdSubSystem@@@8,26,,gameapi/edtools/edtoolsall_unk.cpp
+0x009a85c0,??_R0?AUMemBufferAllocator@@@8,33,,gameapi/edtools/edtoolsall_unk.cpp
+0x009a85e4,??_R0?AV?$CSListLink@VEdSubSystem@@@@@8,42,,gameapi/edtools/edtoolsall_unk.cpp
 0x009a8610,??_R0?AVSplinePointBlock@@@8,31,,gameapi/edtools/edtoolsall_unk.cpp
 0x009a8630,??_R0?AV?$CSListLink@VSplinePointBlock@@@@@8,47,,gameapi/edtools/edtoolsall_unk.cpp
 0x009a8660,??_R0?AVEdInputStream@@@8,28,,gameapi/edtools/edtoolsall_unk.cpp

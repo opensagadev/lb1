@@ -1,14 +1,14 @@
 # LB1
 
 <!-- progress -->
-<img src="docs/badges/fuzzy.svg" alt="fuzzy match: 99.090%" width="194" height="28"> <img src="docs/badges/exact.svg" alt="exact match: 99.090%" width="194" height="28"> <img src="docs/badges/executable.svg" alt="whole exe match: 2.453%" width="218" height="28"> [![build](https://img.shields.io/github/actions/workflow/status/opensagadev/lb1/build.yml?branch=main&style=for-the-badge&label=build)](https://github.com/opensagadev/lb1/actions/workflows/build.yml)
+<img src="docs/badges/fuzzy.svg" alt="fuzzy match: 99.260%" width="194" height="28"> <img src="docs/badges/exact.svg" alt="exact match: 99.260%" width="194" height="28"> <img src="docs/badges/executable.svg" alt="whole exe match: 2.189%" width="218" height="28"> [![build](https://img.shields.io/github/actions/workflow/status/opensagadev/lb1/build.yml?branch=main&style=for-the-badge&label=build)](https://github.com/opensagadev/lb1/actions/workflows/build.yml)
 
 <details>
 <summary>What the numbers mean</summary>
 
 - **Fuzzy match**: the share of the original's code and data, by size, that lines up with ours. A function or variable that differs counts for the part that is the same, one that is not written for nothing.
-- **Exact match**: 4,662,698 of 4,705,535 bytes of code and data are in functions and variables that are the original's byte for byte, addresses included. One differing byte and the whole function or variable does not count. Code alone: 99.97%, data alone: 96.60%.
-- **Whole exe match**: 185,384 of 7,557,088 bytes of the linked program are the same as the original's at the same place in the file. Only the four fields that say when it was linked are left out: the two time stamps, the checksum and the identity of the PDB file.
+- **Exact match**: 4,669,572 of 4,704,390 bytes of code and data are in functions and variables that are the original's byte for byte, addresses included. One differing byte and the whole function or variable does not count. Code alone: 99.97%, data alone: 97.25%.
+- **Whole exe match**: 165,433 of 7,557,088 bytes of the linked program are the same as the original's at the same place in the file. Only the four fields that say when it was linked are left out: the two time stamps, the checksum and the identity of the PDB file.
 - **Functions**: 16,594 of 16,594 are exact. 1,457 of them are from the libraries that the original is linked with, such as the C runtime; 1,457 of those are exact.
 - Not counted are the bytes that only align the next function or variable, and the tables that the linker makes.
 
@@ -47,7 +47,7 @@ make play
 | `make proof` | before every commit: format, the lists in `config/`, and all checks |
 
 `nix develop`, or the first build by hand, downloads the compiler and the DirectX SDK. The exe's code
-comes from `src/` and Microsoft's libraries. Its art and some text are
+comes from `src/` and Microsoft's and NVIDIA's libraries. Its art and some text are
 read from your copy, so don't share an exe you built.
 
 `nix build` and `nix run` do the same without a shell, once the nix store has your copy:

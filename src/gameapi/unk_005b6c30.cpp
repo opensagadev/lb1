@@ -40,6 +40,10 @@ void Unk_005b8330(void);
 void Unk_005b8340(void);
 
 i32 obstacle_gizmotype_id = -1;
+// Name lists left over from an obstacle editor; nothing reads them.
+char *ObstaclePlayTypeNames_unk[] = {"Play Once", "Open/Close", "Looping", "Play Once Then Reset", "Open/Close(Instant Reverse)", NULL};
+char *ObstacleTriggerTypeNames_unk[] = {
+    "AutoStart", "Proximity", "ProximityGround", "No Trigger", "Techno Only", "In Box", "In Box and on ground", "Push Only", NULL};
 void (*GizObstacleUpdateFns[8])(GIZOBSTACLE *obstacle) = {FUN_005b9c60,
                                                           GizObstacleUpdate_Proximity,
                                                           GizObstacleUpdate_Proximity,

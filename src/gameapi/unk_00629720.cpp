@@ -4,6 +4,7 @@
 #include "../batman/worldinfo_type_unk.h"
 #include "../nu2api/nu3d/nuspecial.h"
 #include "../nu2api/nucore/nustring.h"
+#include <new>
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx.h"
 #include "../nu2api/numath/numtx_api.h"
@@ -11,7 +12,6 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numusic/sfx_id.h"
 #include "characterdata_unk.h"
-#include "emptystring_unk.h"
 #include "gameobject_unk.h"
 #include "gizmo_unk.h"
 #include "securitydoortype_unk.h"

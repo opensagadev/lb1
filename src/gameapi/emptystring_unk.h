@@ -1,5 +1,5 @@
 #pragma once
-// Every object of batman/ and gameapi/ starts its .data with a pointer to "";
-// nu2api and the first object, pccontrol_unk.cpp, have none. Name unproven.
+// Every object of batman/ and gameapi/ starts its .data with the "bad allocation"
+// pointer that <new> defines; nu2api and the first object, pccontrol_unk.cpp, have none.
 
-static const char *s_emptyString = "";
+#include <new>

@@ -3,12 +3,12 @@
 
 #include "../batman/pcsettings_unk.h"
 #include "../nu2api/nucore/common.h"
+#include <new>
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec_api.h"
 #include "charshadows_unk.h"
-#include "emptystring_unk.h"
 #include "fadesys_unk.h"
 #include "gameapi_types.h"
 #include "gamemsg_unk.h"

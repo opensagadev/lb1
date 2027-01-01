@@ -3,9 +3,9 @@
 
 #include "../batman/worldinfo_type_unk.h"
 #include "../nu2api/nu3d/nugscn_unk.h"
+#include <new>
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
-#include "emptystring_unk.h"
 #include "gizmo_unk.h"
 // The rest of this TU is the Mac's Portal gizmo file (saga
 // legoapi/gizmos/transport/gizportal.cpp, Portal_GetMaxGizmos ..

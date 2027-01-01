@@ -1491,8 +1491,10 @@ struct EdSystem {
     void Unk_007a0590();
 };
 
+struct MemBufferAllocator {};
+
 // Vtable 0x90a7cc. Instances are never heap-deleted.
-class EdSubSystem : public CSListLink<EdSubSystem> {
+class EdSubSystem : public MemBufferAllocator, public CSListLink<EdSubSystem> {
   public:
     virtual ~EdSubSystem() {
     }

@@ -4,6 +4,7 @@
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/nufile/nufpar.h"
+#include <new>
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numath/nutrig_unk.h"
@@ -11,7 +12,6 @@
 #include "../nu2api/numusic/sfx_id.h"
 #include "anim_unk.h"
 #include "contextopponent_unk.h"
-#include "emptystring_unk.h"
 #include "gameapi_types.h"
 #include "gameobject_unk.h"
 #include "gcdata_unk.h"
