@@ -147,16 +147,19 @@ jobs:
           fi
           nix develop .#ci --command make check BASE="$base"
 
-      # Compiled and compared anew, so an entry that says `exact` is exact. README.md and the badges are left to the refresh.
+      # Compiled and compared anew, so an entry that says `exact` is exact.
       # How large the original is and the whole exe match need the original, so they can't be measured here: a PR that
-      # nobody reviews has to leave them as main has them.
+      # nobody reviews has to leave them as main has them. Alfred's refresh PR is where they are measured.
       - name: matching.json
         env:
           EVENT: ${{ github.event_name }}
+          REFRESH: >-
+            ${{ github.head_ref == 'alfred/refresh' && github.event.pull_request.user.login == 'lb1-alfred[bot]' &&
+            github.event.pull_request.head.repo.full_name == github.repository }}
         run: |
           nix develop .#ci --command tools/decomp.py results
           git diff --exit-code matching.json || { echo "::error::run tools/decomp.py results and commit matching.json"; exit 1; }
-          if [ "$EVENT" = pull_request ] && ! git diff --name-only --no-renames HEAD^1 HEAD | grep -qvE '^(src/|docs/functions/|config/symbols\.csv$|matching\.json$)'; then
+          if [ "$EVENT" = pull_request ] && [ "$REFRESH" != true ] && ! git diff --name-only --no-renames HEAD^1 HEAD | grep -qvE '^(src/|docs/functions/|config/symbols\.csv$|matching\.json$)'; then
             needs_exe='[.program, (.progress | with_entries(select(.key | startswith("executable_"))))]'
             diff <(git show HEAD^1:matching.json | jq "$needs_exe") <(jq "$needs_exe" matching.json) ||
               { echo "::error::\`program\` and \`executable_*\` of matching.json only change with a refresh: take them from main"; exit 1; }
