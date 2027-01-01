@@ -23,13 +23,15 @@ NUFPCOMJMP g_unk00934b14[] = {
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 static void SockParBATMAN_one_player_only(NUFPAR *parser, void *ctx) {
-  if (ctx != 0)
-    ((SOCK_s *)ctx)->player_flags |= 1;
+    if (ctx != 0) {
+        ((SOCK_s *)ctx)->player_flags |= 1;
+    }
 }
 
 static void SockParBATMAN_two_player_only(NUFPAR *parser, void *ctx) {
-  if (ctx != 0)
-    ((SOCK_s *)ctx)->player_flags |= 2;
+    if (ctx != 0) {
+        ((SOCK_s *)ctx)->player_flags |= 2;
+    }
 }
 
 i32 NuFParGetWord(NUFPAR *parser);
@@ -38,48 +40,49 @@ i32 NuFParInterpretWordCTX(NUFPAR *parser, void *ctx);
 void NuFParPopCom(NUFPAR *parser);
 
 void FUN_004159b0(NUFPAR *parser, void *ctx) {
-  if (ctx != 0) {
-    if (NuFParGetWord(parser)) {
-      NuFParPushComCTX(parser, g_unk00934b14);
-      NuFParInterpretWordCTX(parser, ctx);
-      NuFParPopCom(parser);
+    if (ctx != 0) {
+        if (NuFParGetWord(parser)) {
+            NuFParPushComCTX(parser, g_unk00934b14);
+            NuFParInterpretWordCTX(parser, ctx);
+            NuFParPopCom(parser);
+        }
     }
-  }
 }
 
 struct SockSlotView {
-  unsigned short flags;
-  unsigned short bits;
-  char pad4[0x184 - 4];
+    unsigned short flags;
+    unsigned short bits;
+    char pad4[0x184 - 4];
 };
 struct GameObject_s;
 extern GameObject_s *player2;
 
-#define SOCKSLOTAPPLY00415A00(e)                                               \
-  {                                                                            \
-    if ((e)->bits & 1) {                                                       \
-      if (player2)                                                             \
-        (e)->flags |= 0x100;                                                   \
-      else                                                                     \
-        (e)->flags &= 0xfeff;                                                  \
-    }                                                                          \
-    if ((e)->bits & 2) {                                                       \
-      if (player2)                                                             \
-        (e)->flags &= 0xfeff;                                                  \
-      else                                                                     \
-        (e)->flags |= 0x100;                                                   \
-    }                                                                          \
-  }
+#define SOCKSLOTAPPLY00415A00(e)                                                                                                           \
+    {                                                                                                                                      \
+        if ((e)->bits & 1) {                                                                                                               \
+            if (player2)                                                                                                                   \
+                (e)->flags |= 0x100;                                                                                                       \
+            else                                                                                                                           \
+                (e)->flags &= 0xfeff;                                                                                                      \
+        }                                                                                                                                  \
+        if ((e)->bits & 2) {                                                                                                               \
+            if (player2)                                                                                                                   \
+                (e)->flags &= 0xfeff;                                                                                                      \
+            else                                                                                                                           \
+                (e)->flags |= 0x100;                                                                                                       \
+        }                                                                                                                                  \
+    }
 
 void SockSlotsFixup(WORLDINFO_s *owner) {
-  if (owner == 0 || owner->sock_sys == 0)
-    return;
-  SockSlotView *e = (SockSlotView *)&owner->sock_sys->socks->flags;
-  for (i32 i = 8; i != 0; i--) {
-    SOCKSLOTAPPLY00415A00(&e[0]);
-    SOCKSLOTAPPLY00415A00(&e[1]);
-    SOCKSLOTAPPLY00415A00(&e[2]);
-    SOCKSLOTAPPLY00415A00(&e[3]);
-    e += 4;
-  }
+    if (owner == 0 || owner->sock_sys == 0) {
+        return;
+    }
+    SockSlotView *e = (SockSlotView *)&owner->sock_sys->socks->flags;
+    for (i32 i = 8; i != 0; i--) {
+        SOCKSLOTAPPLY00415A00(&e[0]);
+        SOCKSLOTAPPLY00415A00(&e[1]);
+        SOCKSLOTAPPLY00415A00(&e[2]);
+        SOCKSLOTAPPLY00415A00(&e[3]);
+        e += 4;
+    }
 }

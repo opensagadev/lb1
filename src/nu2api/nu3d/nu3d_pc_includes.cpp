@@ -7,15 +7,18 @@
 // it arguments. 40e0 keeps its calls through the store to its own local.
 struct NuTexAnmProg;
 extern NuTexAnmProg *g_texAnmProg;
-void Unk_006e40a0(...) {}
 
-void Unk_006e40b0(...) {
-  int length;
-  int *out = &length;
-  *out = 0;
+void Unk_006e40a0(...) {
 }
 
-void Unk_006e40c0(void) {}
+void Unk_006e40b0(...) {
+    int length;
+    int *out = &length;
+    *out = 0;
+}
+
+void Unk_006e40c0(void) {
+}
 
 // clang-format off: the order is the original's.
 #include "pc/nutex_pc.cpp"
@@ -25,13 +28,12 @@ void Unk_006e40c0(void) {}
 #include "unk_006ef1e0.cpp"
 // clang-format on
 
-void PCVecMtxTransformClipBlocks(NUVEC4BLOCK *destination, NUVEC4BLOCK *source,
-                                 NUMTX *matrix, i32 count, u32 *outcodes) {
-  count = (count + 3) >> 2;
-  if (count <= 0) {
-    return;
-  }
-  __asm {
+void PCVecMtxTransformClipBlocks(NUVEC4BLOCK *destination, NUVEC4BLOCK *source, NUMTX *matrix, i32 count, u32 *outcodes) {
+    count = (count + 3) >> 2;
+    if (count <= 0) {
+        return;
+    }
+    __asm {
     push esi
     push edi
     push ebx
@@ -150,7 +152,7 @@ void PCVecMtxTransformClipBlocks(NUVEC4BLOCK *destination, NUVEC4BLOCK *source,
     pop ebx
     pop edi
     pop esi
-  }
+    }
 }
 
 // clang-format off: the order is the original's.

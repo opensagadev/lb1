@@ -28,8 +28,7 @@
 #include <string.h>
 
 struct KnMiniKit;
-char *minikit_direction_names[6] = {"NegX", "PosX", "NegY",
-                                    "PosY", "NegZ", "PosZ"};
+char *minikit_direction_names[6] = {"NegX", "PosX", "NegY", "PosY", "NegZ", "PosZ"};
 f32 g_unk0096581c = -0.725f;
 f32 g_unk00965820 = -0.7f;
 f32 g_unk00965824 = -1.275f;
@@ -67,115 +66,104 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 // from saga-pc legoapi/minikits.cpp
 void MiniKits_Init(VARIPTR *buffer, VARIPTR *end) {
-  buffer->addr = (buffer->addr + 3) & ~3u;
-  (*(MINIKIT ***)&Char_MiniKit) = (MINIKIT **)buffer->void_ptr;
-  buffer->addr += (u32)CHARCOUNT * 4u;
+    buffer->addr = (buffer->addr + 3) & ~3u;
+    (*(MINIKIT ***)&Char_MiniKit) = (MINIKIT **)buffer->void_ptr;
+    buffer->addr += (u32)CHARCOUNT * 4u;
 }
 
-void MiniKit_Load(MINIKIT *minikit, i32 id, variptr_u *buf, variptr_u *buf_end,
-                  i32 unused) {
-  char path[256];
-  minikit->gscn = 0;
-  minikit->pieces = 0;
-  minikit->piece_count = 0;
-  minikit->field_0x9 = -1;
-  minikit->id = (i16)id;
-  if (id != -1) {
-    i32 plane;
-    NuStrCpy(path, g_unk0096583c);
-    NuStrCat(path, CDataList[id].file);
-    NuStrCat(path, "\\");
-    NuStrCat(path, CDataList[id].file);
-    NuStrCat(path, ".gsc");
-    buf->addr = (buf->addr + 3) & ~3;
-    plane = NuMtlSetCurrentRenderPlane(1);
-    minikit->gscn = NuGScnRead(buf, *buf_end, path);
-    NuMtlSetCurrentRenderPlane(plane);
-  }
-}
-
-void MiniKit_InitPieces(MINIKIT *minikit, i32 count, variptr_u *buf,
-                        variptr_u *buf_end) {
-  i32 direction_counts[6];
-  i32 index;
-  i32 direction;
-  char name[64];
-  if (minikit->gscn != NULL) {
-    for (direction = 0; direction < 6; ++direction) {
-      direction_counts[direction] = 0;
-    }
-    buf->addr = (buf->addr + 3) & ~3u;
-    minikit->pieces = (HUBMINIKITPIECE_s *)buf->addr;
+void MiniKit_Load(MINIKIT *minikit, i32 id, variptr_u *buf, variptr_u *buf_end, i32 unused) {
+    char path[256];
+    minikit->gscn = 0;
+    minikit->pieces = 0;
     minikit->piece_count = 0;
-    for (index = 0; index < count; ++index) {
-      for (direction = 0; direction < 6; ++direction) {
-        sprintf(name, "%s_%s_%i", CDataList[minikit->id].file,
-                minikit_direction_names[direction], index);
-        if (NuSpecialFind(minikit->gscn,
-                          &minikit->pieces[minikit->piece_count].special, name,
-                          1) != 0) {
-          minikit->pieces[minikit->piece_count].matrix =
-              *NuSpecialGetInstanceMtx(
-                  &minikit->pieces[minikit->piece_count].special);
-          minikit->pieces[minikit->piece_count].direction = (u8)direction;
-          minikit->pieces[minikit->piece_count].direction_index =
-              (u8)direction_counts[direction]++;
-          ++minikit->piece_count;
-        }
-      }
-    }
-    sprintf(name, "%s_shadow", CDataList[minikit->id].file);
-    NuSpecialFind(minikit->gscn, &minikit->shadow, name, 1);
-    if (minikit->piece_count > 0) {
-      buf->addr += minikit->piece_count * sizeof(HUBMINIKITPIECE_s);
-    } else {
-      minikit->pieces = NULL;
-    }
-  } else {
     minikit->field_0x9 = -1;
-  }
+    minikit->id = (i16)id;
+    if (id != -1) {
+        i32 plane;
+        NuStrCpy(path, g_unk0096583c);
+        NuStrCat(path, CDataList[id].file);
+        NuStrCat(path, "\\");
+        NuStrCat(path, CDataList[id].file);
+        NuStrCat(path, ".gsc");
+        buf->addr = (buf->addr + 3) & ~3;
+        plane = NuMtlSetCurrentRenderPlane(1);
+        minikit->gscn = NuGScnRead(buf, *buf_end, path);
+        NuMtlSetCurrentRenderPlane(plane);
+    }
+}
+
+void MiniKit_InitPieces(MINIKIT *minikit, i32 count, variptr_u *buf, variptr_u *buf_end) {
+    i32 direction_counts[6];
+    i32 index;
+    i32 direction;
+    char name[64];
+    if (minikit->gscn != NULL) {
+        for (direction = 0; direction < 6; ++direction) {
+            direction_counts[direction] = 0;
+        }
+        buf->addr = (buf->addr + 3) & ~3u;
+        minikit->pieces = (HUBMINIKITPIECE_s *)buf->addr;
+        minikit->piece_count = 0;
+        for (index = 0; index < count; ++index) {
+            for (direction = 0; direction < 6; ++direction) {
+                sprintf(name, "%s_%s_%i", CDataList[minikit->id].file, minikit_direction_names[direction], index);
+                if (NuSpecialFind(minikit->gscn, &minikit->pieces[minikit->piece_count].special, name, 1) != 0) {
+                    minikit->pieces[minikit->piece_count].matrix = *NuSpecialGetInstanceMtx(&minikit->pieces[minikit->piece_count].special);
+                    minikit->pieces[minikit->piece_count].direction = (u8)direction;
+                    minikit->pieces[minikit->piece_count].direction_index = (u8)direction_counts[direction]++;
+                    ++minikit->piece_count;
+                }
+            }
+        }
+        sprintf(name, "%s_shadow", CDataList[minikit->id].file);
+        NuSpecialFind(minikit->gscn, &minikit->shadow, name, 1);
+        if (minikit->piece_count > 0) {
+            buf->addr += minikit->piece_count * sizeof(HUBMINIKITPIECE_s);
+        } else {
+            minikit->pieces = NULL;
+        }
+    } else {
+        minikit->field_0x9 = -1;
+    }
 }
 
 extern "C" void NuRndrEndReflectionRender(void);
 
 extern "C" void NuRndrStartReflectionRender(i32 value);
 
-i32 MatrixReflection(numtx_s *matrix, i32 axis, f32 plane, f32 override_plane,
-                     numtx_s *result);
+i32 MatrixReflection(numtx_s *matrix, i32 axis, f32 plane, f32 override_plane, numtx_s *result);
 
 int NuSpecialDrawAt(nuhspecial_s *sp, numtx_s *mtx);
 
 int NuSpecialExistsFn(nuhspecial_s *sp);
 
 // from saga-pc legoapi/minikits.cpp
-void CharMiniKit_Draw(i32 id, NUMTX *matrix, i32 reflection_axis,
-                      f32 reflection_plane, f32 reflection_height) {
-  MINIKIT *kit;
-  i32 i;
-  if ((*(MINIKIT ***)&Char_MiniKit) == NULL) {
-    return;
-  }
-  kit = (*(MINIKIT ***)&Char_MiniKit)[id];
-  if (kit == NULL) {
-    return;
-  }
-  for (i = 0; i < kit->piece_count; ++i) {
-    NUMTX draw_matrix;
-    NUMTX reflected;
-    if (NuSpecialExistsFn(&kit->pieces[i].special) == 0) {
-      continue;
+void CharMiniKit_Draw(i32 id, NUMTX *matrix, i32 reflection_axis, f32 reflection_plane, f32 reflection_height) {
+    MINIKIT *kit;
+    i32 i;
+    if ((*(MINIKIT ***)&Char_MiniKit) == NULL) {
+        return;
     }
-    draw_matrix = kit->pieces[i].matrix;
-    NuMtxMul(&draw_matrix, &draw_matrix, matrix);
-    NuSpecialDrawAt(&kit->pieces[i].special, &draw_matrix);
-    if (reflection_axis != 0 && reflection_plane != 2000000.0f &&
-        MatrixReflection(&draw_matrix, reflection_axis, reflection_plane,
-                         reflection_height, &reflected) != 0) {
-      NuRndrStartReflectionRender(0);
-      NuSpecialDrawAt(&kit->pieces[i].special, &reflected);
-      NuRndrEndReflectionRender();
+    kit = (*(MINIKIT ***)&Char_MiniKit)[id];
+    if (kit == NULL) {
+        return;
     }
-  }
+    for (i = 0; i < kit->piece_count; ++i) {
+        NUMTX draw_matrix;
+        NUMTX reflected;
+        if (NuSpecialExistsFn(&kit->pieces[i].special) == 0) {
+            continue;
+        }
+        draw_matrix = kit->pieces[i].matrix;
+        NuMtxMul(&draw_matrix, &draw_matrix, matrix);
+        NuSpecialDrawAt(&kit->pieces[i].special, &draw_matrix);
+        if (reflection_axis != 0 && reflection_plane != 2000000.0f &&
+            MatrixReflection(&draw_matrix, reflection_axis, reflection_plane, reflection_height, &reflected) != 0) {
+            NuRndrStartReflectionRender(0);
+            NuSpecialDrawAt(&kit->pieces[i].special, &reflected);
+            NuRndrEndReflectionRender();
+        }
+    }
 }
 
 extern variptr_u characterbuffer_ptr;
@@ -184,53 +172,50 @@ extern variptr_u characterbuffer_end;
 struct CHARACTERMODEL_s *APICharacterLoaded(i32 character_id);
 
 // from saga-pc legoapi/minikits.cpp (CharacterMiniKits_Load)
-void CharacterMiniKits_Load(COLLECTION_s *collection, WORLDINFO_s *world,
-                            variptr_u *buf, variptr_u *buf_end) {
-  i32 i;
-  i32 id;
-  u32 table_size;
-  char path[256];
-  if ((*(MINIKIT ***)&Char_MiniKit) == NULL) {
-    return;
-  }
-  g_unk00ad00cc = ((i32)characterbuffer_ptr.addr);
-  for (i = 0; i < CHARCOUNT; ++i) {
-    (*(MINIKIT ***)&Char_MiniKit)[i] = NULL;
-  }
-  buf->addr = (buf->addr + 3) & ~3;
-  world->minikits = (MINIKIT **)buf->addr;
-  table_size = CHARCOUNT * sizeof(MINIKIT *);
-  memset(world->minikits, 0, table_size);
-  buf->addr += table_size;
-  for (i = 0; i < collection->count; ++i) {
-    id = collection->list[i].id;
-    if ((GCDataList[id].flags144 & 0x400000) != 0 ||
-        APICharacterLoaded(id) == NULL) {
-      continue;
+void CharacterMiniKits_Load(COLLECTION_s *collection, WORLDINFO_s *world, variptr_u *buf, variptr_u *buf_end) {
+    i32 i;
+    i32 id;
+    u32 table_size;
+    char path[256];
+    if ((*(MINIKIT ***)&Char_MiniKit) == NULL) {
+        return;
     }
-    world->minikits[id] = (MINIKIT *)buf->addr;
-    buf->addr += 0x18;
-    NuStrCpy(path, "chars\\minikits\\");
-    NuStrCat(path, CDataList[id].file);
-    NuStrCat(path, "\\");
-    NuStrCat(path, CDataList[id].file);
-    NuStrCat(path, ".gsc");
+    g_unk00ad00cc = ((i32)characterbuffer_ptr.addr);
+    for (i = 0; i < CHARCOUNT; ++i) {
+        (*(MINIKIT ***)&Char_MiniKit)[i] = NULL;
+    }
     buf->addr = (buf->addr + 3) & ~3;
-    if (i >= 18) {
-      world->minikits[id]->gscn =
-          NuGScnRead(&characterbuffer_ptr, characterbuffer_end, path);
-    } else {
-      world->minikits[id]->gscn = NuGScnRead(buf, *buf_end, path);
+    world->minikits = (MINIKIT **)buf->addr;
+    table_size = CHARCOUNT * sizeof(MINIKIT *);
+    memset(world->minikits, 0, table_size);
+    buf->addr += table_size;
+    for (i = 0; i < collection->count; ++i) {
+        id = collection->list[i].id;
+        if ((GCDataList[id].flags144 & 0x400000) != 0 || APICharacterLoaded(id) == NULL) {
+            continue;
+        }
+        world->minikits[id] = (MINIKIT *)buf->addr;
+        buf->addr += 0x18;
+        NuStrCpy(path, "chars\\minikits\\");
+        NuStrCat(path, CDataList[id].file);
+        NuStrCat(path, "\\");
+        NuStrCat(path, CDataList[id].file);
+        NuStrCat(path, ".gsc");
+        buf->addr = (buf->addr + 3) & ~3;
+        if (i >= 18) {
+            world->minikits[id]->gscn = NuGScnRead(&characterbuffer_ptr, characterbuffer_end, path);
+        } else {
+            world->minikits[id]->gscn = NuGScnRead(buf, *buf_end, path);
+        }
+        world->minikits[id]->id = (i16)id;
+        if (world->minikits[id]->gscn != 0) {
+            MiniKit_InitPieces(world->minikits[id], 10, buf, buf_end);
+            (*(MINIKIT ***)&Char_MiniKit)[id] = world->minikits[id];
+        } else {
+            world->minikits[id] = NULL;
+            buf->addr -= 0x18;
+        }
     }
-    world->minikits[id]->id = (i16)id;
-    if (world->minikits[id]->gscn != 0) {
-      MiniKit_InitPieces(world->minikits[id], 10, buf, buf_end);
-      (*(MINIKIT ***)&Char_MiniKit)[id] = world->minikits[id];
-    } else {
-      world->minikits[id] = NULL;
-      buf->addr -= 0x18;
-    }
-  }
 }
 
 struct AREADATA_s;
@@ -238,85 +223,84 @@ extern AREADATA_s *ADataList;
 extern int AREACOUNT;
 
 struct Unk647630Flags {
-  char pad0[0x7c];
-  u32 flags;
+    char pad0[0x7c];
+    u32 flags;
 };
+
 void NuGScnRemove(nugscn_s *obj_);
 
 void CharacterMiniKits_Dump(WORLDINFO_s *o) {
-  i32 i;
-  if (o->minikit.gscn) {
-    NuGScnRemove(o->minikit.gscn);
-    o->minikit.gscn = 0;
-    o->minikit.pieces = 0;
-    o->minikit.piece_count = 0;
-  }
-  if (o->minikits) {
-    if (o->area && (o->area->flags & 5) == 5) {
-      if ((*(MINIKIT ***)&Char_MiniKit)) {
-        for (i = 0; i < CHARCOUNT; i++) {
-          if (((i32 **)o->minikits)[i] && *((i32 **)o->minikits)[i]) {
-            NuGScnRemove((nugscn_s *)((void *)*((i32 **)o->minikits)[i]));
-            *((i32 **)o->minikits)[i] = 0;
-          }
-          (*(MINIKIT ***)&Char_MiniKit)[i] = 0;
-        }
-        characterbuffer_ptr.addr = g_unk00ad00cc;
-      }
-    } else {
-      for (i = 0; i < AREACOUNT; i++) {
-        if (((i32 **)o->minikits)[i] && *((i32 **)o->minikits)[i]) {
-          NuGScnRemove((nugscn_s *)((void *)*((i32 **)o->minikits)[i]));
-          *((i32 **)o->minikits)[i] = 0;
-        }
-      }
+    i32 i;
+    if (o->minikit.gscn) {
+        NuGScnRemove(o->minikit.gscn);
+        o->minikit.gscn = 0;
+        o->minikit.pieces = 0;
+        o->minikit.piece_count = 0;
     }
-  }
+    if (o->minikits) {
+        if (o->area && (o->area->flags & 5) == 5) {
+            if ((*(MINIKIT ***)&Char_MiniKit)) {
+                for (i = 0; i < CHARCOUNT; i++) {
+                    if (((i32 **)o->minikits)[i] && *((i32 **)o->minikits)[i]) {
+                        NuGScnRemove((nugscn_s *)((void *)*((i32 **)o->minikits)[i]));
+                        *((i32 **)o->minikits)[i] = 0;
+                    }
+                    (*(MINIKIT ***)&Char_MiniKit)[i] = 0;
+                }
+                characterbuffer_ptr.addr = g_unk00ad00cc;
+            }
+        } else {
+            for (i = 0; i < AREACOUNT; i++) {
+                if (((i32 **)o->minikits)[i] && *((i32 **)o->minikits)[i]) {
+                    NuGScnRemove((nugscn_s *)((void *)*((i32 **)o->minikits)[i]));
+                    *((i32 **)o->minikits)[i] = 0;
+                }
+            }
+        }
+    }
 }
 
 void FUN_005fcba0(i32 v);
 
 void CollectAllMiniKits(AREASAVE_s *save, u8 *count) {
-  if (save != NULL) {
-    if (count != NULL)
-      *count = 0;
-    for (i32 i = 0; i < AREACOUNT; i++) {
-      if (ADataList[i].flags & 0x10) {
-        save[i].minikit_complete = 1;
-        save[i].minikit_count = 10;
+    if (save != NULL) {
         if (count != NULL) {
-          save[i].minikit_order = *count;
-          *count += 1;
-        } else {
-          save[i].minikit_order = 0;
+            *count = 0;
         }
-      }
+        for (i32 i = 0; i < AREACOUNT; i++) {
+            if (ADataList[i].flags & 0x10) {
+                save[i].minikit_complete = 1;
+                save[i].minikit_count = 10;
+                if (count != NULL) {
+                    save[i].minikit_order = *count;
+                    *count += 1;
+                } else {
+                    save[i].minikit_order = 0;
+                }
+            }
+        }
+        if (count != NULL) {
+            FUN_005fcba0(*count);
+        }
     }
-    if (count != NULL)
-      FUN_005fcba0(*count);
-  }
 }
 
 int AllMiniKitsDone(char *p, u32 mask) {
-  if (!p) {
-    return 1;
-  }
-  u32 m = mask | 0x10;
-  for (int i = 0; i < AREACOUNT; i++) {
-    if ((m & ADataList[i].flags) == m && p[6 + i * 12] == 0) {
-      return 0;
+    if (!p) {
+        return 1;
     }
-  }
-  return 1;
+    u32 m = mask | 0x10;
+    for (int i = 0; i < AREACOUNT; i++) {
+        if ((m & ADataList[i].flags) == m && p[6 + i * 12] == 0) {
+            return 0;
+        }
+    }
+    return 1;
 }
 
-i32 DrawPanel3DObjectNoAlpha(f32 x, f32 y, f32 z, f32 scale_x, f32 scale_y,
-                             f32 scale_z, u16 rotate_x, u16 rotate_y,
-                             u16 rotate_z, nuhspecial_s *special,
-                             i32 rotate_order);
-extern "C" void Text3D(char *text, f32 x, f32 y, f32 z, f32 x_scale,
-                       f32 y_scale, f32 z_scale, u32 alignment, u8 red,
-                       u8 green, u8 blue);
+i32 DrawPanel3DObjectNoAlpha(f32 x, f32 y, f32 z, f32 scale_x, f32 scale_y, f32 scale_z, u16 rotate_x, u16 rotate_y, u16 rotate_z,
+                             nuhspecial_s *special, i32 rotate_order);
+extern "C" void Text3D(char *text, f32 x, f32 y, f32 z, f32 x_scale, f32 y_scale, f32 z_scale, u32 alignment, u8 red, u8 green, u8 blue);
 WORLDINFO_s *WorldInfo_CurrentlyActive();
 float NuFmod(float a, float b);
 extern i32 ChallengeMode;
@@ -327,75 +311,69 @@ extern i32 g_unk009621c8;
 
 // from saga-pc legoapi/minikits.cpp (_DrawMiniKitCount)
 void DrawMiniKitCount(f32 time, f32 scale, i32 amount, i32 total) {
-  i32 ids[3];
-  ids[1] = -1;
-  ids[2] = -1;
-  if (ChallengeMode != 0) {
-    ids[0] = g_unk009621bc;
-  } else {
-    ids[0] = g_unk009621c0;
-    ids[1] = g_unk009621c4;
-    ids[2] = g_unk009621c8;
-  }
-  if (ids[0] == -1 || time <= 0.0f) {
-    return;
-  }
-  f32 factor = NuSinApprox((i32)(time * 16384.0));
-  f32 x = (g_unk0096581c - g_unk00965824) * factor + g_unk00965824;
-  f32 y = (((g_unk00965820 - g_unk00965828))) * factor + g_unk00965828;
-  WORLDINFO_s *world = WorldInfo_CurrentlyActive();
-  for (i32 i = 0; i < 3; i++) {
-    if (world->lev_objs[ids[i]].active != 0) {
-      u16 pitch;
-      u16 angle;
-      u16 roll;
-      if (i == 0) {
-        angle = (u16)(i32)(NuFmod(g_unk00a94ff0.time_elapsed, 4.0f) * 0.25 *
-                           65536.0);
-        pitch = (u16)(i32)(NuSinApprox(angle * 2) * 1820.0);
-        roll = 0;
-      } else {
-        angle = 0;
-        pitch = 0;
-        if (i == 1) {
-          roll = (u16)(i32)(NuFmod(g_unk00a94ff0.time_elapsed, 15.0f) / 15.0 *
-                            -65536.0);
-        } else {
-          roll = (u16)(i32)(NuFmod(g_unk00a94ff0.time_elapsed, 15.0f) / 15.0 *
-                            65536.0);
-        }
-      }
-      factor = g_unk0096582c * scale;
-      DrawPanel3DObjectNoAlpha(x, y + g_unk00965830, 1.0f, factor, factor,
-                               factor, pitch, angle, roll,
-                               &world->lev_objs[ids[i]].special, 2);
+    i32 ids[3];
+    ids[1] = -1;
+    ids[2] = -1;
+    if (ChallengeMode != 0) {
+        ids[0] = g_unk009621bc;
+    } else {
+        ids[0] = g_unk009621c0;
+        ids[1] = g_unk009621c4;
+        ids[2] = g_unk009621c8;
     }
-  }
-  char text[32];
-  sprintf(text, "%i/%i", amount, total);
-  factor = g_unk00965834 * scale;
-  Text3D(text, x, y + g_unk00965838, 1.0f, factor, factor, factor, 0, 255, 0,
-         127);
+    if (ids[0] == -1 || time <= 0.0f) {
+        return;
+    }
+    f32 factor = NuSinApprox((i32)(time * 16384.0));
+    f32 x = (g_unk0096581c - g_unk00965824) * factor + g_unk00965824;
+    f32 y = (((g_unk00965820 - g_unk00965828))) * factor + g_unk00965828;
+    WORLDINFO_s *world = WorldInfo_CurrentlyActive();
+    for (i32 i = 0; i < 3; i++) {
+        if (world->lev_objs[ids[i]].active != 0) {
+            u16 pitch;
+            u16 angle;
+            u16 roll;
+            if (i == 0) {
+                angle = (u16)(i32)(NuFmod(g_unk00a94ff0.time_elapsed, 4.0f) * 0.25 * 65536.0);
+                pitch = (u16)(i32)(NuSinApprox(angle * 2) * 1820.0);
+                roll = 0;
+            } else {
+                angle = 0;
+                pitch = 0;
+                if (i == 1) {
+                    roll = (u16)(i32)(NuFmod(g_unk00a94ff0.time_elapsed, 15.0f) / 15.0 * -65536.0);
+                } else {
+                    roll = (u16)(i32)(NuFmod(g_unk00a94ff0.time_elapsed, 15.0f) / 15.0 * 65536.0);
+                }
+            }
+            factor = g_unk0096582c * scale;
+            DrawPanel3DObjectNoAlpha(x, y + g_unk00965830, 1.0f, factor, factor, factor, pitch, angle, roll,
+                                     &world->lev_objs[ids[i]].special, 2);
+        }
+    }
+    char text[32];
+    sprintf(text, "%i/%i", amount, total);
+    factor = g_unk00965834 * scale;
+    Text3D(text, x, y + g_unk00965838, 1.0f, factor, factor, factor, 0, 255, 0, 127);
 }
 
-int FindGameMsgs(int type, int unused, int clear, int player,
-                 GAMEMESSAGE_s *exclude, GAMEMESSAGE_s **out);
+int FindGameMsgs(int type, int unused, int clear, int player, GAMEMESSAGE_s *exclude, GAMEMESSAGE_s **out);
 
 struct Unk00647b30Obj {
-  char pad0[0xc0];
-  f32 fc0;
-  char padc4[0xe0 - 0xc4];
-  u16 fe0;
-  u16 fe2;
-  char pade4[0xfa - 0xe4];
-  u16 ffa;
+    char pad0[0xc0];
+    f32 fc0;
+    char padc4[0xe0 - 0xc4];
+    u16 fe0;
+    u16 fe2;
+    char pade4[0xfa - 0xe4];
+    u16 ffa;
 };
+
 extern f32 FRAMETIME;
 
 void MiniKit_Tick(Unk00647b30Obj *o) {
-  o->fe2 = (u16)(i32)((f32)o->ffa / o->fc0 * FRAMETIME +
-                      (FRAMETIME * 16384.0 + (f64)o->fe2));
-  o->fe0 = (u16)(i32)(NuSinApprox(o->fe2 * 2) * 1820.0);
+    o->fe2 = (u16)(i32)((f32)o->ffa / o->fc0 * FRAMETIME + (FRAMETIME * 16384.0 + (f64)o->fe2));
+    o->fe0 = (u16)(i32)(NuSinApprox(o->fe2 * 2) * 1820.0);
 }
 
 void NewRumbleAllPlayers(float strength, float duration, i32 frames, i32);
@@ -408,64 +386,60 @@ extern i32 g_unk00ac9434;
 extern i32 g_unk00ac9438;
 
 void FUN_00647be0(GAMEMESSAGE_s *msg, NUVEC *pos, f32 scale) {
-  DrawPanel3DObjectNoAlpha(pos->x, pos->y, pos->z, scale, scale, scale,
-                           msg->rotation_x, msg->rotation_y, msg->rotation_z,
-                           &msg->special, 2);
-  i32 id = g_unk009621c4;
-  if (id != -1 && WORLD->lev_objs[id].active != 0) {
-    DrawPanel3DObjectNoAlpha(
-        pos->x, pos->y, pos->z, scale, scale, scale, 0, 0,
-        (u16)(i32)(NuFmod(g_unk00a94ff0.time_elapsed, 15.0f) / 15.0 * -65536.0),
-        &WORLD->lev_objs[id].special, 2);
-  }
-  id = g_unk009621c8;
-  if (id != -1 && WORLD->lev_objs[id].active != 0) {
-    DrawPanel3DObjectNoAlpha(
-        pos->x, pos->y, pos->z, scale, scale, scale, 0, 0,
-        (u16)(i32)(NuFmod(g_unk00a94ff0.time_elapsed, 15.0f) / 15.0 * 65536.0),
-        &WORLD->lev_objs[id].special, 2);
-  }
+    DrawPanel3DObjectNoAlpha(pos->x, pos->y, pos->z, scale, scale, scale, msg->rotation_x, msg->rotation_y, msg->rotation_z, &msg->special,
+                             2);
+    i32 id = g_unk009621c4;
+    if (id != -1 && WORLD->lev_objs[id].active != 0) {
+        DrawPanel3DObjectNoAlpha(pos->x, pos->y, pos->z, scale, scale, scale, 0, 0,
+                                 (u16)(i32)(NuFmod(g_unk00a94ff0.time_elapsed, 15.0f) / 15.0 * -65536.0), &WORLD->lev_objs[id].special, 2);
+    }
+    id = g_unk009621c8;
+    if (id != -1 && WORLD->lev_objs[id].active != 0) {
+        DrawPanel3DObjectNoAlpha(pos->x, pos->y, pos->z, scale, scale, scale, 0, 0,
+                                 (u16)(i32)(NuFmod(g_unk00a94ff0.time_elapsed, 15.0f) / 15.0 * 65536.0), &WORLD->lev_objs[id].special, 2);
+    }
 }
 
 // from saga-pc legoapi/minikits.cpp (MiniKit_GameMsg_End)
 void MiniKit_End(GAMEMESSAGE_s *message) {
-  MiniKitScale = 2.0f;
-  if (WorldInfo_CurrentlyActive()->area != NULL && (i16)message->icon != -1) {
-    if ((i16)message->icon == g_unk009621c0) {
-      ++g_unk00ac942c;
-      if (g_unk00ac942c > g_unk00ac9424) {
-        g_unk00ac942c = g_unk00ac9424;
-      }
-    } else if ((i16)message->icon == g_unk009621bc &&
-               g_unk00ac9438 < g_unk00ac9434) {
-      ++g_unk00ac9438;
-      if (g_unk00ac9438 == g_unk00ac9434 && g_unk00ac9434 >= 10) {
-        EndChallenge(2, 1);
-      }
+    MiniKitScale = 2.0f;
+    if (WorldInfo_CurrentlyActive()->area != NULL && (i16)message->icon != -1) {
+        if ((i16)message->icon == g_unk009621c0) {
+            ++g_unk00ac942c;
+            if (g_unk00ac942c > g_unk00ac9424) {
+                g_unk00ac942c = g_unk00ac9424;
+            }
+        } else if ((i16)message->icon == g_unk009621bc && g_unk00ac9438 < g_unk00ac9434) {
+            ++g_unk00ac9438;
+            if (g_unk00ac9438 == g_unk00ac9434 && g_unk00ac9434 >= 10) {
+                EndChallenge(2, 1);
+            }
+        }
     }
-  }
-  GameAudio_PlaySfx(0x39, NULL, 0, 0);
-  NewRumbleAllPlayers(0.6f, 0.0f, 0, 0);
-  GameCam_Judder(GameCam, -0.2f, 0, NULL);
+    GameAudio_PlaySfx(0x39, NULL, 0, 0);
+    NewRumbleAllPlayers(0.6f, 0.0f, 0, 0);
+    GameCam_Judder(GameCam, -0.2f, 0, NULL);
 }
 
 void FUN_00647e80(void) {
-  GAMEMESSAGE_s *msgs[0x80];
-  i32 n = FindGameMsgs(5, 0, 0, -1, 0, (GAMEMESSAGE_s **)msgs);
-  for (i32 i = 0; i < n; i++) {
-    msgs[i]->rotation_y =
-        (u16)(i32)(NuFmod(g_unk00a94ff0.time_elapsed, 4.0f) * 0.25 * 65536.0);
-    msgs[i]->rotation_speed = 0;
-  }
+    GAMEMESSAGE_s *msgs[0x80];
+    i32 n = FindGameMsgs(5, 0, 0, -1, 0, (GAMEMESSAGE_s **)msgs);
+    for (i32 i = 0; i < n; i++) {
+        msgs[i]->rotation_y = (u16)(i32)(NuFmod(g_unk00a94ff0.time_elapsed, 4.0f) * 0.25 * 65536.0);
+        msgs[i]->rotation_speed = 0;
+    }
 }
 
-i32 FUN_00647f30(void) { return (WORLD->current_level->flags >> 25) & 1; }
+i32 FUN_00647f30(void) {
+    return (WORLD->current_level->flags >> 25) & 1;
+}
 
 struct Unk00647f50Rec {
-  char name[8];
-  i16 idx;
-  char pada[2];
+    char name[8];
+    i16 idx;
+    char pada[2];
 };
+
 extern AREASAVE_s *Game_AreaSave;
 struct SC_LEVELSAVE;
 extern SC_LEVELSAVE *g_unk00ac98fc;
@@ -473,35 +447,34 @@ struct SC_MINI;
 extern SC_MINI g_unk00ad00e0[];
 
 void FUN_00647f50(i32 idx) {
-  if (idx != -1 && Game_AreaSave != 0 && g_unk00ac98fc != 0) {
-    for (i32 i = 0; i < g_unk00ac9428; i++) {
-      if (Game_AreaSave[idx].minikit_count < 10)
-        Game_AreaSave[idx].minikit_count++;
-      i32 k = ((Unk00647f50Rec *)g_unk00ad00e0)[i].idx;
-      if (g_unk00ac98fc[k].minikit_count < 10) {
-        NuStrCpy(g_unk00ac98fc[k].minikit_names[0] +
-                     g_unk00ac98fc[k].minikit_count * 8,
-                 ((Unk00647f50Rec *)g_unk00ad00e0)[i].name);
-        g_unk00ac98fc[k].minikit_count++;
-      }
+    if (idx != -1 && Game_AreaSave != 0 && g_unk00ac98fc != 0) {
+        for (i32 i = 0; i < g_unk00ac9428; i++) {
+            if (Game_AreaSave[idx].minikit_count < 10) {
+                Game_AreaSave[idx].minikit_count++;
+            }
+            i32 k = ((Unk00647f50Rec *)g_unk00ad00e0)[i].idx;
+            if (g_unk00ac98fc[k].minikit_count < 10) {
+                NuStrCpy(g_unk00ac98fc[k].minikit_names[0] + g_unk00ac98fc[k].minikit_count * 8, ((Unk00647f50Rec *)g_unk00ad00e0)[i].name);
+                g_unk00ac98fc[k].minikit_count++;
+            }
+        }
     }
-  }
 }
 
 struct Unk00648010Ent {
-  void *ptr;
-  i32 val;
-  u8 flag;
-  char pad[0x0f];
+    void *ptr;
+    i32 val;
+    u8 flag;
+    char pad[0x0f];
 };
 
 void FUN_00648010(WORLDINFO_s *o) {
-  for (i32 i = 0; i < 2; i++) {
-    if (o->status_minikits[i].gscn != 0) {
-      NuGScnRemove(o->status_minikits[i].gscn);
-      o->status_minikits[i].gscn = 0;
-      o->status_minikits[i].pieces = 0;
-      o->status_minikits[i].piece_count = 0;
+    for (i32 i = 0; i < 2; i++) {
+        if (o->status_minikits[i].gscn != 0) {
+            NuGScnRemove(o->status_minikits[i].gscn);
+            o->status_minikits[i].gscn = 0;
+            o->status_minikits[i].pieces = 0;
+            o->status_minikits[i].piece_count = 0;
+        }
     }
-  }
 }

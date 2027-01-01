@@ -24,8 +24,8 @@ enum { NUPORTAL_FLAG_ACTIVE = 1 };
 
 // TCS layout, from saga-pc nu2api/nu3d_includes.cpp
 typedef struct visibility_extent_scratch_s { // size 0x10
-  NUVEC xyz;                                 // 0x0
-  f32 w;                                     // 0xc
+    NUVEC xyz;                               // 0x0
+    f32 w;                                   // 0xc
 } VISIBILITY_EXTENT_SCRATCH;
 
 extern NUMTX VisibilityAlternateAbsoluteMatrix;
@@ -44,11 +44,11 @@ extern NUPLANE VisibilityAbsoluteDepthPlane;
 #include "nucore/nuapi_unk.h"
 
 typedef struct NUTIMEBAR { // partial layout
-  i32 *buffers[4];         // 0x00
-  NUTIME *times;           // 0x10
-  u8 unknown_14[0xc];      // 0x14
-  i32 *current;            // 0x20: which buffer each slot writes to
-  i32 *values;             // 0x24
+    i32 *buffers[4];       // 0x00
+    NUTIME *times;         // 0x10
+    u8 unknown_14[0xc];    // 0x14
+    i32 *current;          // 0x20: which buffer each slot writes to
+    i32 *values;           // 0x24
 } NUTIMEBAR;
 
 extern i32 g_nuTimeBarEnabled;
@@ -56,11 +56,11 @@ extern i32 g_nuTimeBarEnabled;
 void NuTimeGet(NUTIME *t);
 
 struct TimeBarSet {
-  i32 pad0;
-  i32 slot_count;
-  i32 *accumulators[2];
-  char pad1[0x10];
-  i32 *toggle_flags;
+    i32 pad0;
+    i32 slot_count;
+    i32 *accumulators[2];
+    char pad1[0x10];
+    i32 *toggle_flags;
 };
 
 extern "C" void *NuMemAllocFn(int size, const char *file, int line);
@@ -72,222 +72,223 @@ extern i32 g_timeBarDefaultColours[];
 #define TB_ALIGN(x) (((x) + 3) & ~3)
 #define TB_FILE SOURCE_DIR "\\nu2api\\nu3d\\nutimebar_gen.cpp"
 
-static i32 CreateTimeBar(VARIPTR *buffer, VARIPTR unused, i32 *colours,
-                         i32 slot_count) {
-  if (0) {
-    // Called somewhere in this object and optimised out; where isn't known.
-    TimeBarRemoveSet(0);
-    TimeBarGetSet(0);
-  }
-  TbView *timebar;
-  i32 set;
-  i32 i;
-
-  if (buffer != NULL) {
-    timebar = (TbView *)TB_ALIGN(buffer->addr);
-    buffer->addr = TB_ALIGN(buffer->addr) + 0x2c;
-    memset(timebar, 0, 0x2c);
-    timebar->a[0] = (i32 *)TB_ALIGN(buffer->addr);
-    buffer->addr = TB_ALIGN(buffer->addr) + slot_count * 4;
-    timebar->a[1] = (i32 *)TB_ALIGN(buffer->addr);
-    buffer->addr = TB_ALIGN(buffer->addr) + slot_count * 4;
-    timebar->a[2] = (i32 *)TB_ALIGN(buffer->addr);
-    buffer->addr = TB_ALIGN(buffer->addr) + slot_count * 8;
-    timebar->a[3] = (i32 *)TB_ALIGN(buffer->addr);
-    buffer->addr = TB_ALIGN(buffer->addr) + slot_count * 4;
-    timebar->a[4] = (i32 *)TB_ALIGN(buffer->addr);
-    buffer->addr = TB_ALIGN(buffer->addr) + slot_count * 4;
-    timebar->a[5] = (i32 *)TB_ALIGN(buffer->addr);
-    buffer->addr = TB_ALIGN(buffer->addr) + slot_count * 4;
-    timebar->a[6] = (i32 *)TB_ALIGN(buffer->addr);
-    buffer->addr = TB_ALIGN(buffer->addr) + slot_count * 4;
-    timebar->a[7] = (i32 *)TB_ALIGN(buffer->addr);
-    buffer->addr = TB_ALIGN(buffer->addr) + slot_count * 4;
-    timebar->uses_buffer = 1;
-  } else {
-    timebar = (TbView *)NuMemAllocFn(0x2c, TB_FILE, 0xf0);
-    memset(timebar, 0, 0x2c);
-    timebar->a[0] = (i32 *)NuMemAllocFn(slot_count * 4, TB_FILE, 0xf3);
-    timebar->a[1] = (i32 *)NuMemAllocFn(slot_count * 4, TB_FILE, 0xf4);
-    timebar->a[2] = (i32 *)NuMemAllocFn(slot_count * 8, TB_FILE, 0xf5);
-    timebar->a[3] = (i32 *)NuMemAllocFn(slot_count * 4, TB_FILE, 0xf6);
-    timebar->a[4] = (i32 *)NuMemAllocFn(slot_count * 4, TB_FILE, 0xf7);
-    timebar->a[5] = (i32 *)NuMemAllocFn(slot_count * 4, TB_FILE, 0xf8);
-    timebar->a[6] = (i32 *)NuMemAllocFn(slot_count * 4, TB_FILE, 0xf9);
-    timebar->a[7] = (i32 *)NuMemAllocFn(slot_count * 4, TB_FILE, 0xfa);
-    timebar->uses_buffer = 0;
-  }
-  memset(timebar->a[0], 0, slot_count * 4);
-  memset(timebar->a[1], 0, slot_count * 4);
-  memset(timebar->a[2], 0, slot_count * 4);
-  memset(timebar->a[3], 0, slot_count * 4);
-  memset(timebar->a[4], 0, slot_count * 4);
-  memset(timebar->a[5], 0, slot_count * 4);
-  memset(timebar->a[6], 0, slot_count * 4);
-  memset(timebar->a[7], 0, slot_count * 4);
-  for (i = 0; i < 16; i++) {
-    if (g_timeBarTable[i] == NULL) {
-      g_timeBarTable[i] = timebar;
-      set = i - 1;
-      goto found;
+static i32 CreateTimeBar(VARIPTR *buffer, VARIPTR unused, i32 *colours, i32 slot_count) {
+    if (0) {
+        // Called somewhere in this object and optimised out; where isn't known.
+        TimeBarRemoveSet(0);
+        TimeBarGetSet(0);
     }
-  }
-  AnimationDiagnosticNoOp();
-  set = 0;
+    TbView *timebar;
+    i32 set;
+    i32 i;
+
+    if (buffer != NULL) {
+        timebar = (TbView *)TB_ALIGN(buffer->addr);
+        buffer->addr = TB_ALIGN(buffer->addr) + 0x2c;
+        memset(timebar, 0, 0x2c);
+        timebar->a[0] = (i32 *)TB_ALIGN(buffer->addr);
+        buffer->addr = TB_ALIGN(buffer->addr) + slot_count * 4;
+        timebar->a[1] = (i32 *)TB_ALIGN(buffer->addr);
+        buffer->addr = TB_ALIGN(buffer->addr) + slot_count * 4;
+        timebar->a[2] = (i32 *)TB_ALIGN(buffer->addr);
+        buffer->addr = TB_ALIGN(buffer->addr) + slot_count * 8;
+        timebar->a[3] = (i32 *)TB_ALIGN(buffer->addr);
+        buffer->addr = TB_ALIGN(buffer->addr) + slot_count * 4;
+        timebar->a[4] = (i32 *)TB_ALIGN(buffer->addr);
+        buffer->addr = TB_ALIGN(buffer->addr) + slot_count * 4;
+        timebar->a[5] = (i32 *)TB_ALIGN(buffer->addr);
+        buffer->addr = TB_ALIGN(buffer->addr) + slot_count * 4;
+        timebar->a[6] = (i32 *)TB_ALIGN(buffer->addr);
+        buffer->addr = TB_ALIGN(buffer->addr) + slot_count * 4;
+        timebar->a[7] = (i32 *)TB_ALIGN(buffer->addr);
+        buffer->addr = TB_ALIGN(buffer->addr) + slot_count * 4;
+        timebar->uses_buffer = 1;
+    } else {
+        timebar = (TbView *)NuMemAllocFn(0x2c, TB_FILE, 0xf0);
+        memset(timebar, 0, 0x2c);
+        timebar->a[0] = (i32 *)NuMemAllocFn(slot_count * 4, TB_FILE, 0xf3);
+        timebar->a[1] = (i32 *)NuMemAllocFn(slot_count * 4, TB_FILE, 0xf4);
+        timebar->a[2] = (i32 *)NuMemAllocFn(slot_count * 8, TB_FILE, 0xf5);
+        timebar->a[3] = (i32 *)NuMemAllocFn(slot_count * 4, TB_FILE, 0xf6);
+        timebar->a[4] = (i32 *)NuMemAllocFn(slot_count * 4, TB_FILE, 0xf7);
+        timebar->a[5] = (i32 *)NuMemAllocFn(slot_count * 4, TB_FILE, 0xf8);
+        timebar->a[6] = (i32 *)NuMemAllocFn(slot_count * 4, TB_FILE, 0xf9);
+        timebar->a[7] = (i32 *)NuMemAllocFn(slot_count * 4, TB_FILE, 0xfa);
+        timebar->uses_buffer = 0;
+    }
+    memset(timebar->a[0], 0, slot_count * 4);
+    memset(timebar->a[1], 0, slot_count * 4);
+    memset(timebar->a[2], 0, slot_count * 4);
+    memset(timebar->a[3], 0, slot_count * 4);
+    memset(timebar->a[4], 0, slot_count * 4);
+    memset(timebar->a[5], 0, slot_count * 4);
+    memset(timebar->a[6], 0, slot_count * 4);
+    memset(timebar->a[7], 0, slot_count * 4);
+    for (i = 0; i < 16; i++) {
+        if (g_timeBarTable[i] == NULL) {
+            g_timeBarTable[i] = timebar;
+            set = i - 1;
+            goto found;
+        }
+    }
+    AnimationDiagnosticNoOp();
+    set = 0;
 found:
-  if (colours != NULL) {
-    memcpy(timebar->a[5], colours, slot_count * 4);
-  } else if (set == -1) {
-    memcpy(timebar->a[5], g_timeBarEngineColours, slot_count * 4);
-  } else {
-    memcpy(timebar->a[5], g_timeBarDefaultColours, slot_count * 4);
-  }
-  timebar->slot_count = slot_count;
-  timebar->visible = set > 0;
-  return set;
+    if (colours != NULL) {
+        memcpy(timebar->a[5], colours, slot_count * 4);
+    } else if (set == -1) {
+        memcpy(timebar->a[5], g_timeBarEngineColours, slot_count * 4);
+    } else {
+        memcpy(timebar->a[5], g_timeBarDefaultColours, slot_count * 4);
+    }
+    timebar->slot_count = slot_count;
+    timebar->visible = set > 0;
+    return set;
 }
 
 i32 NuTimeBarCreateSetEx(VARIPTR *buffer, VARIPTR unused, i32 *colours) {
-  return CreateTimeBar(buffer, unused, colours, 16);
+    return CreateTimeBar(buffer, unused, colours, 16);
 }
 
 // name is a pairing hint (saga-pc-guess): verify
 void NuTimeBarCreateSetEx2(VARIPTR *buffer, VARIPTR unused, i32 visible) {
-  i32 set = CreateTimeBar(buffer, unused, NULL, 16);
-  g_timeBarTable[set + 1]->visible = visible;
+    i32 set = CreateTimeBar(buffer, unused, NULL, 16);
+    g_timeBarTable[set + 1]->visible = visible;
 }
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nu3d_includes.cpp
 i32 NuTimeBarCreateSet(i32 *colours) {
-  VARIPTR buffer;
-  buffer.addr = 0;
-  return CreateTimeBar(NULL, buffer, colours, 16);
+    VARIPTR buffer;
+    buffer.addr = 0;
+    return CreateTimeBar(NULL, buffer, colours, 16);
 }
 
 void NuTimeBarDestroySet(i32 set) {
-  TbView *timebar = g_timeBarTable[set + 1];
-  if (timebar->uses_buffer != 0) {
-    NuMemFreeFn(timebar->a[0], TB_FILE, 0x167);
-    NuMemFreeFn(timebar->a[1], TB_FILE, 0x168);
-    NuMemFreeFn(timebar->a[2], TB_FILE, 0x169);
-    NuMemFreeFn(timebar->a[3], TB_FILE, 0x16a);
-    NuMemFreeFn(timebar->a[4], TB_FILE, 0x16b);
-    NuMemFreeFn(timebar->a[5], TB_FILE, 0x16c);
-    NuMemFreeFn(timebar->a[6], TB_FILE, 0x16d);
-    NuMemFreeFn(timebar->a[7], TB_FILE, 0x16e);
-    NuMemFreeFn(timebar, TB_FILE, 0x170);
-  }
-  g_timeBarTable[set + 1] = NULL;
+    TbView *timebar = g_timeBarTable[set + 1];
+    if (timebar->uses_buffer != 0) {
+        NuMemFreeFn(timebar->a[0], TB_FILE, 0x167);
+        NuMemFreeFn(timebar->a[1], TB_FILE, 0x168);
+        NuMemFreeFn(timebar->a[2], TB_FILE, 0x169);
+        NuMemFreeFn(timebar->a[3], TB_FILE, 0x16a);
+        NuMemFreeFn(timebar->a[4], TB_FILE, 0x16b);
+        NuMemFreeFn(timebar->a[5], TB_FILE, 0x16c);
+        NuMemFreeFn(timebar->a[6], TB_FILE, 0x16d);
+        NuMemFreeFn(timebar->a[7], TB_FILE, 0x16e);
+        NuMemFreeFn(timebar, TB_FILE, 0x170);
+    }
+    g_timeBarTable[set + 1] = NULL;
 }
 
 void NuTimeBarSlotReset(i32 set, i32 slot) {
-  TimeBarSet *timebar;
-  if (g_nuTimeBarEnabled == 0) {
-    return;
-  }
-
-  if (set == -1 && slot == 0) {
-    i32 index;
-    timebar = (TimeBarSet *)g_timeBarTable[0];
-    for (index = 0; index < timebar->slot_count; ++index) {
-      timebar->toggle_flags[index] ^= 1;
-      timebar->accumulators[timebar->toggle_flags[index] == 0][index] = 0;
+    TimeBarSet *timebar;
+    if (g_nuTimeBarEnabled == 0) {
+        return;
     }
-    return;
-  }
 
-  timebar = (TimeBarSet *)g_timeBarTable[set + 1];
-  timebar->toggle_flags[slot] ^= 1;
-  timebar->accumulators[timebar->toggle_flags[slot] == 0][slot] = 0;
+    if (set == -1 && slot == 0) {
+        i32 index;
+        timebar = (TimeBarSet *)g_timeBarTable[0];
+        for (index = 0; index < timebar->slot_count; ++index) {
+            timebar->toggle_flags[index] ^= 1;
+            timebar->accumulators[timebar->toggle_flags[index] == 0][index] = 0;
+        }
+        return;
+    }
+
+    timebar = (TimeBarSet *)g_timeBarTable[set + 1];
+    timebar->toggle_flags[slot] ^= 1;
+    timebar->accumulators[timebar->toggle_flags[slot] == 0][slot] = 0;
 }
 
 void NuTimeBarSlotBegin(i32 bar, i32 slot, i32 value) {
-  NUTIMEBAR *b;
-  if (g_nuTimeBarEnabled != 0) {
-    b = (NUTIMEBAR *)g_timeBarTable[bar + 1];
-    NuTimeGet(&b->times[slot]);
-    b->values[slot] = value;
-  }
+    NUTIMEBAR *b;
+    if (g_nuTimeBarEnabled != 0) {
+        b = (NUTIMEBAR *)g_timeBarTable[bar + 1];
+        NuTimeGet(&b->times[slot]);
+        b->values[slot] = value;
+    }
 }
 
 void NuTimeSub(NUTIME *t, NUTIME *a, NUTIME *b);
 f32 NuTimeMicroSeconds(NUTIME *t);
 
 i32 NuTimeBarSlotEnd(i32 bar, i32 slot) {
-  NUTIMEBAR *b;
-  NUTIME now;
-  NUTIME diff;
-  if (g_nuTimeBarEnabled == 0) {
-    return 0;
-  }
-  b = (NUTIMEBAR *)g_timeBarTable[bar + 1];
-  NuTimeGet(&now);
-  NuTimeSub(&diff, &now, &b->times[slot]);
-  f32 us = NuTimeMicroSeconds(&diff);
-  b->buffers[3 - b->current[slot]][slot] += (u32)us;
-  return b->buffers[3 - b->current[slot]][slot];
+    NUTIMEBAR *b;
+    NUTIME now;
+    NUTIME diff;
+    if (g_nuTimeBarEnabled == 0) {
+        return 0;
+    }
+    b = (NUTIMEBAR *)g_timeBarTable[bar + 1];
+    NuTimeGet(&now);
+    NuTimeSub(&diff, &now, &b->times[slot]);
+    f32 us = NuTimeMicroSeconds(&diff);
+    b->buffers[3 - b->current[slot]][slot] += (u32)us;
+    return b->buffers[3 - b->current[slot]][slot];
 }
 
 // from saga-pc nu2api/nu3d_includes.cpp
 void NuTimeBarSlotSet(i32 bar, i32 slot, i32 value) {
-  NUTIMEBAR *b;
-  if (g_nuTimeBarEnabled != 0) {
-    b = (NUTIMEBAR *)g_timeBarTable[bar + 1];
-    b->buffers[3 - b->current[slot]][slot] = value;
-  }
+    NUTIMEBAR *b;
+    if (g_nuTimeBarEnabled != 0) {
+        b = (NUTIMEBAR *)g_timeBarTable[bar + 1];
+        b->buffers[3 - b->current[slot]][slot] = value;
+    }
 }
 
 void _NuTimeBarSlotSetName(i32 bar, i32 slot, i32 value) {
-  NUTIMEBAR *b;
-  if (g_nuTimeBarEnabled != 0) {
-    b = (NUTIMEBAR *)g_timeBarTable[bar + 1];
-    b->values[slot] = value;
-  }
+    NUTIMEBAR *b;
+    if (g_nuTimeBarEnabled != 0) {
+        b = (NUTIMEBAR *)g_timeBarTable[bar + 1];
+        b->values[slot] = value;
+    }
 }
 
 void NuTimeBarSlotSetEx(i32 bar, i32 slot, i32 a, i32 value) {
-  NUTIMEBAR *b;
-  if (g_nuTimeBarEnabled != 0) {
-    b = (NUTIMEBAR *)g_timeBarTable[bar + 1];
-    b->buffers[3 - b->current[slot]][slot] = a;
-    b->values[slot] = value;
-  }
+    NUTIMEBAR *b;
+    if (g_nuTimeBarEnabled != 0) {
+        b = (NUTIMEBAR *)g_timeBarTable[bar + 1];
+        b->buffers[3 - b->current[slot]][slot] = a;
+        b->values[slot] = value;
+    }
 }
 
 static f32 TimeUnitsToValue(u32 ticks, i32 mode, i32 flag) {
-  if (flag == -1) {
-    if (mode == 8) {
-      return (f32)((f32)ticks / 1000.0);
+    if (flag == -1) {
+        if (mode == 8) {
+            return (f32)((f32)ticks / 1000.0);
+        }
+        if (mode == 9) {
+            return (f32)((f32)ticks / 1000000.0);
+        }
     }
-    if (mode == 9) {
-      return (f32)((f32)ticks / 1000000.0);
-    }
-  }
-  return (f32)((f32)ticks * 60.0 / 1000000.0);
+    return (f32)((f32)ticks * 60.0 / 1000000.0);
 }
 
 i32 Unk_00717a20(i32 set, i32 slot) {
-  NUTIMEBAR *b;
-  b = (NUTIMEBAR *)g_timeBarTable[set + 1];
-  return (
-      i32)(TimeUnitsToValue(b->buffers[2 + b->current[slot]][slot], slot, set) *
-           262.5);
+    NUTIMEBAR *b;
+    b = (NUTIMEBAR *)g_timeBarTable[set + 1];
+    return (i32)(TimeUnitsToValue(b->buffers[2 + b->current[slot]][slot], slot, set) * 262.5);
 }
 
 i32 FUN_00717a50(i32 bar, i32 slot) {
-  NUTIMEBAR *b;
-  b = (NUTIMEBAR *)g_timeBarTable[bar + 1];
-  return b->buffers[b->current[slot] + 2][slot];
+    NUTIMEBAR *b;
+    b = (NUTIMEBAR *)g_timeBarTable[bar + 1];
+    return b->buffers[b->current[slot] + 2][slot];
 }
 
 extern i32 g_unk029f2fd8;
 
-void Unk_00717a70(void) { g_unk029f2fd8 = 1; }
+void Unk_00717a70(void) {
+    g_unk029f2fd8 = 1;
+}
 
-void Unk_00717a80(void) {}
+void Unk_00717a80(void) {
+}
 
-extern "C" void NuTimeBarSetRender(i32 timer) {}
+extern "C" void NuTimeBarSetRender(i32 timer) {
+}
 
 extern NUMTX vmtx;
 extern NUMTX VisibilityPrimaryPlaneMatrix;
@@ -300,194 +301,169 @@ extern f32 g_unk029e2c6c;
 extern f32 g_unk029ecc9c;
 void NuMtxSetZero(numtx_s *m);
 
-void Unk_00717aa0(void) {}
+void Unk_00717aa0(void) {
+}
 
 extern i32 g_unk029f2fd0;
 
-void Unk_00717ab0(i32 value) { g_unk029f2fd0 = value; }
+void Unk_00717ab0(i32 value) {
+    g_unk029f2fd0 = value;
+}
 
 extern i32 g_unk029f2fd4;
 
-void Unk_00717ac0(i32 value) { g_unk029f2fd4 = value; }
+void Unk_00717ac0(i32 value) {
+    g_unk029f2fd4 = value;
+}
 
 void VisibilityTreeInitialise(void) {
-  f32 near_distance = global_camera.near_clip;
-  f32 near_squared;
-  TreeInitialised = 1;
-  near_squared = near_distance * near_distance;
-  {
-    f32 horizontal;
-    f32 vertical;
-    f32 squared;
-    f32 inverse_horizontal;
-    f32 inverse_vertical;
-    horizontal = zx * near_distance;
-    vertical = near_distance * zy;
-    squared = horizontal * horizontal + near_squared;
-    inverse_horizontal = 1.0f / NuFsqrt(squared);
-    squared = vertical * vertical + near_squared;
-    inverse_vertical = 1.0f / NuFsqrt(squared);
-    NuMtxSetZero(&VisibilityPrimaryPlaneMatrix);
-    VisibilityPrimaryPlaneMatrix.m00 = -near_distance * inverse_horizontal;
-    VisibilityPrimaryPlaneMatrix.m20 = -horizontal * inverse_horizontal;
-    VisibilityPrimaryPlaneMatrix.m01 = -VisibilityPrimaryPlaneMatrix.m00;
-    VisibilityPrimaryPlaneMatrix.m21 = VisibilityPrimaryPlaneMatrix.m20;
-    VisibilityPrimaryPlaneMatrix.m12 = near_distance * inverse_vertical;
-    VisibilityPrimaryPlaneMatrix.m22 = -vertical * inverse_vertical;
-    VisibilityPrimaryPlaneMatrix.m13 = -VisibilityPrimaryPlaneMatrix.m12;
-    VisibilityPrimaryPlaneMatrix.m23 = VisibilityPrimaryPlaneMatrix.m22;
-  }
-  {
-    f32 horizontal;
-    f32 vertical;
-    f32 squared;
-    f32 inverse_horizontal;
-    f32 inverse_vertical;
-    horizontal = g_unk029e2c6c * near_distance;
-    vertical = near_distance * g_unk029ecc9c;
-    squared = horizontal * horizontal + near_squared;
-    inverse_horizontal = 1.0f / NuFsqrt(squared);
-    squared = vertical * vertical + near_squared;
-    inverse_vertical = 1.0f / NuFsqrt(squared);
-    NuMtxSetZero(&VisibilityAlternatePlaneMatrix);
-    VisibilityAlternatePlaneMatrix.m00 = -near_distance * inverse_horizontal;
-    VisibilityAlternatePlaneMatrix.m20 = -horizontal * inverse_horizontal;
-    VisibilityAlternatePlaneMatrix.m01 = -VisibilityAlternatePlaneMatrix.m00;
-    VisibilityAlternatePlaneMatrix.m21 = VisibilityAlternatePlaneMatrix.m20;
-    VisibilityAlternatePlaneMatrix.m12 = near_distance * inverse_vertical;
-    VisibilityAlternatePlaneMatrix.m22 = -vertical * inverse_vertical;
-    VisibilityAlternatePlaneMatrix.m13 = -VisibilityAlternatePlaneMatrix.m12;
-    VisibilityAlternatePlaneMatrix.m23 = VisibilityAlternatePlaneMatrix.m22;
-  }
+    f32 near_distance = global_camera.near_clip;
+    f32 near_squared;
+    TreeInitialised = 1;
+    near_squared = near_distance * near_distance;
+    {
+        f32 horizontal;
+        f32 vertical;
+        f32 squared;
+        f32 inverse_horizontal;
+        f32 inverse_vertical;
+        horizontal = zx * near_distance;
+        vertical = near_distance * zy;
+        squared = horizontal * horizontal + near_squared;
+        inverse_horizontal = 1.0f / NuFsqrt(squared);
+        squared = vertical * vertical + near_squared;
+        inverse_vertical = 1.0f / NuFsqrt(squared);
+        NuMtxSetZero(&VisibilityPrimaryPlaneMatrix);
+        VisibilityPrimaryPlaneMatrix.m00 = -near_distance * inverse_horizontal;
+        VisibilityPrimaryPlaneMatrix.m20 = -horizontal * inverse_horizontal;
+        VisibilityPrimaryPlaneMatrix.m01 = -VisibilityPrimaryPlaneMatrix.m00;
+        VisibilityPrimaryPlaneMatrix.m21 = VisibilityPrimaryPlaneMatrix.m20;
+        VisibilityPrimaryPlaneMatrix.m12 = near_distance * inverse_vertical;
+        VisibilityPrimaryPlaneMatrix.m22 = -vertical * inverse_vertical;
+        VisibilityPrimaryPlaneMatrix.m13 = -VisibilityPrimaryPlaneMatrix.m12;
+        VisibilityPrimaryPlaneMatrix.m23 = VisibilityPrimaryPlaneMatrix.m22;
+    }
+    {
+        f32 horizontal;
+        f32 vertical;
+        f32 squared;
+        f32 inverse_horizontal;
+        f32 inverse_vertical;
+        horizontal = g_unk029e2c6c * near_distance;
+        vertical = near_distance * g_unk029ecc9c;
+        squared = horizontal * horizontal + near_squared;
+        inverse_horizontal = 1.0f / NuFsqrt(squared);
+        squared = vertical * vertical + near_squared;
+        inverse_vertical = 1.0f / NuFsqrt(squared);
+        NuMtxSetZero(&VisibilityAlternatePlaneMatrix);
+        VisibilityAlternatePlaneMatrix.m00 = -near_distance * inverse_horizontal;
+        VisibilityAlternatePlaneMatrix.m20 = -horizontal * inverse_horizontal;
+        VisibilityAlternatePlaneMatrix.m01 = -VisibilityAlternatePlaneMatrix.m00;
+        VisibilityAlternatePlaneMatrix.m21 = VisibilityAlternatePlaneMatrix.m20;
+        VisibilityAlternatePlaneMatrix.m12 = near_distance * inverse_vertical;
+        VisibilityAlternatePlaneMatrix.m22 = -vertical * inverse_vertical;
+        VisibilityAlternatePlaneMatrix.m13 = -VisibilityAlternatePlaneMatrix.m12;
+        VisibilityAlternatePlaneMatrix.m23 = VisibilityAlternatePlaneMatrix.m22;
+    }
 }
 
 void NuSortByCameraDistance(i32 *index, NUVEC *position, f32 *distances) {
-  NUVEC delta;
-  f32 distance;
-  if (distances[*index] != 0.0f) {
-    NuVecSub(&delta, position, (NUVEC *)&global_camera.mtx.m30);
-    distance = NuVecMagSqr(&delta);
-    while (distances[*index] > distance) {
-      ++*index;
+    NUVEC delta;
+    f32 distance;
+    if (distances[*index] != 0.0f) {
+        NuVecSub(&delta, position, (NUVEC *)&global_camera.mtx.m30);
+        distance = NuVecMagSqr(&delta);
+        while (distances[*index] > distance) {
+            ++*index;
+        }
     }
-  }
 }
 
 void VisibilityTreePrepare(void) {
-  f32 distance;
-  NuMtxMulH(&VisibilityPrimaryWorldMatrix, &vmtx,
-            &VisibilityPrimaryPlaneMatrix);
-  NuMtxMulH(&VisibilityAlternateWorldMatrix, &vmtx,
-            &VisibilityAlternatePlaneMatrix);
-  *(NUVEC *)&VisibilityDepthPlane = *(NUVEC *)&global_camera.mtx.m20;
-  distance = global_camera.mtx.m30 * global_camera.mtx.m20 +
-             global_camera.mtx.m21 * global_camera.mtx.m31 +
-             global_camera.mtx.m22 * global_camera.mtx.m32;
-  VisibilityDepthPlane.d = -distance;
-  NU_FABS_STORE(VisibilityAbsoluteDepthPlane.a, VisibilityDepthPlane.a);
-  NU_FABS_STORE(VisibilityAbsoluteDepthPlane.b, VisibilityDepthPlane.b);
-  NU_FABS_STORE(VisibilityAbsoluteDepthPlane.c, VisibilityDepthPlane.c);
-  VisibilityAbsoluteDepthPlane.d = 0.0f;
-  NU_FABS_STORE(VisibilityPrimaryAbsoluteMatrix.m00,
-                VisibilityPrimaryWorldMatrix.m00);
-  NU_FABS_STORE(VisibilityPrimaryAbsoluteMatrix.m01,
-                VisibilityPrimaryWorldMatrix.m01);
-  NU_FABS_STORE(VisibilityPrimaryAbsoluteMatrix.m02,
-                VisibilityPrimaryWorldMatrix.m02);
-  NU_FABS_STORE(VisibilityPrimaryAbsoluteMatrix.m03,
-                VisibilityPrimaryWorldMatrix.m03);
-  VisibilityAbsoluteFour((NUVEC4 *)&VisibilityPrimaryAbsoluteMatrix.m10,
-                         (NUVEC4 *)&VisibilityPrimaryWorldMatrix.m10);
-  VisibilityAbsoluteFour((NUVEC4 *)&VisibilityPrimaryAbsoluteMatrix.m20,
-                         (NUVEC4 *)&VisibilityPrimaryWorldMatrix.m20);
-  VisibilityPrimaryAbsoluteMatrix.m30 = 0.0f;
-  VisibilityPrimaryAbsoluteMatrix.m31 = 0.0f;
-  VisibilityPrimaryAbsoluteMatrix.m32 = 0.0f;
-  VisibilityPrimaryAbsoluteMatrix.m33 = 0.0f;
-  NU_FABS_STORE(VisibilityAlternateAbsoluteMatrix.m00,
-                VisibilityAlternateWorldMatrix.m00);
-  NU_FABS_STORE(VisibilityAlternateAbsoluteMatrix.m01,
-                VisibilityAlternateWorldMatrix.m01);
-  NU_FABS_STORE(VisibilityAlternateAbsoluteMatrix.m02,
-                VisibilityAlternateWorldMatrix.m02);
-  NU_FABS_STORE(VisibilityAlternateAbsoluteMatrix.m03,
-                VisibilityAlternateWorldMatrix.m03);
-  VisibilityAbsoluteFour((NUVEC4 *)&VisibilityAlternateAbsoluteMatrix.m10,
-                         (NUVEC4 *)&VisibilityAlternateWorldMatrix.m10);
-  VisibilityAbsoluteFour((NUVEC4 *)&VisibilityAlternateAbsoluteMatrix.m20,
-                         (NUVEC4 *)&VisibilityAlternateWorldMatrix.m20);
-  VisibilityAlternateAbsoluteMatrix.m30 = 0.0f;
-  VisibilityAlternateAbsoluteMatrix.m31 = 0.0f;
-  VisibilityAlternateAbsoluteMatrix.m32 = 0.0f;
-  VisibilityAlternateAbsoluteMatrix.m33 = 0.0f;
+    f32 distance;
+    NuMtxMulH(&VisibilityPrimaryWorldMatrix, &vmtx, &VisibilityPrimaryPlaneMatrix);
+    NuMtxMulH(&VisibilityAlternateWorldMatrix, &vmtx, &VisibilityAlternatePlaneMatrix);
+    *(NUVEC *)&VisibilityDepthPlane = *(NUVEC *)&global_camera.mtx.m20;
+    distance = global_camera.mtx.m30 * global_camera.mtx.m20 + global_camera.mtx.m21 * global_camera.mtx.m31 +
+               global_camera.mtx.m22 * global_camera.mtx.m32;
+    VisibilityDepthPlane.d = -distance;
+    NU_FABS_STORE(VisibilityAbsoluteDepthPlane.a, VisibilityDepthPlane.a);
+    NU_FABS_STORE(VisibilityAbsoluteDepthPlane.b, VisibilityDepthPlane.b);
+    NU_FABS_STORE(VisibilityAbsoluteDepthPlane.c, VisibilityDepthPlane.c);
+    VisibilityAbsoluteDepthPlane.d = 0.0f;
+    NU_FABS_STORE(VisibilityPrimaryAbsoluteMatrix.m00, VisibilityPrimaryWorldMatrix.m00);
+    NU_FABS_STORE(VisibilityPrimaryAbsoluteMatrix.m01, VisibilityPrimaryWorldMatrix.m01);
+    NU_FABS_STORE(VisibilityPrimaryAbsoluteMatrix.m02, VisibilityPrimaryWorldMatrix.m02);
+    NU_FABS_STORE(VisibilityPrimaryAbsoluteMatrix.m03, VisibilityPrimaryWorldMatrix.m03);
+    VisibilityAbsoluteFour((NUVEC4 *)&VisibilityPrimaryAbsoluteMatrix.m10, (NUVEC4 *)&VisibilityPrimaryWorldMatrix.m10);
+    VisibilityAbsoluteFour((NUVEC4 *)&VisibilityPrimaryAbsoluteMatrix.m20, (NUVEC4 *)&VisibilityPrimaryWorldMatrix.m20);
+    VisibilityPrimaryAbsoluteMatrix.m30 = 0.0f;
+    VisibilityPrimaryAbsoluteMatrix.m31 = 0.0f;
+    VisibilityPrimaryAbsoluteMatrix.m32 = 0.0f;
+    VisibilityPrimaryAbsoluteMatrix.m33 = 0.0f;
+    NU_FABS_STORE(VisibilityAlternateAbsoluteMatrix.m00, VisibilityAlternateWorldMatrix.m00);
+    NU_FABS_STORE(VisibilityAlternateAbsoluteMatrix.m01, VisibilityAlternateWorldMatrix.m01);
+    NU_FABS_STORE(VisibilityAlternateAbsoluteMatrix.m02, VisibilityAlternateWorldMatrix.m02);
+    NU_FABS_STORE(VisibilityAlternateAbsoluteMatrix.m03, VisibilityAlternateWorldMatrix.m03);
+    VisibilityAbsoluteFour((NUVEC4 *)&VisibilityAlternateAbsoluteMatrix.m10, (NUVEC4 *)&VisibilityAlternateWorldMatrix.m10);
+    VisibilityAbsoluteFour((NUVEC4 *)&VisibilityAlternateAbsoluteMatrix.m20, (NUVEC4 *)&VisibilityAlternateWorldMatrix.m20);
+    VisibilityAlternateAbsoluteMatrix.m30 = 0.0f;
+    VisibilityAlternateAbsoluteMatrix.m31 = 0.0f;
+    VisibilityAlternateAbsoluteMatrix.m32 = 0.0f;
+    VisibilityAlternateAbsoluteMatrix.m33 = 0.0f;
 }
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nu3d_includes.cpp
-i32 VisibilityTreeClipNode(NUVEC *center, NUVEC *extent, f32 far_distance,
-                           i32 instance) {
-  __declspec(align(16)) NUVEC4 projected;
-  VISIBILITY_EXTENT_SCRATCH projected_extent;
-  f32 radius;
-  f32 distance;
-  f32 far_side;
-  f32 near_side;
-  radius = extent->y * VisibilityAbsoluteDepthPlane.b +
-           extent->x * VisibilityAbsoluteDepthPlane.a +
-           extent->z * VisibilityAbsoluteDepthPlane.c;
-  distance = center->y * VisibilityDepthPlane.b +
-             center->x * VisibilityDepthPlane.a +
-             center->z * VisibilityDepthPlane.c;
-  distance += VisibilityDepthPlane.d;
-  far_side = distance - far_distance;
-  near_side = distance - global_camera.near_clip;
-  if (far_side > radius || near_side < -radius) {
-    return 0;
-  }
-  VisibilityTransformFour(&projected, center, &VisibilityPrimaryWorldMatrix);
-  NuVecMtxTransform(&projected_extent.xyz, extent,
-                    &VisibilityPrimaryAbsoluteMatrix);
-  if (projected.x > projected_extent.xyz.x ||
-      projected.y > projected_extent.xyz.y ||
-      projected.z > projected_extent.xyz.z ||
-      projected.w > projected_extent.w) {
-    return 0;
-  }
-  if (projected.x > -projected_extent.xyz.x ||
-      projected.y > -projected_extent.xyz.y ||
-      projected.z > -projected_extent.xyz.z ||
-      projected.w > -projected_extent.w) {
-    if (instance == 0) {
-      return 2;
+i32 VisibilityTreeClipNode(NUVEC *center, NUVEC *extent, f32 far_distance, i32 instance) {
+    __declspec(align(16)) NUVEC4 projected;
+    VISIBILITY_EXTENT_SCRATCH projected_extent;
+    f32 radius;
+    f32 distance;
+    f32 far_side;
+    f32 near_side;
+    radius = extent->y * VisibilityAbsoluteDepthPlane.b + extent->x * VisibilityAbsoluteDepthPlane.a +
+             extent->z * VisibilityAbsoluteDepthPlane.c;
+    distance = center->y * VisibilityDepthPlane.b + center->x * VisibilityDepthPlane.a + center->z * VisibilityDepthPlane.c;
+    distance += VisibilityDepthPlane.d;
+    far_side = distance - far_distance;
+    near_side = distance - global_camera.near_clip;
+    if (far_side > radius || near_side < -radius) {
+        return 0;
     }
-    VisibilityTransformFour(&projected, center,
-                            &VisibilityAlternateWorldMatrix);
-    NuVecMtxTransform(&projected_extent.xyz, extent,
-                      &VisibilityAlternateAbsoluteMatrix);
-    if (projected.x > projected_extent.xyz.x ||
-        projected.y > projected_extent.xyz.y ||
-        projected.z > projected_extent.xyz.z ||
+    VisibilityTransformFour(&projected, center, &VisibilityPrimaryWorldMatrix);
+    NuVecMtxTransform(&projected_extent.xyz, extent, &VisibilityPrimaryAbsoluteMatrix);
+    if (projected.x > projected_extent.xyz.x || projected.y > projected_extent.xyz.y || projected.z > projected_extent.xyz.z ||
         projected.w > projected_extent.w) {
-      return 0;
+        return 0;
     }
-    if (projected.x > -projected_extent.xyz.x ||
-        projected.y > -projected_extent.xyz.y ||
-        projected.z > -projected_extent.xyz.z ||
+    if (projected.x > -projected_extent.xyz.x || projected.y > -projected_extent.xyz.y || projected.z > -projected_extent.xyz.z ||
         projected.w > -projected_extent.w) {
-      return 2;
+        if (instance == 0) {
+            return 2;
+        }
+        VisibilityTransformFour(&projected, center, &VisibilityAlternateWorldMatrix);
+        NuVecMtxTransform(&projected_extent.xyz, extent, &VisibilityAlternateAbsoluteMatrix);
+        if (projected.x > projected_extent.xyz.x || projected.y > projected_extent.xyz.y || projected.z > projected_extent.xyz.z ||
+            projected.w > projected_extent.w) {
+            return 0;
+        }
+        if (projected.x > -projected_extent.xyz.x || projected.y > -projected_extent.xyz.y || projected.z > -projected_extent.xyz.z ||
+            projected.w > -projected_extent.w) {
+            return 2;
+        }
+        return 1;
+    }
+    if (instance != 0) {
+        return 1;
+    }
+    if (far_side > -radius) {
+        return 2;
+    }
+    if (near_side < radius) {
+        return 2;
     }
     return 1;
-  }
-  if (instance != 0) {
-    return 1;
-  }
-  if (far_side > -radius) {
-    return 2;
-  }
-  if (near_side < radius) {
-    return 2;
-  }
-  return 1;
 }
 
 extern "C" VARIPTR fstack;
@@ -497,150 +473,149 @@ extern "C" u8 fstackmem[0x3000];
 extern "C" VARIPTR fstack_top;
 
 extern "C" VARIPTR fstack_limit;
+
 struct VisiClip {
-  u8 pad0[0x20];
-  u8 *clip_results;
+    u8 pad0[0x20];
+    u8 *clip_results;
 };
+
 extern VisiClip *myvisi;
 
 static void VisibilityTreeWalk(i32 root_index, VISIBILITY_INSTANCE_TREE *tree) {
-  VISIBILITY_TREE_NODE *work[100];
-  VISIBILITY_TREE_NODE **cursor = work + 1;
-  f32 far_distance;
-  work[0] = &tree->nodes[tree->root_indices[root_index]];
-  far_distance = tree->root_far_distance[root_index];
-  if (far_distance == 0.0f) {
-    far_distance = global_camera.far_clip;
-  }
-  do {
-    VISIBILITY_TREE_NODE *node = *--cursor;
-    VISIBILITY_TREE_BOUNDS *bounds = &tree->node_bounds[node->bounds_index];
-    i32 clip = VisibilityTreeClipNode(&bounds->center, &bounds->extent,
-                                      far_distance, 0);
-    if (clip == 0) {
-      continue;
+    VISIBILITY_TREE_NODE *work[100];
+    VISIBILITY_TREE_NODE **cursor = work + 1;
+    f32 far_distance;
+    work[0] = &tree->nodes[tree->root_indices[root_index]];
+    far_distance = tree->root_far_distance[root_index];
+    if (far_distance == 0.0f) {
+        far_distance = global_camera.far_clip;
     }
-    if (clip == 1) {
-      u16 *id = tree->instance_ids + node->instance_first;
-      u16 *end = id + node->subtree_instance_count;
-      while (id != end) {
-        u16 index = *id++;
-        myvisi->clip_results[index >> 2] |= (u8)(1 << ((index & 3) * 2));
-      }
-    } else {
-      VISIBILITY_TREE_NODE *child;
-      VISIBILITY_TREE_NODE *child_end;
-      u16 *id;
-      u16 *end;
-      VISIBILITY_TREE_BOUNDS *instance_bounds;
-      if (node->child_count > 0) {
-        child = tree->nodes + node->child_first;
-        child_end = child + node->child_count;
-        while (child != child_end) {
-          *cursor++ = child++;
+    do {
+        VISIBILITY_TREE_NODE *node = *--cursor;
+        VISIBILITY_TREE_BOUNDS *bounds = &tree->node_bounds[node->bounds_index];
+        i32 clip = VisibilityTreeClipNode(&bounds->center, &bounds->extent, far_distance, 0);
+        if (clip == 0) {
+            continue;
         }
-      }
-      if (node->instance_count > 0) {
-        id = tree->instance_ids + node->instance_first;
-        end = id + node->instance_count;
-        instance_bounds = tree->instance_bounds + node->instance_first;
-        while (id != end) {
-          u16 index = *id++;
-          i32 instance_clip =
-              VisibilityTreeClipNode(&instance_bounds->center,
-                                     &instance_bounds->extent, far_distance, 1);
-          myvisi->clip_results[index >> 2] |=
-              (u8)(instance_clip << ((index & 3) * 2));
-          ++instance_bounds;
+        if (clip == 1) {
+            u16 *id = tree->instance_ids + node->instance_first;
+            u16 *end = id + node->subtree_instance_count;
+            while (id != end) {
+                u16 index = *id++;
+                myvisi->clip_results[index >> 2] |= (u8)(1 << ((index & 3) * 2));
+            }
+        } else {
+            VISIBILITY_TREE_NODE *child;
+            VISIBILITY_TREE_NODE *child_end;
+            u16 *id;
+            u16 *end;
+            VISIBILITY_TREE_BOUNDS *instance_bounds;
+            if (node->child_count > 0) {
+                child = tree->nodes + node->child_first;
+                child_end = child + node->child_count;
+                while (child != child_end) {
+                    *cursor++ = child++;
+                }
+            }
+            if (node->instance_count > 0) {
+                id = tree->instance_ids + node->instance_first;
+                end = id + node->instance_count;
+                instance_bounds = tree->instance_bounds + node->instance_first;
+                while (id != end) {
+                    u16 index = *id++;
+                    i32 instance_clip = VisibilityTreeClipNode(&instance_bounds->center, &instance_bounds->extent, far_distance, 1);
+                    myvisi->clip_results[index >> 2] |= (u8)(instance_clip << ((index & 3) * 2));
+                    ++instance_bounds;
+                }
+            }
         }
-      }
-    }
-  } while (cursor != work);
+    } while (cursor != work);
 }
+
 void VisibilityTreeInitialise(void);
 
 void NuVisiInstTree(Unk718390Result *result, void *scene) {
-  i32 enabled = result->instance_tree != 0 && do_InstTree != 0;
-  i32 root;
-  VISIBILITY_INSTANCE_TREE *tree;
-  result->bits.instance_tree_bit = enabled;
-  if ((result->flags & 0x10u) == 0) {
-    return;
-  }
-  myvisi = (VisiClip *)result;
-  if (TreeInitialised == 0) {
-    VisibilityTreeInitialise();
-  }
-  VisibilityTreePrepare();
-  tree = result->instance_tree;
-  for (root = tree->root_count - 1; root >= 0; --root) {
-    VisibilityTreeWalk(root, result->instance_tree);
-  }
+    i32 enabled = result->instance_tree != 0 && do_InstTree != 0;
+    i32 root;
+    VISIBILITY_INSTANCE_TREE *tree;
+    result->bits.instance_tree_bit = enabled;
+    if ((result->flags & 0x10u) == 0) {
+        return;
+    }
+    myvisi = (VisiClip *)result;
+    if (TreeInitialised == 0) {
+        VisibilityTreeInitialise();
+    }
+    VisibilityTreePrepare();
+    tree = result->instance_tree;
+    for (root = tree->root_count - 1; root >= 0; --root) {
+        VisibilityTreeWalk(root, result->instance_tree);
+    }
 }
 
 extern i32 g_unk009a6214;
 
 i32 Unk_00718400(i32 enabled) {
-  i32 previous = g_unk009a6214;
-  g_unk009a6214 = enabled;
-  return previous;
+    i32 previous = g_unk009a6214;
+    g_unk009a6214 = enabled;
+    return previous;
 }
 
 // from saga nu2api/nu3d/nu3d_includes.cpp
 void NuPortalInit(void) {
-  fstack.void_ptr = fstackmem;
-  fstack_top.addr = (((size_t)fstackmem) + 15) & ~(size_t)15;
-  fstack_limit.void_ptr = fstackmem + 0x3000;
+    fstack.void_ptr = fstackmem;
+    fstack_top.addr = (((size_t)fstackmem) + 15) & ~(size_t)15;
+    fstack_limit.void_ptr = fstackmem + 0x3000;
 }
 
 #include "nu3d/nugscn_unk.h"
 
 // The portal fields of NUGSCN (0x6c), the nugscn_s::portal_info of saga-pc.
 struct NUPORTALINFO {
-  i32 max_portals;
-  NUPORTAL *portals;
-  i32 num_rooms;
-  struct NUGSCNROOM_s *rooms;
+    i32 max_portals;
+    NUPORTAL *portals;
+    i32 num_rooms;
+    struct NUGSCNROOM_s *rooms;
 };
 
 // from saga-pc nu2api/nu3d_includes.cpp
 void NuPortalSetActive(NUGSCN *scene, i32 portal_id, i32 active) {
-  NUPORTALINFO *info = (NUPORTALINFO *)&scene->max_portals;
-  u32 index;
-  for (index = 0; index < (u32)info->max_portals; ++index) {
-    if (info->portals[index].id == portal_id) {
-      if (active != 0) {
-        info->portals[index].flags |= NUPORTAL_FLAG_ACTIVE;
-      } else {
-        info->portals[index].flags &= 0;
-      }
+    NUPORTALINFO *info = (NUPORTALINFO *)&scene->max_portals;
+    u32 index;
+    for (index = 0; index < (u32)info->max_portals; ++index) {
+        if (info->portals[index].id == portal_id) {
+            if (active != 0) {
+                info->portals[index].flags |= NUPORTAL_FLAG_ACTIVE;
+            } else {
+                info->portals[index].flags &= 0;
+            }
+        }
     }
-  }
 }
 
 // from saga-pc nu2api/nu3d_includes.cpp
 void NuPortalSetActiveDirect(NUPORTAL *portal, i32 active) {
-  if (portal != NULL) {
-    if (active != 0) {
-      portal->flags |= NUPORTAL_FLAG_ACTIVE;
-    } else {
-      portal->flags = 0;
+    if (portal != NULL) {
+        if (active != 0) {
+            portal->flags |= NUPORTAL_FLAG_ACTIVE;
+        } else {
+            portal->flags = 0;
+        }
     }
-  }
 }
 
 // from saga-pc nu2api/nu3d_includes.cpp
 void NuPortalResetActive(NUGSCN *scene) {
-  NUPORTALINFO *info = (NUPORTALINFO *)&scene->max_portals;
-  u32 index;
-  for (index = 0; index < (u32)info->max_portals; ++index) {
-    info->portals[index].flags |= 2;
-    if (info->portals[index].flags != 0) {
-      info->portals[index].flags |= NUPORTAL_FLAG_ACTIVE;
-    } else {
-      info->portals[index].flags = 0;
+    NUPORTALINFO *info = (NUPORTALINFO *)&scene->max_portals;
+    u32 index;
+    for (index = 0; index < (u32)info->max_portals; ++index) {
+        info->portals[index].flags |= 2;
+        if (info->portals[index].flags != 0) {
+            info->portals[index].flags |= NUPORTAL_FLAG_ACTIVE;
+        } else {
+            info->portals[index].flags = 0;
+        }
     }
-  }
 }
 
 #include "numath/nuvec4.h"
@@ -648,253 +623,242 @@ void NuPortalResetActive(NUGSCN *scene) {
 #include "nu3d/nugscn_unk.h"
 
 // from saga-pc nu2api/nu3d_includes.cpp
-void NuPortalMaxDepth(NUGSCN *scene, i32 depth) { scene->portal_depth = depth; }
+void NuPortalMaxDepth(NUGSCN *scene, i32 depth) {
+    scene->portal_depth = depth;
+}
 
 // TCS layout, from saga-pc nu2api/nu3d/nuportal.h
 typedef struct NUPORTALSPHERE { // size 0x10
-  NUVEC center;                 // 0x0
-  f32 radius;                   // 0xc
+    NUVEC center;               // 0x0
+    f32 radius;                 // 0xc
 } NUPORTALSPHERE;
 
 extern "C" i32 *NuPortalFrustumCount;
+
 static NUPORTAL_FRUSTUM *allocateFrustrum(i32 plane_count) {
-  NUPORTAL_FRUSTUM *frustum = (NUPORTAL_FRUSTUM *)fstack_top.void_ptr;
-  u32 limit = fstack_limit.addr;
-  u32 top = ((fstack_top.addr + 15) & ~15U) + sizeof(*frustum);
-  if (top >= limit) {
-    NuErrorUnk006fce80();
-  }
-  frustum->planes = (NUPLANE *)top;
-  top += plane_count * sizeof(NUPLANE);
-  fstack_top.addr = top;
-  if (top >= limit) {
-    NuErrorUnk006fce80();
-  }
-  i32 *count = NuPortalFrustumCount;
-  frustum->plane_count = plane_count;
-  NuPortalFrusta[*count] = frustum;
-  ++*count;
-  if (*count >= 16) {
-    NuErrorUnk006fce80();
-  }
-  return frustum;
+    NUPORTAL_FRUSTUM *frustum = (NUPORTAL_FRUSTUM *)fstack_top.void_ptr;
+    u32 limit = fstack_limit.addr;
+    u32 top = ((fstack_top.addr + 15) & ~15U) + sizeof(*frustum);
+    if (top >= limit) {
+        NuErrorUnk006fce80();
+    }
+    frustum->planes = (NUPLANE *)top;
+    top += plane_count * sizeof(NUPLANE);
+    fstack_top.addr = top;
+    if (top >= limit) {
+        NuErrorUnk006fce80();
+    }
+    i32 *count = NuPortalFrustumCount;
+    frustum->plane_count = plane_count;
+    NuPortalFrusta[*count] = frustum;
+    ++*count;
+    if (*count >= 16) {
+        NuErrorUnk006fce80();
+    }
+    return frustum;
 }
 
 NUPORTAL_FRUSTUM *copyFrustrum(NUPORTAL_FRUSTUM *source) {
-  NUPORTAL_FRUSTUM *copy = allocateFrustrum(source->plane_count);
-  i32 i;
-  *copy = *source;
-  for (i = 0; i < source->plane_count; ++i) {
-    copy->planes[i] = source->planes[i];
-  }
-  return copy;
+    NUPORTAL_FRUSTUM *copy = allocateFrustrum(source->plane_count);
+    i32 i;
+    *copy = *source;
+    for (i = 0; i < source->plane_count; ++i) {
+        copy->planes[i] = source->planes[i];
+    }
+    return copy;
 }
 
 struct NUGSCNROOM_s {
-  i16 *instance_indices; // 0x00
-  NUPLANE *planes;       // 0x04
-  i16 *portal_indices;   // 0x08
-  i16 instance_count;    // 0x0c
-  u8 plane_count;        // 0x0e
-  u8 portal_count;       // 0x0f
-  u8 flags;              // 0x10
-  char pad11[3];
-  u8 priority; // 0x14
-  char pad15[3];
+    i16 *instance_indices; // 0x00
+    NUPLANE *planes;       // 0x04
+    i16 *portal_indices;   // 0x08
+    i16 instance_count;    // 0x0c
+    u8 plane_count;        // 0x0e
+    u8 portal_count;       // 0x0f
+    u8 flags;              // 0x10
+    char pad11[3];
+    u8 priority; // 0x14
+    char pad15[3];
 };
+
 typedef NUGSCNROOM_s NUGSCNROOM;
 
 static i16 PortalPointInRoom(NUGSCNROOM *room, NUVEC *position) {
-  f32 distance = 0.0f;
-  i16 plane_index;
+    f32 distance = 0.0f;
+    i16 plane_index;
 
-  for (plane_index = 0; plane_index < room->plane_count; plane_index++) {
-    NUPLANE *plane = &room->planes[plane_index];
-    distance = plane->a * position->x + plane->b * position->y +
-               plane->c * position->z + plane->d;
-    if (distance > 0.0f) {
-      break;
+    for (plane_index = 0; plane_index < room->plane_count; plane_index++) {
+        NUPLANE *plane = &room->planes[plane_index];
+        distance = plane->a * position->x + plane->b * position->y + plane->c * position->z + plane->d;
+        if (distance > 0.0f) {
+            break;
+        }
     }
-  }
-  if (distance <= 0.0f) {
-    return 1;
-  }
-  return 0;
+    if (distance <= 0.0f) {
+        return 1;
+    }
+    return 0;
 }
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nu3d_includes.cpp
 u16 NuPortalGetRoomCount(NUGSCN *scene) {
-  if (scene != NULL) {
-    return scene->num_rooms;
-  }
-  return 0;
+    if (scene != NULL) {
+        return scene->num_rooms;
+    }
+    return 0;
 }
 
 // from saga-pc nu2api/nu3d_includes.cpp
 i16 NuPortalWhichRoom(NUGSCN *scene, NUVEC *position) {
-  i16 candidates[2];
-  i16 candidate_count = 0;
-  i16 room_index;
-  NUGSCNROOM *first;
-  NUGSCNROOM *second;
+    i16 candidates[2];
+    i16 candidate_count = 0;
+    i16 room_index;
+    NUGSCNROOM *first;
+    NUGSCNROOM *second;
 
-  if (scene == NULL || position == NULL) {
+    if (scene == NULL || position == NULL) {
+        return -1;
+    }
+
+    NUPORTALINFO *info = (NUPORTALINFO *)&scene->max_portals;
+    candidates[0] = 0;
+    candidates[1] = 0;
+    for (room_index = 0; room_index < info->num_rooms; room_index++) {
+        if (!PortalPointInRoom(&info->rooms[room_index], position)) {
+            continue;
+        }
+        first = &info->rooms[candidates[0]];
+        second = &info->rooms[candidates[1]];
+        if (candidate_count == 2) {
+            if (first->priority == second->priority) {
+                NuErrorUnk006fce80();
+            }
+            if (first->priority < second->priority) {
+                if ((first->flags & 1) == 0) {
+                    NuErrorUnk006fce80();
+                }
+                candidates[0] = room_index;
+            } else {
+                if ((second->flags & 1) == 0) {
+                    NuErrorUnk006fce80();
+                }
+                candidates[1] = room_index;
+            }
+        }
+        candidates[candidate_count] = room_index;
+        candidate_count++;
+        if (candidate_count == 2 && (first->flags & 1) == 0 && (second->flags & 1) == 0) {
+            break;
+        }
+    }
+
+    if (candidate_count == 1) {
+        return candidates[0];
+    }
+    if (candidate_count == 0) {
+        return -1;
+    }
+
+    {
+        i16 first_portal;
+
+        for (first_portal = 0; first_portal < info->rooms[candidates[0]].portal_count; first_portal++) {
+            i16 portal_index = info->rooms[candidates[0]].portal_indices[first_portal];
+            i16 second_portal;
+
+            for (second_portal = 0; second_portal < info->rooms[candidates[1]].portal_count; second_portal++) {
+                if (portal_index == info->rooms[candidates[1]].portal_indices[second_portal]) {
+                    NUPLANE *plane = &info->portals[portal_index].plane;
+                    NUPORTAL *portal = &info->portals[portal_index];
+                    f32 side = plane->a * position->x + plane->b * position->y + plane->c * position->z + plane->d;
+                    if (side < 0.0f) {
+                        return portal->front_room;
+                    }
+                    return portal->back_room;
+                }
+            }
+        }
+    }
     return -1;
-  }
-
-  NUPORTALINFO *info = (NUPORTALINFO *)&scene->max_portals;
-  candidates[0] = 0;
-  candidates[1] = 0;
-  for (room_index = 0; room_index < info->num_rooms; room_index++) {
-    if (!PortalPointInRoom(&info->rooms[room_index], position)) {
-      continue;
-    }
-    first = &info->rooms[candidates[0]];
-    second = &info->rooms[candidates[1]];
-    if (candidate_count == 2) {
-      if (first->priority == second->priority) {
-        NuErrorUnk006fce80();
-      }
-      if (first->priority < second->priority) {
-        if ((first->flags & 1) == 0) {
-          NuErrorUnk006fce80();
-        }
-        candidates[0] = room_index;
-      } else {
-        if ((second->flags & 1) == 0) {
-          NuErrorUnk006fce80();
-        }
-        candidates[1] = room_index;
-      }
-    }
-    candidates[candidate_count] = room_index;
-    candidate_count++;
-    if (candidate_count == 2 && (first->flags & 1) == 0 &&
-        (second->flags & 1) == 0) {
-      break;
-    }
-  }
-
-  if (candidate_count == 1) {
-    return candidates[0];
-  }
-  if (candidate_count == 0) {
-    return -1;
-  }
-
-  {
-    i16 first_portal;
-
-    for (first_portal = 0;
-         first_portal < info->rooms[candidates[0]].portal_count;
-         first_portal++) {
-      i16 portal_index =
-          info->rooms[candidates[0]].portal_indices[first_portal];
-      i16 second_portal;
-
-      for (second_portal = 0;
-           second_portal < info->rooms[candidates[1]].portal_count;
-           second_portal++) {
-        if (portal_index ==
-            info->rooms[candidates[1]].portal_indices[second_portal]) {
-          NUPLANE *plane = &info->portals[portal_index].plane;
-          NUPORTAL *portal = &info->portals[portal_index];
-          f32 side = plane->a * position->x + plane->b * position->y +
-                     plane->c * position->z + plane->d;
-          if (side < 0.0f) {
-            return portal->front_room;
-          }
-          return portal->back_room;
-        }
-      }
-    }
-  }
-  return -1;
 }
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nu3d_includes.cpp
 i32 clipTestSphere(NUPORTALSPHERE *sphere, NUPORTAL_FRUSTUM *frustum) {
-  i32 fully_inside = 0;
-  i32 i;
-  f32 camera_distance;
-  for (i = 0; i < frustum->plane_count; ++i) {
-    NUPLANE *plane = &frustum->planes[i];
-    f32 distance = plane->a * sphere->center.x + plane->b * sphere->center.y +
-                   plane->c * sphere->center.z + plane->d;
-    if (distance < -sphere->radius) {
-      return 0;
+    i32 fully_inside = 0;
+    i32 i;
+    f32 camera_distance;
+    for (i = 0; i < frustum->plane_count; ++i) {
+        NUPLANE *plane = &frustum->planes[i];
+        f32 distance = plane->a * sphere->center.x + plane->b * sphere->center.y + plane->c * sphere->center.z + plane->d;
+        if (distance < -sphere->radius) {
+            return 0;
+        }
+        if (distance > sphere->radius) {
+            ++fully_inside;
+        }
     }
-    if (distance > sphere->radius) {
-      ++fully_inside;
+    camera_distance = NuPortalCameraPlane.a * sphere->center.x + NuPortalCameraPlane.b * sphere->center.y +
+                      NuPortalCameraPlane.c * sphere->center.z + NuPortalCameraPlane.d;
+    if (camera_distance < -sphere->radius) {
+        return 0;
     }
-  }
-  camera_distance = NuPortalCameraPlane.a * sphere->center.x +
-                    NuPortalCameraPlane.b * sphere->center.y +
-                    NuPortalCameraPlane.c * sphere->center.z +
-                    NuPortalCameraPlane.d;
-  if (camera_distance < -sphere->radius) {
-    return 0;
-  }
-  if (camera_distance > sphere->radius) {
-    ++fully_inside;
-  }
-  return fully_inside == frustum->plane_count + 1 ? 1 : 2;
+    if (camera_distance > sphere->radius) {
+        ++fully_inside;
+    }
+    return fully_inside == frustum->plane_count + 1 ? 1 : 2;
 }
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nu3d_includes.cpp
-i32 clipTestBox(NUVEC *minimum, NUVEC *maximum, NUPLANE *planes,
-                i32 plane_count) {
-  NUVEC corners[8];
-  i32 inside_vertices = 0;
-  i32 plane_index;
-  i32 corner_index;
+i32 clipTestBox(NUVEC *minimum, NUVEC *maximum, NUPLANE *planes, i32 plane_count) {
+    NUVEC corners[8];
+    i32 inside_vertices = 0;
+    i32 plane_index;
+    i32 corner_index;
 
-  corners[0].x = minimum->x;
-  corners[0].y = minimum->y;
-  corners[0].z = minimum->z;
-  corners[1].x = maximum->x;
-  corners[1].y = minimum->y;
-  corners[1].z = minimum->z;
-  corners[2].x = minimum->x;
-  corners[2].y = maximum->y;
-  corners[2].z = minimum->z;
-  corners[3].x = maximum->x;
-  corners[3].y = maximum->y;
-  corners[3].z = minimum->z;
-  corners[4].x = minimum->x;
-  corners[4].y = minimum->y;
-  corners[4].z = maximum->z;
-  corners[5].x = maximum->x;
-  corners[5].y = minimum->y;
-  corners[5].z = maximum->z;
-  corners[6].x = minimum->x;
-  corners[6].y = maximum->y;
-  corners[6].z = maximum->z;
-  corners[7].x = maximum->x;
-  corners[7].y = maximum->y;
-  corners[7].z = maximum->z;
+    corners[0].x = minimum->x;
+    corners[0].y = minimum->y;
+    corners[0].z = minimum->z;
+    corners[1].x = maximum->x;
+    corners[1].y = minimum->y;
+    corners[1].z = minimum->z;
+    corners[2].x = minimum->x;
+    corners[2].y = maximum->y;
+    corners[2].z = minimum->z;
+    corners[3].x = maximum->x;
+    corners[3].y = maximum->y;
+    corners[3].z = minimum->z;
+    corners[4].x = minimum->x;
+    corners[4].y = minimum->y;
+    corners[4].z = maximum->z;
+    corners[5].x = maximum->x;
+    corners[5].y = minimum->y;
+    corners[5].z = maximum->z;
+    corners[6].x = minimum->x;
+    corners[6].y = maximum->y;
+    corners[6].z = maximum->z;
+    corners[7].x = maximum->x;
+    corners[7].y = maximum->y;
+    corners[7].z = maximum->z;
 
-  for (plane_index = 0; plane_index < plane_count; plane_index++) {
-    i32 outside = 0;
-    for (corner_index = 0; corner_index < 8; corner_index++) {
-      f32 distance = planes[plane_index].a * corners[corner_index].x +
-                     planes[plane_index].b * corners[corner_index].y +
-                     planes[plane_index].c * corners[corner_index].z +
-                     planes[plane_index].d;
-      if (distance < 0.0f) {
-        outside++;
-      } else {
-        inside_vertices++;
-      }
+    for (plane_index = 0; plane_index < plane_count; plane_index++) {
+        i32 outside = 0;
+        for (corner_index = 0; corner_index < 8; corner_index++) {
+            f32 distance = planes[plane_index].a * corners[corner_index].x + planes[plane_index].b * corners[corner_index].y +
+                           planes[plane_index].c * corners[corner_index].z + planes[plane_index].d;
+            if (distance < 0.0f) {
+                outside++;
+            } else {
+                inside_vertices++;
+            }
+        }
+        if (outside == 8) {
+            return 0;
+        }
     }
-    if (outside == 8) {
-      return 0;
-    }
-  }
-  return inside_vertices == plane_count * 8 ? 1 : 2;
+    return inside_vertices == plane_count * 8 ? 1 : 2;
 }
 
 extern numtx_s NuPortalProjectionInverse;
@@ -904,118 +868,118 @@ extern NUVEC NuPortalBoundsOne;
 extern NUVEC NuPortalBoundsMinusOne;
 
 struct Unk718b50Plane {
-  f32 a, b, c, d;
+    f32 a, b, c, d;
 };
 
 struct Unk718b50Obj {
-  char pad0[0x80];
-  Unk718b50Plane *planes;
-  char pad84[0x9c - 0x84];
-  i16 count;
+    char pad0[0x80];
+    Unk718b50Plane *planes;
+    char pad84[0x9c - 0x84];
+    i16 count;
 };
 
 static f32 Fabs718b50(f32 f) {
-  u32 bits = *(u32 *)&f & 0x7fffffff;
-  return *(f32 *)&bits;
+    u32 bits = *(u32 *)&f & 0x7fffffff;
+    return *(f32 *)&bits;
 }
 
 static f32 NuPlaneDist718b50(const Unk718b50Plane *p, const f32 *v) {
-  const NUVEC *n = (const NUVEC *)p;
-  return n->x * v[0] + n->y * v[1] + n->z * v[2] + p->d;
+    const NUVEC *n = (const NUVEC *)p;
+    return n->x * v[0] + n->y * v[1] + n->z * v[2] + p->d;
 }
 
 static f32 NuPlaneRadius718b50(const Unk718b50Plane *p, const f32 *v) {
-  const NUVEC *u = (const NUVEC *)v;
-  return Fabs718b50(p->a) * u->x + Fabs718b50(p->b) * u->y +
-         Fabs718b50(p->c) * u->z;
+    const NUVEC *u = (const NUVEC *)v;
+    return Fabs718b50(p->a) * u->x + Fabs718b50(p->b) * u->y + Fabs718b50(p->c) * u->z;
 }
 
 i32 FUN_00718b50(f32 *c, f32 *e, Unk718b50Obj *o) {
-  for (i32 i = 0; i < o->count; i++) {
-    if (NuPlaneDist718b50(&o->planes[i], c) <
-        -NuPlaneRadius718b50(&o->planes[i], e))
-      return 0;
-  }
-  return 1;
+    for (i32 i = 0; i < o->count; i++) {
+        if (NuPlaneDist718b50(&o->planes[i], c) < -NuPlaneRadius718b50(&o->planes[i], e)) {
+            return 0;
+        }
+    }
+    return 1;
 }
 
 // from saga-pc nu2api/nu3d_includes.cpp
 static void transposeClipPlanes(NUPORTAL_FRUSTUM *frustum) {
-  NUPLANE *planes = frustum->planes;
-  frustum->transposed_planes[3] = NuPortalCameraPlane.a;
-  frustum->transposed_planes[7] = NuPortalCameraPlane.b;
-  frustum->transposed_planes[11] = NuPortalCameraPlane.c;
-  frustum->transposed_planes[15] = NuPortalCameraPlane.d;
-  frustum->transposed_planes[16] = NuPortalCameraPlane.a;
-  frustum->transposed_planes[20] = NuPortalCameraPlane.b;
-  frustum->transposed_planes[24] = NuPortalCameraPlane.c;
-  frustum->transposed_planes[28] = NuPortalCameraPlane.d;
-  frustum->transposed_planes[17] = NuPortalCameraPlane.a;
-  frustum->transposed_planes[21] = NuPortalCameraPlane.b;
-  frustum->transposed_planes[25] = NuPortalCameraPlane.c;
-  frustum->transposed_planes[29] = NuPortalCameraPlane.d;
-  frustum->transposed_planes[18] = NuPortalCameraPlane.a;
-  frustum->transposed_planes[22] = NuPortalCameraPlane.b;
-  frustum->transposed_planes[26] = NuPortalCameraPlane.c;
-  frustum->transposed_planes[30] = NuPortalCameraPlane.d;
-  frustum->transposed_planes[19] = NuPortalCameraPlane.a;
-  frustum->transposed_planes[23] = NuPortalCameraPlane.b;
-  frustum->transposed_planes[27] = NuPortalCameraPlane.c;
-  frustum->transposed_planes[31] = NuPortalCameraPlane.d;
+    NUPLANE *planes = frustum->planes;
+    frustum->transposed_planes[3] = NuPortalCameraPlane.a;
+    frustum->transposed_planes[7] = NuPortalCameraPlane.b;
+    frustum->transposed_planes[11] = NuPortalCameraPlane.c;
+    frustum->transposed_planes[15] = NuPortalCameraPlane.d;
+    frustum->transposed_planes[16] = NuPortalCameraPlane.a;
+    frustum->transposed_planes[20] = NuPortalCameraPlane.b;
+    frustum->transposed_planes[24] = NuPortalCameraPlane.c;
+    frustum->transposed_planes[28] = NuPortalCameraPlane.d;
+    frustum->transposed_planes[17] = NuPortalCameraPlane.a;
+    frustum->transposed_planes[21] = NuPortalCameraPlane.b;
+    frustum->transposed_planes[25] = NuPortalCameraPlane.c;
+    frustum->transposed_planes[29] = NuPortalCameraPlane.d;
+    frustum->transposed_planes[18] = NuPortalCameraPlane.a;
+    frustum->transposed_planes[22] = NuPortalCameraPlane.b;
+    frustum->transposed_planes[26] = NuPortalCameraPlane.c;
+    frustum->transposed_planes[30] = NuPortalCameraPlane.d;
+    frustum->transposed_planes[19] = NuPortalCameraPlane.a;
+    frustum->transposed_planes[23] = NuPortalCameraPlane.b;
+    frustum->transposed_planes[27] = NuPortalCameraPlane.c;
+    frustum->transposed_planes[31] = NuPortalCameraPlane.d;
 
-  frustum->transposed_planes[0] = planes[0].a;
-  frustum->transposed_planes[4] = planes[0].b;
-  frustum->transposed_planes[8] = planes[0].c;
-  frustum->transposed_planes[12] = planes[0].d;
-  frustum->transposed_planes[1] = planes[1].a;
-  frustum->transposed_planes[5] = planes[1].b;
-  frustum->transposed_planes[9] = planes[1].c;
-  frustum->transposed_planes[13] = planes[1].d;
-  frustum->transposed_planes[2] = planes[2].a;
-  frustum->transposed_planes[6] = planes[2].b;
-  frustum->transposed_planes[10] = planes[2].c;
-  frustum->transposed_planes[14] = planes[2].d;
-  if (frustum->plane_count < 4) {
-    return;
-  }
-  frustum->transposed_planes[3] = planes[3].a;
-  frustum->transposed_planes[7] = planes[3].b;
-  frustum->transposed_planes[11] = planes[3].c;
-  frustum->transposed_planes[15] = planes[3].d;
-  if (frustum->plane_count < 5) {
-    return;
-  }
-  frustum->transposed_planes[16] = planes[4].a;
-  frustum->transposed_planes[20] = planes[4].b;
-  frustum->transposed_planes[24] = planes[4].c;
-  frustum->transposed_planes[28] = planes[4].d;
-  if (frustum->plane_count < 6) {
-    return;
-  }
-  frustum->transposed_planes[17] = planes[5].a;
-  frustum->transposed_planes[21] = planes[5].b;
-  frustum->transposed_planes[25] = planes[5].c;
-  frustum->transposed_planes[29] = planes[5].d;
-  if (frustum->plane_count < 7) {
-    return;
-  }
-  frustum->transposed_planes[18] = planes[6].a;
-  frustum->transposed_planes[22] = planes[6].b;
-  frustum->transposed_planes[26] = planes[6].c;
-  frustum->transposed_planes[30] = planes[6].d;
-  if (frustum->plane_count < 8) {
-    return;
-  }
-  frustum->transposed_planes[19] = planes[7].a;
-  frustum->transposed_planes[23] = planes[7].b;
-  frustum->transposed_planes[27] = planes[7].c;
-  frustum->transposed_planes[31] = planes[7].d;
+    frustum->transposed_planes[0] = planes[0].a;
+    frustum->transposed_planes[4] = planes[0].b;
+    frustum->transposed_planes[8] = planes[0].c;
+    frustum->transposed_planes[12] = planes[0].d;
+    frustum->transposed_planes[1] = planes[1].a;
+    frustum->transposed_planes[5] = planes[1].b;
+    frustum->transposed_planes[9] = planes[1].c;
+    frustum->transposed_planes[13] = planes[1].d;
+    frustum->transposed_planes[2] = planes[2].a;
+    frustum->transposed_planes[6] = planes[2].b;
+    frustum->transposed_planes[10] = planes[2].c;
+    frustum->transposed_planes[14] = planes[2].d;
+    if (frustum->plane_count < 4) {
+        return;
+    }
+    frustum->transposed_planes[3] = planes[3].a;
+    frustum->transposed_planes[7] = planes[3].b;
+    frustum->transposed_planes[11] = planes[3].c;
+    frustum->transposed_planes[15] = planes[3].d;
+    if (frustum->plane_count < 5) {
+        return;
+    }
+    frustum->transposed_planes[16] = planes[4].a;
+    frustum->transposed_planes[20] = planes[4].b;
+    frustum->transposed_planes[24] = planes[4].c;
+    frustum->transposed_planes[28] = planes[4].d;
+    if (frustum->plane_count < 6) {
+        return;
+    }
+    frustum->transposed_planes[17] = planes[5].a;
+    frustum->transposed_planes[21] = planes[5].b;
+    frustum->transposed_planes[25] = planes[5].c;
+    frustum->transposed_planes[29] = planes[5].d;
+    if (frustum->plane_count < 7) {
+        return;
+    }
+    frustum->transposed_planes[18] = planes[6].a;
+    frustum->transposed_planes[22] = planes[6].b;
+    frustum->transposed_planes[26] = planes[6].c;
+    frustum->transposed_planes[30] = planes[6].d;
+    if (frustum->plane_count < 8) {
+        return;
+    }
+    frustum->transposed_planes[19] = planes[7].a;
+    frustum->transposed_planes[23] = planes[7].b;
+    frustum->transposed_planes[27] = planes[7].c;
+    frustum->transposed_planes[31] = planes[7].d;
 }
 
 struct NuPortalLocalViewPos {
-  f32 pad[12];
-  f32 m30, m31, m32;
+    f32 pad[12];
+    f32 m30, m31, m32;
 };
+
 extern NUMTX NuPortalLocalView;
 static NUCAMERA *NuPortalCamera = 0;
 NURAND texanim_rand = {0};
@@ -1023,293 +987,282 @@ void NuVec4MtxTransformH(NUVEC4 *out, const NUVEC4 *v, const NUMTX *m);
 static Mtl727b10 *g_unk029f2fdc = 0;
 
 void NuTimeBarInitEx(i32 a, i32 b) {
-  memset(g_timeBarTable, 0, 0x40);
-  CreateTimeBar((VARIPTR *)a, *(VARIPTR *)&b, NULL, 10);
-  CreateTimeBar((VARIPTR *)a, *(VARIPTR *)&b, NULL, 0x10);
-  g_unk029f2fdc = (Mtl727b10 *)FUN_00727b10(0, 1, numtl_renderplane);
-  g_unk029f2fdc->word = (g_unk029f2fdc->word & 0xfffffff2u) | 2;
-  NuMtlUpdate((NUMTL *)g_unk029f2fdc);
-  g_nuTimeBarEnabled = 1;
+    memset(g_timeBarTable, 0, 0x40);
+    CreateTimeBar((VARIPTR *)a, *(VARIPTR *)&b, NULL, 10);
+    CreateTimeBar((VARIPTR *)a, *(VARIPTR *)&b, NULL, 0x10);
+    g_unk029f2fdc = (Mtl727b10 *)FUN_00727b10(0, 1, numtl_renderplane);
+    g_unk029f2fdc->word = (g_unk029f2fdc->word & 0xfffffff2u) | 2;
+    NuMtlUpdate((NUMTL *)g_unk029f2fdc);
+    g_nuTimeBarEnabled = 1;
 }
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nu3d_includes.cpp
 void NuTimeBarInit(void) {
-  VARIPTR unused_buffer;
-  unused_buffer.addr = 0;
-  ((void (*)(VARIPTR *, VARIPTR))NuTimeBarInitEx)(NULL, unused_buffer);
+    VARIPTR unused_buffer;
+    unused_buffer.addr = 0;
+    ((void (*)(VARIPTR *, VARIPTR))NuTimeBarInitEx)(NULL, unused_buffer);
 }
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nu3d_includes.cpp
 void NuPortalDrawDebugBox(NUVEC *center, NUVEC *extent, i32 colour) {
-  __declspec(align(16)) NUVEC maximum;
-  __declspec(align(16)) NUVEC minimum;
-  maximum.x = center->x + extent->x;
-  maximum.y = center->y + extent->y;
-  maximum.z = center->z + extent->z;
-  minimum.x = center->x - extent->x;
-  minimum.y = center->y - extent->y;
-  minimum.z = center->z - extent->z;
-  if ((i32)g_cam29f3fb8 == 1) {
-    NuCameraSet((i32)((NUCAMERA *)&g_cam29f3d90));
-  }
-  NuRndrBoundingBox(&minimum, &maximum, &numtx_identity, colour);
-  if ((i32)g_cam29f3fb8 == 1) {
-    NuCameraSet((i32)((NUCAMERA *)&g_cam29f2de0));
-  }
+    __declspec(align(16)) NUVEC maximum;
+    __declspec(align(16)) NUVEC minimum;
+    maximum.x = center->x + extent->x;
+    maximum.y = center->y + extent->y;
+    maximum.z = center->z + extent->z;
+    minimum.x = center->x - extent->x;
+    minimum.y = center->y - extent->y;
+    minimum.z = center->z - extent->z;
+    if ((i32)g_cam29f3fb8 == 1) {
+        NuCameraSet((i32)((NUCAMERA *)&g_cam29f3d90));
+    }
+    NuRndrBoundingBox(&minimum, &maximum, &numtx_identity, colour);
+    if ((i32)g_cam29f3fb8 == 1) {
+        NuCameraSet((i32)((NUCAMERA *)&g_cam29f2de0));
+    }
 }
+
 #include "nu3d/nurndr_dbg.h"
 f32 NuPlnLine3(NUPLANE *plane, NUVEC *pnt, NUVEC *v, NUVEC *out);
 
 extern i32 NuPortalDebugEnabled;
 
 static void drawFullPortal(NUPORTAL *portal, NuPortalVisRoom *room) {
-  i32 i;
-  NUVEC nearest;
-  NUVEC direction;
-  if (NuPortalDebugEnabled == 0) {
-    return;
-  }
-  if ((i32)g_cam29f3fb8 == 1) {
-    NuCameraSet((i32)((NUCAMERA *)&g_cam29f3d90));
-  }
-  for (i = 0; i < portal->vertex_count; ++i) {
-    NUVEC *a = &portal->vertices[i];
-    NUVEC *b = &portal->vertices[(i + 1) % portal->vertex_count];
-    NuVecSub(&direction, a, b);
-    NuRndrLine3dDbg(a->x, a->y, a->z, b->x, b->y, b->z, (i32)0xffff00ffU);
-  }
-  for (i = 0; i < portal->vertex_count; ++i) {
-    f32 nearest_distance;
-    i32 plane_index;
-    NuVecSub(&direction, &portal->vertices[i], &NuPortalWorldCamera);
-    NuVecNorm(&direction, &direction);
-    nearest_distance = 3.402823466e+38f;
-    nearest.x = 0.0f;
-    nearest.y = 0.0f;
-    nearest.z = 0.0f;
-    for (plane_index = 0; plane_index < room->plane_count; ++plane_index) {
-      NUVEC point;
-      f32 distance = NuPlnLine3(&room->planes[plane_index],
-                                &portal->vertices[i], &direction, &point);
-      if (distance > 0.0f && distance < nearest_distance) {
-        nearest = point;
-        nearest_distance = distance;
-      }
+    i32 i;
+    NUVEC nearest;
+    NUVEC direction;
+    if (NuPortalDebugEnabled == 0) {
+        return;
     }
-    NuRndrLine3dDbg(nearest.x, nearest.y, nearest.z, portal->vertices[i].x,
-                    portal->vertices[i].y, portal->vertices[i].z,
-                    (i32)0xffff00ffU);
-  }
-  if ((i32)g_cam29f3fb8 == 1) {
-    NuCameraSet((i32)((NUCAMERA *)&g_cam29f2de0));
-  }
+    if ((i32)g_cam29f3fb8 == 1) {
+        NuCameraSet((i32)((NUCAMERA *)&g_cam29f3d90));
+    }
+    for (i = 0; i < portal->vertex_count; ++i) {
+        NUVEC *a = &portal->vertices[i];
+        NUVEC *b = &portal->vertices[(i + 1) % portal->vertex_count];
+        NuVecSub(&direction, a, b);
+        NuRndrLine3dDbg(a->x, a->y, a->z, b->x, b->y, b->z, (i32)0xffff00ffU);
+    }
+    for (i = 0; i < portal->vertex_count; ++i) {
+        f32 nearest_distance;
+        i32 plane_index;
+        NuVecSub(&direction, &portal->vertices[i], &NuPortalWorldCamera);
+        NuVecNorm(&direction, &direction);
+        nearest_distance = 3.402823466e+38f;
+        nearest.x = 0.0f;
+        nearest.y = 0.0f;
+        nearest.z = 0.0f;
+        for (plane_index = 0; plane_index < room->plane_count; ++plane_index) {
+            NUVEC point;
+            f32 distance = NuPlnLine3(&room->planes[plane_index], &portal->vertices[i], &direction, &point);
+            if (distance > 0.0f && distance < nearest_distance) {
+                nearest = point;
+                nearest_distance = distance;
+            }
+        }
+        NuRndrLine3dDbg(nearest.x, nearest.y, nearest.z, portal->vertices[i].x, portal->vertices[i].y, portal->vertices[i].z,
+                        (i32)0xffff00ffU);
+    }
+    if ((i32)g_cam29f3fb8 == 1) {
+        NuCameraSet((i32)((NUCAMERA *)&g_cam29f2de0));
+    }
 }
+
 i32 FUN_0071b190(f32 *p, void *material, i32 count);
 
 struct Unk00730af0Vert {
-  f32 x, y, z, w;
-  u32 col;
-  f32 u, v;
+    f32 x, y, z, w;
+    u32 col;
+    f32 u, v;
 };
 
 static void drawPortalRectangle(NUVEC *minimum, NUVEC *maximum, i32 colour) {
-  Unk00730af0Vert vertices[8];
-  vertices[0].x = minimum->x * 0.5 + 0.5;
-  vertices[0].y = 0.5 - minimum->y * 0.5;
-  vertices[0].z = 1.0f;
-  vertices[0].col = (u32)colour;
-  vertices[1].x = minimum->x * 0.5 + 0.5;
-  vertices[1].y = 0.5 - maximum->y * 0.5;
-  vertices[1].z = 1.0f;
-  vertices[1].col = (u32)colour;
-  vertices[2].x = minimum->x * 0.5 + 0.5;
-  vertices[2].y = 0.5 - maximum->y * 0.5;
-  vertices[2].z = 1.0f;
-  vertices[2].col = (u32)colour;
-  vertices[3].x = maximum->x * 0.5 + 0.5;
-  vertices[3].y = 0.5 - maximum->y * 0.5;
-  vertices[3].z = 1.0f;
-  vertices[3].col = (u32)colour;
-  vertices[4].x = maximum->x * 0.5 + 0.5;
-  vertices[4].y = 0.5 - maximum->y * 0.5;
-  vertices[4].z = 1.0f;
-  vertices[4].col = (u32)colour;
-  vertices[5].x = maximum->x * 0.5 + 0.5;
-  vertices[5].y = 0.5 - minimum->y * 0.5;
-  vertices[5].z = 1.0f;
-  vertices[5].col = (u32)colour;
-  vertices[6].x = maximum->x * 0.5 + 0.5;
-  vertices[6].y = 0.5 - minimum->y * 0.5;
-  vertices[6].z = 1.0f;
-  vertices[6].col = (u32)colour;
-  vertices[7].x = minimum->x * 0.5 + 0.5;
-  vertices[7].y = 0.5 - minimum->y * 0.5;
-  vertices[7].z = 1.0f;
-  vertices[7].col = (u32)colour;
-  FUN_0071b190((f32 *)vertices, 0, 8);
+    Unk00730af0Vert vertices[8];
+    vertices[0].x = minimum->x * 0.5 + 0.5;
+    vertices[0].y = 0.5 - minimum->y * 0.5;
+    vertices[0].z = 1.0f;
+    vertices[0].col = (u32)colour;
+    vertices[1].x = minimum->x * 0.5 + 0.5;
+    vertices[1].y = 0.5 - maximum->y * 0.5;
+    vertices[1].z = 1.0f;
+    vertices[1].col = (u32)colour;
+    vertices[2].x = minimum->x * 0.5 + 0.5;
+    vertices[2].y = 0.5 - maximum->y * 0.5;
+    vertices[2].z = 1.0f;
+    vertices[2].col = (u32)colour;
+    vertices[3].x = maximum->x * 0.5 + 0.5;
+    vertices[3].y = 0.5 - maximum->y * 0.5;
+    vertices[3].z = 1.0f;
+    vertices[3].col = (u32)colour;
+    vertices[4].x = maximum->x * 0.5 + 0.5;
+    vertices[4].y = 0.5 - maximum->y * 0.5;
+    vertices[4].z = 1.0f;
+    vertices[4].col = (u32)colour;
+    vertices[5].x = maximum->x * 0.5 + 0.5;
+    vertices[5].y = 0.5 - minimum->y * 0.5;
+    vertices[5].z = 1.0f;
+    vertices[5].col = (u32)colour;
+    vertices[6].x = maximum->x * 0.5 + 0.5;
+    vertices[6].y = 0.5 - minimum->y * 0.5;
+    vertices[6].z = 1.0f;
+    vertices[6].col = (u32)colour;
+    vertices[7].x = minimum->x * 0.5 + 0.5;
+    vertices[7].y = 0.5 - minimum->y * 0.5;
+    vertices[7].z = 1.0f;
+    vertices[7].col = (u32)colour;
+    FUN_0071b190((f32 *)vertices, 0, 8);
 }
 
 void drawInitialFrustum(void) {
-  NUVEC rays[4];
-  NUVEC corners[4];
-  i32 i;
-  if (NuPortalDebugEnabled == 0) {
-    return;
-  }
-  rays[0].x = zx * -1.0;
-  rays[0].y = zy * -1.0;
-  rays[0].z = 1.0f;
-  NuVecMtxRotate(&rays[0], &rays[0], &global_camera.mtx);
-  rays[1].x = zx * -1.0;
-  rays[1].y = zy;
-  rays[1].z = 1.0f;
-  NuVecMtxRotate(&rays[1], &rays[1], &global_camera.mtx);
-  rays[2].x = zx;
-  rays[2].y = zy;
-  rays[2].z = 1.0f;
-  NuVecMtxRotate(&rays[2], &rays[2], &global_camera.mtx);
-  rays[3].x = zx;
-  rays[3].y = zy * -1.0;
-  rays[3].z = 1.0f;
-  NuVecMtxRotate(&rays[3], &rays[3], &global_camera.mtx);
-  for (i = 0; i < 4; ++i) {
-    NuVecScale(&corners[i], &rays[i], 0.2f);
-    NuVecAdd(&corners[i], &corners[i], &NuPortalWorldCamera);
-  }
-  if ((i32)g_cam29f3fb8 == 1) {
-    NuCameraSet((i32)((NUCAMERA *)&g_cam29f3d90));
-  }
-  for (i = 0; i < 4; ++i) {
-    NUVEC *a = &corners[i];
-    NUVEC *b = &corners[(i + 1) % 4];
-    NuRndrLine3dDbg(NuPortalWorldCamera.x, NuPortalWorldCamera.y,
-                    NuPortalWorldCamera.z, a->x, a->y, a->z, -1);
-    NuRndrLine3dDbg(a->x, a->y, a->z, b->x, b->y, b->z, (i32)0xffff0000U);
-  }
-  if ((i32)g_cam29f3fb8 == 1) {
-    NuCameraSet((i32)((NUCAMERA *)&g_cam29f2de0));
-  }
+    NUVEC rays[4];
+    NUVEC corners[4];
+    i32 i;
+    if (NuPortalDebugEnabled == 0) {
+        return;
+    }
+    rays[0].x = zx * -1.0;
+    rays[0].y = zy * -1.0;
+    rays[0].z = 1.0f;
+    NuVecMtxRotate(&rays[0], &rays[0], &global_camera.mtx);
+    rays[1].x = zx * -1.0;
+    rays[1].y = zy;
+    rays[1].z = 1.0f;
+    NuVecMtxRotate(&rays[1], &rays[1], &global_camera.mtx);
+    rays[2].x = zx;
+    rays[2].y = zy;
+    rays[2].z = 1.0f;
+    NuVecMtxRotate(&rays[2], &rays[2], &global_camera.mtx);
+    rays[3].x = zx;
+    rays[3].y = zy * -1.0;
+    rays[3].z = 1.0f;
+    NuVecMtxRotate(&rays[3], &rays[3], &global_camera.mtx);
+    for (i = 0; i < 4; ++i) {
+        NuVecScale(&corners[i], &rays[i], 0.2f);
+        NuVecAdd(&corners[i], &corners[i], &NuPortalWorldCamera);
+    }
+    if ((i32)g_cam29f3fb8 == 1) {
+        NuCameraSet((i32)((NUCAMERA *)&g_cam29f3d90));
+    }
+    for (i = 0; i < 4; ++i) {
+        NUVEC *a = &corners[i];
+        NUVEC *b = &corners[(i + 1) % 4];
+        NuRndrLine3dDbg(NuPortalWorldCamera.x, NuPortalWorldCamera.y, NuPortalWorldCamera.z, a->x, a->y, a->z, -1);
+        NuRndrLine3dDbg(a->x, a->y, a->z, b->x, b->y, b->z, (i32)0xffff0000U);
+    }
+    if ((i32)g_cam29f3fb8 == 1) {
+        NuCameraSet((i32)((NUCAMERA *)&g_cam29f2de0));
+    }
 }
 
-static void drawPartialPortal(NUPORTAL *portal, NuPortalVisRoom *room,
-                              NUVEC *minimum, NUVEC *maximum) {
-  NUVEC rays[4];
-  NUVEC corners[4];
-  NUVEC nearest;
-  i32 i;
-  f32 temp3;
-  if (NuPortalDebugEnabled == 0) {
-    return;
-  }
-  temp3 = minimum->x;
-  rays[0].x = temp3 * zx;
-  rays[0].y = zy * minimum->y;
-  rays[0].z = 1.0f;
-  NuVecMtxRotate(&rays[0], &rays[0], &global_camera.mtx);
-  rays[1].x = minimum->x * zx;
-  rays[1].y = maximum->y * zy;
-  rays[1].z = 1.0f;
-  NuVecMtxRotate(&rays[1], &rays[1], &global_camera.mtx);
-  rays[2].x = maximum->x * zx;
-  rays[2].y = maximum->y * zy;
-  rays[2].z = 1.0f;
-  NuVecMtxRotate(&rays[2], &rays[2], &global_camera.mtx);
-  rays[3].x = maximum->x * zx;
-  rays[3].y = zy * minimum->y;
-  rays[3].z = 1.0f;
-  NuVecMtxRotate(&rays[3], &rays[3], &global_camera.mtx);
-  for (i = 0; i < 4; ++i) {
-    NuPlnLine3(&portal->plane, &NuPortalWorldCamera, &rays[i], &corners[i]);
-  }
-  if ((i32)g_cam29f3fb8 == 1) {
-    NuCameraSet((i32)((NUCAMERA *)&g_cam29f3d90));
-  }
-  drawPortalRectangle(minimum, maximum, 0xff00);
-  for (i = 0; i < 4; ++i) {
-    NUVEC *a = &corners[i];
-    NUVEC *b = &corners[(i + 1) % 4];
-    NuRndrLine3dDbg(a->x, a->y, a->z, b->x, b->y, b->z, (i32)0xff0000ffU);
-  }
-  for (i = 0; i < 4; ++i) {
-    f32 nearest_distance;
-    i32 plane_index;
-    NuVecNorm(&rays[i], &rays[i]);
-    nearest_distance = 3.402823466e+38f;
-    nearest.x = 0.0f;
-    nearest.y = 0.0f;
-    nearest.z = 0.0f;
-    for (plane_index = 0; plane_index < room->plane_count; ++plane_index) {
-      NUVEC point;
-      f32 distance =
-          NuPlnLine3(&room->planes[plane_index], &corners[i], &rays[i], &point);
-      if (distance > 0.0f && nearest_distance > distance) {
-        nearest = point;
-        nearest_distance = distance;
-      }
+static void drawPartialPortal(NUPORTAL *portal, NuPortalVisRoom *room, NUVEC *minimum, NUVEC *maximum) {
+    NUVEC rays[4];
+    NUVEC corners[4];
+    NUVEC nearest;
+    i32 i;
+    f32 temp3;
+    if (NuPortalDebugEnabled == 0) {
+        return;
     }
-    NuRndrLine3dDbg(nearest.x, nearest.y, nearest.z, corners[i].x, corners[i].y,
-                    corners[i].z, (i32)0xff0000ffU);
-  }
-  if ((i32)g_cam29f3fb8 == 1) {
-    NuCameraSet((i32)((NUCAMERA *)&g_cam29f2de0));
-  }
+    temp3 = minimum->x;
+    rays[0].x = temp3 * zx;
+    rays[0].y = zy * minimum->y;
+    rays[0].z = 1.0f;
+    NuVecMtxRotate(&rays[0], &rays[0], &global_camera.mtx);
+    rays[1].x = minimum->x * zx;
+    rays[1].y = maximum->y * zy;
+    rays[1].z = 1.0f;
+    NuVecMtxRotate(&rays[1], &rays[1], &global_camera.mtx);
+    rays[2].x = maximum->x * zx;
+    rays[2].y = maximum->y * zy;
+    rays[2].z = 1.0f;
+    NuVecMtxRotate(&rays[2], &rays[2], &global_camera.mtx);
+    rays[3].x = maximum->x * zx;
+    rays[3].y = zy * minimum->y;
+    rays[3].z = 1.0f;
+    NuVecMtxRotate(&rays[3], &rays[3], &global_camera.mtx);
+    for (i = 0; i < 4; ++i) {
+        NuPlnLine3(&portal->plane, &NuPortalWorldCamera, &rays[i], &corners[i]);
+    }
+    if ((i32)g_cam29f3fb8 == 1) {
+        NuCameraSet((i32)((NUCAMERA *)&g_cam29f3d90));
+    }
+    drawPortalRectangle(minimum, maximum, 0xff00);
+    for (i = 0; i < 4; ++i) {
+        NUVEC *a = &corners[i];
+        NUVEC *b = &corners[(i + 1) % 4];
+        NuRndrLine3dDbg(a->x, a->y, a->z, b->x, b->y, b->z, (i32)0xff0000ffU);
+    }
+    for (i = 0; i < 4; ++i) {
+        f32 nearest_distance;
+        i32 plane_index;
+        NuVecNorm(&rays[i], &rays[i]);
+        nearest_distance = 3.402823466e+38f;
+        nearest.x = 0.0f;
+        nearest.y = 0.0f;
+        nearest.z = 0.0f;
+        for (plane_index = 0; plane_index < room->plane_count; ++plane_index) {
+            NUVEC point;
+            f32 distance = NuPlnLine3(&room->planes[plane_index], &corners[i], &rays[i], &point);
+            if (distance > 0.0f && nearest_distance > distance) {
+                nearest = point;
+                nearest_distance = distance;
+            }
+        }
+        NuRndrLine3dDbg(nearest.x, nearest.y, nearest.z, corners[i].x, corners[i].y, corners[i].z, (i32)0xff0000ffU);
+    }
+    if ((i32)g_cam29f3fb8 == 1) {
+        NuCameraSet((i32)((NUCAMERA *)&g_cam29f2de0));
+    }
 }
+
 void NuRndrSphere(nuvec_s *center, f32 radius, i32 colour, f32 a);
 
 static void drawSceneSphere(PortalScene *scene, i32 sphere_index) {
-  if (sphere_index != -1 && sphere_index < scene->sphere_count) {
-    char *sphere = scene->spheres + sphere_index * 16;
-    NuRndrSphere((nuvec_s *)sphere, *(f32 *)(sphere + 0xc), 0x400000, 1.0f);
-  }
+    if (sphere_index != -1 && sphere_index < scene->sphere_count) {
+        char *sphere = scene->spheres + sphere_index * 16;
+        NuRndrSphere((nuvec_s *)sphere, *(f32 *)(sphere + 0xc), 0x400000, 1.0f);
+    }
 }
 
-static NUPORTAL_FRUSTUM *buildFrustrum(NUVEC *minimum, NUVEC *maximum,
-                                       i16 room_id);
+static NUPORTAL_FRUSTUM *buildFrustrum(NUVEC *minimum, NUVEC *maximum, i16 room_id);
 
-static void computePortalExtents(NUPORTAL *portal, NUVEC *maximum,
-                                 NUVEC *minimum);
+static void computePortalExtents(NUPORTAL *portal, NUVEC *maximum, NUVEC *minimum);
 
-static i32 intersectPortalExtents(NUVEC *minimum, NUVEC *maximum,
-                                  NUVEC *first_minimum, NUVEC *first_maximum,
-                                  NUVEC *second_minimum, NUVEC *second_maximum);
+static i32 intersectPortalExtents(NUVEC *minimum, NUVEC *maximum, NUVEC *first_minimum, NUVEC *first_maximum, NUVEC *second_minimum,
+                                  NUVEC *second_maximum);
 
 // drawPartialPortal's caller.
-static i32 clipPartialPortal(NUPORTAL *portal, NuPortalVisRoom *room,
-                             i32 room_id, NUPORTAL_FRUSTUM *frustum,
-                             NUPORTAL_FRUSTUM **result) {
-  i32 i;
-  i32 in_front = 0;
-  NUVEC portal_minimum;
-  NUVEC portal_maximum;
-  for (i = 0; i < portal->vertex_count; ++i) {
-    NUVEC *vertex = &portal->vertices[i];
-    f32 distance = NuPortalCameraPlane.a * vertex->x +
-                   NuPortalCameraPlane.b * vertex->y +
-                   NuPortalCameraPlane.c * vertex->z + NuPortalCameraPlane.d;
-    if (distance > 0.0f) {
-      ++in_front;
+static i32 clipPartialPortal(NUPORTAL *portal, NuPortalVisRoom *room, i32 room_id, NUPORTAL_FRUSTUM *frustum, NUPORTAL_FRUSTUM **result) {
+    i32 i;
+    i32 in_front = 0;
+    NUVEC portal_minimum;
+    NUVEC portal_maximum;
+    for (i = 0; i < portal->vertex_count; ++i) {
+        NUVEC *vertex = &portal->vertices[i];
+        f32 distance = NuPortalCameraPlane.a * vertex->x + NuPortalCameraPlane.b * vertex->y + NuPortalCameraPlane.c * vertex->z +
+                       NuPortalCameraPlane.d;
+        if (distance > 0.0f) {
+            ++in_front;
+        }
     }
-  }
-  if (in_front == 0) {
-    return 0;
-  }
-  if (in_front != portal->vertex_count) {
-    return 4;
-  }
-  computePortalExtents(portal, &portal_maximum, &portal_minimum);
-  if (!intersectPortalExtents(&portal_minimum, &portal_maximum,
-                              &frustum->minimum, &frustum->maximum,
-                              &portal_minimum, &portal_maximum)) {
-    return 0;
-  }
-  drawPartialPortal(portal, room, &portal_minimum, &portal_maximum);
-  *result = buildFrustrum(&portal_minimum, &portal_maximum, room_id);
-  return 1;
+    if (in_front == 0) {
+        return 0;
+    }
+    if (in_front != portal->vertex_count) {
+        return 4;
+    }
+    computePortalExtents(portal, &portal_maximum, &portal_minimum);
+    if (!intersectPortalExtents(&portal_minimum, &portal_maximum, &frustum->minimum, &frustum->maximum, &portal_minimum, &portal_maximum)) {
+        return 0;
+    }
+    drawPartialPortal(portal, room, &portal_minimum, &portal_maximum);
+    *result = buildFrustrum(&portal_minimum, &portal_maximum, room_id);
+    return 1;
 }
-void FUN_006ef5b0(PortalScene *scene, NUGSCNROOM *room,
-                  NUPORTAL_FRUSTUM *frustum);
+
+void FUN_006ef5b0(PortalScene *scene, NUGSCNROOM *room, NUPORTAL_FRUSTUM *frustum);
 
 extern i16 NuPortalRoomsVisited[16];
 
@@ -1319,77 +1272,71 @@ void PortalFlagRoomVisible(PFR_ROOM *room, PFR_SCN *scene);
 
 static NUPORTAL_FRUSTUM *buildPortalFrustrum(NUPORTAL *portal, i32 room_id);
 
-static i32 clipPortalAgainstFrustrum(NUGSCN *scene, i16 room_id,
-                                     NUPORTAL *portal,
-                                     NUPORTAL_FRUSTUM *frustum, i16 next_room);
+static i32 clipPortalAgainstFrustrum(NUGSCN *scene, i16 room_id, NUPORTAL *portal, NUPORTAL_FRUSTUM *frustum, i16 next_room);
 
-static void roomRecursive(PortalScene *scene, NUPORTAL_FRUSTUM *frustum,
-                          i16 room_id, i16 previous_room, i32 depth) {
-  NuPortalVisRoom *room = &scene->rooms[room_id];
-  NUPORTAL_FRUSTUM *next;
-  i32 i;
-  for (i = 0; i < depth - 1; ++i) {
-    if (NuPortalRoomsVisited[i] == room_id) {
-      return;
-    }
-  }
-  if (depth < 16) {
-    NuPortalRoomsVisited[depth] = room_id;
-    if (room_id == NuPortalCameraRoom) {
-      PortalFlagRoomVisible((PFR_ROOM *)room, (PFR_SCN *)scene);
-    } else {
-      FUN_006ef5b0(scene, (NUGSCNROOM *)room, frustum);
-    }
-    room->flags |= 4;
-    if (depth >= scene->portal_depth) {
-      return;
-    }
-    for (i = 0; (u32)i < room->portal_count; ++i) {
-      NUPORTAL *portal = &scene->portals[room->portal_indices[i]];
-      i16 next_room = portal->front_room;
-      i32 clip;
-      if (portal->front_room == (u16)room_id) {
-        next_room = portal->back_room;
-      }
-      if (next_room == previous_room) {
-        continue;
-      }
-      clip = (portal->flags & 1) != 0
-                 ? clipPortalAgainstFrustrum((NUGSCN *)scene, room_id, portal,
-                                             frustum, next_room)
-                 : 0;
-      switch (clip) {
-      case 0:
-        break;
-      case 1: {
-        drawFullPortal(portal, &scene->rooms[next_room]);
-        next = buildPortalFrustrum(portal, next_room);
-        roomRecursive(scene, next, next_room, room_id, depth + 1);
-        break;
-      }
-      case 2: {
-        switch (clipPartialPortal(portal, &scene->rooms[next_room], next_room,
-                                  frustum, &next)) {
-        case 1:
-          roomRecursive(scene, next, next_room, room_id, depth + 1);
-          break;
-        case 4:
-          next = copyFrustrum(frustum);
-          next->room_id = next_room;
-          roomRecursive(scene, next, next_room, room_id, depth + 1);
-          break;
+static void roomRecursive(PortalScene *scene, NUPORTAL_FRUSTUM *frustum, i16 room_id, i16 previous_room, i32 depth) {
+    NuPortalVisRoom *room = &scene->rooms[room_id];
+    NUPORTAL_FRUSTUM *next;
+    i32 i;
+    for (i = 0; i < depth - 1; ++i) {
+        if (NuPortalRoomsVisited[i] == room_id) {
+            return;
         }
-        break;
-      }
-      default:
-        roomRecursive(scene, frustum, next_room, room_id, depth + 1);
-        break;
-      }
     }
-  } else {
-    Unk_006fce90();
-  }
+    if (depth < 16) {
+        NuPortalRoomsVisited[depth] = room_id;
+        if (room_id == NuPortalCameraRoom) {
+            PortalFlagRoomVisible((PFR_ROOM *)room, (PFR_SCN *)scene);
+        } else {
+            FUN_006ef5b0(scene, (NUGSCNROOM *)room, frustum);
+        }
+        room->flags |= 4;
+        if (depth >= scene->portal_depth) {
+            return;
+        }
+        for (i = 0; (u32)i < room->portal_count; ++i) {
+            NUPORTAL *portal = &scene->portals[room->portal_indices[i]];
+            i16 next_room = portal->front_room;
+            i32 clip;
+            if (portal->front_room == (u16)room_id) {
+                next_room = portal->back_room;
+            }
+            if (next_room == previous_room) {
+                continue;
+            }
+            clip = (portal->flags & 1) != 0 ? clipPortalAgainstFrustrum((NUGSCN *)scene, room_id, portal, frustum, next_room) : 0;
+            switch (clip) {
+                case 0:
+                    break;
+                case 1: {
+                    drawFullPortal(portal, &scene->rooms[next_room]);
+                    next = buildPortalFrustrum(portal, next_room);
+                    roomRecursive(scene, next, next_room, room_id, depth + 1);
+                    break;
+                }
+                case 2: {
+                    switch (clipPartialPortal(portal, &scene->rooms[next_room], next_room, frustum, &next)) {
+                        case 1:
+                            roomRecursive(scene, next, next_room, room_id, depth + 1);
+                            break;
+                        case 4:
+                            next = copyFrustrum(frustum);
+                            next->room_id = next_room;
+                            roomRecursive(scene, next, next_room, room_id, depth + 1);
+                            break;
+                    }
+                    break;
+                }
+                default:
+                    roomRecursive(scene, frustum, next_room, room_id, depth + 1);
+                    break;
+            }
+        }
+    } else {
+        Unk_006fce90();
+    }
 }
+
 extern "C" void Initialise_PS(void *state);
 extern i32 NuPortalDebugDraw;
 NUPLANE NuPortalNearPlane = {0};
@@ -1400,483 +1347,455 @@ void SetAllInstancesHidden(SAIV_SCN *scene);
 void SetAllInstancesVisible(SAIV_SCN *scene);
 
 struct Unk738050SourceScene {
-  char pad0[0x1c];
-  i32 num_instances;
+    char pad0[0x1c];
+    i32 num_instances;
 };
+
 struct Unk738050Result {
-  i32 instance_count;
-  char pad4[4];
-  Unk738050SourceScene *source_scene;
-  char padc[0x14 - 0xc];
-  void *instance_tree;
-  void *portal_marker;
-  char pad1c[0x20 - 0x1c];
-  u8 *clip_results;
-  u8 *instance_tree_bits;
-  u32 flags;
+    i32 instance_count;
+    char pad4[4];
+    Unk738050SourceScene *source_scene;
+    char padc[0x14 - 0xc];
+    void *instance_tree;
+    void *portal_marker;
+    char pad1c[0x20 - 0x1c];
+    u8 *clip_results;
+    u8 *instance_tree_bits;
+    u32 flags;
 };
+
 struct Unk738050Scene {
-  char pad0[0x1c];
-  i32 num_instances;
-  char pad20[0x120 - 0x20];
-  Unk738050Result visibility;
+    char pad0[0x1c];
+    i32 num_instances;
+    char pad20[0x120 - 0x20];
+    Unk738050Result visibility;
 };
 
 // from saga-pc nu2api/nu3d_includes.cpp
 void *FUN_00738050(void *scene_in, void *context) {
-  Unk738050Scene *scene = (Unk738050Scene *)scene_in;
-  Unk738050Result *result;
-  if (context == 0 || g_unk009a5eb8 == 0) {
-    return 0;
-  }
-  SetCameraUnk716af0((Cam716af0 *)g_unk029f2fac);
-  result = &scene->visibility;
-  result->clip_results = 0;
-  result->instance_tree_bits = 0;
-  if (result->source_scene != 0) {
-    result->instance_count = result->source_scene->num_instances;
-  } else {
-    result->instance_count = scene->num_instances;
-  }
-  result->flags &= ~0x15u;
-  if (result->portal_marker != 0 && g_unk009a6214 != 0) {
-    NuPortalVisibility((PortalScene *)scene);
-  } else if (result->instance_tree != 0 && do_InstTree != 0) {
-    result->clip_results = (u8 *)context;
-    NuVisiInstTree((struct Unk718390Result *)result, scene);
-    result->flags |= 1;
-  }
-  if ((i32)g_cam29f3fb8 == 1) {
-    NuCameraSet((i32)((i32)(i32 *)&g_cam29f3d90));
-  }
-  return result;
+    Unk738050Scene *scene = (Unk738050Scene *)scene_in;
+    Unk738050Result *result;
+    if (context == 0 || g_unk009a5eb8 == 0) {
+        return 0;
+    }
+    SetCameraUnk716af0((Cam716af0 *)g_unk029f2fac);
+    result = &scene->visibility;
+    result->clip_results = 0;
+    result->instance_tree_bits = 0;
+    if (result->source_scene != 0) {
+        result->instance_count = result->source_scene->num_instances;
+    } else {
+        result->instance_count = scene->num_instances;
+    }
+    result->flags &= ~0x15u;
+    if (result->portal_marker != 0 && g_unk009a6214 != 0) {
+        NuPortalVisibility((PortalScene *)scene);
+    } else if (result->instance_tree != 0 && do_InstTree != 0) {
+        result->clip_results = (u8 *)context;
+        NuVisiInstTree((struct Unk718390Result *)result, scene);
+        result->flags |= 1;
+    }
+    if ((i32)g_cam29f3fb8 == 1) {
+        NuCameraSet((i32)((i32)(i32 *)&g_cam29f3d90));
+    }
+    return result;
 }
 
 i32 NuPortalVisibility(PortalScene *scene) {
-  NUVEC *camera_position;
-  f32 near_clip;
-  NUVEC near_position;
-  NUPORTAL_FRUSTUM *frustum;
-  i16 camera_room;
-  u32 i;
-  Initialise_PS(scene);
-  camera_position = NuPortalOverrideCamera != NULL ? NuPortalOverrideCamera
-                                                   : &NuPortalWorldCamera;
-  if (g_unk009a6214 == 0) {
-    SetAllInstancesVisible((SAIV_SCN *)scene);
-    return 0;
-  }
-  if (scene->max_portals == 0 || scene->num_rooms == 0 ||
-      scene->portal_instance_count == 0) {
-    return 0;
-  }
-  NuPortalFrustumCount = &scene->num_portal_frusta;
-  scene->num_portal_frusta = 0;
-  NuPortalFrusta = scene->portal_frusta;
-  SetAllInstancesHidden((SAIV_SCN *)scene);
-  NuPortalCamera = &global_camera;
-  NuPortalLocalView = global_camera.mtx;
-  NuPortalWorldCamera = *(NUVEC *)&global_camera.mtx.m30;
-  near_clip = global_camera.near_clip;
-  camera_room = NuPortalCameraRoom =
-      NuPortalWhichRoom((nugscn_s *)scene, camera_position);
-  scene->camera_room = camera_room;
-  if (camera_room == -1) {
-    return 0;
-  }
-  NuPortalCameraPlane.a = NuPortalNearPlane.a = NuPortalLocalView.m20;
-  NuPortalCameraPlane.b = NuPortalNearPlane.b = NuPortalLocalView.m21;
-  NuPortalCameraPlane.c = NuPortalNearPlane.c = NuPortalLocalView.m22;
-  near_position.x = near_clip * NuPortalLocalView.m20 + NuPortalWorldCamera.x;
-  near_position.y = near_clip * NuPortalLocalView.m21 + NuPortalWorldCamera.y;
-  near_position.z = near_clip * NuPortalLocalView.m22 + NuPortalWorldCamera.z;
-  NuPortalNearPlane.d = -(NuPortalNearPlane.a * near_position.x +
-                          NuPortalNearPlane.b * near_position.y +
-                          NuPortalNearPlane.c * near_position.z);
-  NuPortalCameraPlane.d = -(NuPortalCameraPlane.a * NuPortalWorldCamera.x +
-                            NuPortalCameraPlane.b * NuPortalWorldCamera.y +
-                            NuPortalCameraPlane.c * NuPortalWorldCamera.z);
-  frustum = buildFrustrum(&NuPortalBoundsMinusOne, &NuPortalBoundsOne, -2);
-  drawInitialFrustum();
-  for (i = 0; i < (u32)scene->num_rooms; ++i) {
-    u32 *flags = &scene->rooms[i].flags;
-    *flags &= ~4U;
-  }
-  roomRecursive(scene, frustum, (u16)NuPortalCameraRoom, -1, 0);
-  drawSceneSphere(scene, NuPortalDebugDraw);
-  return 1;
+    NUVEC *camera_position;
+    f32 near_clip;
+    NUVEC near_position;
+    NUPORTAL_FRUSTUM *frustum;
+    i16 camera_room;
+    u32 i;
+    Initialise_PS(scene);
+    camera_position = NuPortalOverrideCamera != NULL ? NuPortalOverrideCamera : &NuPortalWorldCamera;
+    if (g_unk009a6214 == 0) {
+        SetAllInstancesVisible((SAIV_SCN *)scene);
+        return 0;
+    }
+    if (scene->max_portals == 0 || scene->num_rooms == 0 || scene->portal_instance_count == 0) {
+        return 0;
+    }
+    NuPortalFrustumCount = &scene->num_portal_frusta;
+    scene->num_portal_frusta = 0;
+    NuPortalFrusta = scene->portal_frusta;
+    SetAllInstancesHidden((SAIV_SCN *)scene);
+    NuPortalCamera = &global_camera;
+    NuPortalLocalView = global_camera.mtx;
+    NuPortalWorldCamera = *(NUVEC *)&global_camera.mtx.m30;
+    near_clip = global_camera.near_clip;
+    camera_room = NuPortalCameraRoom = NuPortalWhichRoom((nugscn_s *)scene, camera_position);
+    scene->camera_room = camera_room;
+    if (camera_room == -1) {
+        return 0;
+    }
+    NuPortalCameraPlane.a = NuPortalNearPlane.a = NuPortalLocalView.m20;
+    NuPortalCameraPlane.b = NuPortalNearPlane.b = NuPortalLocalView.m21;
+    NuPortalCameraPlane.c = NuPortalNearPlane.c = NuPortalLocalView.m22;
+    near_position.x = near_clip * NuPortalLocalView.m20 + NuPortalWorldCamera.x;
+    near_position.y = near_clip * NuPortalLocalView.m21 + NuPortalWorldCamera.y;
+    near_position.z = near_clip * NuPortalLocalView.m22 + NuPortalWorldCamera.z;
+    NuPortalNearPlane.d =
+        -(NuPortalNearPlane.a * near_position.x + NuPortalNearPlane.b * near_position.y + NuPortalNearPlane.c * near_position.z);
+    NuPortalCameraPlane.d = -(NuPortalCameraPlane.a * NuPortalWorldCamera.x + NuPortalCameraPlane.b * NuPortalWorldCamera.y +
+                              NuPortalCameraPlane.c * NuPortalWorldCamera.z);
+    frustum = buildFrustrum(&NuPortalBoundsMinusOne, &NuPortalBoundsOne, -2);
+    drawInitialFrustum();
+    for (i = 0; i < (u32)scene->num_rooms; ++i) {
+        u32 *flags = &scene->rooms[i].flags;
+        *flags &= ~4U;
+    }
+    roomRecursive(scene, frustum, (u16)NuPortalCameraRoom, -1, 0);
+    drawSceneSphere(scene, NuPortalDebugDraw);
+    return 1;
 }
 
 // from saga-pc nu2api/nu3d_includes.cpp
-static NUPORTAL_FRUSTUM *buildFrustrum(NUVEC *minimum, NUVEC *maximum,
-                                       i16 room_id) {
-  NUPORTAL_FRUSTUM *frustum = allocateFrustrum(4);
-  f32 half_angle;
-  f32 tangent;
-  f32 horizontal_tangent;
-  f32 edge;
-  f32 squared;
-  f32 inverse_length;
-  NUVEC4 camera_position;
-  NUPLANE *planes;
-  u32 phase;
+static NUPORTAL_FRUSTUM *buildFrustrum(NUVEC *minimum, NUVEC *maximum, i16 room_id) {
+    NUPORTAL_FRUSTUM *frustum = allocateFrustrum(4);
+    f32 half_angle;
+    f32 tangent;
+    f32 horizontal_tangent;
+    f32 edge;
+    f32 squared;
+    f32 inverse_length;
+    NUVEC4 camera_position;
+    NUPLANE *planes;
+    u32 phase;
 
-  frustum->minimum = *minimum;
-  frustum->maximum = *maximum;
-  frustum->room_id = room_id;
-  planes = frustum->planes;
-  half_angle = NuPortalCamera->fov * 0.5f;
-  phase = (u32)(half_angle * 10430.3779296875);
-  tangent = NuSinApprox(phase) / NuCosApprox(phase);
-  horizontal_tangent = tangent / NuPortalCamera->aspect;
-  edge = minimum->y * tangent;
-  squared = edge * edge + 1.0f;
-  inverse_length = 1.0f / NuFsqrt(squared);
-  planes[2].a = 0.0f;
-  planes[2].b = inverse_length;
-  planes[2].c = -edge * inverse_length;
-  planes[2].d = 0.0f;
-  edge = maximum->y * tangent;
-  squared = edge * edge + 1.0f;
-  inverse_length = 1.0f / NuFsqrt(squared);
-  planes[3].a = 0.0f;
-  planes[3].b = -inverse_length;
-  planes[3].c = edge * inverse_length;
-  planes[3].d = 0.0f;
-  edge = maximum->x * horizontal_tangent;
-  squared = edge * edge + 1.0f;
-  inverse_length = 1.0f / NuFsqrt(squared);
-  planes[0].a = -inverse_length;
-  planes[0].b = 0.0f;
-  planes[0].c = edge * inverse_length;
-  planes[0].d = 0.0f;
-  edge = minimum->x * horizontal_tangent;
-  squared = edge * edge + 1.0f;
-  inverse_length = 1.0f / NuFsqrt(squared);
-  planes[1].a = inverse_length;
-  planes[1].b = 0.0f;
-  planes[1].c = -edge * inverse_length;
-  planes[1].d = 0.0f;
-  camera_position.x = NuPortalLocalView.m30;
-  camera_position.y = NuPortalLocalView.m31;
-  camera_position.z = NuPortalLocalView.m32;
-  NuVec4MtxTransformH((NUVEC4 *)&planes[0], (NUVEC4 *)&planes[0],
-                      (NUMTX *)&NuPortalLocalView);
-  planes[0].d =
-      -(planes[0].a * camera_position.x + planes[0].b * camera_position.y +
-        planes[0].c * camera_position.z);
-  NuVec4MtxTransformH((NUVEC4 *)&planes[1], (NUVEC4 *)&planes[1],
-                      (NUMTX *)&NuPortalLocalView);
-  planes[1].d =
-      -(planes[1].a * camera_position.x + planes[1].b * camera_position.y +
-        planes[1].c * camera_position.z);
-  NuVec4MtxTransformH((NUVEC4 *)&planes[2], (NUVEC4 *)&planes[2],
-                      (NUMTX *)&NuPortalLocalView);
-  planes[2].d =
-      -(planes[2].a * camera_position.x + planes[2].b * camera_position.y +
-        planes[2].c * camera_position.z);
-  NuVec4MtxTransformH((NUVEC4 *)&planes[3], (NUVEC4 *)&planes[3],
-                      (NUMTX *)&NuPortalLocalView);
-  planes[3].d =
-      -(planes[3].a * camera_position.x + planes[3].b * camera_position.y +
-        planes[3].c * camera_position.z);
-  transposeClipPlanes(frustum);
-  return frustum;
+    frustum->minimum = *minimum;
+    frustum->maximum = *maximum;
+    frustum->room_id = room_id;
+    planes = frustum->planes;
+    half_angle = NuPortalCamera->fov * 0.5f;
+    phase = (u32)(half_angle * 10430.3779296875);
+    tangent = NuSinApprox(phase) / NuCosApprox(phase);
+    horizontal_tangent = tangent / NuPortalCamera->aspect;
+    edge = minimum->y * tangent;
+    squared = edge * edge + 1.0f;
+    inverse_length = 1.0f / NuFsqrt(squared);
+    planes[2].a = 0.0f;
+    planes[2].b = inverse_length;
+    planes[2].c = -edge * inverse_length;
+    planes[2].d = 0.0f;
+    edge = maximum->y * tangent;
+    squared = edge * edge + 1.0f;
+    inverse_length = 1.0f / NuFsqrt(squared);
+    planes[3].a = 0.0f;
+    planes[3].b = -inverse_length;
+    planes[3].c = edge * inverse_length;
+    planes[3].d = 0.0f;
+    edge = maximum->x * horizontal_tangent;
+    squared = edge * edge + 1.0f;
+    inverse_length = 1.0f / NuFsqrt(squared);
+    planes[0].a = -inverse_length;
+    planes[0].b = 0.0f;
+    planes[0].c = edge * inverse_length;
+    planes[0].d = 0.0f;
+    edge = minimum->x * horizontal_tangent;
+    squared = edge * edge + 1.0f;
+    inverse_length = 1.0f / NuFsqrt(squared);
+    planes[1].a = inverse_length;
+    planes[1].b = 0.0f;
+    planes[1].c = -edge * inverse_length;
+    planes[1].d = 0.0f;
+    camera_position.x = NuPortalLocalView.m30;
+    camera_position.y = NuPortalLocalView.m31;
+    camera_position.z = NuPortalLocalView.m32;
+    NuVec4MtxTransformH((NUVEC4 *)&planes[0], (NUVEC4 *)&planes[0], (NUMTX *)&NuPortalLocalView);
+    planes[0].d = -(planes[0].a * camera_position.x + planes[0].b * camera_position.y + planes[0].c * camera_position.z);
+    NuVec4MtxTransformH((NUVEC4 *)&planes[1], (NUVEC4 *)&planes[1], (NUMTX *)&NuPortalLocalView);
+    planes[1].d = -(planes[1].a * camera_position.x + planes[1].b * camera_position.y + planes[1].c * camera_position.z);
+    NuVec4MtxTransformH((NUVEC4 *)&planes[2], (NUVEC4 *)&planes[2], (NUMTX *)&NuPortalLocalView);
+    planes[2].d = -(planes[2].a * camera_position.x + planes[2].b * camera_position.y + planes[2].c * camera_position.z);
+    NuVec4MtxTransformH((NUVEC4 *)&planes[3], (NUVEC4 *)&planes[3], (NUMTX *)&NuPortalLocalView);
+    planes[3].d = -(planes[3].a * camera_position.x + planes[3].b * camera_position.y + planes[3].c * camera_position.z);
+    transposeClipPlanes(frustum);
+    return frustum;
 }
 
 // from saga-pc nu2api/nu3d_includes.cpp
-static i32 clipPortalAgainstFrustrum(NUGSCN *scene, i16 room_id,
-                                     NUPORTAL *portal,
-                                     NUPORTAL_FRUSTUM *frustum, i16 next_room) {
-  i32 total_inside;
-  i32 plane_index;
-  if (scene->rooms[room_id].priority < scene->rooms[next_room].priority) {
-    f32 distance = portal->plane.a * NuPortalWorldCamera.x +
-                   portal->plane.b * NuPortalWorldCamera.y +
-                   portal->plane.c * NuPortalWorldCamera.z + portal->plane.d;
-    if (portal->back_room == (u16)room_id && distance < 0.0f) {
-      return 0;
+static i32 clipPortalAgainstFrustrum(NUGSCN *scene, i16 room_id, NUPORTAL *portal, NUPORTAL_FRUSTUM *frustum, i16 next_room) {
+    i32 total_inside;
+    i32 plane_index;
+    if (scene->rooms[room_id].priority < scene->rooms[next_room].priority) {
+        f32 distance = portal->plane.a * NuPortalWorldCamera.x + portal->plane.b * NuPortalWorldCamera.y +
+                       portal->plane.c * NuPortalWorldCamera.z + portal->plane.d;
+        if (portal->back_room == (u16)room_id && distance < 0.0f) {
+            return 0;
+        }
+        if (portal->front_room == (u16)room_id && distance > 0.0f) {
+            return 0;
+        }
     }
-    if (portal->front_room == (u16)room_id && distance > 0.0f) {
-      return 0;
+    total_inside = 0;
+    for (plane_index = 0; plane_index < frustum->plane_count; ++plane_index) {
+        i32 outside = 0;
+        i32 vertex_index;
+        for (vertex_index = 0; vertex_index < portal->vertex_count; ++vertex_index) {
+            f32 distance = portal->vertices[vertex_index].x * frustum->planes[plane_index].a +
+                           portal->vertices[vertex_index].y * frustum->planes[plane_index].b +
+                           frustum->planes[plane_index].c * portal->vertices[vertex_index].z + frustum->planes[plane_index].d;
+            if (distance >= 0.0f) {
+                ++total_inside;
+            } else {
+                ++outside;
+            }
+        }
+        if (outside == portal->vertex_count) {
+            return 0;
+        }
     }
-  }
-  total_inside = 0;
-  for (plane_index = 0; plane_index < frustum->plane_count; ++plane_index) {
-    i32 outside = 0;
-    i32 vertex_index;
-    for (vertex_index = 0; vertex_index < portal->vertex_count;
-         ++vertex_index) {
-      f32 distance =
-          portal->vertices[vertex_index].x * frustum->planes[plane_index].a +
-          portal->vertices[vertex_index].y * frustum->planes[plane_index].b +
-          frustum->planes[plane_index].c * portal->vertices[vertex_index].z +
-          frustum->planes[plane_index].d;
-      if (distance >= 0.0f) {
-        ++total_inside;
-      } else {
-        ++outside;
-      }
-    }
-    if (outside == portal->vertex_count) {
-      return 0;
-    }
-  }
-  return total_inside == frustum->plane_count * portal->vertex_count ? 1 : 2;
+    return total_inside == frustum->plane_count * portal->vertex_count ? 1 : 2;
 }
 
-static void computePortalExtents(NUPORTAL *portal, NUVEC *maximum,
-                                 NUVEC *minimum) {
-  i32 i;
-  NuPortalProjectionScratch = vpc_vport_mtx;
-  NuMtxInvH(&NuPortalProjectionInverse, &NuPortalProjectionScratch);
-  NuVecMtxTransformH(maximum, &portal->vertices[0], &NuPortalProjectionScratch);
-  *minimum = *maximum;
-  for (i = 1; i < portal->vertex_count; ++i) {
-    NUVEC point;
-    NuVecMtxTransformH(&point, &portal->vertices[i],
-                       &NuPortalProjectionScratch);
-    NuVecMax(maximum, maximum, (&point));
-    NuVecMin(minimum, minimum, (&point));
-  }
-  NuVecMin(maximum, maximum, &NuPortalBoundsOne);
-  NuVecMax(maximum, maximum, &NuPortalBoundsMinusOne);
-  NuVecMin(minimum, minimum, &NuPortalBoundsOne);
-  NuVecMax(minimum, minimum, &NuPortalBoundsMinusOne);
+static void computePortalExtents(NUPORTAL *portal, NUVEC *maximum, NUVEC *minimum) {
+    i32 i;
+    NuPortalProjectionScratch = vpc_vport_mtx;
+    NuMtxInvH(&NuPortalProjectionInverse, &NuPortalProjectionScratch);
+    NuVecMtxTransformH(maximum, &portal->vertices[0], &NuPortalProjectionScratch);
+    *minimum = *maximum;
+    for (i = 1; i < portal->vertex_count; ++i) {
+        NUVEC point;
+        NuVecMtxTransformH(&point, &portal->vertices[i], &NuPortalProjectionScratch);
+        NuVecMax(maximum, maximum, (&point));
+        NuVecMin(minimum, minimum, (&point));
+    }
+    NuVecMin(maximum, maximum, &NuPortalBoundsOne);
+    NuVecMax(maximum, maximum, &NuPortalBoundsMinusOne);
+    NuVecMin(minimum, minimum, &NuPortalBoundsOne);
+    NuVecMax(minimum, minimum, &NuPortalBoundsMinusOne);
 }
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nu3d_includes.cpp
-static i32 intersectPortalExtents(NUVEC *minimum, NUVEC *maximum,
-                                  NUVEC *first_minimum, NUVEC *first_maximum,
-                                  NUVEC *second_minimum,
+static i32 intersectPortalExtents(NUVEC *minimum, NUVEC *maximum, NUVEC *first_minimum, NUVEC *first_maximum, NUVEC *second_minimum,
                                   NUVEC *second_maximum) {
-  if (second_maximum->x <= first_minimum->x ||
-      second_maximum->y <= first_minimum->y ||
-      second_minimum->x >= first_maximum->x ||
-      second_minimum->y >= first_maximum->y) {
-    return 0;
-  }
-  if (second_minimum->x > first_minimum->x) {
-    minimum->x = second_minimum->x;
-  } else {
-    minimum->x = first_minimum->x;
-  }
-  if (second_minimum->y > first_minimum->y) {
-    minimum->y = second_minimum->y;
-  } else {
-    minimum->y = first_minimum->y;
-  }
-  if (second_maximum->x < first_maximum->x) {
-    maximum->x = second_maximum->x;
-  } else {
-    maximum->x = first_maximum->x;
-  }
-  if (second_maximum->y < first_maximum->y) {
-    maximum->y = second_maximum->y;
-  } else {
-    maximum->y = first_maximum->y;
-  }
-  return 1;
+    if (second_maximum->x <= first_minimum->x || second_maximum->y <= first_minimum->y || second_minimum->x >= first_maximum->x ||
+        second_minimum->y >= first_maximum->y) {
+        return 0;
+    }
+    if (second_minimum->x > first_minimum->x) {
+        minimum->x = second_minimum->x;
+    } else {
+        minimum->x = first_minimum->x;
+    }
+    if (second_minimum->y > first_minimum->y) {
+        minimum->y = second_minimum->y;
+    } else {
+        minimum->y = first_minimum->y;
+    }
+    if (second_maximum->x < first_maximum->x) {
+        maximum->x = second_maximum->x;
+    } else {
+        maximum->x = first_maximum->x;
+    }
+    if (second_maximum->y < first_maximum->y) {
+        maximum->y = second_maximum->y;
+    } else {
+        maximum->y = first_maximum->y;
+    }
+    return 1;
 }
 
 // from saga-pc nu2api/nu3d_includes.cpp
 static NUPORTAL_FRUSTUM *buildPortalFrustrum(NUPORTAL *portal, i32 room_id) {
-  NUPORTAL_FRUSTUM *frustum = allocateFrustrum(portal->vertex_count);
-  NUVEC camera_position;
-  frustum->room_id = room_id;
-  camera_position.x = NuPortalLocalView.m30;
-  camera_position.y = NuPortalLocalView.m31;
-  camera_position.z = NuPortalLocalView.m32;
-  f32 camera_side = portal->plane.a * NuPortalLocalView.m30 +
-                    portal->plane.b * NuPortalLocalView.m31 +
-                    portal->plane.c * NuPortalLocalView.m32 + portal->plane.d;
-  i32 i;
-  for (i = 0; i < portal->vertex_count; ++i) {
-    NUVEC normal;
-    NUVEC second;
-    NuVecSub(&normal, &camera_position, &portal->vertices[i]);
-    NuVecSub(&second, &camera_position,
-             &portal->vertices[(i + 1) % portal->vertex_count]);
-    NuVecCross(&normal, &normal, &second);
-    NuVecNorm(&normal, &normal);
-    if (camera_side < 0.0f) {
-      frustum->planes[i].a = normal.x;
-      frustum->planes[i].b = normal.y;
-      frustum->planes[i].c = normal.z;
-      frustum->planes[i].d =
-          -(normal.x * camera_position.x + normal.y * camera_position.y +
-            normal.z * camera_position.z);
-    } else {
-      frustum->planes[i].a = -normal.x;
-      frustum->planes[i].b = -normal.y;
-      frustum->planes[i].c = -normal.z;
-      frustum->planes[i].d = normal.x * camera_position.x +
-                             normal.y * camera_position.y +
-                             normal.z * camera_position.z;
+    NUPORTAL_FRUSTUM *frustum = allocateFrustrum(portal->vertex_count);
+    NUVEC camera_position;
+    frustum->room_id = room_id;
+    camera_position.x = NuPortalLocalView.m30;
+    camera_position.y = NuPortalLocalView.m31;
+    camera_position.z = NuPortalLocalView.m32;
+    f32 camera_side = portal->plane.a * NuPortalLocalView.m30 + portal->plane.b * NuPortalLocalView.m31 +
+                      portal->plane.c * NuPortalLocalView.m32 + portal->plane.d;
+    i32 i;
+    for (i = 0; i < portal->vertex_count; ++i) {
+        NUVEC normal;
+        NUVEC second;
+        NuVecSub(&normal, &camera_position, &portal->vertices[i]);
+        NuVecSub(&second, &camera_position, &portal->vertices[(i + 1) % portal->vertex_count]);
+        NuVecCross(&normal, &normal, &second);
+        NuVecNorm(&normal, &normal);
+        if (camera_side < 0.0f) {
+            frustum->planes[i].a = normal.x;
+            frustum->planes[i].b = normal.y;
+            frustum->planes[i].c = normal.z;
+            frustum->planes[i].d = -(normal.x * camera_position.x + normal.y * camera_position.y + normal.z * camera_position.z);
+        } else {
+            frustum->planes[i].a = -normal.x;
+            frustum->planes[i].b = -normal.y;
+            frustum->planes[i].c = -normal.z;
+            frustum->planes[i].d = normal.x * camera_position.x + normal.y * camera_position.y + normal.z * camera_position.z;
+        }
     }
-  }
-  /* Argument order is portal, maximum, minimum. */
-  computePortalExtents(portal, &frustum->maximum, &frustum->minimum);
-  transposeClipPlanes(frustum);
-  return frustum;
+    /* Argument order is portal, maximum, minimum. */
+    computePortalExtents(portal, &frustum->maximum, &frustum->minimum);
+    transposeClipPlanes(frustum);
+    return frustum;
 }
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nu3d_includes.cpp
 i32 NuPortalRoomVisible(NUGSCN *scene, i16 room_id) {
-  if (scene == NULL || scene->max_portals == 0) {
-    return 1;
-  }
-  for (i32 i = 0; i < scene->num_portal_frusta; ++i) {
-    if (scene->portal_frusta[i]->room_id == room_id) {
-      return 1;
+    if (scene == NULL || scene->max_portals == 0) {
+        return 1;
     }
-  }
-  return 0;
+    for (i32 i = 0; i < scene->num_portal_frusta; ++i) {
+        if (scene->portal_frusta[i]->room_id == room_id) {
+            return 1;
+        }
+    }
+    return 0;
 }
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nu3d_includes.cpp
 void NuPortalRoomClipTestAll(NUGSCN *scene, u8 *visible) {
-  if (scene == NULL || scene->max_portals == 0) {
-    return;
-  }
-  for (i32 room = 0; room < scene->num_rooms; ++room) {
-    visible[room] = 0;
-  }
-  visible[scene->camera_room] = 1;
-  for (i32 i = 0; i < scene->num_portal_frusta; ++i) {
-    i32 room_id = scene->portal_frusta[i]->room_id;
-    if (room_id >= 0) {
-      visible[room_id] = 1;
+    if (scene == NULL || scene->max_portals == 0) {
+        return;
     }
-  }
+    for (i32 room = 0; room < scene->num_rooms; ++room) {
+        visible[room] = 0;
+    }
+    visible[scene->camera_room] = 1;
+    for (i32 i = 0; i < scene->num_portal_frusta; ++i) {
+        i32 room_id = scene->portal_frusta[i]->room_id;
+        if (room_id >= 0) {
+            visible[room_id] = 1;
+        }
+    }
 }
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nu3d_includes.cpp
 i32 NuPortalClipTest(NUGSCN *scene, NUVEC *position, f32 radius, i16 room_id) {
-  i32 i;
-  if (scene->max_portals == 0) {
-    return 1;
-  }
-  if (room_id == scene->camera_room) {
-    return 1;
-  }
-  for (i = 0; i < scene->num_portal_frusta; ++i) {
-    NUPORTAL_FRUSTUM *frustum = scene->portal_frusta[i];
-    if (frustum != NULL && frustum->room_id == room_id) {
-      NUPORTALSPHERE sphere;
-      i32 result;
-      sphere.center.x = position->x;
-      sphere.center.y = position->y;
-      sphere.center.z = position->z;
-      sphere.radius = radius;
-      result = clipTestSphere(&sphere, frustum);
-      if (result != 0) {
-        return result;
-      }
+    i32 i;
+    if (scene->max_portals == 0) {
+        return 1;
     }
-  }
-  return 0;
+    if (room_id == scene->camera_room) {
+        return 1;
+    }
+    for (i = 0; i < scene->num_portal_frusta; ++i) {
+        NUPORTAL_FRUSTUM *frustum = scene->portal_frusta[i];
+        if (frustum != NULL && frustum->room_id == room_id) {
+            NUPORTALSPHERE sphere;
+            i32 result;
+            sphere.center.x = position->x;
+            sphere.center.y = position->y;
+            sphere.center.z = position->z;
+            sphere.radius = radius;
+            result = clipTestSphere(&sphere, frustum);
+            if (result != 0) {
+                return result;
+            }
+        }
+    }
+    return 0;
 }
 
 #include "../gameapi/ai/aisys_unk.h"
 
 // the scaled index (add ecx, [esi+0x224]). Pointer/int/local shapes tried.
 
-void Unk_00719830(i32 value) { NuPortalDebugEnabled = value; }
+void Unk_00719830(i32 value) {
+    NuPortalDebugEnabled = value;
+}
 
-void Unk_00719840(i32 value) { (*(i32 *)&NuPortalOverrideCamera) = value; }
+void Unk_00719840(i32 value) {
+    (*(i32 *)&NuPortalOverrideCamera) = value;
+}
 
 extern u8 g_unk029f2e03;
 
-void Unk_00719850(u8 value) { g_unk029f2e03 = value; }
+void Unk_00719850(u8 value) {
+    g_unk029f2e03 = value;
+}
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nu3d_includes.cpp
 i32 StateAnimEvaluate2(STATE_ANIM *state, u8 *index, u8 *value, f32 frame) {
-  i32 cursor = *index;
-  i32 old_value;
-  i32 new_value;
-  if (cursor >= state->count) {
-    cursor = state->count - 1;
-  }
-  if (cursor < 0) {
-    cursor = 0;
-  }
-  old_value = state->values[cursor];
-  if (frame >= state->times[cursor]) {
-    while (cursor < state->count - 1) {
-      ++cursor;
-      if (state->times[cursor] > frame) {
-        --cursor;
-        break;
-      }
+    i32 cursor = *index;
+    i32 old_value;
+    i32 new_value;
+    if (cursor >= state->count) {
+        cursor = state->count - 1;
     }
-  } else {
-    while (cursor > 0) {
-      --cursor;
-      if (state->times[cursor] <= frame) {
-        break;
-      }
+    if (cursor < 0) {
+        cursor = 0;
     }
-  }
-  new_value = state->values[cursor];
-  *value = (u8)new_value;
-  *index = (u8)cursor;
-  return old_value != new_value;
+    old_value = state->values[cursor];
+    if (frame >= state->times[cursor]) {
+        while (cursor < state->count - 1) {
+            ++cursor;
+            if (state->times[cursor] > frame) {
+                --cursor;
+                break;
+            }
+        }
+    } else {
+        while (cursor > 0) {
+            --cursor;
+            if (state->times[cursor] <= frame) {
+                break;
+            }
+        }
+    }
+    new_value = state->values[cursor];
+    *value = (u8)new_value;
+    *index = (u8)cursor;
+    return old_value != new_value;
 }
 
 struct Unk719900Table {
-  u16 count;
-  f32 *times;
-  u8 *values;
+    u16 count;
+    f32 *times;
+    u8 *values;
 };
 
 i32 StateAnimEvaluate(struct TfAnim *animation, u8 *idx, u8 *out, f32 t) {
-  Unk719900Table *tbl = (Unk719900Table *)animation;
-  i32 changed = 0;
-  if (*idx < tbl->count) {
-    while (tbl->times[*idx] <= t) {
-      *out = tbl->values[*idx];
-      *idx += 1;
-      changed = 1;
-      if (*idx >= tbl->count) {
-        break;
-      }
+    Unk719900Table *tbl = (Unk719900Table *)animation;
+    i32 changed = 0;
+    if (*idx < tbl->count) {
+        while (tbl->times[*idx] <= t) {
+            *out = tbl->values[*idx];
+            *idx += 1;
+            changed = 1;
+            if (*idx >= tbl->count) {
+                break;
+            }
+        }
     }
-  }
-  if (!changed) {
-    if (*idx != 0) {
-      while (tbl->times[*idx - 1] > t) {
-        *idx -= 1;
+    if (!changed) {
         if (*idx != 0) {
-          *out = tbl->values[*idx - 1];
-        } else {
-          NuDebugUnk006fcea0();
-          *out = tbl->values[0];
+            while (tbl->times[*idx - 1] > t) {
+                *idx -= 1;
+                if (*idx != 0) {
+                    *out = tbl->values[*idx - 1];
+                } else {
+                    NuDebugUnk006fcea0();
+                    *out = tbl->values[0];
+                }
+                changed = 1;
+                if (*idx == 0) {
+                    break;
+                }
+            }
         }
-        changed = 1;
-        if (*idx == 0) {
-          break;
-        }
-      }
     }
-  }
-  return changed;
+    return changed;
 }
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nu3d_includes.cpp
 STATE_ANIM *StateAnimFixPtrs(STATE_ANIM *state, i32 delta) {
-  state = state ? (STATE_ANIM *)((u32)state + delta) : NULL;
-  if (state != NULL) {
-    state->times = state->times ? (f32 *)((u32)state->times + delta) : NULL;
-    state->values = state->values ? (u8 *)((u32)state->values + delta) : NULL;
-  }
-  return state;
+    state = state ? (STATE_ANIM *)((u32)state + delta) : NULL;
+    if (state != NULL) {
+        state->times = state->times ? (f32 *)((u32)state->times + delta) : NULL;
+        state->values = state->values ? (u8 *)((u32)state->values + delta) : NULL;
+    }
+    return state;
 }
 
 #include "nu3d/nuhgobj_unk.h"
@@ -1887,262 +1806,264 @@ typedef i32 NUFILE;
 void *NuMemFileAddr(int file);
 
 i32 Unk_006f04b0(void);
+
 struct RiaAnim {
-  numtx_s matrix;
-  char pad40[0x1e];
-  u16 instance_index;
+    numtx_s matrix;
+    char pad40[0x1e];
+    u16 instance_index;
 };
+
 struct RiaInstance {
-  numtx_s matrix;
-  char pad40[0x48 - 0x40];
-  RiaAnim *anim;
-  char pad4c[0x50 - 0x4c];
+    numtx_s matrix;
+    char pad40[0x48 - 0x40];
+    RiaAnim *anim;
+    char pad4c[0x50 - 0x4c];
 };
+
 struct RiaSpecial {
-  numtx_s matrix;
-  char pad40[0xc4 - 0x40];
-  RiaAnim *anim;
-  char pad_c8[0xd0 - 0xc8];
+    numtx_s matrix;
+    char pad40[0xc4 - 0x40];
+    RiaAnim *anim;
+    char pad_c8[0xd0 - 0xc8];
 };
+
 struct RiaDlist {
-  char pad0[0x6c];
-  i32 special_count;
-  RiaSpecial *specials;
+    char pad0[0x6c];
+    i32 special_count;
+    RiaSpecial *specials;
 };
+
 struct RiaScene {
-  char pad0[0x48];
-  u16 num_instance_animations;
-  char pad4a[2];
-  RiaAnim *animations;
-  void *matrices;
-  char pad54[0x110 - 0x54];
-  RiaDlist *display_list;
+    char pad0[0x48];
+    u16 num_instance_animations;
+    char pad4a[2];
+    RiaAnim *animations;
+    void *matrices;
+    char pad54[0x110 - 0x54];
+    RiaDlist *display_list;
 };
 
 // from saga-pc nu2api/nu3d_includes.cpp
 extern "C" void ReadInstAnimBlockDlist(NUFILE file, RiaScene *scene) {
-  RiaDlist *display_list = scene->display_list;
-  RiaAnim *animations;
-  i32 i;
-  scene->num_instance_animations = NuFileReadInt(file);
-  NuFileReadInt(file);
-  animations = (RiaAnim *)NuMemFileAddr(file);
-  scene->animations = animations;
-  if (animations != NULL) {
-    for (i = 0; i < display_list->special_count; i++) {
-      i32 index = (i32)display_list->specials[i].anim;
-      if (index != -1) {
-        RiaSpecial *specials;
-        display_list->specials[i].anim = &animations[index];
-        specials = display_list->specials;
-        display_list->specials[i].anim->matrix = specials[i].matrix;
-        display_list->specials[i].anim->instance_index = i;
-      } else {
-        display_list->specials[i].anim = NULL;
-      }
+    RiaDlist *display_list = scene->display_list;
+    RiaAnim *animations;
+    i32 i;
+    scene->num_instance_animations = NuFileReadInt(file);
+    NuFileReadInt(file);
+    animations = (RiaAnim *)NuMemFileAddr(file);
+    scene->animations = animations;
+    if (animations != NULL) {
+        for (i = 0; i < display_list->special_count; i++) {
+            i32 index = (i32)display_list->specials[i].anim;
+            if (index != -1) {
+                RiaSpecial *specials;
+                display_list->specials[i].anim = &animations[index];
+                specials = display_list->specials;
+                display_list->specials[i].anim->matrix = specials[i].matrix;
+                display_list->specials[i].anim->instance_index = i;
+            } else {
+                display_list->specials[i].anim = NULL;
+            }
+        }
     }
-  }
-  if (scene->num_instance_animations != 0) {
-    scene->matrices = ((void *(*)(i32, i32))Unk_006f04b0)(
-        (i16)scene->num_instance_animations * 64, 0x10);
-  }
+    if (scene->num_instance_animations != 0) {
+        scene->matrices = ((void *(*)(i32, i32))Unk_006f04b0)((i16)scene->num_instance_animations * 64, 0x10);
+    }
 }
 
 // from saga-pc nu2api/nu3d_includes.cpp
 extern "C" void ReadInstanceIDs(NUFILE file, NUGSCN *scene) {
-  scene->num_instance_ids = NuFileReadInt(file);
-  NuFileReadInt(file);
-  scene->instance_ids = NuMemFileAddr(file);
+    scene->num_instance_ids = NuFileReadInt(file);
+    NuFileReadInt(file);
+    scene->instance_ids = NuMemFileAddr(file);
 }
 
 // from saga-pc nu2api/nu3d_includes.cpp
 extern "C" void ReadInstAnimBlock(NUFILE file, NUGSCN *scene) {
-  i32 indexed;
-  i32 i;
-  scene->num_instance_animations = NuFileReadInt(file);
-  indexed = NuFileReadInt(file);
-  scene->instance_animations = (nuinstanim_s *)NuMemFileAddr(file);
-  if (indexed == 0) {
-    RiaAnim *animation = (RiaAnim *)scene->instance_animations;
-    if (animation != NULL) {
-      for (i = 0; i < scene->num_instances; i++) {
-        if (((RiaInstance *)scene->instances)[i].anim != NULL) {
-          ((RiaInstance *)scene->instances)[i].anim = animation;
-          ((RiaInstance *)scene->instances)[i].anim->matrix =
-              ((RiaInstance *)scene->instances)[i].matrix;
-          animation++;
-          ((RiaInstance *)scene->instances)[i].anim->instance_index = i;
+    i32 indexed;
+    i32 i;
+    scene->num_instance_animations = NuFileReadInt(file);
+    indexed = NuFileReadInt(file);
+    scene->instance_animations = (nuinstanim_s *)NuMemFileAddr(file);
+    if (indexed == 0) {
+        RiaAnim *animation = (RiaAnim *)scene->instance_animations;
+        if (animation != NULL) {
+            for (i = 0; i < scene->num_instances; i++) {
+                if (((RiaInstance *)scene->instances)[i].anim != NULL) {
+                    ((RiaInstance *)scene->instances)[i].anim = animation;
+                    ((RiaInstance *)scene->instances)[i].anim->matrix = ((RiaInstance *)scene->instances)[i].matrix;
+                    animation++;
+                    ((RiaInstance *)scene->instances)[i].anim->instance_index = i;
+                }
+            }
         }
-      }
+    } else if (scene->instance_animations != NULL) {
+        for (i = 0; i < scene->num_instance_animations; i++) {
+            RiaAnim *animation = &((RiaAnim *)scene->instance_animations)[i];
+            ((RiaInstance *)scene->instances)[animation->instance_index].anim = animation;
+            animation->matrix = ((RiaInstance *)scene->instances)[animation->instance_index].matrix;
+        }
     }
-  } else if (scene->instance_animations != NULL) {
-    for (i = 0; i < scene->num_instance_animations; i++) {
-      RiaAnim *animation = &((RiaAnim *)scene->instance_animations)[i];
-      ((RiaInstance *)scene->instances)[animation->instance_index].anim =
-          animation;
-      animation->matrix =
-          ((RiaInstance *)scene->instances)[animation->instance_index].matrix;
+    if (scene->num_instance_animations != 0) {
+        scene->instance_animation_matrices = (numtx_s *)((void *(*)(i32, i32))Unk_006f04b0)(scene->num_instance_animations * 64, 0x10);
     }
-  }
-  if (scene->num_instance_animations != 0) {
-    scene->instance_animation_matrices =
-        (numtx_s *)((void *(*)(i32, i32))Unk_006f04b0)(
-            scene->num_instance_animations * 64, 0x10);
-  }
 }
 
 extern volatile i32 g_unk029f3004;
 
 i32 NuGScnNumSpecials(nugscn_s *scene_) {
-  RiaScene *scene = (RiaScene *)scene_;
-  if (scene != NULL) {
-    if (scene->display_list != NULL) {
-      return scene->display_list->special_count;
+    RiaScene *scene = (RiaScene *)scene_;
+    if (scene != NULL) {
+        if (scene->display_list != NULL) {
+            return scene->display_list->special_count;
+        }
+        return *(i32 *)((char *)scene + 0x24);
     }
-    return *(i32 *)((char *)scene + 0x24);
-  }
-  return 0;
+    return 0;
 }
 
 struct PortalRefOut {
-  RiaScene *scene;
-  char *a;
-  char *b;
+    RiaScene *scene;
+    char *a;
+    char *b;
 };
 
 void NuGScnGetSpecial(nuhspecial_s *out_, nugscn_s *scene_, i32 idx) {
-  PortalRefOut *out = (PortalRefOut *)out_;
-  RiaScene *scene = (RiaScene *)scene_;
-  if (scene != NULL && out != NULL) {
-    char *dl = (char *)scene->display_list;
-    if (dl != NULL && idx < *(i32 *)(dl + 0x6c)) {
-      out->scene = scene;
-      out->a = NULL;
-      out->b = (char *)(idx * 0xd0 +
-                        *(i32 *)(*(char **)((char *)scene + 0x110) + 0x70));
-    } else if (idx < *(i32 *)((char *)scene + 0x24)) {
-      out->scene = scene;
-      out->a = (char *)(idx * 0x50 + *(i32 *)((char *)scene + 0x28));
-      out->b = NULL;
+    PortalRefOut *out = (PortalRefOut *)out_;
+    RiaScene *scene = (RiaScene *)scene_;
+    if (scene != NULL && out != NULL) {
+        char *dl = (char *)scene->display_list;
+        if (dl != NULL && idx < *(i32 *)(dl + 0x6c)) {
+            out->scene = scene;
+            out->a = NULL;
+            out->b = (char *)(idx * 0xd0 + *(i32 *)(*(char **)((char *)scene + 0x110) + 0x70));
+        } else if (idx < *(i32 *)((char *)scene + 0x24)) {
+            out->scene = scene;
+            out->a = (char *)(idx * 0x50 + *(i32 *)((char *)scene + 0x28));
+            out->b = NULL;
+        }
     }
-  }
 }
 
 #include "nu3d/nuspecial.h"
 
-static __forceinline nuinstanim_s *
-NuSpecialInstAnim(const nuhspecial_s *special) {
-  if (special->special != NULL) {
-    return special->special->instance->animation;
-  }
-  if (special->display_special != NULL) {
-    nuinstanim_s *anim = special->display_special->instance_animation;
-    if (anim != (nuinstanim_s *)-1 && anim != NULL) {
-      return anim;
+static __forceinline nuinstanim_s *NuSpecialInstAnim(const nuhspecial_s *special) {
+    if (special->special != NULL) {
+        return special->special->instance->animation;
     }
-  }
-  return NULL;
+    if (special->display_special != NULL) {
+        nuinstanim_s *anim = special->display_special->instance_animation;
+        if (anim != (nuinstanim_s *)-1 && anim != NULL) {
+            return anim;
+        }
+    }
+    return NULL;
 }
 
 void NuSpecialSetInstAnimTime(nuhspecial_s *special, f32 frame) {
-  NUGSCN *scene = (NUGSCN *)special->scene;
-  if (scene == NULL) {
-    return;
-  }
-  nuinstanim_s *animation = NuSpecialInstAnim(special);
-  if (animation != NULL) {
-    animation->ltime = frame;
-    u32 flags = *(u32 *)&animation->flags50;
-    if ((flags >> 22) != 0 && scene->end_frame_lookup != NULL) {
-      u8 index = (u8)(flags >> 14);
-      u8 value;
-      StateAnimEvaluate2((STATE_ANIM *)((char *)scene->end_frame_lookup +
-                                        ((flags >> 22) - 1) * 0xc),
-                         &index, &value, frame);
-      *(u32 *)&animation->flags50 = (flags & ~0x3fc000U) | (index << 14);
+    NUGSCN *scene = (NUGSCN *)special->scene;
+    if (scene == NULL) {
+        return;
     }
-  }
+    nuinstanim_s *animation = NuSpecialInstAnim(special);
+    if (animation != NULL) {
+        animation->ltime = frame;
+        u32 flags = *(u32 *)&animation->flags50;
+        if ((flags >> 22) != 0 && scene->end_frame_lookup != NULL) {
+            u8 index = (u8)(flags >> 14);
+            u8 value;
+            StateAnimEvaluate2((STATE_ANIM *)((char *)scene->end_frame_lookup + ((flags >> 22) - 1) * 0xc), &index, &value, frame);
+            *(u32 *)&animation->flags50 = (flags & ~0x3fc000U) | (index << 14);
+        }
+    }
 }
 
-void Unk_00719d40Set(i32 v) { g_unk029f3004 = v; }
+void Unk_00719d40Set(i32 v) {
+    g_unk029f3004 = v;
+}
 
-i32 Unk_00719d50Get(void) { return g_unk029f3004; }
+i32 Unk_00719d50Get(void) {
+    return g_unk029f3004;
+}
 
-i32 NuCameraClipTestExtents(nuvec_s *min, nuvec_s *max, numtx_s *m, f32 r,
-                            i32 z);
+i32 NuCameraClipTestExtents(nuvec_s *min, nuvec_s *max, numtx_s *m, f32 r, i32 z);
 extern u8 g_unk_029f300c;
 extern u8 g_unk_029f300d;
 
 void FUN_00719d60(NUHGOBJ_EVAL *object, NUMTX *mtx, NUMTX *mtxs) {
-  NUVEC half;
-  NUVEC min;
-  NUMTX m;
-  if (g_unk_029f300c == 0) {
-    min = object->bounds_min;
-    half = object->bounds_max;
-    NuCameraClipTestExtents(&min, &half, mtx, 0.0f, 0);
-  } else {
-    g_unk_029f300c = 0;
-    NuVecSub(&half, &object->bounds_max, &object->bounds_min);
-    NuVecScale(&half, &half, 0.5f);
-    NuVecNeg(&min, &half);
-    m = *mtx;
-    NuMtxPreTranslate(&m,
-                      (NUVEC *)((char *)mtxs + g_unk_029f300d * 0x40 + 0x30));
-    NuCameraClipTestExtents(&min, &half, &m, 0.0f, 0);
-  }
+    NUVEC half;
+    NUVEC min;
+    NUMTX m;
+    if (g_unk_029f300c == 0) {
+        min = object->bounds_min;
+        half = object->bounds_max;
+        NuCameraClipTestExtents(&min, &half, mtx, 0.0f, 0);
+    } else {
+        g_unk_029f300c = 0;
+        NuVecSub(&half, &object->bounds_max, &object->bounds_min);
+        NuVecScale(&half, &half, 0.5f);
+        NuVecNeg(&min, &half);
+        m = *mtx;
+        NuMtxPreTranslate(&m, (NUVEC *)((char *)mtxs + g_unk_029f300d * 0x40 + 0x30));
+        NuCameraClipTestExtents(&min, &half, &m, 0.0f, 0);
+    }
 }
 
 // from saga-pc nu2api/nu3d_includes.cpp
 u8 NuGScnMtlLayerMask(NUGSCN *scene, u8 mask) {
-  NuDisplayListData *list = (NuDisplayListData *)scene->display_list;
-  list->material_layer_mask = mask;
-  return ((NuDisplayListData *)scene->display_list)->material_layer_mask;
+    NuDisplayListData *list = (NuDisplayListData *)scene->display_list;
+    list->material_layer_mask = mask;
+    return ((NuDisplayListData *)scene->display_list)->material_layer_mask;
 }
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nu3d_includes.cpp
-void NuHGobjJointMtx(NUHGOBJ_EVAL *object, u8 index, NUMTX *world_matrix,
-                     NUMTX *joint_matrices, NUMTX *result) {
-  NuMtxMulVU0(result, &joint_matrices[object->joint_override_map[index]],
-              world_matrix);
+void NuHGobjJointMtx(NUHGOBJ_EVAL *object, u8 index, NUMTX *world_matrix, NUMTX *joint_matrices, NUMTX *result) {
+    NuMtxMulVU0(result, &joint_matrices[object->joint_override_map[index]], world_matrix);
 }
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nu3d_includes.cpp
-void NuHGobjPOIMtx(NUHGOBJ_EVAL *object, u8 index, NUMTX *world_matrix,
-                   NUMTX *joint_matrices, NUMTX *result) {
-  NUHGOBJ_POI *point = &object->points[object->point_index_map[index]];
-  NuMtxMulVU0(result, &point->matrix, &joint_matrices[point->joint_index]);
-  NuMtxMulVU0(result, result, world_matrix);
+void NuHGobjPOIMtx(NUHGOBJ_EVAL *object, u8 index, NUMTX *world_matrix, NUMTX *joint_matrices, NUMTX *result) {
+    NUHGOBJ_POI *point = &object->points[object->point_index_map[index]];
+    NuMtxMulVU0(result, &point->matrix, &joint_matrices[point->joint_index]);
+    NuMtxMulVU0(result, result, world_matrix);
 }
 
 extern i32 g_unk029f2ff4;
 
-void Unk_00719f20(i32 value) { g_unk029f2ff4 = value; }
+void Unk_00719f20(i32 value) {
+    g_unk029f2ff4 = value;
+}
 
 extern i32 g_unk029f2ff8;
 
-void Unk_00719f30(i32 value) { g_unk029f2ff8 = value; }
+void Unk_00719f30(i32 value) {
+    g_unk029f2ff8 = value;
+}
 
 extern i32 g_unk029f2ffc;
 
-void Unk_00719f40(i32 value) { g_unk029f2ffc = value; }
+void Unk_00719f40(i32 value) {
+    g_unk029f2ffc = value;
+}
 
 extern i32 g_unk029f3000;
 
-void Unk_00719f50(i32 value) { g_unk029f3000 = value; }
+void Unk_00719f50(i32 value) {
+    g_unk029f3000 = value;
+}
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nu3d_includes.cpp
 i32 NuHGobjGetLayerIndex(const char *name, NUHGOBJ_EVAL *object) {
-  i32 i;
-  for (i = 0; i < object->render_count; ++i) {
-    if (NuStrICmp(name, object->render_parts[i].name) == 0) {
-      return i;
+    i32 i;
+    for (i = 0; i < object->render_count; ++i) {
+        if (NuStrICmp(name, object->render_parts[i].name) == 0) {
+            return i;
+        }
     }
-  }
-  return -1;
+    return -1;
 }
 
 // TCS layout, from saga-pc nu2api/nuwin32/d3dCore.h
@@ -2152,125 +2073,131 @@ i32 NuHGobjGetLayerIndex(const char *name, NUHGOBJ_EVAL *object) {
 extern i32 vport_inval;
 
 i32 FUN_00719fc0(i32 v) {
-  i32 old = nuapi.reversible_characters;
-  nuapi.reversible_characters = v;
-  return old;
+    i32 old = nuapi.reversible_characters;
+    nuapi.reversible_characters = v;
+    return old;
 }
 
 i32 FUN_00719fd0(i32 v) {
-  i32 old = nuapi.force_shadows_on_characters;
-  nuapi.force_shadows_on_characters = v;
-  return old;
+    i32 old = nuapi.force_shadows_on_characters;
+    nuapi.force_shadows_on_characters = v;
+    return old;
 }
 
 struct Unk0071a170Node {
-  u8 pad0[0x1a4];
-  f32 f1a4; // 0x1a4
-  u8 pad1a8[4];
-  NUVEC min; // 0x1ac
-  NUVEC max; // 0x1b8
-  u8 pad1c4[0x28];
-  Unk0071a170Node *next; // 0x1ec
-  u8 pad1f0[8];
-  f32 value; // 0x1f8
+    u8 pad0[0x1a4];
+    f32 f1a4; // 0x1a4
+    u8 pad1a8[4];
+    NUVEC min; // 0x1ac
+    NUVEC max; // 0x1b8
+    u8 pad1c4[0x28];
+    Unk0071a170Node *next; // 0x1ec
+    u8 pad1f0[8];
+    f32 value; // 0x1f8
 };
 
-Unk0071a170Node *FUN_00719fe0(Unk0071a170Node *node, char *mtx, i32 *count,
-                              f32 *dist) {
-  i32 n = 0;
-  f32 d;
-  if (node->next) {
-    NUVEC centre;
-    NuVecAdd(&centre, &node->min, &node->max);
-    NuVecScale(&centre, &centre, 0.5f);
-    NuVecAdd(&centre, &centre, (NUVEC *)(mtx + 0x30));
-    f32 len = NuVecDist(&centre, (NUVEC *)&global_camera.mtx.m30, 0);
-    d = len - node->f1a4 * (f64)3.0f;
-    f32 t = d;
-    t = t < 0.0f ? 0.0f : t;
-    t = t * t;
-    while (node->next) {
-      if (node->next->value >= t)
-        break;
-      node = node->next;
-      n++;
+Unk0071a170Node *FUN_00719fe0(Unk0071a170Node *node, char *mtx, i32 *count, f32 *dist) {
+    i32 n = 0;
+    f32 d;
+    if (node->next) {
+        NUVEC centre;
+        NuVecAdd(&centre, &node->min, &node->max);
+        NuVecScale(&centre, &centre, 0.5f);
+        NuVecAdd(&centre, &centre, (NUVEC *)(mtx + 0x30));
+        f32 len = NuVecDist(&centre, (NUVEC *)&global_camera.mtx.m30, 0);
+        d = len - node->f1a4 * (f64)3.0f;
+        f32 t = d;
+        t = t < 0.0f ? 0.0f : t;
+        t = t * t;
+        while (node->next) {
+            if (node->next->value >= t) {
+                break;
+            }
+            node = node->next;
+            n++;
+        }
+    } else {
+        d = 0.0f;
     }
-  } else {
-    d = 0.0f;
-  }
-  if (dist)
-    *dist = d;
-  if (count)
-    *count = n;
-  return node;
+    if (dist) {
+        *dist = d;
+    }
+    if (count) {
+        *count = n;
+    }
+    return node;
 }
 
 // The index-th (0-based) node of a list, or the last one with *at_end set.
 Unk0071a170Node *FUN_0071a0f0(Unk0071a170Node *node, i32 index, i32 *at_end) {
-  i32 end = 1;
-  if (node != NULL) {
-    end = 0;
-    for (i32 i = 0; i < index; i++) {
-      if (node->next == NULL) {
-        end = 1;
-        break;
-      }
-      node = node->next;
+    i32 end = 1;
+    if (node != NULL) {
+        end = 0;
+        for (i32 i = 0; i < index; i++) {
+            if (node->next == NULL) {
+                end = 1;
+                break;
+            }
+            node = node->next;
+        }
     }
-  }
-  if (at_end != NULL)
-    *at_end = end;
-  return node;
+    if (at_end != NULL) {
+        *at_end = end;
+    }
+    return node;
 }
 
 i32 FUN_0071a140(Unk0071a170Node *node) {
-  if (node == NULL)
-    return 0;
-  i32 count = 1;
-  for (node = node->next; node != NULL; node = node->next)
-    count++;
-  return count;
+    if (node == NULL) {
+        return 0;
+    }
+    i32 count = 1;
+    for (node = node->next; node != NULL; node = node->next) {
+        count++;
+    }
+    return count;
 }
 
 // Sets the value of the index-th (1-based) node of a list.
 i32 FUN_0071a170(Unk0071a170Node *node, i32 index, f32 value) {
-  while (node != NULL) {
-    if (--index == 0) {
-      node->value = value;
-      return 1;
+    while (node != NULL) {
+        if (--index == 0) {
+            node->value = value;
+            return 1;
+        }
+        node = node->next;
     }
-    node = node->next;
-  }
-  return 0;
+    return 0;
 }
 
 void Unk_0071a1b0(f32 a, f32 b) {
-  vport_inval = 1;
-  vpCurrent_29e3ae0.min_z = a;
-  vpCurrent_29e3ae0.max_z = b;
+    vport_inval = 1;
+    vpCurrent_29e3ae0.min_z = a;
+    vpCurrent_29e3ae0.max_z = b;
 }
 
 void Unk_0071a1d0(f32 a, f32 b) {
-  vport_inval = 1;
-  vpCurrent_29e3ae0.center_x = a;
-  vpCurrent_29e3ae0.center_y = b;
+    vport_inval = 1;
+    vpCurrent_29e3ae0.center_x = a;
+    vpCurrent_29e3ae0.center_y = b;
 }
 
 // from saga-pc nu2api/nu3d_includes.cpp
 void NuVpSetCurrentPortal(NUVPCURRENT *viewport) {
-  vpCurrent_29e3ae0 = *viewport;
-  vport_inval = 1;
+    vpCurrent_29e3ae0 = *viewport;
+    vport_inval = 1;
 }
 
-void Unk_0071a210(NUVPCURRENT *out) { *out = vpCurrent_29e3ae0; }
+void Unk_0071a210(NUVPCURRENT *out) {
+    *out = vpCurrent_29e3ae0;
+}
 
 #include "nu3d/nurndr_dbg.h"
 
 struct Cam716af0;
 extern Cam716af0 g_cam29f2de0;
 
-void NuRndrBoundingBox(NUVEC *minimum, NUVEC *maximum, NUMTX *matrix,
-                       u32 colour);
+void NuRndrBoundingBox(NUVEC *minimum, NUVEC *maximum, NUMTX *matrix, u32 colour);
 
 void NuCameraSet(i32 a);
 
@@ -2302,13 +2229,9 @@ extern f32 g_unk02a0f9d8;
 extern NUMTX debris_box_camera_cache;
 extern NUMTX g_unk02a0fb60;
 
-i32 g_timeBarEngineColours[10] = {2130706559, 2130738944, 2130739024,
-                                  2135981904, 2130706512, 2134917247,
-                                  2139029504, 2135949312};
-i32 g_timeBarDefaultColours[16] = {
-    64,         572662336,   17472,      34880,      1140850752, -2013265856,
-    1140868160, -2013231040, 4456512,    8912960,    4473920,    8947776,
-    1145307200, -2004352960, 1145324608, -2004318144};
+i32 g_timeBarEngineColours[10] = {2130706559, 2130738944, 2130739024, 2135981904, 2130706512, 2134917247, 2139029504, 2135949312};
+i32 g_timeBarDefaultColours[16] = {64,      572662336, 17472,   34880,   1140850752, -2013265856, 1140868160, -2013231040,
+                                   4456512, 8912960,   4473920, 8947776, 1145307200, -2004352960, 1145324608, -2004318144};
 i32 do_InstTree = 1;
 i32 g_unk009a6214 = 1;
 i32 NuPortalDebugDraw = -1;

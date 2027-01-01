@@ -7,7 +7,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-i32 GetSfxId(const char *name);
+    i32 GetSfxId(const char *name);
 #ifdef __cplusplus
 }
 #endif

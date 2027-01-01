@@ -13,11 +13,11 @@
 typedef void nufpcomfn(struct nufpar_s *parser);
 
 typedef struct nufparpos_s {
-  i32 line_num;  // 0x00
-  i32 line_pos;  // 0x04
-  i32 char_pos;  // 0x08
-  i32 buf_start; // 0x0c
-  i32 buf_end;   // 0x10
+    i32 line_num;  // 0x00
+    i32 line_pos;  // 0x04
+    i32 char_pos;  // 0x08
+    i32 buf_start; // 0x0c
+    i32 buf_end;   // 0x10
 } NUFPARPOS;
 
 NUFPAR _fpars[4] = {0};
@@ -32,8 +32,8 @@ char *fparbuffers = 0;
 nufpcomfn *fnInterpreterError;
 
 struct NuPadUnk006dd580 {
-  int a;
-  int b;
+    int a;
+    int b;
 };
 
 // Static: NuFParGetWordW keeps line_pos in a register across the store. So
@@ -47,14 +47,14 @@ typedef void nufpcomfn(NUFPAR *parser);
 typedef void nufpcomctxfn(NUFPAR *parser, void *ctx);
 
 typedef struct nufpcomjump_s {
-  char *fn_name;
-  nufpcomctxfn *fn;
+    char *fn_name;
+    nufpcomctxfn *fn;
 } NUFPCOMJUMP;
 
 // The same table as the context-less parser reads it.
 typedef struct nufpcomjmp_noctx_s {
-  char *fn_name;
-  nufpcomfn *fn;
+    char *fn_name;
+    nufpcomfn *fn;
 } NUFPCOMJMP;
 
 extern nufpcomfn *fnInterpreterError;
@@ -72,754 +72,784 @@ f32 NuAToF(char *string);
 int NuAToI(const char *s);
 void NuUnicodeToAscii(char *dst, const unsigned short *src);
 
-void NuFParUnGetWord(NUFPAR *parser) { parser->line_pos = old_line_pos; }
+void NuFParUnGetWord(NUFPAR *parser) {
+    parser->line_pos = old_line_pos;
+}
 
 void NuFParGetPos(NUFPAR *parser, NUFPARPOS *position) {
-  position->line_num = parser->line_num;
-  position->line_pos = parser->line_pos;
-  position->char_pos = parser->char_pos;
-  position->buf_start = parser->buf_start;
-  position->buf_end = parser->buf_end;
+    position->line_num = parser->line_num;
+    position->line_pos = parser->line_pos;
+    position->char_pos = parser->char_pos;
+    position->buf_start = parser->buf_start;
+    position->buf_end = parser->buf_end;
 }
 
 void NuFParSetPos(NUFPAR *parser, NUFPARPOS *position) {
-  parser->char_pos = position->char_pos;
-  parser->line_pos = position->line_pos;
-  if (parser->char_pos < parser->buf_start ||
-      parser->char_pos > parser->buf_end)
-    parser->buf_end = parser->char_pos - 1;
+    parser->char_pos = position->char_pos;
+    parser->line_pos = position->line_pos;
+    if (parser->char_pos < parser->buf_start || parser->char_pos > parser->buf_end) {
+        parser->buf_end = parser->char_pos - 1;
+    }
 }
 
 i32 NuFParPushCom(NUFPAR *parser, void *commands) {
-  if (parser->command_pos >= 7)
-    return -1;
-  parser->command_pos++;
-  parser->jump[parser->command_pos] = commands;
-  parser->jump2[parser->command_pos] = NULL;
-  return parser->command_pos;
+    if (parser->command_pos >= 7) {
+        return -1;
+    }
+    parser->command_pos++;
+    parser->jump[parser->command_pos] = commands;
+    parser->jump2[parser->command_pos] = NULL;
+    return parser->command_pos;
 }
 
 i32 NuFParPushComCTX(NUFPAR *parser, void *commands) {
-  if (parser->command_pos >= 7)
-    return -1;
-  parser->command_pos++;
-  parser->jump[parser->command_pos] = commands;
-  parser->jump2[parser->command_pos] = NULL;
-  return parser->command_pos;
+    if (parser->command_pos >= 7) {
+        return -1;
+    }
+    parser->command_pos++;
+    parser->jump[parser->command_pos] = commands;
+    parser->jump2[parser->command_pos] = NULL;
+    return parser->command_pos;
 }
 
 i32 NuFParPushCom2(NUFPAR *parser, void *commands, void *commands2) {
-  if (parser->command_pos >= 7)
-    return -1;
-  parser->command_pos++;
-  parser->jump[parser->command_pos] = commands;
-  parser->jump2[parser->command_pos] = commands2;
-  return parser->command_pos;
+    if (parser->command_pos >= 7) {
+        return -1;
+    }
+    parser->command_pos++;
+    parser->jump[parser->command_pos] = commands;
+    parser->jump2[parser->command_pos] = commands2;
+    return parser->command_pos;
 }
 
 i32 NuFParPushComCTX2(NUFPAR *parser, void *commands, void *commands2) {
-  if (parser->command_pos >= 7)
-    return -1;
-  parser->command_pos++;
-  parser->jump[parser->command_pos] = commands;
-  parser->jump2[parser->command_pos] = commands2;
-  return parser->command_pos;
+    if (parser->command_pos >= 7) {
+        return -1;
+    }
+    parser->command_pos++;
+    parser->jump[parser->command_pos] = commands;
+    parser->jump2[parser->command_pos] = commands2;
+    return parser->command_pos;
 }
 
 void NuFParPopCom(NUFPAR *parser) {
-  if (parser->command_pos >= 0)
-    parser->command_pos--;
+    if (parser->command_pos >= 0) {
+        parser->command_pos--;
+    }
 }
 
 nufpcomfn *NuFParSetInterpreterErrorHandler(nufpcomfn *fn) {
-  nufpcomfn *old = fnInterpreterError;
-  fnInterpreterError = fn;
-  return old;
+    nufpcomfn *old = fnInterpreterError;
+    fnInterpreterError = fn;
+    return old;
 }
 
 void NuFParInit(i32 max_count, i32 buffer_size) {
-  fpars = _fpars;
-  memset(fpars, 0, sizeof(_fpars));
-  fparbuffers = _fparbuffers;
+    fpars = _fpars;
+    memset(fpars, 0, sizeof(_fpars));
+    fparbuffers = _fparbuffers;
 }
 
 // saga nu2api/nufile/nufpar.cpp with NuFParInit written in; not static here
 // (NuFParCreate in the next TU calls it).
 NUFPAR *NuAllocFPar() {
-  NUFPAR *list = fpars;
-  if (list == NULL) {
-    list = _fpars;
-    fpars = list;
-    memset(list, 0, 4 * sizeof(NUFPAR));
-    fparbuffers = _fparbuffers;
-  }
-
-  for (i32 i = 0; i < 4; i++) {
-    if (list[i].file_buf == NULL) {
-      list += i;
-      memset(list, 0, sizeof(NUFPAR));
-      list->file_buf = &fparbuffers[i * 0x1000];
-      memset(list->file_buf, 0, 0x1000);
-      return list;
+    NUFPAR *list = fpars;
+    if (list == NULL) {
+        list = _fpars;
+        fpars = list;
+        memset(list, 0, 4 * sizeof(NUFPAR));
+        fparbuffers = _fparbuffers;
     }
-  }
-  return NULL;
+
+    for (i32 i = 0; i < 4; i++) {
+        if (list[i].file_buf == NULL) {
+            list += i;
+            memset(list, 0, sizeof(NUFPAR));
+            list->file_buf = &fparbuffers[i * 0x1000];
+            memset(list->file_buf, 0, 0x1000);
+            return list;
+        }
+    }
+    return NULL;
 }
 
-static void NuFreeFPar(NUFPAR *parser) { parser->file_buf = NULL; }
+static void NuFreeFPar(NUFPAR *parser) {
+    parser->file_buf = NULL;
+}
 
 // from saga nu2api/nufile/nufpar.cpp
-void NuFParClose(NUFPAR *parser) { NuFreeFPar(parser); }
+void NuFParClose(NUFPAR *parser) {
+    NuFreeFPar(parser);
+}
 
 int NuFParGetWordW(NUFPAR *parser) {
-  unsigned short *line = (unsigned short *)parser->line_buf;
-  unsigned short *word = (unsigned short *)parser->word_buf;
-  int len = 0;
-  int in_quoted_text = 0;
-  unsigned short c;
+    unsigned short *line = (unsigned short *)parser->line_buf;
+    unsigned short *word = (unsigned short *)parser->word_buf;
+    int len = 0;
+    int in_quoted_text = 0;
+    unsigned short c;
 
-  old_line_pos = parser->line_pos;
-  while (line[CLAMP_WIDE_LINE(parser->line_pos)] != 0) {
-    c = line[parser->line_pos];
-    if (parser->separator_tokens != NULL && !in_quoted_text) {
-      if (NuStrChr((char *)parser->separator_tokens, c) != NULL) {
-        if (len == 0) {
-          word[len] = c;
-          len++;
-          parser->line_pos++;
+    old_line_pos = parser->line_pos;
+    while (line[CLAMP_WIDE_LINE(parser->line_pos)] != 0) {
+        c = line[parser->line_pos];
+        if (parser->separator_tokens != NULL && !in_quoted_text) {
+            if (NuStrChr((char *)parser->separator_tokens, c) != NULL) {
+                if (len == 0) {
+                    word[len] = c;
+                    len++;
+                    parser->line_pos++;
+                }
+                word[CLAMP_WIDE_WORD(len)] = '\0';
+                return len;
+            }
         }
-        word[CLAMP_WIDE_WORD(len)] = '\0';
-        return len;
-      }
-    }
-    if (parser->separator_list != NULL && !in_quoted_text) {
-      if (NuStrChr((char *)parser->separator_list, c) != NULL)
-        c = ' ';
-    }
-    switch (c & 0xff) {
-    case ' ':
-    case ',':
-    case '\t':
-      if (!in_quoted_text) {
-        if (len != 0) {
-          word[CLAMP_WIDE_WORD(len)] = '\0';
-          return len;
+        if (parser->separator_list != NULL && !in_quoted_text) {
+            if (NuStrChr((char *)parser->separator_list, c) != NULL) {
+                c = ' ';
+            }
         }
-        break;
-      }
-    default:
-      if (c == '"') {
-        if (in_quoted_text && line[parser->line_pos + 1] == '"') {
-          word[CLAMP_WIDE_WORD(len)] = c;
-          len++;
-          parser->line_pos++;
-        } else {
-          in_quoted_text = 1 - in_quoted_text;
+        switch (c & 0xff) {
+            case ' ':
+            case ',':
+            case '\t':
+                if (!in_quoted_text) {
+                    if (len != 0) {
+                        word[CLAMP_WIDE_WORD(len)] = '\0';
+                        return len;
+                    }
+                    break;
+                }
+            default:
+                if (c == '"') {
+                    if (in_quoted_text && line[parser->line_pos + 1] == '"') {
+                        word[CLAMP_WIDE_WORD(len)] = c;
+                        len++;
+                        parser->line_pos++;
+                    } else {
+                        in_quoted_text = 1 - in_quoted_text;
+                    }
+                } else {
+                    word[CLAMP_WIDE_WORD(len)] = c;
+                    len++;
+                }
+                break;
         }
-      } else {
-        word[CLAMP_WIDE_WORD(len)] = c;
-        len++;
-      }
-      break;
+        parser->line_pos++;
     }
-    parser->line_pos++;
-  }
-  word[CLAMP_WIDE_WORD(len)] = '\0';
-  return len;
+    word[CLAMP_WIDE_WORD(len)] = '\0';
+    return len;
 }
 
 int NuFParGetWord(NUFPAR *parser) {
-  int len;
-  int in_quoted_text;
-  int found_quotes = 0;
+    int len;
+    int in_quoted_text;
+    int found_quotes = 0;
 
-  if (parser->is_utf16)
-    return NuFParGetWordW(parser);
-  len = 0;
-  in_quoted_text = 0;
-  old_line_pos = parser->line_pos;
-  while (parser->line_buf[CLAMP_LINE(parser->line_pos)] != 0) {
-    char c = parser->line_buf[parser->line_pos];
+    if (parser->is_utf16) {
+        return NuFParGetWordW(parser);
+    }
+    len = 0;
+    in_quoted_text = 0;
+    old_line_pos = parser->line_pos;
+    while (parser->line_buf[CLAMP_LINE(parser->line_pos)] != 0) {
+        char c = parser->line_buf[parser->line_pos];
 
-    if (parser->separator_tokens != NULL && !in_quoted_text) {
-      if (NuStrChr((char *)parser->separator_tokens, c) != NULL) {
-        if (len == 0) {
-          parser->word_buf[len] = c;
-          len++;
-          parser->line_pos++;
+        if (parser->separator_tokens != NULL && !in_quoted_text) {
+            if (NuStrChr((char *)parser->separator_tokens, c) != NULL) {
+                if (len == 0) {
+                    parser->word_buf[len] = c;
+                    len++;
+                    parser->line_pos++;
+                }
+                parser->word_buf[CLAMP_WORD(len)] = '\0';
+                return len;
+            }
         }
-        parser->word_buf[CLAMP_WORD(len)] = '\0';
-        return len;
-      }
-    }
-    if (parser->separator_list != NULL && !in_quoted_text) {
-      if (NuStrChr((char *)parser->separator_list, c) != NULL)
-        c = ' ';
-    }
-    switch (c) {
-    case ' ':
-    case ',':
-    case '\t':
-      if (!in_quoted_text) {
-        if (len != 0) {
-          parser->word_buf[CLAMP_WORD(len)] = '\0';
-          return len;
+        if (parser->separator_list != NULL && !in_quoted_text) {
+            if (NuStrChr((char *)parser->separator_list, c) != NULL) {
+                c = ' ';
+            }
         }
-        break;
-      }
-    default:
-      if (c == '"') {
-        if (in_quoted_text && len == 0) {
-          parser->word_buf[0] = ' ';
-          len = 1;
+        switch (c) {
+            case ' ':
+            case ',':
+            case '\t':
+                if (!in_quoted_text) {
+                    if (len != 0) {
+                        parser->word_buf[CLAMP_WORD(len)] = '\0';
+                        return len;
+                    }
+                    break;
+                }
+            default:
+                if (c == '"') {
+                    if (in_quoted_text && len == 0) {
+                        parser->word_buf[0] = ' ';
+                        len = 1;
+                    }
+                    in_quoted_text = 1 - in_quoted_text;
+                    found_quotes = 1;
+                } else {
+                    parser->word_buf[CLAMP_WORD(len)] = c;
+                    len++;
+                }
+                break;
         }
-        in_quoted_text = 1 - in_quoted_text;
-        found_quotes = 1;
-      } else {
-        parser->word_buf[CLAMP_WORD(len)] = c;
-        len++;
-      }
-      break;
+        parser->line_pos++;
+        if (found_quotes && in_quoted_text == 0 && len == 0) {
+            break;
+        }
     }
-    parser->line_pos++;
-    if (found_quotes && in_quoted_text == 0 && len == 0)
-      break;
-  }
-  parser->word_buf[CLAMP_WORD(len)] = '\0';
-  return len;
+    parser->word_buf[CLAMP_WORD(len)] = '\0';
+    return len;
 }
 
 f32 NuFParGetFloat(NUFPAR *parser) {
-  char buf[64];
+    char buf[64];
 
-  NuFParGetWord(parser);
-  if (parser->is_utf16) {
-    NuUnicodeToAscii(buf, (u16 *)parser->word_buf);
-  } else {
-    char *dst = buf;
-    char *src = parser->word_buf;
-    if (src != 0) {
-      while (*src != '\0') {
-        *dst++ = *src++;
-      }
+    NuFParGetWord(parser);
+    if (parser->is_utf16) {
+        NuUnicodeToAscii(buf, (u16 *)parser->word_buf);
+    } else {
+        char *dst = buf;
+        char *src = parser->word_buf;
+        if (src != 0) {
+            while (*src != '\0') {
+                *dst++ = *src++;
+            }
+        }
+        *dst = '\0';
     }
-    *dst = '\0';
-  }
 
-  if (buf[0] != '\0') {
-    return NuAToF(buf);
-  } else {
-    return 0.0f;
-  }
+    if (buf[0] != '\0') {
+        return NuAToF(buf);
+    } else {
+        return 0.0f;
+    }
 }
 
 void NuFParGetOptionalFloat(NUFPAR *parser, f32 *value) {
-  char buf[64];
+    char buf[64];
 
-  NuFParGetWord(parser);
-  if (parser->is_utf16) {
-    NuUnicodeToAscii(buf, (u16 *)parser->word_buf);
-  } else {
-    char *dst = buf;
-    char *src = parser->word_buf;
-    if (src != 0) {
-      while (*src != '\0') {
-        *dst++ = *src++;
-      }
+    NuFParGetWord(parser);
+    if (parser->is_utf16) {
+        NuUnicodeToAscii(buf, (u16 *)parser->word_buf);
+    } else {
+        char *dst = buf;
+        char *src = parser->word_buf;
+        if (src != 0) {
+            while (*src != '\0') {
+                *dst++ = *src++;
+            }
+        }
+        *dst = '\0';
     }
-    *dst = '\0';
-  }
-  if (value != 0 && buf[0] != '\0') {
-    *value = NuAToF(buf);
-    if (*value == 0.0f)
-      parser->line_pos = old_line_pos;
-  }
+    if (value != 0 && buf[0] != '\0') {
+        *value = NuAToF(buf);
+        if (*value == 0.0f) {
+            parser->line_pos = old_line_pos;
+        }
+    }
 }
 
 void NuFParGetOptionalFloat2(NUFPAR *parser, f32 *value) {
-  NuFParGetWord(parser);
-  if (value != 0 && parser->word_buf[0] >= '0' && parser->word_buf[0] <= '9')
-    *value = NuAToF(parser->word_buf);
-  else
-    parser->line_pos = old_line_pos;
+    NuFParGetWord(parser);
+    if (value != 0 && parser->word_buf[0] >= '0' && parser->word_buf[0] <= '9') {
+        *value = NuAToF(parser->word_buf);
+    } else {
+        parser->line_pos = old_line_pos;
+    }
 }
 
 void NuFParGetOptionalInt(NUFPAR *parser, i32 *value) {
-  char buf[64];
+    char buf[64];
 
-  NuFParGetWord(parser);
-  if (parser->is_utf16) {
-    NuUnicodeToAscii(buf, (u16 *)parser->word_buf);
-  } else {
-    char *dst = buf;
-    char *src = parser->word_buf;
-    if (src != 0) {
-      while (*src != '\0') {
-        *dst++ = *src++;
-      }
+    NuFParGetWord(parser);
+    if (parser->is_utf16) {
+        NuUnicodeToAscii(buf, (u16 *)parser->word_buf);
+    } else {
+        char *dst = buf;
+        char *src = parser->word_buf;
+        if (src != 0) {
+            while (*src != '\0') {
+                *dst++ = *src++;
+            }
+        }
+        *dst = '\0';
     }
-    *dst = '\0';
-  }
-  if (value != 0 && buf[0] != '\0') {
-    *value = NuAToI(buf);
-    if (*value == 0)
-      parser->line_pos = old_line_pos;
-  }
+    if (value != 0 && buf[0] != '\0') {
+        *value = NuAToI(buf);
+        if (*value == 0) {
+            parser->line_pos = old_line_pos;
+        }
+    }
 }
 
 i32 NuFParGetInt(NUFPAR *parser) {
-  char buf[64];
+    char buf[64];
 
-  NuFParGetWord(parser);
-  if (parser->is_utf16) {
-    NuUnicodeToAscii(buf, (u16 *)parser->word_buf);
-  } else {
-    char *dst = buf;
-    char *src = parser->word_buf;
-    if (src != 0) {
-      while (*src != '\0') {
-        *dst++ = *src++;
-      }
-    }
-    *dst = '\0';
-  }
-
-  if (buf[0] != '\0') {
-    if (buf[0] == '$') {
-      return NuHexStringToI(buf + 1);
-    } else if (buf[0] == '0' && (buf[1] == 'x' || buf[1] == 'X')) {
-      return NuHexStringToI(buf + 2);
+    NuFParGetWord(parser);
+    if (parser->is_utf16) {
+        NuUnicodeToAscii(buf, (u16 *)parser->word_buf);
     } else {
-      return NuAToI(buf);
+        char *dst = buf;
+        char *src = parser->word_buf;
+        if (src != 0) {
+            while (*src != '\0') {
+                *dst++ = *src++;
+            }
+        }
+        *dst = '\0';
     }
-  } else {
-    return 0;
-  }
+
+    if (buf[0] != '\0') {
+        if (buf[0] == '$') {
+            return NuHexStringToI(buf + 1);
+        } else if (buf[0] == '0' && (buf[1] == 'x' || buf[1] == 'X')) {
+            return NuHexStringToI(buf + 2);
+        } else {
+            return NuAToI(buf);
+        }
+    } else {
+        return 0;
+    }
 }
 
 int NuFParGetIntRDP(NUFPAR *parser) {
-  char buf[64];
+    char buf[64];
 
-  NuFParGetWord(parser);
-  if (parser->is_utf16)
-    NuUnicodeToAscii(buf, (unsigned short *)parser->word_buf);
-  else
-    NuStrCpy(buf, parser->word_buf);
-  if (buf[0] != '\0')
-    return NuRDPI(buf);
-  return 0;
+    NuFParGetWord(parser);
+    if (parser->is_utf16) {
+        NuUnicodeToAscii(buf, (unsigned short *)parser->word_buf);
+    } else {
+        NuStrCpy(buf, parser->word_buf);
+    }
+    if (buf[0] != '\0') {
+        return NuRDPI(buf);
+    }
+    return 0;
 }
 
 float NuFParGetFloatRDP(NUFPAR *parser) {
-  char buf[64];
+    char buf[64];
 
-  NuFParGetWord(parser);
-  if (parser->is_utf16)
-    NuUnicodeToAscii(buf, (unsigned short *)parser->word_buf);
-  else
-    NuStrCpy(buf, parser->word_buf);
-  if (buf[0] != '\0')
-    return NuRDPF(buf);
-  return 0.0f;
+    NuFParGetWord(parser);
+    if (parser->is_utf16) {
+        NuUnicodeToAscii(buf, (unsigned short *)parser->word_buf);
+    } else {
+        NuStrCpy(buf, parser->word_buf);
+    }
+    if (buf[0] != '\0') {
+        return NuRDPF(buf);
+    }
+    return 0.0f;
 }
 
 i32 NuFParInterpretWord(NUFPAR *parser) {
-  char buffer[64];
-  i32 index;
-  NUFPCOMJMP *commands;
+    char buffer[64];
+    i32 index;
+    NUFPCOMJMP *commands;
 
-  if (parser->is_utf16 != 0) {
-    NuUnicodeToAscii(buffer, (u16 *)parser->word_buf);
-  } else {
-    NuStrCpy(buffer, parser->word_buf);
-  }
-  if (buffer[0] == '\0') {
-    return 0;
-  }
-  if (buffer[0] == ';') {
-    return 0;
-  }
-
-  if (parser->command_pos >= 0) {
-    commands = (NUFPCOMJMP *)parser->jump_ctx[parser->command_pos];
-    for (index = 0; commands[index].fn_name != 0; index++) {
-      if (NuStrICmp(commands[index].fn_name, buffer) == 0) {
-        commands[index].fn(parser);
-        return 1;
-      }
+    if (parser->is_utf16 != 0) {
+        NuUnicodeToAscii(buffer, (u16 *)parser->word_buf);
+    } else {
+        NuStrCpy(buffer, parser->word_buf);
     }
-    if (parser->jump_ctx2[parser->command_pos] != 0) {
-      commands = (NUFPCOMJMP *)parser->jump_ctx2[parser->command_pos];
-      for (index = 0; commands[index].fn_name != 0; index++) {
-        if (NuStrICmp(commands[index].fn_name, buffer) == 0) {
-          commands[index].fn(parser);
-          return 1;
+    if (buffer[0] == '\0') {
+        return 0;
+    }
+    if (buffer[0] == ';') {
+        return 0;
+    }
+
+    if (parser->command_pos >= 0) {
+        commands = (NUFPCOMJMP *)parser->jump_ctx[parser->command_pos];
+        for (index = 0; commands[index].fn_name != 0; index++) {
+            if (NuStrICmp(commands[index].fn_name, buffer) == 0) {
+                commands[index].fn(parser);
+                return 1;
+            }
         }
-      }
+        if (parser->jump_ctx2[parser->command_pos] != 0) {
+            commands = (NUFPCOMJMP *)parser->jump_ctx2[parser->command_pos];
+            for (index = 0; commands[index].fn_name != 0; index++) {
+                if (NuStrICmp(commands[index].fn_name, buffer) == 0) {
+                    commands[index].fn(parser);
+                    return 1;
+                }
+            }
+        }
     }
-  }
 
-  if (fnInterpreterError != 0) {
-    fnInterpreterError(parser);
-  }
-  return 0;
+    if (fnInterpreterError != 0) {
+        fnInterpreterError(parser);
+    }
+    return 0;
 }
 
 i32 NuFParInterpretWordCTX(NUFPAR *parser, void *ctx) {
-  char buffer[64];
-  i32 index;
-  NUFPCOMJUMP *commands;
+    char buffer[64];
+    i32 index;
+    NUFPCOMJUMP *commands;
 
-  if (parser->is_utf16 != 0) {
-    NuUnicodeToAscii(buffer, (u16 *)parser->word_buf);
-  } else {
-    NuStrCpy(buffer, parser->word_buf);
-  }
-  if (buffer[0] == '\0') {
-    return 0;
-  }
-  if (buffer[0] == ';') {
-    return 0;
-  }
-
-  if (parser->command_pos >= 0) {
-    commands = parser->jump_ctx[parser->command_pos];
-    for (index = 0; commands[index].fn_name != 0; index++) {
-      if (NuStrICmp(commands[index].fn_name, buffer) == 0) {
-        commands[index].fn(parser, ctx);
-        return 1;
-      }
+    if (parser->is_utf16 != 0) {
+        NuUnicodeToAscii(buffer, (u16 *)parser->word_buf);
+    } else {
+        NuStrCpy(buffer, parser->word_buf);
     }
-    if (parser->jump_ctx2[parser->command_pos] != 0) {
-      commands = parser->jump_ctx2[parser->command_pos];
-      for (index = 0; commands[index].fn_name != 0; index++) {
-        if (NuStrICmp(commands[index].fn_name, buffer) == 0) {
-          commands[index].fn(parser, ctx);
-          return 1;
+    if (buffer[0] == '\0') {
+        return 0;
+    }
+    if (buffer[0] == ';') {
+        return 0;
+    }
+
+    if (parser->command_pos >= 0) {
+        commands = parser->jump_ctx[parser->command_pos];
+        for (index = 0; commands[index].fn_name != 0; index++) {
+            if (NuStrICmp(commands[index].fn_name, buffer) == 0) {
+                commands[index].fn(parser, ctx);
+                return 1;
+            }
         }
-      }
+        if (parser->jump_ctx2[parser->command_pos] != 0) {
+            commands = parser->jump_ctx2[parser->command_pos];
+            for (index = 0; commands[index].fn_name != 0; index++) {
+                if (NuStrICmp(commands[index].fn_name, buffer) == 0) {
+                    commands[index].fn(parser, ctx);
+                    return 1;
+                }
+            }
+        }
     }
-  }
 
-  if (fnInterpreterError != 0) {
-    fnInterpreterError(parser);
-  }
-  return 0;
+    if (fnInterpreterError != 0) {
+        fnInterpreterError(parser);
+    }
+    return 0;
 }
 
 void NuFParSuspend(NUFPAR *parser) {
-  if (parser->file_handle >= 0x400 && parser->file_handle < 0x800)
-    return;
-  if (parser->file_name[0] == '\0' || parser->file_handle == 0)
-    Unk006d2480();
-  NuFileClose(parser->file_handle);
-  parser->file_handle = 0;
+    if (parser->file_handle >= 0x400 && parser->file_handle < 0x800) {
+        return;
+    }
+    if (parser->file_name[0] == '\0' || parser->file_handle == 0) {
+        Unk006d2480();
+    }
+    NuFileClose(parser->file_handle);
+    parser->file_handle = 0;
 }
 
 void NuFParDestroy(nufpar_s *p_) {
-  NuPadUnk006dd580 *p = (NuPadUnk006dd580 *)p_;
-  p->a = 0;
-  NuFileClose(p->b);
+    NuPadUnk006dd580 *p = (NuPadUnk006dd580 *)p_;
+    p->a = 0;
+    NuFileClose(p->b);
 }
 
 void NuFParResume(NUFPAR *parser) {
-  if (parser->file_handle >= 0x400 && parser->file_handle < 0x800)
-    return;
-  if (parser->file_name[0] == '\0')
-    Unk006d2480();
-  parser->file_handle = NuFileOpen(parser->file_name, 0);
-  if (parser->file_handle == 0)
-    Unk006d2480();
-  NuFileSeek(parser->file_handle, parser->char_pos, 0);
-  parser->buf_end = parser->char_pos - 1;
+    if (parser->file_handle >= 0x400 && parser->file_handle < 0x800) {
+        return;
+    }
+    if (parser->file_name[0] == '\0') {
+        Unk006d2480();
+    }
+    parser->file_handle = NuFileOpen(parser->file_name, 0);
+    if (parser->file_handle == 0) {
+        Unk006d2480();
+    }
+    NuFileSeek(parser->file_handle, parser->char_pos, 0);
+    parser->buf_end = parser->char_pos - 1;
 }
 
 char NuGetChar(NUFPAR *parser) {
-  char c;
-  int len;
-  int read_to = parser->buf_end >= 0 ? parser->buf_end : 0;
+    char c;
+    int len;
+    int read_to = parser->buf_end >= 0 ? parser->buf_end : 0;
 
-  if (parser->char_pos > parser->buf_end) {
-    if (parser->buf_end < parser->size) {
-      len = NuFileRead(parser->file_handle, parser->file_buf,
-                       parser->size - read_to <= 0x1000 ? parser->size - read_to
-                                                        : 0x1000);
-      parser->buf_start = parser->buf_end + 1;
-      parser->buf_end += len;
-    } else {
-      return '\0';
+    if (parser->char_pos > parser->buf_end) {
+        if (parser->buf_end < parser->size) {
+            len = NuFileRead(parser->file_handle, parser->file_buf, parser->size - read_to <= 0x1000 ? parser->size - read_to : 0x1000);
+            parser->buf_start = parser->buf_end + 1;
+            parser->buf_end += len;
+        } else {
+            return '\0';
+        }
+        if (len == 0) {
+            return '\0';
+        }
     }
-    if (len == 0)
-      return '\0';
-  }
-  c = parser->file_buf[parser->char_pos - parser->buf_start];
-  parser->char_pos++;
-  return c;
+    c = parser->file_buf[parser->char_pos - parser->buf_start];
+    parser->char_pos++;
+    return c;
 }
 
 unsigned short NuGetWChar(NUFPAR *parser) {
-  unsigned char lo;
-  unsigned char hi;
-  unsigned short c;
+    unsigned char lo;
+    unsigned char hi;
+    unsigned short c;
 
-  lo = NuGetChar(parser);
-  hi = NuGetChar(parser);
-  c = lo + (hi << 8);
-  return c;
+    lo = NuGetChar(parser);
+    hi = NuGetChar(parser);
+    c = lo + (hi << 8);
+    return c;
 }
 
 int NuFParGetLineW(NUFPAR *parser) {
-  unsigned short c;
-  int len;
-  unsigned short *line;
-  int at_end_of_line;
-  int is_done;
-  int in_quoted_text;
+    unsigned short c;
+    int len;
+    unsigned short *line;
+    int at_end_of_line;
+    int is_done;
+    int in_quoted_text;
 
-  in_quoted_text = 0;
-  line = (unsigned short *)parser->line_buf;
-  len = 0;
-  parser->line_pos = 0;
-  parser->line_num++;
-  is_done = 0;
+    in_quoted_text = 0;
+    line = (unsigned short *)parser->line_buf;
+    len = 0;
+    parser->line_pos = 0;
+    parser->line_num++;
+    is_done = 0;
 
-  do {
-    c = NuGetWChar(parser);
-    switch (c) {
-    case '\r':
-      NuGetWChar(parser);
-    case '\n':
-      if (len == 0 || !is_done) {
-        parser->line_num++;
-        is_done = 0;
-        break;
-      }
-    case '\0':
-      line[len] = '\0';
-      return len;
-    case '"':
-      in_quoted_text = 1 - in_quoted_text;
-      is_done = 1;
-      line[len & ((parser->word_buf_size >> 1) - 1)] = c;
-      len++;
-      break;
-    case ';':
-      if (!in_quoted_text) {
-        if (len == 0 || !is_done) {
-          at_end_of_line = 0;
-          do {
-            c = NuGetWChar(parser);
-            switch (c) {
+    do {
+        c = NuGetWChar(parser);
+        switch (c) {
             case '\r':
-              NuGetWChar(parser);
+                NuGetWChar(parser);
             case '\n':
+                if (len == 0 || !is_done) {
+                    parser->line_num++;
+                    is_done = 0;
+                    break;
+                }
             case '\0':
-              at_end_of_line = 1;
-              break;
+                line[len] = '\0';
+                return len;
+            case '"':
+                in_quoted_text = 1 - in_quoted_text;
+                is_done = 1;
+                line[len & ((parser->word_buf_size >> 1) - 1)] = c;
+                len++;
+                break;
+            case ';':
+                if (!in_quoted_text) {
+                    if (len == 0 || !is_done) {
+                        at_end_of_line = 0;
+                        do {
+                            c = NuGetWChar(parser);
+                            switch (c) {
+                                case '\r':
+                                    NuGetWChar(parser);
+                                case '\n':
+                                case '\0':
+                                    at_end_of_line = 1;
+                                    break;
+                                default:
+                                    break;
+                            }
+                        } while (!at_end_of_line);
+                        len = 0;
+                        parser->line_pos = 0;
+                        parser->line_num++;
+                        is_done = 0;
+                    } else {
+                        do {
+                            c = NuGetWChar(parser);
+                            switch (c) {
+                                case '\r':
+                                    NuGetWChar(parser);
+                                case '\n':
+                                case '\0':
+                                    line[len] = '\0';
+                                    return len;
+                                default:
+                                    break;
+                            }
+                        } while (1);
+                        return len;
+                    }
+                    break;
+                }
             default:
-              break;
-            }
-          } while (!at_end_of_line);
-          len = 0;
-          parser->line_pos = 0;
-          parser->line_num++;
-          is_done = 0;
-        } else {
-          do {
-            c = NuGetWChar(parser);
-            switch (c) {
-            case '\r':
-              NuGetWChar(parser);
-            case '\n':
-            case '\0':
-              line[len] = '\0';
-              return len;
-            default:
-              break;
-            }
-          } while (1);
-          return len;
+                is_done = 1;
+            case '\t':
+            case ' ':
+                line[len & ((parser->word_buf_size >> 1) - 1)] = c;
+                len++;
+                break;
         }
-        break;
-      }
-    default:
-      is_done = 1;
-    case '\t':
-    case ' ':
-      line[len & ((parser->word_buf_size >> 1) - 1)] = c;
-      len++;
-      break;
-    }
-  } while (1);
+    } while (1);
 }
 
 int NuFParGetLine(NUFPAR *parser) {
-  char c;
-  int len;
-  int at_end_of_line;
-  int is_done;
-  int in_quoted_text;
+    char c;
+    int len;
+    int at_end_of_line;
+    int is_done;
+    int in_quoted_text;
 
-  in_quoted_text = 0;
-  if (parser->is_utf16)
-    return NuFParGetLineW(parser);
-  len = 0;
-  parser->line_pos = 0;
-  parser->line_num++;
-  is_done = 0;
-
-  do {
-    c = NuGetChar(parser);
-    switch (c) {
-    case '\r':
-      NuGetChar(parser);
-    case '\n':
-      if (len == 0 || !is_done) {
-        parser->line_num++;
-        is_done = 0;
-        break;
-      }
-    case '\0':
-      parser->line_buf[len] = '\0';
-      return len;
-    case '"':
-      in_quoted_text = 1 - in_quoted_text;
-      is_done = 1;
-      parser->line_buf[len & (parser->line_buf_size - 1)] = c;
-      len++;
-      break;
-    case ';':
-      if (!in_quoted_text) {
-        if (len == 0 || !is_done) {
-          at_end_of_line = 0;
-          do {
-            c = NuGetChar(parser);
-            switch (c) {
-            case '\r':
-              NuGetChar(parser);
-            case '\n':
-            case '\0':
-              at_end_of_line = 1;
-              break;
-            default:
-              break;
-            }
-          } while (!at_end_of_line);
-          len = 0;
-          parser->line_pos = 0;
-          parser->line_num++;
-          is_done = 0;
-        } else {
-          do {
-            c = NuGetChar(parser);
-            switch (c) {
-            case '\r':
-              NuGetChar(parser);
-            case '\n':
-            case '\0':
-              parser->line_buf[len] = '\0';
-              return len;
-            default:
-              break;
-            }
-          } while (1);
-          return len;
-        }
-        break;
-      }
-    default:
-      is_done = 1;
-    case '\t':
-    case ' ':
-      parser->line_buf[len & (parser->line_buf_size - 1)] = c;
-      len++;
-      break;
+    in_quoted_text = 0;
+    if (parser->is_utf16) {
+        return NuFParGetLineW(parser);
     }
-  } while (1);
+    len = 0;
+    parser->line_pos = 0;
+    parser->line_num++;
+    is_done = 0;
+
+    do {
+        c = NuGetChar(parser);
+        switch (c) {
+            case '\r':
+                NuGetChar(parser);
+            case '\n':
+                if (len == 0 || !is_done) {
+                    parser->line_num++;
+                    is_done = 0;
+                    break;
+                }
+            case '\0':
+                parser->line_buf[len] = '\0';
+                return len;
+            case '"':
+                in_quoted_text = 1 - in_quoted_text;
+                is_done = 1;
+                parser->line_buf[len & (parser->line_buf_size - 1)] = c;
+                len++;
+                break;
+            case ';':
+                if (!in_quoted_text) {
+                    if (len == 0 || !is_done) {
+                        at_end_of_line = 0;
+                        do {
+                            c = NuGetChar(parser);
+                            switch (c) {
+                                case '\r':
+                                    NuGetChar(parser);
+                                case '\n':
+                                case '\0':
+                                    at_end_of_line = 1;
+                                    break;
+                                default:
+                                    break;
+                            }
+                        } while (!at_end_of_line);
+                        len = 0;
+                        parser->line_pos = 0;
+                        parser->line_num++;
+                        is_done = 0;
+                    } else {
+                        do {
+                            c = NuGetChar(parser);
+                            switch (c) {
+                                case '\r':
+                                    NuGetChar(parser);
+                                case '\n':
+                                case '\0':
+                                    parser->line_buf[len] = '\0';
+                                    return len;
+                                default:
+                                    break;
+                            }
+                        } while (1);
+                        return len;
+                    }
+                    break;
+                }
+            default:
+                is_done = 1;
+            case '\t':
+            case ' ':
+                parser->line_buf[len & (parser->line_buf_size - 1)] = c;
+                len++;
+                break;
+        }
+    } while (1);
 }
 
 NUFPAR *NuFParOpen(int file_handle) {
-  NUFPAR *parser = NuAllocFPar();
-  if (parser != 0) {
-    parser->file_handle = file_handle;
-    parser->buf_end = -1;
-    parser->line_num = -1;
-    parser->command_pos = -1;
-    parser->separator_list = 0;
-    parser->separator_tokens = 0;
-    parser->line_buf = parser->line_buf_store;
-    parser->word_buf = parser->word_buf_store;
-    parser->line_buf_size = 0x400;
-    parser->word_buf_size = 0x400;
+    NUFPAR *parser = NuAllocFPar();
+    if (parser != 0) {
+        parser->file_handle = file_handle;
+        parser->buf_end = -1;
+        parser->line_num = -1;
+        parser->command_pos = -1;
+        parser->separator_list = 0;
+        parser->separator_tokens = 0;
+        parser->line_buf = parser->line_buf_store;
+        parser->word_buf = parser->word_buf_store;
+        parser->line_buf_size = 0x400;
+        parser->word_buf_size = 0x400;
 
-    unsigned short first = 0;
-    NuFileRead(file_handle, &first, 2);
-    parser->is_utf16 = 0;
-    parser->is_utf8 = 0;
+        unsigned short first = 0;
+        NuFileRead(file_handle, &first, 2);
+        parser->is_utf16 = 0;
+        parser->is_utf8 = 0;
 
-    unsigned char next;
-    if (first == 0xfffe) {
-      parser->is_utf16 = 2;
-    } else if (first == 0xfeff) {
-      parser->is_utf16 = 1;
-    } else if (first == 0xbbef) {
-      next = NuFileReadUnsignedChar(file_handle);
-      if (next == 0xbf)
-        parser->is_utf8 = 1;
-    } else if (first == 0xefbb) {
-      next = NuFileReadUnsignedChar(file_handle);
-      if (next == 0xbf)
-        parser->is_utf8 = 2;
+        unsigned char next;
+        if (first == 0xfffe) {
+            parser->is_utf16 = 2;
+        } else if (first == 0xfeff) {
+            parser->is_utf16 = 1;
+        } else if (first == 0xbbef) {
+            next = NuFileReadUnsignedChar(file_handle);
+            if (next == 0xbf) {
+                parser->is_utf8 = 1;
+            }
+        } else if (first == 0xefbb) {
+            next = NuFileReadUnsignedChar(file_handle);
+            if (next == 0xbf) {
+                parser->is_utf8 = 2;
+            }
+        }
+        if (parser->is_utf16 == 0 && parser->is_utf8 == 0) {
+            NuFileSeek(file_handle, 0, 0);
+        }
+        parser->size = (int)NuFileOpenSize(file_handle);
     }
-    if (parser->is_utf16 == 0 && parser->is_utf8 == 0)
-      NuFileSeek(file_handle, 0, 0);
-    parser->size = (int)NuFileOpenSize(file_handle);
-  }
-  return parser;
+    return parser;
 }
 
 NUFPAR *NuFParCreate(char *filename) {
-  int file_handle;
+    int file_handle;
 
-  if (NuFileExists(filename)) {
-    file_handle = NuFileOpen(filename, 0);
-    if (file_handle != 0) {
-      NUFPAR *parser = NuFParOpen(file_handle);
-      if (parser != 0) {
-        NuStrCpy(parser->file_name, filename);
-        return parser;
-      }
-      NuFileClose(file_handle);
+    if (NuFileExists(filename)) {
+        file_handle = NuFileOpen(filename, 0);
+        if (file_handle != 0) {
+            NUFPAR *parser = NuFParOpen(file_handle);
+            if (parser != 0) {
+                NuStrCpy(parser->file_name, filename);
+                return parser;
+            }
+            NuFileClose(file_handle);
+        }
     }
-  }
-  return 0;
+    return 0;
 }
 
 NUFPAR *NuFParCreateGivenFH(char *filename, int file_handle) {
-  if (file_handle != 0) {
-    NUFPAR *parser = NuFParOpen(file_handle);
-    if (parser != 0) {
-      NuStrCpy(parser->file_name, filename);
-      return parser;
+    if (file_handle != 0) {
+        NUFPAR *parser = NuFParOpen(file_handle);
+        if (parser != 0) {
+            NuStrCpy(parser->file_name, filename);
+            return parser;
+        }
+        NuFileClose(file_handle);
     }
-    NuFileClose(file_handle);
-  }
-  return 0;
+    return 0;
 }
 
 NUFPAR *NuFParCreateMem(char *name, char *buffer, i32 bufferSize) {
-  if (bufferSize != 0 && buffer != 0) {
-    i32 file_handle = NuMemFileOpen(buffer, bufferSize, 0);
-    if (file_handle != 0) {
-      NUFPAR *parser = NuFParOpen(file_handle);
-      if (parser != 0) {
-        NuStrCpy(parser->file_name, name);
-        return parser;
-      }
+    if (bufferSize != 0 && buffer != 0) {
+        i32 file_handle = NuMemFileOpen(buffer, bufferSize, 0);
+        if (file_handle != 0) {
+            NUFPAR *parser = NuFParOpen(file_handle);
+            if (parser != 0) {
+                NuStrCpy(parser->file_name, name);
+                return parser;
+            }
 
-      NuFileClose(file_handle);
+            NuFileClose(file_handle);
+        }
     }
-  }
 
-  return 0;
+    return 0;
 }

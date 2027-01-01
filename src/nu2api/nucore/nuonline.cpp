@@ -7,43 +7,55 @@ int NuOnlineHasPlayerSignedInPS(int player);
 int NuOnlineHasPlayerDownloadedPS(int player);
 int NuOnlineAchievementAchievedPS(int achievement, void *callback);
 
-int NuOnlineAchievementAchievedExPS(int player, int achievement,
-                                    void *callback);
+int NuOnlineAchievementAchievedExPS(int player, int achievement, void *callback);
 
-void NuOnlineInit(void) { NuOnlineInitPS(); }
-
-void NuOnlineSignInPlayer(int player) {}
-
-int NuOnlineHasPlayerSignedIn(int player) {
-  return NuOnlineHasPlayerSignedInPS(player);
+void NuOnlineInit(void) {
+    NuOnlineInitPS();
 }
 
-int NuOnlineHasPlayerSignedInEx(int player) { return 0; }
+void NuOnlineSignInPlayer(int player) {
+}
+
+int NuOnlineHasPlayerSignedIn(int player) {
+    return NuOnlineHasPlayerSignedInPS(player);
+}
+
+int NuOnlineHasPlayerSignedInEx(int player) {
+    return 0;
+}
 
 int NuOnlineHasPlayerDownloaded(int player) {
-  return NuOnlineHasPlayerDownloadedPS(player);
+    return NuOnlineHasPlayerDownloadedPS(player);
 }
 
 int NuOnlineAchievementAchieved(int achievement, void *callback) {
-  return NuOnlineAchievementAchievedPS(achievement, callback);
+    return NuOnlineAchievementAchievedPS(achievement, callback);
 }
 
 int NuOnlineAchievementAchievedEx(int player, int achievement, void *callback) {
-  return NuOnlineAchievementAchievedExPS(player, achievement, callback);
+    return NuOnlineAchievementAchievedExPS(player, achievement, callback);
 }
 
-void NuOnlineSetPresenceMode(int mode) {}
+void NuOnlineSetPresenceMode(int mode) {
+}
 
-void NuOnlineSetPresenceModeEx(int player, int mode) {}
+void NuOnlineSetPresenceModeEx(int player, int mode) {
+}
 
-void NuOnlineSetDefaultPresenceMode(int mode) {}
+void NuOnlineSetDefaultPresenceMode(int mode) {
+}
 
-void NuOnlineSetContext(int context, int value) {}
+void NuOnlineSetContext(int context, int value) {
+}
 
-void NuOnlineSetContextEx(int player, int context, int value) {}
+void NuOnlineSetContextEx(int player, int context, int value) {
+}
 
-void NuOnlineSetDefaultContext(int context, int value) {}
+void NuOnlineSetDefaultContext(int context, int value) {
+}
 
-void NuOnlineSetProperty(int property, void *value) {}
+void NuOnlineSetProperty(int property, void *value) {
+}
 
-void NuOnlineSetPropertyEx(int player, int property, void *value) {}
+void NuOnlineSetPropertyEx(int player, int property, void *value) {
+}

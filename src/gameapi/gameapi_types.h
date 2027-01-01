@@ -10,163 +10,165 @@ struct PLAYERITEMTYPE_s;
 struct nuvec_s;
 
 struct APICHARACTERMODELLIST_s {
-  i16 model_id;
-  u8 load;
-  u8 pad03;
+    i16 model_id;
+    u8 load;
+    u8 pad03;
 };
 
 struct APIDEBRISENTRY_s {
-  i32 effect;      // 0x00
-  char name[0x10]; // 0x04
+    i32 effect;      // 0x00
+    char name[0x10]; // 0x04
 };
 
 struct APIDEBRISSYS_s {
-  i32 named_count;           // 0x00
-  i32 capacity;              // 0x04
-  APIDEBRISENTRY_s *entries; // 0x08
+    i32 named_count;           // 0x00
+    i32 capacity;              // 0x04
+    APIDEBRISENTRY_s *entries; // 0x08
 };
 
 typedef struct AREASAVE_s {
-  u8 done[2];
-  u8 open;
-  u8 area_complete;
-  u8 minikit_order; // the how manieth complete one
-  u8 minikit_count;
-  u8 minikit_complete;
-  union {
-    u8 flags7; // 0x07
-    struct {
-      u8 red_brick : 1;
-      u8 challenge_complete : 1;
-      u8 minikit_bought : 1; // the hub's
+    u8 done[2];
+    u8 open;
+    u8 area_complete;
+    u8 minikit_order; // the how manieth complete one
+    u8 minikit_count;
+    u8 minikit_complete;
+
+    union {
+        u8 flags7; // 0x07
+
+        struct {
+            u8 red_brick : 1;
+            u8 challenge_complete : 1;
+            u8 minikit_bought : 1; // the hub's
+        };
     };
-  };
-  f32 challenge_trial_time; // 0x08
+
+    f32 challenge_trial_time; // 0x08
 } AREASAVE_s;
 
 typedef struct COINPACKET_s {
-  u32 coins;              // 0x00
-  f32 scale;              // 0x04
-  u16 lastcoin;           // 0x08
-  u8 active;              // 0x0a
-  u8 field_0xb;           // 0x0b
-  f32 double_score_timer; // 0x0c
+    u32 coins;              // 0x00
+    f32 scale;              // 0x04
+    u16 lastcoin;           // 0x08
+    u8 active;              // 0x0a
+    u8 field_0xb;           // 0x0b
+    f32 double_score_timer; // 0x0c
 } COINPACKET;
 
 struct FADETYPE {
-  i32 type;
+    i32 type;
 };
 
 struct GAMEMENU_s {
-  u8 pad_0x0[0x14];
-  i16 menu;
-  u8 pad_0x16[0xca];
+    u8 pad_0x0[0x14];
+    i16 menu;
+    u8 pad_0x16[0xca];
 };
 
 struct GIZMOPICKUPTYPE_s {
-  u8 pad_0x0[0x4];
-  char *sfx;
-  u8 pad_0x8[0x4];
-  char code;
-  u8 variants;
-  u8 flags;
-  u8 pad_0xf[0x3];
-  u16 score;
-  f32 f14;
-  f32 f18;
-  f32 f1c;
-  u8 pad_0x20[0x8];
-  void (*collect)(struct WORLDINFO_s *world, struct GIZMOPICKUP_s *pickup,
-                  i32 a, struct GameObject_s *object, i32 b); // 0x28
-  i16 debris;
-  u8 pad_0x2e[0x6];
-  f32 f34;
-  f32 f38;
+    u8 pad_0x0[0x4];
+    char *sfx;
+    u8 pad_0x8[0x4];
+    char code;
+    u8 variants;
+    u8 flags;
+    u8 pad_0xf[0x3];
+    u16 score;
+    f32 f14;
+    f32 f18;
+    f32 f1c;
+    u8 pad_0x20[0x8];
+    void (*collect)(struct WORLDINFO_s *world, struct GIZMOPICKUP_s *pickup, i32 a, struct GameObject_s *object, i32 b); // 0x28
+    i16 debris;
+    u8 pad_0x2e[0x6];
+    f32 f34;
+    f32 f38;
 };
 
 typedef struct HINT { // size 0x1c
 
-  union { // size 0xc
+    union { // size 0xc
 
-    struct {                // size 0xc
-      i16 id;               // 0x00
-      u8 flags;             // 0x02
-      i8 colour_index;      // 0x03
-      u32 price;            // 0x04
-      f32 display_duration; // 0x08
-    };
-  }; // 0x00
+        struct {                  // size 0xc
+            i16 id;               // 0x00
+            u8 flags;             // 0x02
+            i8 colour_index;      // 0x03
+            u32 price;            // 0x04
+            f32 display_duration; // 0x08
+        };
+    }; // 0x00
 
-  f32 repeat_delay; // 0x0c
+    f32 repeat_delay; // 0x0c
 
-  union { // size 0x4
-    i32 (*update_fn)(struct HINT *);
-    u8 unknown_10[4];
-  }; // 0x10
+    union { // size 0x4
+        i32 (*update_fn)(struct HINT *);
+        u8 unknown_10[4];
+    }; // 0x10
 
-  u8 completed;     // 0x14
-  u8 unknown_15[3]; // 0x15
-  f32 cooldown;     // 0x18
+    u8 completed;     // 0x14
+    u8 unknown_15[3]; // 0x15
+    f32 cooldown;     // 0x18
 } HINT;
 
 typedef struct HINTSYS { // size 0x1c
-  HINT *hints;           // 0x00
-  HINT *active_hint;     // 0x04
-  u8 unknown8;           // 0x08
-  u8 state;              // 0x09
-  u8 unknowna[2];        // 0x0a
-  u32 *save_bits;        // 0x0c
-  i32 save_word_count;   // 0x10
-  f32 display_elapsed;   // 0x14
-  f32 alpha;             // 0x18
+    HINT *hints;         // 0x00
+    HINT *active_hint;   // 0x04
+    u8 unknown8;         // 0x08
+    u8 state;            // 0x09
+    u8 unknowna[2];      // 0x0a
+    u32 *save_bits;      // 0x0c
+    i32 save_word_count; // 0x10
+    f32 display_elapsed; // 0x14
+    f32 alpha;           // 0x18
 } HINTSYS;
 
 typedef struct PLAYERSTARTENTRY_s {
-  nuvec_s *pos;
-  u8 pad_0x4[0x8];
-  i16 angle;
-  u16 pade;
+    nuvec_s *pos;
+    u8 pad_0x4[0x8];
+    i16 angle;
+    u16 pade;
 } PLAYERSTARTENTRY;
 
 typedef struct SHARDSYS_s {
-  i16 *list;    // 0x00, -1 terminated
-  void *update; // 0x04
-  i32 count;    // 0x08
+    i16 *list;    // 0x00, -1 terminated
+    void *update; // 0x04
+    i32 count;    // 0x08
 } SHARDSYS;
 
 struct TERRSURFACE_s {
-  char name[16];
-  f32 f0;    // 0x10
-  u32 flags; // 0x14
-  i16 sfx;   // 0x18
-  i16 padA;
+    char name[16];
+    f32 f0;    // 0x10
+    u32 flags; // 0x14
+    i16 sfx;   // 0x18
+    i16 padA;
 };
 
 // The terrain code addresses the surface flags on their own (0x009613cc).
 #define ClimbTypes ((struct ClimbType_s *)&SurfaceTypes[0].flags)
 
 struct Unk5e75d0Ent {
-  i32 a;
-  u32 mask;
+    i32 a;
+    u32 mask;
 };
 
 struct Unk5e75d0Obj {
-  char pad0[0xc];
-  i32 *flags;
+    char pad0[0xc];
+    i32 *flags;
 };
 
 #include "collection_unk.h"
 #include "edpart_unk.h"
 
 typedef struct partdebrisentry_s { // size 0x14
-  i32 id;                          // 0x00
-  char name[16];                   // 0x04
+    i32 id;                        // 0x00
+    char name[16];                 // 0x04
 } PARTDEBRISENTRY;
 
 typedef struct partdebrissys_s { // size 0xc
-  i32 named_count;               // 0x0
-  i32 capacity;                  // 0x4
-  PARTDEBRISENTRY *entries;      // 0x8
+    i32 named_count;             // 0x0
+    i32 capacity;                // 0x4
+    PARTDEBRISENTRY *entries;    // 0x8
 } PARTDEBRISSYS;
 
 struct GIZMOPICKUPSYS_s;
@@ -244,6 +246,6 @@ extern u8 (*g_unk00ad58ec)(char *name);
 extern u8 *Game_CharacterSave;
 
 typedef struct CHARCONTEXTINFO_s {
-  u8 pad0[8];
-  unsigned __int64 flags; // 0x08, 0x10: the context owns the animation
+    u8 pad0[8];
+    unsigned __int64 flags; // 0x08, 0x10: the context owns the animation
 } CHARCONTEXTINFO;

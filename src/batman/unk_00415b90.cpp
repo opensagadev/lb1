@@ -19,22 +19,23 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 PLAYERITEM_s *PlayerItems_CurrentItem(GameObject_s *obj);
 
 struct GameObject_s;
+
 i32 PlayerItems_GetSlotValue(GameObject_s *obj_, i32 fallback) {
-  GameObject_s *obj = obj_;
-  if (obj != 0) {
-    PLAYERITEM_s *item = PlayerItems_CurrentItem(obj);
-    if (item != 0) {
-      i8 v = (i8)item->type->bolt_id;
-      if (v != -1) {
-        return v;
-      }
+    GameObject_s *obj = obj_;
+    if (obj != 0) {
+        PLAYERITEM_s *item = PlayerItems_CurrentItem(obj);
+        if (item != 0) {
+            i8 v = (i8)item->type->bolt_id;
+            if (v != -1) {
+                return v;
+            }
+        }
+        i16 s = (u16)obj->p54->game_character->bolt_type;
+        if (s != -1) {
+            return s;
+        }
     }
-    i16 s = (u16)obj->p54->game_character->bolt_type;
-    if (s != -1) {
-      return s;
-    }
-  }
-  return fallback;
+    return fallback;
 }
 
 struct nuvec_s;
@@ -78,77 +79,63 @@ extern i32 FireBoltCreatureMinikit;
 extern i32 FireBoltCreatureDefault;
 extern i32 FireBoltCreatureLarge;
 extern i32 FireBoltCreatureSmall;
-GizForceBoltSys g_unk00934c04 = {
-    0,
-    g_unk00934c28,
-    0,
-    AlertSurroundingCreatures,
-    0,
-    0,
-    (i32 (*)(GameObject_s *, nuvec_s *, BoltTypeKw_s *))FUN_004cb3a0,
-    0,
-    (i32 (*)(GameObject_s *, i32))FUN_00415c60};
+GizForceBoltSys g_unk00934c04 = {0,
+                                 g_unk00934c28,
+                                 0,
+                                 AlertSurroundingCreatures,
+                                 0,
+                                 0,
+                                 (i32(*)(GameObject_s *, nuvec_s *, BoltTypeKw_s *))FUN_004cb3a0,
+                                 0,
+                                 (i32(*)(GameObject_s *, i32))FUN_00415c60};
 BTFixUp_s g_unk00934c28[23] = {
     {"red", &g_unk00960c04, {0, 0, 0, 0, 0}},
-    {"bazooka",
-     &g_unk00960c08,
-     {0, 0, (void (*)(struct bolt_s *))FUN_00415ef0, 0, 0}},
+    {"bazooka", &g_unk00960c08, {0, 0, (void (*)(struct bolt_s *))FUN_00415ef0, 0, 0}},
     {"photontorpedo_s",
      &g_unk00960c0c,
-     {Unk_004fd9b0, Torpedo_UpdateBolt, FUN_004fdc00,
-      (void (*)(struct bolt_s *))Torpedo_InitRicochet,
+     {Unk_004fd9b0, Torpedo_UpdateBolt, FUN_004fdc00, (void (*)(struct bolt_s *))Torpedo_InitRicochet,
       (void (*)(struct bolt_s *))Torpedo_Scale}},
     {"photontorpedo",
      &g_unk00960c10,
-     {Unk_004fd9b0, Torpedo_UpdateBolt, FUN_004fdc00,
-      (void (*)(struct bolt_s *))Torpedo_InitRicochet,
+     {Unk_004fd9b0, Torpedo_UpdateBolt, FUN_004fdc00, (void (*)(struct bolt_s *))Torpedo_InitRicochet,
       (void (*)(struct bolt_s *))Torpedo_Scale}},
     {"boulder", &g_unk00960c14, {0, 0, 0, 0, 0}},
     {"minikitred", &FireBoltCreatureMinikit, {0, 0, 0, 0, 0}},
     {"spaceship", &g_unk00960c1c, {0, 0, 0, 0, 0}},
     {"bullet", &FireBoltCreatureDefault, {0, 0, 0, 0, 0}},
     {"villaintracer", &FireBoltCreatureLarge, {0, 0, 0, 0, 0}},
-    {"rocket",
-     &g_unk00960c28,
-     {0, 0, (void (*)(struct bolt_s *))FUN_00415c20, 0, 0}},
+    {"rocket", &g_unk00960c28, {0, 0, (void (*)(struct bolt_s *))FUN_00415c20, 0, 0}},
     {"herotracer", &FireBoltCreatureSmall, {0, 0, 0, 0, 0}},
     {"freeze", &g_unk00960c30, {0, 0, 0, 0, 0}},
     {"torpedo_turret",
      &g_unk00960c34,
-     {Unk_004fd9b0, Torpedo_UpdateBolt, FUN_004fdc00,
-      (void (*)(struct bolt_s *))Torpedo_InitRicochet,
+     {Unk_004fd9b0, Torpedo_UpdateBolt, FUN_004fdc00, (void (*)(struct bolt_s *))Torpedo_InitRicochet,
       (void (*)(struct bolt_s *))Torpedo_Scale}},
     {"batmantorpedo",
      &g_unk00960c38,
-     {Unk_004fd9b0, Torpedo_UpdateBolt, FUN_004fdc00,
-      (void (*)(struct bolt_s *))Torpedo_InitRicochet,
+     {Unk_004fd9b0, Torpedo_UpdateBolt, FUN_004fdc00, (void (*)(struct bolt_s *))Torpedo_InitRicochet,
       (void (*)(struct bolt_s *))Torpedo_Scale}},
     {"robintorpedo",
      &g_unk00960c3c,
-     {Unk_004fd9b0, Torpedo_UpdateBolt, FUN_004fdc00,
-      (void (*)(struct bolt_s *))Torpedo_InitRicochet,
+     {Unk_004fd9b0, Torpedo_UpdateBolt, FUN_004fdc00, (void (*)(struct bolt_s *))Torpedo_InitRicochet,
       (void (*)(struct bolt_s *))Torpedo_Scale}},
     {"penguintorpedo",
      &g_unk00960c40,
-     {Unk_004fd9b0, Torpedo_UpdateBolt, FUN_004fdc00,
-      (void (*)(struct bolt_s *))Torpedo_InitRicochet,
+     {Unk_004fd9b0, Torpedo_UpdateBolt, FUN_004fdc00, (void (*)(struct bolt_s *))Torpedo_InitRicochet,
       (void (*)(struct bolt_s *))Torpedo_Scale}},
     {"scarecrowtorp",
      &g_unk00960c44,
-     {Unk_004fd9b0, Torpedo_UpdateBolt, FUN_004fdc00,
-      (void (*)(struct bolt_s *))Torpedo_InitRicochet,
+     {Unk_004fd9b0, Torpedo_UpdateBolt, FUN_004fdc00, (void (*)(struct bolt_s *))Torpedo_InitRicochet,
       (void (*)(struct bolt_s *))Torpedo_Scale}},
     {"flight_turret", &g_unk00960c48, {0, 0, 0, 0, 0}},
     {"evil_turret", &g_unk00960c4c, {0, 0, 0, 0, 0}},
     {"policeboss_torp",
      (i32 *)&g_unk00960c54,
-     {Unk_004fd9b0, Torpedo_UpdateBolt, FUN_004fdc00,
-      (void (*)(struct bolt_s *))Torpedo_InitRicochet,
+     {Unk_004fd9b0, Torpedo_UpdateBolt, FUN_004fdc00, (void (*)(struct bolt_s *))Torpedo_InitRicochet,
       (void (*)(struct bolt_s *))Torpedo_Scale}},
     {"policeboss_fast",
      (i32 *)&g_unk00960c58,
-     {Unk_004fd9b0, Torpedo_UpdateBolt, FUN_004fdc00,
-      (void (*)(struct bolt_s *))Torpedo_InitRicochet,
+     {Unk_004fd9b0, Torpedo_UpdateBolt, FUN_004fdc00, (void (*)(struct bolt_s *))Torpedo_InitRicochet,
       (void (*)(struct bolt_s *))Torpedo_Scale}},
     {"FBLaserbolt", &g_unk00960c50, {0, 0, FUN_00502c60, 0, 0}},
     {0, 0, {0, 0, 0, 0, 0}},
@@ -162,28 +149,24 @@ struct partdebrissys_s;
 void AddPartDebris(partdebrissys_s *sys, i32 index, nuvec_s *position);
 void NewRumbleAllPlayers(f32 strength, f32 duration, i32 frames, i32 flags);
 void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
-void GameCam_NewShake(GAMECAMERA_s *camera, f32 amount, f32 duration,
-                      f32 speed);
-void GameCam_Judder(GAMECAMERA_s *camera, f32 amount, i32 axis,
-                    nuvec_s *source);
+void GameCam_NewShake(GAMECAMERA_s *camera, f32 amount, f32 duration, f32 speed);
+void GameCam_Judder(GAMECAMERA_s *camera, f32 amount, i32 axis, nuvec_s *source);
 void PlaySfx(char *name, nuvec_s *position);
 i32 qrand(void);
-EXPLOSION *AddExplosion(nuvec_s *position, float radius, float strength,
-                        GameObject_s *object, i32 effect, i32 flags, i32 b);
+EXPLOSION *AddExplosion(nuvec_s *position, float radius, float strength, GameObject_s *object, i32 effect, i32 flags, i32 b);
 
-void AddVariableShotDebrisEffect(i32 effect, nuvec_s *position, i32 count,
-                                 i16 z_rotation, i16 y_rotation);
+void AddVariableShotDebrisEffect(i32 effect, nuvec_s *position, i32 count, i16 z_rotation, i16 y_rotation);
 i32 Cheat_IsOn(CHEAT_s *cheat);
 extern CHEAT_s g_unk00935f10[71];
+
 struct Unk415c20Set {
-  char pad0[0x17c];
-  i32 effect; // 0x17c
+    char pad0[0x17c];
+    i32 effect; // 0x17c
 };
 
 static void FUN_00415c20(char *part) {
-  AddVariableShotDebrisEffect(
-      (*(Unk415c20Set **)((char *)WORLD->debris_sys + 0x8))->effect,
-      (nuvec_s *)((NUVEC *)(part + 0x88)), 2, 0, 0);
+    AddVariableShotDebrisEffect((*(Unk415c20Set **)((char *)WORLD->debris_sys + 0x8))->effect, (nuvec_s *)((NUVEC *)(part + 0x88)), 2, 0,
+                                0);
 }
 
 extern u16 id_SCARECROWPLANE;
@@ -191,77 +174,80 @@ extern u16 id_BATTANK;
 extern u16 id_POLICECHOPPERBOSS;
 
 static i32 FUN_00415c60(GameObject_s *object, i32 kind) {
-  u16 id = (u16)object->character_id;
-  if (id == id_SCARECROWPLANE) {
-    if ((object->gun_side == 0 && (kind == 0 || kind == 2)) ||
-        (object->gun_side == 1 && (kind == 1 || kind == 3)))
-      return 0;
-  } else if (id == id_BATTANK) {
-    if ((object->gun_side == 0 && (kind == 0 || kind == 1)) ||
-        (object->gun_side == 1 && (kind == 2 || kind == 3)))
-      return 0;
-  } else if (id == id_POLICECHOPPERBOSS) {
-    if ((object->gun_side == 0 && (kind == 0 || kind == 1)) ||
-        (object->gun_side == 1 && (kind == 2 || kind == 3)))
-      return 0;
-  }
-  return 1;
+    u16 id = (u16)object->character_id;
+    if (id == id_SCARECROWPLANE) {
+        if ((object->gun_side == 0 && (kind == 0 || kind == 2)) || (object->gun_side == 1 && (kind == 1 || kind == 3))) {
+            return 0;
+        }
+    } else if (id == id_BATTANK) {
+        if ((object->gun_side == 0 && (kind == 0 || kind == 1)) || (object->gun_side == 1 && (kind == 2 || kind == 3))) {
+            return 0;
+        }
+    } else if (id == id_POLICECHOPPERBOSS) {
+        if ((object->gun_side == 0 && (kind == 0 || kind == 1)) || (object->gun_side == 1 && (kind == 2 || kind == 3))) {
+            return 0;
+        }
+    }
+    return 1;
 }
 
 // Keeps FUN_00415c60 alive and static until its address-taking user is in this
 // file.
 
 EXPLOSION *Detonate(nuvec_s *position, i32 flags, f32 radius) {
-  AddGameDebris(WORLD->debris_sys, 0x26, position);
-  AddGameDebris(WORLD->debris_sys, 0x27, position);
-  AddGameDebris(WORLD->debris_sys, 0x28, position);
-  AddPartDebris((partdebrissys_s *)WORLD->part_debris_sys, 0, position);
-  NewRumbleAllPlayers(0.5f, 0.0f, 2, 0);
-  GameAudio_PlaySfx(0x86, position, 0, 0);
-  f32 strength = 0.5f;
-  if (flags & 0x1000) {
-    radius *= 1.75;
-    strength = 0.875f;
-    f32 side = qrand() < 0x8000 ? -1.0f : 1.0f;
-    GameCam_Judder(GameCam, side + side, 2, position);
-    GameCam_NewShake(GameCam, 2.0f, 1.0f, 1.0f);
-    PlaySfx("exp_thermalDet", position);
-  } else {
-    GameCam_NewShake(GameCam, 1.0f, 1.0f, 1.0f);
-  }
-  if (radius > 0.0f)
-    return AddExplosion(position, radius, strength, 0, -1, (u16)flags | 0x40,
-                        -1);
-  return 0;
+    AddGameDebris(WORLD->debris_sys, 0x26, position);
+    AddGameDebris(WORLD->debris_sys, 0x27, position);
+    AddGameDebris(WORLD->debris_sys, 0x28, position);
+    AddPartDebris((partdebrissys_s *)WORLD->part_debris_sys, 0, position);
+    NewRumbleAllPlayers(0.5f, 0.0f, 2, 0);
+    GameAudio_PlaySfx(0x86, position, 0, 0);
+    f32 strength = 0.5f;
+    if (flags & 0x1000) {
+        radius *= 1.75;
+        strength = 0.875f;
+        f32 side = qrand() < 0x8000 ? -1.0f : 1.0f;
+        GameCam_Judder(GameCam, side + side, 2, position);
+        GameCam_NewShake(GameCam, 2.0f, 1.0f, 1.0f);
+        PlaySfx("exp_thermalDet", position);
+    } else {
+        GameCam_NewShake(GameCam, 1.0f, 1.0f, 1.0f);
+    }
+    if (radius > 0.0f) {
+        return AddExplosion(position, radius, strength, 0, -1, (u16)flags | 0x40, -1);
+    }
+    return 0;
 }
 
 static f32 Unk_00415f80(f32 x);
 static f32 Unk_00415fb0(f32 x);
 
 static void FUN_00415ef0(u8 *part) {
-  if (0) {
-    // Called somewhere in this object and optimised out; where isn't known.
-    Unk_00415f80(0);
-    Unk_00415fb0(0);
-  }
-  u8 *owner = *(u8 **)(part + 4);
-  i32 flags = 0x227;
-  if (owner != NULL && (owner[0x1fc] & 0x80) &&
-      Cheat_IsOn(&g_unk00935f10[CHEAT_SUPERTHERMALDETONATOR])) {
-    flags = 0x1227;
-  }
-  u8 *explosion = (u8 *)Detonate((nuvec_s *)(part + 0x88), flags, 0.75f);
-  if (explosion != NULL) {
-    u8 *who = *(u8 **)(part + 4);
-    if (who != NULL) {
-      u8 slot = who[0x24c];
-      if (slot == 0 || slot == 1) {
-        explosion[0x33] = slot;
-      }
+    if (0) {
+        // Called somewhere in this object and optimised out; where isn't known.
+        Unk_00415f80(0);
+        Unk_00415fb0(0);
     }
-  }
+    u8 *owner = *(u8 **)(part + 4);
+    i32 flags = 0x227;
+    if (owner != NULL && (owner[0x1fc] & 0x80) && Cheat_IsOn(&g_unk00935f10[CHEAT_SUPERTHERMALDETONATOR])) {
+        flags = 0x1227;
+    }
+    u8 *explosion = (u8 *)Detonate((nuvec_s *)(part + 0x88), flags, 0.75f);
+    if (explosion != NULL) {
+        u8 *who = *(u8 **)(part + 4);
+        if (who != NULL) {
+            u8 slot = who[0x24c];
+            if (slot == 0 || slot == 1) {
+                explosion[0x33] = slot;
+            }
+        }
+    }
 }
 
-static f32 Unk_00415f80(f32 x) { return (f32)ceil((f64)x); }
+static f32 Unk_00415f80(f32 x) {
+    return (f32)ceil((f64)x);
+}
 
-static f32 Unk_00415fb0(f32 x) { return (f32)ceil((f64)x); }
+static f32 Unk_00415fb0(f32 x) {
+    return (f32)ceil((f64)x);
+}

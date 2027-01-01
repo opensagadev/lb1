@@ -13,187 +13,187 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct numtx_s vumtx_identity;
+    extern struct numtx_s vumtx_identity;
 #ifdef __cplusplus
 }
 #endif
 
 // 144 bytes; rows 0 and 3 come from vumtx_identity. Name unproven.
 static void NuMtxSetRotationXInline(f32 *m, i32 a) {
-  f32 *id = (f32 *)&vumtx_identity;
-  f32 c = NuCosApprox(a);
-  f32 s = NuSinApprox(a);
-  m[0] = id[0];
-  m[1] = id[1];
-  m[2] = id[2];
-  m[3] = id[3];
-  m[4] = 0.0f;
-  m[5] = c;
-  m[6] = s;
-  m[7] = 0.0f;
-  m[8] = 0.0f;
-  m[9] = -s;
-  m[10] = c;
-  m[11] = 0.0f;
-  m[12] = id[12];
-  m[13] = id[13];
-  m[14] = id[14];
-  m[15] = id[15];
+    f32 *id = (f32 *)&vumtx_identity;
+    f32 c = NuCosApprox(a);
+    f32 s = NuSinApprox(a);
+    m[0] = id[0];
+    m[1] = id[1];
+    m[2] = id[2];
+    m[3] = id[3];
+    m[4] = 0.0f;
+    m[5] = c;
+    m[6] = s;
+    m[7] = 0.0f;
+    m[8] = 0.0f;
+    m[9] = -s;
+    m[10] = c;
+    m[11] = 0.0f;
+    m[12] = id[12];
+    m[13] = id[13];
+    m[14] = id[14];
+    m[15] = id[15];
 }
 
 // saga NuMtxSetRotationYInline; rows 1 and 3 come from vumtx_identity.
 static void NuMtxSetRotationYInline(f32 *m, i32 a) {
-  f32 *id = (f32 *)&vumtx_identity;
-  f32 c = NuCosApprox(a);
-  f32 s = NuSinApprox(a);
-  m[0] = c;
-  m[1] = 0.0f;
-  m[2] = -s;
-  m[3] = 0.0f;
-  m[4] = id[4];
-  m[5] = id[5];
-  m[6] = id[6];
-  m[7] = id[7];
-  m[8] = s;
-  m[9] = 0.0f;
-  m[11] = 0.0f;
-  m[10] = c;
-  m[12] = id[12];
-  m[13] = id[13];
-  m[14] = id[14];
-  m[15] = id[15];
+    f32 *id = (f32 *)&vumtx_identity;
+    f32 c = NuCosApprox(a);
+    f32 s = NuSinApprox(a);
+    m[0] = c;
+    m[1] = 0.0f;
+    m[2] = -s;
+    m[3] = 0.0f;
+    m[4] = id[4];
+    m[5] = id[5];
+    m[6] = id[6];
+    m[7] = id[7];
+    m[8] = s;
+    m[9] = 0.0f;
+    m[11] = 0.0f;
+    m[10] = c;
+    m[12] = id[12];
+    m[13] = id[13];
+    m[14] = id[14];
+    m[15] = id[15];
 }
 
 // The 3x3 part only. Names of the five below unproven.
 static void NuMtxSetRotX3x3Inline(f32 *m, i32 angle) {
-  f32 c = NuCosApprox(angle);
-  f32 s = NuSinApprox(angle);
-  m[0] = 1.0f;
-  m[1] = 0.0f;
-  m[2] = 0.0f;
-  NuVec4Set(m + 4, 0.0f, c, s, m[7]);
-  NuVec4Set(m + 8, 0.0f, -s, c, m[11]);
+    f32 c = NuCosApprox(angle);
+    f32 s = NuSinApprox(angle);
+    m[0] = 1.0f;
+    m[1] = 0.0f;
+    m[2] = 0.0f;
+    NuVec4Set(m + 4, 0.0f, c, s, m[7]);
+    NuVec4Set(m + 8, 0.0f, -s, c, m[11]);
 }
 
 static void NuMtxSetRotY3x3Inline(f32 *m, i32 angle) {
-  f32 c = NuCosApprox(angle);
-  f32 s = NuSinApprox(angle);
-  m[0] = c;
-  m[1] = 0.0f;
-  m[2] = -s;
-  NuVec4Set(m + 4, 0.0f, 1.0f, 0.0f, m[7]);
-  NuVec4Set(m + 8, s, 0.0f, c, m[11]);
+    f32 c = NuCosApprox(angle);
+    f32 s = NuSinApprox(angle);
+    m[0] = c;
+    m[1] = 0.0f;
+    m[2] = -s;
+    NuVec4Set(m + 4, 0.0f, 1.0f, 0.0f, m[7]);
+    NuVec4Set(m + 8, s, 0.0f, c, m[11]);
 }
 
 static void NuMtxSetRotXYZ3x3Inline(f32 *m, i32 *rot) {
-  f32 c0 = NuCosApprox(rot[0]);
-  f32 s0 = NuSinApprox(rot[0]);
-  f32 c1 = NuCosApprox(rot[1]);
-  f32 s1 = NuSinApprox(rot[1]);
-  f32 c2 = NuCosApprox(rot[2]);
-  f32 s2 = NuSinApprox(rot[2]);
-  volatile f32 t7;
-  volatile f32 t11;
-  f64 s0s1;
-  m[0] = c1 * c2;
-  m[1] = c1 * s2;
-  m[2] = -s1;
-  t7 = m[7];
-  s0s1 = s0 * s1;
-  m[4] = s0s1 * c2 - c0 * s2;
-  m[5] = c0 * c2 + s2 * s0s1;
-  m[6] = s0 * c1;
-  m[7] = t7;
-  t11 = m[11];
-  m[8] = c2 * (s1 * c0) + s2 * s0;
-  m[9] = s2 * (s1 * c0) - s0 * c2;
-  m[10] = c1 * c0;
-  m[11] = t11;
+    f32 c0 = NuCosApprox(rot[0]);
+    f32 s0 = NuSinApprox(rot[0]);
+    f32 c1 = NuCosApprox(rot[1]);
+    f32 s1 = NuSinApprox(rot[1]);
+    f32 c2 = NuCosApprox(rot[2]);
+    f32 s2 = NuSinApprox(rot[2]);
+    volatile f32 t7;
+    volatile f32 t11;
+    f64 s0s1;
+    m[0] = c1 * c2;
+    m[1] = c1 * s2;
+    m[2] = -s1;
+    t7 = m[7];
+    s0s1 = s0 * s1;
+    m[4] = s0s1 * c2 - c0 * s2;
+    m[5] = c0 * c2 + s2 * s0s1;
+    m[6] = s0 * c1;
+    m[7] = t7;
+    t11 = m[11];
+    m[8] = c2 * (s1 * c0) + s2 * s0;
+    m[9] = s2 * (s1 * c0) - s0 * c2;
+    m[10] = c1 * c0;
+    m[11] = t11;
 }
 
 static void NuMtxSetDiagonalInline(f32 *dst, f32 *src) {
-  dst[0] = src[0];
-  dst[5] = src[1];
-  dst[10] = src[2];
-  dst[15] = src[3];
+    dst[0] = src[0];
+    dst[5] = src[1];
+    dst[10] = src[2];
+    dst[15] = src[3];
 }
 
 // The last column is taken as 0, 0, 0, 1.
 static void NuMtxMulAffineInline(f32 *dst, f32 *a, f32 *b) {
-  __declspec(align(16)) f32 t[16];
-  t[0] = (a[0] * b[0]) + a[1] * b[4] + a[2] * b[8] + a[3] * b[12];
-  t[1] = a[1] * b[5] + a[0] * b[1] + a[2] * b[9] + a[3] * b[13];
-  t[2] = a[1] * b[6] + a[0] * b[2] + a[2] * b[10] + a[3] * b[14];
-  t[3] = 0.0f;
-  t[4] = a[5] * b[4] + b[0] * a[4] + a[6] * b[8] + b[12] * a[7];
-  t[5] = a[5] * b[5] + a[4] * b[1] + a[6] * b[9] + b[13] * a[7];
-  t[6] = a[5] * b[6] + a[4] * b[2] + a[6] * b[10] + b[14] * a[7];
-  t[7] = 0.0f;
-  t[8] = a[9] * b[4] + b[0] * a[8] + a[10] * b[8] + a[11] * b[12];
-  t[9] = a[9] * b[5] + a[8] * b[1] + a[10] * b[9] + a[11] * b[13];
-  t[10] = a[9] * b[6] + a[8] * b[2] + a[10] * b[10] + a[11] * b[14];
-  t[11] = 0.0f;
-  t[12] = a[13] * b[4] + b[0] * a[12] + a[14] * b[8] + a[15] * b[12];
-  t[13] = a[13] * b[5] + a[12] * b[1] + a[14] * b[9] + a[15] * b[13];
-  t[14] = a[13] * b[6] + a[12] * b[2] + a[14] * b[10] + a[15] * b[14];
-  t[15] = 1.0f;
-  NuMtxCopyInline(dst, t);
+    __declspec(align(16)) f32 t[16];
+    t[0] = (a[0] * b[0]) + a[1] * b[4] + a[2] * b[8] + a[3] * b[12];
+    t[1] = a[1] * b[5] + a[0] * b[1] + a[2] * b[9] + a[3] * b[13];
+    t[2] = a[1] * b[6] + a[0] * b[2] + a[2] * b[10] + a[3] * b[14];
+    t[3] = 0.0f;
+    t[4] = a[5] * b[4] + b[0] * a[4] + a[6] * b[8] + b[12] * a[7];
+    t[5] = a[5] * b[5] + a[4] * b[1] + a[6] * b[9] + b[13] * a[7];
+    t[6] = a[5] * b[6] + a[4] * b[2] + a[6] * b[10] + b[14] * a[7];
+    t[7] = 0.0f;
+    t[8] = a[9] * b[4] + b[0] * a[8] + a[10] * b[8] + a[11] * b[12];
+    t[9] = a[9] * b[5] + a[8] * b[1] + a[10] * b[9] + a[11] * b[13];
+    t[10] = a[9] * b[6] + a[8] * b[2] + a[10] * b[10] + a[11] * b[14];
+    t[11] = 0.0f;
+    t[12] = a[13] * b[4] + b[0] * a[12] + a[14] * b[8] + a[15] * b[12];
+    t[13] = a[13] * b[5] + a[12] * b[1] + a[14] * b[9] + a[15] * b[13];
+    t[14] = a[13] * b[6] + a[12] * b[2] + a[14] * b[10] + a[15] * b[14];
+    t[15] = 1.0f;
+    NuMtxCopyInline(dst, t);
 }
 
 // saga NuMtxRotateXInline (angle in esi, matrix in edx). The first row is
 // written -(B) + A: that flips the x87 operand order of the second row.
 static void NuMtxRotateXInline(f32 *m, i32 a) {
-  f32 cosx = NuCosApprox(a);
-  f32 sinx = NuSinApprox(a);
-  f32 m01 = m[1];
-  f32 m11 = m[5];
-  f32 m21 = m[9];
-  f32 m31 = m[13];
+    f32 cosx = NuCosApprox(a);
+    f32 sinx = NuSinApprox(a);
+    f32 m01 = m[1];
+    f32 m11 = m[5];
+    f32 m21 = m[9];
+    f32 m31 = m[13];
 
-  m[1] = -(m[2] * sinx) + m01 * cosx;
-  m[2] = m01 * sinx + m[2] * cosx;
-  m[5] = m11 * cosx - m[6] * sinx;
-  m[6] = m11 * sinx + m[6] * cosx;
-  m[9] = m21 * cosx - m[10] * sinx;
-  m[10] = m21 * sinx + m[10] * cosx;
-  m[13] = m31 * cosx - m[14] * sinx;
-  m[14] = m31 * sinx + m[14] * cosx;
+    m[1] = -(m[2] * sinx) + m01 * cosx;
+    m[2] = m01 * sinx + m[2] * cosx;
+    m[5] = m11 * cosx - m[6] * sinx;
+    m[6] = m11 * sinx + m[6] * cosx;
+    m[9] = m21 * cosx - m[10] * sinx;
+    m[10] = m21 * sinx + m[10] * cosx;
+    m[13] = m31 * cosx - m[14] * sinx;
+    m[14] = m31 * sinx + m[14] * cosx;
 }
 
 static void NuMtxRotateYInline(f32 *m, i32 a) {
-  f32 cosx = NuCosApprox(a);
-  f32 sinx = NuSinApprox(a);
-  f32 m00 = m[0];
-  f32 m10 = m[4];
-  f32 m20 = m[8];
-  f32 m30 = m[12];
+    f32 cosx = NuCosApprox(a);
+    f32 sinx = NuSinApprox(a);
+    f32 m00 = m[0];
+    f32 m10 = m[4];
+    f32 m20 = m[8];
+    f32 m30 = m[12];
 
-  m[0] = m00 * cosx + m[2] * sinx;
-  m[2] = m[2] * cosx - m00 * sinx;
-  m[4] = m10 * cosx + m[6] * sinx;
-  m[6] = m[6] * cosx - m10 * sinx;
-  m[8] = m20 * cosx + m[10] * sinx;
-  m[10] = m[10] * cosx - m20 * sinx;
-  m[12] = m30 * cosx + m[14] * sinx;
-  m[14] = m[14] * cosx - m30 * sinx;
+    m[0] = m00 * cosx + m[2] * sinx;
+    m[2] = m[2] * cosx - m00 * sinx;
+    m[4] = m10 * cosx + m[6] * sinx;
+    m[6] = m[6] * cosx - m10 * sinx;
+    m[8] = m20 * cosx + m[10] * sinx;
+    m[10] = m[10] * cosx - m20 * sinx;
+    m[12] = m30 * cosx + m[14] * sinx;
+    m[14] = m[14] * cosx - m30 * sinx;
 }
 
 // saga NuMtxRotateZInline (angle in esi, matrix in edx); first row -(B) + A
 // as in X.
 static void NuMtxRotateZInline(f32 *m, i32 a) {
-  f32 cosx = NuCosApprox(a);
-  f32 sinx = NuSinApprox(a);
-  f32 m00 = m[0];
-  f32 m10 = m[4];
-  f32 m20 = m[8];
-  f32 m30 = m[12];
+    f32 cosx = NuCosApprox(a);
+    f32 sinx = NuSinApprox(a);
+    f32 m00 = m[0];
+    f32 m10 = m[4];
+    f32 m20 = m[8];
+    f32 m30 = m[12];
 
-  m[0] = -(m[1] * sinx) + m00 * cosx;
-  m[1] = m00 * sinx + m[1] * cosx;
-  m[4] = m10 * cosx - m[5] * sinx;
-  m[5] = m10 * sinx + m[5] * cosx;
-  m[8] = m20 * cosx - m[9] * sinx;
-  m[9] = m20 * sinx + m[9] * cosx;
-  m[12] = m30 * cosx - m[13] * sinx;
-  m[13] = m30 * sinx + m[13] * cosx;
+    m[0] = -(m[1] * sinx) + m00 * cosx;
+    m[1] = m00 * sinx + m[1] * cosx;
+    m[4] = m10 * cosx - m[5] * sinx;
+    m[5] = m10 * sinx + m[5] * cosx;
+    m[8] = m20 * cosx - m[9] * sinx;
+    m[9] = m20 * sinx + m[9] * cosx;
+    m[12] = m30 * cosx - m[13] * sinx;
+    m[13] = m30 * sinx + m[13] * cosx;
 }

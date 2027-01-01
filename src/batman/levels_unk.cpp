@@ -50,8 +50,7 @@ extern i32 g_unk009cda00;
 f32 g_unk00944a08 = 5.0f;
 f32 g_unk00944a0c = 10.0f;
 extern i16 id_RGOON_VAN;
-void FUN_004e07b0(i16 *ids, nuvec_s *flags_, f32 *alphas, i32 count,
-                  void *normal, void *special);
+void FUN_004e07b0(i16 *ids, nuvec_s *flags_, f32 *alphas, i32 count, void *normal, void *special);
 
 extern GIZAIMESSAGESYS_s *gizaimessagesys;
 extern nuhspecial_s g_unk009cd908;
@@ -74,9 +73,7 @@ numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *special);
 void NuMtxSetIdentity(numtx_s *m);
 extern void NuMtxGetTranslation(numtx_s *m, nuvec_s *t);
 extern "C" void NuSpecialSetVisibility(void *special_ptr, int visible);
-GameObject_s *FindGameObject(i32 character_id, u32 required_flags,
-                             i32 alive_only, i32 vehicle_only,
-                             i32 non_level_only);
+GameObject_s *FindGameObject(i32 character_id, u32 required_flags, i32 alive_only, i32 vehicle_only, i32 non_level_only);
 extern EvilArcticCState g_unk009cdc00;
 struct Unk5103a0Obj;
 extern View_00510220 *g_unk009cdf58;
@@ -118,39 +115,39 @@ extern i32 g_unk0095f684[2];
 extern i32 g_unk0095f68c[2];
 
 class SecurityCamera : public InteractiveDisplay {
-public:
-  static f32 m_noFocusCameraTime;
+  public:
+    static f32 m_noFocusCameraTime;
 
-  enum SecurityCameraType {};
-  virtual void ActivateLevel(WORLDINFO_s *world);
-  virtual void InitializeLevel(WORLDINFO_s *world);
-  virtual void DumpLevel(WORLDINFO_s *world);
-  virtual void Update(f32 dt);
-  virtual void Render();
-  void FUN_00513a10();
-  void FUN_00513210();
-  static i32 AllowPlayerDropOut();
-  static f32 FUN_00512ef0();
-  static i32 AreVillainLevelsAvailable();
-  void InitializePerm(SecurityCameraType type, variptr_u *buffer,
-                      variptr_u *buffer_end);
+    enum SecurityCameraType {};
 
-  ANIMPACKET_s anim340; // 0x340
-  ANIMPACKET_s anim388; // 0x388
-  u8 *p3d0;             // 0x3d0
-  void *p3d4;
-  void *p3d8;
-  void *p3dc;
-  void *p3e0;
-  f32 f3e4;        // 0x3e4
-  f32 f3e8;        // 0x3e8
-  i32 kind;        // 0x3ec, 1 = hologram
-  numtl_s *mtl3f0; // 0x3f0
-  numtl_s *mtl3f4; // 0x3f4
-  u8 b3f8;         // 0x3f8
-  u8 pad3f9[3];
-  GIZMO_s *lever; // 0x3fc
-  i32 i400;       // 0x400
+    virtual void ActivateLevel(WORLDINFO_s *world);
+    virtual void InitializeLevel(WORLDINFO_s *world);
+    virtual void DumpLevel(WORLDINFO_s *world);
+    virtual void Update(f32 dt);
+    virtual void Render();
+    void FUN_00513a10();
+    void FUN_00513210();
+    static i32 AllowPlayerDropOut();
+    static f32 FUN_00512ef0();
+    static i32 AreVillainLevelsAvailable();
+    void InitializePerm(SecurityCameraType type, variptr_u *buffer, variptr_u *buffer_end);
+
+    ANIMPACKET_s anim340; // 0x340
+    ANIMPACKET_s anim388; // 0x388
+    u8 *p3d0;             // 0x3d0
+    void *p3d4;
+    void *p3d8;
+    void *p3dc;
+    void *p3e0;
+    f32 f3e4;        // 0x3e4
+    f32 f3e8;        // 0x3e8
+    i32 kind;        // 0x3ec, 1 = hologram
+    numtl_s *mtl3f0; // 0x3f0
+    numtl_s *mtl3f4; // 0x3f4
+    u8 b3f8;         // 0x3f8
+    u8 pad3f9[3];
+    GIZMO_s *lever; // 0x3fc
+    i32 i400;       // 0x400
 };
 
 static void NuMtxSetRotXYZ3x3Inline(f32 *m, i32 *rot);
@@ -160,93 +157,106 @@ static void NuMtxSetDiagonalInline(f32 *dst, f32 *src);
 static void NuMtxMulAffineInline(f32 *dst, f32 *a, f32 *b);
 
 struct Unk00512e40 {
-  char pad0[0x27c];
-  char name[1];
-  void SetName(const char *s);
+    char pad0[0x27c];
+    char name[1];
+    void SetName(const char *s);
 };
 
 struct numtl_s;
 
 void *Unk_00512c90(void) {
-  return (void *)&DynamicMaterialManager::m_oSingleton;
+    return (void *)&DynamicMaterialManager::m_oSingleton;
 }
 
 extern "C" numtl_s *NuSpecialGetMtl(nuhspecial_s *special, int index);
 
 numtl_s *FUN_00512ca0(nuhspecial_s *special) {
-  return NuSpecialGetMtl(special, 0);
+    return NuSpecialGetMtl(special, 0);
 }
 
 struct Unk_00512df0_s {
-  u8 unk_00[0x90];
-  i32 value; // 0x90
-  i32 *Get();
+    u8 unk_00[0x90];
+    i32 value; // 0x90
+    i32 *Get();
 };
 
-i32 *Unk_00512df0_s::Get() { return &value; }
+i32 *Unk_00512df0_s::Get() {
+    return &value;
+}
 
 struct Unk00512e00 {
-  char pad0[0x50];
-  char name[1];
-  void SetNameOnce(const char *s);
+    char pad0[0x50];
+    char name[1];
+    void SetNameOnce(const char *s);
 };
 
 void Unk00512e00::SetNameOnce(const char *s) {
-  if (name[0] == 0)
-    NuStrCpy(name, s);
+    if (name[0] == 0) {
+        NuStrCpy(name, s);
+    }
 }
 
 struct Unk00512e20 {
-  char pad0[0x23c];
-  char name[1];
-  void SetName(const char *s);
+    char pad0[0x23c];
+    char name[1];
+    void SetName(const char *s);
 };
 
-void Unk00512e20::SetName(const char *s) { NuStrCpy(name, s); }
+void Unk00512e20::SetName(const char *s) {
+    NuStrCpy(name, s);
+}
 
-void Unk00512e40::SetName(const char *s) { NuStrCpy(name, s); }
+void Unk00512e40::SetName(const char *s) {
+    NuStrCpy(name, s);
+}
 
 struct Unk00513100 {
-  char pad0[0x340];
-  char arr340[2][0x48];
-  i32 *ids;
-  char *a[2];
-  char *b[2];
-  void Update(f32 x);
+    char pad0[0x340];
+    char arr340[2][0x48];
+    i32 *ids;
+    char *a[2];
+    char *b[2];
+    void Update(f32 x);
 };
+
 extern f32 FRAMETIME;
-void UpdateAnimPacket(struct CHARACTERMODEL_s *model, ANIMPACKET_s *packet,
-                      f32 frame_step, f32 movement_speed, f32 blend_step,
+void UpdateAnimPacket(struct CHARACTERMODEL_s *model, ANIMPACKET_s *packet, f32 frame_step, f32 movement_speed, f32 blend_step,
                       f32 backwards_multiplier);
 
 struct Unk_00512e60_s {
-  u8 unk_00[0x22c];
-  f32 value; // 0x22c
-  f32 Get();
+    u8 unk_00[0x22c];
+    f32 value; // 0x22c
+    f32 Get();
 };
 
-f32 Unk_00512e60_s::Get() { return value; }
+f32 Unk_00512e60_s::Get() {
+    return value;
+}
 
 struct Unk_00512e70_s {
-  u8 unk_00[0x120];
-  i32 value; // 0x120
-  i32 *Get();
+    u8 unk_00[0x120];
+    i32 value; // 0x120
+    i32 *Get();
 };
 
-i32 *Unk_00512e70_s::Get() { return &value; }
+i32 *Unk_00512e70_s::Get() {
+    return &value;
+}
 
 void InteractiveDisplay::FUN_00512e80(f32 level, numtl_s *mtl) {
-  u8 c = (u8)(level * 128.0);
-  RenderBackground(c, c, c, mtl);
+    u8 c = (u8)(level * 128.0);
+    RenderBackground(c, c, c, mtl);
 }
 
 struct Unk_00512ee0_s {
-  u8 unk_00[0x334];
-  f32 value; // 0x334
-  void Set(f32 v);
+    u8 unk_00[0x334];
+    f32 value; // 0x334
+    void Set(f32 v);
 };
 
-void Unk_00512ee0_s::Set(f32 v) { value = v; }
+void Unk_00512ee0_s::Set(f32 v) {
+    value = v;
+}
 
 extern "C" struct numtx_s vumtx_identity;
 
@@ -256,89 +266,91 @@ class InteractiveDisplay;
 
 i32 Episode_CountOpenAreas(i32 episode, i32 area);
 
-f32 SecurityCamera::FUN_00512ef0() { return m_noFocusCameraTime; }
+f32 SecurityCamera::FUN_00512ef0() {
+    return m_noFocusCameraTime;
+}
 
 struct Unk_00512f00_s {
-  u8 unk_00[0x3d4];
-  i32 i3d4;
-  i32 i3d8;
-  i32 i3dc;
-  i32 i3e0;
-  i32 AllSet();
+    u8 unk_00[0x3d4];
+    i32 i3d4;
+    i32 i3d8;
+    i32 i3dc;
+    i32 i3e0;
+    i32 AllSet();
 };
 
 i32 Unk_00512f00_s::AllSet() {
-  if (i3d4 != 0 && i3d8 != 0 && i3dc != 0 && i3e0 != 0) {
-    return 1;
-  }
-  return 0;
+    if (i3d4 != 0 && i3d8 != 0 && i3dc != 0 && i3e0 != 0) {
+        return 1;
+    }
+    return 0;
 }
 
 HiresTextureManager *HiresTextureManager::FUN_00512f40() {
-  return &m_oSingleton;
+    return &m_oSingleton;
 }
 
 i32 SecurityCamera::AllowPlayerDropOut() {
-  if (WORLD != NULL && NuStrIStr((char *)WORLD, "batcave_a")) {
-    if (m_noFocusCameraTime < 5.0f)
-      return 0;
-    if (InteractiveDisplayManager::GetTransitioningDisplay() != NULL)
-      return 0;
-    return InteractiveDisplayManager::GetCameraTarget() == NULL;
-  }
-  return 1;
+    if (WORLD != NULL && NuStrIStr((char *)WORLD, "batcave_a")) {
+        if (m_noFocusCameraTime < 5.0f) {
+            return 0;
+        }
+        if (InteractiveDisplayManager::GetTransitioningDisplay() != NULL) {
+            return 0;
+        }
+        return InteractiveDisplayManager::GetCameraTarget() == NULL;
+    }
+    return 1;
 }
 
 void SecurityCamera::ActivateLevel(WORLDINFO_s *world) {
-  if (NuStrICmp((char *)world, level_name) == 0) {
-    lever = GizmoFindByName(WORLD->gizmo_sys, lever_gizmotype_id,
-                            kind == 1 ? "hologram_lever" : "projectorLever");
-    lever = (lever != NULL && ((u8 *)lever)[6] == lever_gizmotype_id) ? lever
-                                                                      : NULL;
-  }
+    if (NuStrICmp((char *)world, level_name) == 0) {
+        lever = GizmoFindByName(WORLD->gizmo_sys, lever_gizmotype_id, kind == 1 ? "hologram_lever" : "projectorLever");
+        lever = (lever != NULL && ((u8 *)lever)[6] == lever_gizmotype_id) ? lever : NULL;
+    }
 }
 
 void SecurityCamera::DumpLevel(WORLDINFO_s *world) {
-  InteractiveDisplay::DumpLevel(world);
-  if (NuStrICmp((char *)world, level_name) == 0) {
-    if (mtl3f4 != NULL) {
-      mtl3f4->tex_id = 0;
-      NuMtlUpdate(mtl3f4);
+    InteractiveDisplay::DumpLevel(world);
+    if (NuStrICmp((char *)world, level_name) == 0) {
+        if (mtl3f4 != NULL) {
+            mtl3f4->tex_id = 0;
+            NuMtlUpdate(mtl3f4);
+        }
+        lever = NULL;
+        m_noFocusCameraTime = 1000.0f;
     }
-    lever = NULL;
-    m_noFocusCameraTime = 1000.0f;
-  }
 }
 
 i32 SecurityCamera::AreVillainLevelsAvailable() {
-  if (Episode_CountOpenAreas(3, -1))
-    return 1;
-  if (Episode_CountOpenAreas(4, -1))
-    return 1;
-  return Episode_CountOpenAreas(5, -1) != 0;
+    if (Episode_CountOpenAreas(3, -1)) {
+        return 1;
+    }
+    if (Episode_CountOpenAreas(4, -1)) {
+        return 1;
+    }
+    return Episode_CountOpenAreas(5, -1) != 0;
 }
 
 void Unk00513100::Update(f32 x) {
-  for (i32 i = 0; i < 2; i++) {
-    a[i] = 0;
-    b[i] = 0;
-    if (ids != 0) {
-      i32 id = ids[i];
-      if (id >= 0) {
-        i16 s = apicharsys->playermodelids[id];
-        if (s >= 0) {
-          CHARACTERMODEL_s *item = &apicharsys->models[s];
-          a[i] = (char *)item;
-          b[i] = (char *)CDataList + id * 0x48;
-          if (a[i] != 0 && b[i] != 0) {
-            UpdateAnimPacket((struct CHARACTERMODEL_s *)a[i],
-                             (ANIMPACKET_s *)arr340[i], FRAMETIME * 30.0, 0.0f,
-                             x, 0.0f);
-          }
+    for (i32 i = 0; i < 2; i++) {
+        a[i] = 0;
+        b[i] = 0;
+        if (ids != 0) {
+            i32 id = ids[i];
+            if (id >= 0) {
+                i16 s = apicharsys->playermodelids[id];
+                if (s >= 0) {
+                    CHARACTERMODEL_s *item = &apicharsys->models[s];
+                    a[i] = (char *)item;
+                    b[i] = (char *)CDataList + id * 0x48;
+                    if (a[i] != 0 && b[i] != 0) {
+                        UpdateAnimPacket((struct CHARACTERMODEL_s *)a[i], (ANIMPACKET_s *)arr340[i], FRAMETIME * 30.0, 0.0f, x, 0.0f);
+                    }
+                }
+            }
         }
-      }
     }
-  }
 }
 
 extern char **TTab;
@@ -347,89 +359,86 @@ extern i16 g_unk009cc704;
 extern f32 g_unk00944ca0[4];
 
 void SecurityCamera::FUN_00513210() {
-  VuVec pos;
-  f32 d;
-  pos.x = g_unk00944ca0[0] * 0.5;
-  pos.y = g_unk00944ca0[1] * 0.5;
-  pos.z = 0.5 * g_unk00944ca0[2];
-  numtl_s *mtl = this->mtl3f0;
-  u32 color = InteractiveDisplay::MakeColour32(0, 0x80, 0, 0x40, mtl, 0);
-  d = depth;
-  RenderRectangle((IDVEC2_s *)&pos, GetDisplayAspectRatio(), 1.0f, &color,
-                  this->mtl3f0, d);
+    VuVec pos;
+    f32 d;
+    pos.x = g_unk00944ca0[0] * 0.5;
+    pos.y = g_unk00944ca0[1] * 0.5;
+    pos.z = 0.5 * g_unk00944ca0[2];
+    numtl_s *mtl = this->mtl3f0;
+    u32 color = InteractiveDisplay::MakeColour32(0, 0x80, 0, 0x40, mtl, 0);
+    d = depth;
+    RenderRectangle((IDVEC2_s *)&pos, GetDisplayAspectRatio(), 1.0f, &color, this->mtl3f0, d);
 }
 
 static void __fastcall Unk_005133b0(f32 *m) {
-  NuMtxCopyInline(m, (&vumtx_identity.m00));
+    NuMtxCopyInline(m, (&vumtx_identity.m00));
 }
 
 void *FUN_005133c0(const char *a, const char *b, int c) {
-  if (0) {
-    // Something in this object calls these and the call is optimised out: the
-    // original has a copy of each. Which function it is isn't known.
-    Unk_005133b0(0);
-    NuSinApprox(0);
-    NuCosApprox(0);
-    NuVec4Copy(0, 0);
-    NuVec4Set(0, 0, 0, 0, 0);
-    NuVecScaleInline(0, 0, 0);
-  }
-  return DynamicMaterialManager::m_oSingleton.GetMaterial(a, b, c);
+    if (0) {
+        // Something in this object calls these and the call is optimised out: the
+        // original has a copy of each. Which function it is isn't known.
+        Unk_005133b0(0);
+        NuSinApprox(0);
+        NuCosApprox(0);
+        NuVec4Copy(0, 0);
+        NuVec4Set(0, 0, 0, 0, 0);
+        NuVecScaleInline(0, 0, 0);
+    }
+    return DynamicMaterialManager::m_oSingleton.GetMaterial(a, b, c);
 }
 
 i32 FUN_005133e0(char *name, WORLDINFO_s *world) {
-  return HiresTextureManager::m_oSingleton.GetTexture_Internal(name, world);
+    return HiresTextureManager::m_oSingleton.GetTexture_Internal(name, world);
 }
 
-void SecurityCamera::InitializePerm(SecurityCameraType type, variptr_u *buffer,
-                                    variptr_u *buffer_end) {
-  kind = type;
-  NuStrCpy(level_name, "levels\\batcave\\batcave_a");
-  if (kind == 1) {
-    NuStrCpy(background_name,
-             "Stuff\\interactivedisplay\\securitycamera\\bg_seevillains");
-    NuStrCpy(overlay_name, "Stuff\\interactivedisplay\\frames\\frame_hero");
-    if (transition_name[0] == 0)
-      NuStrCpy(transition_name, "transition_monitor1");
-    p3d0 = ((u8 *)g_unk0095f68c);
-  } else {
-    NuStrCpy(background_name,
-             "Stuff\\interactivedisplay\\securitycamera\\bg_seeheroes");
-    NuStrCpy(overlay_name, "Stuff\\interactivedisplay\\frames\\frame_villain");
-    if (transition_name[0] == 0)
-      NuStrCpy(transition_name, "transition_monitor2");
-    p3d0 = ((u8 *)g_unk0095f684);
-  }
-  mtl3f4 = (numtl_s *)DynamicMaterialManager::m_oSingleton.GetMaterial(
-      "Stuff\\interactivedisplay\\securitycamera\\icon_play", level_name, 4);
-  mtl3f0 = (numtl_s *)DynamicMaterialManager::m_oSingleton.GetMaterial(
-      NULL, level_name, 3);
-  InteractiveDisplay::InitializePerm("", buffer, buffer_end);
-  b3f8 = 0;
-  lever = NULL;
+void SecurityCamera::InitializePerm(SecurityCameraType type, variptr_u *buffer, variptr_u *buffer_end) {
+    kind = type;
+    NuStrCpy(level_name, "levels\\batcave\\batcave_a");
+    if (kind == 1) {
+        NuStrCpy(background_name, "Stuff\\interactivedisplay\\securitycamera\\bg_seevillains");
+        NuStrCpy(overlay_name, "Stuff\\interactivedisplay\\frames\\frame_hero");
+        if (transition_name[0] == 0) {
+            NuStrCpy(transition_name, "transition_monitor1");
+        }
+        p3d0 = ((u8 *)g_unk0095f68c);
+    } else {
+        NuStrCpy(background_name, "Stuff\\interactivedisplay\\securitycamera\\bg_seeheroes");
+        NuStrCpy(overlay_name, "Stuff\\interactivedisplay\\frames\\frame_villain");
+        if (transition_name[0] == 0) {
+            NuStrCpy(transition_name, "transition_monitor2");
+        }
+        p3d0 = ((u8 *)g_unk0095f684);
+    }
+    mtl3f4 =
+        (numtl_s *)DynamicMaterialManager::m_oSingleton.GetMaterial("Stuff\\interactivedisplay\\securitycamera\\icon_play", level_name, 4);
+    mtl3f0 = (numtl_s *)DynamicMaterialManager::m_oSingleton.GetMaterial(NULL, level_name, 3);
+    InteractiveDisplay::InitializePerm("", buffer, buffer_end);
+    b3f8 = 0;
+    lever = NULL;
 }
 
 void SecurityCamera::InitializeLevel(WORLDINFO_s *world) {
-  InteractiveDisplay::InitializeLevel(world);
-  if (NuStrICmp((char *)world, level_name) == 0) {
-    numtl_s *mtl = NuSpecialGetMtl(&screen, 0);
-    if (mtl != NULL) {
-      *(u32 *)&mtl->attribs |= 0xc000;
-      NuMtlUpdate(mtl);
+    InteractiveDisplay::InitializeLevel(world);
+    if (NuStrICmp((char *)world, level_name) == 0) {
+        numtl_s *mtl = NuSpecialGetMtl(&screen, 0);
+        if (mtl != NULL) {
+            *(u32 *)&mtl->attribs |= 0xc000;
+            NuMtlUpdate(mtl);
+        }
+        if (mtl3f4 != NULL) {
+            mtl3f4->tex_id =
+                HiresTextureManager::m_oSingleton.GetTexture_Internal("Stuff\\interactivedisplay\\securitycamera\\icon_play", world);
+            NuMtlUpdate(mtl3f4);
+        }
+        ResetAnimPacket(&anim340, 1);
+        ResetAnimPacket(&anim388, 1);
+        f3e4 = f3e8 = 1.0f;
+        b3f8 = 0;
+        lever = NULL;
+        m_noFocusCameraTime = 1000.0f;
+        i400 = 0;
     }
-    if (mtl3f4 != NULL) {
-      mtl3f4->tex_id = HiresTextureManager::m_oSingleton.GetTexture_Internal(
-          "Stuff\\interactivedisplay\\securitycamera\\icon_play", world);
-      NuMtlUpdate(mtl3f4);
-    }
-    ResetAnimPacket(&anim340, 1);
-    ResetAnimPacket(&anim388, 1);
-    f3e4 = f3e8 = 1.0f;
-    b3f8 = 0;
-    lever = NULL;
-    m_noFocusCameraTime = 1000.0f;
-    i400 = 0;
-  }
 }
 
 nuvec_s *NuSpecialGetPos(nuhspecial_s *sp);
@@ -445,159 +454,160 @@ static const f32 kNoiseRiseSpeed = 110.0f;
 static const f32 kLiveNoise = 0.2f;
 
 void SecurityCamera::Update(f32 dt) {
-  m_noFocusCameraTime = m_noFocusCameraTime + dt;
-  i32 on = kind == 2 || (kind == 1 && AreVillainLevelsAvailable() != 0);
-  i32 full = p3d4 && p3d8 && p3dc && p3e0;
-  i32 old = i400;
-  if (old == 2 && !(f3e8 > (f64)0.99f) && i400 == old) {
-  } else {
-    if (on && full)
-      i400 = 3;
-    else if (!on)
-      i400 = 0;
-    else
-      i400 = 1;
-  }
-  if (i400 == 3 && old == 1)
-    i400 = 2;
-  f32 target = 1.0f;
-  switch (i400) {
-  case 0:
-  case 2:
-    target = 1.0f;
-    break;
-  case 1:
-    target = 0.5f;
-    break;
-  case 3:
-    if (g_unk009ce574 != 0)
-      target = 1.0f;
-    else
-      target = kLiveNoise;
-    break;
-  }
-  f32 rate;
-  if (target > f3e8)
-    rate = kNoiseRiseSpeed;
-  else
-    rate = kNoiseFallSpeed;
-  f32 v = SeekValF(f3e8, target, rate * dt);
-  f3e8 = v;
-  f3e4 = v;
-  f334 = v;
-  i32 idx = kind != 1;
-  if (g_unk009ce578[idx] == 1) {
-    g_unk009ce578[idx] = 2;
-    GameAudio_PlaySfx(0xc3, NuSpecialGetPos(&screen), 0, 0);
-  }
-  ((InteractiveDisplay *)this)->InteractiveDisplay::Update(dt);
-  ((Unk00513100 *)this)->Update(dt);
-  f32 flick = ((i32)(Game_->game_time * 2.0f)) % 3 != 0 ? 1.0f : 0.0f;
-  f32 level = (f32)((f64)b3f8 / (f64)51.2f);
-  f32 fade = (f32)(dt * 575.0);
-  b3f8 = (u8)(SeekValF(level, flick, fade) * (f64)0.4f * 128.0);
-  if (lever != NULL) {
-    char *data = *(char **)lever;
-    i32 want = i400 == 3;
-    if (data != NULL) {
-      if (!want) {
-        if (*(u8 *)(data + 0x94) & 0x80)
-          goto activate;
-        return;
-      }
-      if (!(*(u8 *)(data + 0x94) & 0x80)) {
-      activate:
-        GizmoActivate(WORLD->gizmo_sys, lever, want, 1);
-      }
+    m_noFocusCameraTime = m_noFocusCameraTime + dt;
+    i32 on = kind == 2 || (kind == 1 && AreVillainLevelsAvailable() != 0);
+    i32 full = p3d4 && p3d8 && p3dc && p3e0;
+    i32 old = i400;
+    if (old == 2 && !(f3e8 > (f64)0.99f) && i400 == old) {
+    } else {
+        if (on && full) {
+            i400 = 3;
+        } else if (!on) {
+            i400 = 0;
+        } else {
+            i400 = 1;
+        }
     }
-  }
+    if (i400 == 3 && old == 1) {
+        i400 = 2;
+    }
+    f32 target = 1.0f;
+    switch (i400) {
+        case 0:
+        case 2:
+            target = 1.0f;
+            break;
+        case 1:
+            target = 0.5f;
+            break;
+        case 3:
+            if (g_unk009ce574 != 0) {
+                target = 1.0f;
+            } else {
+                target = kLiveNoise;
+            }
+            break;
+    }
+    f32 rate;
+    if (target > f3e8) {
+        rate = kNoiseRiseSpeed;
+    } else {
+        rate = kNoiseFallSpeed;
+    }
+    f32 v = SeekValF(f3e8, target, rate * dt);
+    f3e8 = v;
+    f3e4 = v;
+    f334 = v;
+    i32 idx = kind != 1;
+    if (g_unk009ce578[idx] == 1) {
+        g_unk009ce578[idx] = 2;
+        GameAudio_PlaySfx(0xc3, NuSpecialGetPos(&screen), 0, 0);
+    }
+    ((InteractiveDisplay *)this)->InteractiveDisplay::Update(dt);
+    ((Unk00513100 *)this)->Update(dt);
+    f32 flick = ((i32)(Game_->game_time * 2.0f)) % 3 != 0 ? 1.0f : 0.0f;
+    f32 level = (f32)((f64)b3f8 / (f64)51.2f);
+    f32 fade = (f32)(dt * 575.0);
+    b3f8 = (u8)(SeekValF(level, flick, fade) * (f64)0.4f * 128.0);
+    if (lever != NULL) {
+        char *data = *(char **)lever;
+        i32 want = i400 == 3;
+        if (data != NULL) {
+            if (!want) {
+                if (*(u8 *)(data + 0x94) & 0x80) {
+                    goto activate;
+                }
+                return;
+            }
+            if (!(*(u8 *)(data + 0x94) & 0x80)) {
+            activate:
+                GizmoActivate(WORLD->gizmo_sys, lever, want, 1);
+            }
+        }
+    }
 }
 
 extern const f32 g_unk0085f574[2];
 extern const i32 g_unk0085f558[6];
-i32 GameDrawCharacterModel(CHARACTERMODEL_s *model, void *animation,
-                           numtx_s *matrix, numtx_s *secondary,
-                           numtx_s *reflection, numtx_s *auxiliary,
-                           GameObject_s *object, u32 flags,
-                           void *character_data);
+i32 GameDrawCharacterModel(CHARACTERMODEL_s *model, void *animation, numtx_s *matrix, numtx_s *secondary, numtx_s *reflection,
+                           numtx_s *auxiliary, GameObject_s *object, u32 flags, void *character_data);
 
 void SecurityCamera::FUN_00513a10() {
-  static VuVec pos[2] = {VuVec(0.35f, 0.775f, 0.0f, 1.0f),
-                         VuVec(0.65f, 0.74f, 0.0f, 1.0f)};
-  SecurityCamera *base = this;
-  for (i32 k = 0; k < 2; k++) {
-    void **q = &(&base->p3dc)[k];
-    if (q[-2] == 0 || q[0] == 0)
-      continue;
-    VuVec a = pos[k];
-    a.z = depth;
-    VuVec out;
-    Unk005c4090(&out.x, &a.x);
-    VuMtx m1;
-    m1 = *(VuMtx *)&vumtx_identity.m00;
-    struct Rot {
-      i32 x, y, z;
-    };
-    Rot rot = ((Rot *)g_unk0085f558)[k];
-    rot.y += 0x8000;
-    m1.SetRotXYZ(&rot.x);
-    VuVec s(g_unk0085f574[k], g_unk0085f574[k], g_unk0085f574[k], 1.0f);
-    VuMtx m2;
-    m2 = *(VuMtx *)&vumtx_identity.m00;
-    m2.SetDiagonal(s);
-    m1 = m2 * m1;
-    static VuVec sc(1.0f, 1.0f, 0.1f, 1.0f);
-    m2 = *(VuMtx *)&vumtx_identity.m00;
-    m2.SetDiagonal(sc);
-    m1 *= m2;
-    m1 *= base->m120;
-    m1.SetTranslation(out);
-    m1.m[15] = 1.0f;
-    char *anim = (char *)base + 0x340 + k * 0x48;
-    GameDrawCharacterModel(
-        (CHARACTERMODEL_s *)q[-2], anim, (numtx_s *)&m1, 0, 0, 0, 0,
-        *(i32 *)(*(char **)((char *)q[0] + 0x24) + 0x158), q[0]);
-  }
+    static VuVec pos[2] = {VuVec(0.35f, 0.775f, 0.0f, 1.0f), VuVec(0.65f, 0.74f, 0.0f, 1.0f)};
+    SecurityCamera *base = this;
+    for (i32 k = 0; k < 2; k++) {
+        void **q = &(&base->p3dc)[k];
+        if (q[-2] == 0 || q[0] == 0) {
+            continue;
+        }
+        VuVec a = pos[k];
+        a.z = depth;
+        VuVec out;
+        Unk005c4090(&out.x, &a.x);
+        VuMtx m1;
+        m1 = *(VuMtx *)&vumtx_identity.m00;
+
+        struct Rot {
+            i32 x, y, z;
+        };
+
+        Rot rot = ((Rot *)g_unk0085f558)[k];
+        rot.y += 0x8000;
+        m1.SetRotXYZ(&rot.x);
+        VuVec s(g_unk0085f574[k], g_unk0085f574[k], g_unk0085f574[k], 1.0f);
+        VuMtx m2;
+        m2 = *(VuMtx *)&vumtx_identity.m00;
+        m2.SetDiagonal(s);
+        m1 = m2 * m1;
+        static VuVec sc(1.0f, 1.0f, 0.1f, 1.0f);
+        m2 = *(VuMtx *)&vumtx_identity.m00;
+        m2.SetDiagonal(sc);
+        m1 *= m2;
+        m1 *= base->m120;
+        m1.SetTranslation(out);
+        m1.m[15] = 1.0f;
+        char *anim = (char *)base + 0x340 + k * 0x48;
+        GameDrawCharacterModel((CHARACTERMODEL_s *)q[-2], anim, (numtx_s *)&m1, 0, 0, 0, 0,
+                               *(i32 *)(*(char **)((char *)q[0] + 0x24) + 0x158), q[0]);
+    }
 }
 
 static const f32 kNoSignalTextScale = 0.15f;
 
 void SecurityCamera::Render() {
-  SecurityCamera *base = this;
-  if (base->i400 == 3) {
-    depth = -0.95f;
-    RenderBackground(0x80, 0x80, 0x80, 0);
-    depth = -0.5f;
-    FUN_00513a10();
-    depth = 0.0f;
-    FUN_00513210();
-    depth += 0.05f;
-    static VuVec vs(0.5f, 0.8f, 0.0f, 1.0f);
-    if (base->b3f8 != 0) {
-      u32 c = InteractiveDisplay::MakeColour32(0xff, 0xff, 0xff, base->b3f8,
-                                               base->mtl3f4, 0);
-      RenderSquare(vs, 0.1f, c, base->mtl3f4, depth);
+    SecurityCamera *base = this;
+    if (base->i400 == 3) {
+        depth = -0.95f;
+        RenderBackground(0x80, 0x80, 0x80, 0);
+        depth = -0.5f;
+        FUN_00513a10();
+        depth = 0.0f;
+        FUN_00513210();
+        depth += 0.05f;
+        static VuVec vs(0.5f, 0.8f, 0.0f, 1.0f);
+        if (base->b3f8 != 0) {
+            u32 c = InteractiveDisplay::MakeColour32(0xff, 0xff, 0xff, base->b3f8, base->mtl3f4, 0);
+            RenderSquare(vs, 0.1f, c, base->mtl3f4, depth);
+        }
+    } else {
+        depth = 0.0f;
+        depth += 0.05f;
+        RenderBackground(0x2a, 0x2a, 0x2a, 0);
+        i32 st = base->i400;
+        if (st == 1 || st == 2) {
+            static VuVec vt(0.5f, 0.66667f, 0.0f, 1.0f);
+            depth = 0.5f;
+            RenderText(TTab[g_unk009cc704], &vt.x, kNoSignalTextScale, 0, 0x80, 0x80, 0x80, 0x80, 0, 0);
+        }
     }
-  } else {
-    depth = 0.0f;
     depth += 0.05f;
-    RenderBackground(0x2a, 0x2a, 0x2a, 0);
-    i32 st = base->i400;
-    if (st == 1 || st == 2) {
-      static VuVec vt(0.5f, 0.66667f, 0.0f, 1.0f);
-      depth = 0.5f;
-      RenderText(TTab[g_unk009cc704], &vt.x, kNoSignalTextScale, 0, 0x80, 0x80,
-                 0x80, 0x80, 0, 0);
-    }
-  }
-  depth += 0.05f;
-  InteractiveDisplay::RenderWhiteNoise(base->f3e4);
-  depth += 0.05f;
-  RenderInterlacePattern();
-  depth += 0.05f;
-  RenderStrobePattern();
-  depth += 0.05f;
-  RenderOverlay();
+    InteractiveDisplay::RenderWhiteNoise(base->f3e4);
+    depth += 0.05f;
+    RenderInterlacePattern();
+    depth += 0.05f;
+    RenderStrobePattern();
+    depth += 0.05f;
+    RenderOverlay();
 }
 
 void LC_BL_mipmapmode(NUFPAR *parser);

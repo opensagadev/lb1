@@ -557,13 +557,8 @@ extern char *g_unk0099d3f4;
 extern char *g_unk0099d3f8;
 extern char *g_unk0099d3fc;
 
-LANGUAGEDATA g_unk00943cd0[] = {{2, g_unk0099d3e8},
-                                {5, g_unk0099d3ec},
-                                {4, g_unk0099d3f0},
-                                {7, g_unk0099d3f4},
-                                {6, g_unk0099d3f8},
-                                {10, g_unk0099d3fc},
-                                {-1, 0}};
+LANGUAGEDATA g_unk00943cd0[] = {
+    {2, g_unk0099d3e8}, {5, g_unk0099d3ec}, {4, g_unk0099d3f0}, {7, g_unk0099d3f4}, {6, g_unk0099d3f8}, {10, g_unk0099d3fc}, {-1, 0}};
 extern char *txt_NULL;
 extern char *txt_UNKNOWN;
 
@@ -578,32 +573,32 @@ extern f32 INTROTEXT_SCALE;
 // saga's table with Batman's language numbers; case order from the jump
 // targets.
 void Text_SetLanguage_Game(i32 language) {
-  switch (language) {
-  case 4:
-    INTROTEXT_Y = 0.13f;
-    INTROTEXT_SCALE = 0.575f;
-    break;
-  case 5:
-    INTROTEXT_Y = 0.115f;
-    INTROTEXT_SCALE = 0.5f;
-    break;
-  case 6:
-    INTROTEXT_Y = 0.14f;
-    INTROTEXT_SCALE = 0.61f;
-    break;
-  case 10:
-    INTROTEXT_Y = 0.15f;
-    INTROTEXT_SCALE = 0.67f;
-    break;
-  case 7:
-    INTROTEXT_Y = 0.17f;
-    INTROTEXT_SCALE = 0.76f;
-    break;
-  default:
-    INTROTEXT_Y = 0.175f;
-    INTROTEXT_SCALE = 0.79f;
-    break;
-  }
+    switch (language) {
+        case 4:
+            INTROTEXT_Y = 0.13f;
+            INTROTEXT_SCALE = 0.575f;
+            break;
+        case 5:
+            INTROTEXT_Y = 0.115f;
+            INTROTEXT_SCALE = 0.5f;
+            break;
+        case 6:
+            INTROTEXT_Y = 0.14f;
+            INTROTEXT_SCALE = 0.61f;
+            break;
+        case 10:
+            INTROTEXT_Y = 0.15f;
+            INTROTEXT_SCALE = 0.67f;
+            break;
+        case 7:
+            INTROTEXT_Y = 0.17f;
+            INTROTEXT_SCALE = 0.76f;
+            break;
+        default:
+            INTROTEXT_Y = 0.175f;
+            INTROTEXT_SCALE = 0.79f;
+            break;
+    }
 }
 
 extern char **TTab;
@@ -619,63 +614,59 @@ extern i16 g_unk009cc6e0;
 // from saga legoapi/menus/core/text.cpp (the language names are the six
 // after tUNKNOWN)
 void Text_InitDefaultStrings(void) {
-  TTab[tNULL] = txt_NULL;
-  TTab[tUNKNOWN] = txt_UNKNOWN;
-  TTab[g_unk009cc6cc] = g_unk0099d3e8;
-  TTab[g_unk009cc6d0] = g_unk0099d3ec;
-  TTab[g_unk009cc6d4] = g_unk0099d3f0;
-  TTab[g_unk009cc6d8] = g_unk0099d3f4;
-  TTab[g_unk009cc6dc] = g_unk0099d3f8;
-  TTab[g_unk009cc6e0] = g_unk0099d3fc;
+    TTab[tNULL] = txt_NULL;
+    TTab[tUNKNOWN] = txt_UNKNOWN;
+    TTab[g_unk009cc6cc] = g_unk0099d3e8;
+    TTab[g_unk009cc6d0] = g_unk0099d3ec;
+    TTab[g_unk009cc6d4] = g_unk0099d3f0;
+    TTab[g_unk009cc6d8] = g_unk0099d3f4;
+    TTab[g_unk009cc6dc] = g_unk0099d3f8;
+    TTab[g_unk009cc6e0] = g_unk0099d3fc;
 }
 
 typedef struct vufnt_s VUFNT;
 union variptr_u;
 
 void Text_DecodeButtons(char *in, char *out) {
-  if (!NuStrICmp(in, "wibble"))
-    NuStrCpy(out, "cross");
+    if (!NuStrICmp(in, "wibble")) {
+        NuStrCpy(out, "cross");
+    }
 }
 
 extern i32 create_qfont3dz;
 
-VUFNT *LoadGameFont(char *path, char *name, variptr_u *buf, variptr_u *buf_end,
-                    i32 render_plane);
-VUFNT *LoadButtonFont(char *path, char *name, variptr_u *buf,
-                      variptr_u *buf_end, i32 render_plane);
+VUFNT *LoadGameFont(char *path, char *name, variptr_u *buf, variptr_u *buf_end, i32 render_plane);
+VUFNT *LoadButtonFont(char *path, char *name, variptr_u *buf, variptr_u *buf_end, i32 render_plane);
 
 void TextRegisterButtonMapFn(i32 v);
 char *Text_GetLanguagePath(i32 language);
-void Text_LoadAndFixUpStrings(unsigned char *filename, unsigned char **buffer,
-                              char **table, i32 count);
+void Text_LoadAndFixUpStrings(unsigned char *filename, unsigned char **buffer, char **table, i32 count);
 int NuRegionGet(void);
-void MenuLoadTechnicalStrings(char *filepath, char *language, variptr_u *buf,
-                              variptr_u buf_end);
+void MenuLoadTechnicalStrings(char *filepath, char *language, variptr_u *buf, variptr_u buf_end);
 
-void Text_FillInExtendedSaveInfo() {}
+void Text_FillInExtendedSaveInfo() {
+}
 
 // from saga legoapi/menus/core/text.cpp
 void Text_LoadStrings(variptr_u *buf, variptr_u *buf_end) {
-  unsigned char *string_buffer;
-  char language[32];
-  char path[256];
+    unsigned char *string_buffer;
+    char language[32];
+    char path[256];
 
-  ((void (*)(void (*)(char *, char *)))TextRegisterButtonMapFn)(
-      Text_DecodeButtons);
-  NuStrCpy(language, Text_GetLanguagePath(Text_Language));
-  NuStrCpy(path, "stuff\\text\\");
-  NuStrCat(path, language);
-  NuStrCat(path, ".txt");
-  string_buffer = buf->u8_ptr;
-  Text_LoadAndFixUpStrings((unsigned char *)path, &string_buffer, TTab, 1000);
-  buf->u8_ptr = string_buffer;
-  if (Text_Language == 3 && NuRegionGet() == 2) {
+    ((void (*)(void (*)(char *, char *)))TextRegisterButtonMapFn)(Text_DecodeButtons);
+    NuStrCpy(language, Text_GetLanguagePath(Text_Language));
+    NuStrCpy(path, "stuff\\text\\");
+    NuStrCat(path, language);
+    NuStrCat(path, ".txt");
     string_buffer = buf->u8_ptr;
-    Text_LoadAndFixUpStrings((unsigned char *)"stuff\\text\\american.txt",
-                             &string_buffer, TTab, 1000);
+    Text_LoadAndFixUpStrings((unsigned char *)path, &string_buffer, TTab, 1000);
     buf->u8_ptr = string_buffer;
-    NuStrCpy(language, "american");
-  }
-  buf->addr = ((u32)string_buffer + 3) & ~3;
-  MenuLoadTechnicalStrings("stuff\\text\\trc.csv", language, buf, *buf_end);
+    if (Text_Language == 3 && NuRegionGet() == 2) {
+        string_buffer = buf->u8_ptr;
+        Text_LoadAndFixUpStrings((unsigned char *)"stuff\\text\\american.txt", &string_buffer, TTab, 1000);
+        buf->u8_ptr = string_buffer;
+        NuStrCpy(language, "american");
+    }
+    buf->addr = ((u32)string_buffer + 3) & ~3;
+    MenuLoadTechnicalStrings("stuff\\text\\trc.csv", language, buf, *buf_end);
 }

@@ -5,6 +5,6 @@
 #include "../nu2api/nu2api_types.h"
 
 typedef struct CHARFIXUP_s {
-  char *name;
-  i16 *id;
+    char *name;
+    i16 *id;
 } CHARFIXUP;

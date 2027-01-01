@@ -2,3 +2,4 @@ pefile==2024.8.26
 lief==1.0.0
 capstone==5.0.9
 libclang==18.1.1  # tools/decomp-tools
+clang-format==18.1.8  # make fmt; other versions format differently

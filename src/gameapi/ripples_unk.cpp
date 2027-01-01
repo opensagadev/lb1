@@ -26,26 +26,28 @@ void RE_end_colour(NUFPAR *parser);
 void RE_life(NUFPAR *parser);
 void RE_start_radius(NUFPAR *parser);
 void RE_end_radius(NUFPAR *parser);
+
 struct RIPPLE_NODE {
-  u8 pad0[0x30];
-  f32 m30, m31, m32; // 0x30
-  u8 pad3c[4];
-  f32 vx, vy, vz; // 0x40
-  u8 pad4c[4];
-  f32 initial_size; // 0x50
-  f32 size;         // 0x54
-  f32 growth;       // 0x58
-  u8 start_rgba[4]; // 0x5c
-  u8 rgba[4];       // 0x60
-  u8 end_rgba[4];   // 0x64
-  f32 age;          // 0x68
-  f32 lifetime;     // 0x6c
-  f32 delay;        // 0x70
-  u16 flags;        // 0x74
-  u8 pad76[2];
-  RIPPLE_NODE *next;     // 0x78
-  RIPPLE_NODE *previous; // 0x7c
+    u8 pad0[0x30];
+    f32 m30, m31, m32; // 0x30
+    u8 pad3c[4];
+    f32 vx, vy, vz; // 0x40
+    u8 pad4c[4];
+    f32 initial_size; // 0x50
+    f32 size;         // 0x54
+    f32 growth;       // 0x58
+    u8 start_rgba[4]; // 0x5c
+    u8 rgba[4];       // 0x60
+    u8 end_rgba[4];   // 0x64
+    f32 age;          // 0x68
+    f32 lifetime;     // 0x6c
+    f32 delay;        // 0x70
+    u16 flags;        // 0x74
+    u8 pad76[2];
+    RIPPLE_NODE *next;     // 0x78
+    RIPPLE_NODE *previous; // 0x7c
 };
+
 void Unk_006570e0(void);
 void ParseHiddenSpecial(struct nufpar_s *parser);
 void LMC_AddCutSceneStrike(NUFPAR *parser);
@@ -81,8 +83,7 @@ i32 NuFParGetLine(NUFPAR *parser);
 i32 NuFParGetWord(NUFPAR *parser);
 i32 NuFParInterpretWord(NUFPAR *parser);
 void NuFParDestroy(NUFPAR *parser);
-void InitRippleMtl(char *name, MtlView439e00 **material, VARIPTR *buf,
-                   void **end);
+void InitRippleMtl(char *name, MtlView439e00 **material, VARIPTR *buf, void **end);
 
 i32 NuFParGetInt(NUFPAR *parser);
 
@@ -90,313 +91,313 @@ i32 NuFParGetInt(NUFPAR *parser);
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 void RE_texture_name(NUFPAR *parser) {
-  if (NuFParGetWord(parser) && NuStrLen(parser->word_buf) < 16)
-    NuStrCpy(RE_rippleeffect->texture_name, parser->word_buf);
+    if (NuFParGetWord(parser) && NuStrLen(parser->word_buf) < 16) {
+        NuStrCpy(RE_rippleeffect->texture_name, parser->word_buf);
+    }
 }
 
 void RE_start_colour(NUFPAR *parser) {
-  RE_rippleeffect->start_color.rgba[0] = NuFParGetInt(parser);
-  RE_rippleeffect->start_color.rgba[1] = NuFParGetInt(parser);
-  RE_rippleeffect->start_color.rgba[2] = NuFParGetInt(parser);
-  RE_rippleeffect->start_color.rgba[3] = NuFParGetInt(parser);
+    RE_rippleeffect->start_color.rgba[0] = NuFParGetInt(parser);
+    RE_rippleeffect->start_color.rgba[1] = NuFParGetInt(parser);
+    RE_rippleeffect->start_color.rgba[2] = NuFParGetInt(parser);
+    RE_rippleeffect->start_color.rgba[3] = NuFParGetInt(parser);
 }
 
 void RE_end_colour(NUFPAR *parser) {
-  RE_rippleeffect->end_color.rgba[0] = NuFParGetInt(parser);
-  RE_rippleeffect->end_color.rgba[1] = NuFParGetInt(parser);
-  RE_rippleeffect->end_color.rgba[2] = NuFParGetInt(parser);
-  RE_rippleeffect->end_color.rgba[3] = NuFParGetInt(parser);
+    RE_rippleeffect->end_color.rgba[0] = NuFParGetInt(parser);
+    RE_rippleeffect->end_color.rgba[1] = NuFParGetInt(parser);
+    RE_rippleeffect->end_color.rgba[2] = NuFParGetInt(parser);
+    RE_rippleeffect->end_color.rgba[3] = NuFParGetInt(parser);
 }
 
 f32 NuFParGetFloat(NUFPAR *parser);
 
 void RE_life(NUFPAR *parser) {
-  RE_rippleeffect->lifetime = NuFParGetFloat(parser);
+    RE_rippleeffect->lifetime = NuFParGetFloat(parser);
 }
 
 void RE_start_radius(NUFPAR *parser) {
-  RE_rippleeffect->initial_size = NuFParGetFloat(parser);
+    RE_rippleeffect->initial_size = NuFParGetFloat(parser);
 }
 
 void RE_end_radius(NUFPAR *parser) {
-  RE_rippleeffect->end_size = NuFParGetFloat(parser);
+    RE_rippleeffect->end_size = NuFParGetFloat(parser);
 }
 
 void RippleEffects_Configure(WORLDINFO_s *world, char *config) {
-  world->ripple_effects = 0;
-  world->ripple_effect_count = 0;
-  NUFPAR *parser = NuFParCreateMem("rippleeffects", config, 0xffff);
-  if (parser == 0)
-    return;
-  world->buffer_ptr.addr = (world->buffer_ptr.addr + 3) & ~3;
-  world->ripple_effects = (RIPPLEEFFECT_s *)world->buffer_ptr.addr;
-  RIPPLEEFFECT_s *effect = world->ripple_effects;
-  NuFParPushCom(parser, RippleEffect_ConfigKeywords);
-  i32 active = 0;
-  while (NuFParGetLine(parser)) {
-    NuFParGetWord(parser);
-    if (parser->word_buf[0] == 0)
-      continue;
-    if (active) {
-      if (NuStrICmp(parser->word_buf, "rippleeffects_end") == 0) {
-        active = 0;
-        if (effect->texture_name[0] != 0) {
-          effect++;
-          world->ripple_effect_count++;
-        }
-      } else {
-        NuFParInterpretWord(parser);
-      }
-    } else if (world->ripple_effect_count < 2 &&
-               NuStrICmp(parser->word_buf, "rippleeffects_start") == 0) {
-      active = 1;
-      effect->lifetime = 2.0f;
-      RE_worldinfo = world;
-      RE_rippleeffect = effect;
-      effect->initial_size = 0.0f;
-      effect->texture_name[0] = 0;
-      effect->end_size = 1.0f;
-      effect->start_color.rgba[0] = 0x40;
-      effect->start_color.rgba[1] = 0x40;
-      effect->start_color.rgba[2] = 0x40;
-      effect->start_color.rgba[3] = 0xff;
-      effect->end_color.rgba[0] = 0;
-      effect->end_color.rgba[1] = 0;
-      effect->end_color.rgba[2] = 0;
-      effect->end_color.rgba[3] = 0;
-      effect->material = 0;
-    }
-  }
-  NuFParDestroy(parser);
-  if (world->ripple_effect_count > 0) {
-    world->buffer_ptr.addr =
-        ((u32)(world->ripple_effects + world->ripple_effect_count) + 15) & ~15;
-    for (i32 i = 0; i < world->ripple_effect_count; i++)
-      InitRippleMtl(world->ripple_effects[i].texture_name,
-                    (MtlView439e00 **)&world->ripple_effects[i].material,
-                    &world->buffer_ptr, &world->buffer_end.void_ptr);
-  } else {
     world->ripple_effects = 0;
-  }
+    world->ripple_effect_count = 0;
+    NUFPAR *parser = NuFParCreateMem("rippleeffects", config, 0xffff);
+    if (parser == 0) {
+        return;
+    }
+    world->buffer_ptr.addr = (world->buffer_ptr.addr + 3) & ~3;
+    world->ripple_effects = (RIPPLEEFFECT_s *)world->buffer_ptr.addr;
+    RIPPLEEFFECT_s *effect = world->ripple_effects;
+    NuFParPushCom(parser, RippleEffect_ConfigKeywords);
+    i32 active = 0;
+    while (NuFParGetLine(parser)) {
+        NuFParGetWord(parser);
+        if (parser->word_buf[0] == 0) {
+            continue;
+        }
+        if (active) {
+            if (NuStrICmp(parser->word_buf, "rippleeffects_end") == 0) {
+                active = 0;
+                if (effect->texture_name[0] != 0) {
+                    effect++;
+                    world->ripple_effect_count++;
+                }
+            } else {
+                NuFParInterpretWord(parser);
+            }
+        } else if (world->ripple_effect_count < 2 && NuStrICmp(parser->word_buf, "rippleeffects_start") == 0) {
+            active = 1;
+            effect->lifetime = 2.0f;
+            RE_worldinfo = world;
+            RE_rippleeffect = effect;
+            effect->initial_size = 0.0f;
+            effect->texture_name[0] = 0;
+            effect->end_size = 1.0f;
+            effect->start_color.rgba[0] = 0x40;
+            effect->start_color.rgba[1] = 0x40;
+            effect->start_color.rgba[2] = 0x40;
+            effect->start_color.rgba[3] = 0xff;
+            effect->end_color.rgba[0] = 0;
+            effect->end_color.rgba[1] = 0;
+            effect->end_color.rgba[2] = 0;
+            effect->end_color.rgba[3] = 0;
+            effect->material = 0;
+        }
+    }
+    NuFParDestroy(parser);
+    if (world->ripple_effect_count > 0) {
+        world->buffer_ptr.addr = ((u32)(world->ripple_effects + world->ripple_effect_count) + 15) & ~15;
+        for (i32 i = 0; i < world->ripple_effect_count; i++) {
+            InitRippleMtl(world->ripple_effects[i].texture_name, (MtlView439e00 **)&world->ripple_effects[i].material, &world->buffer_ptr,
+                          &world->buffer_end.void_ptr);
+        }
+    } else {
+        world->ripple_effects = 0;
+    }
 }
 
 i32 LookupRippleEffectIndex(char *name) {
-  for (i32 i = 0; i < 2; i++) {
-    if (NuStrICmp(RippleEffectNames[i], name) == 0)
-      return i;
-  }
-  return -1;
+    for (i32 i = 0; i < 2; i++) {
+        if (NuStrICmp(RippleEffectNames[i], name) == 0) {
+            return i;
+        }
+    }
+    return -1;
 }
 
 struct RIPPLE_SET {
-  u16 capacity;           // 0x00
-  u16 active_count;       // 0x02
-  RIPPLE_NODE *nodes;     // 0x04
-  RIPPLE_NODE *free_head; // 0x08
-  RIPPLE_NODE *newest;    // 0x0c
-  RIPPLE_NODE *oldest;    // 0x10
+    u16 capacity;           // 0x00
+    u16 active_count;       // 0x02
+    RIPPLE_NODE *nodes;     // 0x04
+    RIPPLE_NODE *free_head; // 0x08
+    RIPPLE_NODE *newest;    // 0x0c
+    RIPPLE_NODE *oldest;    // 0x10
 };
 
 static void SetupMainPoolPtrs(RIPPLE_NODE *nodes, i32 count) {
-  i32 i;
-  if (nodes != NULL) {
-    for (i = 1; i < count - 1; ++i) {
-      nodes[i].next = &nodes[i + 1];
-      nodes[i].previous = &nodes[i - 1];
+    i32 i;
+    if (nodes != NULL) {
+        for (i = 1; i < count - 1; ++i) {
+            nodes[i].next = &nodes[i + 1];
+            nodes[i].previous = &nodes[i - 1];
+        }
+        nodes->next = &nodes[1];
+        nodes->previous = &nodes[count - 1];
+        nodes[count - 1].next = &nodes[0];
+        nodes[count - 1].previous = &nodes[count - 2];
     }
-    nodes->next = &nodes[1];
-    nodes->previous = &nodes[count - 1];
-    nodes[count - 1].next = &nodes[0];
-    nodes[count - 1].previous = &nodes[count - 2];
-  }
 }
 
 struct RippleResetView {
-  u16 count;
-  u16 pad2;
-  RIPPLE_NODE *nodes;
-  RIPPLE_NODE *head;
-  u32 f0c;
-  u32 f10;
+    u16 count;
+    u16 pad2;
+    RIPPLE_NODE *nodes;
+    RIPPLE_NODE *head;
+    u32 f0c;
+    u32 f10;
 };
 
 void RippleReset(RippleResetView *v) {
-  u16 count = v->count;
-  RIPPLE_NODE *nodes = v->nodes;
-  memset(v->nodes, 0, v->count * sizeof(*v->nodes));
-  memset(v, 0, sizeof(*v));
-  v->nodes = nodes;
-  v->count = count;
-  SetupMainPoolPtrs(v->nodes, v->count);
-  v->head = v->nodes;
+    u16 count = v->count;
+    RIPPLE_NODE *nodes = v->nodes;
+    memset(v->nodes, 0, v->count * sizeof(*v->nodes));
+    memset(v, 0, sizeof(*v));
+    v->nodes = nodes;
+    v->count = count;
+    SetupMainPoolPtrs(v->nodes, v->count);
+    v->head = v->nodes;
 }
 
 static RIPPLE_NODE *RippleAllocNodes(VARIPTR *buffer, i32 count) {
-  RIPPLE_NODE *nodes = (RIPPLE_NODE *)((buffer->addr + 127) & ~127u);
-  buffer->addr = (u32)nodes + count * sizeof(*nodes);
-  return nodes;
+    RIPPLE_NODE *nodes = (RIPPLE_NODE *)((buffer->addr + 127) & ~127u);
+    buffer->addr = (u32)nodes + count * sizeof(*nodes);
+    return nodes;
 }
 
 RIPPLE_NODE **__fastcall RippleAllocEraseList(VARIPTR *buffer, i32 count) {
-  RIPPLE_NODE **erase_list = (RIPPLE_NODE **)((buffer->addr + 3) & ~3u);
-  buffer->addr = (u32)(erase_list + count);
-  return erase_list;
+    RIPPLE_NODE **erase_list = (RIPPLE_NODE **)((buffer->addr + 3) & ~3u);
+    buffer->addr = (u32)(erase_list + count);
+    return erase_list;
 }
 
 static RIPPLE_NODE *RippleAllocPool(VARIPTR *buffer, i32 count) {
-  RIPPLE_NODE *nodes = RippleAllocNodes(buffer, count);
-  SetupMainPoolPtrs(nodes, count);
-  eraselist = RippleAllocEraseList(buffer, count);
-  return nodes;
+    RIPPLE_NODE *nodes = RippleAllocNodes(buffer, count);
+    SetupMainPoolPtrs(nodes, count);
+    eraselist = RippleAllocEraseList(buffer, count);
+    return nodes;
 }
 
 RIPPLE_SET *__fastcall RippleAllocSet(VARIPTR *buffer) {
-  RIPPLE_SET *set = (RIPPLE_SET *)((buffer->addr + 3) & ~3u);
-  buffer->addr = (u32)(set + 1);
-  return set;
+    RIPPLE_SET *set = (RIPPLE_SET *)((buffer->addr + 3) & ~3u);
+    buffer->addr = (u32)(set + 1);
+    return set;
 }
 
 // from saga-pc legoapi/ripples.cpp
-void InitRipples(RIPPLE_SET **result, VARIPTR *buffer, VARIPTR *unused_end,
-                 i32 count) {
-  RIPPLE_NODE *nodes;
-  i32 node_count;
-  *result = RippleAllocSet(buffer);
-  node_count = count <= 0 ? 0 : count;
-  if (node_count >= 64) {
-    node_count = 64;
-  }
-  (*result)->capacity = (u16)node_count;
-  (*result)->active_count = 0;
-  nodes = RippleAllocPool(buffer, (*result)->capacity);
-  (*result)->nodes = nodes;
-  (*result)->free_head = (*result)->nodes;
-  (*result)->newest = NULL;
-  (*result)->oldest = NULL;
+void InitRipples(RIPPLE_SET **result, VARIPTR *buffer, VARIPTR *unused_end, i32 count) {
+    RIPPLE_NODE *nodes;
+    i32 node_count;
+    *result = RippleAllocSet(buffer);
+    node_count = count <= 0 ? 0 : count;
+    if (node_count >= 64) {
+        node_count = 64;
+    }
+    (*result)->capacity = (u16)node_count;
+    (*result)->active_count = 0;
+    nodes = RippleAllocPool(buffer, (*result)->capacity);
+    (*result)->nodes = nodes;
+    (*result)->free_head = (*result)->nodes;
+    (*result)->newest = NULL;
+    (*result)->oldest = NULL;
 }
 
 static RIPPLE_NODE *RippleAllocNode(RIPPLE_SET *set) {
-  RIPPLE_NODE *free_head = set->free_head;
-  RIPPLE_NODE *newest = set->newest;
-  if (set->active_count < set->capacity) {
-    RIPPLE_NODE *node = free_head;
-    if (free_head->next == free_head) {
-      free_head = NULL;
-    } else {
-      free_head->next->previous = free_head->previous;
-      free_head->previous->next = free_head->next;
-      free_head = free_head->next;
+    RIPPLE_NODE *free_head = set->free_head;
+    RIPPLE_NODE *newest = set->newest;
+    if (set->active_count < set->capacity) {
+        RIPPLE_NODE *node = free_head;
+        if (free_head->next == free_head) {
+            free_head = NULL;
+        } else {
+            free_head->next->previous = free_head->previous;
+            free_head->previous->next = free_head->next;
+            free_head = free_head->next;
+        }
+        if (newest != NULL) {
+            node->next = newest->next;
+            node->next->previous = node;
+            node->previous = newest;
+            newest->next = node;
+        } else {
+            node->next = node;
+            node->previous = node;
+        }
+        newest = node;
+        set->active_count++;
+        set->free_head = free_head;
+        set->newest = newest;
+        if (set->active_count == set->capacity) {
+            set->free_head = NULL;
+        }
+        return node;
     }
-    if (newest != NULL) {
-      node->next = newest->next;
-      node->next->previous = node;
-      node->previous = newest;
-      newest->next = node;
-    } else {
-      node->next = node;
-      node->previous = node;
-    }
-    newest = node;
-    set->active_count++;
-    set->free_head = free_head;
-    set->newest = newest;
-    if (set->active_count == set->capacity) {
-      set->free_head = NULL;
-    }
-    return node;
-  }
-  return NULL;
+    return NULL;
 }
 
 static void RippleFreeNode(RIPPLE_SET *set, RIPPLE_NODE *node) {
-  RIPPLE_NODE *free_head = set->free_head;
-  RIPPLE_NODE *newest = set->newest;
-  if (set->active_count > 0) {
-    if (node->previous != NULL) {
-      node->previous->next = node->next;
-    } else {
-      newest = node->next;
+    RIPPLE_NODE *free_head = set->free_head;
+    RIPPLE_NODE *newest = set->newest;
+    if (set->active_count > 0) {
+        if (node->previous != NULL) {
+            node->previous->next = node->next;
+        } else {
+            newest = node->next;
+        }
+        if (node->next != NULL) {
+            node->next->previous = node->previous;
+        }
+        if (free_head == NULL) {
+            node->previous = node;
+            node->next = node;
+        } else {
+            node->next = free_head->next;
+            free_head->next = node;
+            node->previous = free_head;
+            node->next->previous = node;
+        }
+        --set->active_count;
+        set->free_head = node;
+        set->newest = newest;
+        if (set->active_count == 0) {
+            set->newest = NULL;
+            set->oldest = NULL;
+        }
     }
-    if (node->next != NULL) {
-      node->next->previous = node->previous;
-    }
-    if (free_head == NULL) {
-      node->previous = node;
-      node->next = node;
-    } else {
-      node->next = free_head->next;
-      free_head->next = node;
-      node->previous = free_head;
-      node->next->previous = node;
-    }
-    --set->active_count;
-    set->free_head = node;
-    set->newest = newest;
-    if (set->active_count == 0) {
-      set->newest = NULL;
-      set->oldest = NULL;
-    }
-  }
 }
+
 static __forceinline RIPPLE_NODE *RippleTakeNode(RIPPLE_SET *set);
 
 extern NUVEC v000;
 
 // Takes the oldest node back when the pool is full.
 static __forceinline RIPPLE_NODE *RippleTakeNode(RIPPLE_SET *set) {
-  RIPPLE_NODE *node = RippleAllocNode(set);
-  if (node == NULL) {
-    node = set->newest = set->oldest;
-    set->oldest = set->oldest->next;
-  } else if (set->oldest == NULL) {
-    set->oldest = node;
-  }
-  return node;
+    RIPPLE_NODE *node = RippleAllocNode(set);
+    if (node == NULL) {
+        node = set->newest = set->oldest;
+        set->oldest = set->oldest->next;
+    } else if (set->oldest == NULL) {
+        set->oldest = node;
+    }
+    return node;
 }
 
-void AddRipple(RIPPLE_SET *set, NUMTX *matrix, f32 size, f32 growth,
-               f32 lifetime, f32 delay, RIPPLECOLOR start_color,
-               RIPPLECOLOR end_color, i32 flags, void *material,
-               NUVEC *velocity) {
-  if (material == NULL) {
-    return;
-  }
-  if (set == NULL) {
-    return;
-  }
-  RIPPLE_NODE *node = RippleTakeNode(set);
-  if (node == NULL) {
-    return;
-  }
-  (*(NUMTX *)node) = *matrix;
-  node->size = size;
-  node->growth = growth;
-  node->initial_size = size;
-  *(void **)node->pad4c = material;
-  node->age = 0.0f;
-  node->lifetime = lifetime;
-  node->delay = delay;
-  node->flags = flags;
-  *(u32 *)node->rgba = start_color.value;
-  *(u32 *)node->start_rgba = start_color.value;
-  *(u32 *)node->end_rgba = end_color.value;
-  if (velocity != NULL) {
-    *(NUVEC *)&node->vx = *velocity;
-  } else {
-    *(NUVEC *)&node->vx = v000;
-  }
+void AddRipple(RIPPLE_SET *set, NUMTX *matrix, f32 size, f32 growth, f32 lifetime, f32 delay, RIPPLECOLOR start_color,
+               RIPPLECOLOR end_color, i32 flags, void *material, NUVEC *velocity) {
+    if (material == NULL) {
+        return;
+    }
+    if (set == NULL) {
+        return;
+    }
+    RIPPLE_NODE *node = RippleTakeNode(set);
+    if (node == NULL) {
+        return;
+    }
+    (*(NUMTX *)node) = *matrix;
+    node->size = size;
+    node->growth = growth;
+    node->initial_size = size;
+    *(void **)node->pad4c = material;
+    node->age = 0.0f;
+    node->lifetime = lifetime;
+    node->delay = delay;
+    node->flags = flags;
+    *(u32 *)node->rgba = start_color.value;
+    *(u32 *)node->start_rgba = start_color.value;
+    *(u32 *)node->end_rgba = end_color.value;
+    if (velocity != NULL) {
+        *(NUVEC *)&node->vx = *velocity;
+    } else {
+        *(NUVEC *)&node->vx = v000;
+    }
 }
 
 extern f32 FRAMETIME;
 
 /* Frees an expired node, moving the oldest mark past it first. */
 static void RippleErase(RIPPLE_SET *set, RIPPLE_NODE *node) {
-  if (set != NULL && node != NULL) {
-    if (node == set->oldest) {
-      set->oldest = set->oldest->next;
+    if (set != NULL && node != NULL) {
+        if (node == set->oldest) {
+            set->oldest = set->oldest->next;
+        }
+        RippleFreeNode(set, node);
     }
-    RippleFreeNode(set, node);
-  }
 }
 
 // Keeps the out-of-line copy of RippleErase alive and static (UpdateRippleSet
@@ -405,63 +406,55 @@ static void RippleErase(RIPPLE_SET *set, RIPPLE_NODE *node) {
 #pragma inline_depth()
 
 void UpdateRippleSet(RIPPLE_SET *set) {
-  RIPPLE_NODE *node;
-  RIPPLE_NODE *next;
-  i32 i;
-  if (set == NULL) {
-    return;
-  }
-  node = set->newest;
-  for (i = 0; i < set->active_count; ++i) {
-    if (node == NULL) {
-      continue;
+    RIPPLE_NODE *node;
+    RIPPLE_NODE *next;
+    i32 i;
+    if (set == NULL) {
+        return;
     }
-    next = node->next;
-    if (node->age <= node->lifetime) {
-      if (node->delay > 0.0f) {
-        node->delay -= FRAMETIME;
-      } else {
-        f32 ratio = node->age / node->lifetime;
-        u16 flags = node->flags;
-        /* Existing original reader labels: +50 is animated size,
-         * +54 base size, +5c current colour, +60 initial colour. */
-        if ((flags & 1) != 0) {
-          node->initial_size = node->size + (node->growth - node->size) * ratio;
+    node = set->newest;
+    for (i = 0; i < set->active_count; ++i) {
+        if (node == NULL) {
+            continue;
         }
-        if ((flags & 2) != 0) {
-          node->start_rgba[3] =
-              (u8)(i32)(node->rgba[3] +
-                        (node->end_rgba[3] - node->rgba[3]) * ratio);
+        next = node->next;
+        if (node->age <= node->lifetime) {
+            if (node->delay > 0.0f) {
+                node->delay -= FRAMETIME;
+            } else {
+                f32 ratio = node->age / node->lifetime;
+                u16 flags = node->flags;
+                /* Existing original reader labels: +50 is animated size,
+                 * +54 base size, +5c current colour, +60 initial colour. */
+                if ((flags & 1) != 0) {
+                    node->initial_size = node->size + (node->growth - node->size) * ratio;
+                }
+                if ((flags & 2) != 0) {
+                    node->start_rgba[3] = (u8)(i32)(node->rgba[3] + (node->end_rgba[3] - node->rgba[3]) * ratio);
+                }
+                if ((flags & 4) != 0) {
+                    node->start_rgba[0] = (u8)(i32)(node->rgba[0] + (node->end_rgba[0] - node->rgba[0]) * ratio);
+                    node->start_rgba[1] = (u8)(i32)(node->rgba[1] + (node->end_rgba[1] - node->rgba[1]) * ratio);
+                    node->start_rgba[2] = (u8)(i32)(node->rgba[2] + (node->end_rgba[2] - node->rgba[2]) * ratio);
+                }
+                if ((flags & 8) != 0) {
+                    node->m30 += node->vx;
+                    node->m31 += node->vy;
+                    node->m32 += node->vz;
+                }
+            }
+            node->age += FRAMETIME;
+        } else {
+            eraselist[RippleEraseCount++] = node;
         }
-        if ((flags & 4) != 0) {
-          node->start_rgba[0] =
-              (u8)(i32)(node->rgba[0] +
-                        (node->end_rgba[0] - node->rgba[0]) * ratio);
-          node->start_rgba[1] =
-              (u8)(i32)(node->rgba[1] +
-                        (node->end_rgba[1] - node->rgba[1]) * ratio);
-          node->start_rgba[2] =
-              (u8)(i32)(node->rgba[2] +
-                        (node->end_rgba[2] - node->rgba[2]) * ratio);
-        }
-        if ((flags & 8) != 0) {
-          node->m30 += node->vx;
-          node->m31 += node->vy;
-          node->m32 += node->vz;
-        }
-      }
-      node->age += FRAMETIME;
-    } else {
-      eraselist[RippleEraseCount++] = node;
+        node = next;
     }
-    node = next;
-  }
-  for (i = 0; i < RippleEraseCount; ++i) {
-    node = eraselist[i];
-    RippleErase(set, node);
-    eraselist[i] = NULL;
-  }
-  RippleEraseCount = 0;
+    for (i = 0; i < RippleEraseCount; ++i) {
+        node = eraselist[i];
+        RippleErase(set, node);
+        eraselist[i] = NULL;
+    }
+    RippleEraseCount = 0;
 }
 
 void NuMtlDestroy(struct MtlFlags *material);
@@ -470,85 +463,84 @@ void NuTexDestroy(int);
 extern "C" void DrawRipple(RIPPLE_NODE *node);
 
 struct NURND_VERTEX3D {
-  NUVEC position;
-  NUVEC normal;
-  u32 colour;
-  f32 u, v;
+    NUVEC position;
+    NUVEC normal;
+    u32 colour;
+    f32 u, v;
 };
-i32 NuRndrTriStrip3dClip(void *vertices, i32 count, void *matrix,
-                         void *material);
+
+i32 NuRndrTriStrip3dClip(void *vertices, i32 count, void *matrix, void *material);
 
 extern "C" void DrawRipple(RIPPLE_NODE *node) {
-  NURND_VERTEX3D vertices[4];
-  NUMTX matrix;
-  NUVEC extent;
-  NUVEC corners[4];
-  extent.y = node->initial_size;
-  corners->x = 0;
-  corners->y = extent.y;
-  corners->z = 0;
-  extent.x = -extent.y;
-  corners[1].x = extent.x;
-  corners[1].y = 0;
-  corners[1].z = 0;
-  corners[2].x = -corners->x;
-  corners[2].y = extent.x;
-  corners[2].z = 0;
-  corners[3].x = -extent.x;
-  corners[3].y = -corners[1].y;
-  corners[3].z = 0;
-  vertices->position = corners[0];
-  vertices[1].position = corners[1];
-  vertices[2].position = corners[3];
-  vertices[3].position = corners[2];
-  vertices->u = 1;
-  vertices->v = 0;
-  vertices[1].u = 0;
-  vertices[1].v = 0;
-  vertices[2].u = 1;
-  vertices[2].v = 1;
-  vertices[3].u = 1;
-  vertices[3].v = 0;
-  u32 colour = *(u32 *)node->start_rgba;
-  vertices->colour = colour;
-  vertices[1].colour = colour;
-  vertices[2].colour = colour;
-  vertices[3].colour = colour;
-  matrix = *(NUMTX *)node;
-  NuRndrTriStrip3dClip(vertices, 4, &matrix, *(void **)((char *)node + 0x4c));
+    NURND_VERTEX3D vertices[4];
+    NUMTX matrix;
+    NUVEC extent;
+    NUVEC corners[4];
+    extent.y = node->initial_size;
+    corners->x = 0;
+    corners->y = extent.y;
+    corners->z = 0;
+    extent.x = -extent.y;
+    corners[1].x = extent.x;
+    corners[1].y = 0;
+    corners[1].z = 0;
+    corners[2].x = -corners->x;
+    corners[2].y = extent.x;
+    corners[2].z = 0;
+    corners[3].x = -extent.x;
+    corners[3].y = -corners[1].y;
+    corners[3].z = 0;
+    vertices->position = corners[0];
+    vertices[1].position = corners[1];
+    vertices[2].position = corners[3];
+    vertices[3].position = corners[2];
+    vertices->u = 1;
+    vertices->v = 0;
+    vertices[1].u = 0;
+    vertices[1].v = 0;
+    vertices[2].u = 1;
+    vertices[2].v = 1;
+    vertices[3].u = 1;
+    vertices[3].v = 0;
+    u32 colour = *(u32 *)node->start_rgba;
+    vertices->colour = colour;
+    vertices[1].colour = colour;
+    vertices[2].colour = colour;
+    vertices[3].colour = colour;
+    matrix = *(NUMTX *)node;
+    NuRndrTriStrip3dClip(vertices, 4, &matrix, *(void **)((char *)node + 0x4c));
 }
 
 void DrawRippleSet(RIPPLE_SET *set) {
-  if (GameTimer.update_count >= 3) {
-    if (set != NULL) {
-      RIPPLE_NODE *node = set->newest;
-      for (i32 i = 0; i < set->active_count; i++) {
-        if (node != NULL) {
-          DrawRipple(node);
-          node = node->next;
+    if (GameTimer.update_count >= 3) {
+        if (set != NULL) {
+            RIPPLE_NODE *node = set->newest;
+            for (i32 i = 0; i < set->active_count; i++) {
+                if (node != NULL) {
+                    DrawRipple(node);
+                    node = node->next;
+                }
+            }
         }
-      }
     }
-  }
 }
 
 void FUN_006565e0(WORLDINFO_s *owner) {
-  int i;
-  for (i = 0; i < owner->ripple_effect_count; i++) {
-    char *m = (char *)owner->ripple_effects[i].material;
-    if (m != NULL) {
-      NuTexDestroy(*(short *)(m + 0x74));
-      NuMtlDestroy(
-          (struct MtlFlags *)(char *)owner->ripple_effects[i].material);
+    int i;
+    for (i = 0; i < owner->ripple_effect_count; i++) {
+        char *m = (char *)owner->ripple_effects[i].material;
+        if (m != NULL) {
+            NuTexDestroy(*(short *)(m + 0x74));
+            NuMtlDestroy((struct MtlFlags *)(char *)owner->ripple_effects[i].material);
+        }
     }
-  }
 }
 
 void RE_effect_type(NUFPAR *parser) {
-  if (NuFParGetWord(parser)) {
-    i32 index = LookupRippleEffectIndex(parser->word_buf);
-    if (index != -1)
-      RE_worldinfo->ripple_effect_indices[index] =
-          RE_worldinfo->ripple_effect_count;
-  }
+    if (NuFParGetWord(parser)) {
+        i32 index = LookupRippleEffectIndex(parser->word_buf);
+        if (index != -1) {
+            RE_worldinfo->ripple_effect_indices[index] = RE_worldinfo->ripple_effect_count;
+        }
+    }
 }

@@ -16,32 +16,24 @@ struct PCEffectTexView;
 struct Unk006f4a50Tex;
 struct Unk006f48f0Arg;
 
-extern "C" void PCDeviceCreateVertexDeclaration(const void *elements,
-                                                void **out);
+extern "C" void PCDeviceCreateVertexDeclaration(const void *elements, void **out);
 extern "C" void PCDeviceSetRenderState(i32 state, u32 value);
 extern "C" void PCDeviceSetVertexShader(IDirect3DVertexShader9 *shader);
 extern "C" void PCDeviceSetPixelShader(IDirect3DPixelShader9 *shader);
-extern "C" void PCDeviceSetVertexShaderConstantsF(u32 reg, const f32 *data,
-                                                  u32 count);
-extern "C" void PCDeviceSetPixelShaderConstantsF(u32 reg, const f32 *data,
-                                                 u32 count);
+extern "C" void PCDeviceSetVertexShaderConstantsF(u32 reg, const f32 *data, u32 count);
+extern "C" void PCDeviceSetPixelShaderConstantsF(u32 reg, const f32 *data, u32 count);
 
-extern "C" nueffecttex_s *NuEffectTexCreate2D(i32 width, i32 height, i32 levels,
-                                              i32 format, i32 usage);
+extern "C" nueffecttex_s *NuEffectTexCreate2D(i32 width, i32 height, i32 levels, i32 format, i32 usage);
 void NuEffectTexDestroy(nueffecttex_s *tex);
 i32 NuEffectTexGetLevels(nueffecttex_s *tex);
 i32 PCGraphicsEffectTextureWidth(GRAPHICS_RENDER_TEXTURE *texture);
 i32 PCGraphicsEffectTextureHeight(GRAPHICS_RENDER_TEXTURE *texture);
-extern "C" void PCGraphicsEffectTextureDimensions(void *info, void *tex, i32 *a,
-                                                  i32 *b);
+extern "C" void PCGraphicsEffectTextureDimensions(void *info, void *tex, i32 *a, i32 *b);
 void PCGraphicsEffectTextureSetLowNibbles(nueffecttex_s *tex, u32 low,
-                                          u32 high); // NuEffectTexSetLODs
-void PCGraphicsEffectTextureSetSamplerExtra(
-    nueffecttex_s *tex, i32 value); // NuEffectTexSetBorderColour
-void PCGraphicsEffectTextureSetFilterFields(nueffecttex_s *tex, i32 first,
-                                            i32 second, i32 third);
-void PCGraphicsEffectTextureSetWrapFields(nueffecttex_s *tex, i32 first,
-                                          i32 second);
+                                          u32 high);                        // NuEffectTexSetLODs
+void PCGraphicsEffectTextureSetSamplerExtra(nueffecttex_s *tex, i32 value); // NuEffectTexSetBorderColour
+void PCGraphicsEffectTextureSetFilterFields(nueffecttex_s *tex, i32 first, i32 second, i32 third);
+void PCGraphicsEffectTextureSetWrapFields(nueffecttex_s *tex, i32 first, i32 second);
 u32 *PCGraphicsEffectTextureSampler(UnkGraphicsRenderTexture *texture);
 void PCGraphicsSetSamplerTuple(u32 stage, const u32 *tuple);
 void PCGraphicsBindEffectTexture(PCEffectTexView *texture, u32 stage);

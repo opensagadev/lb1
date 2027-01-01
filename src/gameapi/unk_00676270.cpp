@@ -14,13 +14,14 @@ extern GameObject_s *Player[8];
 
 // Mac: last function of the WorldMap TU, same body.
 GameObject_s *PlayerIdToGameObj(i32 id) {
-  GameObject_s *obj;
+    GameObject_s *obj;
 
-  if ((u32)id <= 1) {
-    obj = Player[id];
-    return (obj->b1fc & 0x80) ? obj : NULL;
-  }
-  return NULL;
+    if ((u32)id <= 1) {
+        obj = Player[id];
+        return (obj->b1fc & 0x80) ? obj : NULL;
+    }
+    return NULL;
 }
 
-void Unk_006762c0(void) {}
+void Unk_006762c0(void) {
+}

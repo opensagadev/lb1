@@ -7,33 +7,32 @@ struct AIAREA_s;
 struct KNOWNJOYPADMAPPINGS;
 
 struct AIAreaOwner_s {
-  u8 pad0[0x244];
-  AIAREA_s *areas; // 0x244
+    u8 pad0[0x244];
+    AIAREA_s *areas; // 0x244
 };
 
 class InputRemapClass {
-public:
-  u8 pad_0x0[0x1];
-  void FUN_00522cc0();
-  i32 FUN_00523bf0(i32 port, u8 *lx, u8 *ly, u8 *rx, u8 *ry, u8 *l1, u8 *l2,
-                   u8 *r1, u8 *r2, u32 *buttons, u8 *unknown, i32 *flags);
-  void DebugSaveMappingAsText(char *dir, KNOWNJOYPADMAPPINGS *m);
+  public:
+    u8 pad_0x0[0x1];
+    void FUN_00522cc0();
+    i32 FUN_00523bf0(i32 port, u8 *lx, u8 *ly, u8 *rx, u8 *ry, u8 *l1, u8 *l2, u8 *r1, u8 *r2, u32 *buttons, u8 *unknown, i32 *flags);
+    void DebugSaveMappingAsText(char *dir, KNOWNJOYPADMAPPINGS *m);
 };
 
 struct MoveUnk4cc9f0Obj {
-  void Update();
+    void Update();
 };
 
 typedef struct STATUSCOLLECT_s {
-  u16 completion_points; // 0x00
-  u8 gold_bricks;        // 0x02
-  u8 flags;              // 0x03, 1: 100%, 2: all gold bricks
+    u16 completion_points; // 0x00
+    u8 gold_bricks;        // 0x02
+    u8 flags;              // 0x03, 1: 100%, 2: all gold bricks
 } STATUSCOLLECT_s;
 
 struct Unk00ac9d34 {
-  u8 pad0[0x84];
-  i16 id_weirdo1; // 0x84
-  i16 id_weirdo2; // 0x86
+    u8 pad0[0x84];
+    i16 id_weirdo1; // 0x84
+    i16 id_weirdo2; // 0x86
 };
 
 typedef float f32;

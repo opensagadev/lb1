@@ -7,15 +7,15 @@
 struct numtl_s;
 
 class DynamicMaterialManager {
-public:
-  static void InitializePerm(variptr_u *buf, variptr_u *end);
-  static u32 StringToHash(char const *str);
-  static i32 IsDynamicMaterial(numtl_s *mtl);
-  numtl_s *GetMaterial(char const *a, char const *b, i32 plane);
+  public:
+    static void InitializePerm(variptr_u *buf, variptr_u *end);
+    static u32 StringToHash(char const *str);
+    static i32 IsDynamicMaterial(numtl_s *mtl);
+    numtl_s *GetMaterial(char const *a, char const *b, i32 plane);
 
-  static DynamicMaterialManager m_oSingleton;
+    static DynamicMaterialManager m_oSingleton;
 
-  numtl_s *mtls[0x20]; // 0x000
-  u32 b[0x40];         // 0x080
-  u32 c[0x40];         // 0x180
+    numtl_s *mtls[0x20]; // 0x000
+    u32 b[0x40];         // 0x080
+    u32 c[0x40];         // 0x180
 };

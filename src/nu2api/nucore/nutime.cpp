@@ -14,81 +14,91 @@ NUAPI nuapi = {0};
 
 extern void NuTimeGetTicksPS(u32 *low, u32 *high);
 
-extern "C" void NuTimeStartFrame(void) { g_nuTimeStartFrame = NuTimeGetTime(); }
+extern "C" void NuTimeStartFrame(void) {
+    g_nuTimeStartFrame = NuTimeGetTime();
+}
 
-extern "C" u32 NuTimeGetStartFrame(void) { return g_nuTimeStartFrame; }
+extern "C" u32 NuTimeGetStartFrame(void) {
+    return g_nuTimeStartFrame;
+}
 
 extern "C" u32 NuTimeGetSinceStartFrame(void) {
-  return NuTimeGetTime() - g_nuTimeStartFrame;
+    return NuTimeGetTime() - g_nuTimeStartFrame;
 }
 
-f32 NuTimeGetFrameTime(void) { return nuapi.frametime; }
+f32 NuTimeGetFrameTime(void) {
+    return nuapi.frametime;
+}
 
 void NuTimeForceFrameTime(f32 frame_time) {
-  nuapi.forced_frame_time = frame_time;
+    nuapi.forced_frame_time = frame_time;
 }
 
-void NuTimeGet(NUTIME *t) { NuTimeGetTicksPS(&t->low, (u32 *)&t->high); }
+void NuTimeGet(NUTIME *t) {
+    NuTimeGetTicksPS(&t->low, (u32 *)&t->high);
+}
 
 void NuTimeSub(NUTIME *t, NUTIME *a, NUTIME *b) {
-  if (a->low >= b->low) {
-    t->low = a->low - b->low;
-    t->high = a->high - b->high;
-  } else {
-    t->low = a->low - b->low;
-    t->high = a->high - b->high - 1;
-  }
+    if (a->low >= b->low) {
+        t->low = a->low - b->low;
+        t->high = a->high - b->high;
+    } else {
+        t->low = a->low - b->low;
+        t->high = a->high - b->high - 1;
+    }
 }
 
 f32 NuTimeSeconds(NUTIME *t) {
-  u32 low;
-  u32 high;
-  f64 ticks;
-  f64 ticks_per_second;
-  f64 seconds;
+    u32 low;
+    u32 high;
+    f64 ticks;
+    f64 ticks_per_second;
+    f64 seconds;
 
-  NuTimeGetTicksPerSecondPS(&low, &high);
+    NuTimeGetTicksPerSecondPS(&low, &high);
 
-  ticks = t->low + t->high * 4294967295.0;
-  ticks_per_second = low + high * 4294967295.0;
+    ticks = t->low + t->high * 4294967295.0;
+    ticks_per_second = low + high * 4294967295.0;
 
-  seconds = ticks / ticks_per_second;
+    seconds = ticks / ticks_per_second;
 
-  return seconds;
+    return seconds;
 }
 
 f32 NuTimeMicroSeconds(NUTIME *t) {
-  u32 low;
-  u32 high;
-  f64 ticks;
-  f64 ticks_per_second;
-  f64 micros;
+    u32 low;
+    u32 high;
+    f64 ticks;
+    f64 ticks_per_second;
+    f64 micros;
 
-  NuTimeGetTicksPerSecondPS(&low, &high);
+    NuTimeGetTicksPerSecondPS(&low, &high);
 
-  ticks = t->low + t->high * 4294967295.0;
-  ticks_per_second = low + high * 4294967295.0;
+    ticks = t->low + t->high * 4294967295.0;
+    ticks_per_second = low + high * 4294967295.0;
 
-  micros = ticks / ticks_per_second * 1000000.0;
+    micros = ticks / ticks_per_second * 1000000.0;
 
-  return micros;
+    return micros;
 }
 
 f32 NuTimeMilliSeconds(NUTIME *t) {
-  u32 low;
-  u32 high;
-  f64 ticks;
-  f64 ticks_per_second;
-  f64 millis;
+    u32 low;
+    u32 high;
+    f64 ticks;
+    f64 ticks_per_second;
+    f64 millis;
 
-  NuTimeGetTicksPerSecondPS(&low, &high);
+    NuTimeGetTicksPerSecondPS(&low, &high);
 
-  ticks = t->low + t->high * 4294967295.0;
-  ticks_per_second = low + high * 4294967295.0;
+    ticks = t->low + t->high * 4294967295.0;
+    ticks_per_second = low + high * 4294967295.0;
 
-  millis = ticks / ticks_per_second * 1000.0;
+    millis = ticks / ticks_per_second * 1000.0;
 
-  return millis;
+    return millis;
 }
 
-f32 NuTimeScanlines(NUTIME *t) { return NuTimeSeconds(t) * 272.0f * 60.0f; }
+f32 NuTimeScanlines(NUTIME *t) {
+    return NuTimeSeconds(t) * 272.0f * 60.0f;
+}

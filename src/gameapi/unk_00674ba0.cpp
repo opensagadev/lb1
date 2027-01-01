@@ -19,9 +19,9 @@
 #include <string.h>
 
 class SfxThingManager : public ThingManager {
-public:
-  SfxThingManager();
-  virtual ~SfxThingManager();
+  public:
+    SfxThingManager();
+    virtual ~SfxThingManager();
 };
 
 extern SfxThingManager *g_sfxThingManager;
@@ -29,14 +29,23 @@ extern SfxThingManager *g_sfxThingManager;
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
-SfxThingManager::SfxThingManager() { g_sfxThingManager = this; }
+SfxThingManager::SfxThingManager() {
+    g_sfxThingManager = this;
+}
 
-SfxThingManager::~SfxThingManager() { g_sfxThingManager = 0; }
+SfxThingManager::~SfxThingManager() {
+    g_sfxThingManager = 0;
+}
 
-void Unk_00674c00(void) {}
+void Unk_00674c00(void) {
+}
 
-void Unk_00674c10(void) {}
+void Unk_00674c10(void) {
+}
 
-void SfxThingManager_Create(void) { g_sfxThingManager = new SfxThingManager(); }
+void SfxThingManager_Create(void) {
+    g_sfxThingManager = new SfxThingManager();
+}
 
-void Unk_00674cd0(void) {}
+void Unk_00674cd0(void) {
+}

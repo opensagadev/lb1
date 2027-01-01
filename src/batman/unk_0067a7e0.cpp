@@ -14,71 +14,72 @@ struct WORLDINFO_s;
 #include "../nu2api/nu3d/numtl.h"
 
 u32 DynamicMaterialManager::StringToHash(char const *str) {
-  u32 hash = 0x811c9dc5;
-  while (*str != 0) {
-    hash = (hash ^ *str) * 0x199933;
-    str++;
-  }
-  return hash;
+    u32 hash = 0x811c9dc5;
+    while (*str != 0) {
+        hash = (hash ^ *str) * 0x199933;
+        str++;
+    }
+    return hash;
 }
 
 i32 DynamicMaterialManager::IsDynamicMaterial(numtl_s *mtl) {
-  if (mtl != 0) {
-    for (i32 i = 0; i < 0x20; i++) {
-      if (m_oSingleton.mtls[i] == mtl)
-        return 1;
+    if (mtl != 0) {
+        for (i32 i = 0; i < 0x20; i++) {
+            if (m_oSingleton.mtls[i] == mtl) {
+                return 1;
+            }
+        }
     }
-  }
-  return 0;
+    return 0;
 }
 
 numtl_s *NuMtlCreateEx3D(i32 count, u32 plane);
 void NuMtlUpdate(numtl_s *mtl);
 
-numtl_s *DynamicMaterialManager::GetMaterial(char const *a, char const *b,
-                                             i32 plane) {
-  u32 hash_b = 1;
-  u32 hash_a = 1;
-  if (a != 0 && b != 0) {
-    hash_b = StringToHash(b);
-    hash_a = StringToHash(a);
-  }
-  i32 free_slot = 0x20;
-  for (i32 i = 0; i < 0x20; i++) {
-    numtl_s *m = mtls[i];
-    if (m == 0) {
-      if (free_slot == 0x20)
-        free_slot = i;
-    } else if (m->sort_layer == plane) {
-      for (i32 j = 0; j < 2; j++) {
-        if (c[i * 2 + j] == hash_b && this->b[i * 2 + j] == hash_a)
-          return mtls[i];
-      }
-      if (c[i * 2] != 1 && hash_b != 1 && c[i * 2] != hash_b &&
-          c[i * 2 + 1] <= 0) {
-        c[i * 2 + 1] = hash_b;
-        this->b[i * 2 + 1] = hash_a;
-        return mtls[i];
-      }
+numtl_s *DynamicMaterialManager::GetMaterial(char const *a, char const *b, i32 plane) {
+    u32 hash_b = 1;
+    u32 hash_a = 1;
+    if (a != 0 && b != 0) {
+        hash_b = StringToHash(b);
+        hash_a = StringToHash(a);
     }
-  }
-  if (free_slot >= 0x20)
-    return 0;
-  numtl_s *m = NuMtlCreateEx3D(1, plane);
-  mtls[free_slot] = m;
-  mtls[free_slot]->diffuse_r = 0.0f;
-  mtls[free_slot]->diffuse_g = 0.0f;
-  mtls[free_slot]->diffuse_b = 0.0f;
-  mtls[free_slot]->attribs.word &= 0xffff3fff;
-  mtls[free_slot]->attribs.word =
-      (mtls[free_slot]->attribs.word & 0xfffffff1) | 1;
-  mtls[free_slot]->attribs.word =
-      (mtls[free_slot]->attribs.word & 0xffffffef) | 0x20;
-  mtls[free_slot]->tex_id = 0;
-  NuMtlUpdate(mtls[free_slot]);
-  c[free_slot * 2] = hash_b;
-  this->b[free_slot * 2] = hash_a;
-  return mtls[free_slot];
+    i32 free_slot = 0x20;
+    for (i32 i = 0; i < 0x20; i++) {
+        numtl_s *m = mtls[i];
+        if (m == 0) {
+            if (free_slot == 0x20) {
+                free_slot = i;
+            }
+        } else if (m->sort_layer == plane) {
+            for (i32 j = 0; j < 2; j++) {
+                if (c[i * 2 + j] == hash_b && this->b[i * 2 + j] == hash_a) {
+                    return mtls[i];
+                }
+            }
+            if (c[i * 2] != 1 && hash_b != 1 && c[i * 2] != hash_b && c[i * 2 + 1] <= 0) {
+                c[i * 2 + 1] = hash_b;
+                this->b[i * 2 + 1] = hash_a;
+                return mtls[i];
+            }
+        }
+    }
+    if (free_slot >= 0x20) {
+        return 0;
+    }
+    numtl_s *m = NuMtlCreateEx3D(1, plane);
+    mtls[free_slot] = m;
+    mtls[free_slot]->diffuse_r = 0.0f;
+    mtls[free_slot]->diffuse_g = 0.0f;
+    mtls[free_slot]->diffuse_b = 0.0f;
+    mtls[free_slot]->attribs.word &= 0xffff3fff;
+    mtls[free_slot]->attribs.word = (mtls[free_slot]->attribs.word & 0xfffffff1) | 1;
+    mtls[free_slot]->attribs.word = (mtls[free_slot]->attribs.word & 0xffffffef) | 0x20;
+    mtls[free_slot]->tex_id = 0;
+    NuMtlUpdate(mtls[free_slot]);
+    c[free_slot * 2] = hash_b;
+    this->b[free_slot * 2] = hash_a;
+    return mtls[free_slot];
 }
 
-void NuSevereWarning(const char *fmt, ...) {}
+void NuSevereWarning(const char *fmt, ...) {
+}

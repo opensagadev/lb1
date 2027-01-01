@@ -52,34 +52,32 @@ struct TIMER_s;
 void ResetTimer(TIMER_s *timer, f32 reset_time);
 
 __declspec(noinline) void EndMissionsMenu() {
-  LevLock[3] = 1;
-  LevTime[3] = 0.6f;
-  MenuRememberCursor((menu_s *)&GameMenu[g_unk0099d384]);
-  MenuReset();
-  ResetTimer(&JoinInTimer, 0.0f);
+    LevLock[3] = 1;
+    LevTime[3] = 0.6f;
+    MenuRememberCursor((menu_s *)&GameMenu[g_unk0099d384]);
+    MenuReset();
+    ResetTimer(&JoinInTimer, 0.0f);
 }
 
 // from saga-pc legogame/missions.cpp
 static void UpdateMissionIconX(MISSIONSYS *system, i32 initialize) {
-  i32 index;
-  f32 x;
-  for (index = 0; index < system->count; ++index) {
-    if (index < MissionMenuSelection) {
-      x = 0.0f - MissionIconGap -
-          (MissionMenuSelection - index) * MissionIconStep;
-    } else if (index == MissionMenuSelection) {
-      x = 0.0f;
-    } else {
-      x = 0.0f + MissionIconGap +
-          (index - MissionMenuSelection) * MissionIconStep;
+    i32 index;
+    f32 x;
+    for (index = 0; index < system->count; ++index) {
+        if (index < MissionMenuSelection) {
+            x = 0.0f - MissionIconGap - (MissionMenuSelection - index) * MissionIconStep;
+        } else if (index == MissionMenuSelection) {
+            x = 0.0f;
+        } else {
+            x = 0.0f + MissionIconGap + (index - MissionMenuSelection) * MissionIconStep;
+        }
+        MissionIconTargetX[index] = x;
+        if (initialize != 0) {
+            MissionIconX[index] = x;
+        } else {
+            MissionIconX[index] = SeekValF(MissionIconX[index], x, 5.0f);
+        }
     }
-    MissionIconTargetX[index] = x;
-    if (initialize != 0) {
-      MissionIconX[index] = x;
-    } else {
-      MissionIconX[index] = SeekValF(MissionIconX[index], x, 5.0f);
-    }
-  }
 }
 
 extern MISSIONSYS *MissionSys;
@@ -87,14 +85,10 @@ extern i32 menu_flash;
 extern TIMER g_unk00a94fd0;
 extern char **TTab;
 extern i16 g_unk009cc70c;
-void Text_MakeTime(float time, i32 show_hours, i32 show_minutes,
-                   i32 show_centiseconds, char *text);
-extern "C" void Text3D(char *text, f32 x, f32 y, f32 z, f32 x_scale,
-                       f32 y_scale, f32 z_scale, u32 alignment, u8 red,
-                       u8 green, u8 blue);
-extern "C" void SmartText(char *text, f32 x, f32 y, f32 z, f32 sx, f32 sy,
-                          f32 sz, i32 align, i32 red, i32 green, i32 blue,
-                          f32 max_width, i32 center);
+void Text_MakeTime(float time, i32 show_hours, i32 show_minutes, i32 show_centiseconds, char *text);
+extern "C" void Text3D(char *text, f32 x, f32 y, f32 z, f32 x_scale, f32 y_scale, f32 z_scale, u32 alignment, u8 red, u8 green, u8 blue);
+extern "C" void SmartText(char *text, f32 x, f32 y, f32 z, f32 sx, f32 sy, f32 sz, i32 align, i32 red, i32 green, i32 blue, f32 max_width,
+                          i32 center);
 extern u8 MissionPacket[]; // [0..1] active_player, [2..3] selected
 #define MissionActivePlayer MissionPacket
 #define MissionSelected(i) MissionPacket[(i) + 2]
@@ -112,104 +106,98 @@ extern LEVELDATA_s *NewLData;
 
 // from saga-pc legogame/missions.cpp
 void MenuInitMissions(MENU *menu) {
-  MISSIONSYS *system = MissionSys;
-  i32 index;
-  MissionsAlpha = 0.0f;
-  if (system == 0) {
-    return;
-  }
-  for (index = 0; index < system->count; ++index) {
-    MissionIconScale[index] = index == MissionMenuSelection ? 1.0f : 0.0f;
-  }
-  UpdateMissionIconX(system, 1);
+    MISSIONSYS *system = MissionSys;
+    i32 index;
+    MissionsAlpha = 0.0f;
+    if (system == 0) {
+        return;
+    }
+    for (index = 0; index < system->count; ++index) {
+        MissionIconScale[index] = index == MissionMenuSelection ? 1.0f : 0.0f;
+    }
+    UpdateMissionIconX(system, 1);
 }
 
 void InitMission(MISSIONSYS *system, i32 index);
 void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 
 void MenuUpdateMissions(MENU *menu) {
-  i32 previous = MissionMenuSelection;
-  i32 right = 0;
-  i32 left = 0;
-  i32 start = 0;
-  i32 cancel = 0;
-  i32 player = 0;
-  i32 index;
-  if (MissionSys == 0) {
-    cancel = 1;
-  }
-  for (; player < 2; ++player) {
-    GAMEPAD_s *pad;
-    if (start != 0 || cancel != 0) {
-      break;
-    }
-    if (MissionActivePlayer[player] == 0) {
-      continue;
-    }
-    pad = &GamePad[player];
-    if (pad->buttons_pressed & g_unk0095e778) {
-      if (MissionActivePlayer[0] == 0 || MissionActivePlayer[1] == 0) {
-        start = 1;
-      } else if (MissionSelected(player) == 0) {
-        MissionSelected(player) = 1;
-        if (MissionSelected(0) != 0 && MissionSelected(1) != 0) {
-          start = 1;
-        } else {
-          GameAudio_PlaySfx(0x43, 0, 0, 0);
-        }
-      }
-    } else if (pad->buttons_pressed & g_unk0095e77c) {
-      if (MissionActivePlayer[0] == 0 || MissionActivePlayer[1] == 0 ||
-          MissionSelected(player) == 0) {
+    i32 previous = MissionMenuSelection;
+    i32 right = 0;
+    i32 left = 0;
+    i32 start = 0;
+    i32 cancel = 0;
+    i32 player = 0;
+    i32 index;
+    if (MissionSys == 0) {
         cancel = 1;
-      } else {
-        MissionSelected(player) = 0;
+    }
+    for (; player < 2; ++player) {
+        GAMEPAD_s *pad;
+        if (start != 0 || cancel != 0) {
+            break;
+        }
+        if (MissionActivePlayer[player] == 0) {
+            continue;
+        }
+        pad = &GamePad[player];
+        if (pad->buttons_pressed & g_unk0095e778) {
+            if (MissionActivePlayer[0] == 0 || MissionActivePlayer[1] == 0) {
+                start = 1;
+            } else if (MissionSelected(player) == 0) {
+                MissionSelected(player) = 1;
+                if (MissionSelected(0) != 0 && MissionSelected(1) != 0) {
+                    start = 1;
+                } else {
+                    GameAudio_PlaySfx(0x43, 0, 0, 0);
+                }
+            }
+        } else if (pad->buttons_pressed & g_unk0095e77c) {
+            if (MissionActivePlayer[0] == 0 || MissionActivePlayer[1] == 0 || MissionSelected(player) == 0) {
+                cancel = 1;
+            } else {
+                MissionSelected(player) = 0;
+                GameAudio_PlaySfx(0x44, 0, 0, 0);
+            }
+        } else if (MissionSelected(0) == 0 && MissionSelected(1) == 0) {
+            if ((pad->left_pressed & g_unk0095e748) != 0 || (pad->buttons_pressed & g_unk0095e748) != 0) {
+                left = 1;
+            } else if ((pad->left_pressed & g_unk0095e74c) != 0 || (pad->buttons_pressed & g_unk0095e74c) != 0) {
+                right = 1;
+            }
+        }
+    }
+    if (start != 0) {
+        InitMission(MissionSys, MissionMenuSelection);
+        GameAudio_PlaySfx(0x43, 0, 0, 0);
+        NextArea_FreePlay = 0;
+        FreePlay = 0;
+        (*(LEVELDATA_s **)&NewLData) = &LDataList[MissionSys->active_mission->level];
+    } else if (cancel != 0) {
         GameAudio_PlaySfx(0x44, 0, 0, 0);
-      }
-    } else if (MissionSelected(0) == 0 && MissionSelected(1) == 0) {
-      if ((pad->left_pressed & g_unk0095e748) != 0 ||
-          (pad->buttons_pressed & g_unk0095e748) != 0) {
-        left = 1;
-      } else if ((pad->left_pressed & g_unk0095e74c) != 0 ||
-                 (pad->buttons_pressed & g_unk0095e74c) != 0) {
-        right = 1;
-      }
+        EndMissionsMenu();
+    } else if (left != 0) {
+        if (MissionMenuSelection > 0) {
+            --MissionMenuSelection;
+        }
+    } else if (right != 0 && MissionMenuSelection < MissionSys->count - 1) {
+        ++MissionMenuSelection;
     }
-  }
-  if (start != 0) {
-    InitMission(MissionSys, MissionMenuSelection);
-    GameAudio_PlaySfx(0x43, 0, 0, 0);
-    NextArea_FreePlay = 0;
-    FreePlay = 0;
-    (*(LEVELDATA_s **)&NewLData) =
-        &LDataList[MissionSys->active_mission->level];
-  } else if (cancel != 0) {
-    GameAudio_PlaySfx(0x44, 0, 0, 0);
-    EndMissionsMenu();
-  } else if (left != 0) {
-    if (MissionMenuSelection > 0) {
-      --MissionMenuSelection;
+    if (MissionMenuSelection != previous) {
+        GameAudio_PlaySfx(0x42, 0, 0, 0);
+        MissionsAlpha = 0.0f;
+    } else {
+        MissionsAlpha += FRAMETIME * 2.0f;
+        if (MissionsAlpha > 1.0f) {
+            MissionsAlpha = 1.0f;
+        }
     }
-  } else if (right != 0 && MissionMenuSelection < MissionSys->count - 1) {
-    ++MissionMenuSelection;
-  }
-  if (MissionMenuSelection != previous) {
-    GameAudio_PlaySfx(0x42, 0, 0, 0);
-    MissionsAlpha = 0.0f;
-  } else {
-    MissionsAlpha += FRAMETIME * 2.0f;
-    if (MissionsAlpha > 1.0f) {
-      MissionsAlpha = 1.0f;
+    if (MissionSys != 0) {
+        for (index = 0; index < MissionSys->count; ++index) {
+            MissionIconScale[index] = SeekValF(MissionIconScale[index], index == MissionMenuSelection ? 1.0f : 0.0f, 5.0f);
+        }
+        UpdateMissionIconX(MissionSys, 0);
     }
-  }
-  if (MissionSys != 0) {
-    for (index = 0; index < MissionSys->count; ++index) {
-      MissionIconScale[index] =
-          SeekValF(MissionIconScale[index],
-                   index == MissionMenuSelection ? 1.0f : 0.0f, 5.0f);
-    }
-    UpdateMissionIconX(MissionSys, 0);
-  }
 }
 
 struct SUIT_s;
@@ -230,121 +218,103 @@ extern i16 g_unk009cca6c;
 extern i16 g_unk009cc8c4;
 extern i16 HubFreePlayModel[2];
 
-void Hub_DrawImportantBrick(i32 object, f32 x, f32 y, f32 alpha, i32 count,
-                            i32 total);
-void Text3DEx(char *text, f32 x, f32 y, f32 z, f32 sx, f32 sy, f32 sz,
-              u32 alignment, u32 red, u32 green, u32 blue, u8 alpha);
-extern "C" void SmartTextEx(char *text, f32 x, f32 y, f32 z, f32 x_scale,
-                            f32 y_scale, f32 z_scale, u32 alignment, u8 red,
-                            u8 green, u8 blue, f32 max_width, i32 max_lines,
-                            void *message_box, i32 suppress_draw, i32 alpha);
-void FUN_0061f8c0(i32 id, SUIT_s *name, f32 x, f32 y, f32 z, f32 scale,
-                  i32 special_index, f32 alpha_a, f32 alpha_b, i32 draw_icon,
+void Hub_DrawImportantBrick(i32 object, f32 x, f32 y, f32 alpha, i32 count, i32 total);
+void Text3DEx(char *text, f32 x, f32 y, f32 z, f32 sx, f32 sy, f32 sz, u32 alignment, u32 red, u32 green, u32 blue, u8 alpha);
+extern "C" void SmartTextEx(char *text, f32 x, f32 y, f32 z, f32 x_scale, f32 y_scale, f32 z_scale, u32 alignment, u8 red, u8 green,
+                            u8 blue, f32 max_width, i32 max_lines, void *message_box, i32 suppress_draw, i32 alpha);
+void FUN_0061f8c0(i32 id, SUIT_s *name, f32 x, f32 y, f32 z, f32 scale, i32 special_index, f32 alpha_a, f32 alpha_b, i32 draw_icon,
                   nuhspecial_s *special);
-void DrawPlayerIconPrompts(i32 active0, i32 select0, f32 alpha0, i32 other0,
-                           i32 back0, i32 alternate0, i32 selecting0,
-                           i32 active1, i32 select1, f32 alpha1, i32 other1,
-                           i32 back1, i32 alternate1, i32 selecting1);
+void DrawPlayerIconPrompts(i32 active0, i32 select0, f32 alpha0, i32 other0, i32 back0, i32 alternate0, i32 selecting0, i32 active1,
+                           i32 select1, f32 alpha1, i32 other1, i32 back1, i32 alternate1, i32 selecting1);
 
 // from saga-pc legogame/missions.cpp
 void MenuDrawMissions(MENU *menu) {
-  f32 alpha;
-  f32 opacity;
-  f32 size;
-  f32 absolute_x;
-  i32 i;
-  char time[64];
-  char text[64];
-  i32 select0;
-  i32 back0;
-  i32 status0;
-  i32 select1;
-  i32 back1;
-  i32 status1;
-  char *temp3;
-  if (MenuStopDraw) {
-    return;
-  }
-  alpha = MenuAlpha;
-  temp3 = TTab[MissionSys->missions[MissionMenuSelection].name_id];
-  SmartTextEx(temp3, 0.0f, MissionNameY, 1.0f, MissionNameScale,
-              MissionNameScale, MissionNameScale, 0, 255, 191, 0, 1.7f, 1, 0, 0,
-              (i32)(128.0f * MissionsAlpha * alpha));
-  SmartTextEx(TTab[MissionMenuInstructionText], 0.0f, 0.525f, 1.0f,
-              MissionNameScale, MissionNameScale, MissionNameScale, 0, 255, 255,
-              255, 1.25f, 1, 0, 0, (i32)(96.0f * alpha));
-  if (Game_->missions.completed[MissionMenuSelection] != 0) {
-    opacity = alpha * MissionsAlpha;
-    if (opacity > 0.0f) {
-      if (g_unk00aaf92c != 0) {
-        Hub_DrawImportantBrick(0xb5, MissionBestBrickX, HubEpisodeTitleY + 0.1f,
-                               opacity, -1, -1);
-      }
-      Text_MakeTime(Game_->missions.best_times[MissionMenuSelection], 0, 1, 1,
-                    time);
-      NuSPrintf(text, "~0(~2%s~0)", time);
-      Text3DEx(text, MissionBestTimeX, MissionBestTimeY, 1.0f,
-               MissionBestTimeScale, MissionBestTimeScale, MissionBestTimeScale,
-               0, 0, 255, 0, (u8)(opacity * 128.0f));
+    f32 alpha;
+    f32 opacity;
+    f32 size;
+    f32 absolute_x;
+    i32 i;
+    char time[64];
+    char text[64];
+    i32 select0;
+    i32 back0;
+    i32 status0;
+    i32 select1;
+    i32 back1;
+    i32 status1;
+    char *temp3;
+    if (MenuStopDraw) {
+        return;
     }
-  }
-  for (i = 0; i < MissionSys->count; ++i) {
-    opacity = (MissionIconScale[i] * 0.3f + 0.7f) * alpha;
-    absolute_x = NuFabs(MissionIconX[i] - 0.0f);
-    if (!(absolute_x > 1.0f)) {
-      if (absolute_x > 0.5f) {
-        opacity *= 1.0f - (absolute_x - 0.5f) * 2.0f;
-      }
-      if (opacity > 0.0f) {
-        FUN_0061f8c0(MissionSys->missions[i].find_character, 0, MissionIconX[i],
-                     MissionIconY, 0.0f,
-                     MissionIconBaseSize +
-                         MissionIconScale[i] *
-                             (MissionIconSelectedSize - MissionIconBaseSize),
-                     Game_->missions.completed[i] != 0 ? 0x87 : 0x86, opacity,
-                     (i == MissionMenuSelection && menu_flash ? 0.7f : 1.0f) *
-                         opacity,
-                     1, 0);
-      }
+    alpha = MenuAlpha;
+    temp3 = TTab[MissionSys->missions[MissionMenuSelection].name_id];
+    SmartTextEx(temp3, 0.0f, MissionNameY, 1.0f, MissionNameScale, MissionNameScale, MissionNameScale, 0, 255, 191, 0, 1.7f, 1, 0, 0,
+                (i32)(128.0f * MissionsAlpha * alpha));
+    SmartTextEx(TTab[MissionMenuInstructionText], 0.0f, 0.525f, 1.0f, MissionNameScale, MissionNameScale, MissionNameScale, 0, 255, 255,
+                255, 1.25f, 1, 0, 0, (i32)(96.0f * alpha));
+    if (Game_->missions.completed[MissionMenuSelection] != 0) {
+        opacity = alpha * MissionsAlpha;
+        if (opacity > 0.0f) {
+            if (g_unk00aaf92c != 0) {
+                Hub_DrawImportantBrick(0xb5, MissionBestBrickX, HubEpisodeTitleY + 0.1f, opacity, -1, -1);
+            }
+            Text_MakeTime(Game_->missions.best_times[MissionMenuSelection], 0, 1, 1, time);
+            NuSPrintf(text, "~0(~2%s~0)", time);
+            Text3DEx(text, MissionBestTimeX, MissionBestTimeY, 1.0f, MissionBestTimeScale, MissionBestTimeScale, MissionBestTimeScale, 0, 0,
+                     255, 0, (u8)(opacity * 128.0f));
+        }
     }
-  }
-  size = MissionActivePlayer[0] ? 1.0f : MissionDropInAlpha;
-  FUN_0061f8c0(HubFreePlayModel[0], Player[0] ? Player[0]->p1144 : 0, -ICONX,
-               STATSPOSY, 0.0f, MissionPlayerIconSize, 0x85, size, size, 1, 0);
-  size = MissionActivePlayer[1] ? 1.0f : MissionDropInAlpha;
-  FUN_0061f8c0(HubFreePlayModel[1], Player[1] ? Player[1]->p1144 : 0, ICONX,
-               STATSPOSY, 0.0f, MissionPlayerIconSize, 0x84, size, size, 1, 0);
-  if (MissionActivePlayer[0] != 0 && MissionActivePlayer[1] != 0) {
-    const i16 select = g_unk009cc8bc;
-    const i16 back = g_unk009cc878;
-    const i16 status = g_unk009cca70;
-    const i16 unselect = g_unk009cc8c4;
-    if (MissionSelected(0) != 0) {
-      select0 = -1;
-      back0 = unselect;
-      status0 = g_unk009cca6c;
+    for (i = 0; i < MissionSys->count; ++i) {
+        opacity = (MissionIconScale[i] * 0.3f + 0.7f) * alpha;
+        absolute_x = NuFabs(MissionIconX[i] - 0.0f);
+        if (!(absolute_x > 1.0f)) {
+            if (absolute_x > 0.5f) {
+                opacity *= 1.0f - (absolute_x - 0.5f) * 2.0f;
+            }
+            if (opacity > 0.0f) {
+                FUN_0061f8c0(MissionSys->missions[i].find_character, 0, MissionIconX[i], MissionIconY, 0.0f,
+                             MissionIconBaseSize + MissionIconScale[i] * (MissionIconSelectedSize - MissionIconBaseSize),
+                             Game_->missions.completed[i] != 0 ? 0x87 : 0x86, opacity,
+                             (i == MissionMenuSelection && menu_flash ? 0.7f : 1.0f) * opacity, 1, 0);
+            }
+        }
+    }
+    size = MissionActivePlayer[0] ? 1.0f : MissionDropInAlpha;
+    FUN_0061f8c0(HubFreePlayModel[0], Player[0] ? Player[0]->p1144 : 0, -ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, 0x85, size, size, 1,
+                 0);
+    size = MissionActivePlayer[1] ? 1.0f : MissionDropInAlpha;
+    FUN_0061f8c0(HubFreePlayModel[1], Player[1] ? Player[1]->p1144 : 0, ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, 0x84, size, size, 1,
+                 0);
+    if (MissionActivePlayer[0] != 0 && MissionActivePlayer[1] != 0) {
+        const i16 select = g_unk009cc8bc;
+        const i16 back = g_unk009cc878;
+        const i16 status = g_unk009cca70;
+        const i16 unselect = g_unk009cc8c4;
+        if (MissionSelected(0) != 0) {
+            select0 = -1;
+            back0 = unselect;
+            status0 = g_unk009cca6c;
+        } else {
+            select0 = select;
+            back0 = back;
+            status0 = status;
+        }
+        if (MissionSelected(1) != 0) {
+            select1 = -1;
+            back1 = unselect;
+            status1 = g_unk009cca6c;
+        } else {
+            select1 = select;
+            back1 = back;
+            status1 = status;
+        }
     } else {
-      select0 = select;
-      back0 = back;
-      status0 = status;
+        select0 = select1 = g_unk009cc8bc;
+        back0 = back1 = g_unk009cc878;
+        status0 = status1 = g_unk009cca70;
     }
-    if (MissionSelected(1) != 0) {
-      select1 = -1;
-      back1 = unselect;
-      status1 = g_unk009cca6c;
-    } else {
-      select1 = select;
-      back1 = back;
-      status1 = status;
-    }
-  } else {
-    select0 = select1 = g_unk009cc8bc;
-    back0 = back1 = g_unk009cc878;
-    status0 = status1 = g_unk009cca70;
-  }
-  DrawPlayerIconPrompts(MissionActivePlayer[0], select0, 1.0f, -1, back0, -1,
-                        status0, MissionActivePlayer[1], select1, 1.0f, -1,
-                        back1, -1, status1);
+    DrawPlayerIconPrompts(MissionActivePlayer[0], select0, 1.0f, -1, back0, -1, status0, MissionActivePlayer[1], select1, 1.0f, -1, back1,
+                          -1, status1);
 }
 
 struct WORLDINFO_s;
@@ -354,42 +324,40 @@ extern WORLDINFO_s *WORLD;
 extern i32 BonusWinFlag;
 
 void MenuUpdateEndMission(MENU *menu) {
-  if (menu->menu_time >= 5.0f) {
-    CompleteLevel(WORLD);
-  } else if (menu->menu_time >= 1.5f && BonusWinFlag == 0) {
-    PlaySfx("Victory", 0);
-    BonusWinFlag = 1;
-  }
+    if (menu->menu_time >= 5.0f) {
+        CompleteLevel(WORLD);
+    } else if (menu->menu_time >= 1.5f && BonusWinFlag == 0) {
+        PlaySfx("Victory", 0);
+        BonusWinFlag = 1;
+    }
 }
 
 void MenuDrawEndMission(MENU *menu) {
-  char text[32];
-  i32 index;
-  f32 remaining;
-  if (MenuStopDraw != 0) {
-    return;
-  }
-  if (MissionSys->state == 2) {
-    if ((f64)NuFmod(GameTimer.time_elapsed, 0.3f) < (f64)0.2f) {
-      index = MissionSys->active_mission->index;
-      remaining = (f32)(i32)MissionSys->missions[index].time -
-                  g_unk00a94fd0.time_elapsed;
-      if (remaining < 0.0f) {
-        remaining = 0.0f;
-      }
-      Text_MakeTime(remaining, 0, 1, 1, text);
-      Text3D(text, 0.0f, STATSPOSY, 1.0f, 0.6f, 0.6f, 0.6f, 0, 255, 191, 0);
+    char text[32];
+    i32 index;
+    f32 remaining;
+    if (MenuStopDraw != 0) {
+        return;
     }
-  } else {
-    i32 colour_a = 255;
-    i32 colour_b = 63;
-    if (menu_flash != 0) {
-      colour_a = 191;
-      colour_b = 31;
+    if (MissionSys->state == 2) {
+        if ((f64)NuFmod(GameTimer.time_elapsed, 0.3f) < (f64)0.2f) {
+            index = MissionSys->active_mission->index;
+            remaining = (f32)(i32)MissionSys->missions[index].time - g_unk00a94fd0.time_elapsed;
+            if (remaining < 0.0f) {
+                remaining = 0.0f;
+            }
+            Text_MakeTime(remaining, 0, 1, 1, text);
+            Text3D(text, 0.0f, STATSPOSY, 1.0f, 0.6f, 0.6f, 0.6f, 0, 255, 191, 0);
+        }
+    } else {
+        i32 colour_a = 255;
+        i32 colour_b = 63;
+        if (menu_flash != 0) {
+            colour_a = 191;
+            colour_b = 31;
+        }
+        SmartText(TTab[g_unk009cc70c], 0.0f, STATSPOSY, 1.0f, 1.0f, 1.0f, 1.0f, 0, colour_a, colour_b, 0, 1.7f, 1);
     }
-    SmartText(TTab[g_unk009cc70c], 0.0f, STATSPOSY, 1.0f, 1.0f, 1.0f, 1.0f, 0,
-              colour_a, colour_b, 0, 1.7f, 1);
-  }
 }
 
 void SetBonusWinner(i32 player);
@@ -398,77 +366,74 @@ void ResetGameMessages(void);
 void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 
 void FUN_004b7890(MISSIONSYS_s *obj, i32 mode, i32 b) {
-  if (netclient == 0 || b == 0) {
-    obj->state = mode;
-    SetBonusWinner(qrand() / 0x8000);
-    if (Player[BonusWinner] == 0 || !(Player[BonusWinner]->flags1fc & 0x80))
-      BonusWinner = BonusWinner == 0;
-    BonusWinFlag = 0;
-    NewMenuBatte(9, -1, -1);
-    ResetGameMessages();
-    if (mode == 3)
-      GameAudio_PlaySfx(0x39, 0, 0, 0);
-  }
+    if (netclient == 0 || b == 0) {
+        obj->state = mode;
+        SetBonusWinner(qrand() / 0x8000);
+        if (Player[BonusWinner] == 0 || !(Player[BonusWinner]->flags1fc & 0x80)) {
+            BonusWinner = BonusWinner == 0;
+        }
+        BonusWinFlag = 0;
+        NewMenuBatte(9, -1, -1);
+        ResetGameMessages();
+        if (mode == 3) {
+            GameAudio_PlaySfx(0x39, 0, 0, 0);
+        }
+    }
 }
 
 i32 GetMenuID();
 extern i32 HIGHGAMEOBJECT;
 struct GameObject_s;
 extern GameObject_s *Obj;
-GameObject_s *FindGameObject(i32 character_id, u32 required_flags,
-                             i32 alive_only, i32 vehicle_only,
-                             i32 non_level_only);
+GameObject_s *FindGameObject(i32 character_id, u32 required_flags, i32 alive_only, i32 vehicle_only, i32 non_level_only);
 
 static void Unk_004b7af0(void);
 
 void FUN_004b7950(MISSIONSYS_s *system) {
-  if (0) {
-    // Called somewhere in this object and optimised out; where isn't known.
-    Unk_004b7af0();
-  }
-  GameObject_s *target;
-  GameObject_s *candidate;
-  u64 mask;
-  i32 index;
-  target = FindGameObject(system->active_mission->find_character, 0, 0, 1, 0);
-  if (system->timer.time_elapsed < 3.0f) {
-    return;
-  }
-  if (GetMenuID() == 9) {
-    return;
-  }
-  if (target != 0) {
-    mask = target->collide_mask;
-  } else {
-    mask = 0;
-    for (index = 0; index < HIGHGAMEOBJECT; ++index) {
-      candidate = &Obj[index];
-      if ((candidate->flags1fc & 1) != 0 &&
-          (candidate->flags1fc & 0x1000) != 0 && candidate->b257 == 0 &&
-          candidate->b24c == -1) {
-        mask |= candidate->collide_mask;
-      }
+    if (0) {
+        // Called somewhere in this object and optimised out; where isn't known.
+        Unk_004b7af0();
     }
-  }
-  for (index = 0; index < 8; ++index) {
-    candidate = Player[index];
-    if (candidate != 0 && (candidate->flags1fc & 0x80) != 0 &&
-        (candidate->collide_with & mask) != 0) {
-      if (netclient != 0) {
+    GameObject_s *target;
+    GameObject_s *candidate;
+    u64 mask;
+    i32 index;
+    target = FindGameObject(system->active_mission->find_character, 0, 0, 1, 0);
+    if (system->timer.time_elapsed < 3.0f) {
         return;
-      }
-      system->state = 2;
-      SetBonusWinner(qrand() / 0x8000);
-      if (Player[BonusWinner] == 0 ||
-          ((Player[BonusWinner]->flags1fc & 0x80) == 0)) {
-        BonusWinner = BonusWinner == 0;
-      }
-      BonusWinFlag = 0;
-      NewMenuBatte(9, -1, -1);
-      ResetGameMessages();
-      return;
     }
-  }
+    if (GetMenuID() == 9) {
+        return;
+    }
+    if (target != 0) {
+        mask = target->collide_mask;
+    } else {
+        mask = 0;
+        for (index = 0; index < HIGHGAMEOBJECT; ++index) {
+            candidate = &Obj[index];
+            if ((candidate->flags1fc & 1) != 0 && (candidate->flags1fc & 0x1000) != 0 && candidate->b257 == 0 && candidate->b24c == -1) {
+                mask |= candidate->collide_mask;
+            }
+        }
+    }
+    for (index = 0; index < 8; ++index) {
+        candidate = Player[index];
+        if (candidate != 0 && (candidate->flags1fc & 0x80) != 0 && (candidate->collide_with & mask) != 0) {
+            if (netclient != 0) {
+                return;
+            }
+            system->state = 2;
+            SetBonusWinner(qrand() / 0x8000);
+            if (Player[BonusWinner] == 0 || ((Player[BonusWinner]->flags1fc & 0x80) == 0)) {
+                BonusWinner = BonusWinner == 0;
+            }
+            BonusWinFlag = 0;
+            NewMenuBatte(9, -1, -1);
+            ResetGameMessages();
+            return;
+        }
+    }
 }
 
-static void Unk_004b7af0(void) {}
+static void Unk_004b7af0(void) {
+}

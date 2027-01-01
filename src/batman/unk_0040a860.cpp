@@ -31,10 +31,9 @@
 
 extern i16 id_ROBIN;
 extern u16 id_NIGHTWING;
-RemoteNumberText_unk g_unk00934750[3] = {
-    {0, 0.04f, -0.0175f, 0.7f, 0.3f},
-    {(i16 *)&id_ROBIN, 0.0375f, -0.035f, 0.65f, 0.3f},
-    {(i16 *)&id_NIGHTWING, 0.0375f, -0.035f, 0.65f, 0.3f}};
+RemoteNumberText_unk g_unk00934750[3] = {{0, 0.04f, -0.0175f, 0.7f, 0.3f},
+                                         {(i16 *)&id_ROBIN, 0.0375f, -0.035f, 0.65f, 0.3f},
+                                         {(i16 *)&id_NIGHTWING, 0.0375f, -0.035f, 0.65f, 0.3f}};
 static char *Attracto_OutputName = "Filled";
 i32 g_unk009bd5dc = 0;
 
@@ -47,13 +46,15 @@ struct vufnt_s;
 typedef struct vufnt_s VUFNT;
 extern VUFNT *InteractiveDisplayQFont3DZ;
 
-VUFNT *Unk_0040a990(void) { return InteractiveDisplayQFont3DZ; }
+VUFNT *Unk_0040a990(void) {
+    return InteractiveDisplayQFont3DZ;
+}
 
 typedef struct ATTRACTOPROGRESS_s {
-  u8 counts[32];  // 0x00
-  u32 visible[1]; // 0x20, bit per attracto
-  u32 active[1];  // 0x24
-  u32 filled[1];  // 0x28
+    u8 counts[32];  // 0x00
+    u32 visible[1]; // 0x20, bit per attracto
+    u32 active[1];  // 0x24
+    u32 filled[1];  // 0x28
 } ATTRACTOPROGRESS;
 
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
@@ -75,57 +76,57 @@ static const f32 kBuildItLaserEnd = 0.2f;
 static const f32 kCountTextScale = 0.75f;
 
 static i32 Attractos_Load(void *context, void *unused) {
-  WORLDINFO_s *world = (WORLDINFO_s *)context;
-  if (world->attracto_count == 0) {
-    i32 version = EdFileReadInt();
-    world->attracto_count = EdFileReadInt();
-    ATTRACTO *attracto = world->attractos;
-    for (i32 i = 0; i < world->attracto_count; i++, attracto++) {
-      EdFileRead(attracto->name, 0x10);
-      EdFileReadNuVec(&attracto->pos);
-      attracto->angle = EdFileReadShort();
-      attracto->capacity = EdFileReadUnsignedChar();
-      if (attracto->capacity < 1)
-        attracto->capacity = 1;
-      else if (attracto->capacity >= 255)
-        attracto->capacity = 255;
-      if (version == 2) {
-        char legacy_name[0x10];
-        i32 length = (i8)EdFileReadChar();
-        EdFileRead(legacy_name, length);
-      }
+    WORLDINFO_s *world = (WORLDINFO_s *)context;
+    if (world->attracto_count == 0) {
+        i32 version = EdFileReadInt();
+        world->attracto_count = EdFileReadInt();
+        ATTRACTO *attracto = world->attractos;
+        for (i32 i = 0; i < world->attracto_count; i++, attracto++) {
+            EdFileRead(attracto->name, 0x10);
+            EdFileReadNuVec(&attracto->pos);
+            attracto->angle = EdFileReadShort();
+            attracto->capacity = EdFileReadUnsignedChar();
+            if (attracto->capacity < 1) {
+                attracto->capacity = 1;
+            } else if (attracto->capacity >= 255) {
+                attracto->capacity = 255;
+            }
+            if (version == 2) {
+                char legacy_name[0x10];
+                i32 length = (i8)EdFileReadChar();
+                EdFileRead(legacy_name, length);
+            }
+        }
+        return 1;
     }
-    return 1;
-  }
-  return 0;
+    return 0;
 }
 
 extern "C" i16 NewPlatPickupInst(numtx_s *m, i32 type);
 
 void Attractos_InitTerrain(WORLDINFO_s *world) {
-  for (i32 i = 0; i < world->attracto_count; i++)
-    world->attractos[i].platform_id =
-        NewPlatPickupInst(&world->attractos[i].transform, 4);
+    for (i32 i = 0; i < world->attracto_count; i++) {
+        world->attractos[i].platform_id = NewPlatPickupInst(&world->attractos[i].transform, 4);
+    }
 }
 
 static void *Attractos_ReserveBufferSpace(void *context) {
-  WORLDINFO_s *world = (WORLDINFO_s *)context;
-  world->attractos = NULL;
-  world->attracto_count = 0;
-  if (world->current_level->max_attractos > 0) {
-    world->buffer_ptr.addr = (world->buffer_ptr.addr + 0xf) & ~0xf;
-    world->attractos = (ATTRACTO *)world->buffer_ptr.void_ptr;
-    world->buffer_ptr.addr +=
-        world->current_level->max_attractos * sizeof(ATTRACTO);
-  }
-  return world->attractos;
+    WORLDINFO_s *world = (WORLDINFO_s *)context;
+    world->attractos = NULL;
+    world->attracto_count = 0;
+    if (world->current_level->max_attractos > 0) {
+        world->buffer_ptr.addr = (world->buffer_ptr.addr + 0xf) & ~0xf;
+        world->attractos = (ATTRACTO *)world->buffer_ptr.void_ptr;
+        world->buffer_ptr.addr += world->current_level->max_attractos * sizeof(ATTRACTO);
+    }
+    return world->attractos;
 }
 
 static void Attracto_Activate(GIZMO *gizmo, i32 active) {
-  if (gizmo != NULL) {
-    ATTRACTO *attracto = (ATTRACTO *)gizmo->object;
-    attracto->active = active != 0;
-  }
+    if (gizmo != NULL) {
+        ATTRACTO *attracto = (ATTRACTO *)gizmo->object;
+        attracto->active = active != 0;
+    }
 }
 
 struct nuhspecial_s;
@@ -134,29 +135,29 @@ extern "C" i32 FindPlatInst(i32 instance);
 extern "C" i32 DeletePlatinst(i32 index);
 
 static void Attracto_SetVisibility(GIZMO *gizmo, i32 visible) {
-  if (gizmo == NULL || gizmo->object == NULL)
-    return;
-  ATTRACTO *attracto = (ATTRACTO *)gizmo->object;
-  attracto->visible = visible != 0;
-  if (attracto->visible && attracto->platform_id == -1) {
-    FindPlatInst(NuSpecialGetInstanceix(&WORLD->lev_objs[55].special));
-    numtx_s matrix;
-    NuMtxSetIdentity(&matrix);
-    NuMtxSetRotationY(&matrix, 0);
-    NuMtxRotateY(&matrix, attracto->angle);
-    NuMtxTranslate(&matrix, &attracto->pos);
-    attracto->transform = matrix;
-    attracto->platform_id = NewPlatPickupInst(&attracto->transform, 4);
-  } else if (!attracto->visible && attracto->platform_id != -1) {
-    DeletePlatinst(attracto->platform_id);
-    attracto->platform_id = -1;
-  }
+    if (gizmo == NULL || gizmo->object == NULL) {
+        return;
+    }
+    ATTRACTO *attracto = (ATTRACTO *)gizmo->object;
+    attracto->visible = visible != 0;
+    if (attracto->visible && attracto->platform_id == -1) {
+        FindPlatInst(NuSpecialGetInstanceix(&WORLD->lev_objs[55].special));
+        numtx_s matrix;
+        NuMtxSetIdentity(&matrix);
+        NuMtxSetRotationY(&matrix, 0);
+        NuMtxRotateY(&matrix, attracto->angle);
+        NuMtxTranslate(&matrix, &attracto->pos);
+        attracto->transform = matrix;
+        attracto->platform_id = NewPlatPickupInst(&attracto->transform, 4);
+    } else if (!attracto->visible && attracto->platform_id != -1) {
+        DeletePlatinst(attracto->platform_id);
+        attracto->platform_id = -1;
+    }
 }
 
 extern "C" void NewTerrPlatformsOff(void);
 struct GameObject_s;
-f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
-               i32 flags);
+f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height, i32 flags);
 void FindAnglesZX(nuvec_s *normal, u16 *x_rotation, u16 *z_rotation);
 
 extern f32 g_unk009c998c;
@@ -165,49 +166,48 @@ extern "C" nuvec_s ShadNorm; // C data in terrain.c (Mac: _ShadNorm)
 extern SHARDSYS *ShardSys;
 
 static void ResetAttractoUnk0040acb0(ATTRACTO *attracto) {
-  attracto->active_position.y = 0.0f;
-  attracto->active_position.x = 0.0f;
-  attracto->active_position.z = 0.5549f;
-  NuVecRotateY(&attracto->active_position, &attracto->active_position,
-               attracto->angle);
-  NuVecAdd(&attracto->active_position, &attracto->active_position,
-           &attracto->pos);
-  NewTerrPlatformsOff();
-  f32 ground = GameShadow(NULL, &attracto->active_position, g_unk009c998c, -1);
-  attracto->active_position.y = ground;
-  if (ground != 2000000.0) {
-    attracto->active_position.y = ground + 0.005f;
-    FindAnglesZX(&ShadNorm, &attracto->ground_angle_z,
-                 &attracto->ground_angle_x);
-  }
-  attracto->active = 1;
-  attracto->visible = 1;
-  attracto->filled = 0;
-  attracto->drawn = 0;
-  attracto->f62 = qrand() / (0xffff / ShardSys->count + 1);
-  NuMtxSetRotationY(&attracto->transform, attracto->angle);
-  NuMtxTranslate(&attracto->transform, &attracto->pos);
+    attracto->active_position.y = 0.0f;
+    attracto->active_position.x = 0.0f;
+    attracto->active_position.z = 0.5549f;
+    NuVecRotateY(&attracto->active_position, &attracto->active_position, attracto->angle);
+    NuVecAdd(&attracto->active_position, &attracto->active_position, &attracto->pos);
+    NewTerrPlatformsOff();
+    f32 ground = GameShadow(NULL, &attracto->active_position, g_unk009c998c, -1);
+    attracto->active_position.y = ground;
+    if (ground != 2000000.0) {
+        attracto->active_position.y = ground + 0.005f;
+        FindAnglesZX(&ShadNorm, &attracto->ground_angle_z, &attracto->ground_angle_x);
+    }
+    attracto->active = 1;
+    attracto->visible = 1;
+    attracto->filled = 0;
+    attracto->drawn = 0;
+    attracto->f62 = qrand() / (0xffff / ShardSys->count + 1);
+    NuMtxSetRotationY(&attracto->transform, attracto->angle);
+    NuMtxTranslate(&attracto->transform, &attracto->pos);
 }
 
 static void Attractos_Reset(void *context, void *unused, void *data) {
-  WORLDINFO_s *world = (WORLDINFO_s *)context;
-  ATTRACTOPROGRESS *progress = (ATTRACTOPROGRESS *)data;
-  if (world == NULL)
-    return;
-  ATTRACTO *attracto = world->attractos;
-  if (attracto == NULL)
-    return;
-  for (i32 i = 0; i < world->attracto_count; i++, attracto++) {
-    ResetAttractoUnk0040acb0(attracto);
-    if (progress != NULL && i < 32) {
-      attracto->collected_count = progress->counts[i];
-      i32 word = i / 32;
-      u32 mask = 1 << (i & 31);
-      attracto->visible = (progress->visible[word] & mask) != 0;
-      attracto->active = (progress->active[word] & mask) != 0;
-      attracto->filled = (progress->filled[word] & mask) != 0;
+    WORLDINFO_s *world = (WORLDINFO_s *)context;
+    ATTRACTOPROGRESS *progress = (ATTRACTOPROGRESS *)data;
+    if (world == NULL) {
+        return;
     }
-  }
+    ATTRACTO *attracto = world->attractos;
+    if (attracto == NULL) {
+        return;
+    }
+    for (i32 i = 0; i < world->attracto_count; i++, attracto++) {
+        ResetAttractoUnk0040acb0(attracto);
+        if (progress != NULL && i < 32) {
+            attracto->collected_count = progress->counts[i];
+            i32 word = i / 32;
+            u32 mask = 1 << (i & 31);
+            attracto->visible = (progress->visible[word] & mask) != 0;
+            attracto->active = (progress->active[word] & mask) != 0;
+            attracto->filled = (progress->filled[word] & mask) != 0;
+        }
+    }
 }
 
 extern f32 FRAMETIME;
@@ -220,579 +220,572 @@ i32 AddGameDebris(APIDEBRISSYS_s *system, i32 type, nuvec_s *position);
 void NuVecMtxTranslate(nuvec_s *out, nuvec_s *v, numtx_s *m);
 
 static void Attractos_Update(void *context, void *unused, f32 dt) {
-  WORLDINFO_s *world = (WORLDINFO_s *)context;
-  if (world == NULL)
-    return;
-  ATTRACTO *attracto = world->attractos;
-  if (attracto == NULL)
-    return;
-  for (i32 i = 0; i < world->attracto_count; i++, attracto++) {
-    if (attracto->filled) {
-      if (attracto->collected_count != 0) {
-        if (attracto->timer < 0.1f) {
-          attracto->timer += FRAMETIME * 3.0f;
-        } else {
-          f32 t = attracto->collected_count * 2.25f + GameTimer.time_elapsed;
-          nuvec_s pos;
-          pos.x =
-              NuSinApprox((u16)(NuFmod(t, 2.0f) * 0.5f * 65536.0f)) * 0.14f *
-              (1.0f -
-               NuSinApprox((u16)(NuFmod(t, 5.0f) / 5.0f * 65536.0f)) * 0.75f);
-          pos.y =
-              NuSinApprox((u16)(NuFmod(t, 5.0f) / 5.0f * 65536.0f)) * 0.25f +
-              0.38f;
-          pos.z =
-              NuCosApprox((u16)(NuFmod(t, 2.0f) * 0.5f * 65536.0f)) * 0.14f *
-              (1.0f -
-               NuSinApprox((u16)(NuFmod(t, 5.0f) / 5.0f * 65536.0f)) * 0.75f);
-          NuVecMtxTranslate(&pos, &pos, &attracto->transform);
-          AddGameDebris(world->debris_sys,
-                        g_unk0095fa2c[qrand() / (0xffff / g_unk0095fa28 + 1)],
-                        &pos);
-          attracto->collected_count--;
-          attracto->timer = 0.0f;
-        }
-      }
-    } else if (attracto->timer > 0.0f) {
-      attracto->timer -= FRAMETIME;
+    WORLDINFO_s *world = (WORLDINFO_s *)context;
+    if (world == NULL) {
+        return;
     }
-    f32 target;
-    if (editor_active != 0)
-      target = 1.0f;
-    else if (attracto->active && attracto->visible && !attracto->filled)
-      target = 1.0f;
-    else
-      target = 0.0f;
-    if (attracto->scale != target)
-      attracto->scale = SeekLinearF(attracto->scale, target, FRAMETIME * 4.0f);
-  }
+    ATTRACTO *attracto = world->attractos;
+    if (attracto == NULL) {
+        return;
+    }
+    for (i32 i = 0; i < world->attracto_count; i++, attracto++) {
+        if (attracto->filled) {
+            if (attracto->collected_count != 0) {
+                if (attracto->timer < 0.1f) {
+                    attracto->timer += FRAMETIME * 3.0f;
+                } else {
+                    f32 t = attracto->collected_count * 2.25f + GameTimer.time_elapsed;
+                    nuvec_s pos;
+                    pos.x = NuSinApprox((u16)(NuFmod(t, 2.0f) * 0.5f * 65536.0f)) * 0.14f *
+                            (1.0f - NuSinApprox((u16)(NuFmod(t, 5.0f) / 5.0f * 65536.0f)) * 0.75f);
+                    pos.y = NuSinApprox((u16)(NuFmod(t, 5.0f) / 5.0f * 65536.0f)) * 0.25f + 0.38f;
+                    pos.z = NuCosApprox((u16)(NuFmod(t, 2.0f) * 0.5f * 65536.0f)) * 0.14f *
+                            (1.0f - NuSinApprox((u16)(NuFmod(t, 5.0f) / 5.0f * 65536.0f)) * 0.75f);
+                    NuVecMtxTranslate(&pos, &pos, &attracto->transform);
+                    AddGameDebris(world->debris_sys, g_unk0095fa2c[qrand() / (0xffff / g_unk0095fa28 + 1)], &pos);
+                    attracto->collected_count--;
+                    attracto->timer = 0.0f;
+                }
+            }
+        } else if (attracto->timer > 0.0f) {
+            attracto->timer -= FRAMETIME;
+        }
+        f32 target;
+        if (editor_active != 0) {
+            target = 1.0f;
+        } else if (attracto->active && attracto->visible && !attracto->filled) {
+            target = 1.0f;
+        } else {
+            target = 0.0f;
+        }
+        if (attracto->scale != target) {
+            attracto->scale = SeekLinearF(attracto->scale, target, FRAMETIME * 4.0f);
+        }
+    }
 }
 
 f32 NuVecDistSqr(nuvec_s *a, nuvec_s *b, nuvec_s *out);
 
-ATTRACTO *Attracto_FindNearest(WORLDINFO_s *world, nuvec_s *position,
-                               GameObject_s *object, f32 *distance) {
-  ATTRACTO *attracto = world->attractos;
-  ATTRACTO *nearest = NULL;
-  f32 best = 1.0e9f;
-  for (i32 i = 0; i < world->attracto_count; i++, attracto++) {
-    f32 candidate;
-    if (object != NULL) {
-      if (!attracto->visible || !attracto->active || attracto->filled)
-        continue;
-      candidate = NuVecDistSqr(position, &attracto->active_position, NULL);
-    } else {
-      candidate = NuVecDistSqr(position, &attracto->pos, NULL);
+ATTRACTO *Attracto_FindNearest(WORLDINFO_s *world, nuvec_s *position, GameObject_s *object, f32 *distance) {
+    ATTRACTO *attracto = world->attractos;
+    ATTRACTO *nearest = NULL;
+    f32 best = 1.0e9f;
+    for (i32 i = 0; i < world->attracto_count; i++, attracto++) {
+        f32 candidate;
+        if (object != NULL) {
+            if (!attracto->visible || !attracto->active || attracto->filled) {
+                continue;
+            }
+            candidate = NuVecDistSqr(position, &attracto->active_position, NULL);
+        } else {
+            candidate = NuVecDistSqr(position, &attracto->pos, NULL);
+        }
+        if (candidate < best) {
+            best = candidate;
+            nearest = attracto;
+        }
     }
-    if (candidate < best) {
-      best = candidate;
-      nearest = attracto;
+    if (distance != NULL) {
+        *distance = best;
     }
-  }
-  if (distance != NULL)
-    *distance = best;
-  return nearest;
+    return nearest;
 }
 
 extern f32 g_unk00a95078;
 
 i32 NuSpecialDrawAt(nuhspecial_s *special, numtx_s *mtx);
-void FloorTarget_Draw(WORLDINFO_s *world, nuvec_s *pos, u16 angle_z,
-                      u16 angle_x, f32 scale, f32 alpha, i32 a, i32 b);
-extern "C" void MatrixText(VUFNT *font, char *text, f32 a, f32 b, f32 c, f32 d,
-                           f32 e, i32 f, u32 colour, numtx_s *mtx, i32 g);
+void FloorTarget_Draw(WORLDINFO_s *world, nuvec_s *pos, u16 angle_z, u16 angle_x, f32 scale, f32 alpha, i32 a, i32 b);
+extern "C" void MatrixText(VUFNT *font, char *text, f32 a, f32 b, f32 c, f32 d, f32 e, i32 f, u32 colour, numtx_s *mtx, i32 g);
 
 static void Attractos_Draw(void *context, void *unused, f32 dt) {
-  WORLDINFO_s *world = (WORLDINFO_s *)context;
-  LEVEL_OBJECT_RUNTIME_s *lev = world->lev_objs;
-  if (lev[55].active == 0)
-    return;
-  ATTRACTO *attracto = world->attractos;
-  if (attracto == NULL)
-    return;
-  f32 spin = NuFmod(GameTimer.time_elapsed, 5.0f);
-  f32 phase = NuFmod(GameTimer.time_elapsed_mod_seconds, 0.5f);
-  for (i32 i = 0; i < world->attracto_count; i++, attracto++) {
-    attracto->drawn = 0;
-    if (!attracto->visible)
-      continue;
-    numtx_s m = attracto->transform;
-    attracto->drawn = NuSpecialDrawAt(&world->lev_objs[55].special, &m);
-    if (!attracto->filled && attracto->active && attracto->scale > 0.0f)
-      FloorTarget_Draw(world, &attracto->active_position,
-                       attracto->ground_angle_z, attracto->ground_angle_x,
-                       attracto->scale, 1.0f, -1, -1);
-    if (attracto->visible && attracto->active && !attracto->filled) {
-      char text[16];
-      i32 remaining = attracto->capacity - attracto->collected_count;
-      if (remaining >= 10)
-        NuSPrintf(text, "%i", remaining);
-      else
-        NuSPrintf(text, "0%i", remaining);
-      numtx_s text_mtx = attracto->transform;
-      NuMtxPreRotateY(&text_mtx, 0x8000);
-      MatrixText(InteractiveDisplayQFont3DZ, text, 0.0002f, 0.52f, -0.35f,
-                 kCountTextScale, kCountTextScale, 0,
-                 ((u8)((g_unk00a95078 * 0.2f + 0.6f) * 128.0f) << 24) |
-                     0xffffff,
-                 &text_mtx, 0);
+    WORLDINFO_s *world = (WORLDINFO_s *)context;
+    LEVEL_OBJECT_RUNTIME_s *lev = world->lev_objs;
+    if (lev[55].active == 0) {
+        return;
     }
-    f32 t = GameTimer.time_elapsed;
-    i32 shard = attracto->f62;
-    for (i32 k = 0; k < attracto->collected_count; k++) {
-      for (i32 j = 0; j < ShardSys->count; j++) {
-        if (world->lev_objs[ShardSys->list[shard]].active != 0)
-          break;
-        shard++;
-        if (shard == ShardSys->count)
-          shard = 0;
-      }
-      if (world->lev_objs[ShardSys->list[shard]].active != 0) {
-        nuvec_s pos;
-        pos.x = NuSinApprox((u16)(NuFmod(t, 2.0f) * 0.5f * 65536.0f)) * 0.14f *
-                (1.0f -
-                 NuSinApprox((u16)(NuFmod(t, 5.0f) / 5.0f * 65536.0f)) * 0.75f);
-        pos.y = NuSinApprox((u16)(NuFmod(t, 5.0f) / 5.0f * 65536.0f)) * 0.25f +
-                0.38f;
-        pos.z = NuCosApprox((u16)(NuFmod(t, 2.0f) * 0.5f * 65536.0f)) * 0.14f *
-                (1.0f -
-                 NuSinApprox((u16)(NuFmod(t, 5.0f) / 5.0f * 65536.0f)) * 0.75f);
-        nuvec_s scale;
-        scale.x = scale.y = scale.z = 0.7f;
-        if (k == attracto->collected_count - 1 && attracto->timer > 0.0f)
-          NuVecScale(
-              &scale, &scale,
-              1.0f - (NuCosApprox(
-                          (i32)(attracto->timer / 0.1f * 16384.0f + 32768.0f)) +
-                      1.0f));
-        m = attracto->transform;
-        NuMtxTranslate(&m, &pos);
-        NuMtxPreScale(&m, &scale);
-        NuMtxPreRotateZ(&m, (u16)(NuFmod(t, 3.0f) / 3.0f * 65536.0f));
-        NuMtxPreRotateX(&m, (u16)(NuFmod(t, 4.0f) * 0.25f * 65536.0f));
-        NuSpecialDrawAt(&world->lev_objs[ShardSys->list[shard]].special, &m);
-      }
-      t += 2.25f;
-      shard++;
-      if (shard == ShardSys->count)
-        shard = 0;
+    ATTRACTO *attracto = world->attractos;
+    if (attracto == NULL) {
+        return;
     }
-  }
+    f32 spin = NuFmod(GameTimer.time_elapsed, 5.0f);
+    f32 phase = NuFmod(GameTimer.time_elapsed_mod_seconds, 0.5f);
+    for (i32 i = 0; i < world->attracto_count; i++, attracto++) {
+        attracto->drawn = 0;
+        if (!attracto->visible) {
+            continue;
+        }
+        numtx_s m = attracto->transform;
+        attracto->drawn = NuSpecialDrawAt(&world->lev_objs[55].special, &m);
+        if (!attracto->filled && attracto->active && attracto->scale > 0.0f) {
+            FloorTarget_Draw(world, &attracto->active_position, attracto->ground_angle_z, attracto->ground_angle_x, attracto->scale, 1.0f,
+                             -1, -1);
+        }
+        if (attracto->visible && attracto->active && !attracto->filled) {
+            char text[16];
+            i32 remaining = attracto->capacity - attracto->collected_count;
+            if (remaining >= 10) {
+                NuSPrintf(text, "%i", remaining);
+            } else {
+                NuSPrintf(text, "0%i", remaining);
+            }
+            numtx_s text_mtx = attracto->transform;
+            NuMtxPreRotateY(&text_mtx, 0x8000);
+            MatrixText(InteractiveDisplayQFont3DZ, text, 0.0002f, 0.52f, -0.35f, kCountTextScale, kCountTextScale, 0,
+                       ((u8)((g_unk00a95078 * 0.2f + 0.6f) * 128.0f) << 24) | 0xffffff, &text_mtx, 0);
+        }
+        f32 t = GameTimer.time_elapsed;
+        i32 shard = attracto->f62;
+        for (i32 k = 0; k < attracto->collected_count; k++) {
+            for (i32 j = 0; j < ShardSys->count; j++) {
+                if (world->lev_objs[ShardSys->list[shard]].active != 0) {
+                    break;
+                }
+                shard++;
+                if (shard == ShardSys->count) {
+                    shard = 0;
+                }
+            }
+            if (world->lev_objs[ShardSys->list[shard]].active != 0) {
+                nuvec_s pos;
+                pos.x = NuSinApprox((u16)(NuFmod(t, 2.0f) * 0.5f * 65536.0f)) * 0.14f *
+                        (1.0f - NuSinApprox((u16)(NuFmod(t, 5.0f) / 5.0f * 65536.0f)) * 0.75f);
+                pos.y = NuSinApprox((u16)(NuFmod(t, 5.0f) / 5.0f * 65536.0f)) * 0.25f + 0.38f;
+                pos.z = NuCosApprox((u16)(NuFmod(t, 2.0f) * 0.5f * 65536.0f)) * 0.14f *
+                        (1.0f - NuSinApprox((u16)(NuFmod(t, 5.0f) / 5.0f * 65536.0f)) * 0.75f);
+                nuvec_s scale;
+                scale.x = scale.y = scale.z = 0.7f;
+                if (k == attracto->collected_count - 1 && attracto->timer > 0.0f) {
+                    NuVecScale(&scale, &scale, 1.0f - (NuCosApprox((i32)(attracto->timer / 0.1f * 16384.0f + 32768.0f)) + 1.0f));
+                }
+                m = attracto->transform;
+                NuMtxTranslate(&m, &pos);
+                NuMtxPreScale(&m, &scale);
+                NuMtxPreRotateZ(&m, (u16)(NuFmod(t, 3.0f) / 3.0f * 65536.0f));
+                NuMtxPreRotateX(&m, (u16)(NuFmod(t, 4.0f) * 0.25f * 65536.0f));
+                NuSpecialDrawAt(&world->lev_objs[ShardSys->list[shard]].special, &m);
+            }
+            t += 2.25f;
+            shard++;
+            if (shard == ShardSys->count) {
+                shard = 0;
+            }
+        }
+    }
 }
 
 void Attracto_SetBuildItStepTime(GIZBUILDIT *buildit) {
-  i32 total = buildit->anim_object_count;
-  i32 built = buildit->built_object_count;
-  i32 threshold =
-      total * 0.5f > (f32)(total - 10) ? total * 0.5f : (f32)(total - 10);
-  f32 time = 0.3f;
-  buildit->step_duration = time;
-  if (built >= threshold)
-    built = total - built;
-  if (built > 10)
-    built = 10;
-  else if (built < 0)
-    built = 0;
-  f32 scale = built / 10.0f + 1.0f;
-  time = time / scale;
-  buildit->step_timer = buildit->step_duration = time;
+    i32 total = buildit->anim_object_count;
+    i32 built = buildit->built_object_count;
+    i32 threshold = total * 0.5f > (f32)(total - 10) ? total * 0.5f : (f32)(total - 10);
+    f32 time = 0.3f;
+    buildit->step_duration = time;
+    if (built >= threshold) {
+        built = total - built;
+    }
+    if (built > 10) {
+        built = 10;
+    } else if (built < 0) {
+        built = 0;
+    }
+    f32 scale = built / 10.0f + 1.0f;
+    time = time / scale;
+    buildit->step_timer = buildit->step_duration = time;
 }
 
 static i32 Attractos_GetMaxGizmos(void *context) {
-  WORLDINFO_s *world = (WORLDINFO_s *)context;
-  return world != NULL ? world->current_level->max_attractos : 0;
+    WORLDINFO_s *world = (WORLDINFO_s *)context;
+    return world != NULL ? world->current_level->max_attractos : 0;
 }
 
-static void Attractos_AddGizmos(GIZMOSYS *gizmo_sys, i32 type, void *context,
-                                void *unused) {
-  WORLDINFO_s *world = (WORLDINFO_s *)context;
-  for (i32 i = 0; i < world->attracto_count; i++) {
-    if (NuStrLen(world->attractos[i].name) != 0)
-      AddGizmo(gizmo_sys, type, NULL, &world->attractos[i]);
-  }
+static void Attractos_AddGizmos(GIZMOSYS *gizmo_sys, i32 type, void *context, void *unused) {
+    WORLDINFO_s *world = (WORLDINFO_s *)context;
+    for (i32 i = 0; i < world->attracto_count; i++) {
+        if (NuStrLen(world->attractos[i].name) != 0) {
+            AddGizmo(gizmo_sys, type, NULL, &world->attractos[i]);
+        }
+    }
 }
 
 static char *Attracto_GetGizmoName(GIZMO *gizmo) {
-  return gizmo != NULL ? ((ATTRACTO *)gizmo->object)->name : NULL;
+    return gizmo != NULL ? ((ATTRACTO *)gizmo->object)->name : NULL;
 }
 
 static i32 Attracto_GetOutput(GIZMO *gizmo, i32 a, i32 b) {
-  return ((ATTRACTO *)gizmo->object)->filled;
+    return ((ATTRACTO *)gizmo->object)->filled;
 }
 
 static char *Attracto_GetOutputName(GIZMO *gizmo, i32 output) {
-  return Attracto_OutputName;
+    return Attracto_OutputName;
 }
 
-static i32 Attracto_GetNumOutputs(GIZMO *gizmo) { return 1; }
+static i32 Attracto_GetNumOutputs(GIZMO *gizmo) {
+    return 1;
+}
 
 static void *Attractos_AllocateProgressData(VARIPTR *buf, VARIPTR *buf_end) {
-  return GizmoBufferAlloc(buf, buf_end, sizeof(ATTRACTOPROGRESS));
+    return GizmoBufferAlloc(buf, buf_end, sizeof(ATTRACTOPROGRESS));
 }
 
 static void Attractos_ClearProgress(void *world, void *data) {
-  if (data != NULL) {
-    ATTRACTOPROGRESS *progress = (ATTRACTOPROGRESS *)data;
-    memset(progress->counts, 0, sizeof(progress->counts));
-    progress->visible[0] = 0xffffffff;
-    progress->active[0] = 0xffffffff;
-    progress->filled[0] = 0;
-  }
+    if (data != NULL) {
+        ATTRACTOPROGRESS *progress = (ATTRACTOPROGRESS *)data;
+        memset(progress->counts, 0, sizeof(progress->counts));
+        progress->visible[0] = 0xffffffff;
+        progress->active[0] = 0xffffffff;
+        progress->filled[0] = 0;
+    }
 }
 
 static void Attractos_StoreProgress(void *context, void *unused, void *data) {
-  WORLDINFO_s *world = (WORLDINFO_s *)context;
-  ATTRACTOPROGRESS *progress = (ATTRACTOPROGRESS *)data;
-  if (progress == NULL)
-    return;
-  memset(progress->counts, 0, sizeof(progress->counts));
-  memset(progress->visible, 0xff, 8);
-  progress->filled[0] = 0;
-  if (world != NULL && world->attractos != NULL) {
-    ATTRACTO *attracto = world->attractos;
-    for (i32 i = 0; i < world->attracto_count; i++, attracto++) {
-      if (i >= 32)
-        break;
-      progress->counts[i] = attracto->collected_count;
-      i32 word = i / 32;
-      u32 mask = 1 << (i & 31);
-      if (!attracto->visible)
-        progress->visible[word] &= ~mask;
-      if (!attracto->active)
-        progress->active[word] &= ~mask;
-      if (attracto->filled)
-        progress->filled[word] |= mask;
+    WORLDINFO_s *world = (WORLDINFO_s *)context;
+    ATTRACTOPROGRESS *progress = (ATTRACTOPROGRESS *)data;
+    if (progress == NULL) {
+        return;
     }
-  }
+    memset(progress->counts, 0, sizeof(progress->counts));
+    memset(progress->visible, 0xff, 8);
+    progress->filled[0] = 0;
+    if (world != NULL && world->attractos != NULL) {
+        ATTRACTO *attracto = world->attractos;
+        for (i32 i = 0; i < world->attracto_count; i++, attracto++) {
+            if (i >= 32) {
+                break;
+            }
+            progress->counts[i] = attracto->collected_count;
+            i32 word = i / 32;
+            u32 mask = 1 << (i & 31);
+            if (!attracto->visible) {
+                progress->visible[word] &= ~mask;
+            }
+            if (!attracto->active) {
+                progress->active[word] &= ~mask;
+            }
+            if (attracto->filled) {
+                progress->filled[word] |= mask;
+            }
+        }
+    }
 }
 
 static nuvec_s *Attracto_GetPos(GIZMO *gizmo) {
-  if (gizmo == NULL)
-    return NULL;
-  return &((ATTRACTO *)gizmo->object)->pos;
+    if (gizmo == NULL) {
+        return NULL;
+    }
+    return &((ATTRACTO *)gizmo->object)->pos;
 }
 
-__declspec(noinline) void Attracto_GetPos_Top(ATTRACTO *attracto,
-                                              nuvec_s *position) {
-  if (attracto != NULL && position != NULL) {
-    *position = attracto->pos;
-    position->y = 1.0f + position->y;
-  }
+__declspec(noinline) void Attracto_GetPos_Top(ATTRACTO *attracto, nuvec_s *position) {
+    if (attracto != NULL && position != NULL) {
+        *position = attracto->pos;
+        position->y = 1.0f + position->y;
+    }
 }
 
 ADDGIZMOTYPE *Attractos_RegisterGizmo(i32 type_id) {
-  static char *name = "Attracto";
-  static ADDGIZMOTYPE addtype;
+    static char *name = "Attracto";
+    static ADDGIZMOTYPE addtype;
 
-  addtype = Default_ADDGIZMOTYPE;
-  addtype.name = name;
-  addtype.prefix = "";
-  addtype.progress_size = sizeof(ATTRACTOPROGRESS);
-  addtype.fns.get_max_gizmos_fn = Attractos_GetMaxGizmos;
-  addtype.fns.add_gizmos_fn = Attractos_AddGizmos;
-  addtype.fns.early_update_fn = NULL;
-  addtype.fns.late_update_fn = Attractos_Update;
-  addtype.fns.draw_fn = Attractos_Draw;
-  addtype.fns.panel_draw_fn = NULL;
-  addtype.fns.get_gizmo_name_fn = Attracto_GetGizmoName;
-  addtype.fns.get_output_fn = Attracto_GetOutput;
-  addtype.fns.get_output_name_fn = Attracto_GetOutputName;
-  addtype.fns.get_num_outputs_fn = Attracto_GetNumOutputs;
-  addtype.fns.activate_fn = Attracto_Activate;
-  addtype.fns.activate_rev_fn = NULL;
-  addtype.fns.set_visibility_fn = Attracto_SetVisibility;
-  addtype.fns.get_visibility_fn = NULL;
-  addtype.fns.get_pos_fn = Attracto_GetPos;
-  addtype.fns.using_special_fn = NULL;
-  addtype.fns.bolt_hit_plat_fn = NULL;
-  addtype.fns.get_best_bolt_target_fn = NULL;
-  addtype.fns.bolt_hit_fn = NULL;
-  addtype.fns.allocate_progress_data_fn = Attractos_AllocateProgressData;
-  addtype.fns.clear_progress_fn = Attractos_ClearProgress;
-  addtype.fns.store_progress_fn = Attractos_StoreProgress;
-  addtype.fns.reset_fn = Attractos_Reset;
-  addtype.fns.reserve_buffer_space_fn = Attractos_ReserveBufferSpace;
-  addtype.fns.load_fn = Attractos_Load;
-  addtype.fns.pre_load_fn = NULL;
-  addtype.fns.post_load_fn = NULL;
-  addtype.fns.add_level_sfx_fn = NULL;
-  return &addtype;
+    addtype = Default_ADDGIZMOTYPE;
+    addtype.name = name;
+    addtype.prefix = "";
+    addtype.progress_size = sizeof(ATTRACTOPROGRESS);
+    addtype.fns.get_max_gizmos_fn = Attractos_GetMaxGizmos;
+    addtype.fns.add_gizmos_fn = Attractos_AddGizmos;
+    addtype.fns.early_update_fn = NULL;
+    addtype.fns.late_update_fn = Attractos_Update;
+    addtype.fns.draw_fn = Attractos_Draw;
+    addtype.fns.panel_draw_fn = NULL;
+    addtype.fns.get_gizmo_name_fn = Attracto_GetGizmoName;
+    addtype.fns.get_output_fn = Attracto_GetOutput;
+    addtype.fns.get_output_name_fn = Attracto_GetOutputName;
+    addtype.fns.get_num_outputs_fn = Attracto_GetNumOutputs;
+    addtype.fns.activate_fn = Attracto_Activate;
+    addtype.fns.activate_rev_fn = NULL;
+    addtype.fns.set_visibility_fn = Attracto_SetVisibility;
+    addtype.fns.get_visibility_fn = NULL;
+    addtype.fns.get_pos_fn = Attracto_GetPos;
+    addtype.fns.using_special_fn = NULL;
+    addtype.fns.bolt_hit_plat_fn = NULL;
+    addtype.fns.get_best_bolt_target_fn = NULL;
+    addtype.fns.bolt_hit_fn = NULL;
+    addtype.fns.allocate_progress_data_fn = Attractos_AllocateProgressData;
+    addtype.fns.clear_progress_fn = Attractos_ClearProgress;
+    addtype.fns.store_progress_fn = Attractos_StoreProgress;
+    addtype.fns.reset_fn = Attractos_Reset;
+    addtype.fns.reserve_buffer_space_fn = Attractos_ReserveBufferSpace;
+    addtype.fns.load_fn = Attractos_Load;
+    addtype.fns.pre_load_fn = NULL;
+    addtype.fns.post_load_fn = NULL;
+    addtype.fns.add_level_sfx_fn = NULL;
+    return &addtype;
 }
 
 struct Unk0040c0d0Shard {
-  char name[0x10];       // 0x00
-  nuvec_s position;      // 0x10
-  nuvec_s draw_position; // 0x1c
-  f32 screen_x;          // 0x28
-  f32 screen_y;          // 0x2c
-  char pad30[0x36 - 0x30];
-  u16 angle_x; // 0x36
-  u16 angle_z; // 0x38
-  char pad3a[0x3c - 0x3a];
-  u8 active : 1;  // 0x3c
-  u8 visible : 1; // 0x3c bit 1
-  u8 spinning : 1;
-  u8 collected : 1;
-  u8 drawn : 1;
-  u8 f3c_5 : 1;
-  char pad3d[0x54 - 0x3d];
+    char name[0x10];       // 0x00
+    nuvec_s position;      // 0x10
+    nuvec_s draw_position; // 0x1c
+    f32 screen_x;          // 0x28
+    f32 screen_y;          // 0x2c
+    char pad30[0x36 - 0x30];
+    u16 angle_x; // 0x36
+    u16 angle_z; // 0x38
+    char pad3a[0x3c - 0x3a];
+    u8 active : 1;  // 0x3c
+    u8 visible : 1; // 0x3c bit 1
+    u8 spinning : 1;
+    u8 collected : 1;
+    u8 drawn : 1;
+    u8 f3c_5 : 1;
+    char pad3d[0x54 - 0x3d];
 };
+
 u64 Cheats_CheckFlags(u64 flags);
-extern "C" i32 NewRayCastScaleYMask(NUVEC *position, NUVEC *movement,
-                                    f32 radius, f32 scale_y, i32 flags,
-                                    i32 mask);
+extern "C" i32 NewRayCastScaleYMask(NUVEC *position, NUVEC *movement, f32 radius, f32 scale_y, i32 flags, i32 mask);
 
 static Unk0040c0d0Shard *FUN_0040c0d0(WORLDINFO_s *world, GameObject_s *obj) {
-  Unk0040c0d0Shard *shard;
-  Unk0040c0d0Shard *nearest;
-  Unk0040c0d0Shard *result;
-  NUVEC delta;
-  NUVEC origin;
-  NUVEC target;
-  NUVEC ray;
-  f32 best;
-  i32 index;
+    Unk0040c0d0Shard *shard;
+    Unk0040c0d0Shard *nearest;
+    Unk0040c0d0Shard *result;
+    NUVEC delta;
+    NUVEC origin;
+    NUVEC target;
+    NUVEC ray;
+    f32 best;
+    i32 index;
 
-  shard = (Unk0040c0d0Shard *)world->shards;
-  if (shard == NULL) {
-    return NULL;
-  }
-  i32 all = Cheats_CheckFlags(0x80000000) != 0 && g_unk009bd5dc != 0;
-  f32 range = Cheats_CheckFlags(0x80000000) != 0 ? 0.25f : 0.15f;
-  best = 64.0f;
-  nearest = NULL;
-  for (index = 0; index < world->shard_count; ++index, ++shard) {
-    if (shard->active && shard->visible && shard->drawn && !shard->spinning &&
-        !shard->collected) {
-      f32 dx;
-      f32 dy;
-      f32 distance;
-      if (all ||
-          ((dx = NuFabs(shard->screen_x - obj->external_force.x)) < range &&
-           (dy = NuFabs(shard->screen_y - obj->external_force.y)) < range)) {
-        distance =
-            NuVecDistSqr(&shard->position, &obj->collision_position, &delta);
-        if (distance < best) {
-          best = distance;
-          nearest = shard;
+    shard = (Unk0040c0d0Shard *)world->shards;
+    if (shard == NULL) {
+        return NULL;
+    }
+    i32 all = Cheats_CheckFlags(0x80000000) != 0 && g_unk009bd5dc != 0;
+    f32 range = Cheats_CheckFlags(0x80000000) != 0 ? 0.25f : 0.15f;
+    best = 64.0f;
+    nearest = NULL;
+    for (index = 0; index < world->shard_count; ++index, ++shard) {
+        if (shard->active && shard->visible && shard->drawn && !shard->spinning && !shard->collected) {
+            f32 dx;
+            f32 dy;
+            f32 distance;
+            if (all || ((dx = NuFabs(shard->screen_x - obj->external_force.x)) < range &&
+                        (dy = NuFabs(shard->screen_y - obj->external_force.y)) < range)) {
+                distance = NuVecDistSqr(&shard->position, &obj->collision_position, &delta);
+                if (distance < best) {
+                    best = distance;
+                    nearest = shard;
+                }
+            }
         }
-      }
     }
-  }
-  result = nearest;
-  if (nearest != NULL) {
-    origin.x = obj->collision_position.x;
-    origin.y =
-        ((f64)obj->upper_position.y + (f64)obj->collision_position.y) * 0.5;
-    origin.z = obj->collision_position.z;
-    target.z = 0.0f;
-    target.x = 0.0f;
-    target.y = 0.05f;
-    if (nearest->angle_z != 0) {
-      NuVecRotateZ(&target, &target, nearest->angle_z);
+    result = nearest;
+    if (nearest != NULL) {
+        origin.x = obj->collision_position.x;
+        origin.y = ((f64)obj->upper_position.y + (f64)obj->collision_position.y) * 0.5;
+        origin.z = obj->collision_position.z;
+        target.z = 0.0f;
+        target.x = 0.0f;
+        target.y = 0.05f;
+        if (nearest->angle_z != 0) {
+            NuVecRotateZ(&target, &target, nearest->angle_z);
+        }
+        if (nearest->angle_x != 0) {
+            NuVecRotateX(&target, &target, nearest->angle_x);
+        }
+        NuVecAdd(&target, &target, &nearest->position);
+        NuVecSub(&ray, &target, &origin);
+        if (NewRayCastScaleYMask(&origin, &ray, 0.0f, 1.0f, 0, 0x1f) != 0) {
+            result = NULL;
+        }
     }
-    if (nearest->angle_x != 0) {
-      NuVecRotateX(&target, &target, nearest->angle_x);
-    }
-    NuVecAdd(&target, &target, &nearest->position);
-    NuVecSub(&ray, &target, &origin);
-    if (NewRayCastScaleYMask(&origin, &ray, 0.0f, 1.0f, 0, 0x1f) != 0) {
-      result = NULL;
-    }
-  }
-  return result;
+    return result;
 }
 
 struct Unk0040c410Target {
-  char pad0[0x64];
-  f32 x;
-  char pad68[4];
-  f32 z;
+    char pad0[0x64];
+    f32 x;
+    char pad68[4];
+    f32 z;
 };
 
 struct Unk0040c390Def {
-  char pad0[0x225];
-  i8 slot;
+    char pad0[0x225];
+    i8 slot;
 };
 
 struct Unk0040c390Inner {
-  char pad0[0x24];
-  Unk0040c390Def *def;
+    char pad0[0x24];
+    Unk0040c390Def *def;
 };
 
 struct Unk0040c390Owner {
-  char pad0[0x14];
-  i32 slots[1];
+    char pad0[0x14];
+    i32 slots[1];
 };
 
 struct Unk0040c390Obj {
-  char pad0[0x50];
-  Unk0040c390Owner *owner;
-  Unk0040c390Inner *inner;
-  char pad58[0x80 - 0x58];
-  u32 pos[3];
-  char pad8c[0xbc8 - 0x8c];
-  u32 slotpos[1][16];
-  char padc08[0x1310 - 0xc08];
-  u8 flags;
+    char pad0[0x50];
+    Unk0040c390Owner *owner;
+    Unk0040c390Inner *inner;
+    char pad58[0x80 - 0x58];
+    u32 pos[3];
+    char pad8c[0xbc8 - 0x8c];
+    u32 slotpos[1][16];
+    char padc08[0x1310 - 0xc08];
+    u8 flags;
 };
 
 void Unk0040c390(Unk0040c390Obj *obj, u32 *out) {
-  out[0] = obj->pos[0];
-  out[1] = obj->pos[1];
-  out[2] = obj->pos[2];
-  if (obj->flags & 0x20) {
-    i32 s = obj->inner->def->slot;
-    if (s != -1 && obj->owner->slots[s] != 0) {
-      u32 *p = obj->slotpos[s];
-      out[0] = p[0];
-      out[1] = p[1];
-      out[2] = p[2];
+    out[0] = obj->pos[0];
+    out[1] = obj->pos[1];
+    out[2] = obj->pos[2];
+    if (obj->flags & 0x20) {
+        i32 s = obj->inner->def->slot;
+        if (s != -1 && obj->owner->slots[s] != 0) {
+            u32 *p = obj->slotpos[s];
+            out[0] = p[0];
+            out[1] = p[1];
+            out[2] = p[2];
+        }
     }
-  }
 }
 
 i32 Unk_0040c410(GameObject_s *obj) {
-  Unk0040c410Target *t = (Unk0040c410Target *)obj->context_object;
-  obj->target_velocity.x = (t->x - obj->position.x) * 5.0;
-  obj->target_velocity.z = (t->z - obj->position.z) * 5.0;
-  return 0;
+    Unk0040c410Target *t = (Unk0040c410Target *)obj->context_object;
+    obj->target_velocity.x = (t->x - obj->position.x) * 5.0;
+    obj->target_velocity.z = (t->z - obj->position.z) * 5.0;
+    return 0;
 }
 
 struct Unk0040c920Obj {
-  char pad0[0x94c];
-  f32 screen[3];
-  u32 v[3];
+    char pad0[0x94c];
+    f32 screen[3];
+    u32 v[3];
 };
 
 extern nuvec_s v000;
-void NuCameraTransformScreenClip(nuvec_s *screen, nuvec_s *world, i32 count,
-                                 numtx_s *clip);
+void NuCameraTransformScreenClip(nuvec_s *screen, nuvec_s *world, i32 count, numtx_s *clip);
 
 struct WORLDINFO_s;
 WORLDINFO_s *WorldInfo_CurrentlyActive(void);
+
 struct Unk40c450Obj {
-  u16 id;
+    u16 id;
 };
+
 extern GameObject_s *Player[8];
 
 i32 FUN_0040c450(Unk40c450Obj *o) {
-  WORLDINFO_s *w = WorldInfo_CurrentlyActive();
-  if (o->id == 0x1a3 && w->attracto_count != 0) {
-    ATTRACTO_s *e = w->attractos;
-    i32 i;
-    for (i = 0; i < w->attracto_count; i++, e++) {
-      if (e->active && e->visible && !e->filled) {
-        for (i = 0; i < 8; i++) {
-          GameObject_s *p = Player[i];
-          if (p != 0 && (p->b1fc & 0x80) && p->s15ac != 0 && p->p1144 != 0 &&
-              (p->p1144->b14 & 0x80)) {
-            if (NuVecDistSqr(&p->collision_position, &e->active_position, 0) <
-                0.4f * 0.4f) {
-              return 1;
+    WORLDINFO_s *w = WorldInfo_CurrentlyActive();
+    if (o->id == 0x1a3 && w->attracto_count != 0) {
+        ATTRACTO_s *e = w->attractos;
+        i32 i;
+        for (i = 0; i < w->attracto_count; i++, e++) {
+            if (e->active && e->visible && !e->filled) {
+                for (i = 0; i < 8; i++) {
+                    GameObject_s *p = Player[i];
+                    if (p != 0 && (p->b1fc & 0x80) && p->s15ac != 0 && p->p1144 != 0 && (p->p1144->b14 & 0x80)) {
+                        if (NuVecDistSqr(&p->collision_position, &e->active_position, 0) < 0.4f * 0.4f) {
+                            return 1;
+                        }
+                    }
+                }
             }
-          }
         }
-      }
     }
-  }
-  return 0;
+    return 0;
 }
 
 void NuQuatSlerp(NUQUAT *out, NUQUAT *from, NUQUAT *to, f32 t);
-void NuLgtLaser(i32 type, f32 sizew, f32 sizel, f32 sizewab, nuvec_s *pos,
-                nuvec_s *dir, i32 col, f32 endw, f32 len);
+void NuLgtLaser(i32 type, f32 sizew, f32 sizel, f32 sizewab, nuvec_s *pos, nuvec_s *dir, i32 col, f32 endw, f32 len);
 void NuMtxToQuat(numtx_s *m, NUQUAT *q);
 void NuQuatToMtx(NUQUAT *quat, numtx_s *out);
 
 void FUN_0040c550(GIZBUILDIT_s *obj) {
-  WORLDINFO_s *world = WorldInfo_CurrentlyActive();
-  if (obj != NULL && obj->b72 && !obj->build_state && obj->anim_object_count) {
-    f32 len;
-    f32 ratio;
-    ATTRACTO *nearest;
-    BuildItAnimData *m;
-    f32 best;
-    nuvec_s a;
-    GAMEANIMOBJ_s *entry;
-    nuvec_s top;
-    nuvec_s b;
-    nuvec_s d;
-    NUQUAT q2;
-    numtx_s mtx;
-    NUQUAT q1;
-    NUQUAT q3;
-    numtx_s m1;
-    numtx_s m2;
-    nuvec_s *p;
-    NuMtxSetIdentity(&mtx);
-    ratio = 1.0f - obj->step_timer / obj->step_duration;
-    entry = obj->objects[obj->built_object_count];
-    m = (BuildItAnimData *)entry->object_data;
-    nearest = NULL;
-    best = 1e9f;
-    ATTRACTO *attracto = world->attractos;
-    for (i32 i = 0; i < world->attracto_count; i++, attracto++) {
-      f32 dist = NuVecDistSqr(&obj->start_position, &attracto->pos, NULL);
-      if (dist < best) {
-        best = dist;
-        nearest = attracto;
-      }
+    WORLDINFO_s *world = WorldInfo_CurrentlyActive();
+    if (obj != NULL && obj->b72 && !obj->build_state && obj->anim_object_count) {
+        f32 len;
+        f32 ratio;
+        ATTRACTO *nearest;
+        BuildItAnimData *m;
+        f32 best;
+        nuvec_s a;
+        GAMEANIMOBJ_s *entry;
+        nuvec_s top;
+        nuvec_s b;
+        nuvec_s d;
+        NUQUAT q2;
+        numtx_s mtx;
+        NUQUAT q1;
+        NUQUAT q3;
+        numtx_s m1;
+        numtx_s m2;
+        nuvec_s *p;
+        NuMtxSetIdentity(&mtx);
+        ratio = 1.0f - obj->step_timer / obj->step_duration;
+        entry = obj->objects[obj->built_object_count];
+        m = (BuildItAnimData *)entry->object_data;
+        nearest = NULL;
+        best = 1e9f;
+        ATTRACTO *attracto = world->attractos;
+        for (i32 i = 0; i < world->attracto_count; i++, attracto++) {
+            f32 dist = NuVecDistSqr(&obj->start_position, &attracto->pos, NULL);
+            if (dist < best) {
+                best = dist;
+                nearest = attracto;
+            }
+        }
+        if (nearest != NULL) {
+            p = (nuvec_s *)&mtx.m30;
+            Attracto_GetPos_Top(nearest, &top);
+            a = top;
+            if (ratio > 0.0f) {
+                m1 = m->start_mtx;
+                m1.m30 = m1.m31 = m1.m32 = 0.0f;
+                m2 = m->end_mtx;
+                m2.m30 = m2.m31 = m2.m32 = 0.0f;
+                NuMtxToQuat(&m1, &q1);
+                NuMtxToQuat(&m2, &q2);
+                NuQuatSlerp(&q3, &q1, &q2, ratio);
+                NuQuatToMtx(&q3, &mtx);
+                b = *(nuvec_s *)&m->end_mtx.m30;
+                p->x = a.x + (b.x - a.x) * ratio;
+                p->y = a.y + (b.y - a.y) * ratio;
+                p->z = a.z + (b.z - a.z) * ratio;
+            }
+            if (obj->parent) {
+                m->draw_mtx = mtx;
+                return;
+            }
+            if (ratio > 0.0f) {
+                NuLgtLaser(0, kLaserWidth, kLaserLength, kLaserWobble, &top, &d, ((i32)(qrand() * 0.0019531548023223877) << 24) | 0xf0,
+                           kBuildItLaserEnd, len = NuVecDist(p, &top, &d));
+            }
+            NuSpecialDrawAt((nuhspecial_s *)&entry->special, &mtx);
+        }
     }
-    if (nearest != NULL) {
-      p = (nuvec_s *)&mtx.m30;
-      Attracto_GetPos_Top(nearest, &top);
-      a = top;
-      if (ratio > 0.0f) {
-        m1 = m->start_mtx;
-        m1.m30 = m1.m31 = m1.m32 = 0.0f;
-        m2 = m->end_mtx;
-        m2.m30 = m2.m31 = m2.m32 = 0.0f;
-        NuMtxToQuat(&m1, &q1);
-        NuMtxToQuat(&m2, &q2);
-        NuQuatSlerp(&q3, &q1, &q2, ratio);
-        NuQuatToMtx(&q3, &mtx);
-        b = *(nuvec_s *)&m->end_mtx.m30;
-        p->x = a.x + (b.x - a.x) * ratio;
-        p->y = a.y + (b.y - a.y) * ratio;
-        p->z = a.z + (b.z - a.z) * ratio;
-      }
-      if (obj->parent) {
-        m->draw_mtx = mtx;
-        return;
-      }
-      if (ratio > 0.0f) {
-        NuLgtLaser(0, kLaserWidth, kLaserLength, kLaserWobble, &top, &d,
-                   ((i32)(qrand() * 0.0019531548023223877) << 24) | 0xf0,
-                   kBuildItLaserEnd, len = NuVecDist(p, &top, &d));
-      }
-      NuSpecialDrawAt((nuhspecial_s *)&entry->special, &mtx);
-    }
-  }
 }
 
 static void FUN_0040c920(Unk0040c920Obj *obj) {
-  u32 tmp[3];
-  Unk0040c390((Unk0040c390Obj *)obj, tmp);
-  NuCameraTransformScreenClip((nuvec_s *)obj->screen, (nuvec_s *)tmp, 1, 0);
-  obj->screen[2] = 1.0f;
-  obj->v[0] = *(u32 *)&v000.x;
-  obj->v[1] = *(u32 *)&v000.y;
-  obj->v[2] = *(u32 *)&v000.z;
+    u32 tmp[3];
+    Unk0040c390((Unk0040c390Obj *)obj, tmp);
+    NuCameraTransformScreenClip((nuvec_s *)obj->screen, (nuvec_s *)tmp, 1, 0);
+    obj->screen[2] = 1.0f;
+    obj->v[0] = *(u32 *)&v000.x;
+    obj->v[1] = *(u32 *)&v000.y;
+    obj->v[2] = *(u32 *)&v000.z;
 }
 
 void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 
 static void FUN_0040c990(GameObject_s *obj) {
-  f32 z = 0.0f;
-  obj->context_timer = z;
-  obj->context_duration = 0.2f;
-  obj->context_variant_flags &= ~0x200;
-  obj->character_context = 0x52;
-  obj->context_animation = 0x9a;
-  obj->f988 = z;
-  FUN_0040c920((Unk0040c920Obj *)obj);
-  GameAudio_PlaySfx(0xac, &obj->collision_position, 0, 0);
+    f32 z = 0.0f;
+    obj->context_timer = z;
+    obj->context_duration = 0.2f;
+    obj->context_variant_flags &= ~0x200;
+    obj->character_context = 0x52;
+    obj->context_animation = 0x9a;
+    obj->f988 = z;
+    FUN_0040c920((Unk0040c920Obj *)obj);
+    GameAudio_PlaySfx(0xac, &obj->collision_position, 0, 0);
 }
 
 extern u32 g_unk0095e730;
@@ -807,140 +800,126 @@ i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
 void Shard_Collect(SHARD_s *shard, GameObject_s *obj);
 void NewRumble(nupad_s *pad, f32 strength, i32 frames);
 void KeepPointOnScreen(nuvec_s *position, nuvec_s *velocity);
-struct GAMEMESSAGE_s *AddGameMessage(char *text, nuvec_s *position, f32 scale,
-                                     nuvec_s *target_position, f32 target_scale,
-                                     u8 red, u8 green, u8 blue, u32 flags,
-                                     f32 duration);
+struct GAMEMESSAGE_s *AddGameMessage(char *text, nuvec_s *position, f32 scale, nuvec_s *target_position, f32 target_scale, u8 red, u8 green,
+                                     u8 blue, u32 flags, f32 duration);
 void Unk0040f3a0(i32 mode, i32 *a, i32 *b, i32 *c, char *name);
 
 void FUN_0040ca00(WORLDINFO_s *world, GameObject_s *obj_) {
-  GameObject_s *obj = obj_;
-  i32 held;
-  f32 x;
-  f32 y;
-  f32 distance;
-  i32 red;
-  i32 green;
-  i32 blue;
-  held = obj->player_active && obj->p1144 != NULL && obj->p1144->b14_7;
-  if (obj->character_context == 0x53) {
-    GameAudio_PlaySfx(0xb1, &obj->collision_position, 0, 0);
-    if (obj->p50->animations[obj->context_animation] == NULL ||
-        AnimPlaying((ANIMPACKET_s *)&obj->anim_time, obj->context_animation, 1,
-                    0)) {
-      if (obj->p112c->buttons_held & g_unk0095e730) {
-        obj->context_timer += FRAMETIME;
-        obj->context_duration -= FRAMETIME;
-        if (obj->context_duration <= 0.0f) {
-          if (obj->s15ac > 0 &&
-              obj->attracto->collected_count < obj->attracto->capacity) {
-            GameAudio_PlaySfx(0xb0, &obj->collision_position, 0, 0);
-            Hint_SetComplete(0x1a3);
-            obj->s15ac--;
-            obj->attracto->collected_count++;
-            obj->context_duration = 0.2f;
-            obj->attracto->timer = 0.1f;
-            NewBuzzFrames((nupad_s *)obj->p112c->bound_pad, 1, 0);
-            if (obj->attracto->collected_count == obj->attracto->capacity) {
-              obj->attracto->filled = 1;
-              obj->attracto->timer = 0.0f;
-              obj->character_context = 0xff;
-            } else if (obj->s15ac == 0) {
-              obj->character_context = 0xff;
+    GameObject_s *obj = obj_;
+    i32 held;
+    f32 x;
+    f32 y;
+    f32 distance;
+    i32 red;
+    i32 green;
+    i32 blue;
+    held = obj->player_active && obj->p1144 != NULL && obj->p1144->b14_7;
+    if (obj->character_context == 0x53) {
+        GameAudio_PlaySfx(0xb1, &obj->collision_position, 0, 0);
+        if (obj->p50->animations[obj->context_animation] == NULL ||
+            AnimPlaying((ANIMPACKET_s *)&obj->anim_time, obj->context_animation, 1, 0)) {
+            if (obj->p112c->buttons_held & g_unk0095e730) {
+                obj->context_timer += FRAMETIME;
+                obj->context_duration -= FRAMETIME;
+                if (obj->context_duration <= 0.0f) {
+                    if (obj->s15ac > 0 && obj->attracto->collected_count < obj->attracto->capacity) {
+                        GameAudio_PlaySfx(0xb0, &obj->collision_position, 0, 0);
+                        Hint_SetComplete(0x1a3);
+                        obj->s15ac--;
+                        obj->attracto->collected_count++;
+                        obj->context_duration = 0.2f;
+                        obj->attracto->timer = 0.1f;
+                        NewBuzzFrames((nupad_s *)obj->p112c->bound_pad, 1, 0);
+                        if (obj->attracto->collected_count == obj->attracto->capacity) {
+                            obj->attracto->filled = 1;
+                            obj->attracto->timer = 0.0f;
+                            obj->character_context = 0xff;
+                        } else if (obj->s15ac == 0) {
+                            obj->character_context = 0xff;
+                        }
+                    } else {
+                        obj->character_context = 0xff;
+                    }
+                }
+            } else {
+                obj->context_duration -= FRAMETIME;
+                if (obj->context_duration <= 0.0f) {
+                    obj->character_context = 0xff;
+                }
             }
-          } else {
-            obj->character_context = 0xff;
-          }
         }
-      } else {
-        obj->context_duration -= FRAMETIME;
-        if (obj->context_duration <= 0.0f) {
-          obj->character_context = 0xff;
-        }
-      }
-    }
-  } else if (obj->character_context == 0x52) {
-    if (obj->context_phase == 1) {
-      obj->context_timer += FRAMETIME;
-      if (obj->context_timer > 0.25f) {
-        obj->context_timer = 0.0f;
-        obj->character_context = 0xff;
-        obj->context_phase = 0;
-        GameAudio_PlaySfx(0xae, &obj->collision_position, 0, 0);
-      }
-    } else if (!(obj->p112c->buttons_held & g_unk0095e730) &&
-               !(obj->context_timer < 0.3f)) {
-      obj->context_timer = 0.0f;
-      obj->context_phase = 1;
-    } else {
-      if (obj->p50->animations[obj->context_animation] == NULL ||
-          AnimPlaying((ANIMPACKET_s *)&obj->anim_time, obj->context_animation,
-                      1, 0)) {
-        obj->context_timer += FRAMETIME;
-        x = obj->p112c->input_direction_z * 1.25;
-        y = obj->p112c->input_direction_x * 1.25;
-        if (x != 0.0f || y != 0.0f) {
-          obj->context_variant_flags |= 0x200;
-        }
-        if (!(obj->context_variant_flags & 0x200)) {
-          FUN_0040c920((Unk0040c920Obj *)obj);
+    } else if (obj->character_context == 0x52) {
+        if (obj->context_phase == 1) {
+            obj->context_timer += FRAMETIME;
+            if (obj->context_timer > 0.25f) {
+                obj->context_timer = 0.0f;
+                obj->character_context = 0xff;
+                obj->context_phase = 0;
+                GameAudio_PlaySfx(0xae, &obj->collision_position, 0, 0);
+            }
+        } else if (!(obj->p112c->buttons_held & g_unk0095e730) && !(obj->context_timer < 0.3f)) {
+            obj->context_timer = 0.0f;
+            obj->context_phase = 1;
         } else {
-          if (obj->context_timer < 0.25f) {
-            f32 scale = obj->context_timer * 4.0;
-            x *= scale;
-            y *= scale;
-          }
-          obj->launch_origin.x = SeekValF(obj->launch_origin.x, x, 10.0f);
-          obj->launch_origin.y = SeekValF(obj->launch_origin.y, y, 10.0f);
-          obj->external_force.x += obj->launch_origin.x * FRAMETIME;
-          obj->external_force.y += obj->launch_origin.y * FRAMETIME;
+            if (obj->p50->animations[obj->context_animation] == NULL ||
+                AnimPlaying((ANIMPACKET_s *)&obj->anim_time, obj->context_animation, 1, 0)) {
+                obj->context_timer += FRAMETIME;
+                x = obj->p112c->input_direction_z * 1.25;
+                y = obj->p112c->input_direction_x * 1.25;
+                if (x != 0.0f || y != 0.0f) {
+                    obj->context_variant_flags |= 0x200;
+                }
+                if (!(obj->context_variant_flags & 0x200)) {
+                    FUN_0040c920((Unk0040c920Obj *)obj);
+                } else {
+                    if (obj->context_timer < 0.25f) {
+                        f32 scale = obj->context_timer * 4.0;
+                        x *= scale;
+                        y *= scale;
+                    }
+                    obj->launch_origin.x = SeekValF(obj->launch_origin.x, x, 10.0f);
+                    obj->launch_origin.y = SeekValF(obj->launch_origin.y, y, 10.0f);
+                    obj->external_force.x += obj->launch_origin.x * FRAMETIME;
+                    obj->external_force.y += obj->launch_origin.y * FRAMETIME;
+                }
+                Unk0040c0d0Shard *shard = FUN_0040c0d0(world, obj);
+                if (shard != NULL) {
+                    obj->movement_facing_angle =
+                        NuAtan2D(shard->position.x - obj->collision_position.x, shard->position.z - obj->collision_position.z);
+                    if (ParticlesPerSecond(Cheats_CheckFlags(0x80000000) != 0 ? 10.0f : 3.0f, FRAMETIME) > 0) {
+                        Shard_Collect((SHARD_s *)shard, obj);
+                    } else {
+                        shard->f3c_5 = 1;
+                        NewRumble((nupad_s *)obj->p112c->bound_pad, qrand() * 1.5259021893143654e-05 * 0.25, 0);
+                    }
+                }
+            }
+            KeepPointOnScreen(&obj->external_force, &obj->launch_origin);
+            if (!(Cheats_CheckFlags(0x80000000) != 0 && g_unk009bd5dc != 0)) {
+                Unk0040f3a0(obj->character_id, &red, &green, &blue, 0);
+                GAMEMESSAGE_s *msg = AddGameMessage("[  ]", &obj->external_force, 1.0f, 0, 0.0f, red, green, blue, 0x1080, 0.0f);
+                if (msg != NULL && obj->context_timer < 0.25f) {
+                    msg->alpha = obj->context_timer * 4.0 * msg->alpha;
+                }
+            }
+            if (obj->f988 > 0.0f) {
+                obj->f988 -= FRAMETIME;
+            }
+            GameAudio_PlaySfx(0xad, &obj->collision_position, 0, 0);
         }
-        Unk0040c0d0Shard *shard = FUN_0040c0d0(world, obj);
-        if (shard != NULL) {
-          obj->movement_facing_angle =
-              NuAtan2D(shard->position.x - obj->collision_position.x,
-                       shard->position.z - obj->collision_position.z);
-          if (ParticlesPerSecond(Cheats_CheckFlags(0x80000000) != 0 ? 10.0f
-                                                                    : 3.0f,
-                                 FRAMETIME) > 0) {
-            Shard_Collect((SHARD_s *)shard, obj);
-          } else {
-            shard->f3c_5 = 1;
-            NewRumble((nupad_s *)obj->p112c->bound_pad,
-                      qrand() * 1.5259021893143654e-05 * 0.25, 0);
-          }
+    } else if (held != 0 && obj->ground_flags != 0 && ObjLandReady(obj) != 0) {
+        f32 reach = obj->radius + 0.25;
+        ATTRACTO *attracto = Attracto_FindNearest(world, &obj->lower_position, obj, &distance);
+        if (attracto != NULL && distance < (f32)(reach * reach) && obj->s15ac > 0 && (obj->p112c->buttons_pressed & g_unk0095e730)) {
+            obj->attracto = attracto;
+            obj->context_timer = 0.0f;
+            obj->character_context = 0x53;
+            obj->context_animation = 0x9b;
+            obj->movement_facing_angle = attracto->angle + 0x8000;
+        } else if (obj->b254 != 0 && obj->camera_screen_position.z > 0.0f && (obj->p112c->buttons_pressed & g_unk0095e730)) {
+            FUN_0040c990(obj);
         }
-      }
-      KeepPointOnScreen(&obj->external_force, &obj->launch_origin);
-      if (!(Cheats_CheckFlags(0x80000000) != 0 && g_unk009bd5dc != 0)) {
-        Unk0040f3a0(obj->character_id, &red, &green, &blue, 0);
-        GAMEMESSAGE_s *msg =
-            AddGameMessage("[  ]", &obj->external_force, 1.0f, 0, 0.0f, red,
-                           green, blue, 0x1080, 0.0f);
-        if (msg != NULL && obj->context_timer < 0.25f) {
-          msg->alpha = obj->context_timer * 4.0 * msg->alpha;
-        }
-      }
-      if (obj->f988 > 0.0f) {
-        obj->f988 -= FRAMETIME;
-      }
-      GameAudio_PlaySfx(0xad, &obj->collision_position, 0, 0);
     }
-  } else if (held != 0 && obj->ground_flags != 0 && ObjLandReady(obj) != 0) {
-    f32 reach = obj->radius + 0.25;
-    ATTRACTO *attracto =
-        Attracto_FindNearest(world, &obj->lower_position, obj, &distance);
-    if (attracto != NULL && distance < (f32)(reach * reach) && obj->s15ac > 0 &&
-        (obj->p112c->buttons_pressed & g_unk0095e730)) {
-      obj->attracto = attracto;
-      obj->context_timer = 0.0f;
-      obj->character_context = 0x53;
-      obj->context_animation = 0x9b;
-      obj->movement_facing_angle = attracto->angle + 0x8000;
-    } else if (obj->b254 != 0 && obj->camera_screen_position.z > 0.0f &&
-               (obj->p112c->buttons_pressed & g_unk0095e730)) {
-      FUN_0040c990(obj);
-    }
-  }
 }
+
 extern SHARDSYS *ShardSys;

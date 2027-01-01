@@ -16,7 +16,5 @@ static const VuVec VuVec_Z(0.0f, 0.0f, 1.0f, 1.0f);
 static const VuVec VuVec_Up(0.0f, 1.0f, 0.0f, 1.0f);
 static const VuVec VuVec_Down(0.0f, -1.0f, 0.0f, 1.0f);
 static const VuVec VuVec_Zero(0.0f, 0.0f, 0.0f, 1.0f);
-static const VuMtx VuMtx_Identity(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f,
-                                  0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f,
-                                  0.0f, 1.0f);
+static const VuMtx VuMtx_Identity(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
 #endif

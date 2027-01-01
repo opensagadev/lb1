@@ -69,8 +69,7 @@ extern LEVELDATA_s *TITLES_LDATA;
 
 WORLDINFO_s *WorldInfo_CurrentlyActive(void);
 __declspec(noinline) void NewBuzzFrames(nupad_s *pad, i32 frames, i32);
-__declspec(noinline) void NewRumbleAllPlayers(float strength, float duration,
-                                              i32 frames, i32);
+__declspec(noinline) void NewRumbleAllPlayers(float strength, float duration, i32 frames, i32);
 extern struct TERRSURFACE_s SurfaceTypes[32];
 extern i32 CUTSTOPGAME;
 
@@ -83,201 +82,204 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 // from saga-pc legoapi/gamepads.cpp
 GAMEPAD_s *GamePad_Allocate(void) {
-  i32 index;
-  for (index = 0; index < 64; ++index) {
-    if ((GamePad[index].runtime_flags & 1) == 0) {
-      GamePad[index].runtime_flags |= 1;
-      return &GamePad[index];
+    i32 index;
+    for (index = 0; index < 64; ++index) {
+        if ((GamePad[index].runtime_flags & 1) == 0) {
+            GamePad[index].runtime_flags |= 1;
+            return &GamePad[index];
+        }
     }
-  }
-  return NULL;
+    return NULL;
 }
 
 // TCS layout, from saga-pc gameapi/edtools/edui.h
 
 // from saga-pc legoapi/gamepads.cpp
 void GamePads_Init(void) {
-  i32 i;
+    i32 i;
 
-  memset(GamePad, 0, sizeof(GamePad));
-  GamePad->bound_pad = Game_NuPad[0];
-  if (GamePad->bound_pad != NULL) {
-    GamePad->bound_pad->deadzone = 0x2a;
-    GamePad->bound_pad->deadzone_max = 0x60;
-    GamePad->bound_pad->button_threshold = 0x38;
-  }
+    memset(GamePad, 0, sizeof(GamePad));
+    GamePad->bound_pad = Game_NuPad[0];
+    if (GamePad->bound_pad != NULL) {
+        GamePad->bound_pad->deadzone = 0x2a;
+        GamePad->bound_pad->deadzone_max = 0x60;
+        GamePad->bound_pad->button_threshold = 0x38;
+    }
 
-  GamePad[1].bound_pad = Game_NuPad[1];
-  if (GamePad[1].bound_pad != NULL) {
-    GamePad[1].bound_pad->deadzone = 0x2a;
-    GamePad[1].bound_pad->deadzone_max = 0x60;
-    GamePad[1].bound_pad->button_threshold = 0x38;
-  }
+    GamePad[1].bound_pad = Game_NuPad[1];
+    if (GamePad[1].bound_pad != NULL) {
+        GamePad[1].bound_pad->deadzone = 0x2a;
+        GamePad[1].bound_pad->deadzone_max = 0x60;
+        GamePad[1].bound_pad->button_threshold = 0x38;
+    }
 }
 
-void Unk_005a2ae0(void) {}
+void Unk_005a2ae0(void) {
+}
 
-void Unk_005a2af0(void) {}
+void Unk_005a2af0(void) {
+}
 
-void Unk_005a2b00(void) {}
+void Unk_005a2b00(void) {
+}
 
 f32 FUN_005a2b10(GameObject_s *object) {
-  GAMEPAD_s *pad;
-  i32 index;
-  i32 current_delta;
-  i32 previous_delta;
-  if (object == Player[0]) {
-    index = 0;
-  } else if (object == Player[1]) {
-    index = 1;
-  } else {
-    return 0.0f;
-  }
-  pad = object->p112c;
-  if (pad->input_magnitude != 0.0f && g_unk00a96b9c[index] != 0.0f &&
-      g_unk00a96b90[index] != 0.0f) {
-    current_delta = RotDiff(g_unk00a95380[index], pad->input_angle);
-    previous_delta = RotDiff(g_unk00a96b98[index], g_unk00a95380[index]);
-    i32 limit = pad->input_mode == 1 ? 0x6aaa : 0x2000;
-    if ((current_delta < 0 && previous_delta < 0 && current_delta > -limit &&
-         previous_delta > -limit) ||
-        (current_delta > 0 && previous_delta > 0 && current_delta < limit &&
-         previous_delta < limit)) {
-      return (f32)(((f64)current_delta * (1.0 / 65536.0)) / FRAMETIME);
+    GAMEPAD_s *pad;
+    i32 index;
+    i32 current_delta;
+    i32 previous_delta;
+    if (object == Player[0]) {
+        index = 0;
+    } else if (object == Player[1]) {
+        index = 1;
+    } else {
+        return 0.0f;
     }
-  }
-  return 0.0f;
+    pad = object->p112c;
+    if (pad->input_magnitude != 0.0f && g_unk00a96b9c[index] != 0.0f && g_unk00a96b90[index] != 0.0f) {
+        current_delta = RotDiff(g_unk00a95380[index], pad->input_angle);
+        previous_delta = RotDiff(g_unk00a96b98[index], g_unk00a95380[index]);
+        i32 limit = pad->input_mode == 1 ? 0x6aaa : 0x2000;
+        if ((current_delta < 0 && previous_delta < 0 && current_delta > -limit && previous_delta > -limit) ||
+            (current_delta > 0 && previous_delta > 0 && current_delta < limit && previous_delta < limit)) {
+            return (f32)(((f64)current_delta * (1.0 / 65536.0)) / FRAMETIME);
+        }
+    }
+    return 0.0f;
 }
 
 // from saga-pc legoapi/gamepads.cpp
 i32 GamePad_Waggle(GAMEPAD_s *pad) {
-  if (pad->input_magnitude != 0.0f &&
-      abs(RotDiff(pad->previous_input_angle, pad->input_angle)) > 0x2000) {
-    return 1;
-  }
-  if (pad->input_magnitude != 0.0f && pad->previous_input_magnitude == 0.0f) {
-    return 1;
-  }
-  if (pad->input_magnitude == 0.0f && pad->previous_input_magnitude != 0.0f) {
-    return 1;
-  }
-  return 0;
+    if (pad->input_magnitude != 0.0f && abs(RotDiff(pad->previous_input_angle, pad->input_angle)) > 0x2000) {
+        return 1;
+    }
+    if (pad->input_magnitude != 0.0f && pad->previous_input_magnitude == 0.0f) {
+        return 1;
+    }
+    if (pad->input_magnitude == 0.0f && pad->previous_input_magnitude != 0.0f) {
+        return 1;
+    }
+    return 0;
 }
 
 // from saga-pc legoapi/gamepads.cpp
 void ResetRumble(RUMBLE_PACKET_RESOURCE *packet) {
-  packet->duration = 0.0f;
-  packet->amount = 0.0f;
-  packet->active = 0;
+    packet->duration = 0.0f;
+    packet->amount = 0.0f;
+    packet->active = 0;
 }
 
 // from saga-pc legoapi/gamepads.cpp
 void UpdateRumble(RUMBLE_PACKET_RESOURCE *packet) {
-  if (packet->duration > 0.0f) {
-    packet->duration -= FRAMETIME;
-  }
-  if (packet->amount > 0.0f) {
-    packet->amount -= FRAMETIME;
-  }
-  if (packet->active > 0) {
-    --packet->active;
-  }
+    if (packet->duration > 0.0f) {
+        packet->duration -= FRAMETIME;
+    }
+    if (packet->amount > 0.0f) {
+        packet->amount -= FRAMETIME;
+    }
+    if (packet->active > 0) {
+        --packet->active;
+    }
 }
 
 void NewRumble(nupad_s *pad, float strength, i32) {
-  if (pad != 0) {
-    i32 amount = (i32)(strength * 255.0f);
-    if (amount > 255)
-      amount = 255;
-    NuSoundAddRumble(pad, 0.0f, amount, 0.0f, strength);
-  }
+    if (pad != 0) {
+        i32 amount = (i32)(strength * 255.0f);
+        if (amount > 255) {
+            amount = 255;
+        }
+        NuSoundAddRumble(pad, 0.0f, amount, 0.0f, strength);
+    }
 }
 
 void NewBuzz(nupad_s *pad, float duration, i32) {
-  if (pad != 0)
-    NuSoundAddRumble(pad, duration, 0, 0.0f, 0.0f);
+    if (pad != 0) {
+        NuSoundAddRumble(pad, duration, 0, 0.0f, 0.0f);
+    }
 }
 
 void NewBuzzFrames(nupad_s *pad, i32 frames, i32) {
-  if (pad != 0)
-    NuSoundAddRumble(pad, (f32)frames / DEFAULTFPS, 0, 0.0f, 0.0f);
+    if (pad != 0) {
+        NuSoundAddRumble(pad, (f32)frames / DEFAULTFPS, 0, 0.0f, 0.0f);
+    }
 }
 
 void NewRumbleAllPlayers(float strength, float duration, i32 frames, i32) {
-  if (frames > 0) {
-    f32 frame_duration = (f32)frames / DEFAULTFPS;
-    if (frame_duration > duration)
-      duration = frame_duration;
-  }
-  for (i32 i = 0; i < 8; i++) {
-    GameObject_s *object = Player[i];
-    if (object != 0 && (object->b1fc & 0x80)) {
-      if (object->p112c->bound_pad != 0) {
-        NuSoundAddRumble((nupad_s *)object->p112c->bound_pad, duration,
-                         (i32)(strength * 255.0f), 0.0f, strength);
-      }
+    if (frames > 0) {
+        f32 frame_duration = (f32)frames / DEFAULTFPS;
+        if (frame_duration > duration) {
+            duration = frame_duration;
+        }
     }
-  }
+    for (i32 i = 0; i < 8; i++) {
+        GameObject_s *object = Player[i];
+        if (object != 0 && (object->b1fc & 0x80)) {
+            if (object->p112c->bound_pad != 0) {
+                NuSoundAddRumble((nupad_s *)object->p112c->bound_pad, duration, (i32)(strength * 255.0f), 0.0f, strength);
+            }
+        }
+    }
 }
 
 // sine of a 16-bit angle (polynomial)
 f32 NuSinApprox(i32 angle);
 
 void PlayerRumblePulse(GameObject_s *object) {
-  if (object != 0 && (object->b1fc & 0x80)) {
-    NewRumble((nupad_s *)object->p112c->bound_pad, 1.0f, 0);
-    nupad_s *pad = (nupad_s *)object->p112c->bound_pad;
-    if (pad != 0) {
-      NuSoundAddRumble(pad, 0.1f, 0, 0.0f, 0.0f);
+    if (object != 0 && (object->b1fc & 0x80)) {
+        NewRumble((nupad_s *)object->p112c->bound_pad, 1.0f, 0);
+        nupad_s *pad = (nupad_s *)object->p112c->bound_pad;
+        if (pad != 0) {
+            NuSoundAddRumble(pad, 0.1f, 0, 0.0f, 0.0f);
+        }
     }
-  }
 }
 
 void KillRumble(GameObject_s *object) {
-  if (object != 0 && (object->b1fc & 0x80)) {
-    NewRumble((nupad_s *)object->p112c->bound_pad, 0.5f, 0);
-    nupad_s *pad = (nupad_s *)object->p112c->bound_pad;
-    if (pad != 0) {
-      NuSoundAddRumble(pad, 2.0 / DEFAULTFPS, 0, 0.0f, 0.0f);
+    if (object != 0 && (object->b1fc & 0x80)) {
+        NewRumble((nupad_s *)object->p112c->bound_pad, 0.5f, 0);
+        nupad_s *pad = (nupad_s *)object->p112c->bound_pad;
+        if (pad != 0) {
+            NuSoundAddRumble(pad, 2.0 / DEFAULTFPS, 0, 0.0f, 0.0f);
+        }
     }
-  }
 }
 
 void HitRumble(GameObject_s *object) {
-  if (object != 0 && (object->b1fc & 0x80)) {
-    NewRumble((nupad_s *)object->p112c->bound_pad, 0.25f, 0);
-    nupad_s *pad = (nupad_s *)object->p112c->bound_pad;
-    if (pad != 0) {
-      NuSoundAddRumble(pad, 1.0f / DEFAULTFPS, 0, 0.0f, 0.0f);
+    if (object != 0 && (object->b1fc & 0x80)) {
+        NewRumble((nupad_s *)object->p112c->bound_pad, 0.25f, 0);
+        nupad_s *pad = (nupad_s *)object->p112c->bound_pad;
+        if (pad != 0) {
+            NuSoundAddRumble(pad, 1.0f / DEFAULTFPS, 0, 0.0f, 0.0f);
+        }
     }
-  }
 }
 
 void TakeHitRumble(GameObject_s *object) {
-  if (object != 0 && (object->b1fc & 0x80)) {
-    NewRumble((nupad_s *)object->p112c->bound_pad, 0.5f, 0);
-    nupad_s *pad = (nupad_s *)object->p112c->bound_pad;
-    if (pad != 0) {
-      NuSoundAddRumble(pad, 1.0f / DEFAULTFPS, 0, 0.0f, 0.0f);
+    if (object != 0 && (object->b1fc & 0x80)) {
+        NewRumble((nupad_s *)object->p112c->bound_pad, 0.5f, 0);
+        nupad_s *pad = (nupad_s *)object->p112c->bound_pad;
+        if (pad != 0) {
+            NuSoundAddRumble(pad, 1.0f / DEFAULTFPS, 0, 0.0f, 0.0f);
+        }
     }
-  }
 }
 
 void ConstantRumble(GameObject_s *object, float strength, float phase) {
-  phase = NuFmod(phase + GameTimer.time_elapsed, 1.25f);
-  f32 weight;
-  if (phase < 1.0f) {
-    weight = 1.0f - NuFabs(NuCosApprox(-(i32)(phase * -32768.0f)));
-  } else {
-    weight = 0.0f;
-  }
-  strength = weight * strength;
-  if (object != 0) {
-    if (object->b1fc & 0x80)
-      NewRumble((nupad_s *)object->p112c->bound_pad, strength, 0);
-  } else {
-    NewRumbleAllPlayers(strength, 0.0f, 0, 0);
-  }
+    phase = NuFmod(phase + GameTimer.time_elapsed, 1.25f);
+    f32 weight;
+    if (phase < 1.0f) {
+        weight = 1.0f - NuFabs(NuCosApprox(-(i32)(phase * -32768.0f)));
+    } else {
+        weight = 0.0f;
+    }
+    strength = weight * strength;
+    if (object != 0) {
+        if (object->b1fc & 0x80) {
+            NewRumble((nupad_s *)object->p112c->bound_pad, strength, 0);
+        }
+    } else {
+        NewRumbleAllPlayers(strength, 0.0f, 0, 0);
+    }
 }
 
 extern i32 readpads_always;
@@ -290,17 +292,17 @@ extern i32 g_unk00962088;
 extern i32 g_unk00962094;
 
 i32 GamePad_InputAllowed(i32 player, i32 check_active) {
-  i32 menu = GetMenuID();
-  if (!check_active || GamePad[player].input_ready) {
-    if (!(GamePad[player].bound_pad->flags & 4)) {
-      if (g_unk00962088 == -1 || menu != g_unk00962088) {
-        if (g_unk00962094 == -1 || menu != g_unk00962094) {
-          return 1;
+    i32 menu = GetMenuID();
+    if (!check_active || GamePad[player].input_ready) {
+        if (!(GamePad[player].bound_pad->flags & 4)) {
+            if (g_unk00962088 == -1 || menu != g_unk00962088) {
+                if (g_unk00962094 == -1 || menu != g_unk00962094) {
+                    return 1;
+                }
+            }
         }
-      }
     }
-  }
-  return 0;
+    return 0;
 }
 
 extern i32 g_unk00962088;
@@ -314,33 +316,45 @@ i32 GetMenuID();
 void PauseGame(i32 pad_index);
 
 void FUN_005a3140(i32 pad, WORLDINFO_s *plr) {
-  if (Paused != 0)
-    return;
-  i32 menu = GetMenuID();
+    if (Paused != 0) {
+        return;
+    }
+    i32 menu = GetMenuID();
 
-  if (GamePad[pad].input_ready == 0)
-    return;
-  if ((GamePad[pad].bound_pad->flags & 4) != 0)
-    return;
-  if (g_unk00962088 != -1 && menu == g_unk00962088)
-    return;
-  if (g_unk00962094 != -1 && menu == g_unk00962094)
-    return;
-  if (NewMode != 0 || NewLData != 0)
-    return;
-  if (FadeSys.fade != 0.0f)
-    return;
-  if (g_unk00a96bb4 != 0 && g_unk00a96bb4(plr) != 0)
-    return;
-  if (MiniCutCam != 0 && MiniCutCam != 3)
-    return;
-  if (plr->area != 0 && (plr->area->flags & 2) != 0)
-    return;
-  if ((plr->current_level->flags & 0xe0) != 0)
-    return;
-  if (GetMenuID() != -1 || CUTSTOPGAME != 0 || g_unk00aca788 != 0)
-    return;
-  PauseGame(pad);
+    if (GamePad[pad].input_ready == 0) {
+        return;
+    }
+    if ((GamePad[pad].bound_pad->flags & 4) != 0) {
+        return;
+    }
+    if (g_unk00962088 != -1 && menu == g_unk00962088) {
+        return;
+    }
+    if (g_unk00962094 != -1 && menu == g_unk00962094) {
+        return;
+    }
+    if (NewMode != 0 || NewLData != 0) {
+        return;
+    }
+    if (FadeSys.fade != 0.0f) {
+        return;
+    }
+    if (g_unk00a96bb4 != 0 && g_unk00a96bb4(plr) != 0) {
+        return;
+    }
+    if (MiniCutCam != 0 && MiniCutCam != 3) {
+        return;
+    }
+    if (plr->area != 0 && (plr->area->flags & 2) != 0) {
+        return;
+    }
+    if ((plr->current_level->flags & 0xe0) != 0) {
+        return;
+    }
+    if (GetMenuID() != -1 || CUTSTOPGAME != 0 || g_unk00aca788 != 0) {
+        return;
+    }
+    PauseGame(pad);
 }
 
 i32 GamePadReadBackend(struct FRAME_PAD *pad, i32 ignored);
@@ -353,103 +367,102 @@ extern u32 g_unk0095e744;
 extern u32 g_unk0095e748;
 extern u32 g_unk0095e74c;
 
-void Unk_005a3240(void) {}
-
-void FUN_005a3250(f32 *v) {
-  v[0] = 0.0f;
-  v[1] = 0.0f;
-  v[2] = 0.0f;
+void Unk_005a3240(void) {
 }
 
-i32 Unk_005a3260(void) { return 0; }
+void FUN_005a3250(f32 *v) {
+    v[0] = 0.0f;
+    v[1] = 0.0f;
+    v[2] = 0.0f;
+}
+
+i32 Unk_005a3260(void) {
+    return 0;
+}
 
 // from saga-pc legoapi/gamepads.cpp
 i32 ReadPad(i32 port) {
-  GAMEPAD_s *gamepad = &GamePad[port];
-  FRAME_PAD *pad = gamepad->bound_pad;
-  WORLDINFO_s *world = WorldInfo_CurrentlyActive();
-  i32 mode;
-  f32 axis_x;
-  f32 axis_y;
-  if (g_unk00a96bb4 != 0 && g_unk00a96bb4(world) != 0) {
-    mode = 1;
-  } else if (readpads_always != 0 || world == 0 || world->current_level == 0 ||
-             world->current_level == TITLES_LDATA ||
-             world->current_level == CREDITS_LDATA ||
-             (world->current_level->flags & 0x400) != 0) {
-    mode = 2;
-  } else {
-    mode = 1;
-    if (port < g_unk00ab2988 && Player[port] != 0) {
-      mode = 2;
-      if ((Player[port]->b1fc & 0x80) == 0) {
-        mode = 3;
-      }
-    }
-  }
-
-  gamepad->left_held = 0;
-  gamepad->left_pressed = 0;
-  gamepad->right_held = 0;
-  gamepad->right_pressed = 0;
-  gamepad->buttons_held = 0;
-  gamepad->buttons_pressed = 0;
-  if (pad == 0 || GamePadReadBackend(pad, 0) == 0) {
-    if (mode != 1) {
-      mode = 0;
-    }
-  } else if (mode != 1) {
-    if (mode == 3) {
-      gamepad->buttons_pressed |= pad->digital_buttons_pressed & g_unk0095e724;
+    GAMEPAD_s *gamepad = &GamePad[port];
+    FRAME_PAD *pad = gamepad->bound_pad;
+    WORLDINFO_s *world = WorldInfo_CurrentlyActive();
+    i32 mode;
+    f32 axis_x;
+    f32 axis_y;
+    if (g_unk00a96bb4 != 0 && g_unk00a96bb4(world) != 0) {
+        mode = 1;
+    } else if (readpads_always != 0 || world == 0 || world->current_level == 0 || world->current_level == TITLES_LDATA ||
+               world->current_level == CREDITS_LDATA || (world->current_level->flags & 0x400) != 0) {
+        mode = 2;
     } else {
-      gamepad->left_held = 0;
-      axis_x = pad->analog_left_x - 127.5;
-      if (axis_x < -85.0f) {
-        gamepad->left_held = g_unk0095e748;
-      } else if (axis_x > 85.0f) {
-        gamepad->left_held = g_unk0095e74c;
-      }
-      axis_y = pad->analog_left_y - 127.5;
-      if (axis_y < -85.0f) {
-        gamepad->left_held |= g_unk0095e740;
-      } else if (axis_y > 85.0f) {
-        gamepad->left_held |= g_unk0095e744;
-      }
-      gamepad->left_pressed =
-          (gamepad->left_previous ^ gamepad->left_held) & gamepad->left_held;
-      gamepad->left_previous = gamepad->left_held;
-      gamepad->right_held = 0;
-      axis_x = pad->analog_right_x - 127.5;
-      if (axis_x < -85.0f) {
-        gamepad->right_held = g_unk0095e748;
-      } else if (axis_x > 85.0f) {
-        gamepad->right_held = g_unk0095e74c;
-      }
-      axis_y = pad->analog_right_y - 127.5;
-      if (axis_y < -85.0f) {
-        gamepad->right_held |= g_unk0095e740;
-      } else if (axis_y > 85.0f) {
-        gamepad->right_held |= g_unk0095e744;
-      }
-      gamepad->right_pressed =
-          (gamepad->right_previous ^ gamepad->right_held) & gamepad->right_held;
-      gamepad->right_previous = gamepad->right_held;
-      gamepad->input_ready = 1;
-      gamepad->buttons_held = pad->digital_buttons;
-      gamepad->buttons_pressed = pad->digital_buttons_pressed;
-      g_unk00a96ba4 = gamepad->bound_pad;
+        mode = 1;
+        if (port < g_unk00ab2988 && Player[port] != 0) {
+            mode = 2;
+            if ((Player[port]->b1fc & 0x80) == 0) {
+                mode = 3;
+            }
+        }
     }
-  }
-  return mode;
+
+    gamepad->left_held = 0;
+    gamepad->left_pressed = 0;
+    gamepad->right_held = 0;
+    gamepad->right_pressed = 0;
+    gamepad->buttons_held = 0;
+    gamepad->buttons_pressed = 0;
+    if (pad == 0 || GamePadReadBackend(pad, 0) == 0) {
+        if (mode != 1) {
+            mode = 0;
+        }
+    } else if (mode != 1) {
+        if (mode == 3) {
+            gamepad->buttons_pressed |= pad->digital_buttons_pressed & g_unk0095e724;
+        } else {
+            gamepad->left_held = 0;
+            axis_x = pad->analog_left_x - 127.5;
+            if (axis_x < -85.0f) {
+                gamepad->left_held = g_unk0095e748;
+            } else if (axis_x > 85.0f) {
+                gamepad->left_held = g_unk0095e74c;
+            }
+            axis_y = pad->analog_left_y - 127.5;
+            if (axis_y < -85.0f) {
+                gamepad->left_held |= g_unk0095e740;
+            } else if (axis_y > 85.0f) {
+                gamepad->left_held |= g_unk0095e744;
+            }
+            gamepad->left_pressed = (gamepad->left_previous ^ gamepad->left_held) & gamepad->left_held;
+            gamepad->left_previous = gamepad->left_held;
+            gamepad->right_held = 0;
+            axis_x = pad->analog_right_x - 127.5;
+            if (axis_x < -85.0f) {
+                gamepad->right_held = g_unk0095e748;
+            } else if (axis_x > 85.0f) {
+                gamepad->right_held = g_unk0095e74c;
+            }
+            axis_y = pad->analog_right_y - 127.5;
+            if (axis_y < -85.0f) {
+                gamepad->right_held |= g_unk0095e740;
+            } else if (axis_y > 85.0f) {
+                gamepad->right_held |= g_unk0095e744;
+            }
+            gamepad->right_pressed = (gamepad->right_previous ^ gamepad->right_held) & gamepad->right_held;
+            gamepad->right_previous = gamepad->right_held;
+            gamepad->input_ready = 1;
+            gamepad->buttons_held = pad->digital_buttons;
+            gamepad->buttons_pressed = pad->digital_buttons_pressed;
+            g_unk00a96ba4 = gamepad->bound_pad;
+        }
+    }
+    return mode;
 }
 
 // from saga-pc legoapi/gamepads.cpp
 void ReadPads(void) {
-  i32 port;
-  for (port = 0; port < 2; ++port) {
-    ReadPad(port);
-  }
-  readpads_always = 0;
+    i32 port;
+    for (port = 0; port < 2; ++port) {
+        ReadPad(port);
+    }
+    readpads_always = 0;
 }
 
 extern "C" i32 PcInput_PortIsKeyboard(i32 port);
@@ -473,171 +486,154 @@ extern i32 pause_i_pad;
 
 // from saga-pc legoapi/gamepads.cpp
 void DoInput(WORLDINFO_s *world) {
-  i32 input[2];
-  i32 keyboard_port;
-  i32 changed;
-  i32 index;
-  if (world == 0) {
-    world = WorldInfo_CurrentlyActive();
-  }
-  for (index = 0; index < 2; ++index) {
-    input[index] = ReadPad(index);
-  }
-  keyboard_port = -1;
-  if (PcInput_PortIsKeyboard(NuPadGetPort(0))) {
-    keyboard_port = 0;
-  }
-  if (PcInput_PortIsKeyboard(NuPadGetPort(1))) {
-    keyboard_port = 1;
-  }
-  changed = PlayersDropInOut();
-  for (index = 0; index < 2; ++index) {
-    GameObject_s *player = Player[index];
-    FRAME_PAD *pad = GamePad[index].bound_pad;
-    if (CUTSTOPGAME == 0 &&
-        (g_unk00ab29d0.current == -1 || g_unk00aca7a4 == 0) &&
-        MiniCutCam == 0) {
-      if (world != 0 && (world->current_level == TITLES_LDATA ||
-                         world->current_level == CREDITS_LDATA ||
-                         (world->current_level->flags & 0x4e0) ||
-                         !(world->current_level->flags & 2))) {
-        g_unk00ab299c[index] = 0.0f;
-      } else if (Paused == 0 && GetMenuID() != -1) {
-        g_unk00ab299c[index] = 0.0f;
-      } else if (player != 0 && (player->flags1fc & 0x80)) {
-        if (input[index] == 1 || player->b257 || player->f1534 > 0.0f ||
-            player->f120c > 0.0f ||
-            NuVecDist(&player->position, &player->start_position, 0) /
-                    FRAMETIME >
-                player->p54->game_character->run_speed * 0.05f) {
-          g_unk00ab299c[index] = 0.0f;
-        } else if (input[index] != 0 &&
-                   (pad->digital_buttons != 0 ||
-                    GamePad[index].left_held != 0 ||
-                    player->p112c->input_magnitude != 0.0f)) {
-          g_unk00ab299c[index] = 0.0f;
+    i32 input[2];
+    i32 keyboard_port;
+    i32 changed;
+    i32 index;
+    if (world == 0) {
+        world = WorldInfo_CurrentlyActive();
+    }
+    for (index = 0; index < 2; ++index) {
+        input[index] = ReadPad(index);
+    }
+    keyboard_port = -1;
+    if (PcInput_PortIsKeyboard(NuPadGetPort(0))) {
+        keyboard_port = 0;
+    }
+    if (PcInput_PortIsKeyboard(NuPadGetPort(1))) {
+        keyboard_port = 1;
+    }
+    changed = PlayersDropInOut();
+    for (index = 0; index < 2; ++index) {
+        GameObject_s *player = Player[index];
+        FRAME_PAD *pad = GamePad[index].bound_pad;
+        if (CUTSTOPGAME == 0 && (g_unk00ab29d0.current == -1 || g_unk00aca7a4 == 0) && MiniCutCam == 0) {
+            if (world != 0 && (world->current_level == TITLES_LDATA || world->current_level == CREDITS_LDATA ||
+                               (world->current_level->flags & 0x4e0) || !(world->current_level->flags & 2))) {
+                g_unk00ab299c[index] = 0.0f;
+            } else if (Paused == 0 && GetMenuID() != -1) {
+                g_unk00ab299c[index] = 0.0f;
+            } else if (player != 0 && (player->flags1fc & 0x80)) {
+                if (input[index] == 1 || player->b257 || player->f1534 > 0.0f || player->f120c > 0.0f ||
+                    NuVecDist(&player->position, &player->start_position, 0) / FRAMETIME > player->p54->game_character->run_speed * 0.05f) {
+                    g_unk00ab299c[index] = 0.0f;
+                } else if (input[index] != 0 &&
+                           (pad->digital_buttons != 0 || GamePad[index].left_held != 0 || player->p112c->input_magnitude != 0.0f)) {
+                    g_unk00ab299c[index] = 0.0f;
+                } else {
+                    g_unk00ab299c[index] += FRAMETIME;
+                }
+            } else {
+                g_unk00ab299c[index] += FRAMETIME;
+            }
         } else {
-          g_unk00ab299c[index] += FRAMETIME;
+            g_unk00ab299c[index] = 0.0f;
         }
-      } else {
-        g_unk00ab299c[index] += FRAMETIME;
-      }
-    } else {
-      g_unk00ab299c[index] = 0.0f;
-    }
 
-    if (g_unk00a96bb4 != 0 && g_unk00a96bb4(world) != 0) {
-      continue;
-    }
-    if (input[index] == 0 || input[index] == 1) {
-      if (player != 0 && (player->flags1fc & 0x80) &&
-          (MiniCutCam == 0 || MiniCutCam == 3)) {
-        FUN_005a3140(index, world);
-      }
-      continue;
-    }
-    if (changed) {
-      continue;
-    }
-    if (player != 0) {
-      if (!(player->flags1fc & 0x80)) {
-        continue;
-      }
-      if (g_unk0095f484 != -1 && player->character_context == g_unk0095f484) {
-        continue;
-      }
-    }
-    i32 start = pad->digital_buttons_pressed & g_unk0095e724;
-    if (!start && GetMenuID() == -1) {
-      if (keyboard_port >= 0) {
-        if (NuKeyboard_db(1)) {
-          start = 1;
-          g_unk009c9e30 = 1;
+        if (g_unk00a96bb4 != 0 && g_unk00a96bb4(world) != 0) {
+            continue;
         }
-      } else if (NuKeyboard_db(1) || NuKeyboard_db(14) || NuKeyboard_db(197)) {
-        start = 1;
-        g_unk009c9e30 = 1;
-      }
+        if (input[index] == 0 || input[index] == 1) {
+            if (player != 0 && (player->flags1fc & 0x80) && (MiniCutCam == 0 || MiniCutCam == 3)) {
+                FUN_005a3140(index, world);
+            }
+            continue;
+        }
+        if (changed) {
+            continue;
+        }
+        if (player != 0) {
+            if (!(player->flags1fc & 0x80)) {
+                continue;
+            }
+            if (g_unk0095f484 != -1 && player->character_context == g_unk0095f484) {
+                continue;
+            }
+        }
+        i32 start = pad->digital_buttons_pressed & g_unk0095e724;
+        if (!start && GetMenuID() == -1) {
+            if (keyboard_port >= 0) {
+                if (NuKeyboard_db(1)) {
+                    start = 1;
+                    g_unk009c9e30 = 1;
+                }
+            } else if (NuKeyboard_db(1) || NuKeyboard_db(14) || NuKeyboard_db(197)) {
+                start = 1;
+                g_unk009c9e30 = 1;
+            }
+        }
+        if (!start) {
+            continue;
+        }
+        if (player == 0 || NewMode != 0 || NewLData != 0 || FadeSys.fade != 0.0f || editor_active != 0 ||
+            !(GameTimer.time_elapsed > 0.0f) || world == 0 || world->current_level == TITLES_LDATA) {
+            continue;
+        }
+        if (Paused == 0 && GameMenu[g_unk0099d384].menu == -1 && g_unk00aca788 == 0 && CUTSTOPGAME == 0 && MiniCutCam == 0 &&
+            memcard_autosavestarted == 0 && !(memcard_autosavepostdelay > 0.0f) && !(memcard_autosavepredelay > 0.0f) &&
+            GameTimer.update_count > 0) {
+            PauseGame(player->p112c - GamePad);
+            changed = 1;
+        } else if ((Paused != 0 || NetPaused != 0) && (pause_i_pad == -1 || index == pause_i_pad)) {
+            ResumeGame(1);
+            RestoreOptions();
+        }
     }
-    if (!start) {
-      continue;
-    }
-    if (player == 0 || NewMode != 0 || NewLData != 0 || FadeSys.fade != 0.0f ||
-        editor_active != 0 || !(GameTimer.time_elapsed > 0.0f) || world == 0 ||
-        world->current_level == TITLES_LDATA) {
-      continue;
-    }
-    if (Paused == 0 && GameMenu[g_unk0099d384].menu == -1 &&
-        g_unk00aca788 == 0 && CUTSTOPGAME == 0 && MiniCutCam == 0 &&
-        memcard_autosavestarted == 0 && !(memcard_autosavepostdelay > 0.0f) &&
-        !(memcard_autosavepredelay > 0.0f) && GameTimer.update_count > 0) {
-      PauseGame(player->p112c - GamePad);
-      changed = 1;
-    } else if ((Paused != 0 || NetPaused != 0) &&
-               (pause_i_pad == -1 || index == pause_i_pad)) {
-      ResumeGame(1);
-      RestoreOptions();
-    }
-  }
 }
 
 u16 GamePad_InputAngle(GameObject_s *object, GAMEPAD_s *pad) {
-  if ((object->b1fc & 0x80) == 0 || object->sock_position.sock_index == -1) {
-    goto camera_relative;
-  }
-  if ((WORLD->sock_sys->socks[object->sock_position.sock_index].flags & 0x40) !=
-      0) {
-    goto socket_relative;
-  }
+    if ((object->b1fc & 0x80) == 0 || object->sock_position.sock_index == -1) {
+        goto camera_relative;
+    }
+    if ((WORLD->sock_sys->socks[object->sock_position.sock_index].flags & 0x40) != 0) {
+        goto socket_relative;
+    }
 
 camera_relative:
-  return pad->input_angle + GameCam->yaw;
+    return pad->input_angle + GameCam->yaw;
 
 socket_relative:
-  return WORLD->sock_sys->socks[object->sock_position.sock_index].input_yaw +
-         object->sock_position.midpoint_rotation.y + pad->input_angle;
+    return WORLD->sock_sys->socks[object->sock_position.sock_index].input_yaw + object->sock_position.midpoint_rotation.y +
+           pad->input_angle;
 }
 
-i32 PcInput_ScanForAnyInput(u32 mask, u8 flags, i32 *out1, i32 *out2,
-                            i32 check);
+i32 PcInput_ScanForAnyInput(u32 mask, u8 flags, i32 *out1, i32 *out2, i32 check);
 void NudxInput_Clearflags(void);
 i32 NuKeyboard_db(i32 key);
 extern i32 GAMEDEMO;
 extern i32 g_unk00a96ba8;
 
 i32 FUN_005a3990(void) {
-  WORLDINFO_s *world = WorldInfo_CurrentlyActive();
-  i32 skipped = 0;
-  i32 pressed_device = 0;
-  i32 kind;
-  i32 value;
-  i32 port;
-  for (port = 0; port < 2; ++port) {
-    ReadPad(port);
-  }
-  readpads_always = 0;
-  if ((world == 0 && GAMEDEMO != 0) ||
-      (world != 0 && world->current_level == TITLES_LDATA)) {
-    if (PcInput_ScanForAnyInput(0, 0x1a, &kind, &value, 1) >= 0) {
-      pressed_device = 1;
-    }
-  }
-  if ((GamePad->buttons_held & g_unk0095e750) != 0 || pressed_device != 0 ||
-      (GamePad[1].buttons_held & g_unk0095e750) != 0) {
-    skipped = 1;
-  }
-  NudxInput_Clearflags();
-  if (NuKeyboard_db(0x1c) != 0 || NuKeyboard_db(0x39) != 0) {
-    skipped = 1;
-  } else if (0 != NuKeyboard_db(1)) {
-    skipped = 1;
-  }
-  if (skipped != 0) {
+    WORLDINFO_s *world = WorldInfo_CurrentlyActive();
+    i32 skipped = 0;
+    i32 pressed_device = 0;
+    i32 kind;
+    i32 value;
+    i32 port;
     for (port = 0; port < 2; ++port) {
-      GamePad[port].buttons_held = GamePad[port].buttons_pressed = 0;
+        ReadPad(port);
     }
-  }
-  return skipped;
+    readpads_always = 0;
+    if ((world == 0 && GAMEDEMO != 0) || (world != 0 && world->current_level == TITLES_LDATA)) {
+        if (PcInput_ScanForAnyInput(0, 0x1a, &kind, &value, 1) >= 0) {
+            pressed_device = 1;
+        }
+    }
+    if ((GamePad->buttons_held & g_unk0095e750) != 0 || pressed_device != 0 || (GamePad[1].buttons_held & g_unk0095e750) != 0) {
+        skipped = 1;
+    }
+    NudxInput_Clearflags();
+    if (NuKeyboard_db(0x1c) != 0 || NuKeyboard_db(0x39) != 0) {
+        skipped = 1;
+    } else if (0 != NuKeyboard_db(1)) {
+        skipped = 1;
+    }
+    if (skipped != 0) {
+        for (port = 0; port < 2; ++port) {
+            GamePad[port].buttons_held = GamePad[port].buttons_pressed = 0;
+        }
+    }
+    return skipped;
 }
 struct nugscn_s;
 

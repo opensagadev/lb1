@@ -10,15 +10,14 @@
 struct ShaderCompilerBufferAllocator;
 
 struct ShaderLexicalReader { // size 0x1
-  bool Next(ShaderCompilerBufferAllocator *input, i32 *cursor,
-            ShaderLexicalSlice *slice);
-  i32 IsWordChar(u8 c);
-  i32 IsTokenChar(u8 c);
-  i32 IsSpecialToken(const char *token);
+    bool Next(ShaderCompilerBufferAllocator *input, i32 *cursor, ShaderLexicalSlice *slice);
+    i32 IsWordChar(u8 c);
+    i32 IsTokenChar(u8 c);
+    i32 IsSpecialToken(const char *token);
 };
 
 extern char ShaderLexicalClasses[256];
 
 inline bool __stdcall Unk_IsClassDigit(char c) {
-  return (ShaderLexicalClasses[(u8)c] & 2) != 0;
+    return (ShaderLexicalClasses[(u8)c] & 2) != 0;
 }

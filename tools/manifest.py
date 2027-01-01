@@ -48,9 +48,9 @@ ALLOWED = {}
 # itself). What an entry needs: docs/manifest.md, "Asm".
 ASM = {
     0x005318a0:  # CpuDetectFeatures: pushfd/popfd, `shr edi, 0`, a flag stored twice
-        "e0d5b193ab1daf4bfbe144d542033d33a26a19caaf7e48e56f7c60c6707ec2be",
+        "e0ed67ad969de29eb20b184373e4ed1f516a7e9b2a86ef4bbe63c3c02ad24b4f",
     0x006f2290:  # PCVecMtxTransformClipBlocks: SSE, saves esi/edi/ebx/ecx/edx inside the body
-        "1f5dd4b88423001f83975b84c714c0e5d395f06219e079821770f54e4ece75c0",
+        "84042754e367feccb614a646cd1d77a3730cf475368fc790576ab4af560c31f2",
 }
 
 # Files whose matched functions are not one contiguous run of the exe, though

@@ -8,14 +8,14 @@ struct HiresTexture;
 struct WORLDINFO_s;
 
 class HiresTextureManager {
-public:
-  static void InitializePerm(variptr_u *buf, variptr_u *end);
-  static void DumpLevel(WORLDINFO_s *world);
-  static HiresTextureManager *FUN_00512f40(); // levels_unk.cpp
-  i32 IsLoaded(char *name, WORLDINFO_s *world);
-  i32 GetTexture_Internal(char *name, WORLDINFO_s *world);
+  public:
+    static void InitializePerm(variptr_u *buf, variptr_u *end);
+    static void DumpLevel(WORLDINFO_s *world);
+    static HiresTextureManager *FUN_00512f40(); // levels_unk.cpp
+    i32 IsLoaded(char *name, WORLDINFO_s *world);
+    i32 GetTexture_Internal(char *name, WORLDINFO_s *world);
 
-  static HiresTextureManager m_oSingleton;
+    static HiresTextureManager m_oSingleton;
 
-  HiresTexture *textures[0x10]; // 0x00
+    HiresTexture *textures[0x10]; // 0x00
 };

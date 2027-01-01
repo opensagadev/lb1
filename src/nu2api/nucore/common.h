@@ -23,12 +23,12 @@ typedef float f32;
 typedef double f64;
 
 typedef union variptr_u {
-  void *void_ptr;
-  char *char_ptr;
-  i16 *i16_ptr;
-  u8 *u8_ptr;
-  u32 *u32_ptr;
-  f32 *f32_ptr;
-  struct numtx_s *mtx_ptr;
-  unsigned int addr;
+    void *void_ptr;
+    char *char_ptr;
+    i16 *i16_ptr;
+    u8 *u8_ptr;
+    u32 *u32_ptr;
+    f32 *f32_ptr;
+    struct numtx_s *mtx_ptr;
+    unsigned int addr;
 } VARIPTR;
