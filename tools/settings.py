@@ -27,9 +27,9 @@ LIBRARIES = ["libogg-1.1.3", "libvorbis-1.2.0", "dxsdk-aug2007", "nvapi", "d3dx9
 # the address ranges of the game's own code. What lies outside is not counted
 CODE = [(0x00401000, 0x0073c8cb), (0x00795810, 0x007a4d18)]
 
-# addresses of library functions in CODE that have no name in config/functions.tsv: NvAPI_Initialize of NVIDIA's nvapi.lib,
-# hand-written asm, in two copies. Each fills a table through nvapi_QueryInterface; the first one's (0x94d490) is that of the
-# `jmp [table]` thunks from 0x5324fa on
+# addresses of library functions in CODE that have no name in config/functions.tsv, hand-written asm of NVIDIA: NvAPI_Initialize
+# of nvapi.lib and NVPMInit of PerfKit's NVPerfSDK.lib. Each fills a table of functions; the first one's (0x94d490) is that of
+# the `jmp [table]` thunks from 0x5324fa on. docs/mapping/exe-inventory.md has more
 LIBRARY_FUNCTIONS = (0x0053247a, 0x00532826)
 
 # every function is written: code of the original that no function in src/ matches is an error
