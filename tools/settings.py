@@ -81,6 +81,7 @@ IMPORTS = ["tools/imports/binkw32.def"]
 
 # how it is linked: tools/decomp-tools/annotated/link.py
 LINK = {
+    "exe": "LEGOBatman.exe",  # make play starts it, whatever your original's file is called ($EXE)
     "complete": True,
     "libraries": ["nvapi/x86/nvapi", "binkw32", "kernel32", "user32", "gdi32", "advapi32", "shell32", "ole32", "oleaut32", "uuid",
                   "winmm", "ws2_32", "wbemuuid", "d3d9", "d3dx9", "dxerr9", "dsound", "dinput8", "xinput", "dxguid"],
