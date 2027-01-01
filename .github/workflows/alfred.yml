@@ -8,7 +8,7 @@
 #    contributor's welcome and this are the same comment.
 #  - after `check` finished on a PR: amend his note with what failed and what
 #    to do about it, or take that back once it passes (checked). He reads the
-#    log's verdict lines only; nothing of the PR's is run here. And merge the
+#    log's verdict lines and matching.json only; nothing of the PR's is run here. And merge the
 #    PR if it is green, has all of main and needs no review: src/ alone, or
 #    docs/functions/ from a maintainer (needs_review and carry_on in tools/alfred.py).
 #    After `pr` too: a new title, or a draft marked ready, can be the last
@@ -50,6 +50,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # main's, for the matching report in his note
+      - name: shared tools
+        run: git submodule update --init --depth 1 tools/decomp-tools
       - id: app
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
