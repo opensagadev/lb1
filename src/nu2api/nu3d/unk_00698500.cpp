@@ -27,7 +27,6 @@ struct ShaderMacroDefinition {
 int NuAToI(const char *s);
 
 extern "C" void ShaderLexicalClassesInit(void) throw(...);
-extern const char g_str0086fa90[10] = "_centroid";
 extern const char g_str0086fb10[6] = ": c%d";
 
 PreInterpretor::PreInterpretor(VirtualStackAllocator &alloc, i32 lang)
@@ -51,7 +50,7 @@ PreInterpretor::PreInterpretor(VirtualStackAllocator &alloc, i32 lang)
     emit_registers = 1;
     emit_centroid = 1;
     register_format = ": register(c%d)";
-    profile_name = g_str0086fa90;
+    profile_name = "_centroid";
     break;
   case 1:
     emit_semantics = 0;
@@ -304,7 +303,7 @@ void PreInterpretor::printUniforms(ShaderCompilerBufferAllocator *out) {
     const char *marker = getDefineMarker(*v);
     out->Append("#define ");
     out->Append(marker);
-    out->Append(g_str0086fa9c);
+    out->Append("\r\n");
     AddSymbol698ae0((Table698350 *)this, marker, 0, false);
     if (v->index == 0x15) {
       continue;
@@ -375,7 +374,7 @@ void PreInterpretor::printAttributes(ShaderCompilerBufferAllocator *out) {
       const char *marker = getDefineMarker(*v);
       out->Append("\t#define ");
       out->Append(marker);
-      out->Append(g_str0086fa9c);
+      out->Append("\r\n");
       addSymbol(marker, 0, false);
       const char *type_name = g_unk00999c20[v->index];
       out->Append("\t");
@@ -412,7 +411,7 @@ void PreInterpretor::printVaryings(ShaderCompilerBufferAllocator *out) {
     const char *marker = getDefineMarker(*v);
     out->Append("\t#define ");
     out->Append(marker);
-    out->Append(g_str0086fa9c);
+    out->Append("\r\n");
     addSymbol(marker, 0, false);
     switch (v->semantic) {
     case 12:
@@ -420,7 +419,7 @@ void PreInterpretor::printVaryings(ShaderCompilerBufferAllocator *out) {
       out->Append(v->name);
       out->Append(" vout._");
       out->Append(v->name);
-      out->Append(g_str0086fa9c);
+      out->Append("\r\n");
       out->Append("\tfloat _");
       out->Append(v->name);
       out->Append(": FOG;\r\n");
@@ -433,7 +432,7 @@ void PreInterpretor::printVaryings(ShaderCompilerBufferAllocator *out) {
         out->Append(v->name);
         out->Append(" vout._");
         out->Append(v->name);
-        out->Append(g_str0086fa9c);
+        out->Append("\r\n");
         const char *type_name = g_unk00999c20[v->index];
         out->Append("\t");
         out->Append(type_name);
@@ -462,7 +461,7 @@ void PreInterpretor::printVaryings(ShaderCompilerBufferAllocator *out) {
       out->Append(" vout.");
       out->Append(names[slot]);
       out->Append(ShaderRegisterComponents(used[slot] - size, size));
-      out->Append(g_str0086fa9c);
+      out->Append("\r\n");
       addSymbol(v->name, v->name, false);
       break;
     }
@@ -471,7 +470,7 @@ void PreInterpretor::printVaryings(ShaderCompilerBufferAllocator *out) {
       out->Append(v->name);
       out->Append(" vout._");
       out->Append(v->name);
-      out->Append(g_str0086fa9c);
+      out->Append("\r\n");
       out->Append("\tfloat4 _");
       out->Append(v->name);
       out->Append(": POSITION;\r\n");
@@ -483,7 +482,7 @@ void PreInterpretor::printVaryings(ShaderCompilerBufferAllocator *out) {
       out->Append(v->name);
       out->Append(" vout._");
       out->Append(v->name);
-      out->Append(g_str0086fa9c);
+      out->Append("\r\n");
       out->Append("\tfloat4 _");
       out->Append(v->name);
       out->Append(": POSITION1;\r\n");
@@ -495,7 +494,7 @@ void PreInterpretor::printVaryings(ShaderCompilerBufferAllocator *out) {
       out->Append(v->name);
       out->Append(" vout._");
       out->Append(v->name);
-      out->Append(g_str0086fa9c);
+      out->Append("\r\n");
       out->Append("\tfloat4 _");
       out->Append(v->name);
       out->Append(": VPOS;\r\n");
@@ -536,7 +535,7 @@ void PreInterpretor::printVaryings(ShaderCompilerBufferAllocator *out) {
     const char *alias = names[slot];
     out->Append(alias);
     out->Append(ShaderRegisterComponents(used[slot] - size, size));
-    out->Append(g_str0086fa9c);
+    out->Append("\r\n");
     addSymbol(v->name, alias, false);
   }
   const char *type_names[4] = {"float1", "float2", "float3", "float4"};
@@ -563,7 +562,7 @@ void PreInterpretor::Emit(ShaderCompilerBufferAllocator *out) {
       const char *marker = getDefineMarker(*v);
       out->Append("#define ");
       out->Append(marker);
-      out->Append(g_str0086fa9c);
+      out->Append("\r\n");
       addSymbol(marker, 0, false);
       out->Append(g_unk00999c20[v->index]);
       out->Append(" ");
@@ -588,7 +587,7 @@ void PreInterpretor::EmitDefines(ShaderCompilerBufferAllocator *out) {
       const char *marker = getDefineMarker(*v);
       out->Append("#define ");
       out->Append(marker);
-      out->Append(g_str0086fa9c);
+      out->Append("\r\n");
       addSymbol(marker, 0, false);
       out->Append(g_unk00999c20[v->index]);
       out->Append(" ");
@@ -727,5 +726,3 @@ void PreInterpretor::Expand(ShaderParserNode *node,
   }
   active_output = saved_output;
 }
-
-extern const char g_str0086fa9c[3] = "\r\n";
