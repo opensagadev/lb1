@@ -164,11 +164,10 @@ signature, so a link fails.
 In order.
 
 1. ~~`link.exe` 8.00 under wibo or wine is untested.~~ It runs. `[confirmed]`
-   - wibo: `/INCREMENTAL` and `/INCREMENTAL:NO` link, small exes run. `/DEBUG`
-     crashes it.
+   - wibo: `/INCREMENTAL` and `/INCREMENTAL:NO` link, small exes run. So does
+     `/DEBUG`, which writes the PDB, with the wibo that decomp-tools installs.
    - wine 11.0 (`wineWow64Packages.minimal`, Microsoft's `msvcr80.dll` beside
-     `link.exe`): `/INCREMENTAL /DEBUG` with a PDB links and the exe runs. The
-     original has a debug directory, so the final link needs wine.
+     `link.exe`): `/INCREMENTAL /DEBUG` with a PDB links and the exe runs.
 2. **Reproducing the incremental layout.** The mechanism is confirmed, and so is
    what our objects lack: the original's `static`s and function order.
    - 1,309 `jmp` thunks at `0x401005..0x402996`, targets
