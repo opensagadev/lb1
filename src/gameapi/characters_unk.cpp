@@ -4,6 +4,7 @@
 #include "../batman/worldinfo_type_unk.h"
 #include "../nu2api/nu3d/nugscn_unk.h"
 #include "../nu2api/nu3d/nuhspecial.h"
+#include "../nu2api/nu3d/nurndr_dbg.h"
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
@@ -804,8 +805,6 @@ void initHose() {
     g_hoseMtlTextured = (SHADOWMTL_s *)NuMtlCreate(1);
 }
 
-extern "C" void NuRndrCurve(f32 *points, i32 count, i32 a, f32 b, f32 c, SHADOWMTL_s *material, u32 colour, f32 d);
-
 void DrawHoseEx(HOSECHARDATA_s *data, numtx_s *mtx, SHADOWMTL_s *mtl, f32 width) {
     nuvec_s in[4];
     __declspec(align(16)) f32 out[4][4];
@@ -835,7 +834,7 @@ void DrawHoseEx(HOSECHARDATA_s *data, numtx_s *mtx, SHADOWMTL_s *mtl, f32 width)
                     o[2] = p->z;
                     o[3] = 1.0f;
                 }
-                NuRndrCurve(out[0], n, 3, 10.0f, g_unk00962fb0, mtl, -1, 0.0f);
+                NuRndrCurve((CurveV4 *)out[0], n, 3, 10.0f, g_unk00962fb0, mtl, -1, 0.0f);
             }
         }
     }

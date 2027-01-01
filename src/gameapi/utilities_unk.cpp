@@ -4,6 +4,7 @@
 
 #include "../batman/leveldata_unk.h"
 #include "../batman/worldinfo_unk.h"
+#include "../nu2api/nu3d/nurndr_dbg.h"
 #include "../nu2api/nucore/common.h"
 #include "area_unk.h"
 #include "charactermodel_unk.h"
@@ -2035,8 +2036,6 @@ void DrawRopeCurved(nuvec_s *start, nuvtx_tc1_s *verts, i32 count, i32 unused, n
     NuRndrLine3d((struct RndrVtx3d_s *)line, (numtl_s *)SolidMtl3D, 0);
 }
 
-extern "C" void NuRndrCurve(f32 *points, i32 count, i32 a, f32 b, f32 c, numtl_s *material, u32 colour, f32 d);
-
 void DrawRopeCurvedDC(nuvtx_tc1_s *start, nuvtx_tc1_s *verts, i32 count, i32 unused, numtl_s *material, f32 a, f32 b, u8 shade) {
     __declspec(align(16)) f32 points[32][4];
     if (count < 2) {
@@ -2050,7 +2049,7 @@ void DrawRopeCurvedDC(nuvtx_tc1_s *start, nuvtx_tc1_s *verts, i32 count, i32 unu
         nuvec_s *p = &verts[i - 1].pnt;
         NuVec4Set(points[i], p->x, p->y, p->z, 1.0f);
     }
-    NuRndrCurve(points[0], count + 1, 3, a, g_unk0095ee44, material, 0x80000000 | (shade << 16) | (shade << 8) | shade, b);
+    NuRndrCurve((CurveV4 *)points[0], count + 1, 3, a, g_unk0095ee44, material, 0x80000000 | (shade << 16) | (shade << 8) | shade, b);
 }
 
 extern variptr_u permbuffer_end;

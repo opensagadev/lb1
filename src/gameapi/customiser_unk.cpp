@@ -7,6 +7,7 @@
 #include "../nu2api/nu3d/nuhgobj_unk.h"
 #include "../nu2api/nu3d/nuhspecial.h"
 #include "../nu2api/nu3d/numtl.h"
+#include "../nu2api/nu3d/nurndr_dbg.h"
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nufile.h"
 #include "../nu2api/nucore/numem.h"
@@ -2301,7 +2302,6 @@ void rtlResetEx(RTL_DATA *o, i32 flag);
 void rtlApplySetScale(void *a, struct RTL_DATA *p, void *c, i32 d, void *e, f32 f, i32 g);
 void FUN_0063de00(RTL_DATA *a, f32 b);
 void FUN_0071dd70(f32 *p, f32 r, u16 a, u16 b, u16 c, u16 d, int flag);
-extern "C" void NuRndrCurve(f32 *pts, i32 n, i32 flag, f32 w, f32 a, void *mtl, i32 z, f32 f);
 i32 GameDrawCharacterModel(CHARACTERMODEL_s *model, void *animation, numtx_s *matrix, numtx_s *secondary, numtx_s *reflection,
                            numtx_s *auxiliary, GameObject_s *object, u32 flags, void *character_data);
 void NuMtxPreRotateZ(numtx_s *m, i32 a);
@@ -2443,7 +2443,7 @@ void Customiser::Draw3D() {
                                   ((f32(*)[16]) & ((CustomiserSettingsView *)&g_obj00ac9d30)->mtx[12])[i][2]);
                 CustomiserVec sum = pos + up;
                 NuVec4Copy(&pts[2].x, &sum.x);
-                NuRndrCurve(&pts->x, 3, 1, kCableWidth, 1.0f, ((CustomiserSettingsView *)&g_obj00ac9d30)->material, 0, 0.0f);
+                NuRndrCurve((CurveV4 *)&pts->x, 3, 1, kCableWidth, 1.0f, ((CustomiserSettingsView *)&g_obj00ac9d30)->material, 0, 0.0f);
             }
             for (i32 k = 0; k < 11; k++) {
                 i32 joint;

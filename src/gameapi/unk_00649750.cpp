@@ -363,7 +363,7 @@ void MtxCalcCheapFaceY(f32 *m, f32 *pos);
 void AddVariableShotDebrisEffect(i32 effect, nuvec_s *pos, i32 a, i16 b, i16 c);
 i32 NuRndrTriStrip3dClip(void *vertices, i32 count, void *matrix, void *material);
 
-i32 NuRndrLine3d(void *vertices, void *material, void *unused);
+i32 NuRndrLine3d(struct RndrVtx3d_s *vertices, void *material, void *matrix);
 
 void TightRopes_Draw(WORLDINFO_s *world, void *unused0, f32 unused1) {
     Unk64a100Vtx strip[132];
@@ -509,7 +509,7 @@ void TightRopes_Draw(WORLDINFO_s *world, void *unused0, f32 unused1) {
             }
             line[n + 1].p = rope->end;
             for (k = 0; k <= n; k++) {
-                NuRndrLine3d(&line[k], g_unk00ad01d4, NULL);
+                NuRndrLine3d((struct RndrVtx3d_s *)&line[k], g_unk00ad01d4, NULL);
             }
         }
         NuRndrTriStrip3dClip(strip, n * 2 + 4, &numtx_identity, g_unk00ad01d4);

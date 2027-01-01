@@ -4989,8 +4989,6 @@ extern "C" {
 i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *dest, char *name, i32 flags);
 unsigned long __stdcall FUN_006add70(void *param);
 
-i32 NuThreadCreate(unsigned long(__stdcall *func)(void *), void *param, i32 priority);
-
 void Unk_006b4f90(void) {
     Unk_99d278 = 2;
     g_ad437c = NuThreadCreate(FUN_006add70, 0, -1);

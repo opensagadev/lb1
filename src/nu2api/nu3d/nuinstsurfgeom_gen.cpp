@@ -9,6 +9,8 @@
 #include "nu3d_types.h"
 #include <stddef.h>
 
+extern "C" void NuMtxSetOrthoD3D(NUMTX *mtx, f32 l, f32 r, f32 b, f32 t, f32 n, f32 f);
+
 struct Unk006f3fb0Out;
 struct PC_GEOMETRY_OUTPUT;
 
@@ -618,8 +620,6 @@ int ClipLight738e10::FUN_00735130(ClipV4 *a, ClipV4 *b) {
     return 1 << best;
 }
 
-extern "C" void NuMtxSetOrthoD3D(void *m, f32 a, f32 b, f32 c, f32 d, f32 e, f32 f);
-
 extern i32 NuQFntCSModeStack[16];
 i32 NuQFntCSModeStackIndex = 0;
 
@@ -900,7 +900,7 @@ int ClipLight738e10::FUN_00736200(ClipV4 *a, ClipV4 *b) {
             f32 zf = zn + 1.0f / *(f32 *)(it + 0x68);
             f32 z0 = MIN(zn, mn.z);
             f32 z1 = MAX(zf, mx.z);
-            NuMtxSetOrthoD3D(it + 0x40, -sx, sx, -sy, sy, z0, z1);
+            NuMtxSetOrthoD3D((numtx_s *)(it + 0x40), -sx, sx, -sy, sy, z0, z1);
             break;
         }
         f32 w = MAX(mx.x, sx) - MIN(mn.x, -sx);
@@ -970,7 +970,7 @@ int ClipLight738e10::FUN_00736200(ClipV4 *a, ClipV4 *b) {
             mx = *ClipVec4Max(&hi, &mx, &v);
         }
         mx.z += 20.0;
-        NuMtxSetOrthoD3D(it + 0x40, mn.x, mx.x, mn.y, mx.y, mn.z, mx.z);
+        NuMtxSetOrthoD3D((numtx_s *)(it + 0x40), mn.x, mx.x, mn.y, mx.y, mn.z, mx.z);
         NuMtxMulH((numtx_s *)(it + 0x80), (numtx_s *)it, (numtx_s *)(it + 0x40));
         *(u32 **)NuDisplayListStreamCursor = (u32 *)(((u32) * (u32 **)NuDisplayListStreamCursor + 15) & ~15);
         VARIPTR end = *(VARIPTR *)&g_unk029ed87c;
