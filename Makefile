@@ -7,8 +7,10 @@ EXE         ?= $(ORIG)/LEGOBatman.exe
 
 # --- compiler (make vc8) ----------------------------------------------------
 TOOLCHAIN ?= $(or $(LB1_TOOLCHAIN),build/tools)
-VC8       ?= $(TOOLCHAIN)/msvc8
-WINSDK6   ?= $(TOOLCHAIN)/msvc8/PlatformSDK
+# its folder there, for the compiler that tools/settings.py names
+MSVC      := $(shell python3 tools/decomp-tools/vc8/compilers.py tools/settings.py)
+VC8       ?= $(TOOLCHAIN)/$(MSVC)
+WINSDK6   ?= $(TOOLCHAIN)/$(MSVC)/PlatformSDK
 
 # =============================================================================
 all: build
@@ -19,12 +21,8 @@ build: link
 verify:
 	@echo "$$(cut -d' ' -f1 config/checksum.sha1)  $(ORIG)/LEGOBatman.exe" | sha1sum -c -
 
-# fetch + verify what the exe needs and no SDK of make vc8 has (tools/vendor.json), into $(TOOLCHAIN)
-vendor:
-	python3 tools/vendor.py $(TOOLCHAIN)
-
-# link src/ and the vendors' libraries into build/LEGOBatman.exe (tools/exe.py)
-link: $(VC8)/bin/cl.exe vendor
+# link src/ and the libraries into build/LEGOBatman.exe (tools/exe.py)
+link: $(VC8)/bin/cl.exe
 	python3 tools/exe.py
 
 # what make match and make link made; the compiler and the reference sources stay
@@ -65,11 +63,11 @@ diff:
 
 # clang-format every file under src/ (.clang-format pins the style)
 fmt:
-	find src \( -name "*.c" -o -name "*.cpp" -o -name "*.h" \) -exec clang-format -i {} +
+	find src -path src/lib -prune -o \( -name "*.c" -o -name "*.cpp" -o -name "*.h" \) -exec clang-format -i {} +
 
 # fail if anything under src/ is not formatted (CI runs this): quietly on all
 # cores, and only a failure is run again for its report, one file after another
-FMT_SRC = find src \( -name "*.c" -o -name "*.cpp" -o -name "*.h" \)
+FMT_SRC = find src -path src/lib -prune -o \( -name "*.c" -o -name "*.cpp" -o -name "*.h" \)
 fmt-check:
 	@$(FMT_SRC) -print0 | xargs -0 -n 8 -P "$$(nproc)" clang-format --dry-run -Werror 2>/dev/null \
 		|| $(FMT_SRC) -exec clang-format --dry-run -Werror {} +
@@ -103,9 +101,10 @@ brief:
 play: link
 	GAME_EXE=build/LEGOBatman.exe tools/play/play.sh run
 
-# fetch + verify the VC8 SP1 and RTM compilers and the August 2007 DirectX SDK into $(TOOLCHAIN)/
+# fetch + verify the compiler and the libraries that tools/settings.py names, and the RTM compiler, into $(TOOLCHAIN)/.
+# The sources among the libraries go into src/lib/
 vc8:
-	python3 tools/decomp-tools/vc8/setup.py $(TOOLCHAIN) msvc8 msvc8-rtm dxsdk
+	python3 tools/decomp-tools/vc8/setup.py $(TOOLCHAIN) --game . msvc8-rtm
 	python3 tools/decomp-tools/vc8/casefold.py $(TOOLCHAIN) src
 
 # for the targets that need a compiler and may be the first you run
@@ -157,10 +156,10 @@ reference:
 setup: hooks vc8
 
 # --- ghidra: make ghidra-import, ghidra-sync, ghidra and fid -----------------
-GAME_NAME   := LB1
-GAME_MODULE := LEGOBATMAN
+GAME_NAME   := $(shell sed -n 's/^NAME = "\(.*\)"$$/\1/p' tools/settings.py)
+GAME_MODULE := $(GAME_NAME)
 GAME_EXE    := LEGOBatman.exe
 GAME_VERIFY := verify
 -include tools/decomp-tools/annotated/ghidra/ghidra.mk
 
-.PHONY: all build link clean proof symbols verify check check-source lint check-scans diff progress refresh hooks new next brief play vendor match fmt fmt-check vc8 reference setup
+.PHONY: all build link clean proof symbols verify check check-source lint check-scans diff progress refresh hooks new next brief play match fmt fmt-check vc8 reference setup

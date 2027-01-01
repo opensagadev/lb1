@@ -54,25 +54,19 @@
               libclang # tools/decomp-tools
             ]
           );
-          # Microsoft's compiler and SDKs, NVIDIA's nvapi: downloaded by make
-          # vc8's and make vendor's scripts, which check every file. The pins
+          # Microsoft's compiler and SDKs, NVIDIA's nvapi, and the sources of Ogg and
+          # Vorbis in lib/: downloaded by make vc8's script, which checks every file. The pins
           # are in the name: else a changed pin would leave the old files in the
           # store in use, their outputHash being the same
           toolchain = pkgs.stdenvNoCC.mkDerivation {
             name = "lb1-toolchain-${
               builtins.substring 0 8 (
                 builtins.hashString "sha256" (
-                  builtins.readFile (decomp-tools + "/vc8/toolchain.json") + builtins.readFile ./tools/vendor.json
+                  builtins.readFile (decomp-tools + "/vc8/toolchain.json") + builtins.readFile ./tools/settings.py
                 )
               )
             }";
-            src = pkgs.lib.fileset.toSource {
-              root = ./tools;
-              fileset = pkgs.lib.fileset.unions [
-                ./tools/vendor.py
-                ./tools/vendor.json
-              ];
-            };
+            dontUnpack = true;
             nativeBuildInputs = [
               python
               pkgs.gitMinimal
@@ -80,15 +74,15 @@
               pkgs.cacert
             ];
             buildPhase = ''
-              rm -rf decomp-tools
-              cp -r ${decomp-tools} decomp-tools
-              python3 decomp-tools/vc8/setup.py $out msvc8 msvc8-rtm dxsdk
-              python3 vendor.py $out
+              mkdir -p game/tools
+              cp ${./tools/settings.py} game/tools/settings.py
+              python3 ${decomp-tools}/vc8/setup.py $out --game game msvc8-rtm
+              mv game/src/lib $out/lib
             '';
             dontInstall = true;
             dontFixup = true;
             outputHashMode = "recursive";
-            outputHash = "sha256-W5aYTsvWhVjmJwshoAPRIYIvxHFKnHnH0n1Qa4sxq/M=";
+            outputHash = "sha256-Jy//mZW1D3du1zyi9rL6jcURWZ2D+Bkt8un/L1pP9vU=";
           };
         in
         {
@@ -147,6 +141,7 @@
               cp -r --no-preserve=mode ${decomp-tools} tools/decomp-tools
               mkdir -p build res/orig
               cp -r --no-preserve=mode ${toolchain} build/tools
+              mv build/tools/lib src/lib
               python3 tools/decomp-tools/vc8/casefold.py build/tools src
               ln -s ${original} res/orig/LEGOBatman.exe
               python3 tools/exe.py

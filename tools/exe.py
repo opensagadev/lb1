@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Link src/ and the vendors' libraries into LEGOBatman.exe.
+"""Link src/ and the libraries into LEGOBatman.exe.
 
     tools/exe.py             (make link)
 
 The code is the objects that make match compiles, the game's shaders (tools/shaders.py) and tools/exe/. The libraries
-come from the toolchain (make vc8, make vendor); that of Bink is made here from the names in tools/exe/binkw32.txt.
+come from the toolchain (make vc8); that of Bink is made here from the names in tools/exe/binkw32.txt.
 Of res/orig/ only what src/resources/batman.rc names is used: the icon, the Games Explorer files and the Xbox LIVE data.
 The resource compiler needs wine; without it the exe has no resources. It is not the original's layout: VC8's linker
-places everything itself. CI links with the stand-in for the original that tools/decomp.py selfcheck --keep leaves:
+places everything itself. CI links with the stand-in for the original that tools/decomp.py selfcheck --stand-in makes:
 that exe has no resources, and is not for playing.
 
 Next to the exe, whether it linked or not:
@@ -130,7 +130,7 @@ def compiled_resources():
 def link(objects, exe):
     """(whether it linked, what the linker said)."""
     if not NVAPI.is_file():
-        sys.exit(f"exe.py: no {NVAPI}: make vendor")
+        sys.exit(f"exe.py: no {NVAPI}: make vc8")
     files = [obj for _, obj in objects] + [NVAPI, bink_library(match.BUILD / "exe-binkw32.lib")]
     if with_resources := compiled_resources():
         files.append(with_resources)

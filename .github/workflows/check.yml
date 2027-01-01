@@ -117,11 +117,11 @@ jobs:
             build/tools/dxsdk
             build/tools/nvapi
             build/tools/d3dx9
-          key: toolchain-${{ hashFiles('tools/decomp-tools/vc8/toolchain.json', 'tools/decomp-tools/vc8/setup.py', 'tools/decomp-tools/vc8/casefold.py', 'tools/vendor.json') }}
+          key: toolchain-${{ hashFiles('tools/decomp-tools/vc8/toolchain.json', 'tools/decomp-tools/vc8/setup.py', 'tools/decomp-tools/vc8/casefold.py', 'tools/settings.py') }}
 
       - name: fetch the compiler
         if: steps.toolchain.outputs.cache-hit != 'true'
-        run: nix develop .#ci --command make vc8 vendor
+        run: nix develop .#ci --command make vc8
 
       - if: github.ref == 'refs/heads/main' && steps.toolchain.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -165,16 +165,16 @@ jobs:
       # A new version of decomp-tools that stopped checking would pass everything above.
       - name: shared tools find mistakes
         if: needs.changes.outputs.selfcheck == 'true'
-        run: nix develop .#ci --command tools/decomp.py selfcheck --keep
+        run: nix develop .#ci --command tools/decomp.py selfcheck
 
-      # With the stand-in for the original that the step before left, made of src/ alone: this exe has no
-      # resources, so it is not for playing. Its layout is not the original's either way.
+      # With a stand-in for the original, made of src/ alone: this exe has no resources, so it is not for playing. Its
+      # layout is not the original's either way.
       - name: link
         if: needs.changes.outputs.selfcheck == 'true'
         env:
           DERIVED: build/selfcheck/standin
           EXE: build/selfcheck/standin/LEGOBatman.exe
-        run: nix develop .#ci --command make link
+        run: nix develop .#ci --command sh -c 'tools/decomp.py selfcheck --stand-in && make link'
 
   # Every game function is matched and has to stay so. And what progress.yml
   # does after the merge: fail here instead of on main. For docs too, which it

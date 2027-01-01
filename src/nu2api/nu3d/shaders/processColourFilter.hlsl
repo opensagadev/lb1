@@ -14,7 +14,7 @@ sampler2D color_tex : register(s0);
 
 static const float3 LUMINANCE = float3(0.3, 0.59, 0.11);
 
-// GLOBAL: LEGOBATMAN 0x0088f510 g_unk0088f510 ps_2_0 processColour_px /Gpp
+// GLOBAL: LB1 0x0088f510 g_unk0088f510 ps_2_0 processColour_px /Gpp
 float4 processColour_px(float2 uv : TEXCOORD0) : COLOR {
   float4 color = tex2D(color_tex, uv);
   float luminance = dot(LUMINANCE, color.xyz);
@@ -37,7 +37,7 @@ struct FullscreenOut {
   float2 uv : TEXCOORD0;
 };
 
-// GLOBAL: LEGOBATMAN 0x0088f790 g_unk0088f790 vs_1_1 processColourSM1_vx /Gpp
+// GLOBAL: LB1 0x0088f790 g_unk0088f790 vs_1_1 processColourSM1_vx /Gpp
 FullscreenOut processColourSM1_vx(float4 position : POSITION) {
   FullscreenOut OUT;
   OUT.position = position;
@@ -46,7 +46,7 @@ FullscreenOut processColourSM1_vx(float4 position : POSITION) {
   return OUT;
 }
 
-// GLOBAL: LEGOBATMAN 0x0088f838 g_unk0088f838 ps_1_1 processColourSM1_px /Gpp /LD /DSM1=1
+// GLOBAL: LB1 0x0088f838 g_unk0088f838 ps_1_1 processColourSM1_px /Gpp /LD /DSM1=1
 float4 processColourSM1_px(float2 uv : TEXCOORD0) : COLOR {
   float4 color = tex2D(color_tex, uv);
   float luminance = dot(LUMINANCE, color.xyz);

@@ -52,7 +52,7 @@ struct Vertex {
   Interpolants interpolants;
 };
 
-// GLOBAL: LEGOBATMAN 0x00878ce8 g_unk00878ce8 vs_3_0 deferredScene_vx
+// GLOBAL: LB1 0x00878ce8 g_unk00878ce8 vs_3_0 deferredScene_vx
 Vertex deferredScene_vx(float4 position : POSITION, float2 uv : TEXCOORD0) {
   Vertex OUT;
   OUT.position = position;
@@ -62,7 +62,7 @@ Vertex deferredScene_vx(float4 position : POSITION, float2 uv : TEXCOORD0) {
   return OUT;
 }
 
-// GLOBAL: LEGOBATMAN 0x008790d8 g_unk008790d8 vs_3_0 deferredVolume_vx
+// GLOBAL: LB1 0x008790d8 g_unk008790d8 vs_3_0 deferredVolume_vx
 Vertex deferredVolume_vx(float4 position : POSITION) {
   Vertex OUT;
   float4 projected = mul(mul(position, world), viewProj);
@@ -77,7 +77,7 @@ Vertex deferredVolume_vx(float4 position : POSITION) {
 }
 
 // Where the material changes between two frames.
-// GLOBAL: LEGOBATMAN 0x00878e50 g_unk00878e50 ps_3_0 materialEdge_px
+// GLOBAL: LB1 0x00878e50 g_unk00878e50 ps_3_0 materialEdge_px
 half4 materialEdge_px(half2 uv : TEXCOORD0) : COLOR {
   half2 coords = uv;
   float4 luminance = tex2D(luminance_tex, coords);
@@ -165,30 +165,30 @@ half computeShadow(float4 fragPosEye, out float out_shadowDistance, out float ou
   return computeShadow(fragPosLightProj, fragPosEye.z, out_shadowDistance, out_shadowBlurFactor);
 }
 
-// GLOBAL: LEGOBATMAN 0x0087e3e0 g_unk0087e3e0 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthARG
-// GLOBAL: LEGOBATMAN 0x00884ac8 g_unk00884ac8 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthARG /DSPOT=1
-// GLOBAL: LEGOBATMAN 0x0088a118 g_unk0088a118 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthARG /DPOINT=1
-// GLOBAL: LEGOBATMAN 0x0087ec38 g_unk0087ec38 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthARG /DACCUMULATE=1
-// GLOBAL: LEGOBATMAN 0x00887478 g_unk00887478 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthARG /DACCUMULATE=1 /DSPOT=1
-// GLOBAL: LEGOBATMAN 0x0088d0a8 g_unk0088d0a8 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthARG /DACCUMULATE=1 /DPOINT=1
-// GLOBAL: LEGOBATMAN 0x0087bd98 g_unk0087bd98 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthFloat
-// GLOBAL: LEGOBATMAN 0x008841d0 g_unk008841d0 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthFloat /DSPOT=1
-// GLOBAL: LEGOBATMAN 0x008896a0 g_unk008896a0 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthFloat /DPOINT=1
-// GLOBAL: LEGOBATMAN 0x0087c4b8 g_unk0087c4b8 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthFloat /DACCUMULATE=1
-// GLOBAL: LEGOBATMAN 0x00886a58 g_unk00886a58 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthFloat /DACCUMULATE=1 /DSPOT=1
-// GLOBAL: LEGOBATMAN 0x0088c508 g_unk0088c508 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthFloat /DACCUMULATE=1 /DPOINT=1
-// GLOBAL: LEGOBATMAN 0x00880df0 g_unk00880df0 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthRGB /DREAD_SHADOW=readDepthFloat
-// GLOBAL: LEGOBATMAN 0x008854f8 g_unk008854f8 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthRGB /DREAD_SHADOW=readDepthFloat /DSPOT=1
-// GLOBAL: LEGOBATMAN 0x0088acc8 g_unk0088acc8 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthRGB /DREAD_SHADOW=readDepthFloat /DPOINT=1
-// GLOBAL: LEGOBATMAN 0x00881610 g_unk00881610 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthRGB /DREAD_SHADOW=readDepthFloat /DACCUMULATE=1
-// GLOBAL: LEGOBATMAN 0x00887fd0 g_unk00887fd0 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthRGB /DREAD_SHADOW=readDepthFloat /DACCUMULATE=1 /DSPOT=1
-// GLOBAL: LEGOBATMAN 0x0088dd80 g_unk0088dd80 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthRGB /DREAD_SHADOW=readDepthFloat /DACCUMULATE=1 /DPOINT=1
-// GLOBAL: LEGOBATMAN 0x00879368 g_unk00879368 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthRGB
-// GLOBAL: LEGOBATMAN 0x00883790 g_unk00883790 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthRGB /DSPOT=1
-// GLOBAL: LEGOBATMAN 0x00888af0 g_unk00888af0 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthRGB /DPOINT=1
-// GLOBAL: LEGOBATMAN 0x00879bd0 g_unk00879bd0 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthRGB /DACCUMULATE=1
-// GLOBAL: LEGOBATMAN 0x00885ef0 g_unk00885ef0 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthRGB /DACCUMULATE=1 /DSPOT=1
-// GLOBAL: LEGOBATMAN 0x0088b830 g_unk0088b830 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthRGB /DACCUMULATE=1 /DPOINT=1
+// GLOBAL: LB1 0x0087e3e0 g_unk0087e3e0 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthARG
+// GLOBAL: LB1 0x00884ac8 g_unk00884ac8 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthARG /DSPOT=1
+// GLOBAL: LB1 0x0088a118 g_unk0088a118 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthARG /DPOINT=1
+// GLOBAL: LB1 0x0087ec38 g_unk0087ec38 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthARG /DACCUMULATE=1
+// GLOBAL: LB1 0x00887478 g_unk00887478 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthARG /DACCUMULATE=1 /DSPOT=1
+// GLOBAL: LB1 0x0088d0a8 g_unk0088d0a8 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthARG /DACCUMULATE=1 /DPOINT=1
+// GLOBAL: LB1 0x0087bd98 g_unk0087bd98 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthFloat
+// GLOBAL: LB1 0x008841d0 g_unk008841d0 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthFloat /DSPOT=1
+// GLOBAL: LB1 0x008896a0 g_unk008896a0 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthFloat /DPOINT=1
+// GLOBAL: LB1 0x0087c4b8 g_unk0087c4b8 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthFloat /DACCUMULATE=1
+// GLOBAL: LB1 0x00886a58 g_unk00886a58 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthFloat /DACCUMULATE=1 /DSPOT=1
+// GLOBAL: LB1 0x0088c508 g_unk0088c508 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthFloat /DACCUMULATE=1 /DPOINT=1
+// GLOBAL: LB1 0x00880df0 g_unk00880df0 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthRGB /DREAD_SHADOW=readDepthFloat
+// GLOBAL: LB1 0x008854f8 g_unk008854f8 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthRGB /DREAD_SHADOW=readDepthFloat /DSPOT=1
+// GLOBAL: LB1 0x0088acc8 g_unk0088acc8 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthRGB /DREAD_SHADOW=readDepthFloat /DPOINT=1
+// GLOBAL: LB1 0x00881610 g_unk00881610 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthRGB /DREAD_SHADOW=readDepthFloat /DACCUMULATE=1
+// GLOBAL: LB1 0x00887fd0 g_unk00887fd0 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthRGB /DREAD_SHADOW=readDepthFloat /DACCUMULATE=1 /DSPOT=1
+// GLOBAL: LB1 0x0088dd80 g_unk0088dd80 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthRGB /DREAD_SHADOW=readDepthFloat /DACCUMULATE=1 /DPOINT=1
+// GLOBAL: LB1 0x00879368 g_unk00879368 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthRGB
+// GLOBAL: LB1 0x00883790 g_unk00883790 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthRGB /DSPOT=1
+// GLOBAL: LB1 0x00888af0 g_unk00888af0 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthRGB /DPOINT=1
+// GLOBAL: LB1 0x00879bd0 g_unk00879bd0 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthRGB /DACCUMULATE=1
+// GLOBAL: LB1 0x00885ef0 g_unk00885ef0 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthRGB /DACCUMULATE=1 /DSPOT=1
+// GLOBAL: LB1 0x0088b830 g_unk0088b830 ps_3_0 deferredshadowscene_px /Zi /DREAD_DEPTH=readDepthRGB /DACCUMULATE=1 /DPOINT=1
 #line 410
 half4 deferredshadowscene_px(Interpolants interpolants) : COLOR {
 #if defined(SPOT) || defined(POINT)
@@ -277,14 +277,14 @@ float3 light_computeLambertAndPhong(float3 fragPosEye, float2 coords, float3 L) 
   return (iDiffuse + iSpecular) * lightColor.xyz;
 }
 
-// GLOBAL: LEGOBATMAN 0x0087a588 g_unk0087a588 ps_3_0 deferredlight3d_px /Zi /DREAD_DEPTH=readDepthRGB
-// GLOBAL: LEGOBATMAN 0x0087b0e8 g_unk0087b0e8 ps_3_0 deferredlight3d_px /Zi /DREAD_DEPTH=readDepthRGB /DSPOT=1
-// GLOBAL: LEGOBATMAN 0x0087cd28 g_unk0087cd28 ps_3_0 deferredlight3d_px /Zi /DREAD_DEPTH=readDepthFloat
-// GLOBAL: LEGOBATMAN 0x0087d7e0 g_unk0087d7e0 ps_3_0 deferredlight3d_px /Zi /DREAD_DEPTH=readDepthFloat /DSPOT=1
-// GLOBAL: LEGOBATMAN 0x0087f5e0 g_unk0087f5e0 ps_3_0 deferredlight3d_px /Zi /DREAD_DEPTH=readDepthARG
-// GLOBAL: LEGOBATMAN 0x00880140 g_unk00880140 ps_3_0 deferredlight3d_px /Zi /DREAD_DEPTH=readDepthARG /DSPOT=1
-// GLOBAL: LEGOBATMAN 0x00881f80 g_unk00881f80 ps_3_0 deferredlight3d_px /Zi /DREAD_DEPTH=readDepthRGB
-// GLOBAL: LEGOBATMAN 0x00882ae0 g_unk00882ae0 ps_3_0 deferredlight3d_px /Zi /DREAD_DEPTH=readDepthRGB /DSPOT=1
+// GLOBAL: LB1 0x0087a588 g_unk0087a588 ps_3_0 deferredlight3d_px /Zi /DREAD_DEPTH=readDepthRGB
+// GLOBAL: LB1 0x0087b0e8 g_unk0087b0e8 ps_3_0 deferredlight3d_px /Zi /DREAD_DEPTH=readDepthRGB /DSPOT=1
+// GLOBAL: LB1 0x0087cd28 g_unk0087cd28 ps_3_0 deferredlight3d_px /Zi /DREAD_DEPTH=readDepthFloat
+// GLOBAL: LB1 0x0087d7e0 g_unk0087d7e0 ps_3_0 deferredlight3d_px /Zi /DREAD_DEPTH=readDepthFloat /DSPOT=1
+// GLOBAL: LB1 0x0087f5e0 g_unk0087f5e0 ps_3_0 deferredlight3d_px /Zi /DREAD_DEPTH=readDepthARG
+// GLOBAL: LB1 0x00880140 g_unk00880140 ps_3_0 deferredlight3d_px /Zi /DREAD_DEPTH=readDepthARG /DSPOT=1
+// GLOBAL: LB1 0x00881f80 g_unk00881f80 ps_3_0 deferredlight3d_px /Zi /DREAD_DEPTH=readDepthRGB
+// GLOBAL: LB1 0x00882ae0 g_unk00882ae0 ps_3_0 deferredlight3d_px /Zi /DREAD_DEPTH=readDepthRGB /DSPOT=1
 #line 706
 float4 deferredlight3d_px(Interpolants In) : COLOR {
 #line 710

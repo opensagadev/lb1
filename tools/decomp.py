@@ -17,19 +17,20 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import match  # noqa: E402  (puts the shared tools on the path)
 import progress  # noqa: E402
+import settings  # noqa: E402
 import annotated  # noqa: E402
 from annotated import game  # noqa: E402
 from vc8 import project  # noqa: E402
 
 
 class Lb1(game.Game):
-    helpers = {0x73c960: "__ftol2_sse", 0x73ca0b: "@__security_check_cookie@4", 0x73cb50: "_memset", 0x73cbd0: "__allshl"}
+    helpers = settings.HELPERS
     notes = progress.NOTES
     # ghidra's dump also names library code; without one, the committed game list
-    listings = (match.ROOT / "ghidra/LEGOBatman.exe.stats.tsv", match.ROOT / "config/functions.tsv")
+    listings = (match.ROOT / f"ghidra/{settings.EXE}.stats.tsv", match.ROOT / "config/functions.tsv")
     function_tool = "tools/func.py"
     vendored = ("src/lib",)
-    executable = match.BUILD / "LEGOBatman.exe"  # what `make link` links
+    executable = match.BUILD / settings.EXE  # what `make link` links
 
     def known(self):
         sizes, names = super().known()

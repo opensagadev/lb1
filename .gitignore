@@ -5,6 +5,8 @@ demo
 /ghidra/
 .venv/
 /build/
+# Ogg and Vorbis, which tools/match.py fetches
+/src/lib/
 __pycache__/
 /play/
 result

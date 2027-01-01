@@ -7,11 +7,11 @@
 The game has its shaders as tables of compiled code. Their sources are src/nu2api/nu3d/shaders/*.hlsl, where one line
 per table says how it is made, in the way of fxc, the SDK's command line compiler:
 
-    // GLOBAL: LEGOBATMAN 0x00872fb0 g_unk00872fb0 vs_1_1 fullscreen_vx /Gpp /DNAME=VALUE
+    // GLOBAL: LB1 0x00872fb0 g_unk00872fb0 vs_1_1 fullscreen_vx /Gpp /DNAME=VALUE
 
 That is the table's address and C++ name, the profile, the entry point and the options: /DNAME=VALUE defines a macro,
 the others are in FLAGS. Every table is the original's, and make check keeps it so. The compiler is d3dx9_35.dll
-(make vendor), which hands ps_1_x to d3dx9_31.dll with /LD.
+(make vc8), which hands ps_1_x to d3dx9_31.dll with /LD.
 """
 import re
 import shutil
@@ -28,7 +28,7 @@ SHADERS = match.SRC / "nu2api/nu3d/shaders"
 HOST = HERE / "exe/hlsl.cpp"
 CABS = [match.VC8.parent / "d3dx9" / name for name in ("AUG2007_d3dx9_35_x86.cab", "OCT2006_d3dx9_31_x86.cab")]
 FLAGS = {"/Zi": 0x1, "/Gpp": 0x20, "/Gfp": 0x400, "/LD": 0x10000}
-ENTRY = re.compile(r"^// GLOBAL: LEGOBATMAN 0x([0-9a-f]{8}) (\w+) (\w+) (\w+)(.*)$", re.M)
+ENTRY = re.compile(r"^// GLOBAL: " + match.MODULE + r" 0x([0-9a-f]{8}) (\w+) (\w+) (\w+)(.*)$", re.M)
 
 
 def entries():
@@ -46,7 +46,7 @@ def host(folder):
     seven = shutil.which("7zz") or shutil.which("7z") or sys.exit("shaders.py: 7-Zip is needed")
     for cab in CABS:
         if not cab.is_file():
-            sys.exit(f"shaders.py: no {cab}: make vendor")
+            sys.exit(f"shaders.py: no {cab}: make vc8")
         subprocess.run([seven, "e", "-y", f"-o{folder}", cab, "*.dll"], check=True, stdout=subprocess.DEVNULL)
     run = match.cl(HOST, f"/FoZ:{obj}")
     if not run.returncode:

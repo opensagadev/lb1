@@ -33,27 +33,31 @@ sys.path[:0] = [str(HERE), str(HERE / "decomp-tools")]
 if not (HERE / "decomp-tools/vc8/coff.py").is_file():
     sys.exit("tools/decomp-tools is empty or old: run git submodule update --init tools/decomp-tools")
 
+import settings  # noqa: E402
+from vc8 import compilers, setup  # noqa: E402  (needs the path above)
+
 ROOT = HERE.parent
 SRC = ROOT / "src"
 BUILD = ROOT / "build"
-EXE = Path(os.environ.get("EXE") or Path(os.environ.get("ORIG") or ROOT / "res/orig") / "LEGOBatman.exe")
+EXE = Path(os.environ.get("EXE") or Path(os.environ.get("ORIG") or ROOT / "res/orig") / settings.EXE)
 LABEL = ""
-VC8 = Path(os.environ.get("VC8", ROOT / "build/tools/msvc8"))
-WINSDK6 = Path(os.environ.get("WINSDK6", ROOT / "build/tools/msvc8/PlatformSDK"))
+VC8 = Path(os.environ.get("VC8", ROOT / "build/tools" / compilers.get(settings.COMPILER).folder))
+WINSDK6 = Path(os.environ.get("WINSDK6", ROOT / "build/tools" / compilers.get(settings.COMPILER).sdk))
 DXSDK = Path(os.environ.get("DXSDK", ROOT / "build/tools/dxsdk"))
-MODULE = "LEGOBATMAN"
+MODULE = settings.NAME
 FUNCTIONS, ENDS = ROOT / "config/functions.tsv", ROOT / "config/retail-hashes.csv"
 COMPLETE = True  # every function is matched: code that none has is an error
 
 # The starting flag set (docs/toolchain.md). /Gy only changes packaging: one
 # COMDAT section per function, so each function's size is exact.
-CFLAGS = ["/nologo", "/c", "/O2", "/Oy", "/GS", "/EHsc", "/MT", "/Gd", "/Gy", "/Z7",
+CFLAGS = ["/nologo", "/c", "/O2", "/Oy", "/GS", "/EHsc", settings.CRT, "/Gd", "/Gy", "/Z7",
           "/D_WIN32_WINNT=0x0501"]  # Windows XP: the headers hide its newer functions otherwise
 
 # Per-TU exceptions, proven by matching: the libvorbis core library was built
 # with /GS- (29 alloca/array functions match only that way); libvorbisfile
 # (vorbisfile.c, its own library upstream) and libogg use the game's flags.
 NO_GS = [("lib/libvorbis/lib", {"vorbisfile.c"})]
+LIBRARIES = setup.sources(SRC / "lib", *settings.LIBRARIES)
 # Per-TU compiler exception, proven by matching: this file is exact only with
 # VC8 RTM (cl/c2 14.00.50727.42). SP1 writes `lea eax, [ebx+1]` for a
 # `mov eax, 1` in 0x00532140.
@@ -84,7 +88,7 @@ def cflags(src):
     if src in [(SRC / u).resolve() for u in UNOPTIMISED]:
         f = ["/Od" if x == "/O2" else x for x in f]
     return f + [f"/IZ:{d}" for d in (
-        VC8 / "include", DXSDK / "Include", WINSDK6 / "Include")]
+        *sorted(LIBRARIES.glob("*/include")), VC8 / "include", DXSDK / "Include", WINSDK6 / "Include")]
 
 
 def open_exe():
