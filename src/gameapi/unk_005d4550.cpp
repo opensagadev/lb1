@@ -10,7 +10,7 @@
 #include "../nu2api/numath/nurand.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "area_unk.h"
-#include "emptystring_unk.h"
+#include <new>
 #include "fadesys_unk.h"
 #include "gameapi_types.h"
 #include "timer_unk.h"

@@ -18,7 +18,7 @@
 #include "area_unk.h"
 #include "bolt_unk.h"
 #include "bolttype_unk.h"
-#include "emptystring_unk.h"
+#include <new>
 #include "gameanim_unk.h"
 #include "gamecamera_unk.h"
 #include "gameobject_unk.h"

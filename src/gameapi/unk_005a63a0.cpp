@@ -22,7 +22,7 @@
 #include "../nu2api/nusound/nusound_api.h"
 #include "anim_unk.h"
 #include "charactermodel_unk.h"
-#include "emptystring_unk.h"
+#include <new>
 #include "fadesys_unk.h"
 #include "gameapi_types.h"
 #include "gamecamera_unk.h"

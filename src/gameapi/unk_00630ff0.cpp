@@ -10,7 +10,7 @@
 #include "../nu2api/numath/nuvec_api.h"
 #include "ai/aisys_unk.h"
 #include "area_unk.h"
-#include "emptystring_unk.h"
+#include <new>
 #include "gameapi_types.h"
 #include "gamecharacterdata_unk.h"
 #include "gameobject_unk.h"

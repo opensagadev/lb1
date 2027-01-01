@@ -1,6 +1,6 @@
 // batman/radio_unk.cpp: placed by tools/new.py; file name unproven.
 
-#include "../gameapi/emptystring_unk.h"
+#include <new>
 #include "../gameapi/gizmo_unk.h"
 #include "../gameapi/sfx_unk.h"
 #include "../nu2api/nu3d/nuhspecial.h"

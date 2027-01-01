@@ -7,7 +7,7 @@
 #include "../nu2api/numath/numtx_inline_unk.h"
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numath/nutrig_unk.h"
-#include "emptystring_unk.h"
+#include <new>
 #include "gamecharacterdata_unk.h"
 #include "gamepads_unk.h"
 #include "gizmo_unk.h"

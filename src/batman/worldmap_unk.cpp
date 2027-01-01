@@ -1,7 +1,7 @@
 // batman/worldmap_unk.cpp: WorldMap (Mac WorldMap::*); file name unproven.
 
 #include "../gameapi/characterdata_unk.h"
-#include "../gameapi/emptystring_unk.h"
+#include <new>
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gameobject_unk.h"
 #include "../gameapi/supercounter_unk.h"

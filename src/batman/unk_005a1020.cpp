@@ -1,7 +1,7 @@
 // batman/unk_005a1020.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
-#include "../gameapi/emptystring_unk.h"
+#include <new>
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/mission_unk.h"
 #include "../gameapi/timer_unk.h"

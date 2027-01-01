@@ -2,7 +2,7 @@
 
 #include "../nu2api/nucore/common.h"
 #include "area_unk.h"
-#include "emptystring_unk.h"
+#include <new>
 #include "gamemsg_unk.h"
 #include "gameobject_unk.h"
 #include <stddef.h>

@@ -3,7 +3,7 @@
 
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
-#include "emptystring_unk.h"
+#include <new>
 
 i32 g_unk00966724 = -1;
 i32 g_unk00966728 = -1;

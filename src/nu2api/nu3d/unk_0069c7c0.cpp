@@ -2,7 +2,7 @@
 // HLSLShaderBuilder::*), buildHeader overloads.
 
 #include "../../batman/pcsettings_unk.h"
-#include "../../gameapi/emptystring_unk.h"
+#include <new>
 #include "../nu2api_types.h"
 #include "../nucore/common.h"
 #include "../nucore/numem.h"

@@ -9,7 +9,7 @@
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec_api.h"
-#include "emptystring_unk.h"
+#include <new>
 #include "fadesys_unk.h"
 #include "gameapi_types.h"
 #include "gamemsg_unk.h"

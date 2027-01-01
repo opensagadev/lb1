@@ -12,7 +12,7 @@
 #include "../nu2api/numusic/sfx_id.h"
 #include "../nu2api/nusound/nusound_api.h"
 #include "area_unk.h"
-#include "emptystring_unk.h"
+#include <new>
 #include "gameapi_types.h"
 #include "gameobject_unk.h"
 #include "gruntsfx_unk.h"

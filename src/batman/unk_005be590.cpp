@@ -7,7 +7,7 @@
 #include "../gameapi/bolttype_unk.h"
 #include "../gameapi/characterdata_unk.h"
 #include "../gameapi/customiser_settings_unk.h"
-#include "../gameapi/emptystring_unk.h"
+#include <new>
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gamecamera_unk.h"
 #include "../gameapi/gameobject1144_unk.h"

@@ -8,7 +8,7 @@
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "ai/aisys_unk.h"
-#include "emptystring_unk.h"
+#include <new>
 #include "gameobject1144_unk.h"
 #include "gameobject_unk.h"
 #include "gamepads_unk.h"

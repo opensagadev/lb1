@@ -9,7 +9,7 @@
 #include "area_unk.h"
 #include "charactermodel_unk.h"
 #include "dcocutscene_unk.h"
-#include "emptystring_unk.h"
+#include <new>
 #include "gamelib/terrain_init.h"
 #include "gamemsg_unk.h"
 #include "gameobject_unk.h"

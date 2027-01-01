@@ -6,7 +6,7 @@
 #include "../gameapi/area_unk.h"
 #include "../gameapi/bolt_unk.h"
 #include "../gameapi/cheats_unk.h"
-#include "../gameapi/emptystring_unk.h"
+#include <new>
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gamemsg_unk.h"
 #include "../gameapi/gameobject_unk.h"

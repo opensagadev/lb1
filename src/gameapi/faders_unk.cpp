@@ -9,7 +9,7 @@
 #include "../nu2api/nufile/nufpar.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nuvec_api.h"
-#include "emptystring_unk.h"
+#include <new>
 #include <stddef.h>
 #include <string.h>
 

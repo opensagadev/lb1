@@ -7,7 +7,7 @@
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "charplatform_unk.h"
-#include "emptystring_unk.h"
+#include <new>
 #include "gamecamera_unk.h"
 #include "gameobject_unk.h"
 #include "timer_unk.h"

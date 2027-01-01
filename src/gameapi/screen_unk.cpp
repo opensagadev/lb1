@@ -13,7 +13,7 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numusic/numusic_unk.h"
 #include "cutscene/cutinfo_unk.h"
-#include "emptystring_unk.h"
+#include <new>
 #include "gameapi_types.h"
 #include "gamefog_unk.h"
 #include "streamstate_unk.h"

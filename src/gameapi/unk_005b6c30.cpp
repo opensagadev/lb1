@@ -9,7 +9,7 @@
 #include "../nu2api/numath/nuvec_api.h"
 #include "../nu2api/numusic/sfx_id.h"
 #include "area_unk.h"
-#include "emptystring_unk.h"
+#include <new>
 #include "gameanim_unk.h"
 #include "gamepads_unk.h"
 #include "gizmo_unk.h"

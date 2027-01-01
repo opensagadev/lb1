@@ -3,7 +3,7 @@
 // 0x679810..0x679c3c.
 
 #include "../gameapi/area_unk.h"
-#include "../gameapi/emptystring_unk.h"
+#include <new>
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/nufile/nufpar.h"

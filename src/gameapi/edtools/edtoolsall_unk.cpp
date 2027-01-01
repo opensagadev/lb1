@@ -22,7 +22,7 @@
 #include "../../nu2api/numath/nuvec.h"
 #include "../../nu2api/numath/nuvec4.h"
 #include "../basething_unk.h"
-#include "../emptystring_unk.h"
+#include <new>
 #include "../gameapi_types.h"
 #include "edclass_unk.h"
 #include "edref_unk.h"

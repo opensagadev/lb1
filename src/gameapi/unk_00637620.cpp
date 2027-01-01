@@ -14,7 +14,7 @@
 #include "anim_unk.h"
 #include "characterdata_unk.h"
 #include "door_unk.h"
-#include "emptystring_unk.h"
+#include <new>
 #include "gameapi_types.h"
 #include "gamecharacterdata_unk.h"
 #include "gamemsg_unk.h"
