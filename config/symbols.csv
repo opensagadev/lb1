@@ -37942,7 +37942,7 @@ address,symbol,size,ctype,unit
 0x0094ac40,?g_PCSettings@@3UPCSettingsManager@@A,1172,,batman/pcsettings_unk.cpp
 0x0094b270,?g_unk0094b270@@3PADA,4,,batman/unk_00524fd0.cpp
 0x0094b274,?g_unk0094b274@@3PADA,4,,batman/unk_00524fd0.cpp
-0x0094b320,?g_mouseCursorBits@@3PAEA,,,
+0x0094b320,?g_mouseCursorBits@@3PAEA,4224,,batman/pc/mousecursor_unk.cpp
 0x0094c3a0,?g_unk0094c3a0@@3HA,4,,batman/pc/windows.cpp
 0x0094c3a4,?g_unk0094c3a4@@3PADA,4,,batman/pc/windows.cpp
 0x0094c3a8,?g_unk0094c3a8@@3PADA,4,,batman/pc/windows.cpp
@@ -39245,7 +39245,7 @@ address,symbol,size,ctype,unit
 0x00968be8,nu2api/numath/numath_includes.cpp:_NuExp10FirstTime,4,,
 0x00968d60,?g_unk00968d60@@3PADA,256,,nu2api/nu3d/unk_00692f70.cpp
 0x00968f00,?g_unk00968f00@@3MA,4,,nu2api/nu3d/unk_00692f70.cpp
-0x00969100,?g_unk00969100@@3PADA,,,
+0x00969100,_g_unk00969100,198796,,nu2api/nu3d/shader_source_unk.c
 0x0099998c,?ShaderProgramHashPC@@3PAIA,16,,nu2api/nu3d/unk_00695180.cpp
 0x00999c20,?g_unk00999c20@@3PAPBDA,88,,nu2api/nu3d/unk_00696150.cpp
 0x00999f10,?ShaderUniformRecords@@3PAUShaderUniformRecord@@A,10856,,nu2api/nu3d/unk_00696150.cpp
@@ -39438,7 +39438,7 @@ address,symbol,size,ctype,unit
 0x0099e6f0,?g_nuPSFileHandles@@3PAPAXA,132,,nu2api/nucore/pc/nucore_pc_includes.cpp
 0x0099e774,?g_nuCritSecUnlocked@@3JA,4,,nu2api/nucore/pc/nucore_pc_includes.cpp
 0x0099e820,?g_nuPSFileCritSec@@3HC,4,,nu2api/nucore/pc/nucore_pc_includes.cpp
-0x0099e830,?g_nutex_unresolved_bits@@3PAEA,,,
+0x0099e830,?g_nutex_unresolved_bits@@3PAEA,8328,,nu2api/nu3d/pc/nutex_unresolved_unk.cpp
 0x009a08b8,?g_unk009a08b8@@3MA,4,,nu2api/nu3d/nu3d_pc_includes.cpp
 0x009a08bc,?g_unk009a08bc@@3MA,4,,nu2api/nu3d/nu3d_pc_includes.cpp
 0x009a08c0,?g_unk009a08c0@@3MA,4,,nu2api/nu3d/nu3d_pc_includes.cpp
@@ -39470,7 +39470,7 @@ address,symbol,size,ctype,unit
 0x009a0a74,?NuPrimYScale@@3MA,4,,nu2api/nu3d/nu3d_pc_includes.cpp
 0x009a0a78,?g_unk009a0a78@@3IA,4,,nu2api/nu3d/nu3d_pc_includes.cpp
 0x009a0a7c,?g_unk009a0a7c@@3HA,4,,nu2api/nu3d/nu3d_pc_includes.cpp
-0x009a0a80,?g_unk009a0a80@@3PAEA,,,
+0x009a0a80,?g_unk009a0a80@@3PAEA,824,,nu2api/nu3d/pc/distort_tex_unk.cpp
 0x009a0db8,?g_unk009a0db8@@3PAEA,32,,nu2api/nu3d/nu3d_pc_includes.cpp
 0x009a0dd8,?g_unk009a0dd8@@3PAEA,32,,nu2api/nu3d/nu3d_pc_includes.cpp
 0x009a0df8,?g_unk009a0df8@@3PAEA,40,,nu2api/nu3d/nu3d_pc_includes.cpp
@@ -39543,7 +39543,7 @@ address,symbol,size,ctype,unit
 0x009a147c,?nuspecial_const_alpha@@3MA,4,,nu2api/nu3d/nu3dall_unk.cpp
 0x009a1480,?nuspecial_const_tint@@3Unuvec_s@@A,12,,nu2api/nu3d/nu3dall_unk.cpp
 0x009a148c,?nuspecial_clip_state@@3HA,4,,nu2api/nu3d/nu3dall_unk.cpp
-0x009a1490,?g_unk009a1490@@3PADA,,,
+0x009a1490,?g_unk009a1490@@3PADA,18736,,nu2api/nu3d/sysfont_unk.cpp
 0x009a5dc0,?qfnt_rezscale_w@@3MA,4,,nu2api/nu3d/nu3dall_unk.cpp
 0x009a5dc4,?qfnt_rezscale_h@@3MA,4,,nu2api/nu3d/nu3dall_unk.cpp
 0x009a5dc8,?qfnt_len_scale@@3MA,4,,nu2api/nu3d/nu3dall_unk.cpp

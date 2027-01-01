@@ -114,6 +114,7 @@ The source is distributed under the [GNU GPL v3](LICENSE).
 
 This project is not affiliated with, endorsed by or sponsored by TT Games,
 Warner Bros., DC or the LEGO Group. LEGO, Batman and other names are trademarks
-of their owners. No game assets or binaries are distributed; the original game
-remains the property of its owners, and you need your own copy to use this
-project.
+of their owners. The original game remains the property of its owners, and you
+need your own copy to use this project: no game files or binaries are
+distributed. Of the data inside the game's exe, the shader text, the system font
+and three small textures are here as source.
