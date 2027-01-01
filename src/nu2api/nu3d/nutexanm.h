@@ -1,5 +1,5 @@
 // nu2api/nu3d/nutexanm.h: texture animations and the environments that run
-// their programs. Layouts follow ref/saga-pc nu2api/nu3d/nutexanm.h.
+// their programs. Layouts follow saga-pc nu2api/nu3d/nutexanm.h.
 
 #pragma once
 

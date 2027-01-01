@@ -1,7 +1,7 @@
 # the game
 
 LEGO Batman: The Videogame (2008, Traveller's Tales), PC. Details and
-evidence: [`docs/recon.md`](recon.md).
+evidence: [`docs/mapping/recon.md`](mapping/recon.md).
 
 What holds for the engine in every TT game is in
 [decomp-tools' `notes/engine/`](https://github.com/opensagadev/decomp-tools/tree/main/notes/engine). The marks are
@@ -33,7 +33,7 @@ explained in [`docs/functions/`](functions/README.md).
   ours it is usually a drop-in, give or take names and struct changes. TCS PC
   even carries Batman's PC layer (`pcbatman.cpp`, `PcbatmanNuError` at its
   0x401000). Look there before writing anything from scratch; `make brief`
-  does it for you with a [clone in `ref/`](setup.md#reference-source).
+  does it for you with a [clone in `build/reference/`](setup.md#reference-source).
 - [confirmed] Names come from the Mac build's symbols, paired by
   similarity. `make brief` says how each pairing was made; weak methods can
   be wrong, so check that the code agrees with the name.

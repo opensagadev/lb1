@@ -10,7 +10,7 @@
                                  and merge that PR if it may merge itself
     tools/alfred.py credit SHA   after the site deployed SHA: tell the authors of
                                  the PRs in it that they are on lb1.dev
-    tools/alfred.py audit        the audit after a merge, where orig/ has the exe (the
+    tools/alfred.py audit        the audit after a merge, where res/orig/ has the exe (the
                                  maintainer's machine, docs/pipeline.md): the real
                                  match, the commit status `exe`, and a PR for
                                  whatever make refresh changed
@@ -88,7 +88,7 @@ JOBS = {
     "match": "`make check`",
     "completeness": "every game function matched, and the site builds",
 }
-STEPS = ("format", "no cache of its own", "shared tools", "fetch the compiler", "matches", "matching.json",
+STEPS = ("format", "no cache of its own", "shared tools", "fetch the compiler", "source", "matches", "matching.json",
          "shared tools find mistakes", "link", "progress", "site")
 GREEN = "`check` passed on {sha}, every part of it:"
 RED = "I am sorry to say `check` did not pass on {sha}:"
@@ -99,7 +99,7 @@ RED_KIND = {
              "disagree with `config/retail-hashes.csv`. `make match FUNC=0x<address>` shows the difference at home; should it "
              "resist, put that function back as `main` has it rather than leave it claiming a match."),
     "LINT": ("Each `LINT` line names a file and says what it wants done to it; do as it asks and it is satisfied. "
-             "One that points to `tools/unchecked.tsv` has found something nothing compares with the original: "
+             "One that points to `config/unchecked.tsv` has found something nothing compares with the original: "
              "take it out or give it a row in `config/symbols.csv`, or say in the PR why it must stay, for only the maintainer can allow it."),
     "DUP": ("A `DUP` is something defined already, and each line names both places. If the two are one and "
             "the same, pray keep just one; if yours is another function, it wants another name."),
@@ -113,8 +113,8 @@ RED_KIND = {
 }
 RED_FORMAT = ("The formatting is not as the house keeps it{files}. `make fmt` inside `nix develop` puts it "
               "right; commit what it changes.")
-RED_STALE = ("`matching.json` no longer agrees with `config/symbols.csv`. Pray run `tools/decomp.py results`, which needs no "
-             "exe, and commit what it changes.")
+RED_STALE = ("`matching.json` no longer agrees with `config/symbols.csv`. Pray run `make proof`, which needs no exe, and "
+             "commit what it changes.")
 RED_LEFT = ("Every game function is matched on `main` and has to stay so. Pray put back the rows "
             "of those named in `config/symbols.csv`, with the code `main` has for them.")
 RED_OTHER = ("Of {jobs} I cannot tell you more, I regret; the log linked above will. If nothing in it is of your "
@@ -278,6 +278,8 @@ def judged(pr, run, against):
             files = sorted(set(re.findall(r"^\S+ (src/[\w./-]+):\d+:\d+: error: code should be clang-formatted", log, re.M)))
             notes.append(RED_FORMAT.format(files=" in " + ", ".join(f"`{f}`" for f in files[:10]) if files else ""))
         elif step == "matches" and (new := re.findall(r"^\S+ ((?:DIFF|LINT|DUP|LAYOUT|GAP|VTABLE) +.*)$", log, re.M)):
+            lines += [line for line in new if line not in lines]
+        elif step == "source" and (new := re.findall(r"^\S+ ((?:oddscan|floatlit): .*)$", log, re.M)):
             lines += [line for line in new if line not in lines]
         elif step == "matching.json":
             notes.append(RED_STALE)
@@ -618,8 +620,8 @@ def audit():
     verdict lines leave the machine: never the exe's bytes or disassembly.
     A check that could not run (no compiler, say) is no verdict: it stops
     here and nothing is posted."""
-    if not Path(os.environ.get("EXE", ROOT / "orig/LEGOBatman.exe")).exists():
-        sys.exit("alfred: the audit needs the exe (orig/LEGOBatman.exe or $EXE)")
+    if not Path(os.environ.get("EXE", ROOT / "res/orig/LEGOBatman.exe")).exists():
+        sys.exit("alfred: the audit needs the exe (res/orig/LEGOBatman.exe or $EXE)")
     sha = sh("git", "rev-parse", "HEAD").stdout.strip()
     if any(s["context"] == "exe" for s in api(f"commits/{sha}/statuses?per_page=100")):
         print(f"alfred: {sha[:7]} is already audited")
@@ -680,7 +682,7 @@ def refresh(sha, verdict):
     sh("git", "add", "-u")
     sh("git", "-c", f"user.name={BOT}", "-c", f"user.email={uid}+{BOT}@users.noreply.github.com",
        "-c", "commit.gpgsign=false", "commit", "-q", "-m",
-       f"{REFRESH_TITLE}\n\nmake refresh at {sha[:7]}, where orig/ has the exe.")
+       f"{REFRESH_TITLE}\n\nmake refresh at {sha[:7]}, where res/orig/ has the exe.")
     sh("git", "push", "-q", "--force", f"https://x-access-token:{os.environ['GH_TOKEN']}@github.com/{REPO}.git",
        f"HEAD:refs/heads/{BRANCH}")
     body = REFRESH_BODY.format(sha=sha[:7], verdict=verdict, stat=stat)

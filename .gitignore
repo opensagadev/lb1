@@ -1,13 +1,15 @@
 game
 demo
-orig/*.exe
+/res/*
+!/res/README.md
 /ghidra/
 .venv/
-/toolchain*/
 /build/
-/orig/donors/
-# reference repos are local clones
-/ref/
 __pycache__/
 /play/
 result
+
+# where the exe, the compiler and the references were before; a clone that has not moved them must not commit them
+/orig/
+/toolchain*/
+/ref/

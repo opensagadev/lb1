@@ -1,5 +1,5 @@
 // nu2api/numusic/sfx_unk.c: the CRC-32 over the table built by CRC_Init (after
-// ref/saga/src/gamelib/crc/crc.cpp), the sound groups, the sfx config, the
+// saga/src/gamelib/crc/crc.cpp), the sound groups, the sfx config, the
 // music and the debris emitters. File name unproven. First part of
 // gameapi/debrisall_unk.c.
 

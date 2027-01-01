@@ -145,9 +145,10 @@
             buildPhase = ''
               rm -rf tools/decomp-tools
               cp -r --no-preserve=mode ${decomp-tools} tools/decomp-tools
-              cp -r --no-preserve=mode ${toolchain} toolchain
-              python3 tools/decomp-tools/vc8/casefold.py toolchain src
-              ln -s ${original} orig/LEGOBatman.exe
+              mkdir -p build res/orig
+              cp -r --no-preserve=mode ${toolchain} build/tools
+              python3 tools/decomp-tools/vc8/casefold.py build/tools src
+              ln -s ${original} res/orig/LEGOBatman.exe
               python3 tools/exe.py
             '';
             installPhase = "install -Dm755 build/LEGOBatman.exe $out/bin/LEGOBatman.exe";
@@ -171,7 +172,7 @@
                   root = ./.;
                   fileset = pkgs.lib.fileset.unions [
                     ./tools/play.sh
-                    ./orig/checksum.sha1
+                    ./config/checksum.sha1
                   ];
                 }
               }/tools/play.sh run "$@"
@@ -214,7 +215,7 @@
             ];
           };
 
-          # what make check, make fmt-check, make exe and the toolchain scripts need, and
+          # what make check, make fmt-check, make link and the toolchain scripts need, and
           # nothing else: CI uses this one (.github/workflows/check.yml)
           ci = pkgs.mkShell {
             name = "lb1-ci";
@@ -226,7 +227,7 @@
             ++ (with pkgs; [
               gnumake
               git # make vc8
-              p7zip # tools/shaders.py (make exe)
+              p7zip # tools/shaders.py (make link)
               llvmPackages.bintools-unwrapped # llvm-objdump/llvm-ar/llvm-undname on COFF .obj and .lib
               llvmPackages.clang-unwrapped # clangd + clang-format, unwrapped: no host headers leak into the LSP
             ]);
@@ -234,7 +235,7 @@
             # where the compiler is (repo-local, gitignored);
             # export LB1_TOOLCHAIN before nix develop to keep it elsewhere
             shellHook = ''
-              export LB1_TOOLCHAIN="''${LB1_TOOLCHAIN:-$(git rev-parse --show-toplevel 2>/dev/null || pwd)/toolchain}"
+              export LB1_TOOLCHAIN="''${LB1_TOOLCHAIN:-$(git rev-parse --show-toplevel 2>/dev/null || pwd)/build/tools}"
               export VC8="$LB1_TOOLCHAIN/msvc8"
               export WINSDK6="$LB1_TOOLCHAIN/msvc8/PlatformSDK"
               export DXSDK="$LB1_TOOLCHAIN/dxsdk"

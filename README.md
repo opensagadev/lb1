@@ -34,23 +34,24 @@ are distributed here.
 git clone --recurse-submodules https://github.com/opensagadev/lb1
 cd lb1
 nix develop                        # or set up by hand: docs/setup.md
-cp "/path/to/LEGO Batman/LEGOBatman.exe" orig/
+mkdir res/orig && cp "/path/to/LEGO Batman/LEGOBatman.exe" res/orig/
 ln -s "/path/to/LEGO Batman" game  # the installed game, for its data
 make play
 ```
 
 | command | what it does |
 |---|---|
-| `make exe` | links `src/` into `build/LEGOBatman.exe` |
+| `make link` | links `src/` into `build/LEGOBatman.exe` |
 | `make play` | builds the exe and runs it under wine, from `play/` |
 | `make match` | compares every function with the original; should end with `0 differ` |
+| `make proof` | before every commit: format, the lists in `config/`, and all checks |
 
 `nix develop`, or the first build by hand, downloads the compiler and the DirectX SDK. The exe's code
 comes from `src/` and Microsoft's and NVIDIA's libraries. Its art and some text are
 read from your copy, so don't share an exe you built.
 
 `nix build` and `nix run` do the same without a shell, once the nix store has your copy:
-`nix-store --add-fixed sha256 orig/LEGOBatman.exe`.
+`nix-store --add-fixed sha256 res/orig/LEGOBatman.exe`.
 
 Window size and running the original: [docs/setup.md](docs/setup.md).
 
@@ -61,15 +62,15 @@ Window size and running the original: [docs/setup.md](docs/setup.md).
 - **The exe:** it starts and runs levels, but it is not finished: expect crashes.
 - **Not yet:** the same file as the original, byte for byte. Data, order and
   link layout still differ ([#468](https://github.com/opensagadev/lb1/issues/468),
-  [inventory](docs/exe-inventory.md)).
+  [inventory](docs/mapping/exe-inventory.md)).
 
 | | |
 |---|---|
-| Binary | `LEGOBatman.exe`, pinned by [`orig/checksum.sha1`](orig/checksum.sha1) |
+| Binary | `LEGOBatman.exe`, pinned by [`config/checksum.sha1`](config/checksum.sha1) |
 | Compiler | Visual C++ 2005 SP1 (VC8), static CRT, no LTCG |
 | Engine | TT's NuCore (`nu2api`) with the `gameapi` layer |
 
-More on the binary: [docs/recon.md](docs/recon.md).
+More on the binary: [docs/mapping/recon.md](docs/mapping/recon.md).
 
 ## Contributing
 
@@ -92,9 +93,10 @@ code is judged by the same check.
 | path | contents |
 |---|---|
 | `src/` | the decompiled source; `nu2api/`, `gameapi/` and `batman/` mirror TT's tree |
+| `config/` | the address of every function and variable, and the hashes and lists the tools work with |
 | `tools/` | matching, analysis and progress scripts |
 | `docs/` | setup, toolchain and pipeline, and what is known about the [game](docs/game.md), its [types](docs/types.md) and single [functions](docs/functions/README.md) |
-| `orig/` | where your own copy of the exe goes (ignored by git) |
+| `res/orig/` | where your own copy of the exe goes (ignored by git) |
 | `site/` | the source of [lb1.dev](https://lb1.dev) |
 
 ## Related projects and credits

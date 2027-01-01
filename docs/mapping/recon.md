@@ -5,7 +5,7 @@ gathered from the files with `pefile`, `objdump`, `strings` and Ghidra.
 
 ## tl;dr
 
-- **Target: `orig/LEGOBatman.exe`** from GOG (sha1 `858365b6…`, 7.6 MB). It is
+- **Target: `res/orig/LEGOBatman.exe`** from GOG (sha1 `858365b6…`, 7.6 MB). It is
   the original build of 2008-09-05, without DRM, and it still has its Rich
   header and CodeView debug entry.
 - **Toolchain: Visual C++ 2005 SP1 (VC8), static CRT (`/MT`), no LTCG, no
@@ -41,7 +41,7 @@ address from it is right here. The 2008 build that Steam also ships,
 
 ## the demo build
 
-`orig/LEGOBatmanDemo.exe` (sha1 `0a277aaa27e8769487d70b513a44354b5396fc09`) is
+`res/orig/LEGOBatmanDemo.exe` (sha1 `0a277aaa27e8769487d70b513a44354b5396fc09`) is
 from the public demo installer
 (`LEGOBatmanDemoSetup.exe`, 463 MB, sha256 `eb77fb95…`; a second copy in
 circulation differs in 4 bytes near offset 407 MB).

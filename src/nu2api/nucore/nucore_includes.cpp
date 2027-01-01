@@ -1,5 +1,5 @@
 // The nucore library's core, one object: these files are compiled together, in
-// this order (docs/recon.md).
+// this order (docs/mapping/recon.md).
 
 // clang-format off
 #include "nustubs.cpp"

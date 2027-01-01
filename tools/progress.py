@@ -26,16 +26,16 @@
                                  commit and merged PR is (default: ask gh)
 
 Inputs (all tracked, so this works on a fresh clone, without the exe):
-  tools/symbols/functions.tsv   every function ghidra found in game code (GAME)
-  tools/symbols/sizes.tsv       sizes of functions in src/ where ghidra has
+  config/functions.tsv   every function ghidra found in game code (GAME)
+  config/sizes.tsv       sizes of functions in src/ where ghidra has
                                 none or not the real one
   config/retail-hashes.csv      the least length each function can have
-  tools/symbols/fuzzy.tsv       stub fuzzy %, keyed by source sha1
-  tools/symbols/pc-names.csv    PC <-> Mac 1.0.1 names
-  docs/linkmap.md               leaked source-file anchors
-  tools/symbols/link.tsv        how much of the whole exe src/ produces, per
+  config/fuzzy.tsv       stub fuzzy %, keyed by source sha1
+  config/pc-names.csv    PC <-> Mac 1.0.1 names
+  docs/mapping/linkmap.md               leaked source-file anchors
+  config/link.tsv        how much of the whole exe src/ produces, per
                                 area, and what a link lacks (tools/decomp.py linkstat)
-  tools/symbols/exe-map.tsv     what every byte of the exe is, and which of
+  config/exe-map.tsv     what every byte of the exe is, and which of
                                 them src/ produces (linkstat; the site's map)
   config/symbols.csv            the functions src/ has, each with its file
   src/**                        how each is declared (the site's names)
@@ -43,8 +43,8 @@ Inputs (all tracked, so this works on a fresh clone, without the exe):
   git history of both           the site's progress chart, recent matches, and who matched what
                                 (author of each squash-merged PR; models from the Co-Authored-By
                                 and Generated-by lines that match .github/agent-trailers.txt)
-  ref/saga/src (optional)       marks todo items that already have a saga body
-  ref/saga-pc/matching.json     (optional) the same for saga-pc, with its match status
+  build/reference/saga/src      (optional) marks todo items that already have a saga body
+  build/reference/saga-pc/matching.json  (optional) the same for saga-pc, with its match status
 
 Library functions (FID/EH-named by ghidra) are excluded from the denominator.
 """
@@ -60,17 +60,17 @@ if not (HERE / "decomp-tools/annotated/counting.py").is_file():
 ROOT = HERE.parent
 REPO = "opensagadev/lb1"  # where the issues and the site live, also for forks
 MODULE = "LEGOBATMAN"
-# Game code in .text (docs/recon.md). The CRT and the other static libraries
+# Game code in .text (docs/mapping/recon.md). The CRT and the other static libraries
 # lie between the two: the linker put the editor library (gameapi/edtools,
 # gameapi/edlevel) behind them. A function outside both is not counted,
 # and main() says so.
 GAME = ((0x00401000, 0x0073C8CB), (0x00795810, 0x007A4D18))
-FUNCS = ROOT / "tools/symbols/functions.tsv"
-LINKMAP = ROOT / "docs/linkmap.md"
+FUNCS = ROOT / "config/functions.tsv"
+LINKMAP = ROOT / "docs/mapping/linkmap.md"
 SITE = "https://lb1.dev"
-EXE = Path(os.environ.get("EXE", ROOT / "orig/LEGOBatman.exe"))
-SIZES = ROOT / "tools/symbols/sizes.tsv"
-FUZZY = ROOT / "tools/symbols/fuzzy.tsv"
+EXE = Path(os.environ.get("EXE", ROOT / "res/orig/LEGOBatman.exe"))
+SIZES = ROOT / "config/sizes.tsv"
+FUZZY = ROOT / "config/fuzzy.tsv"
 MANIFEST = ROOT / "config/retail-hashes.csv"
 
 METHOD = {}                   # addr -> how its name was paired (tools/macnames.py)
@@ -86,9 +86,10 @@ SYMBOL_FILE = ROOT / "config/symbols.csv"  # the address of every function and v
 
 # Only tools/decomp-tools reads these: its annotated/__init__.py says what they are.
 THUNKS = (0x401005, 0x402996)  # the exe's 1309 incremental-link jmp thunks
-DATA_LO = 0x850000  # docs/recon.md
+DATA_LO = 0x850000  # docs/mapping/recon.md
 BUILT_AT = "d:\\projects\\"
-SYMBOLS = ROOT / "tools/symbols"
+SYMBOLS = ROOT / "config"
+REFERENCE = ROOT / "build/reference"  # make reference: saga-pc and saga
 NOTES = ROOT / "docs/functions"
 COMPILER_NOTES = "tools/decomp-tools/notes/spots"
 UNPROVEN = "_unk"
@@ -101,7 +102,7 @@ FOUND_BY = dict.fromkeys(("confirmed", "strings", "calls", "order", "gapfill"), 
 def read_names():
     """{address: name} of the Mac build's names. Fills METHOD."""
     names = {}
-    for r in csv.DictReader(open(ROOT / "tools/symbols/pc-names.csv")):
+    for r in csv.DictReader(open(ROOT / "config/pc-names.csv")):
         names[int(r["pc_addr"], 16)] = r["demangled"]
         METHOD[int(r["pc_addr"], 16)] = r["method"]
     return names
@@ -213,11 +214,14 @@ def history(funcs, lib, samples=90):
             if a in funcs and a not in lib and kind.get(a) != MATCHED:
                 kind[a] = STUB if line.startswith("STUB") else MATCHED
         done = [a for a, k in kind.items() if k == MATCHED]
-        try:
-            rest = [l.split("\t") for l in git("show", f"{sha}:{LINK.relative_to(ROOT)}").splitlines()]
-            rest = sum(int(r[4]) for r in rest if r[0] == "bytes" and r[1] != ".bss")  # the game's code has none there
-        except subprocess.SubprocessError:
-            rest = None
+        rest = None
+        for path in (LINK.relative_to(ROOT), "tools/symbols/link.tsv"):  # the second is where it was before
+            try:
+                rows = [l.split("\t") for l in git("show", f"{sha}:{path}").splitlines()]
+            except subprocess.SubprocessError:
+                continue
+            rest = sum(int(r[4]) for r in rows if r[0] == "bytes" and r[1] != ".bss")  # the game's code has none there
+            break
         out.append([int(t), sha, len(done), sum(funcs[a][0] for a in done), len(kind) - len(done), rest])
     return out
 
@@ -530,7 +534,7 @@ def credits(funcs, lib, people, who=({}, {})):
 
 
 # --- the whole exe: link.tsv --------------------------------------------------
-LINK = ROOT / "tools/symbols/link.tsv"
+LINK = ROOT / "config/link.tsv"
 ZEROED = ".data zeroed"  # the end of .data that the file doesn't store (.bss)
 AREA_LABELS = {
     ("headers", "headers"): "PE headers",
@@ -600,8 +604,8 @@ def exe_progress(funcs, lib, by):
     return {"areas": areas, "file": file, "steps": steps}
 
 
-MAP = ROOT / "tools/symbols/exe-map.tsv"
-GLOBALS = ROOT / "tools/symbols/data.tsv"
+MAP = ROOT / "config/exe-map.tsv"
+GLOBALS = ROOT / "config/data.tsv"
 
 
 def spoken(symbol):
@@ -920,16 +924,16 @@ def write_todo_list(path, funcs, state, names, by):
             "function disappears from here once it has a row in `config/symbols.csv`;",
             "`make new` picks from this list. Functions whose name is known",
             "(paired from the Mac build, or through saga-pc) and every stub are listed;",
-            f"the other {by[UNKNOWN][0]:,} are in `tools/symbols/functions.tsv`.",
+            f"the other {by[UNKNOWN][0]:,} are in `config/functions.tsv`.",
             "",
             "Smallest first inside each group. **saga-pc** = opensagadev/saga-pc (TCS PC,",
-            "same compiler and flags) has it under `ref/saga-pc/`; *exact* there means",
+            "same compiler and flags) has it under `build/reference/saga-pc/`; *exact* there means",
             "VC8 source for the same engine, so try it first. **saga** = opensagadev/saga",
-            "(TCS Android) has a body under `ref/saga/src/` (a starting point, not VC8).",
+            "(TCS Android) has a body under `build/reference/saga/src/` (a starting point, not VC8).",
             "**stub** = written but not byte-identical yet. **hint** = the name comes",
             "from a weak pairing (Mac order/gapfill, or saga-pc's own guess where TCS's",
             "symbols lack the name): check the code agrees; fix it in",
-            "`tools/symbols/confirmed.txt` or `rejected.txt`.",
+            "`config/confirmed.txt` or `rejected.txt`.",
         ], funcs, state, names)
         return
     path.write_text("\n".join([

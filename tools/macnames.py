@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pair PC functions with Mac symbol names.
 
-The macOS 1.0.1 build (orig/donors/mac/LEGO Batman) is unstripped and from the
+The macOS 1.0.1 build (res/orig/donors/mac/LEGO Batman) is unstripped and from the
 same source. Compilers differ (MSVC vs GCC) so bytes never match, but:
 
   strings  a function that references a string referenced by exactly one
@@ -12,16 +12,16 @@ same source. Compilers differ (MSVC vs GCC) so bytes never match, but:
   calls    paired functions call their callees in the same order; where the
            callee counts agree, pair callees 1:1.
 
-The names confirmed by hand (tools/symbols/confirmed.txt) are the first
+The names confirmed by hand (config/confirmed.txt) are the first
 anchors, so every name added there can lead to more.
 
-Writes tools/symbols/pc-names.csv: pc_addr,mac_addr,mac_name,demangled,method,round.
-method: confirmed (tools/symbols/confirmed.txt, by hand) > strings > calls >
+Writes config/pc-names.csv: pc_addr,mac_addr,mac_name,demangled,method,round.
+method: confirmed (config/confirmed.txt, by hand) > strings > calls >
 order / gapfill (hints: verify against the code). Addresses in
-tools/symbols/rejected.txt (pairs proven wrong) are never paired, and neither
+config/rejected.txt (pairs proven wrong) are never paired, and neither
 is a run of functions around one by order: it doesn't line up.
-Usage: tools/macnames.py  (reads orig/LEGOBatman.exe, "orig/donors/mac/LEGO Batman"
-       and tools/symbols/functions.tsv)
+Usage: tools/macnames.py  (reads res/orig/LEGOBatman.exe, "res/orig/donors/mac/LEGO Batman"
+       and config/functions.tsv)
 """
 import bisect, csv, hashlib, os, re, subprocess, sys
 from collections import Counter
@@ -31,11 +31,11 @@ from capstone import Cs, CS_ARCH_X86, CS_MODE_32
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM
 
 ROOT = Path(__file__).resolve().parent.parent
-PC = Path(os.environ.get("EXE", ROOT / "orig/LEGOBatman.exe"))
-MAC = ROOT / "orig/donors/mac/LEGO Batman"
+PC = Path(os.environ.get("EXE", ROOT / "res/orig/LEGOBatman.exe"))
+MAC = ROOT / "res/orig/donors/mac/LEGO Batman"
 MAC_SHA256 = "0eea1a078d22b15cfd281ef7f8b238c7527b016edccd1314638dbf87b74b83fe"  # docs/credits.md
-FUNCTIONS = ROOT / "tools/symbols/functions.tsv"
-OUT = ROOT / "tools/symbols/pc-names.csv"
+FUNCTIONS = ROOT / "config/functions.tsv"
+OUT = ROOT / "config/pc-names.csv"
 MIN_STR = 6   # shorter strings are too likely to be shared format fragments
 PATH = re.compile(r"[\\/][^\\/]+\.(?:cpp|c|h|hpp)$", re.I)
 
@@ -129,7 +129,7 @@ def load_pc():
 
 def load_mac():
     if hashlib.sha256(MAC.read_bytes()).hexdigest() != MAC_SHA256:
-        sys.exit(f"macnames: {MAC} is not the 1.0.1 build tools/symbols/mac-1.0.1.nm was taken from "
+        sys.exit(f"macnames: {MAC} is not the 1.0.1 build config/mac-1.0.1.nm was taken from "
                  f"(sha256 {MAC_SHA256})")
     s = Side("mac")
     m = lief.MachO.parse(str(MAC)).at(0)
@@ -148,7 +148,7 @@ def load_mac():
     syms = []
     from capstone.x86 import X86_REG_EAX, X86_REG_EBX, X86_REG_ECX, X86_REG_EDX, X86_REG_ESI, X86_REG_EDI, X86_REG_EBP
     regs = {"ax": X86_REG_EAX, "bx": X86_REG_EBX, "cx": X86_REG_ECX, "dx": X86_REG_EDX, "si": X86_REG_ESI, "di": X86_REG_EDI, "bp": X86_REG_EBP}
-    for line in open(ROOT / "tools/symbols/mac-1.0.1.nm"):
+    for line in open(ROOT / "config/mac-1.0.1.nm"):
         p = line.split()
         if len(p) == 3 and "get_pc_thunk" in p[2]:
             s.pc_thunks[int(p[0], 16)] = regs[p[2].rsplit(".", 1)[-1]]
@@ -185,7 +185,7 @@ def main():
         d = all_dem.get(n, n)
         by_short.setdefault(re.sub(r"\(.*", "", d).split(" ")[-1].lstrip("_"), []).append(a)
     manual = {}
-    for line in open(ROOT / "tools/symbols/confirmed.txt"):
+    for line in open(ROOT / "config/confirmed.txt"):
         if line.strip() and not line.startswith("#"):
             a, name = line.split()[:2]
             manual[int(a, 16)] = name
@@ -194,7 +194,7 @@ def main():
     pairs = {pa: (by_short[name][0], "confirmed", 0) for pa, name in manual.items()
              if times[name] == 1 and len(by_short.get(name, ())) == 1}   # pc addr -> (mac addr, method, round)
     used = {ma for ma, _, _ in pairs.values()}
-    rejected = {int(l.split()[0], 16) for l in open(ROOT / "tools/symbols/rejected.txt") if l.strip() and not l.startswith("#")}
+    rejected = {int(l.split()[0], 16) for l in open(ROOT / "config/rejected.txt") if l.strip() and not l.startswith("#")}
     print(f"confirmed: {len(pairs)} anchors", file=sys.stderr)
     votes = {}
     for st, pa in upc.items():

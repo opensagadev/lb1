@@ -1117,7 +1117,7 @@ static const f32 kScoreY = 0.85f;
 void ShopComputer::FUN_00517c90(void *arg) {
   f32 v = menu ? menu->fade : 0.0f;
   if (arg)
-    FUN_00516e50((i32)arg, 0.5f, kScoreY, 0.06000000238418579f, 0.008f, v);
+    FUN_00516e50((i32)arg, 0.5f, kScoreY, 0.060000002f, 0.008f, v);
 }
 
 extern char **TTab;

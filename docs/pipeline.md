@@ -37,7 +37,7 @@ The rest are closer or faster looks at the same question:
 fails on. What has no hash yet (a new or resized variable) fails instead of
 passing. Neither compares exception tables and funclets, or functions without a
 row. `make check` holds these as they were when the maintainer last reviewed
-`tools/unchecked.tsv` (`docs/manifest.md`): it can't tell that they are right,
+`config/unchecked.tsv` (`docs/manifest.md`): it can't tell that they are right,
 only that they haven't changed.
 
 Every function that `config/symbols.csv` gives an address has to be byte-exact:
@@ -49,8 +49,8 @@ merge.
 `make progress` and https://lb1.dev show matched bytes over bytes of game
 code, not a function count: every function Ghidra found in the game runs of
 `.text` (`GAME` in `tools/progress.py`) that isn't a named library function
-(`tools/symbols/functions.tsv`), corrected where Ghidra has a size wrong or
-missed one (`tools/symbols/sizes.tsv`). A matched function counts the bytes
+(`config/functions.tsv`), corrected where Ghidra has a size wrong or
+missed one (`config/sizes.tsv`). A matched function counts the bytes
 it compiles to, which are the exe's. A row
 outside the game runs is checked like the rest and not counted;
 `make progress` then prints `NOT COUNTED`.
@@ -61,9 +61,9 @@ compiled.
 The site's headline and map are the other count: bytes that `src/` produces
 at the original's address, over the size of the file or section. Game code is
 live from `src/`; data, zeroed globals and the symbols a
-link would lack are as of the last `make refresh` (`tools/symbols/link.tsv`,
+link would lack are as of the last `make refresh` (`config/link.tsv`,
 and `exe-map.tsv` for the map; `tools/decomp.py linkstat` says how each is counted).
-`tools/symbols/data.tsv` lists every global whose address is known.
+`config/data.tsv` lists every global whose address is known.
 
 ## written by hand
 
@@ -72,10 +72,10 @@ and `exe-map.tsv` for the map; `tools/decomp.py linkstat` says how each is count
 | `src/**` | the code |
 | `config/symbols.csv` | the address of each function and variable, one row each: `address,symbol,size,ctype,unit`. The address is a function's identity; its name and file can change. `make symbols` brings the names, sizes and files up to date from `src/`; a new address is given with `make symbols SET="0x... name"` |
 | `docs/functions/**` | notes (`docs/functions/README.md`) |
-| `tools/symbols/confirmed.txt`, `rejected.txt` | names checked by hand, and Mac pairings proven wrong |
-| `tools/symbols/starts.txt` | function starts `tools/decomp.py retail` can't find by itself |
-| `tools/symbols/skip.txt` | addresses `make new` shouldn't offer at random |
-| `tools/symbols/mac-1.0.1.nm` | the Mac build's symbol table |
+| `config/confirmed.txt`, `rejected.txt` | names checked by hand, and Mac pairings proven wrong |
+| `config/starts.txt` | function starts `tools/decomp.py retail` can't find by itself |
+| `config/skip.txt` | addresses `make new` shouldn't offer at random |
+| `config/mac-1.0.1.nm` | the Mac build's symbol table |
 
 ## generated and committed
 
@@ -85,14 +85,14 @@ Only the last row also changes in a PR.
 
 | file | made from | by |
 |---|---|---|
-| `tools/symbols/functions.tsv` | Ghidra's stats dump: its rows inside the game code (`GAME` in `tools/progress.py`) | `tools/progress.py --functions` (skipped without the Ghidra project) |
-| `tools/symbols/pc-names.csv` | exe, Mac binary, `mac-1.0.1.nm`, `functions.tsv`, `confirmed.txt`, `rejected.txt` | `tools/macnames.py` (skipped without the Mac binary) |
+| `config/functions.tsv` | Ghidra's stats dump: its rows inside the game code (`GAME` in `tools/progress.py`) | `tools/progress.py --functions` (skipped without the Ghidra project) |
+| `config/pc-names.csv` | exe, Mac binary, `mac-1.0.1.nm`, `functions.tsv`, `confirmed.txt`, `rejected.txt` | `tools/macnames.py` (skipped without the Mac binary) |
 | `config/retail-hashes.csv`, and the literals, imports and thunks of `config/symbols.csv` | the exe, `functions.tsv`, `starts.txt`, the variables in `src/` | `tools/decomp.py retail` |
-| `docs/linkmap.md` | exe, Ghidra's stats dump | `tools/decomp.py linkmap` (skipped without the Ghidra project) |
-| `tools/symbols/sizes.tsv` | exe, `config/symbols.csv`, the compile | `tools/progress.py --refresh` |
-| `tools/symbols/fuzzy.tsv` | exe, the stubs in `src/` | `tools/progress.py --refresh` |
-| `tools/symbols/link.tsv`, `exe-map.tsv`, `data.tsv` | exe, `src/`, the toolchain's libraries, `sizes.tsv` | `tools/decomp.py linkstat` |
-| `matching.json`, `docs/badges/`, the numbers in `README.md` | exe, `src/`, the toolchain's libraries, the exe that `make exe` links | `tools/decomp.py results` |
+| `docs/mapping/linkmap.md` | exe, Ghidra's stats dump | `tools/decomp.py linkmap` (skipped without the Ghidra project) |
+| `config/sizes.tsv` | exe, `config/symbols.csv`, the compile | `tools/progress.py --refresh` |
+| `config/fuzzy.tsv` | exe, the stubs in `src/` | `tools/progress.py --refresh` |
+| `config/link.tsv`, `exe-map.tsv`, `data.tsv` | exe, `src/`, the toolchain's libraries, `sizes.tsv` | `tools/decomp.py linkstat` |
+| `matching.json`, `docs/badges/`, the numbers in `README.md` | exe, `src/`, the toolchain's libraries, the exe that `make link` links | `tools/decomp.py results` |
 
 `matching.json` has the same format as in every opensaga decomp: each function and variable, exact, different or unwritten,
 and three percentages. Fuzzy and exact match are over all code and data, the libraries' included, and whole exe match compares
@@ -111,14 +111,14 @@ merged code. Read their diffs before committing them.
 
 What pins the inputs that are not in the repo:
 
-- the exe: `orig/checksum.sha1`. `make refresh` refuses any other.
-- the Mac binary (`orig/donors/mac/LEGO Batman`): its sha256 is in
+- the exe: `config/checksum.sha1`. `make refresh` refuses any other.
+- the Mac binary (`res/orig/donors/mac/LEGO Batman`): its sha256 is in
   `tools/macnames.py`, the only tool that reads it, which refuses any other.
 - Ghidra's stats dump (`ghidra/LEGOBatman.exe.stats.tsv`, written by
   `make ghidra-import`, `make ghidra-sync` and `make fid`): nothing. It depends
   on the Ghidra version, its analysis options and `src/` at import. What is
   tracked is what comes out of it,
-  `functions.tsv` (and `pc-names.csv` through it) and `docs/linkmap.md`, so a different
+  `functions.tsv` (and `pc-names.csv` through it) and `docs/mapping/linkmap.md`, so a different
   analysis shows up as a diff after `make refresh`, to be read before it is
   committed. A dump that lacks a function `functions.tsv` lists and `src/`
   has comes from an older project: `make refresh` refuses it.
@@ -163,10 +163,10 @@ verdict: the audit stops, posts nothing, and the timer's unit shows as
 failed. The App needs Commit statuses read/write for the status, on top of
 what `.github/workflows/pr.yml` lists.
 
-Setup, once, on the machine that has `orig/` and the toolchain:
+Setup, once, on the machine that has `res/orig/` and the toolchain:
 
 - a checkout of its own that nothing else uses (the audit resets it to
-  main's head each time), with `orig/LEGOBatman.exe`, the Ghidra project and the
+  main's head each time), with `res/orig/LEGOBatman.exe`, the Ghidra project and the
   toolchain reachable as in `CONTRIBUTING.md`;
 - the App's private key in `~/.config/lb1-alfred/key.pem` (mode 600) and its
   client id in `~/.config/lb1-alfred/client-id`;
@@ -174,7 +174,7 @@ Setup, once, on the machine that has `orig/` and the toolchain:
   checkout `git fetch` and `git checkout --force --detach` of main's head,
   `tools/alfred.py audit` inside `nix develop`, and the merge above. Set
   `$VC8`, `$WINSDK6` and `$DXSDK` inside it, not before: the dev shell points
-  them at `./toolchain`.
+  them at `build/tools/`.
 
 To refresh without waiting for the timer, start by hand the unit it starts
 (`systemctl --user start lb1-audit.service`). It does nothing if main's head
@@ -186,11 +186,11 @@ already has its `exe` status.
   `tools/reloccheck.py`, `tools/manifest.py` and `tools/decomp.py fuzzy`. Each
   records the files the compiler read for it and is rebuilt when the source,
   one of those files, the flags or the toolchain changes, or when a file of
-  the same name appears in `src/` (it could be found first). `rm -r build`
-  is always safe; CI never has one.
+  the same name appears in `src/` (it could be found first). `make clean`
+  is always safe. The compiler and the reference sources are in `build/` too.
 - `build/sagapc-map.tsv` (`tools/decomp.py twinmap`), `build/sib.json`
   (`tools/decomp.py siblings`), `build/statics.jsonl` (`tools/decomp.py statics`) and
-  `build/rows/`: what `tools/lb.py` shows about a function (`docs/agents.md`).
+  `build/rows/`: what `tools/func.py` shows about a function (`docs/agents.md`).
 - The site, `todo.md`, `data.json`, `badges/`: CI builds them on every
   push to main (`.github/workflows/progress.yml`). `make progress` builds the
   same into `build/site/`, from tracked files only, so it shows what CI

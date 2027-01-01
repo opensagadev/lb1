@@ -4,7 +4,7 @@
     tools/hybrid.py [--crash] [--no-stubs] [--skip ADDR[,ADDR...]] [--replay REC]
 
 Writes play/game/LB1.exe and build/hybrid.map (new address, original address,
-size, kind, name); orig/ is only read. All of src/ is compiled and appended to
+size, kind, name); res/orig/ is only read. All of src/ is compiled and appended to
 the original as a section .lb1, then:
 
   matched  code that matches, relocated with the original's own operands. The
@@ -46,7 +46,7 @@ PLAY = Path(os.environ.get("PLAY") or match.ROOT / "play")
 OUT = PLAY / "game/LB1.exe"
 LOGS = PLAY / "logs"
 MAP = match.BUILD / "hybrid.map"
-SYMBOLS = match.ROOT / "tools/symbols"
+SYMBOLS = match.ROOT / "config"
 SKIP = match.ROOT / "tools/hybrid-skip.txt"
 RUNTIME = match.ROOT / "tools/hybrid_rt.c"
 FRAME = 0x6e0210  # NuFrameEnd: the runtime gets in front of it

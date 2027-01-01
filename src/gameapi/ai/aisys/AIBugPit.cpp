@@ -11454,8 +11454,8 @@ void FUN_006ad6d0(AIPACKET_s *packet, APIOBJECT_s *object, i32 node_index,
   packet->movement_destination = node->position;
   if (!(node->radius < object->collision_radius + 0.0) &&
       (count = packet->route_count) >= 2) {
-    if (force != 0 || packet->turn_x == 3.4028234663852886e+38 ||
-        packet->turn_z == 3.4028234663852886e+38) {
+    if (force != 0 || packet->turn_x == 3.4028234663852886e38 ||
+        packet->turn_z == 3.4028234663852886e38) {
       i32 *position = (i32 *)&packet->owner->position.x;
       *(i32 *)&b.x = position[0];
       *(i32 *)&b.y = position[1];
@@ -12466,7 +12466,7 @@ void AILocatorSet_AssignNearestLocator(AISYS_s *obj_, AILOCATORSET_s *arg_,
   AISYS_s *obj = obj_;
   AILOCATORSET_s *arg = arg_;
   GameObject_s *ent = ent_;
-  f32 best = (f32)3.4028234663852886e+38;
+  f32 best = (f32)3.4028234663852886e38;
   int bi = -1;
   f32 rsq;
   nuvec_s tmp;
@@ -12565,7 +12565,7 @@ void AILocatorSet_AssignRandomLocator(AISYS_s *obj_, AILOCATORSET_s *arg_,
   AISYS_s *obj = obj_;
   AILOCATORSET_s *arg = arg_;
   GameObject_s *ent = ent_;
-  f32 best = (f32)3.4028234663852886e+38;
+  f32 best = (f32)3.4028234663852886e38;
   nuvec_s tmp;
   int n;
   int i;

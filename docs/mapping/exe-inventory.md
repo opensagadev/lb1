@@ -2,14 +2,14 @@
 
 Goal: one `make` compiles `src/`, links it with Microsoft's `link.exe` (no bytes
 of the original pasted into code), and the result has the SHA-1 of
-`orig/LEGOBatman.exe`. This is an inventory at `1e6d078f`, plus trial links with
-the missing names stubbed (section 5). Since then `make exe`
+`res/orig/LEGOBatman.exe`. This is an inventory at `1e6d078f`, plus trial links with
+the missing names stubbed (section 5). Since then `make link`
 (`tools/exe.py`) has come to link `src/` into an exe, not the original's bytes.
 The addresses are those of GOG's exe. Sections 3 and 4 and the byte counts
-marked GOG are GOG's, from `tools/symbols/link.tsv` (`tools/decomp.py linkstat`,
+marked GOG are GOG's, from `config/link.tsv` (`tools/decomp.py linkstat`,
 written by `make refresh`). The other byte counts were taken on Steam's re-link
 of 2025 (`recon.md`), the target until 31 December 2026, and have not been
-measured again. Tags as in [`docs/functions/`](functions/README.md).
+measured again. Tags as in [`docs/functions/`](../functions/README.md).
 
 ## 1. can it be done with no copyrighted content in the repo
 
@@ -34,7 +34,7 @@ No legal conclusions are drawn here.
 | SDK libraries, data | 366,136 | same | nothing |
 | unattributed code in the library ranges | 2,563 | 1,276 B: import thunks, from the link; 1,287 B: unknown (section 2) | nothing if a library turns up, else source |
 | NVIDIA code in the game ranges, and `CONST` | 1,543 | `make vendor`: NVIDIA's public `nvapi.lib`, a later one, so not these bytes; `tools/exe/nvidia.cpp` for what it lacks | a source file for four functions |
-| media resources: icons, GDF, two SPAFILE blobs | 1,516,358 (GOG) | `make exe` takes them out of the user's exe | `src/resources/batman.rc` |
+| media resources: icons, GDF, two SPAFILE blobs | 1,516,358 (GOG) | `make link` takes them out of the user's exe | `src/resources/batman.rc` |
 | version and manifest resources | 1,386 (GOG) | compiled from source | `src/resources/batman.rc`, `batman.manifest` |
 | game data: strings, vtables, tables, shaders | 1,126,156 | see below | see below |
 | `.shr` section | 260 (GOG) | `[open]` (owner unknown) | `[open]` |
@@ -113,7 +113,7 @@ compiler emits for the game's own objects. `[likely]`
   the documented functions the game calls, but not these bytes, and not three
   undocumented ones (`0x53265c`, `0x532662`, `0x532668`, about SLI). `[confirmed]`
 - The second copy is of PerfKit's nvpmapi, a profiler; the game calls one
-  function of it (`0x532896`). `[confirmed]` `make exe` has
+  function of it (`0x532896`). `[confirmed]` `make link` has
   `tools/exe/nvidia.cpp` in place of these four.
 - The OpenAutomate client glue is already decompiled in
   `src/batman/pc/openautomate_unk.cpp`.
@@ -220,6 +220,6 @@ In order.
    above (18 files, each likely two originals).
 6. **Vendor code.** The old `nvapi.lib` and nvpmapi (1,212 B): the public
    `nvapi.lib` links in their place, but has other bytes. 1,287 B are unknown.
-7. ~~**Resources**: 34, 1,517,744 B.~~ `make exe` makes the original's section,
+7. ~~**Resources**: 34, 1,517,744 B.~~ `make link` makes the original's section,
    at another address. `[confirmed]`
 8. **Post-link stamp**: TimeDateStamp, PDB path and GUID, checksum.
