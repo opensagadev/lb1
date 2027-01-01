@@ -2524,29 +2524,29 @@
 004d8380 Move_BEAST             passed with flags 0x40000000 to SetMoveAndAnimateFunctions, as on the Mac
 004cf630 Animate_BEAST          passed with flags 0x40000000 to SetMoveAndAnimateFunctions, as on the Mac
 004d87c0 Move_DRAGBOMB          stored to the id_DRAGBOMB* characters' move_fn, as on the Mac
-005a3bf0 FadeBase::FadeBase             vtable slot / ctor of the RTTI class (rtti.py), in class order before its deleting dtor
-005a3c00 FadeBase::~FadeBase            vtable slot / ctor of the RTTI class (rtti.py), in class order before its deleting dtor
-005a3c30 Fade::Fade                     vtable slot / ctor of the RTTI class (rtti.py), in class order before its deleting dtor
-005a3c40 Fade::~Fade                    vtable slot / ctor of the RTTI class (rtti.py), in class order before its deleting dtor
-005a3c50 Fade::GetFadeType              vtable slot / ctor of the RTTI class (rtti.py), in class order before its deleting dtor
-005a3c80 BlackWipe::BlackWipe           vtable slot / ctor of the RTTI class (rtti.py), in class order before its deleting dtor
-005a3c90 BlackWipe::~BlackWipe          vtable slot / ctor of the RTTI class (rtti.py), in class order before its deleting dtor
-005a3ca0 BlackWipe::GetFadeType         vtable slot / ctor of the RTTI class (rtti.py), in class order before its deleting dtor
-005a3cd0 StillScreenWipe::StillScreenWipe vtable slot / ctor of the RTTI class (rtti.py), in class order before its deleting dtor
-005a3ce0 StillScreenWipe::~StillScreenWipe vtable slot / ctor of the RTTI class (rtti.py), in class order before its deleting dtor
-005a3cf0 StillScreenWipe::GetFadeType   vtable slot / ctor of the RTTI class (rtti.py), in class order before its deleting dtor
-005a3d20 CrossFade::CrossFade           vtable slot / ctor of the RTTI class (rtti.py), in class order before its deleting dtor
-005a3d30 CrossFade::~CrossFade          vtable slot / ctor of the RTTI class (rtti.py), in class order before its deleting dtor
-005a3d40 CrossFade::GetFadeType         vtable slot / ctor of the RTTI class (rtti.py), in class order before its deleting dtor
-005a3d70 BlackCrossFade::BlackCrossFade vtable slot / ctor of the RTTI class (rtti.py), in class order before its deleting dtor
-005a3d80 BlackCrossFade::~BlackCrossFade vtable slot / ctor of the RTTI class (rtti.py), in class order before its deleting dtor
-005a3d90 BlackCrossFade::GetFadeType    vtable slot / ctor of the RTTI class (rtti.py), in class order before its deleting dtor
-005a3dc0 SpinWipe::SpinWipe             vtable slot / ctor of the RTTI class (rtti.py), in class order before its deleting dtor
-005a3dd0 SpinWipe::~SpinWipe            vtable slot / ctor of the RTTI class (rtti.py), in class order before its deleting dtor
-005a3de0 SpinWipe::GetFadeType          vtable slot / ctor of the RTTI class (rtti.py), in class order before its deleting dtor
-005a3e10 StillScreen::StillScreen       vtable slot / ctor of the RTTI class (rtti.py), in class order before its deleting dtor
-005a3e20 StillScreen::~StillScreen      vtable slot / ctor of the RTTI class (rtti.py), in class order before its deleting dtor
-005a3e30 StillScreen::GetFadeType       vtable slot / ctor of the RTTI class (rtti.py), in class order before its deleting dtor
+005a3bf0 FadeBase::FadeBase             vtable slot / ctor of the RTTI class (decomp.py vtable), in class order before its deleting dtor
+005a3c00 FadeBase::~FadeBase            vtable slot / ctor of the RTTI class (decomp.py vtable), in class order before its deleting dtor
+005a3c30 Fade::Fade                     vtable slot / ctor of the RTTI class (decomp.py vtable), in class order before its deleting dtor
+005a3c40 Fade::~Fade                    vtable slot / ctor of the RTTI class (decomp.py vtable), in class order before its deleting dtor
+005a3c50 Fade::GetFadeType              vtable slot / ctor of the RTTI class (decomp.py vtable), in class order before its deleting dtor
+005a3c80 BlackWipe::BlackWipe           vtable slot / ctor of the RTTI class (decomp.py vtable), in class order before its deleting dtor
+005a3c90 BlackWipe::~BlackWipe          vtable slot / ctor of the RTTI class (decomp.py vtable), in class order before its deleting dtor
+005a3ca0 BlackWipe::GetFadeType         vtable slot / ctor of the RTTI class (decomp.py vtable), in class order before its deleting dtor
+005a3cd0 StillScreenWipe::StillScreenWipe vtable slot / ctor of the RTTI class (decomp.py vtable), in class order before its deleting dtor
+005a3ce0 StillScreenWipe::~StillScreenWipe vtable slot / ctor of the RTTI class (decomp.py vtable), in class order before its deleting dtor
+005a3cf0 StillScreenWipe::GetFadeType   vtable slot / ctor of the RTTI class (decomp.py vtable), in class order before its deleting dtor
+005a3d20 CrossFade::CrossFade           vtable slot / ctor of the RTTI class (decomp.py vtable), in class order before its deleting dtor
+005a3d30 CrossFade::~CrossFade          vtable slot / ctor of the RTTI class (decomp.py vtable), in class order before its deleting dtor
+005a3d40 CrossFade::GetFadeType         vtable slot / ctor of the RTTI class (decomp.py vtable), in class order before its deleting dtor
+005a3d70 BlackCrossFade::BlackCrossFade vtable slot / ctor of the RTTI class (decomp.py vtable), in class order before its deleting dtor
+005a3d80 BlackCrossFade::~BlackCrossFade vtable slot / ctor of the RTTI class (decomp.py vtable), in class order before its deleting dtor
+005a3d90 BlackCrossFade::GetFadeType    vtable slot / ctor of the RTTI class (decomp.py vtable), in class order before its deleting dtor
+005a3dc0 SpinWipe::SpinWipe             vtable slot / ctor of the RTTI class (decomp.py vtable), in class order before its deleting dtor
+005a3dd0 SpinWipe::~SpinWipe            vtable slot / ctor of the RTTI class (decomp.py vtable), in class order before its deleting dtor
+005a3de0 SpinWipe::GetFadeType          vtable slot / ctor of the RTTI class (decomp.py vtable), in class order before its deleting dtor
+005a3e10 StillScreen::StillScreen       vtable slot / ctor of the RTTI class (decomp.py vtable), in class order before its deleting dtor
+005a3e20 StillScreen::~StillScreen      vtable slot / ctor of the RTTI class (decomp.py vtable), in class order before its deleting dtor
+005a3e30 StillScreen::GetFadeType       vtable slot / ctor of the RTTI class (decomp.py vtable), in class order before its deleting dtor
 00676290 PlayerIdToGameObj      id <= 1 ? Player[id] if its 0x1fc bit 7 is set : NULL, same body as the Mac's
 00680d30 SockSys_Configure      "socks"/"sock_start"/"sock_end" strings, saga socksysall.cpp body; Mac string pairing
 0061fde0 GameLoadCharacterModels  same body as the Mac's (CutScenePlayer_Active, area flag 0x40, load=0 strip, tail call); after SetMoveAndAnimateFunctions as on the Mac

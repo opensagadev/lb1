@@ -1,29 +1,22 @@
 # the game
 
 LEGO Batman: The Videogame (2008, Traveller's Tales), PC. Details and
-evidence: `docs/mapping/recon.md`.
+evidence: [`docs/mapping/recon.md`](mapping/recon.md).
+
+What holds for the engine in every TT game is in
+[decomp-tools' `notes/engine/`](https://github.com/opensagadev/decomp-tools/tree/main/notes/engine). The marks are
+explained in [`docs/functions/`](functions/README.md).
 
 ## the code
 
-- [confirmed] Three layers, from leaked `__FILE__` paths:
-  - `nu2api/` is TT's engine ("NuCore"): `nucore` files and memory, `nu3d`
-    rendering, `numath`, `gamelib`.
-  - `gameapi/` is the game framework shared across TT's LEGO games: AI
-    scripts, cutscenes, the editor, terrain, menus.
-  - `batman/` is this game.
-- [confirmed] File naming: `*_gen.cpp` is platform-generic, `*_pc.cpp` or
-  `pc/` is the PC backend, `nu*` is engine, `Ed*` is the editor (which shipped
-  in the retail exe).
-- [confirmed] Mixed C and C++ (`terrain.c` next to `.cpp`); C functions need
-  `extern "C"` in C++ headers. RTTI is off in most files, so classes come
-  from vtables and constructors, not type info.
+- [confirmed] `batman/` is this game, `gameapi/` the framework of TT's LEGO games, `nu2api/` the engine.
 - [confirmed] Source files are laid out in link order. A `.cpp` is one
   contiguous run of the exe, so a function's neighbours tell you its file
   (`make brief` says which; `tools/decomp.py linkmap` brackets it between two known
   files).
 - [confirmed] Static libraries matched from their own sources: libvorbis
   1.2.0, libogg 1.1.3. [likely] The VC8 CRT, dxerr9, NVIDIA PerfKit and
-  OpenAutomate are library code, not counted in progress.
+  OpenAutomate are library code.
 
 ## where it comes from
 
@@ -40,7 +33,7 @@ evidence: `docs/mapping/recon.md`.
   ours it is usually a drop-in, give or take names and struct changes. TCS PC
   even carries Batman's PC layer (`pcbatman.cpp`, `PcbatmanNuError` at its
   0x401000). Look there before writing anything from scratch; `make brief`
-  does it for you with a [clone in `build/reference/`](../docs/setup.md#reference-source).
+  does it for you with a [clone in `build/reference/`](setup.md#reference-source).
 - [confirmed] Names come from the Mac build's symbols, paired by
   similarity. `make brief` says how each pairing was made; weak methods can
   be wrong, so check that the code agrees with the name.
@@ -75,15 +68,6 @@ evidence: `docs/mapping/recon.md`.
   one file: getpointer and NuThreadCriticalSectionBegin inline into NuPSFileOpen.
 - [confirmed] The OpenAutomate SDK 0.5.0.7 is at 0x533470..0x533bc6
   (`src/batman/pc/openautomate_unk.cpp`).
-- [confirmed] nuapi (0xade648, 0xf4 bytes) is one `NUAPI` struct
-  (`nu2api/nucore/nuapi_unk.h`); its layout differs from saga's (`time` 0x28,
-  `time2` 0x38, `frame_count` 0x44, `NUWIND *` 0x84).
 - [confirmed] GetNamedGameObject 0x44c930 is global (the Mac says static): the
   0x45xxxx actions call it, the 0x467f50+ actions inline a copy
   (`GetNamedGameObjectInl`).
-- [confirmed] AIPATHINFO is 0x1c, not saga's 0x18 (`u32 unk_0x18` at the end; the
-  Mac AISysGetPathPos2 copies 7 dwords). `AISCRIPTPROCESS_s` has saga's names at
-  Batman's offsets (`action_timer` 0xa0, area 0xa4, `locator` 0xa8, `locator_set`
-  0xac, `creature_set` 0xb4). Use the fields, not `(u8 *)p + 0xa0` casts.
-- [confirmed] `GIZMOFNS` (`src/gameapi/gizmo_unk.h`) has one slot more than TCS,
-  `pre_load_fn` at 0x64: don't copy saga's (#59).

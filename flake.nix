@@ -106,13 +106,13 @@
           };
           inherit (toolsFor pkgs) python wibo toolchain;
 
-          # The game's art inside its exe can't be in this repository, so
-          # tools/assets.py takes it out of your own copy (no code is taken).
+          # The icon and the other resources of the exe are not in this repository, so
+          # tools/exe.py takes them out of your own copy (no code is taken).
           original = pkgs.requireFile {
             name = "LEGOBatman.exe";
             sha256 = "sha256-mBOD2MhCqRnf7PYcr4CKJ3RcOvOfT6YZfj2oj15shC8=";
             message = ''
-              The exe needs the art in your own copy of the game, GOG's. Add it once:
+              The exe needs the icon and the other resources in your own copy of the game, GOG's. Add it once:
 
                 nix-store --add-fixed sha256 "/path/to/the game/LEGOBatman.exe"
             '';
@@ -127,7 +127,6 @@
               fileset = pkgs.lib.fileset.difference ./. (
                 pkgs.lib.fileset.unions [
                   ./.github
-                  ./brain
                   ./docs
                   ./site
                   (pkgs.lib.fileset.maybeMissing ./matching.json)

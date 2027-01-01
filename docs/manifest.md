@@ -50,7 +50,7 @@ the few the exe gets wrong.
 Code or data that nothing compares with the original could still be run by
 `make play`, so `make check` refuses it (`tools/decomp-tools/annotated/surface.py`):
 
-- files other than `.c`, `.cpp` and `.h`, dotfiles, symlinks (in `brain/`,
+- files other than `.c`, `.cpp` and `.h`, dotfiles, symlinks (in `docs/functions/`,
   anything but `.md`)
 - linker directives, `#pragma`s other than a short list, `#import`, `#using`,
   `__if_exists`, `__DATE__`, `__TIME__`, `__TIMESTAMP__`
@@ -115,7 +115,7 @@ different files that merely share a name are fine.
 
 CI also refuses, in `src/`: inline asm, `_emit`, `naked`, custom code sections
 (hand-written bytes aren't decompiling), odd file names, `#line`, symlinks, and
-includes from outside `src/` and the toolchain. And in `brain/fn/`: a note
+includes from outside `src/` and the toolchain. And in `docs/functions/`: a note
 for a function that is matched now and doesn't say so (a `[confirmed]` line
 with "matched" in it), because what it says blocks the function is history.
 

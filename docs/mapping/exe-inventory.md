@@ -9,7 +9,7 @@ The addresses are those of GOG's exe. Sections 3 and 4 and the byte counts
 marked GOG are GOG's, from `config/link.tsv` (`tools/decomp.py linkstat`,
 written by `make refresh`). The other byte counts were taken on Steam's re-link
 of 2025 (`recon.md`), the target until 31 December 2026, and have not been
-measured again. Tags as in [`brain/`](../../brain/README.md).
+measured again. Tags as in [`docs/functions/`](../functions/README.md).
 
 ## 1. can it be done with no copyrighted content in the repo
 

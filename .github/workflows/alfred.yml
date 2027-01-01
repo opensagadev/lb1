@@ -10,7 +10,7 @@
 #    to do about it, or take that back once it passes (checked). He reads the
 #    log's verdict lines only; nothing of the PR's is run here. And merge the
 #    PR if it is green, has all of main and needs no review: src/ alone, or
-#    brain/ from a maintainer (needs_review and carry_on in tools/alfred.py).
+#    docs/functions/ from a maintainer (needs_review and carry_on in tools/alfred.py).
 #    After `pr` too: a new title, or a draft marked ready, can be the last
 #    thing a green PR waited for.
 # This is the only place where anything merges without the maintainer, and the

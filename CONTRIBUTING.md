@@ -126,7 +126,7 @@ that differ. Usual causes: operation order, a field's type (`int` against
   becomes the commit subject.
 - A PR that changes only `src/`, `config/symbols.csv` and `matching.json` needs no review: Alfred merges it once `check`
   is green and the branch has all of `main`. One that touches anything else
-  waits for the maintainer, `brain/` included unless a maintainer wrote it. So
+  waits for the maintainer, `docs/functions/` included unless a maintainer wrote it. So
   does one whose code `make check` can't judge: it is red until the maintainer
   has pinned that (`docs/manifest.md`, "what src/ may not carry").
 - CI re-checks every match without the exe (`make check`, same thing locally;
@@ -160,7 +160,7 @@ What his comment can say, and what to do:
 | he says | meaning | you do |
 |---|---|---|
 | welcome | your first PR here | nothing |
-| "I shall merge this myself" | only `src/` changed (or `brain/`, by a maintainer) | nothing; it merges when `check` is green |
+| "I shall merge this myself" | only `src/` changed (or `docs/functions/`, by a maintainer) | nothing; it merges when `check` is green |
 | "I may not merge this myself: ..." | why it needs the maintainer; he requests the review | wait for review, or take out what is named |
 | "brought your branch up to date" | he merged `main` into your branch; `check` runs again | `git pull` before you push to it |
 | "would not let me bring your branch up to date" | GitHub refused him that | `git fetch origin && git rebase origin/main`, `git push --force-with-lease` |
@@ -178,7 +178,7 @@ The lines he quotes from a red `check` are `make check`'s own:
 - `DIFF  <addr> <name>: ...` a function of `config/symbols.csv` whose bytes or
   relocation targets disagree with the original. `make match FUNC=0x<addr>`
   shows the difference; if it will not match, put the function back.
-- `LINT  <file>: ...` a rule about a file (a `brain/fn/` note for a function
+- `LINT  <file>: ...` a rule about a file (a `docs/functions/` note for a function
   that is matched now, a source file the checker refuses). The line says
   the fix.
 - `LAYOUT  ...` a matched function in a file whose address range it falls

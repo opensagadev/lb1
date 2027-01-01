@@ -95,8 +95,7 @@ code is judged by the same check.
 | `src/` | the decompiled source; `nu2api/`, `gameapi/` and `batman/` mirror TT's tree |
 | `config/` | the address of every function and variable, and the hashes and lists the tools work with |
 | `tools/` | matching, analysis and progress scripts |
-| `brain/` | what has been learned about the game and its functions |
-| `docs/` | setup, toolchain, pipeline and reverse-engineering notes |
+| `docs/` | setup, toolchain and pipeline, and what is known about the [game](docs/game.md), its [types](docs/types.md) and single [functions](docs/functions/README.md) |
 | `res/orig/` | where your own copy of the exe goes (ignored by git) |
 | `site/` | the source of [lb1.dev](https://lb1.dev) |
 
@@ -117,6 +116,7 @@ The source is distributed under the [GNU GPL v3](LICENSE).
 
 This project is not affiliated with, endorsed by or sponsored by TT Games,
 Warner Bros., DC or the LEGO Group. LEGO, Batman and other names are trademarks
-of their owners. No game assets or binaries are distributed; the original game
-remains the property of its owners, and you need your own copy to use this
-project.
+of their owners. The original game remains the property of its owners, and you
+need your own copy to use this project: no game files or binaries are
+distributed. Of the data inside the game's exe, the shader text, the system font
+and three small textures are here as source.
