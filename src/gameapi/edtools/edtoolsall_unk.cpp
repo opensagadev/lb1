@@ -1768,7 +1768,8 @@ struct EdCreatedObject {
     u32 flags; // 0x8
 };
 
-struct EdRefSpecialObject : EdRef {
+class EdRefSpecialObject : public EdRef {
+  public:
     EdRefSpecialObject(char *type_name, char *member_name, i32 offset, i32 member_size, i32 member_attributes, EdControl *member_control);
     virtual void GetMemberData(void *object, i32 type, void *data, i32 size);
     virtual void SetMemberData(void *object, i32 type, void *data, i32 size, i16 *changed);
@@ -1787,7 +1788,8 @@ struct SplinePointArray {
     NUVEC *points; // 0x08
 };
 
-struct EdRefPlaceable : EdRef {
+class EdRefPlaceable : public EdRef {
+  public:
     EdRefPlaceable(char *type_name, char *member_name, i32 offset, i32 member_size, i32 member_attributes,
                    EdControl *member_control) throw()
         : EdRef(type_name, member_name, offset, member_size, member_attributes, member_control, 0) {
@@ -1797,7 +1799,8 @@ struct EdRefPlaceable : EdRef {
     void SetMemberData(void *object, i32 type, void *data, i32 size, i16 *changed);
 };
 
-struct EdRefSpline : EdRef {
+class EdRefSpline : public EdRef {
+  public:
     EdRefSpline(char *type_name, char *member_name, i32 offset, i32 member_size, i32 member_attributes, EdControl *member_control) throw()
         : EdRef(type_name, member_name, offset, member_size, member_attributes, member_control, 0) {
     }
@@ -1806,7 +1809,8 @@ struct EdRefSpline : EdRef {
     void SetMemberData(void *object, i32 type, void *data, i32 size, i16 *changed);
 };
 
-struct EdRefKnot : EdRef {
+class EdRefKnot : public EdRef {
+  public:
     EdRefKnot(char *type_name, char *member_name, i32 offset, i32 member_size, i32 member_attributes, EdControl *member_control) throw()
         : EdRef(type_name, member_name, offset, member_size, member_attributes, member_control, 0) {
     }

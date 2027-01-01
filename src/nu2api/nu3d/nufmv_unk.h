@@ -11,7 +11,8 @@ struct Unk595110Varip;
 // Mac typeinfo: NuFmvStream (and NuFmvBuffer) have one public base at offset
 // 4; NuFmvRefCountedObject is the only candidate. Non-polymorphic, so MSVC
 // runs its constructor before the vfptr store.
-struct NuFmvRefCountedObject {
+class NuFmvRefCountedObject {
+  public:
     NuFmvRefCountedObject() {
         open = 0;
     }
