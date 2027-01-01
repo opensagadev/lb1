@@ -69,6 +69,7 @@ ShaderObjectKey::ShaderObjectKey(u32 a, u32 b) {
 }
 
 #include "shader_builder_unk.h"
+#include "shader_source_unk.h"
 
 struct Unk_00694840_s {
   u8 unk_00[0xa60];
@@ -522,8 +523,6 @@ static __forceinline void *operator new(size_t size, VirtualStackAllocator &a,
 }
 void operator delete(void *, VirtualStackAllocator &, i32);
 
-// The uber shader source and its length.
-extern char g_unk00969100[];
 extern u8 g_unk009d00c8;
 
 ShaderManagerHLSL::ShaderManagerHLSL(VirtualStackAllocator &allocator)
@@ -532,7 +531,7 @@ ShaderManagerHLSL::ShaderManagerHLSL(VirtualStackAllocator &allocator)
   compiler->SetSaveDirectory("C:\\genShaders");
   compiler->SetIncludeDirectories(
       "./shaders;../nu2api/shaderBuilder;C:\\projects\\nu2api\\shaderBuilder");
-  compiler->compileInto(g_unk00969100, 0x3088b);
+  compiler->compileInto(g_unk00969100.part1, sizeof(g_unk00969100) - 1);
   compiler->SetProfile(PCDeviceHardwareVertexProcessingPC, 8, 2);
   compiler->interp.FUN_00697ed0("skinMatrix", 8);
   compiler->interp.FUN_00697ed0("blendShapes", 8);
