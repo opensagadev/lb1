@@ -16,7 +16,7 @@ make refresh   # rebuild it and the other generated files (needs the exe; mainta
 |---|---|
 | changes | finds out whether only docs changed |
 | format | `make fmt-check` |
-| match | `make check-source`: the format, and no more `#pragma optimize`, `asm`, local `volatile` and the like than `config/oddscan-budget.json` allows; `make check`, that no hash main has was altered, that `matching.json` is what `tools/decomp.py results` writes, `tools/decomp.py selfcheck`: the shared tools still find mistakes (in a PR only if it changes more than `src/`, `config/` and docs), and that `src/` links (`make link`, without the original's resources) |
+| match | `make check-source`: the format, and no more `#pragma optimize`, `asm`, local `volatile` and the like than `config/oddscan-budget.json` allows; `make check`, that no hash main has was altered, that `matching.json` is what `tools/decomp.py results` writes, `tools/decomp.py selfcheck`: the shared tools still find mistakes, and that `src/` links (`make link`, without the original's resources). In a PR the last two run only if it changes more than `src/`, `config/` and docs |
 | completeness | `tools/progress.py --complete`: `matching.json` calls nothing `different`; and builds the site |
 | check | the required status: passes only if every job above did |
 
