@@ -557,7 +557,7 @@ AREA_LABELS = {
 
 
 MAP = ROOT / "config/exe-map.tsv"
-GLOBALS = ROOT / "config/data.tsv"
+LITERAL = ("??_C@", "__real@")  # matching.json has these too, the map counts them as strings and constants
 
 
 def spoken(symbol):
@@ -569,12 +569,12 @@ def spoken(symbol):
     return re.sub(r"^_(?=[A-Za-z_])", "", symbol)
 
 
-def exe_map(units):
+def exe_map(units, variables):
     """{sections: [[name, address, bytes in the file]], kinds: [[section, what]],
     runs: [[bytes since the last run's end, size, kind, 1 if src/ makes it, name,
     index into units]]}: everything in the exe but the game's functions, by
-    address, as of the last make refresh. A global src/ gives a size is one run,
-    made only if all of it is; the others start a run. Trailing empties dropped."""
+    address, as of the last make refresh. A variable of matching.json is one run,
+    made only if all of it is. Trailing empties dropped."""
     sections, runs = [], []
     for line in MAP.read_text(encoding="utf-8").splitlines():
         kind, *r = line.split("\t")
@@ -584,13 +584,9 @@ def exe_map(units):
             runs.append([int(r[0], 16), int(r[0], 16) + int(r[1]), r[2], len(r) > 3])
     section = lambda a: next(s[0] for s in sections if s[1] <= a < s[1] + s[2])
     unit = {u: i for i, u in enumerate(units)}
-    named = []
-    for line in GLOBALS.read_text(encoding="utf-8").splitlines():
-        if not line.startswith("#"):
-            a, size, name, sec, *src = line.split("\t")
-            if sec != ".bss":
-                named.append((int(a, 16), 0 if size == "-" else int(size), spoken(name), unit.get(src[0]) if src else None))
-    named.sort()
+    # `file.cpp:name` is a static's symbol, and a library's has the library in front
+    named = sorted((int(v["address"], 16), v["target_size"], spoken(v["symbol"].rpartition(":")[2]),
+                    unit.get(next(iter(v["units"]), None))) for v in variables if not v["symbol"].startswith(LITERAL))
     out, i = [], 0  # [start, end, area, made, name, unit]
     starts = [n[0] for n in named]
     for lo, hi, area, made in runs:
@@ -810,7 +806,7 @@ def write_site(out, funcs, lib, names, state, saga, total, by, hist, who, paid, 
         # [name, url, functions, bytes]: code that was someone else's before we matched it
         "sources": paid[1],
     }
-    data["map"] = exe_map(units)
+    data["map"] = exe_map(units, matching["data"])
     # the headline numbers
     data["exact"] = matching["progress"]
     shutil.copytree(ROOT / "site", out, dirs_exist_ok=True)
