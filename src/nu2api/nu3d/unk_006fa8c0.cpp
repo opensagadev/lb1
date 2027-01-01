@@ -9,7 +9,7 @@
 #include "nucamera.h"
 #include "nurndrlibscene.h"
 
-#include "pc/nupostfilter_pc_unk.h"
+#include "nupostfilter_gen_unk.h"
 #include "pc/pcdevice_pc_unk.h"
 
 extern nushaderprogram_s *blurSM1Program;

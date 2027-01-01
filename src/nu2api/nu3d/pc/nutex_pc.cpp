@@ -379,7 +379,7 @@ static u32 PCGraphicsUsageToD3d(i32 format, i32 usage) {
     return d3d_usage;
 }
 
-#include "nupostfilter_pc_unk.h"
+#include "../nupostfilter_gen_unk.h"
 
 void NuPostFilterGen::reset() {
     enabled = false;

@@ -10,16 +10,31 @@ struct IndexEntryView {
     i32 *idx;
 };
 
-extern i32 dat_009c51d8[4];
+// -1, the id of a spline type that is not registered.
+extern i32 g_unk0096696c;
+
+// Its destructor does nothing. Only its atexit registration is left, so its
+// type and place in memory are unknown.
+struct Unk_0084ba40 {
+    ~Unk_0084ba40() {
+    }
+};
+
+static Unk_0084ba40 g_unk0084ba40;
+
+// Spline type ids, unset until edSpline_RegisterSplineTypes runs.
+i32 g_flockBatmanSplineType = g_unk0096696c;
+i32 g_climbBatmanSplineType = g_unk0096696c;
+i32 g_pushObstacleBatmanSplineType = g_unk0096696c;
+i32 g_penguinBombSplineType = g_unk0096696c;
 
 IndexEntryView dat_0093c674[5] = {
-    {"flock_batman", &dat_009c51d8[2]},
-    {"climb_batman", &dat_009c51d8[1]},
-    {"pushobstacle_batman", &dat_009c51d8[0]},
-    {"penguin_bomb", &dat_009c51d8[3]},
+    {"flock_batman", &g_flockBatmanSplineType},
+    {"climb_batman", &g_climbBatmanSplineType},
+    {"pushobstacle_batman", &g_pushObstacleBatmanSplineType},
+    {"penguin_bomb", &g_penguinBombSplineType},
     {0, 0},
 };
-i32 dat_009c51d8[4] = {0};
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -37,10 +52,10 @@ void Status_LoadVec(void) {
         Unk_00478190();
     }
     edSpline_RegisterSplineTypes(dat_0093c674);
-    g_unk00ad0fdc = dat_009c51d8[1];
-    dat_00ad0fd0 = dat_009c51d8[2];
-    g_unk00ad0fd8 = dat_009c51d8[0];
-    g_unk00ad0fd4 = dat_009c51d8[3];
+    g_unk00ad0fdc = g_climbBatmanSplineType;
+    dat_00ad0fd0 = g_flockBatmanSplineType;
+    g_unk00ad0fd8 = g_pushObstacleBatmanSplineType;
+    g_unk00ad0fd4 = g_penguinBombSplineType;
 }
 
 static void Unk_00478190(void) {

@@ -5,7 +5,7 @@
 #include "../nucore/nuapi_unk.h"
 #include "nu3d_types.h"
 #include "pc/cd3dcore_pc_unk.h"
-#include "pc/nupostfilter_pc_unk.h"
+#include "nupostfilter_gen_unk.h"
 #include "pc/pc_types.h"
 #include "pc/pcdevice_pc_unk.h"
 #include <math.h>
@@ -556,7 +556,7 @@ u8 Unk006e8510Obj::Unk_006e8510(i32 i) {
 
 NuMainFilter::NuMainFilter() {
     if (!g_PCSettings.use_hires) {
-        program_scale = 0.25f;
+        blur_gain = 0.25f;
     }
 }
 
@@ -1052,7 +1052,7 @@ void NuDeferredFilter::initResources() {
 
 void NuDeferredFilter::template_blurLuminanceMap() {
     FUN_006e5730(0);
-    NuPostFilter::blur7x7(tex14, 0, tex18, 0, 1, program, true, 1.0f, g_unk029f2e48);
+    NuPostFilter::blur7x7(i14, 0, tex18, 0, 1, program, true, 1.0f, g_unk029f2e48);
 }
 
 extern const i32 g_unk00897680;
@@ -1072,8 +1072,8 @@ void NuDeferredFilter::initTextureResources(i32 width, i32 height) {
     }
     if (g_d3dCoreGrab.f750) {
         for (i32 i = 0; i < g_unk00897680; i++) {
-            tex28[i] = (EffectTexFlagsView *)Unk_006f6ce0(g_unk00897670, g_unk00897674, 1, 1, 0xe);
-            tex28[i]->flags = (tex28[i]->flags & 0xfc13ffff) | 0x120000;
+            tex28[i] = (nueffecttex_s *)Unk_006f6ce0(g_unk00897670, g_unk00897674, 1, 1, 0xe);
+            ((EffectTexFlagsView *)tex28[i])->flags = (((EffectTexFlagsView *)tex28[i])->flags & 0xfc13ffff) | 0x120000;
         }
         for (i32 i = 0; i < g_unk00897680; i++) {
             if (i == 0) {
@@ -1088,7 +1088,7 @@ void NuDeferredFilter::initTextureResources(i32 width, i32 height) {
         }
         for (i32 i = 0; i < g_unk00897680; i++) {
             if (i == 0) {
-                tex28[0] = (EffectTexFlagsView *)Unk_006f6ce0(g_unk00897670, g_unk00897674, 1, 1, 0xe);
+                tex28[0] = (nueffecttex_s *)Unk_006f6ce0(g_unk00897670, g_unk00897674, 1, 1, 0xe);
             } else {
                 tex28[i] = tex28[0];
             }
@@ -1127,27 +1127,27 @@ void NuDeferredFilter::FUN_006e87e0(i32, i32) {
     if (g_d3dCoreGrab.f750 != 0) {
         for (i = 0; i < g_unk00897680; i++) {
             if (slot[2 + i] != 0) {
-                UNK6E8810_RELEASE_TEX(slot[2 + i]);
+                UNK6E8810_RELEASE_TEX((Unk6e4da0Tex *)slot[2 + i]);
             }
         }
         if (slot[0] != 0) {
-            UNK6E8810_RELEASE_TEX(slot[0]);
+            UNK6E8810_RELEASE_TEX((Unk6e4da0Tex *)slot[0]);
         }
     } else {
         for (i = 0; i < g_unk00897680; i++) {
             if (slot[i] != 0) {
-                UNK6E8810_RELEASE_TEX(slot[i]);
+                UNK6E8810_RELEASE_TEX((Unk6e4da0Tex *)slot[i]);
             }
         }
         if (slot[2] != 0) {
-            UNK6E8810_RELEASE_TEX(slot[2]);
+            UNK6E8810_RELEASE_TEX((Unk6e4da0Tex *)slot[2]);
         }
     }
-    if (t0c != 0 && (void *)t0c != (void *)g_unk029dbc08) {
-        UNK6E8810_RELEASE_TEX(t0c);
+    if (tex0c != 0 && tex0c != g_unk029dbc08) {
+        UNK6E8810_RELEASE_TEX((Unk6e4da0Tex *)tex0c);
     }
-    if (t10 != 0 && (void *)t10 != (void *)g_unk029dbc08) {
-        UNK6E8810_RELEASE_TEX(t10);
+    if (i10 != 0 && i10 != g_unk029dbc08) {
+        UNK6E8810_RELEASE_TEX((Unk6e4da0Tex *)i10);
     }
 }
 
@@ -1288,11 +1288,6 @@ void NuSpeedBlurFilter::initResources() {
     }
 }
 
-struct Unk6f87a0Cam {
-    char pad0[0x88];
-    f32 scale; // 0x88
-};
-
 extern f32 g_unk009a12d4;
 
 void NuSpeedBlurFilter::render() {
@@ -1365,8 +1360,8 @@ void NuProcessColourFilter::render() {
     i32 mode = g_unk029dbc24;
     FUN_006e5730(0);
     FUN_006e6ff0((void **)program);
-    PCDeviceSetPixelShaderConstantsF(reg, data, 1);
-    PCDeviceSetPixelShaderConstantsF(reg + 1, data + 4, 1);
+    PCDeviceSetPixelShaderConstantsF(reg, constants, 1);
+    PCDeviceSetPixelShaderConstantsF(reg + 1, constants + 4, 1);
     ((CD3DCoreStretch2 *)(CD3DCore *)&g_d3dCoreGrab)->FUN_0052d220(*(GRAPHICS_RENDER_TEXTURE **)&g_unk029dbc0c);
     SetStageFilter((StageTexView *)(*(Unk006f4a50Tex **)&g_unk029dbc0c), 1, 1);
     SetStageAddress((StageTexView *)(*(Unk006f4a50Tex **)&g_unk029dbc0c), 3, 3);

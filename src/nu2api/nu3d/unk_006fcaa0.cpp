@@ -5,7 +5,7 @@
 
 #include "../../batman/pcsettings_unk.h"
 #include "../nucore/common.h"
-#include "pc/nupostfilter_pc_unk.h"
+#include "nupostfilter_gen_unk.h"
 #include "pc/pc_types.h"
 
 #include <stdarg.h>

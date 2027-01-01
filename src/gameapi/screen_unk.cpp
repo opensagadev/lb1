@@ -62,6 +62,18 @@ f32 g_unk0095e83c = 24.0f;
 static f32 GameFogDefaultFStop = 22.0f;
 extern "C" extern "C" f32 ScreenPauseFadeSpeed = 2.0f;
 i32 g_unk0095e84c = 1; // clear_screen_onstill
+
+NuMusic music_man;
+
+// Its destructor does nothing. Only its atexit registration is left, so its
+// type and place in memory are unknown.
+struct Unk_0084c440 {
+    ~Unk_0084c440() {
+    }
+};
+
+static Unk_0084c440 g_unk0084c440;
+
 Fade g_unk0095e8f0;
 BlackWipe g_unk0095e8f8;
 StillScreenWipe g_unk0095e900;
@@ -205,8 +217,6 @@ StillScreen::~StillScreen() {
 i32 StillScreen::GetFadeType() const {
     return 3;
 }
-
-NuMusic music_man;
 
 i32 NuRndrBeginScene(i32 flags);
 char *NuVpGetCurrentViewport(void);
