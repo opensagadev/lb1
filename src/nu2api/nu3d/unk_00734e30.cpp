@@ -104,7 +104,6 @@ struct DLVertexGroupCursor;
 extern DLVertexGroupCursor *NuDisplayListStreamCursor;
 
 extern const f64 g_unk00851088;
-extern const f64 g_unk0085ad50;
 extern const f64 g_unk00897c50;
 extern const f64 g_unk00897c58;
 extern i32 g_unk009a6270;
@@ -113,7 +112,6 @@ extern i32 NuLgtSeed;
 extern i32 g_unk009a627c;
 
 extern const f64 g_unk00851088 = 1.0;
-extern const f64 g_unk0085ad50 = 0.0078125;
 extern const f64 g_unk00897c50 = 256.0;
 extern const f64 g_unk00897c58 = -256.0;
 i32 g_unk009a6270 = 1;
