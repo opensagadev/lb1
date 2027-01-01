@@ -15,6 +15,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <vorbis/vorbisfile.h>
 #include <windows.h>
 
 struct SoundQueue;
@@ -107,13 +108,6 @@ NUVEC nusound_special_positions[5] = {0};
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
-
-int Unk_00533c70(FILE *file, __int64 offset, int origin) {
-    if (!file) {
-        return -1;
-    }
-    return fseek(file, (long)offset, origin);
-}
 
 void NuSoundSystemResume(void) {
     if (g_nuSoundInitialised) {
