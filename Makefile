@@ -45,9 +45,9 @@ check-scans:
 	tools/decomp.py floatlit --check
 
 # play src/: make link, run under wine from play/. Windowed WINDOW=1280x720 by default,
-# FULLSCREEN=1 [RES=1920x1080]; WINE=, D3DX9_DLL=, DXVK=0 to use your own (all settings: tools/play.sh help)
+# FULLSCREEN=1 [RES=1920x1080]; WINE=, D3DX9_DLL=, DXVK=0 to use your own (all settings: tools/play/play.sh help)
 play: link
-	GAME_EXE=build/LEGOBatman.exe tools/play.sh run
+	GAME_EXE=build/LEGOBatman.exe tools/play/play.sh run
 
 # for the targets that need a compiler and may be the first you run
 $(VC8)/bin/cl.exe:
@@ -62,7 +62,7 @@ refresh: $(VC8)/bin/cl.exe
 	@mkdir -p build
 	@if [ -f "$(STATS)" ]; then tools/progress.py --functions "$(STATS)"; \
 	 else echo "refresh: no $(STATS) (make ghidra-import), config/functions.tsv left as it is"; fi
-	@if [ -f "res/orig/donors/mac/LEGO Batman" ]; then tools/macnames.py; \
+	@if [ -f "res/orig/donors/mac/LEGO Batman" ]; then tools/mac/macnames.py; \
 	 else echo "refresh: no res/orig/donors/mac/LEGO Batman, config/pc-names.csv left as it is"; fi
 	tools/decomp.py retail
 	tools/decomp.py linkmap > build/linkmap.md && mv build/linkmap.md docs/mapping/linkmap.md

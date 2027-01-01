@@ -81,7 +81,7 @@ For a function where only registers, slots or order are left:
   combination of them, mostly in one compile. Put ten ideas in one call, not
   one idea in ten. `--show N` prints row N's differing instructions. Five
   calls without a gain: stop.
-- `tools/mac.py 0x...`: the Mac twin's names, source file and disassembly.
+- `tools/mac/mac.py 0x...`: the Mac twin's names, source file and disassembly.
   Reading it closed DoInput (80.1), RenderPointer (49.3) and DebrisDraw; where
   the two differ, the PC exe decides. The find is from discussion #526.
 - `tools/decomp.py permute 0x...`: run it unattended. It can change behaviour or

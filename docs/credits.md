@@ -14,7 +14,7 @@ something new.
   https://www.smakdev.net/share/@JFranco/LegoDebugSymbols/ . The binary is
   not in this repo (`res/orig/donors/`, gitignored); its symbol table is, at
   `config/mac-1.0.1.nm`. sha256 of the binary, which
-  `tools/macnames.py` checks before it reads it:
+  `tools/mac/macnames.py` checks before it reads it:
   `0eea1a078d22b15cfd281ef7f8b238c7527b016edccd1314638dbf87b74b83fe`.
 - The Oct 2008 PC demo (`res/orig/LEGOBatmanDemo.exe`), unpacked, with debug-menu
   strings retail lacks. Archived at
