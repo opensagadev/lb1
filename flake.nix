@@ -98,7 +98,7 @@
             dontInstall = true;
             dontFixup = true;
             outputHashMode = "recursive";
-            outputHash = "sha256-piOF016bjPDyLCnLOHNd/gkG4UetTaz0SC2UzktcEPc=";
+            outputHash = "sha256-TTjOyNgHG4IAMp0YMTCTjg1HjanuYXetbOMtAFmehrU=";
           };
         in
         {
