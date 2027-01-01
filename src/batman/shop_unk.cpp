@@ -67,7 +67,6 @@ f32 g_unk00942d68 = 1.2f;
 f32 g_unk00942d6c = 1.0f;
 f32 g_unk00942d70 = 0.0125f;
 char g_unk00942d74[8] = "AAAAAA";
-f32 g_unk00942dd0[4] = {0.0f, 0.0f, 0.0f, 1.0f};
 f32 g_unk00942e7c = -0.005f;
 f32 g_unk00942e80 = 0.005f;
 f32 g_unk00942e84 = -0.006f;
@@ -968,11 +967,11 @@ static i32 SelectSubItem(SHOP_s *shop, shopitem_s *items, i32 idx) {
                 return 0;
             }
             g_unk00aca6c0 = (Hub_CheckPlayerFlag(world) != 0) + 1;
-            p = (char *)Player[0] ? (char *)Player[0] + 0x5c : (char *)g_unk00942dd0;
+            p = (char *)Player[0] ? (char *)Player[0] + 0x5c : (char *)&VuVec_Zero;
             ((u32 *)&g_unk00aca6f0[0])[0] = ((u32 *)p)[0];
             ((u32 *)&g_unk00aca6f0[0])[1] = ((u32 *)p)[1];
             ((u32 *)&g_unk00aca6f0[0])[2] = ((u32 *)p)[2];
-            p = (char *)Player[1] ? (char *)Player[1] + 0x5c : (char *)g_unk00942dd0;
+            p = (char *)Player[1] ? (char *)Player[1] + 0x5c : (char *)&VuVec_Zero;
             ((u32 *)&g_unk00aca6f0[1])[0] = ((u32 *)p)[0];
             ((u32 *)&g_unk00aca6f0[1])[1] = ((u32 *)p)[1];
             ((u32 *)&g_unk00aca6f0[1])[2] = ((u32 *)p)[2];

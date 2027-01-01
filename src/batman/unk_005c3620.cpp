@@ -15,8 +15,6 @@
 #include "worldinfo_type_unk.h"
 #include "worldinfo_unk.h"
 #include <string.h>
-f32 g_unk0095f7d0[4] = {1.0f, 0.0f, 0.0f, 1.0f};
-f32 g_unk0095f820[4] = {0.0f, 0.0f, 0.0f, 1.0f};
 f32 g_unk0095f870[4] = {1.0f, 1.0f, 0.0f, 1.0f};
 u8 g_unk0095f880 = 8;
 // This TU's header static (Mac `_NuASin` 't'); body in nuinline_unk.h.
@@ -247,10 +245,10 @@ void InteractiveDisplay::Unk005c42f0(f32 *out, f32 x, f32 y, f32 z) const {
         NuVecAddInline(out, p, a);
         return;
     }
-    out[0] = g_unk0095f820[0];
-    out[1] = g_unk0095f820[1];
-    out[2] = g_unk0095f820[2];
-    out[3] = g_unk0095f820[3];
+    out[0] = VuVec_Zero.x;
+    out[1] = VuVec_Zero.y;
+    out[2] = VuVec_Zero.z;
+    out[3] = VuVec_Zero.w;
 }
 
 void InteractiveDisplay::Unk005c4530(f32 *screen, f32 x, f32 y, f32 z) const {
@@ -1170,7 +1168,7 @@ void InteractiveDisplay::UpdateInGameSurfaceData() {
     f9c = vc0.Length();
     VuVec n(ve0.x, 0.0f, ve0.z, 1.0f);
     n.Normalise();
-    i32 yaw = NuACos(n.Dot(*(VuVec *)g_unk0095f7d0));
+    i32 yaw = NuACos(n.Dot(VuVec_X));
     yaw = (ve0.z < 0.0f ? 1 : -1) * yaw - 0x4000;
     VuMtx yaw_mtx((&vumtx_identity.m00));
     yaw_mtx.SetRotY(yaw);
@@ -1182,7 +1180,7 @@ void InteractiveDisplay::UpdateInGameSurfaceData() {
     m120 = pitch_mtx * yaw_mtx;
     VuMtx local, inverse;
     NuMtxCopyInline(local.m, m160.m);
-    *(IDU4 *)&local.m[12] = *(IDU4 *)g_unk0095f820;
+    *(IDU4 *)&local.m[12] = *(IDU4 *)&VuVec_Zero;
     local.m[15] = 1.0f;
     NuMtxTranspose((numtx_s *)&inverse, (numtx_s *)&local);
     v1f0 = v110 * inverse;

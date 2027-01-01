@@ -40,7 +40,6 @@ NameFlag006721f0 g_nameFlags006721f0[10] = {{"bountyhunter", 0x1000000, 0x0},
                                             {"alreadygothat", 0x0, 0x10},
                                             {"stormtrooperhelmet", 0x0, 0x40000},
                                             {"batarang", 0x0, 0x20000000}};
-f32 g_unk00967670[4] = {0.0f, 0.0f, 0.0f, 1.0f};
 static f32 g_unk009676c0 = 1.0f;
 f32 HubBlipL[8] = {0};
 f32 g_unk00ad1a20[2] = {0};
@@ -1164,7 +1163,7 @@ void Cls006733f0::MenuDrawItem(nuvec_s *pos, f32 scale, i32 type, i32 pl) {
     nuhspecial_s h;
     char name[32];
     NuMtxCopyInline(cam, &GameCam->render_mtx.m00);
-    NuMtxSetTransInline(cam, g_unk00967670);
+    NuMtxSetTransInline(cam, (f32 *)&VuVec_Zero.x);
     i32 none = 0;
     if (type < 11) {
         none = Unk_None00673420(p4, type, pl);
@@ -1708,7 +1707,7 @@ void Cls006745e0::Fn(i32 a) {
     Player[idx]->position = *(nuvec_s *)t;
     Player[idx]->movement_facing_angle = (u16)(g_obj00ac9d30.rot[a * 3 + 1] + 0x8000);
     Player[idx]->facing_angle = Player[idx]->movement_facing_angle;
-    Player[idx]->velocity = *(nuvec_s *)g_unk00967670;
+    Player[idx]->velocity = *(nuvec_s *)&VuVec_Zero;
     fc0[idx] = 1;
     u16 anim = *(u16 *)(p4 + 0xc2 + a * 0x48);
     ResetAnimPacket((ANIMPACKET_s *)&Player[idx]->anim_time, (i16)anim);

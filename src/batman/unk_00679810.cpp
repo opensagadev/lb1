@@ -763,7 +763,6 @@ void WorldMapBase::ZoomFull(f32 duration) {
     zoom_to = GetDefaultCameraPosition();
 }
 
-extern f32 g_unk00967c10[4];
 extern f32 g_unk00967c60[4];
 
 void WorldMapBase::UpdatePointer(f32 dt) {
@@ -795,7 +794,7 @@ void WorldMapBase::UpdatePointer(f32 dt) {
             v940 *= s;
         }
         v930 += v940 * dt;
-        VuVec limit = *(const VuVec *)g_unk00967c10;
+        VuVec limit = *(const VuVec *)&VuVec_Zero;
         NuVecMax((struct nuvec_s *)&v930, (struct nuvec_s *)&v930, (struct nuvec_s *)&limit);
         limit = *(VuVec *)g_unk00967c60;
         NuVecMin((struct nuvec_s *)&v930, (struct nuvec_s *)&v930, (struct nuvec_s *)&limit);
@@ -970,7 +969,6 @@ void Unk_0067a7b0(void) {
 }
 
 extern nufpcomjmp_s g_unk00967b38[17];
-extern f32 g_unk00967c10[4];
 extern f32 g_unk00967c60[4];
 
 nufpcomjmp_s g_unk00967b38[17] = {
@@ -992,6 +990,5 @@ nufpcomjmp_s g_unk00967b38[17] = {
     {"location", WorldMapBase::parse_location},
     {0, 0},
 };
-__declspec(align(16)) f32 g_unk00967c10[4] = {0.0f, 0.0f, 0.0f, 1.0f};
 f32 g_unk00967c60[4] = {1.0f, 1.0f, 0.0f, 1.0f};
 f32 g_unk00967c74 = 4.0f;

@@ -717,7 +717,6 @@ extern i32 g_unk009c8f68;
 extern u16 id_TREX;
 extern f32 g_unk0096449c;
 extern f32 FRAMETIME;
-f32 g_unk0093e990[4] = {0.0f, 0.0f, 0.0f, 1.0f};
 
 static i32 AreaFlag40_004a40f0(void) {
     if (WORLD && WORLD->area && (*(u8 *)&WORLD->area->flags & 0x40)) {
@@ -824,11 +823,11 @@ void ReleaseTakeOver(GameObject_s *obj, i32 a) {
         }
         if (best != NULL) {
             if (Player[0] != NULL) {
-                Player[0]->velocity = *(nuvec_s *)g_unk0093e990;
+                Player[0]->velocity = *(nuvec_s *)&VuVec_Zero;
                 Player[0]->position = best->pos;
             }
             if (Player[1] != NULL) {
-                Player[1]->velocity = *(nuvec_s *)g_unk0093e990;
+                Player[1]->velocity = *(nuvec_s *)&VuVec_Zero;
                 Player[1]->position = best->pos;
             }
         }
