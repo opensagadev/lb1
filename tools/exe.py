@@ -7,8 +7,8 @@ The code is the objects that make match compiles, the game's shaders (tools/deco
 come from the toolchain (make vc8); that of Bink is made here from the names in tools/exe/binkw32.txt.
 Of res/orig/ only what src/resources/batman.rc names is used: the icon, the Games Explorer files and the Xbox LIVE data.
 The resource compiler needs wine; without it the exe has no resources. It is not the original's layout: VC8's linker
-places everything itself. CI links with the stand-in for the original that tools/decomp.py selfcheck --stand-in makes:
-that exe has no resources, and is not for playing.
+places everything itself. Where the original is missing, as in CI, tools/decomp.py selfcheck --stand-in makes one of src/
+to link with: that exe has no resources, and is not for playing.
 
 Next to the exe, whether it linked or not:
 
@@ -245,7 +245,21 @@ def undefined(missing, objects, defined):
     return out
 
 
+def without_original():
+    """Link with the stand-in, in a process of its own: what reads the original finds it by the environment."""
+    print(f"exe.py: no {match.EXE}, so a stand-in made of src/ is used: the exe gets no resources and is not for playing",
+          file=sys.stderr)
+    made = subprocess.run([sys.executable, HERE / "decomp.py", "selfcheck", "--stand-in"], cwd=match.ROOT)
+    if made.returncode:
+        return made.returncode
+    folder = match.BUILD / "selfcheck/standin"
+    return subprocess.run([sys.executable, __file__], cwd=match.ROOT,
+                          env={**os.environ, "DERIVED": str(folder), "EXE": str(folder / match.EXE.name)}).returncode
+
+
 def main():
+    if "DERIVED" not in os.environ and not match.EXE.is_file():
+        return without_original()
     exe = match.BUILD / "LEGOBatman.exe"
     built = compiled()
     unit_of = {obj.name.lower(): unit for unit, obj in built}

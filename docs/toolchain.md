@@ -45,7 +45,7 @@ make link            # link src/ into build/LEGOBatman.exe
 shaders with the libraries of the toolchain. Of
 `res/orig/` it takes only the icon, the Games Explorer files and the Xbox LIVE data that
 `src/resources/batman.rc` names. The resource compiler needs wine; without it the exe has no resources. It does not
-aim at the original's layout. CI links too, with the stand-in that `tools/decomp.py
+aim at the original's layout. Without the original, as in CI, it links with the stand-in that `tools/decomp.py
 selfcheck --stand-in` makes of `src/`: that exe has no resources. It fails while `src/` lacks a symbol or
 defines one twice, and lists them all in `build/exe-link.txt`.
 `build/exe-dups.txt` has every symbol that several

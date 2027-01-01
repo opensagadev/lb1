@@ -174,10 +174,7 @@ jobs:
       # layout is not the original's either way.
       - name: link
         if: needs.changes.outputs.selfcheck == 'true'
-        env:
-          DERIVED: build/selfcheck/standin
-          EXE: build/selfcheck/standin/LEGOBatman.exe
-        run: nix develop .#ci --command sh -c 'tools/decomp.py selfcheck --stand-in && make link'
+        run: nix develop .#ci --command make link
 
   # Every game function is matched and has to stay so. And what progress.yml
   # does after the merge: fail here instead of on main. For docs too, which it
