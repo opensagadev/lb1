@@ -15,7 +15,7 @@ game is in this repo and nothing ever will be. Full details are in
 git clone --recurse-submodules https://github.com/opensagadev/lb1
 cd lb1
 nix develop          # or the manual path in docs/setup.md
-make hooks           # once per clone. Without nix: make setup (hooks, compiler, SDKs)
+make hooks           # once per clone. Without nix: make setup, then . .venv/bin/activate
 # copy LEGOBatman.exe from your install into res/orig/
 make verify          # sha1 must be the one in config/checksum.sha1
 make match           # should end with 0 differ
