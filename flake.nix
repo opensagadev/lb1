@@ -87,7 +87,6 @@
             nativeBuildInputs = [
               python
               pkgs.gitMinimal
-              pkgs.p7zip
               pkgs.cacert
             ];
             buildPhase = ''
@@ -99,7 +98,7 @@
             dontInstall = true;
             dontFixup = true;
             outputHashMode = "recursive";
-            outputHash = "sha256-Jy//mZW1D3du1zyi9rL6jcURWZ2D+Bkt8un/L1pP9vU=";
+            outputHash = "sha256-piOF016bjPDyLCnLOHNd/gkG4UetTaz0SC2UzktcEPc=";
           };
         in
         {
@@ -155,7 +154,6 @@
               python
               wibo
               pkgs.gitMinimal # the tools ask it which files there are
-              pkgs.p7zip
               pkgs.llvmPackages.bintools-unwrapped
             ];
             buildPhase = ''
@@ -250,7 +248,6 @@
             ++ (with pkgs; [
               gnumake
               git # make vc8
-              p7zip # tools/decomp-tools/decomp.py shaders (make link)
               llvmPackages.bintools-unwrapped # llvm-objdump/llvm-ar/llvm-undname on COFF .obj and .lib
               llvmPackages.clang-unwrapped # clangd, unwrapped: no host headers leak into the LSP
             ]);
