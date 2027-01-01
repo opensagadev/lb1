@@ -109,7 +109,6 @@ DOOR_s *Door_FindByName(WORLDINFO_s *world, char *name);
 int NuStrCpy(char *dst, const char *src);
 i32 StartDoorPositions(void);
 nugspline_s *NuSplineFind(nugscn_s *scene, char *name);
-static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 static f32 NuSinApprox(i32 angle);
 static f32 NuCosApprox(i32 angle);
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
