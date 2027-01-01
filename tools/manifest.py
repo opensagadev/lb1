@@ -36,7 +36,7 @@ HASHES = ROOT / "config/retail-hashes.csv"
 MANIFEST = ROOT / "build/manifest.tsv"
 STARTS = SYMBOLS / "starts.txt"
 UNCHECKED = ROOT / "tools/unchecked.tsv"
-NOTES, ONLY_NOTES = ROOT / "brain/fn", ROOT / "brain"
+NOTES, ONLY_NOTES = ROOT / "docs/functions", ROOT / "docs/functions"
 PRAGMAS = {"data_seg"}  # nuwin32_unk.cpp puts a variable in the shared section .shr
 OTHER_FILES = (".rc", ".manifest")  # src/resources/
 # Third-party code the game really was built from, asm and all. Pinned by

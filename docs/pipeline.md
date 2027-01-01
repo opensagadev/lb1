@@ -71,7 +71,7 @@ and `exe-map.tsv` for the map; `tools/decomp.py linkstat` says how each is count
 |---|---|
 | `src/**` | the code |
 | `config/symbols.csv` | the address of each function and variable, one row each: `address,symbol,size,ctype,unit`. The address is a function's identity; its name and file can change. `make symbols` brings the names, sizes and files up to date from `src/`; a new address is given with `make symbols SET="0x... name"` |
-| `brain/**` | notes (`brain/README.md`) |
+| `docs/functions/**` | notes (`docs/functions/README.md`) |
 | `tools/symbols/confirmed.txt`, `rejected.txt` | names checked by hand, and Mac pairings proven wrong |
 | `tools/symbols/starts.txt` | function starts `tools/decomp.py retail` can't find by itself |
 | `tools/symbols/skip.txt` | addresses `make new` shouldn't offer at random |
@@ -102,7 +102,7 @@ changes with a refresh, and so do the sizes of the original in `program`: CI ref
 
 The hashes of functions never depend on `src/`, and CI fails when a hash that main
 has was altered, so a PR can't change what it is judged against. A PR that changes only `src/`, `config/symbols.csv` and `matching.json` merges itself when `check` is
-green (`tools/alfred.py`; `brain/` too, if a maintainer wrote it); one that
+green (`tools/alfred.py`; `docs/functions/` too, if a maintainer wrote it); one that
 touches anything else, `tools/`, `.github/` or the `Makefile` say, needs the
 maintainer (`.github/CODEOWNERS`). `src/` does reach the next refresh:
 `make ghidra-import` seeds Ghidra with the function starts and matched
@@ -204,7 +204,7 @@ already has its `exe` status.
 | a function moves to another file | move it, `make symbols` | `make check`: `LAYOUT` if the file's functions now interleave with another file's |
 | a real name turns up | rename it in `src/`, `make symbols` | the hook warns when `src/` contradicts `confirmed.txt` |
 | a function Ghidra missed | write it, `make symbols SET="0x... name"`. If `make check` says it `has no hash there`, add the address to `starts.txt`; the maintainer runs `make refresh` | `make check` fails until `config/retail-hashes.csv` has it |
-| a function becomes matched | delete its `brain/fn/` note, or add `[confirmed] matched` to it | `make check`: `LINT` naming the note |
+| a function becomes matched | delete its `docs/functions/` note, or add `[confirmed] matched` to it | `make check`: `LINT` naming the note |
 | the Ghidra analysis is redone | `make refresh` | the diffs of `functions.tsv` and `retail-hashes.csv` show every function whose bounds moved, and `make check` judges all of `src/` against the new hashes |
 | matched code turns up outside the game code that is counted | add its region to `GAME` in `tools/progress.py`, `make refresh` | `make progress` prints `NOT COUNTED` with the number of functions and the first address |
 | a tool changes what it writes | `make refresh` in the same PR | the PR's `check` job runs the new tool on the new files |

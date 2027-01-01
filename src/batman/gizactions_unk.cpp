@@ -563,7 +563,7 @@ static void GizForce_PlayBackwardsFn(GIZFORCE_s *force) {
 // The real 0x487050 is saga's GizForce_PlayForwards, but it cannot be named
 // that here: GizActions_PlayForce (0x483c90, matched, same TU) calls
 // GizForce_PlayForwards, and a same-TU definition under that name gets inlined
-// into the caller (see brain/fn/00487050.md). Kept as GizForce_PlayForwards so
+// into the caller. Kept as GizForce_PlayForwards so
 // the call stays an external reference; the bytes still match 0x487050 exactly.
 void GizForce_PlayForwards(GIZFORCE_s *force) {
   if (force != 0) {

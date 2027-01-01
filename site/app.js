@@ -959,7 +959,7 @@
     el.innerHTML = `<button class="x" type="button" aria-label="Close">×</button><h4>${esc(f.name || short(f))}</h4>` +
       `<div class="meta">${bits.join(" <span>·</span> ")}</div>` +
       (f.st === "s" ? `<div class="note">${b ? "<b>In the way: " + esc(b.label) + ".</b> " : ""}${note ? esc(note) : "Nobody has written down what is in the way yet."} ` +
-        (b ? link(NOTES + b.card, "the compiler notes on it") + " · " : "") + (note ? link(`${GH}/blob/${REF}/brain/fn/${addr.slice(2)}.md`, "its note") : "") + "</div>" : "") +
+        (b ? link(NOTES + b.card, "the compiler notes on it") + " · " : "") + (note ? link(`${GH}/blob/${REF}/docs/functions/${addr.slice(2)}.md`, "its note") : "") + "</div>" : "") +
       '<div class="meta">' + (f.data ? "" : `<button class="copy" type="button" data-c="make brief FUNC=${addr}">make brief FUNC=${addr}</button>`) +
       (f.st !== "m" && !f.data ? `<button class="copy" type="button" data-c="make ${f.st === "s" ? "match" : "new"} FUNC=${addr}">make ${f.st === "s" ? "match" : "new"} FUNC=${addr}</button>` : "") +
       `<button class="copy" type="button" data-c="${esc(location.origin + location.pathname)}#${addr}">copy link</button></div>`;
@@ -1231,7 +1231,7 @@
   // --- stubs: what is in the way ---------------------------------------------------------------
   const tally = d3.rollups(F.filter(f => f.st === "s"), v => ({ n: v.length, b: d3.sum(v, f => f.s) }), f => f.blk || "none").sort((a, b) => b[1].n - a[1].n);
   const most = d3.max(tally, d => d[1].n) || 1;
-  $("#stubsub").innerHTML = `<b>${num(C.stub)}</b> ${C.stub === 1 ? "function is" : "functions are"} written but not byte-identical yet. ${C.stub === 1 ? "Its note" : "Their notes"} in <a href="${GH}/tree/${REF}/brain/fn">brain/fn</a> ${C.stub === 1 ? "says" : "say"} what is in the way, and this counts them. Work a habit out once, write it up in the <a href="${NOTES}README.md">compiler notes</a>, and the stubs in its row are worth another try. Click a row to see its stubs on the map.`;
+  $("#stubsub").innerHTML = `<b>${num(C.stub)}</b> ${C.stub === 1 ? "function is" : "functions are"} written but not byte-identical yet. ${C.stub === 1 ? "Its note" : "Their notes"} in <a href="${GH}/tree/${REF}/docs/functions">docs/functions</a> ${C.stub === 1 ? "says" : "say"} what is in the way, and this counts them. Work a habit out once, write it up in the <a href="${NOTES}README.md">compiler notes</a>, and the stubs in its row are worth another try. Click a row to see its stubs on the map.`;
   $("#blks").innerHTML = tally.map(([code, v]) => {
     const b = BLK.get(code) || { label: code, card: "README.md" };
     return `<div class="blk" data-b="${esc(code)}"><div><b>${esc(b.label)}</b><small><a href="${NOTES}${b.card}">${esc(b.card)}</a></small></div>` +

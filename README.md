@@ -93,8 +93,7 @@ code is judged by the same check.
 |---|---|
 | `src/` | the decompiled source; `nu2api/`, `gameapi/` and `batman/` mirror TT's tree |
 | `tools/` | matching, analysis and progress scripts |
-| `brain/` | what has been learned about the game and its functions |
-| `docs/` | setup, toolchain, pipeline and reverse-engineering notes |
+| `docs/` | setup, toolchain and pipeline, and what is known about the [game](docs/game.md), its [types](docs/types.md) and single [functions](docs/functions/README.md) |
 | `orig/` | where your own copy of the exe goes (ignored by git) |
 | `site/` | the source of [lb1.dev](https://lb1.dev) |
 

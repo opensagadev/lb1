@@ -1,12 +1,12 @@
 # What needs the maintainer's review before it lands on main (main's ruleset).
 # The last line that matches a path counts: everything does, but for the paths
 # with nobody named. A PR that keeps to src/, config/symbols.csv and matching.json is judged by `check`
-# alone and merges itself (tools/alfred.py); brain/ too if a maintainer wrote it.
+# alone and merges itself (tools/alfred.py); docs/functions/ too if a maintainer wrote it.
 *              @wasdhjklxyz
 /src/
 /config/symbols.csv
 /matching.json
-/brain/
+/docs/functions/
 # anywhere: one in src/ could switch the format check off, or hide a file
 .clang-format  @wasdhjklxyz
 .gitattributes @wasdhjklxyz
