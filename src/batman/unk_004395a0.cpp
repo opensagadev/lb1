@@ -191,38 +191,34 @@ i32 DebrisCollisionCheck3(nuvec_s *position, f32 radius, f32 y_scale);
 i32 DebrisTorusCollisionCheck3(nuvec_s *position, f32 radius, f32 y_scale);
 i32 CannotKill(struct Obj005dfb30 *obj);
 extern "C" i32 Player_HasInvincibility(void *object);
-i32 ObjHitObj(GameObject_s *a, GameObject_s *target, i32 damage, i32 b, i32 c,
-              i32 context);
+i32 ObjHitObj(GameObject_s *a, GameObject_s *target, i32 damage, i32 b, i32 c, i32 context);
 
 struct Unk_004396b0_s {
-  u8 unk_00[0x4];
-  u8 value; // 0x4
-  u8 Get();
+    u8 unk_00[0x4];
+    u8 value; // 0x4
+    u8 Get();
 };
 
-u8 Unk_004396b0_s::Get() { return value; }
+u8 Unk_004396b0_s::Get() {
+    return value;
+}
 
 void FUN_004396c0(void) {
-  DebrisPreCheckCollisions(&GameCam->position, 50.0f);
-  f32 z = 0.0f;
-  for (GameObject_s **pp = Player; (i32)pp < (i32)(Player + 8); pp++) {
-    GameObject_s *p = *pp;
-    if (p && (p->flags1fc & 0x1000) && p->b257 == 0 && p->flicker_time <= z &&
-        !(p->f1534 > z) && !(p->flags1410 & 0x4000000) &&
-        CannotKill((struct Obj005dfb30 *)p) == 0 &&
-        Player_HasInvincibility(p) == 0 &&
-        !(p->p54->game_character->flags13c & 0x4008000)) {
-      if (DebrisCollisionCheck3(&p->collision_position, p->collision_radius,
-                                p->collision_y_scale) != -1) {
-        ObjHitObj(0, p, 1, 0, 0, 1);
-      }
-      if (DebrisTorusCollisionCheck3(&p->collision_position,
-                                     p->collision_radius,
-                                     p->collision_y_scale) != -1) {
-        ObjHitObj(0, p, 1, 0, 0, 1);
-      }
+    DebrisPreCheckCollisions(&GameCam->position, 50.0f);
+    f32 z = 0.0f;
+    for (GameObject_s **pp = Player; (i32)pp < (i32)(Player + 8); pp++) {
+        GameObject_s *p = *pp;
+        if (p && (p->flags1fc & 0x1000) && p->b257 == 0 && p->flicker_time <= z && !(p->f1534 > z) && !(p->flags1410 & 0x4000000) &&
+            CannotKill((struct Obj005dfb30 *)p) == 0 && Player_HasInvincibility(p) == 0 &&
+            !(p->p54->game_character->flags13c & 0x4008000)) {
+            if (DebrisCollisionCheck3(&p->collision_position, p->collision_radius, p->collision_y_scale) != -1) {
+                ObjHitObj(0, p, 1, 0, 0, 1);
+            }
+            if (DebrisTorusCollisionCheck3(&p->collision_position, p->collision_radius, p->collision_y_scale) != -1) {
+                ObjHitObj(0, p, 1, 0, 0, 1);
+            }
+        }
     }
-  }
 }
 
 struct TERRSURFACE_s;
@@ -232,139 +228,132 @@ WORLDINFO_s *WorldInfo_CurrentlyActive(void);
 struct CHARACTERMODEL_s;
 f32 AnimSpeedZ(CHARACTERMODEL_s *model, i32 anim);
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
-void AddVariableShotDebrisEffectTimed1(i32 effect, NUVEC *position, i32 count,
-                                       f32 time, i16 z_rotation, i16 y_rotation,
+void AddVariableShotDebrisEffectTimed1(i32 effect, NUVEC *position, i32 count, f32 time, i16 z_rotation, i16 y_rotation,
                                        NUMTX *particle_orientation);
 void AddVariableShotDebrisEffect(i32 effect, nuvec_s *pos, i32 a, i16 b, i16 c);
 
 void FUN_00439850(GameObject_s *obj) {
-  WORLDINFO_s *world = WorldInfo_CurrentlyActive();
-  if (obj->b257 != 0 || obj->character_context == 0x2b) {
-    return;
-  }
-  i8 c = obj->ground_layer;
-  if (c != -1 && (LayerTypes[c].flags & 1) != 0) {
-    return;
-  }
-  if (obj->f21c == 2000000.0 || c != 4 ||
-      !(obj->collision_min.y < obj->water_height)) {
-    return;
-  }
-  nuvec_s pos;
-  f32 amount = obj->horizontal_velocity_magnitude;
-  f32 speed = AnimSpeedZ(obj->p50, 0xe0);
-  f32 zero = 0.0f;
-  if (speed <= zero) {
-    speed = obj->p54->game_character->run_speed * 0.5;
-  }
-  f32 top = obj->water_height;
-  if (world->debris_sys->entries[91].effect == -1) {
-    return;
-  }
-  if (!(speed <= zero)) {
-    f32 scale = 1.0f;
-    f32 rate = (amount / speed) * 50.0;
-    if (rate < zero) {
-      rate = zero;
+    WORLDINFO_s *world = WorldInfo_CurrentlyActive();
+    if (obj->b257 != 0 || obj->character_context == 0x2b) {
+        return;
     }
-    rate *= scale;
-    if (2000000.0 != top) {
-      pos.x = obj->position.x;
-      pos.y = obj->water_height;
-      pos.z = obj->position.z;
-      AddVariableShotDebrisEffectTimed1(WORLD->debris_sys->entries[91].effect,
-                                        &pos, (i32)rate, FRAMETIME, 0, 0, 0);
-      return;
+    i8 c = obj->ground_layer;
+    if (c != -1 && (LayerTypes[c].flags & 1) != 0) {
+        return;
     }
-    nuvec_s a;
-    nuvec_s b;
-    a.x = obj->position.x;
-    a.y = obj->f21c;
-    a.z = obj->position.z;
-    if (obj->previous_floor_height != 2000000.0) {
-      b.x = obj->start_position.x;
-      b.y = obj->previous_floor_height;
-      b.z = obj->start_position.z;
-    } else {
-      b = a;
+    if (obj->f21c == 2000000.0 || c != 4 || !(obj->collision_min.y < obj->water_height)) {
+        return;
     }
-    i32 n = ParticlesPerSecond(rate, FRAMETIME);
-    if (n > 0) {
-      f64 dx = a.x - b.x;
-      f64 dz = a.z - b.z;
-      do {
-        f32 r = qrand() * (f64)(1.0f / 65535.0f);
-        pos.x = dx * r + b.x;
-        if (top == 2000000.0) {
-          pos.y = b.y + r * (a.y - b.y);
-        } else {
-          pos.y = top;
+    nuvec_s pos;
+    f32 amount = obj->horizontal_velocity_magnitude;
+    f32 speed = AnimSpeedZ(obj->p50, 0xe0);
+    f32 zero = 0.0f;
+    if (speed <= zero) {
+        speed = obj->p54->game_character->run_speed * 0.5;
+    }
+    f32 top = obj->water_height;
+    if (world->debris_sys->entries[91].effect == -1) {
+        return;
+    }
+    if (!(speed <= zero)) {
+        f32 scale = 1.0f;
+        f32 rate = (amount / speed) * 50.0;
+        if (rate < zero) {
+            rate = zero;
         }
-        pos.z = dz * r + b.z;
-        AddVariableShotDebrisEffect(world->debris_sys->entries[91].effect, &pos,
-                                    1, 0, 0);
-        n--;
-      } while (n > 0);
+        rate *= scale;
+        if (2000000.0 != top) {
+            pos.x = obj->position.x;
+            pos.y = obj->water_height;
+            pos.z = obj->position.z;
+            AddVariableShotDebrisEffectTimed1(WORLD->debris_sys->entries[91].effect, &pos, (i32)rate, FRAMETIME, 0, 0, 0);
+            return;
+        }
+        nuvec_s a;
+        nuvec_s b;
+        a.x = obj->position.x;
+        a.y = obj->f21c;
+        a.z = obj->position.z;
+        if (obj->previous_floor_height != 2000000.0) {
+            b.x = obj->start_position.x;
+            b.y = obj->previous_floor_height;
+            b.z = obj->start_position.z;
+        } else {
+            b = a;
+        }
+        i32 n = ParticlesPerSecond(rate, FRAMETIME);
+        if (n > 0) {
+            f64 dx = a.x - b.x;
+            f64 dz = a.z - b.z;
+            do {
+                f32 r = qrand() * (f64)(1.0f / 65535.0f);
+                pos.x = dx * r + b.x;
+                if (top == 2000000.0) {
+                    pos.y = b.y + r * (a.y - b.y);
+                } else {
+                    pos.y = top;
+                }
+                pos.z = dz * r + b.z;
+                AddVariableShotDebrisEffect(world->debris_sys->entries[91].effect, &pos, 1, 0, 0);
+                n--;
+            } while (n > 0);
+        }
     }
-  }
 }
 
 void FUN_00439bf0(GameObject_s *obj, nuvec_s *pos, i32 flag) {
-  f32 diff = obj->water_height - obj->f21c;
-  i32 c = diff >= 0.0f && diff < obj->height * 0.6666666865348816;
-  i32 type = g_unk009655f0;
-  i32 s2 = flag == 0 ? (c ? 0x63 : 0x61) : (c ? 0x64 : 0x62);
-  AddGameDebrisXYZ(WORLD->debris_sys, type, pos->x, obj->water_height, pos->z);
-  GameAudio_PlaySfx(s2, &obj->collision_position, 0, 0);
-  NewRumble((nupad_s *)obj->p112c->bound_pad, 0.3f, 0);
-  NewBuzzFrames((nupad_s *)obj->p112c->bound_pad, 1, 0);
+    f32 diff = obj->water_height - obj->f21c;
+    i32 c = diff >= 0.0f && diff < obj->height * 0.6666666865348816;
+    i32 type = g_unk009655f0;
+    i32 s2 = flag == 0 ? (c ? 0x63 : 0x61) : (c ? 0x64 : 0x62);
+    AddGameDebrisXYZ(WORLD->debris_sys, type, pos->x, obj->water_height, pos->z);
+    GameAudio_PlaySfx(s2, &obj->collision_position, 0, 0);
+    NewRumble((nupad_s *)obj->p112c->bound_pad, 0.3f, 0);
+    NewBuzzFrames((nupad_s *)obj->p112c->bound_pad, 1, 0);
 }
 
 struct GameObject_s;
 struct EXPLOSION;
 i32 Cheat_IsOn(CHEAT_s *cheat);
 void FUN_005cfc10(struct Unk5cfc10Obj *obj, nuvec_s *start, nuvec_s *end);
-EXPLOSION *AddExplosion(nuvec_s *position, float radius, float strength,
-                        GameObject_s *object, i32 effect, i32 flags, i32 b);
+EXPLOSION *AddExplosion(nuvec_s *position, float radius, float strength, GameObject_s *object, i32 effect, i32 flags, i32 b);
 
 void FUN_00439d10(GameObject_s *obj) {
-  f32 pos[3];
-  f32 radius;
-  f32 strength;
-  i32 flags;
-  i32 b;
-  FUN_005cfc10((struct Unk5cfc10Obj *)obj, (nuvec_s *)pos, NULL);
-  flags = 0x17;
-  if (((char)obj->b1fc & 0x80) &&
-      Cheat_IsOn(&g_unk00935f10[CHEAT_SUPERJEDISLAM])) {
-    radius = 1.0f;
-    flags = 0x37;
-    b = flags - 0x35;
-    strength = 0.5f;
-  } else {
-    radius = 0.6f;
-    b = 1;
-    strength = 0.3f;
-  }
-  char *e = (char *)AddExplosion((nuvec_s *)pos, radius, strength, obj,
-                                 (i8)(char)obj->slam_effect, flags, -1);
-  if (e != NULL) {
-    e[0x32] = b;
-  }
+    f32 pos[3];
+    f32 radius;
+    f32 strength;
+    i32 flags;
+    i32 b;
+    FUN_005cfc10((struct Unk5cfc10Obj *)obj, (nuvec_s *)pos, NULL);
+    flags = 0x17;
+    if (((char)obj->b1fc & 0x80) && Cheat_IsOn(&g_unk00935f10[CHEAT_SUPERJEDISLAM])) {
+        radius = 1.0f;
+        flags = 0x37;
+        b = flags - 0x35;
+        strength = 0.5f;
+    } else {
+        radius = 0.6f;
+        b = 1;
+        strength = 0.3f;
+    }
+    char *e = (char *)AddExplosion((nuvec_s *)pos, radius, strength, obj, (i8)(char)obj->slam_effect, flags, -1);
+    if (e != NULL) {
+        e[0x32] = b;
+    }
 }
 
 void PlayFootStepSfx(GameObject_s *object_);
 
 void FUN_00439de0(i32 unused, GameObject_s **object) {
-  PlayFootStepSfx(*object);
+    PlayFootStepSfx(*object);
 }
 
 struct MtlView439e00 {
-  u8 pad0[0x40];
-  u32 f40;
-  u8 pad44[0x70 - 0x44];
-  f32 f70;
-  u16 s74;
+    u8 pad0[0x40];
+    u32 f40;
+    u8 pad44[0x70 - 0x44];
+    f32 f70;
+    u16 s74;
 };
 
 numtl_s *NuMtlCreateEx3D(i32 count, u32 plane);
@@ -372,83 +361,78 @@ void NuMtlUpdate(numtl_s *mtl);
 void NuMtlDestroy(struct MtlFlags *material);
 int NuTexRead(char *path, struct Unk6e6030Tex **cursor, void *buf_end);
 
-void InitRippleMtl(char *name, MtlView439e00 **out, variptr_u *buf,
-                   void **tex) {
-  i32 *cursor = (i32 *)buf;
-  char path[0x40] = "stuff\\";
-  if (name != NULL) {
-    *out = (MtlView439e00 *)NuMtlCreateEx3D(1, 1);
-    (*out)->f40 &= 0xfffffcff;
-    (*out)->f40 &= 0xfffff3ff;
-    (*out)->f70 = 1.0f;
-    (*out)->f40 = ((*out)->f40 & 0xffff7fff) | 0x4000;
-    (*out)->f40 = ((*out)->f40 & 0xfffffff2) | 2;
-    (*out)->f40 = ((*out)->f40 & 0xffffffdf) | 0x10;
-    (*out)->f40 = ((*out)->f40 & 0xfffeffff) | 0x20000;
-    NuStrCat(path, name);
-    *cursor = (*cursor + 0xf) & 0xfffffff0;
-    (*out)->s74 = (u16)NuTexRead(path, (struct Unk6e6030Tex **)cursor, *tex);
-    if ((*out)->s74 == 0) {
-      NuMtlDestroy((struct MtlFlags *)(*out));
-      *out = NULL;
-    } else {
-      NuMtlUpdate((numtl_s *)(*out));
+void InitRippleMtl(char *name, MtlView439e00 **out, variptr_u *buf, void **tex) {
+    i32 *cursor = (i32 *)buf;
+    char path[0x40] = "stuff\\";
+    if (name != NULL) {
+        *out = (MtlView439e00 *)NuMtlCreateEx3D(1, 1);
+        (*out)->f40 &= 0xfffffcff;
+        (*out)->f40 &= 0xfffff3ff;
+        (*out)->f70 = 1.0f;
+        (*out)->f40 = ((*out)->f40 & 0xffff7fff) | 0x4000;
+        (*out)->f40 = ((*out)->f40 & 0xfffffff2) | 2;
+        (*out)->f40 = ((*out)->f40 & 0xffffffdf) | 0x10;
+        (*out)->f40 = ((*out)->f40 & 0xfffeffff) | 0x20000;
+        NuStrCat(path, name);
+        *cursor = (*cursor + 0xf) & 0xfffffff0;
+        (*out)->s74 = (u16)NuTexRead(path, (struct Unk6e6030Tex **)cursor, *tex);
+        if ((*out)->s74 == 0) {
+            NuMtlDestroy((struct MtlFlags *)(*out));
+            *out = NULL;
+        } else {
+            NuMtlUpdate((numtl_s *)(*out));
+        }
+        return;
     }
-    return;
-  }
-  *out = NULL;
+    *out = NULL;
 }
 
-void BuildRippleMtx(numtx_s *matrix, nuvec_s *normal, nuvec_s *position, u16,
-                    u16) {
-  FindAnglesXY(normal, NULL, NULL);
-  NuMtxSetRotationX(matrix, temp_xrot);
-  NuMtxRotateY(matrix, temp_yrot);
-  NuMtxTranslate(matrix, position);
+void BuildRippleMtx(numtx_s *matrix, nuvec_s *normal, nuvec_s *position, u16, u16) {
+    FindAnglesXY(normal, NULL, NULL);
+    NuMtxSetRotationX(matrix, temp_xrot);
+    NuMtxRotateY(matrix, temp_yrot);
+    NuMtxTranslate(matrix, position);
 }
 
 struct BurnParams00439fd0 {
-  i32 enabled;
-  i32 w1, w2, w3, w4;
-  f32 intensity;
-  i32 w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20;
+    i32 enabled;
+    i32 w1, w2, w3, w4;
+    f32 intensity;
+    i32 w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20;
 };
+
 struct Light00439fd0 {
-  char pad0[4];
-  u8 enabled;
+    char pad0[4];
+    u8 enabled;
 };
+
 extern CUTINFO_s *g_unk00aca71c;
 extern nulight_s *PCShadowCurrentLight;
 extern f32 FRAMETIME;
-i32 Players_AveragePos(struct nuvec_s *position,
-                       struct SOCKPOSITION_s *socket_position);
-void edrtlCalculateBurnoutEx(struct BURN_SET *set, BURN_PARAMETERS *parameters,
-                             NUVEC *camera_position, f32 frame_time);
+i32 Players_AveragePos(struct nuvec_s *position, struct SOCKPOSITION_s *socket_position);
+void edrtlCalculateBurnoutEx(struct BURN_SET *set, BURN_PARAMETERS *parameters, NUVEC *camera_position, f32 frame_time);
 void Unk_SetPostBlock(void *unused, BURN_PARAMETERS *src);
 extern "C" void NuRndrSetShadowCoefficient(i32 index, f32 value);
 void UpdateShadowFlag(void);
 
 void FUN_00439fd0(void *view) {
-  BurnParams00439fd0 parameters;
-  nuvec_s average;
-  parameters.enabled = 0;
-  memset(&parameters.w1, 0, 0x50);
-  if ((g_unk00aca71c == NULL || (g_unk00aca71c->flags & 0x80) == 0) &&
-      WORLD->burnset != NULL) {
-    edrtlCalculateBurnoutEx((struct BURN_SET *)WORLD->burnset,
-                            (BURN_PARAMETERS *)&parameters,
-                            (nuvec_s *)&global_camera.mtx.m30, FRAMETIME);
-  }
-  if (parameters.intensity > 0.0f) {
-    Unk_SetPostBlock(view, (BURN_PARAMETERS *)&parameters);
-  }
-  if ((Players_AveragePos(&average, NULL) != 0 || netclient != 0) &&
-      ((Light00439fd0 *)PCShadowCurrentLight)->enabled != 0) {
-    NuRndrSetShadowCoefficient(0, WORLD->shadow_editor->coefficients[0]);
-    NuRndrSetShadowCoefficient(1, WORLD->shadow_editor->coefficients[1]);
-    NuRndrSetShadowCoefficient(2, WORLD->shadow_editor->coefficients[2]);
-    UpdateShadowFlag();
-  }
+    BurnParams00439fd0 parameters;
+    nuvec_s average;
+    parameters.enabled = 0;
+    memset(&parameters.w1, 0, 0x50);
+    if ((g_unk00aca71c == NULL || (g_unk00aca71c->flags & 0x80) == 0) && WORLD->burnset != NULL) {
+        edrtlCalculateBurnoutEx((struct BURN_SET *)WORLD->burnset, (BURN_PARAMETERS *)&parameters, (nuvec_s *)&global_camera.mtx.m30,
+                                FRAMETIME);
+    }
+    if (parameters.intensity > 0.0f) {
+        Unk_SetPostBlock(view, (BURN_PARAMETERS *)&parameters);
+    }
+    if ((Players_AveragePos(&average, NULL) != 0 || netclient != 0) && ((Light00439fd0 *)PCShadowCurrentLight)->enabled != 0) {
+        NuRndrSetShadowCoefficient(0, WORLD->shadow_editor->coefficients[0]);
+        NuRndrSetShadowCoefficient(1, WORLD->shadow_editor->coefficients[1]);
+        NuRndrSetShadowCoefficient(2, WORLD->shadow_editor->coefficients[2]);
+        UpdateShadowFlag();
+    }
 }
 
 extern i32 g_unk00ac9588;
@@ -456,125 +440,114 @@ extern "C" f32 NuFsqrt(f32 f);
 void PlaySfx(char *name, struct nuvec_s *position);
 void VecRotateAxis(nuvec_s *vector, u16 angle, nuvec_s *axis);
 struct RIPPLE_SET;
-void AddRipple(struct RIPPLE_SET *set, NUMTX *matrix, f32 size, f32 growth,
-               f32 lifetime, f32 delay, RIPPLECOLOR start_color,
-               RIPPLECOLOR end_color, i32 flags, void *material,
-               NUVEC *velocity);
+void AddRipple(struct RIPPLE_SET *set, NUMTX *matrix, f32 size, f32 growth, f32 lifetime, f32 delay, RIPPLECOLOR start_color,
+               RIPPLECOLOR end_color, i32 flags, void *material, NUVEC *velocity);
 
 static void Unk_0043a810(void);
 
 void AddSurfaceRipples(GameObject_s *obj) {
-  if (0) {
-    // Called somewhere in this object and optimised out; where isn't known.
-    Unk_0043a810();
-  }
-  GameObject_s *object = obj;
-  NUVEC position;
-  NUVEC normal;
-  NUVEC seed;
-  NUVEC velocity;
-  NUMTX matrix;
-  if (WORLD->ripple_effects == NULL || object->b257 != 0) {
-    return;
-  }
-  if (object->contact_count == 1 && object->contact_material[0] == 12) {
-    f32 rate = object->p112c->input_magnitude /
-               object->p54->game_character->run_speed * 100.0;
-    if (rate < 0.5f) {
-      rate = 0.5f;
+    if (0) {
+        // Called somewhere in this object and optimised out; where isn't known.
+        Unk_0043a810();
     }
-    i32 count = ParticlesPerSecond(rate, FRAMETIME);
-    if (count > 0) {
-      position = object->contact_position;
-      normal = object->contact_normal;
-      BuildRippleMtx(&matrix, &normal, &position, 0, 0);
-      seed = normal;
-      seed.x = FRAMETIME * seed.x;
-      seed.y = FRAMETIME * seed.y;
-      seed.z = FRAMETIME * seed.z;
-      f32 swap_y = seed.y;
-      seed.y = -seed.z;
-      f32 swap_x = seed.x;
-      seed.x = swap_y;
-      seed.z = -swap_x;
-      for (i32 i = 0; i < count; ++i) {
-        u16 angle = (u16)qrand();
-        velocity = seed;
-        VecRotateAxis(&velocity, angle, &normal);
-        AddRipple(
-            g_unk009c4b24, &matrix,
-            WORLD->ripple_effects[WORLD->sabre_ripple_effect].initial_size,
-            WORLD->ripple_effects[WORLD->sabre_ripple_effect].end_size,
-            WORLD->ripple_effects[WORLD->sabre_ripple_effect].lifetime, 0.0f,
-            WORLD->ripple_effects[WORLD->sabre_ripple_effect].start_color,
-            WORLD->ripple_effects[WORLD->sabre_ripple_effect].end_color, 15,
-            WORLD->ripple_effects[WORLD->sabre_ripple_effect].material,
-            &velocity);
-      }
+    GameObject_s *object = obj;
+    NUVEC position;
+    NUVEC normal;
+    NUVEC seed;
+    NUVEC velocity;
+    NUMTX matrix;
+    if (WORLD->ripple_effects == NULL || object->b257 != 0) {
+        return;
     }
-    // The position stays unwritten when no particles are emitted.
-    if (ParticlesPerSecond(1.0f, FRAMETIME) > 0) {
-      PlaySfx("SabFField", &position);
-    }
-  } else {
-    if (object->intersects_water == 0 || object->b254 == 0) {
-      return;
-    }
-    f32 speed = NuFsqrt(object->velocity.x * object->velocity.x +
-                        object->velocity.z * object->velocity.z) /
-                object->p54->game_character->run_speed;
-    if (speed > 1.0f) {
-      speed = 1.0f;
-    }
-    f32 rate = speed * 7.5;
-    if (rate < 1.0f) {
-      rate = 1.0f;
-    }
-    i32 count = ParticlesPerSecond(rate, FRAMETIME);
-    if (count <= 0) {
-      return;
-    }
-    position.x = 0.0f;
-    position.y = 0.0f;
-    position.z = 0.0f;
-    BuildRippleMtx(&matrix, &v010, &position, 0, 0);
-    for (i32 i = 0; i < count; ++i) {
-      f32 radius = object->radius;
-      f32 size;
-      f32 growth;
-      matrix.m30 = (qrand() * (f64)(1.0f / 65535.0f) - 0.5) * radius +
-                   object->collision_position.x;
-      matrix.m31 = object->water_height + (f64)0.001f;
-      matrix.m32 = (qrand() * (f64)(1.0f / 65535.0f) - 0.5) * radius +
-                   object->collision_position.z;
-      f32 offset = object->radius * 0.75 * speed;
-      matrix.m30 += NuSinApprox(object->movement_angle) * offset;
-      matrix.m32 += NuCosApprox(object->movement_angle) * offset;
-      if (g_unk00ac9588 != 0) {
-        size = (1.0 - qrand() * (f64)(1.0f / 65535.0f) * 0.5) * object->radius;
-        growth =
-            (qrand() * (f64)(1.0f / 65535.0f) * 0.5 + 1.5) * object->radius;
-      } else {
-        size = (qrand() * (f64)(1.0f / 65535.0f) * 0.5 + 0.0) * object->radius;
-        if (size < (f64)0.2f) {
-          size = qrand() * (f64)(1.0f / 65535.0f) * (f64)0.1f + (f64)0.15f;
+    if (object->contact_count == 1 && object->contact_material[0] == 12) {
+        f32 rate = object->p112c->input_magnitude / object->p54->game_character->run_speed * 100.0;
+        if (rate < 0.5f) {
+            rate = 0.5f;
         }
-        growth =
-            (qrand() * (f64)(1.0f / 65535.0f) * 0.5 + 1.25) * object->radius;
-        if (growth < 0.3f) {
-          growth = qrand() * (f64)(1.0f / 65535.0f) * (f64)0.1f + 0.25;
+        i32 count = ParticlesPerSecond(rate, FRAMETIME);
+        if (count > 0) {
+            position = object->contact_position;
+            normal = object->contact_normal;
+            BuildRippleMtx(&matrix, &normal, &position, 0, 0);
+            seed = normal;
+            seed.x = FRAMETIME * seed.x;
+            seed.y = FRAMETIME * seed.y;
+            seed.z = FRAMETIME * seed.z;
+            f32 swap_y = seed.y;
+            seed.y = -seed.z;
+            f32 swap_x = seed.x;
+            seed.x = swap_y;
+            seed.z = -swap_x;
+            for (i32 i = 0; i < count; ++i) {
+                u16 angle = (u16)qrand();
+                velocity = seed;
+                VecRotateAxis(&velocity, angle, &normal);
+                AddRipple(g_unk009c4b24, &matrix, WORLD->ripple_effects[WORLD->sabre_ripple_effect].initial_size,
+                          WORLD->ripple_effects[WORLD->sabre_ripple_effect].end_size,
+                          WORLD->ripple_effects[WORLD->sabre_ripple_effect].lifetime, 0.0f,
+                          WORLD->ripple_effects[WORLD->sabre_ripple_effect].start_color,
+                          WORLD->ripple_effects[WORLD->sabre_ripple_effect].end_color, 15,
+                          WORLD->ripple_effects[WORLD->sabre_ripple_effect].material, &velocity);
+            }
         }
-      }
-      AddRipple(
-          g_unk009c4b24, &matrix, size, growth,
-          WORLD->ripple_effects[WORLD->water_ripple_effect].lifetime, 0.0f,
-          WORLD->ripple_effects[WORLD->water_ripple_effect].start_color,
-          WORLD->ripple_effects[WORLD->water_ripple_effect].end_color, 7,
-          WORLD->ripple_effects[WORLD->water_ripple_effect].material, NULL);
+        // The position stays unwritten when no particles are emitted.
+        if (ParticlesPerSecond(1.0f, FRAMETIME) > 0) {
+            PlaySfx("SabFField", &position);
+        }
+    } else {
+        if (object->intersects_water == 0 || object->b254 == 0) {
+            return;
+        }
+        f32 speed = NuFsqrt(object->velocity.x * object->velocity.x + object->velocity.z * object->velocity.z) /
+                    object->p54->game_character->run_speed;
+        if (speed > 1.0f) {
+            speed = 1.0f;
+        }
+        f32 rate = speed * 7.5;
+        if (rate < 1.0f) {
+            rate = 1.0f;
+        }
+        i32 count = ParticlesPerSecond(rate, FRAMETIME);
+        if (count <= 0) {
+            return;
+        }
+        position.x = 0.0f;
+        position.y = 0.0f;
+        position.z = 0.0f;
+        BuildRippleMtx(&matrix, &v010, &position, 0, 0);
+        for (i32 i = 0; i < count; ++i) {
+            f32 radius = object->radius;
+            f32 size;
+            f32 growth;
+            matrix.m30 = (qrand() * (f64)(1.0f / 65535.0f) - 0.5) * radius + object->collision_position.x;
+            matrix.m31 = object->water_height + (f64)0.001f;
+            matrix.m32 = (qrand() * (f64)(1.0f / 65535.0f) - 0.5) * radius + object->collision_position.z;
+            f32 offset = object->radius * 0.75 * speed;
+            matrix.m30 += NuSinApprox(object->movement_angle) * offset;
+            matrix.m32 += NuCosApprox(object->movement_angle) * offset;
+            if (g_unk00ac9588 != 0) {
+                size = (1.0 - qrand() * (f64)(1.0f / 65535.0f) * 0.5) * object->radius;
+                growth = (qrand() * (f64)(1.0f / 65535.0f) * 0.5 + 1.5) * object->radius;
+            } else {
+                size = (qrand() * (f64)(1.0f / 65535.0f) * 0.5 + 0.0) * object->radius;
+                if (size < (f64)0.2f) {
+                    size = qrand() * (f64)(1.0f / 65535.0f) * (f64)0.1f + (f64)0.15f;
+                }
+                growth = (qrand() * (f64)(1.0f / 65535.0f) * 0.5 + 1.25) * object->radius;
+                if (growth < 0.3f) {
+                    growth = qrand() * (f64)(1.0f / 65535.0f) * (f64)0.1f + 0.25;
+                }
+            }
+            AddRipple(g_unk009c4b24, &matrix, size, growth, WORLD->ripple_effects[WORLD->water_ripple_effect].lifetime, 0.0f,
+                      WORLD->ripple_effects[WORLD->water_ripple_effect].start_color,
+                      WORLD->ripple_effects[WORLD->water_ripple_effect].end_color, 7,
+                      WORLD->ripple_effects[WORLD->water_ripple_effect].material, NULL);
+        }
     }
-  }
 #undef RIPPLE_WORLD
 }
 
-static void Unk_0043a810(void) {}
+static void Unk_0043a810(void) {
+}
+
 extern u16 *g_unk00965a78;

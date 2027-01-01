@@ -9,8 +9,8 @@ struct nuspecial_s;
 struct NUDISPLAYSPECIAL;
 
 struct nuhspecial_s {
-  struct nugscn_s *scene;
-  struct nuspecial_s *special;
-  struct NUDISPLAYSPECIAL *display_special;
+    struct nugscn_s *scene;
+    struct nuspecial_s *special;
+    struct NUDISPLAYSPECIAL *display_special;
 };
 typedef struct nuhspecial_s NUHSPECIAL;

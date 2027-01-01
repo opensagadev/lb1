@@ -7,10 +7,10 @@
 #include "levelsfxentry_unk.h"
 
 struct RepeatSfx {
-  i16 sfx_id;           // 0x0
-  char state;           // 0x2
-  char plays_remaining; // 0x3
-  f32 timer;            // 0x4
-  f32 interval;         // 0x8
-  nuvec_s *position;    // 0xc
+    i16 sfx_id;           // 0x0
+    char state;           // 0x2
+    char plays_remaining; // 0x3
+    f32 timer;            // 0x4
+    f32 interval;         // 0x8
+    nuvec_s *position;    // 0xc
 };

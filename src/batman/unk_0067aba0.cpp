@@ -20,11 +20,11 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 struct numtl_s;
 
 struct __declspec(align(16)) PointerVec_s {
-  f32 x, y, z, w;
+    f32 x, y, z, w;
 };
 
 struct PointerPos {
-  f32 x, y, z, w;
+    f32 x, y, z, w;
 };
 
 struct numtl_s;
@@ -33,66 +33,64 @@ struct numtl_s;
 
 // Slots 0..16 are other virtuals; 17 is GetDisplayAspectRatio.
 class PointerDisplay {
-public:
-  virtual void V0();
-  virtual void V1();
-  virtual void V2();
-  virtual void V3();
-  virtual void V4();
-  virtual void V5();
-  virtual void V6();
-  virtual void V7();
-  virtual void V8();
-  virtual void V9();
-  virtual void V10();
-  virtual void V11();
-  virtual void V12();
-  virtual void V13();
-  virtual void V14();
-  virtual void V15();
-  virtual void V16();
-  virtual f32 GetDisplayAspectRatio() const;
+  public:
+    virtual void V0();
+    virtual void V1();
+    virtual void V2();
+    virtual void V3();
+    virtual void V4();
+    virtual void V5();
+    virtual void V6();
+    virtual void V7();
+    virtual void V8();
+    virtual void V9();
+    virtual void V10();
+    virtual void V11();
+    virtual void V12();
+    virtual void V13();
+    virtual void V14();
+    virtual void V15();
+    virtual void V16();
+    virtual f32 GetDisplayAspectRatio() const;
 
-  void Unk0067abc0(f32 scale, f32 alpha);
+    void Unk0067abc0(f32 scale, f32 alpha);
 
-  u8 pad004[0x22c - 4];
-  f32 f22c; // 0x22c
-  u8 pad230[0x888 - 0x230];
-  f32 radius; // 0x888
-  u8 pad88c[0x930 - 0x88c];
-  PointerPos pos; // 0x930
-  u8 pad940[0x958 - 0x940];
-  i32 enabled;      // 0x958
-  numtl_s *mtls[3]; // 0x95c
-  i32 angles[3];    // 0x968
+    u8 pad004[0x22c - 4];
+    f32 f22c; // 0x22c
+    u8 pad230[0x888 - 0x230];
+    f32 radius; // 0x888
+    u8 pad88c[0x930 - 0x88c];
+    PointerPos pos; // 0x930
+    u8 pad940[0x958 - 0x940];
+    i32 enabled;      // 0x958
+    numtl_s *mtls[3]; // 0x95c
+    i32 angles[3];    // 0x968
 };
 
 void PointerDisplay::Unk0067abc0(f32 scale, f32 alpha) {
-  if (enabled != 0) {
-    PointerVec_s a = (const PointerVec_s &)pos;
-    f32 r = radius;
-    a.x = a.x - (f64)r / GetDisplayAspectRatio();
-    PointerVec_s b = (const PointerVec_s &)pos;
-    a.y = a.y - radius;
-    a.z = 0.0f;
-    a.w = 0.0f;
-    f32 r2 = radius;
-    b.x = b.x + (f64)r2 / GetDisplayAspectRatio();
-    b.y = radius + b.y;
-    b.z = 1.0f;
-    b.w = 1.0f;
-    u8 base = (u8)(alpha * 255.0);
-    static const f32 tbl[3] = {1.0f, 0.5f, 0.8f};
-    f64 sc = scale * 128.0;
-    for (i32 i = 0; i < 3; i++) {
-      f32 depth = f22c;
-      numtl_s *mtl = mtls[i];
-      ((InteractiveDisplay *)this)
-          ->Unk005c47c0((IDVEC2_s *)&a, (IDVEC2_s *)&b,
-                        InteractiveDisplay::MakeColour32(
-                            base, base, base,
-                            (i16)(i32)(tbl[i] * sc) / g_unk00967de4, mtl, 0),
-                        mtls[i], depth, angles[i]);
+    if (enabled != 0) {
+        PointerVec_s a = (const PointerVec_s &)pos;
+        f32 r = radius;
+        a.x = a.x - (f64)r / GetDisplayAspectRatio();
+        PointerVec_s b = (const PointerVec_s &)pos;
+        a.y = a.y - radius;
+        a.z = 0.0f;
+        a.w = 0.0f;
+        f32 r2 = radius;
+        b.x = b.x + (f64)r2 / GetDisplayAspectRatio();
+        b.y = radius + b.y;
+        b.z = 1.0f;
+        b.w = 1.0f;
+        u8 base = (u8)(alpha * 255.0);
+        static const f32 tbl[3] = {1.0f, 0.5f, 0.8f};
+        f64 sc = scale * 128.0;
+        for (i32 i = 0; i < 3; i++) {
+            f32 depth = f22c;
+            numtl_s *mtl = mtls[i];
+            ((InteractiveDisplay *)this)
+                ->Unk005c47c0((IDVEC2_s *)&a, (IDVEC2_s *)&b,
+                              InteractiveDisplay::MakeColour32(base, base, base, (i16)(i32)(tbl[i] * sc) / g_unk00967de4, mtl, 0), mtls[i],
+                              depth, angles[i]);
+        }
     }
-  }
 }

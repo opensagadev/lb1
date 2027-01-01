@@ -7,11 +7,11 @@
 struct GameObject_s;
 
 struct Unk0063a2c0Slot {
-  char pad0[8];
-  u64 flags;
+    char pad0[8];
+    u64 flags;
 };
 
 struct Unk63a1d0Ent {
-  i32 a;
-  u32 flags;
+    i32 a;
+    u32 flags;
 };

@@ -42,27 +42,27 @@ i32 do_multiframe_update = 0;
 
 // from saga legoapi/core/input/timer.cpp
 void ResetTimer(TIMER *timer, f32 reset_time) {
-  timer->last_time_elapsed = reset_time;
-  timer->time_elapsed = reset_time;
-  timer->time_elapsed_mod_seconds = NuFmod(reset_time, 1.0f);
-  timer->update_count = 0;
+    timer->last_time_elapsed = reset_time;
+    timer->time_elapsed = reset_time;
+    timer->time_elapsed_mod_seconds = NuFmod(reset_time, 1.0f);
+    timer->update_count = 0;
 }
 
 // from saga-pc legoapi/timing.cpp
 void UpdateTimer(TIMER *timer) {
-  timer->last_time_elapsed = timer->time_elapsed;
-  timer->time_elapsed += FRAMETIME;
-  timer->time_elapsed_mod_seconds += FRAMETIME;
+    timer->last_time_elapsed = timer->time_elapsed;
+    timer->time_elapsed += FRAMETIME;
+    timer->time_elapsed_mod_seconds += FRAMETIME;
 
-  while (timer->time_elapsed_mod_seconds >= 1.0f) {
-    timer->time_elapsed_mod_seconds -= 1.0f;
-  }
+    while (timer->time_elapsed_mod_seconds >= 1.0f) {
+        timer->time_elapsed_mod_seconds -= 1.0f;
+    }
 
-  if (timer->update_count >= 0xffffffffu) {
-    return;
-  }
+    if (timer->update_count >= 0xffffffffu) {
+        return;
+    }
 
-  timer->update_count++;
+    timer->update_count++;
 }
 
 struct GameObject_s;
@@ -103,119 +103,119 @@ extern f32 MainRenderTime;
 
 // from saga-pc legoapi/timing.cpp (GameTiming)
 void FUN_005a10e0(WORLDINFO_s *world, f32 *game_time) {
-  i32 menu = GetMenuID();
-  if (g_unk00ac983c > 0.0f)
-    g_unk00ac983c -= FRAMETIME;
-  g_unk00ac9890 =
-      SeekLinearF(g_unk00ac9890,
-                  ((g_unk009620cc != -1 && menu == g_unk009620cc)
-                       ? 0.0f
-                       : ((MenuAutosaveBusyCheck() != 0)
-                              ? 0.0f
-                              : (g_unk00ac983c > 0.0f ? 1.0f : 0.0f))),
-                  FRAMETIME + FRAMETIME);
-  if (g_unk00ac9890 == 1.0f)
-    g_unk00ac9458 |= 1;
-  if (g_unk009620cc != -1 && menu == g_unk009620cc && g_unk00ac9890 <= 0.0f)
-    g_unk00ac983c = 0.0f;
-
-  f32 target;
-  if (g_unk00aca078 > 0.0f) {
-    g_unk00aca078 -= FRAMETIME;
-    target = 1.0f;
-  } else {
-    target = 0.0f;
-  }
-  g_unk00aca07c = SeekLinearF(g_unk00aca07c, target, FRAMETIME + FRAMETIME);
-
-  if (Paused != 0) {
-    if (screendump == 0) {
-      UpdateTimer(&PauseTimer);
-      if (g_unk00ac983c < 0.5f)
-        g_unk00ac983c = 0.5f;
+    i32 menu = GetMenuID();
+    if (g_unk00ac983c > 0.0f) {
+        g_unk00ac983c -= FRAMETIME;
     }
-    DoubleScoreTime = 0.0f;
-  } else {
-    if (game_time != 0)
-      *game_time += FRAMETIME;
-    UpdateTimer(&GameTimer);
-    UpdateTimer(&g_unk00a95060);
-    UpdateTimer(&g_unk00a95040);
-    UpdateTimer(&JoinInTimer);
-    if (CUTSTOPGAME != 0) {
-      DoubleScoreTime = 0.0f;
-    } else {
-      if (world->current_level != 0 && (world->current_level->flags & 2) != 0 &&
-          g_unk00a96d34 == 0 && (Player[0] != 0 || Player[1] != 0)) {
-        UpdateTimer(&g_unk00a94fa4);
-        UpdateTimer(&g_unk00a95050);
-        if (BonusWinner == -1)
-          UpdateTimer(&g_unk00a94fd0);
-        if ((world->current_level->flags & 0x2000) != 0) {
-          UpdateTimer(&SuperStoryTimer);
-          if (SuperStoryTimer.time_elapsed > 36000.0f)
-            ResetTimer(&SuperStoryTimer, 36000.0f);
-        }
-        if (world->area != 0 &&
-            (*(u8 *)((char *)world->area + 0x7c) & 0x10) != 0) {
-          if (ChallengeMode == 1) {
-            UpdateTimer(&ChallengeTimer);
-            if (Game_AreaSave != 0 &&
-                ChallengeTimer.time_elapsed >=
-                    Game_AreaSave[world->area_index].challenge_trial_time)
-              EndChallenge(3, 1);
-          } else if (Mission_CurrentState(0) == 1) {
-            f32 time_limit = (f32)MissionSys->active_mission->time;
-            UpdateTimer(&MissionSys->timer);
-            if (MissionSys->timer.time_elapsed >= time_limit && netclient == 0)
-              FUN_004b7890(MissionSys, 3, 1);
-          }
-        }
-      }
-      UpdateGameMessages();
-      if (g_unk009cba68 != 0 && GetMenuID() == -1)
+    g_unk00ac9890 = SeekLinearF(g_unk00ac9890,
+                                ((g_unk009620cc != -1 && menu == g_unk009620cc)
+                                     ? 0.0f
+                                     : ((MenuAutosaveBusyCheck() != 0) ? 0.0f : (g_unk00ac983c > 0.0f ? 1.0f : 0.0f))),
+                                FRAMETIME + FRAMETIME);
+    if (g_unk00ac9890 == 1.0f) {
+        g_unk00ac9458 |= 1;
+    }
+    if (g_unk009620cc != -1 && menu == g_unk009620cc && g_unk00ac9890 <= 0.0f) {
+        g_unk00ac983c = 0.0f;
+    }
+
+    f32 target;
+    if (g_unk00aca078 > 0.0f) {
+        g_unk00aca078 -= FRAMETIME;
         target = 1.0f;
-      else
+    } else {
         target = 0.0f;
-      DoubleScoreTime = SeekLinearF(DoubleScoreTime, target, FRAMETIME);
     }
-  }
-  UpdateTimer(&g_unk00a94ff0);
-  menu_flash = NuFmod(g_unk00a94ff0.time_elapsed_mod_seconds, 0.2f) < 0.1f;
-  g_unk00a95078 = NuSinApprox(
-      (u16)(NuFmod(GameTimer.time_elapsed_mod_seconds, 0.5f) * 2.0f * 65536.0));
-  g_unk00a9507c =
-      NuSinApprox((u16)(NuFmod(g_unk00a94ff0.time_elapsed_mod_seconds, 0.5f) *
-                        2.0f * 65536.0));
-  MainRenderTime = SeekLinearF(MainRenderTime, MainRenderTargetTime, FRAMETIME);
-  qrand();
+    g_unk00aca07c = SeekLinearF(g_unk00aca07c, target, FRAMETIME + FRAMETIME);
+
+    if (Paused != 0) {
+        if (screendump == 0) {
+            UpdateTimer(&PauseTimer);
+            if (g_unk00ac983c < 0.5f) {
+                g_unk00ac983c = 0.5f;
+            }
+        }
+        DoubleScoreTime = 0.0f;
+    } else {
+        if (game_time != 0) {
+            *game_time += FRAMETIME;
+        }
+        UpdateTimer(&GameTimer);
+        UpdateTimer(&g_unk00a95060);
+        UpdateTimer(&g_unk00a95040);
+        UpdateTimer(&JoinInTimer);
+        if (CUTSTOPGAME != 0) {
+            DoubleScoreTime = 0.0f;
+        } else {
+            if (world->current_level != 0 && (world->current_level->flags & 2) != 0 && g_unk00a96d34 == 0 &&
+                (Player[0] != 0 || Player[1] != 0)) {
+                UpdateTimer(&g_unk00a94fa4);
+                UpdateTimer(&g_unk00a95050);
+                if (BonusWinner == -1) {
+                    UpdateTimer(&g_unk00a94fd0);
+                }
+                if ((world->current_level->flags & 0x2000) != 0) {
+                    UpdateTimer(&SuperStoryTimer);
+                    if (SuperStoryTimer.time_elapsed > 36000.0f) {
+                        ResetTimer(&SuperStoryTimer, 36000.0f);
+                    }
+                }
+                if (world->area != 0 && (*(u8 *)((char *)world->area + 0x7c) & 0x10) != 0) {
+                    if (ChallengeMode == 1) {
+                        UpdateTimer(&ChallengeTimer);
+                        if (Game_AreaSave != 0 && ChallengeTimer.time_elapsed >= Game_AreaSave[world->area_index].challenge_trial_time) {
+                            EndChallenge(3, 1);
+                        }
+                    } else if (Mission_CurrentState(0) == 1) {
+                        f32 time_limit = (f32)MissionSys->active_mission->time;
+                        UpdateTimer(&MissionSys->timer);
+                        if (MissionSys->timer.time_elapsed >= time_limit && netclient == 0) {
+                            FUN_004b7890(MissionSys, 3, 1);
+                        }
+                    }
+                }
+            }
+            UpdateGameMessages();
+            if (g_unk009cba68 != 0 && GetMenuID() == -1) {
+                target = 1.0f;
+            } else {
+                target = 0.0f;
+            }
+            DoubleScoreTime = SeekLinearF(DoubleScoreTime, target, FRAMETIME);
+        }
+    }
+    UpdateTimer(&g_unk00a94ff0);
+    menu_flash = NuFmod(g_unk00a94ff0.time_elapsed_mod_seconds, 0.2f) < 0.1f;
+    g_unk00a95078 = NuSinApprox((u16)(NuFmod(GameTimer.time_elapsed_mod_seconds, 0.5f) * 2.0f * 65536.0));
+    g_unk00a9507c = NuSinApprox((u16)(NuFmod(g_unk00a94ff0.time_elapsed_mod_seconds, 0.5f) * 2.0f * 65536.0));
+    MainRenderTime = SeekLinearF(MainRenderTime, MainRenderTargetTime, FRAMETIME);
+    qrand();
 }
 
 // from saga-pc legoapi/timing.cpp
 void ResetFrameCounters(void) {
-  MainFrameCounters.warmup_frame = 0;
-  MainFrameCounters.every_frame = -1;
-  MainFrameCounters.alternate_frame = -1;
-  MainFrameCounters.third_frame = -1;
-  MainFrameCounters.fourth_frame = -1;
+    MainFrameCounters.warmup_frame = 0;
+    MainFrameCounters.every_frame = -1;
+    MainFrameCounters.alternate_frame = -1;
+    MainFrameCounters.third_frame = -1;
+    MainFrameCounters.fourth_frame = -1;
 }
 
 // from saga-pc legoapi/timing.cpp
 void UpdateFrameCounters(void) {
-  if (do_multiframe_update != 0) {
-    if (MainFrameCounters.warmup_frame > 0) {
-      MainFrameCounters.every_frame = 1;
-      MainFrameCounters.alternate_frame =
-          (MainFrameCounters.alternate_frame + 1) & 1;
-      if (++MainFrameCounters.third_frame == 3) {
-        MainFrameCounters.third_frame = 0;
-      }
-      MainFrameCounters.fourth_frame = (MainFrameCounters.fourth_frame + 1) & 3;
-    } else {
-      ++MainFrameCounters.warmup_frame;
+    if (do_multiframe_update != 0) {
+        if (MainFrameCounters.warmup_frame > 0) {
+            MainFrameCounters.every_frame = 1;
+            MainFrameCounters.alternate_frame = (MainFrameCounters.alternate_frame + 1) & 1;
+            if (++MainFrameCounters.third_frame == 3) {
+                MainFrameCounters.third_frame = 0;
+            }
+            MainFrameCounters.fourth_frame = (MainFrameCounters.fourth_frame + 1) & 3;
+        } else {
+            ++MainFrameCounters.warmup_frame;
+        }
+        return;
     }
-    return;
-  }
 
-  ResetFrameCounters();
+    ResetFrameCounters();
 }

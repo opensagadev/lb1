@@ -6,8 +6,8 @@
 #include "../nu2api/numath/nuvec.h"
 
 struct LEVELSFXENTRY_s {
-  nuvec_s position; // 0x00
-  i16 id;           // 0x0c
-  u8 references;    // 0x0e
-  u8 pad0f;
+    nuvec_s position; // 0x00
+    i16 id;           // 0x0c
+    u8 references;    // 0x0e
+    u8 pad0f;
 };

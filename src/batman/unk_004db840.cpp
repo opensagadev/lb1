@@ -7,4 +7,5 @@
 
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
-void Unk_004db870(void) {}
+void Unk_004db870(void) {
+}

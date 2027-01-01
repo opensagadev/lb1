@@ -23,36 +23,41 @@
 
 // No byte arrays here: /GS would move the array of these up beside the cookie.
 struct CCEffect00628a40 {
-  i16 character_id; // 0x00
-  i16 f2;
-  i32 f4[10];
+    i16 character_id; // 0x00
+    i16 f2;
+    i32 f4[10];
 };
+
 // The parser state (saga's charconfig).
 struct CCState00628a70 {
-  CHARACTERDATA *character;     // 0x00
-  GAMECHARACTERDATA_s *runtime; // 0x04
-  CHARLAYER_s *layer_scratch;   // 0x08
-  u8 named_layers;              // 0x0c
-  u8 padd[3];
-  CHARACTERANIM_s *animations; // 0x10
-  union {
-    u32 flags; // 8/0x10: turn rate 1/2 set
-    struct {
-      u32 flags_low : 7;
-      u32 permanent : 1;
-    };
-  }; // 0x14
-  i32 effect_count; // 0x18
-  i32 f1c;
-  CCEffect00628a40 *effect_scratch; // 0x20
-  i16 character_id;                 // 0x24
-  i16 source_id;                    // 0x26
-  u16 animation_count;              // 0x28
-  u8 pad2a[2];
-  VARIPTR *arena;                // 0x2c
-  VARIPTR *arena_end;            // 0x30
-  char animation_names[246][32]; // 0x34
+    CHARACTERDATA *character;     // 0x00
+    GAMECHARACTERDATA_s *runtime; // 0x04
+    CHARLAYER_s *layer_scratch;   // 0x08
+    u8 named_layers;              // 0x0c
+    u8 padd[3];
+    CHARACTERANIM_s *animations; // 0x10
+
+    union {
+        u32 flags; // 8/0x10: turn rate 1/2 set
+
+        struct {
+            u32 flags_low : 7;
+            u32 permanent : 1;
+        };
+    }; // 0x14
+
+    i32 effect_count; // 0x18
+    i32 f1c;
+    CCEffect00628a40 *effect_scratch; // 0x20
+    i16 character_id;                 // 0x24
+    i16 source_id;                    // 0x26
+    u16 animation_count;              // 0x28
+    u8 pad2a[2];
+    VARIPTR *arena;                // 0x2c
+    VARIPTR *arena_end;            // 0x30
+    char animation_names[246][32]; // 0x34
 };
+
 void CC_headlight_locator(NUFPAR *parser);
 void CC_headlight_colour(NUFPAR *parser);
 void CC_headlight_angle(NUFPAR *parser);
@@ -725,17 +730,18 @@ static f32 NuCosApprox(i32 angle);
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 char *GCData_FindName(char *name) {
-  for (i32 i = 0; i < CHARCOUNT; i++) {
-    char *s = GCDataList[i].names;
-    if (s) {
-      for (i32 j = 0; j < GCDataList[i].name_count; j++) {
-        if (NuStrCmp(s, name) == 0)
-          return s;
-        s += NuStrLen(s) + 1;
-      }
+    for (i32 i = 0; i < CHARCOUNT; i++) {
+        char *s = GCDataList[i].names;
+        if (s) {
+            for (i32 j = 0; j < GCDataList[i].name_count; j++) {
+                if (NuStrCmp(s, name) == 0) {
+                    return s;
+                }
+                s += NuStrLen(s) + 1;
+            }
+        }
     }
-  }
-  return 0;
+    return 0;
 }
 
 NUFPAR *NuFParOpen(int file_handle);
@@ -745,55 +751,53 @@ void NuFParClose(NUFPAR *parser);
 void *GameBufferAlloc(variptr_u *buf, variptr_u *buf_end, i32 size);
 
 void FUN_00620920(char *path, void *buf, void *buf_end) {
-  i32 count = 0;
-  if (path == 0) {
-    return;
-  }
-  int file = NuFileOpen(path, 0);
-  if (file == 0) {
-    return;
-  }
-  NUFPAR *parser = NuFParOpen(file);
-  if (parser != 0) {
-    while (NuFParGetLine(parser) != 0) {
-      if (NuFParGetWord(parser) != 0) {
-        count++;
-      }
+    i32 count = 0;
+    if (path == 0) {
+        return;
     }
-    NuFParClose(parser);
-    if (count != 0) {
-      DefinedLocatorNames = (char **)GameBufferAlloc(
-          (variptr_u *)buf, (variptr_u *)buf_end, count * 4);
-      if (DefinedLocatorNames != 0) {
-        parser = NuFParOpen(file);
-        if (parser != 0) {
-          DefinedLocatorCount = 0;
-          while (NuFParGetLine(parser) != 0) {
-            if (NuFParGetWord(parser) != 0 && DefinedLocatorCount < count) {
-              char *s = (char *)GameBufferAlloc((variptr_u *)buf,
-                                                (variptr_u *)buf_end,
-                                                NuStrLen(parser->word_buf) + 1);
-              DefinedLocatorNames[DefinedLocatorCount] = s;
-              NuStrCpy(s, parser->word_buf);
-              DefinedLocatorCount++;
+    int file = NuFileOpen(path, 0);
+    if (file == 0) {
+        return;
+    }
+    NUFPAR *parser = NuFParOpen(file);
+    if (parser != 0) {
+        while (NuFParGetLine(parser) != 0) {
+            if (NuFParGetWord(parser) != 0) {
+                count++;
             }
-          }
         }
-      }
+        NuFParClose(parser);
+        if (count != 0) {
+            DefinedLocatorNames = (char **)GameBufferAlloc((variptr_u *)buf, (variptr_u *)buf_end, count * 4);
+            if (DefinedLocatorNames != 0) {
+                parser = NuFParOpen(file);
+                if (parser != 0) {
+                    DefinedLocatorCount = 0;
+                    while (NuFParGetLine(parser) != 0) {
+                        if (NuFParGetWord(parser) != 0 && DefinedLocatorCount < count) {
+                            char *s = (char *)GameBufferAlloc((variptr_u *)buf, (variptr_u *)buf_end, NuStrLen(parser->word_buf) + 1);
+                            DefinedLocatorNames[DefinedLocatorCount] = s;
+                            NuStrCpy(s, parser->word_buf);
+                            DefinedLocatorCount++;
+                        }
+                    }
+                }
+            }
+        }
     }
-  }
-  NuFileClose(file);
+    NuFileClose(file);
 }
 
 i16 DefinedLocators_FindIX(char *name) {
-  if (DefinedLocatorNames != 0) {
-    for (i32 i = 0; i < DefinedLocatorCount; i++) {
-      char *locator = DefinedLocatorNames[i];
-      if (locator != 0 && NuStrICmp(locator, name) == 0)
-        return i;
+    if (DefinedLocatorNames != 0) {
+        for (i32 i = 0; i < DefinedLocatorCount; i++) {
+            char *locator = DefinedLocatorNames[i];
+            if (locator != 0 && NuStrICmp(locator, name) == 0) {
+                return i;
+            }
+        }
     }
-  }
-  return -1;
+    return -1;
 }
 
 NUFPAR *NuFParCreateMem(char *name, char *buffer, i32 bufferSize);
@@ -802,46 +806,50 @@ i32 Text_StripComments(char *text, char *destination, i32 separators);
 i32 CharIDFromName(char *name);
 
 char *DefinedLocator_GetName(i16 i) {
-  if (DefinedLocatorNames && i >= 0 && i < DefinedLocatorCount) {
-    return DefinedLocatorNames[i];
-  }
-  return 0;
+    if (DefinedLocatorNames && i >= 0 && i < DefinedLocatorCount) {
+        return DefinedLocatorNames[i];
+    }
+    return 0;
 }
 
 // from saga legoapi/characters/core/charconfig.cpp
-static i32 RedirectTextFile(char *text, char *filename, i32 name_size,
-                            i32 *char_id) {
-  i32 result = 0;
-  NUFPAR *parser = NuFParCreateMem("redirect", text, 0xffff);
-  if (parser != 0) {
-    while (NuFParGetLine(parser) != 0) {
-      if (Text_StripComments(parser->line_buf, parser->line_buf, 1) == 0)
-        continue;
-      if (NuFParGetWord(parser) == 0)
-        continue;
-      if (NuStrICmp(parser->word_buf, "txt_file") == 0) {
-        if (result == 0 && NuFParGetWord(parser) != 0 &&
-            NuStrLen(parser->word_buf) < name_size) {
-          NuStrCpy(filename, parser->word_buf);
-          result = 1;
-          *char_id = CharIDFromName(filename);
+static i32 RedirectTextFile(char *text, char *filename, i32 name_size, i32 *char_id) {
+    i32 result = 0;
+    NUFPAR *parser = NuFParCreateMem("redirect", text, 0xffff);
+    if (parser != 0) {
+        while (NuFParGetLine(parser) != 0) {
+            if (Text_StripComments(parser->line_buf, parser->line_buf, 1) == 0) {
+                continue;
+            }
+            if (NuFParGetWord(parser) == 0) {
+                continue;
+            }
+            if (NuStrICmp(parser->word_buf, "txt_file") == 0) {
+                if (result == 0 && NuFParGetWord(parser) != 0 && NuStrLen(parser->word_buf) < name_size) {
+                    NuStrCpy(filename, parser->word_buf);
+                    result = 1;
+                    *char_id = CharIDFromName(filename);
+                }
+            } else if (result != 0) {
+                NuFParDestroy(parser);
+                return 2;
+            }
         }
-      } else if (result != 0) {
         NuFParDestroy(parser);
-        return 2;
-      }
     }
-    NuFParDestroy(parser);
-  }
-  return result;
+    return result;
 }
 
-i32 Unk_00620c00(void) { return 0; }
+i32 Unk_00620c00(void) {
+    return 0;
+}
 
 i32 NuFParGetInt(NUFPAR *parser);
+
 void CC_name_id(NUFPAR *parser) {
-  CCS.character->name_id = NuFParGetInt(parser);
+    CCS.character->name_id = NuFParGetInt(parser);
 }
+
 static inline f32 NuFabsU(f32 f);
 
 f32 NuFParGetFloat(NUFPAR *parser);
@@ -851,200 +859,212 @@ f32 NuFParGetFloat(NUFPAR *parser);
 f32 NuFParGetFloat(NUFPAR *parser);
 
 void CC_mass(NUFPAR *parser) {
-  CCS.character->scaled_radius = NuFParGetFloat(parser);
+    CCS.character->scaled_radius = NuFParGetFloat(parser);
 }
 
 void CC_radius(NUFPAR *parser) {
-  CCS.character->collision_radius = NuFParGetFloat(parser);
+    CCS.character->collision_radius = NuFParGetFloat(parser);
 }
 
-void CC_miny(NUFPAR *parser) { CCS.character->bottom = NuFParGetFloat(parser); }
+void CC_miny(NUFPAR *parser) {
+    CCS.character->bottom = NuFParGetFloat(parser);
+}
 
-void CC_maxy(NUFPAR *parser) { CCS.character->top = NuFParGetFloat(parser); }
+void CC_maxy(NUFPAR *parser) {
+    CCS.character->top = NuFParGetFloat(parser);
+}
 
 void CC_scale(NUFPAR *parser) {
-  CCS.character->model_scale = NuFParGetFloat(parser);
+    CCS.character->model_scale = NuFParGetFloat(parser);
 }
 
 struct CHARACTERMODEL_s;
 i32 MakeLayerList_Name(CHARACTERMODEL_s *, i16 *, u32);
 
 void CC_layer(NUFPAR *parser) {
-  if ((CCS.flags & 4) == 0 || CCS.runtime->layer_count >= 32)
-    return;
-  if (NuFParGetWord(parser) == 0 || NuStrLen(parser->word_buf) >= 24)
-    return;
-  NuStrCpy(CCS.runtime->layers[CCS.runtime->layer_count].name,
-           parser->word_buf);
-  u32 bit = NuFParGetInt(parser);
-  if (bit > 31)
-    return;
-  GAMECHARACTERDATA_s *data = CCS.runtime;
-  for (i32 i = 0; i < data->layer_count; ++i) {
-    if (data->layers[i].mask_bit == (i32)bit)
-      return;
-  }
-  data->layers[data->layer_count].mask_bit = bit;
-  CCS.runtime->layers[CCS.runtime->layer_count].hierarchy_layer_index = -1;
-  CCS.runtime->layer_count++;
-  CCS.named_layers = 1;
-  CCS.runtime->make_layer_list = MakeLayerList_Name;
+    if ((CCS.flags & 4) == 0 || CCS.runtime->layer_count >= 32) {
+        return;
+    }
+    if (NuFParGetWord(parser) == 0 || NuStrLen(parser->word_buf) >= 24) {
+        return;
+    }
+    NuStrCpy(CCS.runtime->layers[CCS.runtime->layer_count].name, parser->word_buf);
+    u32 bit = NuFParGetInt(parser);
+    if (bit > 31) {
+        return;
+    }
+    GAMECHARACTERDATA_s *data = CCS.runtime;
+    for (i32 i = 0; i < data->layer_count; ++i) {
+        if (data->layers[i].mask_bit == (i32)bit) {
+            return;
+        }
+    }
+    data->layers[data->layer_count].mask_bit = bit;
+    CCS.runtime->layers[CCS.runtime->layer_count].hierarchy_layer_index = -1;
+    CCS.runtime->layer_count++;
+    CCS.named_layers = 1;
+    CCS.runtime->make_layer_list = MakeLayerList_Name;
 }
 
 static i32 CC_ReadOnOff(NUFPAR *parser) {
-  if (NuFParGetWord(parser) != 0 && NuStrICmp(parser->word_buf, "off") == 0) {
-    return 0;
-  }
-  return 1;
+    if (NuFParGetWord(parser) != 0 && NuStrICmp(parser->word_buf, "off") == 0) {
+        return 0;
+    }
+    return 1;
 }
 
 // One flag word of GAMECHARACTERDATA_s seen as bits (CC_hero and friends
 // assign single bits from an on/off keyword).
 struct CCBits {
-  u32 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1;
-  u32 b8 : 1, b9 : 1, b10 : 1, b11 : 1, b12 : 1, b13 : 1, b14 : 1, b15 : 1;
-  u32 b16 : 1, b17 : 1, b18 : 1, b19 : 1, b20 : 1, b21 : 1, b22 : 1, b23 : 1;
-  u32 b24 : 1, b25 : 1, b26 : 1, b27 : 1, b28 : 1, b29 : 1, b30 : 1, b31 : 1;
+    u32 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1;
+    u32 b8 : 1, b9 : 1, b10 : 1, b11 : 1, b12 : 1, b13 : 1, b14 : 1, b15 : 1;
+    u32 b16 : 1, b17 : 1, b18 : 1, b19 : 1, b20 : 1, b21 : 1, b22 : 1, b23 : 1;
+    u32 b24 : 1, b25 : 1, b26 : 1, b27 : 1, b28 : 1, b29 : 1, b30 : 1, b31 : 1;
 };
 
 void CC_fixed_layers(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b144)->b15 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b144)->b15 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_crowd_character(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b144)->b16 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b144)->b16 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_hair_layer_index(NUFPAR *parser) {
-  if (NuFParGetWord(parser) != 0)
-    CCS.runtime->hair_layer = NuAToI(parser->word_buf);
+    if (NuFParGetWord(parser) != 0) {
+        CCS.runtime->hair_layer = NuAToI(parser->word_buf);
+    }
 }
 
 void CC_hat_layer_index(NUFPAR *parser) {
-  if (NuFParGetWord(parser) != 0)
-    CCS.runtime->hat_layer = NuAToI(parser->word_buf);
+    if (NuFParGetWord(parser) != 0) {
+        CCS.runtime->hat_layer = NuAToI(parser->word_buf);
+    }
 }
 
 void CC_cape_layer_index(NUFPAR *parser) {
-  if (NuFParGetWord(parser) != 0)
-    CCS.runtime->cape_layer = NuAToI(parser->word_buf);
+    if (NuFParGetWord(parser) != 0) {
+        CCS.runtime->cape_layer = NuAToI(parser->word_buf);
+    }
 }
 
 i32 LayerFromName(struct GCDATA_s *character, char *name);
 
 void CC_hair_layer(NUFPAR *parser) {
-  if (NuFParGetWord(parser) != 0)
-    CCS.runtime->hair_layer =
-        (i8)LayerFromName((struct GCDATA_s *)CCS.runtime, parser->word_buf);
+    if (NuFParGetWord(parser) != 0) {
+        CCS.runtime->hair_layer = (i8)LayerFromName((struct GCDATA_s *)CCS.runtime, parser->word_buf);
+    }
 }
 
 void CC_cape_layer(NUFPAR *parser) {
-  if (NuFParGetWord(parser) != 0)
-    CCS.runtime->cape_layer =
-        (i8)LayerFromName((struct GCDATA_s *)CCS.runtime, parser->word_buf);
+    if (NuFParGetWord(parser) != 0) {
+        CCS.runtime->cape_layer = (i8)LayerFromName((struct GCDATA_s *)CCS.runtime, parser->word_buf);
+    }
 }
 
 void CC_hat_layer(NUFPAR *parser) {
-  if (NuFParGetWord(parser) != 0)
-    CCS.runtime->hat_layer =
-        (i8)LayerFromName((struct GCDATA_s *)CCS.runtime, parser->word_buf);
+    if (NuFParGetWord(parser) != 0) {
+        CCS.runtime->hat_layer = (i8)LayerFromName((struct GCDATA_s *)CCS.runtime, parser->word_buf);
+    }
 }
 
 static i32 CC_ParseLayerNumbers(u32 *mask, NUFPAR *parser) {
-  i32 count = 0;
-  *mask = 0;
-  while (NuFParGetWord(parser) != 0) {
-    u32 layer = NuAToI(parser->word_buf);
-    if (layer <= 31) {
-      *mask |= 1u << layer;
-      count++;
+    i32 count = 0;
+    *mask = 0;
+    while (NuFParGetWord(parser) != 0) {
+        u32 layer = NuAToI(parser->word_buf);
+        if (layer <= 31) {
+            *mask |= 1u << layer;
+            count++;
+        }
     }
-  }
-  return count;
+    return count;
 }
 
 static i32 CC_ParseLayerNames(u32 *mask, NUFPAR *parser) {
-  i32 count = 0;
-  *mask = 0;
-  while (NuFParGetWord(parser) != 0) {
-    i32 layer = LayerFromName((struct GCDATA_s *)CCS.runtime, parser->word_buf);
-    if (layer != -1) {
-      *mask |= 1u << layer;
-      count++;
+    i32 count = 0;
+    *mask = 0;
+    while (NuFParGetWord(parser) != 0) {
+        i32 layer = LayerFromName((struct GCDATA_s *)CCS.runtime, parser->word_buf);
+        if (layer != -1) {
+            *mask |= 1u << layer;
+            count++;
+        }
     }
-  }
-  return count;
+    return count;
 }
 
 // out-of-line copy of the dispatcher every CC_layers_* inlines
 static i32 CC_ParseLayers(u32 *mask, NUFPAR *parser) {
-  return CCS.named_layers == 0 ? CC_ParseLayerNumbers(mask, parser)
-                               : CC_ParseLayerNames(mask, parser);
+    return CCS.named_layers == 0 ? CC_ParseLayerNumbers(mask, parser) : CC_ParseLayerNames(mask, parser);
 }
 
 void CC_layers_special(NUFPAR *parser) {
-  u32 *mask = &CCS.runtime->layer_mask_special;
-  i32 count = CC_ParseLayers(mask, parser);
-  if (count != 0)
-    CCS.runtime->layer_mask = CCS.runtime->layer_mask_medium =
-        CCS.runtime->layer_mask_low = CCS.runtime->layer_mask_dead =
+    u32 *mask = &CCS.runtime->layer_mask_special;
+    i32 count = CC_ParseLayers(mask, parser);
+    if (count != 0) {
+        CCS.runtime->layer_mask = CCS.runtime->layer_mask_medium = CCS.runtime->layer_mask_low = CCS.runtime->layer_mask_dead =
             CCS.runtime->layer_mask_special;
+    }
 }
 
 void CC_layers_high(NUFPAR *parser) {
-  u32 *mask = &CCS.runtime->layer_mask;
-  i32 count = CC_ParseLayers(mask, parser);
-  if (count != 0)
-    CCS.runtime->layer_mask_medium = CCS.runtime->layer_mask_low =
-        CCS.runtime->layer_mask;
+    u32 *mask = &CCS.runtime->layer_mask;
+    i32 count = CC_ParseLayers(mask, parser);
+    if (count != 0) {
+        CCS.runtime->layer_mask_medium = CCS.runtime->layer_mask_low = CCS.runtime->layer_mask;
+    }
 }
 
 void CC_layers_medium(NUFPAR *parser) {
-  u32 *mask = &CCS.runtime->layer_mask_medium;
-  i32 count = CC_ParseLayers(mask, parser);
-  if (count != 0)
-    CCS.runtime->layer_mask_low = CCS.runtime->layer_mask_medium;
+    u32 *mask = &CCS.runtime->layer_mask_medium;
+    i32 count = CC_ParseLayers(mask, parser);
+    if (count != 0) {
+        CCS.runtime->layer_mask_low = CCS.runtime->layer_mask_medium;
+    }
 }
 
 void CC_layers_low(NUFPAR *parser) {
-  u32 *mask = &CCS.runtime->layer_mask_low;
-  CC_ParseLayers(mask, parser);
+    u32 *mask = &CCS.runtime->layer_mask_low;
+    CC_ParseLayers(mask, parser);
 }
 
 void CC_layers_dead(NUFPAR *parser) {
-  u32 *mask = &CCS.runtime->layer_mask_dead;
-  CC_ParseLayers(mask, parser);
+    u32 *mask = &CCS.runtime->layer_mask_dead;
+    CC_ParseLayers(mask, parser);
 }
 
 void CC_ride_layersoff(NUFPAR *parser) {
-  u32 *mask = &CCS.runtime->ride_layers_off;
-  CC_ParseLayers(mask, parser);
+    u32 *mask = &CCS.runtime->ride_layers_off;
+    CC_ParseLayers(mask, parser);
 }
 
 void CC_bsa_default(NUFPAR *parser) {
-  if (NuFParGetWord(parser) != 0) {
-    if (NuStrICmp(parser->word_buf, "on") == 0)
-      CCS.flags |= 1;
-    else if (NuStrICmp(parser->word_buf, "off") == 0)
-      CCS.flags &= ~1;
-  }
+    if (NuFParGetWord(parser) != 0) {
+        if (NuStrICmp(parser->word_buf, "on") == 0) {
+            CCS.flags |= 1;
+        } else if (NuStrICmp(parser->word_buf, "off") == 0) {
+            CCS.flags &= ~1;
+        }
+    }
 }
 
-void CC_bsa_always(NUFPAR *parser) { CCS.flags |= 2; }
+void CC_bsa_always(NUFPAR *parser) {
+    CCS.flags |= 2;
+}
 
 i32 NuFParGetWord(NUFPAR *parser);
 int NuAToI(const char *s);
 
 static void ParseFlagOnOff(CHARACTERANIM_s *t, u32 mask, NUFPAR *parser) {
-  t->flags |= mask;
-  if (NuFParGetWord(parser)) {
-    if (NuStrICmp(parser->word_buf, "off") == 0) {
-      t->flags &= ~mask;
+    t->flags |= mask;
+    if (NuFParGetWord(parser)) {
+        if (NuStrICmp(parser->word_buf, "off") == 0) {
+            t->flags &= ~mask;
+        }
     }
-  }
 }
+
 i32 NuFParGetLine(NUFPAR *parser);
 
 struct APIDEBRISSYS_s;
@@ -1053,740 +1073,745 @@ extern APIDEBRISSYS_s *perm_debrissys;
 extern u32 g_unkaca1e8;
 
 struct CCEffect00621390 {
-  i16 character_id;
-  i16 debris_id;
-  i16 action_id;
-  u8 bits_on;
-  u8 bits_off;
-  f32 frame[2];
-  u8 particle_rate;
-  u8 rumble : 1;
-  u8 buzz : 1;
-  u8 judder : 1;
-  u8 aim_up : 1;
-  u8 if_not_blending : 1;
-  u32 flags;
-  u32 locators;
-  u32 surfaces;
-  u8 random;
-  u8 particle_count;
-  i16 sound_id;
-  f32 minimum;
-  f32 maximum;
+    i16 character_id;
+    i16 debris_id;
+    i16 action_id;
+    u8 bits_on;
+    u8 bits_off;
+    f32 frame[2];
+    u8 particle_rate;
+    u8 rumble : 1;
+    u8 buzz : 1;
+    u8 judder : 1;
+    u8 aim_up : 1;
+    u8 if_not_blending : 1;
+    u32 flags;
+    u32 locators;
+    u32 surfaces;
+    u8 random;
+    u8 particle_count;
+    i16 sound_id;
+    f32 minimum;
+    f32 maximum;
 };
 
-static void CC_anim_start(NUFPAR *parser, CHARACTERANIM_s *animation,
-                          i32 character_id, CCEffect00621390 *effects,
-                          i32 *effect_count) {
-  CCEffect00621390 *effect;
-  i16 action_id = animation->animation_id;
-  if (action_id == -1) {
-    return;
-  }
-  effect = &effects[*effect_count];
-  effect->character_id = character_id;
-  effect->debris_id = -1;
-  effect->action_id = animation->animation_id;
-  effect->rumble = 0;
-  effect->buzz = 0;
-  effect->judder = 0;
-  effect->aim_up = 0;
-  effect->if_not_blending = 0;
-  effect->flags = 0x8000;
-  effect->locators = 0;
-  effect->random = 0;
-  effect->particle_count = 0;
-  effect->sound_id = -1;
-  effect->surfaces = 0xffffffff;
-  effect->bits_on = 0;
-  effect->bits_off = 0;
-  effect->frame[0] = 1.0f;
-  effect->frame[1] = 1.0f;
-  effect->minimum = 0.0f;
-  effect->maximum = 0.0f;
-  while (NuFParGetLine(parser) != 0) {
-    if (NuFParGetWord(parser) == 0) {
-      continue;
+static void CC_anim_start(NUFPAR *parser, CHARACTERANIM_s *animation, i32 character_id, CCEffect00621390 *effects, i32 *effect_count) {
+    CCEffect00621390 *effect;
+    i16 action_id = animation->animation_id;
+    if (action_id == -1) {
+        return;
     }
-    if (NuStrICmp(parser->word_buf, "deb_name") == 0) {
-      if (NuFParGetWord(parser) != 0) {
-        if (perm_debrissys != 0) {
-          effect->debris_id =
-              (i16)FindGameDebris(perm_debrissys, parser->word_buf);
-        } else {
-          effect->debris_id = -1;
+    effect = &effects[*effect_count];
+    effect->character_id = character_id;
+    effect->debris_id = -1;
+    effect->action_id = animation->animation_id;
+    effect->rumble = 0;
+    effect->buzz = 0;
+    effect->judder = 0;
+    effect->aim_up = 0;
+    effect->if_not_blending = 0;
+    effect->flags = 0x8000;
+    effect->locators = 0;
+    effect->random = 0;
+    effect->particle_count = 0;
+    effect->sound_id = -1;
+    effect->surfaces = 0xffffffff;
+    effect->bits_on = 0;
+    effect->bits_off = 0;
+    effect->frame[0] = 1.0f;
+    effect->frame[1] = 1.0f;
+    effect->minimum = 0.0f;
+    effect->maximum = 0.0f;
+    while (NuFParGetLine(parser) != 0) {
+        if (NuFParGetWord(parser) == 0) {
+            continue;
         }
-      }
-    } else if (NuStrICmp(parser->word_buf, "condition") == 0) {
-      if (NuFParGetWord(parser) != 0) {
-        if (NuStrICmp(parser->word_buf, "on_ground") == 0) {
-          effect->flags |= 0x10;
-        } else if (NuStrICmp(parser->word_buf, "under_water") == 0) {
-          effect->flags |= 0x20;
-        } else if (NuStrICmp(parser->word_buf, "above_water") == 0) {
-          effect->flags |= 0x40;
-        } else if (NuStrICmp(parser->word_buf, "intersect_water") == 0) {
-          effect->flags |= 0x80;
+        if (NuStrICmp(parser->word_buf, "deb_name") == 0) {
+            if (NuFParGetWord(parser) != 0) {
+                if (perm_debrissys != 0) {
+                    effect->debris_id = (i16)FindGameDebris(perm_debrissys, parser->word_buf);
+                } else {
+                    effect->debris_id = -1;
+                }
+            }
+        } else if (NuStrICmp(parser->word_buf, "condition") == 0) {
+            if (NuFParGetWord(parser) != 0) {
+                if (NuStrICmp(parser->word_buf, "on_ground") == 0) {
+                    effect->flags |= 0x10;
+                } else if (NuStrICmp(parser->word_buf, "under_water") == 0) {
+                    effect->flags |= 0x20;
+                } else if (NuStrICmp(parser->word_buf, "above_water") == 0) {
+                    effect->flags |= 0x40;
+                } else if (NuStrICmp(parser->word_buf, "intersect_water") == 0) {
+                    effect->flags |= 0x80;
+                }
+            }
+        } else if (NuStrICmp(parser->word_buf, "in_only") == 0) {
+            effect->flags |= 0x100;
+        } else if (NuStrICmp(parser->word_buf, "not_in") == 0) {
+            effect->flags |= 0x200;
+        } else if (NuStrICmp(parser->word_buf, "player_only") == 0) {
+            effect->flags |= 0x400;
+        } else if (NuStrICmp(parser->word_buf, "num_particles") == 0) {
+            const i32 count = NuFParGetInt(parser);
+            if (count > 0) {
+                effect->flags |= 1;
+                effect->particle_count = (u8)count;
+            }
+        } else if (NuStrICmp(parser->word_buf, "aim_particles") == 0 || NuStrICmp(parser->word_buf, "aim_particle") == 0) {
+            effect->flags |= 0x8000000;
+            if (NuFParGetWord(parser) != 0 && NuStrICmp(parser->word_buf, "up") == 0) {
+                effect->aim_up = 1;
+            }
+        } else if (NuStrICmp(parser->word_buf, "frame") == 0 || NuStrICmp(parser->word_buf, "frame1") == 0) {
+            effect->frame[0] = NuFParGetFloat(parser);
+        } else if (NuStrICmp(parser->word_buf, "frame2") == 0) {
+            effect->frame[1] = NuFParGetFloat(parser);
+        } else if (NuStrICmp(parser->word_buf, "random") == 0) {
+            effect->random = (u8)(NuFParGetFloat(parser) * 255.0f);
+        } else if (NuStrICmp(parser->word_buf, "rumble") == 0) {
+            effect->rumble = 1;
+        } else if (NuStrICmp(parser->word_buf, "buzz") == 0) {
+            effect->buzz = 1;
+        } else if (NuStrICmp(parser->word_buf, "judder") == 0) {
+            effect->judder = 1;
+        } else if (NuStrICmp(parser->word_buf, "timing") == 0) {
+            while (NuFParGetWord(parser) != 0) {
+                if (NuStrICmp(parser->word_buf, "constant") == 0) {
+                    effect->flags |= 4;
+                } else if (NuStrICmp(parser->word_buf, "between") == 0) {
+                    effect->flags |= 8;
+                } else if (NuStrICmp(parser->word_buf, "if_not_blending") == 0) {
+                    effect->if_not_blending = 1;
+                }
+            }
+        } else if (NuStrICmp(parser->word_buf, "particles_per_frame") == 0) {
+            i32 rate = abs(NuFParGetInt(parser));
+            if (rate > 255) {
+                rate = 255;
+            }
+            effect->flags |= 1;
+            effect->particle_rate = (u8)rate;
+        } else if (NuStrICmp(parser->word_buf, "particles_per_second") == 0) {
+            i32 rate = abs(NuFParGetInt(parser));
+            if (rate > 255) {
+                rate = 255;
+            }
+            effect->flags |= 0x800001;
+            effect->particle_rate = (u8)rate;
+        } else if (NuStrICmp(parser->word_buf, "locators") == 0) {
+            while (NuFParGetWord(parser) != 0) {
+                const u32 locator = NuAToI(parser->word_buf);
+                if (locator <= 19) {
+                    effect->locators |= 1u << locator;
+                }
+            }
+        } else if (NuStrICmp(parser->word_buf, "sfx") == 0) {
+            if (NuFParGetWord(parser) != 0) {
+                effect->sound_id = (i16)GetSfxId(parser->word_buf);
+            }
+        } else if (NuStrICmp(parser->word_buf, "sfx_2d") == 0) {
+            effect->flags &= ~0x8000;
+        } else if (NuStrICmp(parser->word_buf, "volume") == 0) {
+            effect->minimum = NuFabs(NuFParGetFloat(parser));
+            effect->flags |= 0x10000;
+        } else if (NuStrICmp(parser->word_buf, "surfaces") == 0) {
+            if (NuFParGetWord(parser) != 0 && NuStrICmp(parser->word_buf, "non_solid") == 0) {
+                effect->surfaces = ~g_unkaca1e8;
+            }
+        } else if (NuStrICmp(parser->word_buf, "at_ter_surface") == 0) {
+            effect->flags |= 0x2000;
+        } else if (NuStrICmp(parser->word_buf, "at_obj_bottom") == 0) {
+            effect->flags |= 0x1000;
+        } else if (NuStrICmp(parser->word_buf, "at_locator_average") == 0) {
+            effect->flags |= 0x800;
+        } else if (NuStrICmp(parser->word_buf, "at_ter_layer") == 0) {
+            effect->flags |= 0x4000;
+        } else if (NuStrICmp(parser->word_buf, "min_mode") == 0) {
+            if (NuFParGetWord(parser) != 0) {
+                if (NuStrICmp(parser->word_buf, "xz_speed") == 0) {
+                    effect->flags |= 0x40000;
+                } else if (NuStrICmp(parser->word_buf, "xyz_speed") == 0) {
+                    effect->flags |= 0x100000;
+                }
+            }
+        } else if (NuStrICmp(parser->word_buf, "max_mode") == 0) {
+            if (NuFParGetWord(parser) != 0) {
+                if (NuStrICmp(parser->word_buf, "xz_speed") == 0) {
+                    effect->flags |= 0x80000;
+                } else if (NuStrICmp(parser->word_buf, "xyz_speed") == 0) {
+                    effect->flags |= 0x200000;
+                }
+            }
+        } else if (NuStrICmp(parser->word_buf, "min_val") == 0) {
+            effect->minimum = NuFParGetFloat(parser);
+        } else if (NuStrICmp(parser->word_buf, "max_val") == 0) {
+            effect->maximum = NuFParGetFloat(parser);
+        } else if (NuStrICmp(parser->word_buf, "at_obj_speed") == 0) {
+            effect->flags |= 0x400000;
+        } else if (NuStrICmp(parser->word_buf, "left_footprint") == 0 || NuStrICmp(parser->word_buf, "left_footstep") == 0 ||
+                   NuStrICmp(parser->word_buf, "footstep") == 0) {
+            effect->flags |= 0x1000000;
+        } else if (NuStrICmp(parser->word_buf, "right_footprint") == 0 || NuStrICmp(parser->word_buf, "right_footstep") == 0) {
+            effect->flags |= 0x2000000;
+        } else if (NuStrICmp(parser->word_buf, "use_locator_matrix") == 0) {
+            effect->flags |= 0x4000000;
+        } else if (NuStrICmp(parser->word_buf, "bits_on") == 0) {
+            while (NuFParGetWord(parser) != 0) {
+                const u32 bit = NuAToI(parser->word_buf);
+                if (bit <= 7) {
+                    effect->bits_on |= 1 << bit;
+                }
+            }
+        } else if (NuStrICmp(parser->word_buf, "bits_off") == 0) {
+            while (NuFParGetWord(parser) != 0) {
+                const u32 bit = NuAToI(parser->word_buf);
+                if (bit <= 7) {
+                    effect->bits_off |= 1 << bit;
+                }
+            }
+        } else if (NuStrICmp(parser->word_buf, "hair_layer_on") == 0) {
+            effect->flags |= 0x10000000;
+        } else if (NuStrICmp(parser->word_buf, "hair_layer_off") == 0) {
+            effect->flags |= 0x20000000;
+        } else if (NuStrICmp(parser->word_buf, "hat_layer_off") == 0) {
+            effect->flags |= 0x40000000;
+        } else if (NuStrICmp(parser->word_buf, "effect_end") == 0) {
+            ++*effect_count;
+            break;
         }
-      }
-    } else if (NuStrICmp(parser->word_buf, "in_only") == 0) {
-      effect->flags |= 0x100;
-    } else if (NuStrICmp(parser->word_buf, "not_in") == 0) {
-      effect->flags |= 0x200;
-    } else if (NuStrICmp(parser->word_buf, "player_only") == 0) {
-      effect->flags |= 0x400;
-    } else if (NuStrICmp(parser->word_buf, "num_particles") == 0) {
-      const i32 count = NuFParGetInt(parser);
-      if (count > 0) {
-        effect->flags |= 1;
-        effect->particle_count = (u8)count;
-      }
-    } else if (NuStrICmp(parser->word_buf, "aim_particles") == 0 ||
-               NuStrICmp(parser->word_buf, "aim_particle") == 0) {
-      effect->flags |= 0x8000000;
-      if (NuFParGetWord(parser) != 0 &&
-          NuStrICmp(parser->word_buf, "up") == 0) {
-        effect->aim_up = 1;
-      }
-    } else if (NuStrICmp(parser->word_buf, "frame") == 0 ||
-               NuStrICmp(parser->word_buf, "frame1") == 0) {
-      effect->frame[0] = NuFParGetFloat(parser);
-    } else if (NuStrICmp(parser->word_buf, "frame2") == 0) {
-      effect->frame[1] = NuFParGetFloat(parser);
-    } else if (NuStrICmp(parser->word_buf, "random") == 0) {
-      effect->random = (u8)(NuFParGetFloat(parser) * 255.0f);
-    } else if (NuStrICmp(parser->word_buf, "rumble") == 0) {
-      effect->rumble = 1;
-    } else if (NuStrICmp(parser->word_buf, "buzz") == 0) {
-      effect->buzz = 1;
-    } else if (NuStrICmp(parser->word_buf, "judder") == 0) {
-      effect->judder = 1;
-    } else if (NuStrICmp(parser->word_buf, "timing") == 0) {
-      while (NuFParGetWord(parser) != 0) {
-        if (NuStrICmp(parser->word_buf, "constant") == 0) {
-          effect->flags |= 4;
-        } else if (NuStrICmp(parser->word_buf, "between") == 0) {
-          effect->flags |= 8;
-        } else if (NuStrICmp(parser->word_buf, "if_not_blending") == 0) {
-          effect->if_not_blending = 1;
-        }
-      }
-    } else if (NuStrICmp(parser->word_buf, "particles_per_frame") == 0) {
-      i32 rate = abs(NuFParGetInt(parser));
-      if (rate > 255) {
-        rate = 255;
-      }
-      effect->flags |= 1;
-      effect->particle_rate = (u8)rate;
-    } else if (NuStrICmp(parser->word_buf, "particles_per_second") == 0) {
-      i32 rate = abs(NuFParGetInt(parser));
-      if (rate > 255) {
-        rate = 255;
-      }
-      effect->flags |= 0x800001;
-      effect->particle_rate = (u8)rate;
-    } else if (NuStrICmp(parser->word_buf, "locators") == 0) {
-      while (NuFParGetWord(parser) != 0) {
-        const u32 locator = NuAToI(parser->word_buf);
-        if (locator <= 19) {
-          effect->locators |= 1u << locator;
-        }
-      }
-    } else if (NuStrICmp(parser->word_buf, "sfx") == 0) {
-      if (NuFParGetWord(parser) != 0) {
-        effect->sound_id = (i16)GetSfxId(parser->word_buf);
-      }
-    } else if (NuStrICmp(parser->word_buf, "sfx_2d") == 0) {
-      effect->flags &= ~0x8000;
-    } else if (NuStrICmp(parser->word_buf, "volume") == 0) {
-      effect->minimum = NuFabs(NuFParGetFloat(parser));
-      effect->flags |= 0x10000;
-    } else if (NuStrICmp(parser->word_buf, "surfaces") == 0) {
-      if (NuFParGetWord(parser) != 0 &&
-          NuStrICmp(parser->word_buf, "non_solid") == 0) {
-        effect->surfaces = ~g_unkaca1e8;
-      }
-    } else if (NuStrICmp(parser->word_buf, "at_ter_surface") == 0) {
-      effect->flags |= 0x2000;
-    } else if (NuStrICmp(parser->word_buf, "at_obj_bottom") == 0) {
-      effect->flags |= 0x1000;
-    } else if (NuStrICmp(parser->word_buf, "at_locator_average") == 0) {
-      effect->flags |= 0x800;
-    } else if (NuStrICmp(parser->word_buf, "at_ter_layer") == 0) {
-      effect->flags |= 0x4000;
-    } else if (NuStrICmp(parser->word_buf, "min_mode") == 0) {
-      if (NuFParGetWord(parser) != 0) {
-        if (NuStrICmp(parser->word_buf, "xz_speed") == 0) {
-          effect->flags |= 0x40000;
-        } else if (NuStrICmp(parser->word_buf, "xyz_speed") == 0) {
-          effect->flags |= 0x100000;
-        }
-      }
-    } else if (NuStrICmp(parser->word_buf, "max_mode") == 0) {
-      if (NuFParGetWord(parser) != 0) {
-        if (NuStrICmp(parser->word_buf, "xz_speed") == 0) {
-          effect->flags |= 0x80000;
-        } else if (NuStrICmp(parser->word_buf, "xyz_speed") == 0) {
-          effect->flags |= 0x200000;
-        }
-      }
-    } else if (NuStrICmp(parser->word_buf, "min_val") == 0) {
-      effect->minimum = NuFParGetFloat(parser);
-    } else if (NuStrICmp(parser->word_buf, "max_val") == 0) {
-      effect->maximum = NuFParGetFloat(parser);
-    } else if (NuStrICmp(parser->word_buf, "at_obj_speed") == 0) {
-      effect->flags |= 0x400000;
-    } else if (NuStrICmp(parser->word_buf, "left_footprint") == 0 ||
-               NuStrICmp(parser->word_buf, "left_footstep") == 0 ||
-               NuStrICmp(parser->word_buf, "footstep") == 0) {
-      effect->flags |= 0x1000000;
-    } else if (NuStrICmp(parser->word_buf, "right_footprint") == 0 ||
-               NuStrICmp(parser->word_buf, "right_footstep") == 0) {
-      effect->flags |= 0x2000000;
-    } else if (NuStrICmp(parser->word_buf, "use_locator_matrix") == 0) {
-      effect->flags |= 0x4000000;
-    } else if (NuStrICmp(parser->word_buf, "bits_on") == 0) {
-      while (NuFParGetWord(parser) != 0) {
-        const u32 bit = NuAToI(parser->word_buf);
-        if (bit <= 7) {
-          effect->bits_on |= 1 << bit;
-        }
-      }
-    } else if (NuStrICmp(parser->word_buf, "bits_off") == 0) {
-      while (NuFParGetWord(parser) != 0) {
-        const u32 bit = NuAToI(parser->word_buf);
-        if (bit <= 7) {
-          effect->bits_off |= 1 << bit;
-        }
-      }
-    } else if (NuStrICmp(parser->word_buf, "hair_layer_on") == 0) {
-      effect->flags |= 0x10000000;
-    } else if (NuStrICmp(parser->word_buf, "hair_layer_off") == 0) {
-      effect->flags |= 0x20000000;
-    } else if (NuStrICmp(parser->word_buf, "hat_layer_off") == 0) {
-      effect->flags |= 0x40000000;
-    } else if (NuStrICmp(parser->word_buf, "effect_end") == 0) {
-      ++*effect_count;
-      break;
     }
-  }
 }
 
 struct SGO_Action_s;
 extern SGO_Action_s *g_unk00941cb0;
+
 static void FUN_00621de0(CHARACTERANIM_s *src, char *name) {
-  ((Unk63a1d0Ent *)g_unk00941cb0)[src->animation_id].flags |= 0x40000;
-  if (CCS.flags & 0x40) {
-    CCS.f1c += NuStrLen(name) + 1;
-    NuStrCpy(CCS.animation_names[CCS.animation_count], name);
-    CHARACTERANIM_s *dst;
-    if (CCS.character != 0)
-      dst = &CCS.character->animations[CCS.animation_count];
-    else
-      dst = &CCS.animations[CCS.animation_count];
-    *dst = *src;
-    CCS.animation_count++;
-    CCS.arena->addr += 0x28;
-  } else if (CCS.character != 0 &&
-             (CCS.character != 0 ? CCS.character->animations : 0) != 0) {
-    i32 i;
-    for (i = 0; CCS.character->animations[i].name != 0; i++)
-      if (NuStrICmp(CCS.character->animations[i].name, name) == 0)
-        break;
-    if (i < (u16)CCS.character->animation_count &&
-        CCS.character->animations[i].name != 0) {
-      CHARACTERANIM_s *d = &CCS.character->animations[i];
-      d->flags = (i32)src->flags;
-      d->minimum_repetitions = src->minimum_repetitions;
-      d->maximum_repetitions = src->maximum_repetitions;
-      d->blend_in_time = src->blend_in_time;
-      d->blend_out_time = src->blend_out_time;
-      d->playback_rate = (u8)src->playback_rate;
-      d->movement_speed = src->movement_speed;
-      d->movement_rate_cap = (u8)src->movement_rate_cap;
-      d->speed_x = src->speed_x;
-      d->action_speed = src->action_speed;
-      d->event_frames[0] = src->event_frames[0];
-      d->event_frames[1] = src->event_frames[1];
-      d->event_frames[2] = src->event_frames[2];
-      d->event_frames[3] = src->event_frames[3];
-      d->stop_frame = src->stop_frame;
-      d->locator = src->locator;
+    ((Unk63a1d0Ent *)g_unk00941cb0)[src->animation_id].flags |= 0x40000;
+    if (CCS.flags & 0x40) {
+        CCS.f1c += NuStrLen(name) + 1;
+        NuStrCpy(CCS.animation_names[CCS.animation_count], name);
+        CHARACTERANIM_s *dst;
+        if (CCS.character != 0) {
+            dst = &CCS.character->animations[CCS.animation_count];
+        } else {
+            dst = &CCS.animations[CCS.animation_count];
+        }
+        *dst = *src;
+        CCS.animation_count++;
+        CCS.arena->addr += 0x28;
+    } else if (CCS.character != 0 && (CCS.character != 0 ? CCS.character->animations : 0) != 0) {
+        i32 i;
+        for (i = 0; CCS.character->animations[i].name != 0; i++) {
+            if (NuStrICmp(CCS.character->animations[i].name, name) == 0) {
+                break;
+            }
+        }
+        if (i < (u16)CCS.character->animation_count && CCS.character->animations[i].name != 0) {
+            CHARACTERANIM_s *d = &CCS.character->animations[i];
+            d->flags = (i32)src->flags;
+            d->minimum_repetitions = src->minimum_repetitions;
+            d->maximum_repetitions = src->maximum_repetitions;
+            d->blend_in_time = src->blend_in_time;
+            d->blend_out_time = src->blend_out_time;
+            d->playback_rate = (u8)src->playback_rate;
+            d->movement_speed = src->movement_speed;
+            d->movement_rate_cap = (u8)src->movement_rate_cap;
+            d->speed_x = src->speed_x;
+            d->action_speed = src->action_speed;
+            d->event_frames[0] = src->event_frames[0];
+            d->event_frames[1] = src->event_frames[1];
+            d->event_frames[2] = src->event_frames[2];
+            d->event_frames[3] = src->event_frames[3];
+            d->stop_frame = src->stop_frame;
+            d->locator = src->locator;
+        }
     }
-  }
 }
 
 static f32 CC_get_abs_byte_float(NUFPAR *parser) {
-  f32 f = NuFParGetFloat(parser);
-  f32 v;
-  *(u32 *)&v = *(u32 *)&f & 0x7fffffff;
-  if ((i32)v > 255) {
-    v = 0.0f;
-  }
-  return v;
+    f32 f = NuFParGetFloat(parser);
+    f32 v;
+    *(u32 *)&v = *(u32 *)&f & 0x7fffffff;
+    if ((i32)v > 255) {
+        v = 0.0f;
+    }
+    return v;
 }
+
 #define W (parser->word_buf)
 
 // Stand-ins for the empty 0x00620750 and 0x00620760 as seen with arguments:
 // calls that survive with both arguments pushed fit an empty (...) function.
-static void CharConfigLimitDiagnostic(...) {}
-static void CharConfigWordDiagnostic(...) {}
+static void CharConfigLimitDiagnostic(...) {
+}
+
+static void CharConfigWordDiagnostic(...) {
+}
+
 i32 ActionFromName(const char *name);
 u32 ParseAnimStance(char *name, i32 alternate);
 
 void FUN_00621fa0(NUFPAR *parser) {
-  char name[0x20];
-  u32 st;
-  i32 n;
+    char name[0x20];
+    u32 st;
+    i32 n;
 
-  if (CCS.animation_count >= 0xf6) {
-    CharConfigLimitDiagnostic(0xf6, CCS.character != 0 ? CCS.character->file
-                                                       : "NULL");
-    return;
-  }
-  if (NuFParGetWord(parser) == 0)
-    return;
-  n = NuStrLen(parser->word_buf);
-  if (n > g_unk00acc758)
-    g_unk00acc758 = n;
-  g_unk00acc75c++;
-  if (n >= 0x20) {
-    CharConfigWordDiagnostic(parser->word_buf, 0x20);
-    g_unk00acc764++;
-    NuMemCpy(name, parser->word_buf, n + 1);
-  } else {
-    NuStrLwr(name, parser->word_buf);
-  }
-  CHARACTERANIM_s e = {0};
-  e.animation_id = -1;
-  e.flags = 6;
-  if (CCS.flags & 1) {
-    e.flags |= 8;
-  }
-  e.playback_rate = 0x1e;
-  e.locator = 0xff;
-  e.blend_in_time = 0.2f;
-  e.blend_out_time = 0.2f;
-  while (NuFParGetLine(parser) != 0) {
-    if (NuFParGetWord(parser) == 0)
-      continue;
-    if (NuStrICmp(W, "action") == 0) {
-      if (NuFParGetWord(parser) != 0) {
-        e.animation_id = ActionFromName(W);
-      }
-      if (e.animation_id == -1)
+    if (CCS.animation_count >= 0xf6) {
+        CharConfigLimitDiagnostic(0xf6, CCS.character != 0 ? CCS.character->file : "NULL");
         return;
-      continue;
-    } else if (NuStrICmp(W, "bsa") == 0) {
-      if (NuFParGetWord(parser) == 0)
-        continue;
-      if (NuStrICmp(W, "on") == 0)
-        e.flags |= 8;
-      else if (NuStrICmp(W, "off") == 0)
-        e.flags &= ~8;
-      else
-        continue;
-    } else if (NuStrICmp(W, "cycle") == 0) {
-      if (NuFParGetWord(parser) == 0)
-        continue;
-      if (NuStrICmp(W, "on") == 0)
-        e.flags |= 2;
-      else if (NuStrICmp(W, "off") == 0)
-        e.flags &= ~2;
-      else
-        continue;
-    } else if (NuStrICmp(W, "type") == 0) {
-      if (NuFParGetWord(parser) == 0)
-        continue;
-      if (NuStrICmp(W, "idle") == 0)
-        e.flags |= 0x10;
-      else
-        e.flags &= ~0x10;
-    } else if (NuStrICmp(W, "fpsec") == 0) {
-      n = NuFParGetInt(parser);
-      if (n < -127)
-        n = -127;
-      else if (n > 127)
-        n = 127;
-      e.playback_rate = n;
-      continue;
-    } else if (NuStrICmp(W, "blend_in") == 0) {
-      e.blend_in_time = NuFParGetFloat(parser);
-      continue;
-    } else if (NuStrICmp(W, "blend_out") == 0) {
-      e.blend_out_time = NuFParGetFloat(parser);
-      continue;
-    } else if (NuStrICmp(W, "speedmul_speed") == 0) {
-      e.movement_speed = NuFParGetFloat(parser);
-      continue;
-    } else if (NuStrICmp(W, "speedmul_maxfps") == 0) {
-      n = NuFParGetInt(parser);
-      if (n < -127)
-        n = -127;
-      else if (n > 127)
-        n = 127;
-      e.movement_rate_cap = n;
-      continue;
-    } else if (NuStrICmp(W, "translate") == 0) {
-      ParseFlagOnOff(&e, 0x20, parser);
-      continue;
-    } else if (NuStrICmp(W, "can_play_backwards") == 0) {
-      ParseFlagOnOff(&e, 0x80, parser);
-      continue;
-    } else if (NuStrICmp(W, "footsteps") == 0) {
-      e.flags |= 0x100;
-      while (NuFParGetWord(parser) != 0) {
-        if (NuStrICmp(W, "off") == 0) {
-          e.flags &= 0xffffc6ff;
-          break;
-        } else if (NuStrICmp(W, "4frames") == 0)
-          e.flags |= 0x800;
-        else if (NuStrICmp(W, "judder") == 0)
-          e.flags |= 0x1000;
-        else if (NuStrICmp(W, "shake") == 0)
-          e.flags |= 0x2000;
-      }
-    } else if (NuStrICmp(W, "no_headturn") == 0 ||
-               NuStrICmp(W, "headturn_off") == 0) {
-      e.flags |= 0x40;
-    } else if (NuStrICmp(W, "headturn") == 0) {
-      if (NuFParGetWord(parser) != 0 && NuStrICmp(W, "off") == 0)
-        e.flags |= 0x40;
-      else
-        e.flags &= ~0x40;
-    } else if (NuStrICmp(W, "minreps") == 0) {
-      n = NuFParGetInt(parser);
-      e.minimum_repetitions = abs(n);
-      continue;
-    } else if (NuStrICmp(W, "maxreps") == 0) {
-      n = NuFParGetInt(parser);
-      e.maximum_repetitions = abs(n);
-      continue;
-    } else if (NuStrICmp(W, "speed") == 0 || NuStrICmp(W, "speed_z") == 0 ||
-               NuStrICmp(W, "z_speed") == 0) {
-      e.action_speed = NuFParGetFloat(parser);
-      continue;
-    } else if (NuStrICmp(W, "speed_x") == 0 || NuStrICmp(W, "x_speed") == 0) {
-      e.speed_x = NuFParGetFloat(parser);
-      continue;
-    } else if (NuStrICmp(W, "frame") == 0 || NuStrICmp(W, "frame1") == 0 ||
-               NuStrICmp(W, "frame_hit") == 0) {
-      e.event_frames[0] = (u8)CC_get_abs_byte_float(parser);
-      continue;
-    } else if (NuStrICmp(W, "frame2") == 0 || NuStrICmp(W, "frame_end") == 0) {
-      e.event_frames[1] = (u8)CC_get_abs_byte_float(parser);
-      continue;
-    } else if (NuStrICmp(W, "frame3") == 0 ||
-               NuStrICmp(W, "frame_breakout") == 0 ||
-               NuStrICmp(W, "breakout_frame") == 0) {
-      e.event_frames[2] = (u8)CC_get_abs_byte_float(parser);
-      continue;
-    } else if (NuStrICmp(W, "frame4") == 0 ||
-               NuStrICmp(W, "frame_settle") == 0) {
-      e.event_frames[3] = (u8)CC_get_abs_byte_float(parser);
-      continue;
-    } else if (NuStrICmp(W, "frame_stop") == 0 ||
-               NuStrICmp(W, "stopframe") == 0 ||
-               NuStrICmp(W, "stop_frame") == 0) {
-      e.stop_frame = (u8)CC_get_abs_byte_float(parser);
-      continue;
-    } else if (NuStrICmp(W, "put_items_away") == 0) {
-      e.flags |= 0x100000;
-    } else if (NuStrICmp(W, "gun_off") == 0) {
-      e.flags |= 0x100000;
-    } else if (NuStrICmp(W, "gun_on") == 0) {
-      e.flags |= 0x200000;
-    } else if (NuStrICmp(W, "gun") == 0) {
-      if (NuFParGetWord(parser) == 0)
-        continue;
-      if (NuStrICmp(W, "on") == 0)
-        e.flags |= 0x200000;
-      else if (NuStrICmp(W, "off") == 0)
-        e.flags |= 0x100000;
-      else
-        continue;
-    } else if (NuStrICmp(W, "locator") == 0) {
-      if (NuFParGetWord(parser) != 0) {
-        n = NuAToI(W);
-        if ((u32)n <= 0x13)
-          e.locator = n;
-      }
-      continue;
-    } else if (NuStrICmp(W, "is_punch") == 0) {
-      ParseFlagOnOff(&e, 0x400000, parser);
-      continue;
-    } else if (NuStrICmp(W, "is_kick") == 0) {
-      ParseFlagOnOff(&e, 0x800000, parser);
-      continue;
-    } else if (NuStrICmp(W, "is_whip") == 0) {
-      ParseFlagOnOff(&e, 0x1000000, parser);
-      continue;
-    } else if (NuStrICmp(W, "extra_character_off") == 0) {
-      ParseFlagOnOff(&e, 0x2000000, parser);
-      continue;
-    } else if (NuStrICmp(W, "high") == 0 || NuStrICmp(W, "high_hit") == 0 ||
-               NuStrICmp(W, "hit_high") == 0) {
-      ParseFlagOnOff(&e, 0x4000000, parser);
-      continue;
-    } else if (NuStrICmp(W, "medium") == 0 || NuStrICmp(W, "medium_hit") == 0 ||
-               NuStrICmp(W, "hit_medium") == 0 ||
-               NuStrICmp(W, "med_hit") == 0) {
-      ParseFlagOnOff(&e, 0x8000000, parser);
-      continue;
-    } else if (NuStrICmp(W, "low") == 0 || NuStrICmp(W, "low_hit") == 0 ||
-               NuStrICmp(W, "hit_low") == 0) {
-      ParseFlagOnOff(&e, 0x10000000, parser);
-      continue;
-    } else if (NuStrICmp(W, "start_stance") == 0 ||
-               NuStrICmp(W, "stance_start") == 0) {
-      if (NuFParGetWord(parser) == 0)
-        continue;
-      st = ParseAnimStance(W, 1);
-      if (NuFParGetWord(parser) != 0 && NuStrICmp(W, "off") == 0)
-        e.flags &= ~st;
-      else
-        e.flags |= st;
-    } else if (NuStrICmp(W, "end_stance") == 0 ||
-               NuStrICmp(W, "stance_end") == 0) {
-      if (NuFParGetWord(parser) == 0)
-        continue;
-      st = ParseAnimStance(W, 0);
-      if (NuFParGetWord(parser) != 0 && NuStrICmp(W, "off") == 0)
-        e.flags &= ~st;
-      else
-        e.flags |= st;
-    } else if (NuStrICmp(W, "effect_start") == 0) {
-      if ((CCS.flags & 0x80) && (CCS.flags & 0x40)) {
-        if (CCS.effect_count < 0x20) {
-          CC_anim_start(parser, &e, CCS.character_id,
-                        (CCEffect00621390 *)CCS.effect_scratch,
-                        &CCS.effect_count);
-        }
-      } else {
-        while (NuFParGetLine(parser) != 0) {
-          if (NuFParGetWord(parser) != 0 && NuStrICmp(W, "effect_end") == 0)
-            break;
-        }
-      }
-      continue;
-    } else if (NuStrICmp(W, "anim_end") == 0) {
-      if (e.animation_id == -1)
-        return;
-      if (g_unk00962fe8 == 0 &&
-          ((!(CCS.flags & 2) && e.animation_id != ActionFromName("idle")) ||
-           CCS.character == 0))
-        e.flags &= ~8;
-      FUN_00621de0(&e, name);
-      return;
     }
-  }
+    if (NuFParGetWord(parser) == 0) {
+        return;
+    }
+    n = NuStrLen(parser->word_buf);
+    if (n > g_unk00acc758) {
+        g_unk00acc758 = n;
+    }
+    g_unk00acc75c++;
+    if (n >= 0x20) {
+        CharConfigWordDiagnostic(parser->word_buf, 0x20);
+        g_unk00acc764++;
+        NuMemCpy(name, parser->word_buf, n + 1);
+    } else {
+        NuStrLwr(name, parser->word_buf);
+    }
+    CHARACTERANIM_s e = {0};
+    e.animation_id = -1;
+    e.flags = 6;
+    if (CCS.flags & 1) {
+        e.flags |= 8;
+    }
+    e.playback_rate = 0x1e;
+    e.locator = 0xff;
+    e.blend_in_time = 0.2f;
+    e.blend_out_time = 0.2f;
+    while (NuFParGetLine(parser) != 0) {
+        if (NuFParGetWord(parser) == 0) {
+            continue;
+        }
+        if (NuStrICmp(W, "action") == 0) {
+            if (NuFParGetWord(parser) != 0) {
+                e.animation_id = ActionFromName(W);
+            }
+            if (e.animation_id == -1) {
+                return;
+            }
+            continue;
+        } else if (NuStrICmp(W, "bsa") == 0) {
+            if (NuFParGetWord(parser) == 0) {
+                continue;
+            }
+            if (NuStrICmp(W, "on") == 0) {
+                e.flags |= 8;
+            } else if (NuStrICmp(W, "off") == 0) {
+                e.flags &= ~8;
+            } else {
+                continue;
+            }
+        } else if (NuStrICmp(W, "cycle") == 0) {
+            if (NuFParGetWord(parser) == 0) {
+                continue;
+            }
+            if (NuStrICmp(W, "on") == 0) {
+                e.flags |= 2;
+            } else if (NuStrICmp(W, "off") == 0) {
+                e.flags &= ~2;
+            } else {
+                continue;
+            }
+        } else if (NuStrICmp(W, "type") == 0) {
+            if (NuFParGetWord(parser) == 0) {
+                continue;
+            }
+            if (NuStrICmp(W, "idle") == 0) {
+                e.flags |= 0x10;
+            } else {
+                e.flags &= ~0x10;
+            }
+        } else if (NuStrICmp(W, "fpsec") == 0) {
+            n = NuFParGetInt(parser);
+            if (n < -127) {
+                n = -127;
+            } else if (n > 127) {
+                n = 127;
+            }
+            e.playback_rate = n;
+            continue;
+        } else if (NuStrICmp(W, "blend_in") == 0) {
+            e.blend_in_time = NuFParGetFloat(parser);
+            continue;
+        } else if (NuStrICmp(W, "blend_out") == 0) {
+            e.blend_out_time = NuFParGetFloat(parser);
+            continue;
+        } else if (NuStrICmp(W, "speedmul_speed") == 0) {
+            e.movement_speed = NuFParGetFloat(parser);
+            continue;
+        } else if (NuStrICmp(W, "speedmul_maxfps") == 0) {
+            n = NuFParGetInt(parser);
+            if (n < -127) {
+                n = -127;
+            } else if (n > 127) {
+                n = 127;
+            }
+            e.movement_rate_cap = n;
+            continue;
+        } else if (NuStrICmp(W, "translate") == 0) {
+            ParseFlagOnOff(&e, 0x20, parser);
+            continue;
+        } else if (NuStrICmp(W, "can_play_backwards") == 0) {
+            ParseFlagOnOff(&e, 0x80, parser);
+            continue;
+        } else if (NuStrICmp(W, "footsteps") == 0) {
+            e.flags |= 0x100;
+            while (NuFParGetWord(parser) != 0) {
+                if (NuStrICmp(W, "off") == 0) {
+                    e.flags &= 0xffffc6ff;
+                    break;
+                } else if (NuStrICmp(W, "4frames") == 0) {
+                    e.flags |= 0x800;
+                } else if (NuStrICmp(W, "judder") == 0) {
+                    e.flags |= 0x1000;
+                } else if (NuStrICmp(W, "shake") == 0) {
+                    e.flags |= 0x2000;
+                }
+            }
+        } else if (NuStrICmp(W, "no_headturn") == 0 || NuStrICmp(W, "headturn_off") == 0) {
+            e.flags |= 0x40;
+        } else if (NuStrICmp(W, "headturn") == 0) {
+            if (NuFParGetWord(parser) != 0 && NuStrICmp(W, "off") == 0) {
+                e.flags |= 0x40;
+            } else {
+                e.flags &= ~0x40;
+            }
+        } else if (NuStrICmp(W, "minreps") == 0) {
+            n = NuFParGetInt(parser);
+            e.minimum_repetitions = abs(n);
+            continue;
+        } else if (NuStrICmp(W, "maxreps") == 0) {
+            n = NuFParGetInt(parser);
+            e.maximum_repetitions = abs(n);
+            continue;
+        } else if (NuStrICmp(W, "speed") == 0 || NuStrICmp(W, "speed_z") == 0 || NuStrICmp(W, "z_speed") == 0) {
+            e.action_speed = NuFParGetFloat(parser);
+            continue;
+        } else if (NuStrICmp(W, "speed_x") == 0 || NuStrICmp(W, "x_speed") == 0) {
+            e.speed_x = NuFParGetFloat(parser);
+            continue;
+        } else if (NuStrICmp(W, "frame") == 0 || NuStrICmp(W, "frame1") == 0 || NuStrICmp(W, "frame_hit") == 0) {
+            e.event_frames[0] = (u8)CC_get_abs_byte_float(parser);
+            continue;
+        } else if (NuStrICmp(W, "frame2") == 0 || NuStrICmp(W, "frame_end") == 0) {
+            e.event_frames[1] = (u8)CC_get_abs_byte_float(parser);
+            continue;
+        } else if (NuStrICmp(W, "frame3") == 0 || NuStrICmp(W, "frame_breakout") == 0 || NuStrICmp(W, "breakout_frame") == 0) {
+            e.event_frames[2] = (u8)CC_get_abs_byte_float(parser);
+            continue;
+        } else if (NuStrICmp(W, "frame4") == 0 || NuStrICmp(W, "frame_settle") == 0) {
+            e.event_frames[3] = (u8)CC_get_abs_byte_float(parser);
+            continue;
+        } else if (NuStrICmp(W, "frame_stop") == 0 || NuStrICmp(W, "stopframe") == 0 || NuStrICmp(W, "stop_frame") == 0) {
+            e.stop_frame = (u8)CC_get_abs_byte_float(parser);
+            continue;
+        } else if (NuStrICmp(W, "put_items_away") == 0) {
+            e.flags |= 0x100000;
+        } else if (NuStrICmp(W, "gun_off") == 0) {
+            e.flags |= 0x100000;
+        } else if (NuStrICmp(W, "gun_on") == 0) {
+            e.flags |= 0x200000;
+        } else if (NuStrICmp(W, "gun") == 0) {
+            if (NuFParGetWord(parser) == 0) {
+                continue;
+            }
+            if (NuStrICmp(W, "on") == 0) {
+                e.flags |= 0x200000;
+            } else if (NuStrICmp(W, "off") == 0) {
+                e.flags |= 0x100000;
+            } else {
+                continue;
+            }
+        } else if (NuStrICmp(W, "locator") == 0) {
+            if (NuFParGetWord(parser) != 0) {
+                n = NuAToI(W);
+                if ((u32)n <= 0x13) {
+                    e.locator = n;
+                }
+            }
+            continue;
+        } else if (NuStrICmp(W, "is_punch") == 0) {
+            ParseFlagOnOff(&e, 0x400000, parser);
+            continue;
+        } else if (NuStrICmp(W, "is_kick") == 0) {
+            ParseFlagOnOff(&e, 0x800000, parser);
+            continue;
+        } else if (NuStrICmp(W, "is_whip") == 0) {
+            ParseFlagOnOff(&e, 0x1000000, parser);
+            continue;
+        } else if (NuStrICmp(W, "extra_character_off") == 0) {
+            ParseFlagOnOff(&e, 0x2000000, parser);
+            continue;
+        } else if (NuStrICmp(W, "high") == 0 || NuStrICmp(W, "high_hit") == 0 || NuStrICmp(W, "hit_high") == 0) {
+            ParseFlagOnOff(&e, 0x4000000, parser);
+            continue;
+        } else if (NuStrICmp(W, "medium") == 0 || NuStrICmp(W, "medium_hit") == 0 || NuStrICmp(W, "hit_medium") == 0 ||
+                   NuStrICmp(W, "med_hit") == 0) {
+            ParseFlagOnOff(&e, 0x8000000, parser);
+            continue;
+        } else if (NuStrICmp(W, "low") == 0 || NuStrICmp(W, "low_hit") == 0 || NuStrICmp(W, "hit_low") == 0) {
+            ParseFlagOnOff(&e, 0x10000000, parser);
+            continue;
+        } else if (NuStrICmp(W, "start_stance") == 0 || NuStrICmp(W, "stance_start") == 0) {
+            if (NuFParGetWord(parser) == 0) {
+                continue;
+            }
+            st = ParseAnimStance(W, 1);
+            if (NuFParGetWord(parser) != 0 && NuStrICmp(W, "off") == 0) {
+                e.flags &= ~st;
+            } else {
+                e.flags |= st;
+            }
+        } else if (NuStrICmp(W, "end_stance") == 0 || NuStrICmp(W, "stance_end") == 0) {
+            if (NuFParGetWord(parser) == 0) {
+                continue;
+            }
+            st = ParseAnimStance(W, 0);
+            if (NuFParGetWord(parser) != 0 && NuStrICmp(W, "off") == 0) {
+                e.flags &= ~st;
+            } else {
+                e.flags |= st;
+            }
+        } else if (NuStrICmp(W, "effect_start") == 0) {
+            if ((CCS.flags & 0x80) && (CCS.flags & 0x40)) {
+                if (CCS.effect_count < 0x20) {
+                    CC_anim_start(parser, &e, CCS.character_id, (CCEffect00621390 *)CCS.effect_scratch, &CCS.effect_count);
+                }
+            } else {
+                while (NuFParGetLine(parser) != 0) {
+                    if (NuFParGetWord(parser) != 0 && NuStrICmp(W, "effect_end") == 0) {
+                        break;
+                    }
+                }
+            }
+            continue;
+        } else if (NuStrICmp(W, "anim_end") == 0) {
+            if (e.animation_id == -1) {
+                return;
+            }
+            if (g_unk00962fe8 == 0 && ((!(CCS.flags & 2) && e.animation_id != ActionFromName("idle")) || CCS.character == 0)) {
+                e.flags &= ~8;
+            }
+            FUN_00621de0(&e, name);
+            return;
+        }
+    }
 }
 
 struct AnimIncEntry {
-  char name[0x20];
-  void *data;
-  i32 count;
+    char name[0x20];
+    void *data;
+    i32 count;
 };
 
 void FUN_00622e50(NUFPAR *parser) {
-  if (CCS.source_id == -1 && g_unk00acc760 != 0 && NuFParGetWord(parser) != 0) {
-    AnimIncEntry *set = 0;
-    i32 i = 0;
-    while (i < g_unk00aca858 && set == 0) {
-      if (NuStrICmp(parser->word_buf,
-                    ((AnimIncEntry **)g_unk00acc760)[i]->name) == 0)
-        set = ((AnimIncEntry **)g_unk00acc760)[i];
-      else
-        i++;
+    if (CCS.source_id == -1 && g_unk00acc760 != 0 && NuFParGetWord(parser) != 0) {
+        AnimIncEntry *set = 0;
+        i32 i = 0;
+        while (i < g_unk00aca858 && set == 0) {
+            if (NuStrICmp(parser->word_buf, ((AnimIncEntry **)g_unk00acc760)[i]->name) == 0) {
+                set = ((AnimIncEntry **)g_unk00acc760)[i];
+            } else {
+                i++;
+            }
+        }
+        if (set != 0) {
+            for (i32 j = 0; j < set->count; j++) {
+                FUN_00621de0(&((CHARACTERANIM_s *)set->data)[j], ((CHARACTERANIM_s *)set->data)[j].name);
+            }
+        }
     }
-    if (set != 0) {
-      for (i32 j = 0; j < set->count; j++) {
-        FUN_00621de0(&((CHARACTERANIM_s *)set->data)[j],
-                     ((CHARACTERANIM_s *)set->data)[j].name);
-      }
-    }
-  }
 }
 
 static void CC_set_locator(NUFPAR *parser, i8 *locator) {
-  if (NuFParGetWord(parser) != 0) {
-    i32 value = NuAToI(parser->word_buf);
-    if (value >= -1 && value < 20)
-      *locator = (i8)value;
-  }
+    if (NuFParGetWord(parser) != 0) {
+        i32 value = NuAToI(parser->word_buf);
+        if (value >= -1 && value < 20) {
+            *locator = (i8)value;
+        }
+    }
 }
 
 void CC_collision_locator(NUFPAR *parser) {
-  CC_set_locator(parser, &CCS.runtime->collision_locator);
+    CC_set_locator(parser, &CCS.runtime->collision_locator);
 }
 
 void CC_weapon_locator_1(NUFPAR *parser) {
-  CC_set_locator(parser, &CCS.runtime->weapon_locator[0]);
+    CC_set_locator(parser, &CCS.runtime->weapon_locator[0]);
 }
 
 void CC_weapon_locator_2(NUFPAR *parser) {
-  CC_set_locator(parser, &CCS.runtime->weapon_locator[1]);
+    CC_set_locator(parser, &CCS.runtime->weapon_locator[1]);
 }
 
 void CC_weapon_locator_3(NUFPAR *parser) {
-  CC_set_locator(parser, &CCS.runtime->weapon_locator[2]);
+    CC_set_locator(parser, &CCS.runtime->weapon_locator[2]);
 }
 
 void CC_weapon_locator_4(NUFPAR *parser) {
-  CC_set_locator(parser, &CCS.runtime->weapon_locator[3]);
+    CC_set_locator(parser, &CCS.runtime->weapon_locator[3]);
 }
 
 void CC_weapon_shoot_locator_1(NUFPAR *parser) {
-  CC_set_locator(parser, &CCS.runtime->weapon_shoot_locator[0]);
+    CC_set_locator(parser, &CCS.runtime->weapon_shoot_locator[0]);
 }
 
 void CC_weapon_shoot_locator_2(NUFPAR *parser) {
-  CC_set_locator(parser, &CCS.runtime->weapon_shoot_locator[1]);
+    CC_set_locator(parser, &CCS.runtime->weapon_shoot_locator[1]);
 }
 
 void CC_weapon_shoot_locator_3(NUFPAR *parser) {
-  CC_set_locator(parser, &CCS.runtime->weapon_shoot_locator[2]);
+    CC_set_locator(parser, &CCS.runtime->weapon_shoot_locator[2]);
 }
 
 void CC_weapon_shoot_locator_4(NUFPAR *parser) {
-  CC_set_locator(parser, &CCS.runtime->weapon_shoot_locator[3]);
+    CC_set_locator(parser, &CCS.runtime->weapon_shoot_locator[3]);
 }
 
 void CC_shield_locator(NUFPAR *parser) {
-  CC_set_locator(parser, &CCS.runtime->shield_locator);
+    CC_set_locator(parser, &CCS.runtime->shield_locator);
 }
 
 void CC_throw_locator(NUFPAR *parser) {
-  CC_set_locator(parser, &CCS.runtime->throw_locator);
+    CC_set_locator(parser, &CCS.runtime->throw_locator);
 }
 
 void CC_place_locator(NUFPAR *parser) {
-  CC_set_locator(parser, &CCS.runtime->place_locator);
+    CC_set_locator(parser, &CCS.runtime->place_locator);
 }
 
 void CC_grapple_gun_locator(NUFPAR *parser) {
-  CC_set_locator(parser, &CCS.runtime->grapple_gun_locator);
+    CC_set_locator(parser, &CCS.runtime->grapple_gun_locator);
 }
 
 void CC_grapple_locator(NUFPAR *parser) {
-  CC_set_locator(parser, &CCS.runtime->grapple_locator[0]);
-  CC_set_locator(parser, &CCS.runtime->grapple_locator[1]);
+    CC_set_locator(parser, &CCS.runtime->grapple_locator[0]);
+    CC_set_locator(parser, &CCS.runtime->grapple_locator[1]);
 }
 
 void CC_extra_character_locator(NUFPAR *parser) {
-  CC_set_locator(parser, &CCS.runtime->extra_character_locator);
+    CC_set_locator(parser, &CCS.runtime->extra_character_locator);
 }
 
 void CC_charplatform_locator(NUFPAR *parser) {
-  CC_set_locator(parser, &CCS.runtime->charplatform_locator);
+    CC_set_locator(parser, &CCS.runtime->charplatform_locator);
 }
 
 void CC_cable_locator(NUFPAR *parser) {
-  CC_set_locator(parser, &CCS.runtime->cable_locator);
+    CC_set_locator(parser, &CCS.runtime->cable_locator);
 }
 
 void CC_attracto_count_locator(NUFPAR *parser) {
-  CC_set_locator(parser, &CCS.runtime->attracto_count_locator);
+    CC_set_locator(parser, &CCS.runtime->attracto_count_locator);
 }
 
 void CC_attracto_suck_locator(NUFPAR *parser) {
-  CC_set_locator(parser, &CCS.runtime->attracto_suck_locator);
+    CC_set_locator(parser, &CCS.runtime->attracto_suck_locator);
 }
 
 void CC_pivot_locator_1(NUFPAR *parser) {
-  CC_set_locator(parser, &CCS.runtime->pivot_locator_1);
+    CC_set_locator(parser, &CCS.runtime->pivot_locator_1);
 }
 
 void CC_pivot_locator_2(NUFPAR *parser) {
-  CC_set_locator(parser, &CCS.runtime->pivot_locator_2);
+    CC_set_locator(parser, &CCS.runtime->pivot_locator_2);
 }
 
 void CC_ride_locator(NUFPAR *parser) {
-  CC_set_locator(parser, &CCS.runtime->ride_locator);
+    CC_set_locator(parser, &CCS.runtime->ride_locator);
 }
 
 void CC_poo_locator(NUFPAR *parser) {
-  CC_set_locator(parser, &CCS.runtime->poo_locator);
+    CC_set_locator(parser, &CCS.runtime->poo_locator);
 }
 
 void CC_head_locator(NUFPAR *parser) {
-  CC_set_locator(parser, &CCS.runtime->head_locator);
+    CC_set_locator(parser, &CCS.runtime->head_locator);
 }
 
 void CC_rocket_locator(NUFPAR *parser) {
-  CC_set_locator(parser, &CCS.runtime->rocket_locator);
+    CC_set_locator(parser, &CCS.runtime->rocket_locator);
 }
 
 void CC_thingy_locator(NUFPAR *parser) {
-  CC_set_locator(parser, &CCS.runtime->thingy_locator);
+    CC_set_locator(parser, &CCS.runtime->thingy_locator);
 }
 
 void CC_helmet_locator(NUFPAR *parser) {
-  CC_set_locator(parser, &CCS.runtime->helmet_locator);
+    CC_set_locator(parser, &CCS.runtime->helmet_locator);
 }
 
 void CC_hat_locator(NUFPAR *parser) {
-  CC_set_locator(parser, &CCS.runtime->hat_locator);
+    CC_set_locator(parser, &CCS.runtime->hat_locator);
 }
 
 // MATCH-EXCEPTION: the original inlines this reader into both callers with no
 // out-of-line copy and without rotating the loop; a static inline function
 // leaves a COMDAT in the object, so it is written as a macro.
-#define CC_READ_LOCATOR_INDEX(parser, locator)                                 \
-  (NuFParGetWord(parser) == 0 ? 0                                              \
-                              : (*(locator) = NuAToI((parser)->word_buf), 1))
+#define CC_READ_LOCATOR_INDEX(parser, locator) (NuFParGetWord(parser) == 0 ? 0 : (*(locator) = NuAToI((parser)->word_buf), 1))
 
 void CC_shadow_locators(NUFPAR *parser) {
-  u32 locator;
-  CCS.runtime->shadow_locators = 0;
-  while (CC_READ_LOCATOR_INDEX(parser, &locator)) {
-    if (locator <= 19) {
-      CCS.runtime->shadow_locators |= 1u << locator;
+    u32 locator;
+    CCS.runtime->shadow_locators = 0;
+    while (CC_READ_LOCATOR_INDEX(parser, &locator)) {
+        if (locator <= 19) {
+            CCS.runtime->shadow_locators |= 1u << locator;
+        }
     }
-  }
 }
 
 void CC_thrust_locators(NUFPAR *parser) {
-  u32 locator;
-  CCS.runtime->thrust_locators = 0;
-  while (CC_READ_LOCATOR_INDEX(parser, &locator)) {
-    if (locator <= 19) {
-      CCS.runtime->thrust_locators |= 1u << locator;
+    u32 locator;
+    CCS.runtime->thrust_locators = 0;
+    while (CC_READ_LOCATOR_INDEX(parser, &locator)) {
+        if (locator <= 19) {
+            CCS.runtime->thrust_locators |= 1u << locator;
+        }
     }
-  }
 }
 
 void CC_hand_locators(NUFPAR *parser) {
-  for (i32 i = 0; i < 2; i++) {
-    CCS.runtime->hand_locators[i] = -1;
-    if (NuFParGetWord(parser) != 0) {
-      u32 locator = NuAToI(parser->word_buf);
-      if (locator <= 19)
-        CCS.runtime->hand_locators[i] = (i8)locator;
+    for (i32 i = 0; i < 2; i++) {
+        CCS.runtime->hand_locators[i] = -1;
+        if (NuFParGetWord(parser) != 0) {
+            u32 locator = NuAToI(parser->word_buf);
+            if (locator <= 19) {
+                CCS.runtime->hand_locators[i] = (i8)locator;
+            }
+        }
     }
-  }
 }
 
 void CC_debris_locators(NUFPAR *parser) {
-  for (i32 i = 0; i < 2; i++) {
-    CCS.runtime->debris_locators[i] = -1;
-    if (NuFParGetWord(parser) != 0) {
-      u32 locator = NuAToI(parser->word_buf);
-      if (locator <= 19)
-        CCS.runtime->debris_locators[i] = (i8)locator;
+    for (i32 i = 0; i < 2; i++) {
+        CCS.runtime->debris_locators[i] = -1;
+        if (NuFParGetWord(parser) != 0) {
+            u32 locator = NuAToI(parser->word_buf);
+            if (locator <= 19) {
+                CCS.runtime->debris_locators[i] = (i8)locator;
+            }
+        }
     }
-  }
 }
 
 void CC_backpack_locators(NUFPAR *parser) {
-  for (i32 i = 0; i < 2; i++) {
-    CCS.runtime->backpack_locators[i] = -1;
-    if (NuFParGetWord(parser) != 0) {
-      u32 locator = NuAToI(parser->word_buf);
-      if (locator <= 19)
-        CCS.runtime->backpack_locators[i] = (i8)locator;
+    for (i32 i = 0; i < 2; i++) {
+        CCS.runtime->backpack_locators[i] = -1;
+        if (NuFParGetWord(parser) != 0) {
+            u32 locator = NuAToI(parser->word_buf);
+            if (locator <= 19) {
+                CCS.runtime->backpack_locators[i] = (i8)locator;
+            }
+        }
     }
-  }
 }
 
 i16 DefinedLocators_FindIX(char *name);
@@ -1798,1336 +1823,1378 @@ void NuFParPopCom(NUFPAR *parser);
 
 // parser arrives in esi (static custom convention)
 static i32 ParseStreakCol(NUFPAR *parser) {
-  if (NuFParGetWord(parser) != 0) {
-    if (NuStrICmp(parser->word_buf, "red") == 0)
-      return 0;
-    if (NuStrICmp(parser->word_buf, "green") == 0)
-      return 1;
-    if (NuStrICmp(parser->word_buf, "blue") == 0)
-      return 2;
-    if (NuStrICmp(parser->word_buf, "purple") == 0)
-      return 3;
-    if (NuStrICmp(parser->word_buf, "orange") == 0)
-      return 4;
-  }
-  return -1;
+    if (NuFParGetWord(parser) != 0) {
+        if (NuStrICmp(parser->word_buf, "red") == 0) {
+            return 0;
+        }
+        if (NuStrICmp(parser->word_buf, "green") == 0) {
+            return 1;
+        }
+        if (NuStrICmp(parser->word_buf, "blue") == 0) {
+            return 2;
+        }
+        if (NuStrICmp(parser->word_buf, "purple") == 0) {
+            return 3;
+        }
+        if (NuStrICmp(parser->word_buf, "orange") == 0) {
+            return 4;
+        }
+    }
+    return -1;
 }
 
 u8 StreakTimeCharFromFloat(f32 time);
 
-static void CC_set_streak_locators(NUFPAR *parser, i8 *joints, i8 *col,
-                                   u8 *time) {
-  for (i32 i = 0; i < 2; i++) {
-    joints[i] = -1;
-    if (NuFParGetWord(parser) != 0) {
-      u32 locator = NuAToI(parser->word_buf);
-      if (locator <= 19)
-        joints[i] = locator;
+static void CC_set_streak_locators(NUFPAR *parser, i8 *joints, i8 *col, u8 *time) {
+    for (i32 i = 0; i < 2; i++) {
+        joints[i] = -1;
+        if (NuFParGetWord(parser) != 0) {
+            u32 locator = NuAToI(parser->word_buf);
+            if (locator <= 19) {
+                joints[i] = locator;
+            }
+        }
     }
-  }
-  while (NuFParGetWord(parser) != 0) {
-    if (NuStrICmp(parser->word_buf, "col") == 0 ||
-        NuStrICmp(parser->word_buf, "colour") == 0) {
-      i32 c = ParseStreakCol(parser);
-      if (col != 0)
-        *col = c;
-    } else if (NuStrICmp(parser->word_buf, "time") == 0) {
-      f32 t = NuFParGetFloat(parser);
-      if (time != 0)
-        *time = StreakTimeCharFromFloat(t);
+    while (NuFParGetWord(parser) != 0) {
+        if (NuStrICmp(parser->word_buf, "col") == 0 || NuStrICmp(parser->word_buf, "colour") == 0) {
+            i32 c = ParseStreakCol(parser);
+            if (col != 0) {
+                *col = c;
+            }
+        } else if (NuStrICmp(parser->word_buf, "time") == 0) {
+            f32 t = NuFParGetFloat(parser);
+            if (time != 0) {
+                *time = StreakTimeCharFromFloat(t);
+            }
+        }
     }
-  }
 }
 
 void CC_streak_1_locators(NUFPAR *parser) {
-  CC_set_streak_locators(parser, CCS.runtime->streak_joints[0],
-                         &CCS.runtime->streak_col[0],
-                         &CCS.runtime->streak_time[0]);
+    CC_set_streak_locators(parser, CCS.runtime->streak_joints[0], &CCS.runtime->streak_col[0], &CCS.runtime->streak_time[0]);
 }
 
 void CC_streak_2_locators(NUFPAR *parser) {
-  CC_set_streak_locators(parser, CCS.runtime->streak_joints[1],
-                         &CCS.runtime->streak_col[1],
-                         &CCS.runtime->streak_time[1]);
+    CC_set_streak_locators(parser, CCS.runtime->streak_joints[1], &CCS.runtime->streak_col[1], &CCS.runtime->streak_time[1]);
 }
 
 void CC_streak_3_locators(NUFPAR *parser) {
-  CC_set_streak_locators(parser, CCS.runtime->streak_joints[2],
-                         &CCS.runtime->streak_col[2],
-                         &CCS.runtime->streak_time[2]);
+    CC_set_streak_locators(parser, CCS.runtime->streak_joints[2], &CCS.runtime->streak_col[2], &CCS.runtime->streak_time[2]);
 }
 
 void CC_streak_4_locators(NUFPAR *parser) {
-  CC_set_streak_locators(parser, CCS.runtime->streak_joints[3],
-                         &CCS.runtime->streak_col[3],
-                         &CCS.runtime->streak_time[3]);
+    CC_set_streak_locators(parser, CCS.runtime->streak_joints[3], &CCS.runtime->streak_col[3], &CCS.runtime->streak_time[3]);
 }
 
 void CC_headlight_locator(NUFPAR *parser) {
-  CC_set_locator(parser, &CCS.runtime->headlights[g_unk00962fec].locator);
+    CC_set_locator(parser, &CCS.runtime->headlights[g_unk00962fec].locator);
 }
 
 void CC_headlight_colour(NUFPAR *parser) {
-  CCS.runtime->headlights[g_unk00962fec].colour[0] = NuFParGetFloat(parser);
-  CCS.runtime->headlights[g_unk00962fec].colour[1] = NuFParGetFloat(parser);
-  CCS.runtime->headlights[g_unk00962fec].colour[2] = NuFParGetFloat(parser);
+    CCS.runtime->headlights[g_unk00962fec].colour[0] = NuFParGetFloat(parser);
+    CCS.runtime->headlights[g_unk00962fec].colour[1] = NuFParGetFloat(parser);
+    CCS.runtime->headlights[g_unk00962fec].colour[2] = NuFParGetFloat(parser);
 }
 
 void CC_headlight_angle(NUFPAR *parser) {
-  f32 angle = NuSinApprox(0x4000 -
-                          (i32)((NuFParGetFloat(parser) * 65536.0f) / -360.0f));
-  CCS.runtime->headlights[g_unk00962fec].angle = angle;
+    f32 angle = NuSinApprox(0x4000 - (i32)((NuFParGetFloat(parser) * 65536.0f) / -360.0f));
+    CCS.runtime->headlights[g_unk00962fec].angle = angle;
 }
 
 void CC_headlight_xang(NUFPAR *parser) {
-  f32 f = NuFParGetFloat(parser);
-  CCS.runtime->headlights[g_unk00962fec].xang = (u16)(f * 182.04445f);
+    f32 f = NuFParGetFloat(parser);
+    CCS.runtime->headlights[g_unk00962fec].xang = (u16)(f * 182.04445f);
 }
 
 void CC_headlight_yrot_speed(NUFPAR *parser) {
-  f32 f = NuFParGetFloat(parser);
-  CCS.runtime->headlights[g_unk00962fec].yrot_speed =
-      (i32)(f * 65536.0f / 360.0f);
+    f32 f = NuFParGetFloat(parser);
+    CCS.runtime->headlights[g_unk00962fec].yrot_speed = (i32)(f * 65536.0f / 360.0f);
 }
 
 void CC_headlight_flash_off_time(NUFPAR *parser) {
-  f32 f = NuFParGetFloat(parser);
-  if (f > 0.0f)
-    CCS.runtime->headlights[g_unk00962fec].flash_off_time = f;
+    f32 f = NuFParGetFloat(parser);
+    if (f > 0.0f) {
+        CCS.runtime->headlights[g_unk00962fec].flash_off_time = f;
+    }
 }
 
 void CC_headlight_flash_on_time(NUFPAR *parser) {
-  f32 f = NuFParGetFloat(parser);
-  if (f > 0.0f)
-    CCS.runtime->headlights[g_unk00962fec].flash_on_time = f;
+    f32 f = NuFParGetFloat(parser);
+    if (f > 0.0f) {
+        CCS.runtime->headlights[g_unk00962fec].flash_on_time = f;
+    }
 }
 
 void CC_headlight_start(NUFPAR *parser) {
-  if (parser != 0 && NuFParGetWord(parser) != 0) {
-    g_unk00962fec = NuAToI(parser->word_buf) - 1;
-    if (g_unk00962fec >= 0 && g_unk00962fec < 2) {
-      NuFParPushCom(parser, g_unk00962ff0);
-      while (NuFParGetLine(parser)) {
-        if (NuFParGetWord(parser)) {
-          if (NuStrICmp(parser->word_buf, "}") == 0)
-            break;
-          NuFParInterpretWord(parser);
+    if (parser != 0 && NuFParGetWord(parser) != 0) {
+        g_unk00962fec = NuAToI(parser->word_buf) - 1;
+        if (g_unk00962fec >= 0 && g_unk00962fec < 2) {
+            NuFParPushCom(parser, g_unk00962ff0);
+            while (NuFParGetLine(parser)) {
+                if (NuFParGetWord(parser)) {
+                    if (NuStrICmp(parser->word_buf, "}") == 0) {
+                        break;
+                    }
+                    NuFParInterpretWord(parser);
+                }
+            }
+            NuFParPopCom(parser);
         }
-      }
-      NuFParPopCom(parser);
+        g_unk00962fec = -1;
     }
-    g_unk00962fec = -1;
-  }
 }
 
 void CC_splat_locators(NUFPAR *parser) {
-  CCS.runtime->splat_locators = 0;
-  while (NuFParGetWord(parser) != 0) {
-    u32 locator = NuAToI(parser->word_buf);
-    if (locator <= 19)
-      CCS.runtime->splat_locators |= 1 << locator;
-  }
+    CCS.runtime->splat_locators = 0;
+    while (NuFParGetWord(parser) != 0) {
+        u32 locator = NuAToI(parser->word_buf);
+        if (locator <= 19) {
+            CCS.runtime->splat_locators |= 1 << locator;
+        }
+    }
 }
 
 void CC_define_locator(NUFPAR *parser) {
-  if (NuFParGetWord(parser) != 0) {
-    i32 index = DefinedLocators_FindIX(parser->word_buf);
-    if (index >= 0 && index < 0x10)
-      CCS.runtime->defined_locators[index] = (i8)NuFParGetInt(parser);
-  }
+    if (NuFParGetWord(parser) != 0) {
+        i32 index = DefinedLocators_FindIX(parser->word_buf);
+        if (index >= 0 && index < 0x10) {
+            CCS.runtime->defined_locators[index] = (i8)NuFParGetInt(parser);
+        }
+    }
 }
 
 void CC_boost_locator(NUFPAR *parser) {
-  CC_set_locator(parser, &CCS.runtime->boost_locator);
+    CC_set_locator(parser, &CCS.runtime->boost_locator);
 }
 
 static void CC_set_joint(NUFPAR *parser, i8 *joint) {
-  if (NuFParGetWord(parser) != 0) {
-    i32 value = NuAToI(parser->word_buf);
-    if (value >= 0)
-      *joint = (i8)value;
-  }
+    if (NuFParGetWord(parser) != 0) {
+        i32 value = NuAToI(parser->word_buf);
+        if (value >= 0) {
+            *joint = (i8)value;
+        }
+    }
 }
 
 void CC_head_joint(NUFPAR *parser) {
-  CC_set_joint(parser, &CCS.runtime->head_joint);
+    CC_set_joint(parser, &CCS.runtime->head_joint);
 }
 
 void CC_cloak_joint(NUFPAR *parser) {
-  CC_set_joint(parser, &CCS.runtime->cloak_joint);
+    CC_set_joint(parser, &CCS.runtime->cloak_joint);
 }
 
 void CC_cloak_joint2(NUFPAR *parser) {
-  CC_set_joint(parser, &CCS.runtime->cloak_joint_2);
+    CC_set_joint(parser, &CCS.runtime->cloak_joint_2);
 }
 
 static void CC_set_sfx(NUFPAR *parser, i16 *sfx) {
-  if (NuFParGetWord(parser) != 0)
-    *sfx = (i16)GetSfxId(parser->word_buf);
+    if (NuFParGetWord(parser) != 0) {
+        *sfx = (i16)GetSfxId(parser->word_buf);
+    }
 }
 
-void CC_sfx_die(NUFPAR *parser) { CC_set_sfx(parser, &CCS.runtime->sfx_die); }
+void CC_sfx_die(NUFPAR *parser) {
+    CC_set_sfx(parser, &CCS.runtime->sfx_die);
+}
 
-void CC_sfx_hurt(NUFPAR *parser) { CC_set_sfx(parser, &CCS.runtime->sfx_hurt); }
+void CC_sfx_hurt(NUFPAR *parser) {
+    CC_set_sfx(parser, &CCS.runtime->sfx_hurt);
+}
 
 void CC_sfx_doomed(NUFPAR *parser) {
-  CC_set_sfx(parser, &CCS.runtime->sfx_doomed);
+    CC_set_sfx(parser, &CCS.runtime->sfx_doomed);
 }
 
 void CC_sfx_grunt(NUFPAR *parser) {
-  CC_set_sfx(parser, &CCS.runtime->sfx_grunt);
+    CC_set_sfx(parser, &CCS.runtime->sfx_grunt);
 }
 
 void CC_sfx_engine(NUFPAR *parser) {
-  i16 *engine = &CCS.runtime->sfx_engine;
-  if (NuFParGetWord(parser) != 0) {
-    *engine = (i16)GetSfxId(parser->word_buf);
-  }
-  CCS.runtime->flags14c &= ~0x20;
-  if (NuFParGetWord(parser) != 0 &&
-      NuStrICmp(parser->word_buf, "move_only") == 0) {
-    CCS.runtime->flags14c |= 0x20;
-  }
+    i16 *engine = &CCS.runtime->sfx_engine;
+    if (NuFParGetWord(parser) != 0) {
+        *engine = (i16)GetSfxId(parser->word_buf);
+    }
+    CCS.runtime->flags14c &= ~0x20;
+    if (NuFParGetWord(parser) != 0 && NuStrICmp(parser->word_buf, "move_only") == 0) {
+        CCS.runtime->flags14c |= 0x20;
+    }
 }
 
 void CC_sfx_shoot(NUFPAR *parser) {
-  CC_set_sfx(parser, &CCS.runtime->sfx_shoot);
+    CC_set_sfx(parser, &CCS.runtime->sfx_shoot);
 }
 
 void CC_sfx_footstep(NUFPAR *parser) {
-  CC_set_sfx(parser, (i16 *)&CCS.runtime->sfx_footstep);
+    CC_set_sfx(parser, (i16 *)&CCS.runtime->sfx_footstep);
 }
 
 void CC_sfx_chatter(NUFPAR *parser) {
-  CC_set_sfx(parser, &CCS.runtime->sfx_chatter);
+    CC_set_sfx(parser, &CCS.runtime->sfx_chatter);
 }
 
 void CC_chatter_delay(NUFPAR *parser) {
-  CCS.runtime->chatter_delay = (u8)NuFParGetInt(parser);
+    CCS.runtime->chatter_delay = (u8)NuFParGetInt(parser);
 }
 
 void CC_sfx_sabre(NUFPAR *parser) {
-  CC_set_sfx(parser, &CCS.runtime->sfx_sabre);
+    CC_set_sfx(parser, &CCS.runtime->sfx_sabre);
 }
 
 void CC_sfx_punch(NUFPAR *parser) {
-  CC_set_sfx(parser, &CCS.runtime->sfx_punch);
+    CC_set_sfx(parser, &CCS.runtime->sfx_punch);
 }
 
 void CC_sfx_punch_hit(NUFPAR *parser) {
-  CC_set_sfx(parser, &CCS.runtime->sfx_punch_hit);
+    CC_set_sfx(parser, &CCS.runtime->sfx_punch_hit);
 }
 
 void CC_sfx_beepbeep(NUFPAR *parser) {
-  CC_set_sfx(parser, &CCS.runtime->sfx_beepbeep);
+    CC_set_sfx(parser, &CCS.runtime->sfx_beepbeep);
 }
 
 void CC_sfx_phobia(NUFPAR *parser) {
-  CC_set_sfx(parser, &CCS.runtime->sfx_phobia);
+    CC_set_sfx(parser, &CCS.runtime->sfx_phobia);
 }
 
 void CC_sfx_misc(NUFPAR *parser) {
-  i32 index;
-  for (index = 0; index < 6; index++) {
-    if (CCS.runtime->sfx_misc[index] == -1)
-      break;
-  }
-  if (index < 6 && NuFParGetWord(parser) != 0)
-    CCS.runtime->sfx_misc[index] = (i16)GetSfxId(parser->word_buf);
-  index++;
-  if (index < 6)
-    CCS.runtime->sfx_misc[index] = -1;
+    i32 index;
+    for (index = 0; index < 6; index++) {
+        if (CCS.runtime->sfx_misc[index] == -1) {
+            break;
+        }
+    }
+    if (index < 6 && NuFParGetWord(parser) != 0) {
+        CCS.runtime->sfx_misc[index] = (i16)GetSfxId(parser->word_buf);
+    }
+    index++;
+    if (index < 6) {
+        CCS.runtime->sfx_misc[index] = -1;
+    }
 }
 
-void CC_clear_sfx_misc(NUFPAR *parser) { CCS.runtime->sfx_misc[0] = -1; }
+void CC_clear_sfx_misc(NUFPAR *parser) {
+    CCS.runtime->sfx_misc[0] = -1;
+}
 
 void CC_sfx_land_normal(NUFPAR *parser) {
-  CC_set_sfx(parser, &CCS.runtime->sfx_land_normal);
+    CC_set_sfx(parser, &CCS.runtime->sfx_land_normal);
 }
 
 void CC_sfx_land_lunge(NUFPAR *parser) {
-  CC_set_sfx(parser, &CCS.runtime->sfx_land_lunge);
+    CC_set_sfx(parser, &CCS.runtime->sfx_land_lunge);
 }
 
 void CC_sfx_land_slam(NUFPAR *parser) {
-  CC_set_sfx(parser, &CCS.runtime->sfx_land_slam);
+    CC_set_sfx(parser, &CCS.runtime->sfx_land_slam);
 }
 
 void CC_sfx_land_combatroll(NUFPAR *parser) {
-  CC_set_sfx(parser, &CCS.runtime->sfx_land_combatroll);
+    CC_set_sfx(parser, &CCS.runtime->sfx_land_combatroll);
 }
 
 void CC_sfx_siren(NUFPAR *parser) {
-  CC_set_sfx(parser, &CCS.runtime->sfx_siren);
+    CC_set_sfx(parser, &CCS.runtime->sfx_siren);
 }
 
 void CC_hero(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b148)->b20 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b148)->b20 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_villain(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b148)->b21 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b148)->b21 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_no_collision(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b14c)->b27 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b14c)->b27 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_no_weapon_check(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b14c)->b28 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b14c)->b28 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_smash_vehicle_proximities(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b14c)->b29 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b14c)->b29 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_use_awkward_shapes(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b14c)->b30 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b14c)->b30 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_throw_kill_parts_up(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b14c)->b31 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b14c)->b31 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_cloak_up_angle(NUFPAR *parser) {
-  CCS.runtime->cloak_up_angle = NuFParGetFloat(parser) * 3.1415927f / 180.0f;
+    CCS.runtime->cloak_up_angle = NuFParGetFloat(parser) * 3.1415927f / 180.0f;
 }
 
 void CC_cloak_down_angle(NUFPAR *parser) {
-  CCS.runtime->cloak_down_angle = NuFParGetFloat(parser) * 3.1415927f / 180.0f;
+    CCS.runtime->cloak_down_angle = NuFParGetFloat(parser) * 3.1415927f / 180.0f;
 }
 
 void CC_viewrange(NUFPAR *parser) {
-  CCS.runtime->viewrange = NuFParGetFloat(parser);
+    CCS.runtime->viewrange = NuFParGetFloat(parser);
 }
 
 void CC_heardistance(NUFPAR *parser) {
-  CCS.runtime->heardistance = NuFParGetFloat(parser);
+    CCS.runtime->heardistance = NuFParGetFloat(parser);
 }
 
 void CC_max_viewheight(NUFPAR *parser) {
-  CCS.runtime->max_viewheight = NuFParGetFloat(parser);
+    CCS.runtime->max_viewheight = NuFParGetFloat(parser);
 }
 
 void CC_min_viewheight(NUFPAR *parser) {
-  CCS.runtime->min_viewheight = NuFParGetFloat(parser);
+    CCS.runtime->min_viewheight = NuFParGetFloat(parser);
 }
 
 void CC_mediumres_swapdist(NUFPAR *parser) {
-  CCS.runtime->mediumres_swapdist = NuFParGetFloat(parser);
+    CCS.runtime->mediumres_swapdist = NuFParGetFloat(parser);
 }
 
 void CC_lowres_swapdist(NUFPAR *parser) {
-  CCS.runtime->lowres_swapdist = NuFParGetFloat(parser);
+    CCS.runtime->lowres_swapdist = NuFParGetFloat(parser);
 }
 
 void CC_turn_rate_1(NUFPAR *parser) {
-  f32 rate = NuFParGetFloat(parser);
-  if (rate > 0.0f) {
-    CCS.runtime->turn_rate = rate;
-    CCS.flags |= 0x8;
-  }
+    f32 rate = NuFParGetFloat(parser);
+    if (rate > 0.0f) {
+        CCS.runtime->turn_rate = rate;
+        CCS.flags |= 0x8;
+    }
 }
 
 void CC_turn_rate_2(NUFPAR *parser) {
-  f32 rate = NuFParGetFloat(parser);
-  if (rate > 0.0f) {
-    CCS.runtime->high_speed_turn_rate = rate;
-    CCS.flags |= 0x10;
-  }
+    f32 rate = NuFParGetFloat(parser);
+    if (rate > 0.0f) {
+        CCS.runtime->high_speed_turn_rate = rate;
+        CCS.flags |= 0x10;
+    }
 }
 
 void CC_banking(NUFPAR *parser) {
-  CCS.runtime->banking = NuFParGetFloat(parser);
+    CCS.runtime->banking = NuFParGetFloat(parser);
 }
 
 void CC_banking2(NUFPAR *parser) {
-  CCS.runtime->banking2 = NuFParGetFloat(parser);
+    CCS.runtime->banking2 = NuFParGetFloat(parser);
 }
 
 void CC_thrust_draw_scale(NUFPAR *parser) {
-  CCS.runtime->thrust_draw_scale = NuFParGetFloat(parser);
+    CCS.runtime->thrust_draw_scale = NuFParGetFloat(parser);
 }
 
 void CC_can_be_towed(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b144)->b0 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b144)->b0 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_use_special(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b144)->b1 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b144)->b1 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_get_torpedos(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b144)->b2 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b144)->b2 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_torpedo_target(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b144)->b5 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b144)->b5 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_zap_first(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b144)->b6 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b144)->b6 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_vehicle_explosion(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b144)->b9 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b144)->b9 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_dragbomb(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b144)->b3 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b144)->b3 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_explode_on_impact(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b144)->b7 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b144)->b7 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_immune_to_dragbombs(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b144)->b8 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b144)->b8 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_always_check_anims(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b14c)->b21 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b14c)->b21 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 static void CC_SetGCDataFlagsj(NUFPAR *parser, u32 flags) {
-  CCS.runtime->flags13c |= flags;
-  if (NuFParGetWord(parser) != 0 && NuStrICmp(parser->word_buf, "off") == 0)
-    CCS.runtime->flags13c &= ~flags;
+    CCS.runtime->flags13c |= flags;
+    if (NuFParGetWord(parser) != 0 && NuStrICmp(parser->word_buf, "off") == 0) {
+        CCS.runtime->flags13c &= ~flags;
+    }
 }
 
-void CC_choke(NUFPAR *parser) { CC_SetGCDataFlagsj(parser, 0x2); }
+void CC_choke(NUFPAR *parser) {
+    CC_SetGCDataFlagsj(parser, 0x2);
+}
 
-void CC_lightning(NUFPAR *parser) { CC_SetGCDataFlagsj(parser, 0x4); }
+void CC_lightning(NUFPAR *parser) {
+    CC_SetGCDataFlagsj(parser, 0x4);
+}
 
-void CC_resist_zap(NUFPAR *parser) { CC_SetGCDataFlagsj(parser, 0x4000); }
+void CC_resist_zap(NUFPAR *parser) {
+    CC_SetGCDataFlagsj(parser, 0x4000);
+}
 
-void CC_has_no_turn(NUFPAR *parser) { CC_SetGCDataFlagsj(parser, 0x10000); }
+void CC_has_no_turn(NUFPAR *parser) {
+    CC_SetGCDataFlagsj(parser, 0x10000);
+}
 
-void CC_ghost(NUFPAR *parser) { CC_SetGCDataFlagsj(parser, 0x8000); }
+void CC_ghost(NUFPAR *parser) {
+    CC_SetGCDataFlagsj(parser, 0x8000);
+}
 
 void CC_speed_up_time(NUFPAR *parser) {
-  CCS.runtime->speed_up_time = NuFParGetFloat(parser);
+    CCS.runtime->speed_up_time = NuFParGetFloat(parser);
 }
 
 void CC_slow_down_time(NUFPAR *parser) {
-  CCS.runtime->slow_down_time = NuFParGetFloat(parser);
+    CCS.runtime->slow_down_time = NuFParGetFloat(parser);
 }
 
 void CC_jump_move_speed_scale(NUFPAR *parser) {
-  CCS.runtime->jump_move_speed_scale = NuFParGetFloat(parser);
+    CCS.runtime->jump_move_speed_scale = NuFParGetFloat(parser);
 }
 
 void CC_loop_height(NUFPAR *parser) {
-  CCS.runtime->loop_height = NuFParGetFloat(parser);
+    CCS.runtime->loop_height = NuFParGetFloat(parser);
 }
 
-void CC_no_tiptoe(NUFPAR *parser) { CC_SetGCDataFlagsj(parser, 0x8); }
+void CC_no_tiptoe(NUFPAR *parser) {
+    CC_SetGCDataFlagsj(parser, 0x8);
+}
 
-void CC_already_got_hat(NUFPAR *parser) { CC_SetGCDataFlagsj(parser, 0x10); }
+void CC_already_got_hat(NUFPAR *parser) {
+    CC_SetGCDataFlagsj(parser, 0x10);
+}
 
-void CC_not_got_hat(NUFPAR *parser) { CCS.runtime->flags13c &= ~0x10; }
+void CC_not_got_hat(NUFPAR *parser) {
+    CCS.runtime->flags13c &= ~0x10;
+}
 
-void CC_punch_weapon_out(NUFPAR *parser) { CC_SetGCDataFlagsj(parser, 0x20); }
+void CC_punch_weapon_out(NUFPAR *parser) {
+    CC_SetGCDataFlagsj(parser, 0x20);
+}
 
-void CC_can_take_over(NUFPAR *parser) { CC_SetGCDataFlagsj(parser, 0x40); }
+void CC_can_take_over(NUFPAR *parser) {
+    CC_SetGCDataFlagsj(parser, 0x40);
+}
 
-void CC_turning_circle(NUFPAR *parser) { CC_SetGCDataFlagsj(parser, 0x100); }
+void CC_turning_circle(NUFPAR *parser) {
+    CC_SetGCDataFlagsj(parser, 0x100);
+}
 
-void CC_slide_orientation(NUFPAR *parser) { CC_SetGCDataFlagsj(parser, 0x200); }
+void CC_slide_orientation(NUFPAR *parser) {
+    CC_SetGCDataFlagsj(parser, 0x200);
+}
 
-void CC_can_use_cable(NUFPAR *parser) { CC_SetGCDataFlagsj(parser, 0x400); }
+void CC_can_use_cable(NUFPAR *parser) {
+    CC_SetGCDataFlagsj(parser, 0x400);
+}
 
-void CC_extra_toggle(NUFPAR *parser) { CC_SetGCDataFlagsj(parser, 0x80000000); }
+void CC_extra_toggle(NUFPAR *parser) {
+    CC_SetGCDataFlagsj(parser, 0x80000000);
+}
 
-void CC_can_flatten(NUFPAR *parser) { CC_SetGCDataFlagsj(parser, 0x1000); }
+void CC_can_flatten(NUFPAR *parser) {
+    CC_SetGCDataFlagsj(parser, 0x1000);
+}
 
-void CC_tightrope_walk(NUFPAR *parser) { CC_SetGCDataFlagsj(parser, 0x80000); }
+void CC_tightrope_walk(NUFPAR *parser) {
+    CC_SetGCDataFlagsj(parser, 0x80000);
+}
 
-void CC_car_wheels(NUFPAR *parser) { CC_SetGCDataFlagsj(parser, 0x100000); }
+void CC_car_wheels(NUFPAR *parser) {
+    CC_SetGCDataFlagsj(parser, 0x100000);
+}
 
-void CC_is_a_girl(NUFPAR *parser) { CCS.runtime->flags13c |= 0x20000; }
+void CC_is_a_girl(NUFPAR *parser) {
+    CCS.runtime->flags13c |= 0x20000;
+}
 
-void CC_is_a_boy(NUFPAR *parser) { CCS.runtime->flags13c &= ~0x20000; }
+void CC_is_a_boy(NUFPAR *parser) {
+    CCS.runtime->flags13c &= ~0x20000;
+}
 
 i32 LevelObject_FindIndexFromName(char *name);
 i32 LevelObject_AddExtra(char *name, i32 kind);
 
 void CC_icon(NUFPAR *parser) {
-  if (NuFParGetWord(parser) != 0) {
-    CCS.character->icon_model = LevelObject_FindIndexFromName(parser->word_buf);
-    if (CCS.character->icon_model == -1 && g_unk00aca85c != 0 &&
-        LevelObject_AddExtra(parser->word_buf, 3) != 0) {
-      CCS.character->icon_model =
-          LevelObject_FindIndexFromName(parser->word_buf);
-      NuStrCat(parser->word_buf, "1");
-      LevelObject_AddExtra(parser->word_buf, 3);
+    if (NuFParGetWord(parser) != 0) {
+        CCS.character->icon_model = LevelObject_FindIndexFromName(parser->word_buf);
+        if (CCS.character->icon_model == -1 && g_unk00aca85c != 0 && LevelObject_AddExtra(parser->word_buf, 3) != 0) {
+            CCS.character->icon_model = LevelObject_FindIndexFromName(parser->word_buf);
+            NuStrCat(parser->word_buf, "1");
+            LevelObject_AddExtra(parser->word_buf, 3);
+        }
     }
-  }
 }
 
 void CC_weapon(NUFPAR *parser) {
-  if (NuFParGetWord(parser) != 0) {
-    CCS.runtime->weapon_model = LevelObject_FindIndexFromName(parser->word_buf);
-    if (CCS.runtime->weapon_model == -1 && g_unk00aca85c != 0) {
-      char name[96];
-      i32 kind = 0;
-      NuStrCpy(name, parser->word_buf);
-      while (NuFParGetWord(parser) != 0) {
-        if (NuStrICmp(parser->word_buf, "level_scene") == 0)
-          kind = 1;
-        else if (NuStrICmp(parser->word_buf, "area_scene") == 0)
-          kind = 2;
-        else if (NuStrICmp(parser->word_buf, "icon_scene") == 0)
-          kind = 3;
-        else if (NuStrICmp(parser->word_buf, "vehicle_scene") == 0)
-          kind = 5;
-      }
-      if (LevelObject_AddExtra(name, kind) != 0)
-        CCS.runtime->weapon_model = LevelObject_FindIndexFromName(name);
+    if (NuFParGetWord(parser) != 0) {
+        CCS.runtime->weapon_model = LevelObject_FindIndexFromName(parser->word_buf);
+        if (CCS.runtime->weapon_model == -1 && g_unk00aca85c != 0) {
+            char name[96];
+            i32 kind = 0;
+            NuStrCpy(name, parser->word_buf);
+            while (NuFParGetWord(parser) != 0) {
+                if (NuStrICmp(parser->word_buf, "level_scene") == 0) {
+                    kind = 1;
+                } else if (NuStrICmp(parser->word_buf, "area_scene") == 0) {
+                    kind = 2;
+                } else if (NuStrICmp(parser->word_buf, "icon_scene") == 0) {
+                    kind = 3;
+                } else if (NuStrICmp(parser->word_buf, "vehicle_scene") == 0) {
+                    kind = 5;
+                }
+            }
+            if (LevelObject_AddExtra(name, kind) != 0) {
+                CCS.runtime->weapon_model = LevelObject_FindIndexFromName(name);
+            }
+        }
     }
-  }
 }
 
 i16 PlayerItemType_FindIXFromName(char *name);
 
 void CC_default_item(NUFPAR *parser) {
-  if ((CCS.flags & 0x100) == 0) {
-    CCS.flags |= 0x100;
-    for (i32 i = 0; i < 5; i++)
-      CCS.runtime->default_items[i] = -1;
-  }
-  if (NuFParGetWord(parser) != 0) {
-    i32 i;
-    for (i = 0; i < 5; i++) {
-      if (CCS.runtime->default_items[i] == -1)
-        break;
+    if ((CCS.flags & 0x100) == 0) {
+        CCS.flags |= 0x100;
+        for (i32 i = 0; i < 5; i++) {
+            CCS.runtime->default_items[i] = -1;
+        }
     }
-    if (i < 5)
-      CCS.runtime->default_items[i] =
-          PlayerItemType_FindIXFromName(parser->word_buf);
-  }
+    if (NuFParGetWord(parser) != 0) {
+        i32 i;
+        for (i = 0; i < 5; i++) {
+            if (CCS.runtime->default_items[i] == -1) {
+                break;
+            }
+        }
+        if (i < 5) {
+            CCS.runtime->default_items[i] = PlayerItemType_FindIXFromName(parser->word_buf);
+        }
+    }
 }
 
 void CC_clear_default_items(NUFPAR *parser) {
-  CCS.flags |= 0x100;
-  for (i32 i = 0; i < 5; i++)
-    CCS.runtime->default_items[i] = -1;
+    CCS.flags |= 0x100;
+    for (i32 i = 0; i < 5; i++) {
+        CCS.runtime->default_items[i] = -1;
+    }
 }
 
 void CC_shield_hit_points(NUFPAR *parser) {
-  CCS.runtime->shield_hit_points = NuFParGetInt(parser);
+    CCS.runtime->shield_hit_points = NuFParGetInt(parser);
 }
 
 void CC_stop_speed(NUFPAR *parser) {
-  CCS.runtime->stop_speed = NuFParGetFloat(parser);
+    CCS.runtime->stop_speed = NuFParGetFloat(parser);
 }
 
 void CC_idle_speed(NUFPAR *parser) {
-  CCS.runtime->idle_speed = NuFParGetFloat(parser);
+    CCS.runtime->idle_speed = NuFParGetFloat(parser);
 }
 
 void CC_tiptoe_speed(NUFPAR *parser) {
-  CCS.runtime->tiptoe_speed = NuFParGetFloat(parser);
+    CCS.runtime->tiptoe_speed = NuFParGetFloat(parser);
 }
 
 void CC_walk_speed(NUFPAR *parser) {
-  CCS.runtime->walk_speed = NuFParGetFloat(parser);
+    CCS.runtime->walk_speed = NuFParGetFloat(parser);
 }
 
 void CC_run_speed(NUFPAR *parser) {
-  CCS.runtime->run_speed = NuFParGetFloat(parser);
+    CCS.runtime->run_speed = NuFParGetFloat(parser);
 }
 
 void CC_backwards_factor(NUFPAR *parser) {
-  CCS.runtime->backwards_factor = NuFParGetFloat(parser);
+    CCS.runtime->backwards_factor = NuFParGetFloat(parser);
 }
 
 void CC_air_gravity(NUFPAR *parser) {
-  CCS.runtime->air_gravity = NuFParGetFloat(parser);
+    CCS.runtime->air_gravity = NuFParGetFloat(parser);
 }
 
 void CC_jump_speed(NUFPAR *parser) {
-  CCS.runtime->jump_speed = NuFParGetFloat(parser);
+    CCS.runtime->jump_speed = NuFParGetFloat(parser);
 }
 
 void CC_jump_2_speed(NUFPAR *parser) {
-  CCS.runtime->jump_2_speed = NuFParGetFloat(parser);
+    CCS.runtime->jump_2_speed = NuFParGetFloat(parser);
 }
 
 void CC_acceleration(NUFPAR *parser) {
-  CCS.runtime->acceleration = NuFParGetFloat(parser);
+    CCS.runtime->acceleration = NuFParGetFloat(parser);
 }
 
 // keywords "streak" and "streak_col"
 void CC_streak_col(NUFPAR *parser) {
-  CCS.runtime->streak_col[0] = ParseStreakCol(parser);
-  CCS.runtime->streak_col[1] = CCS.runtime->streak_col[0];
-  CCS.runtime->streak_col[2] = CCS.runtime->streak_col[0];
-  CCS.runtime->streak_col[3] = CCS.runtime->streak_col[0];
+    CCS.runtime->streak_col[0] = ParseStreakCol(parser);
+    CCS.runtime->streak_col[1] = CCS.runtime->streak_col[0];
+    CCS.runtime->streak_col[2] = CCS.runtime->streak_col[0];
+    CCS.runtime->streak_col[3] = CCS.runtime->streak_col[0];
 }
 
 void CC_hit_points(NUFPAR *parser) {
-  CCS.runtime->hit_points = NuFParGetInt(parser);
+    CCS.runtime->hit_points = NuFParGetInt(parser);
 }
 
 static void CC_SetCDataFlagsj(NUFPAR *parser, u32 flags) {
-  CCS.character->model_flags |= flags;
-  if (NuFParGetWord(parser) != 0 && NuStrICmp(parser->word_buf, "off") == 0)
-    CCS.character->model_flags &= ~flags;
+    CCS.character->model_flags |= flags;
+    if (NuFParGetWord(parser) != 0 && NuStrICmp(parser->word_buf, "off") == 0) {
+        CCS.character->model_flags &= ~flags;
+    }
 }
 
-void CC_baddie(NUFPAR *parser) { CC_SetCDataFlagsj(parser, 0x4); }
+void CC_baddie(NUFPAR *parser) {
+    CC_SetCDataFlagsj(parser, 0x4);
+}
 
-void CC_jedi(NUFPAR *parser) { CC_SetCDataFlagsj(parser, 0x8); }
+void CC_jedi(NUFPAR *parser) {
+    CC_SetCDataFlagsj(parser, 0x8);
+}
 
-void CC_droid(NUFPAR *parser) { CC_SetCDataFlagsj(parser, 0x10); }
+void CC_droid(NUFPAR *parser) {
+    CC_SetCDataFlagsj(parser, 0x10);
+}
 
-void CC_protocol(NUFPAR *parser) { CC_SetCDataFlagsj(parser, 0x30); }
+void CC_protocol(NUFPAR *parser) {
+    CC_SetCDataFlagsj(parser, 0x30);
+}
 
-void CC_astromech(NUFPAR *parser) { CC_SetCDataFlagsj(parser, 0x50); }
+void CC_astromech(NUFPAR *parser) {
+    CC_SetCDataFlagsj(parser, 0x50);
+}
 
-void CC_cannon(NUFPAR *parser) { CC_SetGCDataFlagsj(parser, 0x800); }
+void CC_cannon(NUFPAR *parser) {
+    CC_SetGCDataFlagsj(parser, 0x800);
+}
 
-void CC_bounty_hunter(NUFPAR *parser) { CC_SetCDataFlagsj(parser, 0x1000000); }
+void CC_bounty_hunter(NUFPAR *parser) {
+    CC_SetCDataFlagsj(parser, 0x1000000);
+}
 
-void CC_blaster(NUFPAR *parser) { CC_SetCDataFlagsj(parser, 0x10000080); }
+void CC_blaster(NUFPAR *parser) {
+    CC_SetCDataFlagsj(parser, 0x10000080);
+}
 
-void CC_teleport(NUFPAR *parser) { CC_SetCDataFlagsj(parser, 0x40000); }
+void CC_teleport(NUFPAR *parser) {
+    CC_SetCDataFlagsj(parser, 0x40000);
+}
 
-void CC_zipup(NUFPAR *parser) { CC_SetCDataFlagsj(parser, 0x100000); }
+void CC_zipup(NUFPAR *parser) {
+    CC_SetCDataFlagsj(parser, 0x100000);
+}
 
-void CC_untargetable(NUFPAR *parser) { CC_SetCDataFlagsj(parser, 0x80000); }
+void CC_untargetable(NUFPAR *parser) {
+    CC_SetCDataFlagsj(parser, 0x80000);
+}
 
-void CC_orientate(NUFPAR *parser) { CC_SetCDataFlagsj(parser, 0x100); }
+void CC_orientate(NUFPAR *parser) {
+    CC_SetCDataFlagsj(parser, 0x100);
+}
 
-void CC_neutral(NUFPAR *parser) { CC_SetCDataFlagsj(parser, 0x200); }
+void CC_neutral(NUFPAR *parser) {
+    CC_SetCDataFlagsj(parser, 0x200);
+}
 
-void CC_complex_shadow(NUFPAR *parser) { CC_SetCDataFlagsj(parser, 0x10000); }
+void CC_complex_shadow(NUFPAR *parser) {
+    CC_SetCDataFlagsj(parser, 0x10000);
+}
 
 void CC_shadow_orientation(NUFPAR *parser) {
-  CC_SetGCDataFlagsj(parser, 0x200000);
+    CC_SetGCDataFlagsj(parser, 0x200000);
 }
 
-void CC_can_open_doors(NUFPAR *parser) { CC_SetCDataFlagsj(parser, 0x400); }
+void CC_can_open_doors(NUFPAR *parser) {
+    CC_SetCDataFlagsj(parser, 0x400);
+}
 
-void CC_non_stick(NUFPAR *parser) { CC_SetCDataFlagsj(parser, 0x800); }
+void CC_non_stick(NUFPAR *parser) {
+    CC_SetCDataFlagsj(parser, 0x800);
+}
 
 void CC_can_shoot_offscreen(NUFPAR *parser) {
-  CC_SetCDataFlagsj(parser, 0x1000);
+    CC_SetCDataFlagsj(parser, 0x1000);
 }
 
-void CC_can_fire(NUFPAR *parser) { CC_SetCDataFlagsj(parser, 0x10000000); }
+void CC_can_fire(NUFPAR *parser) {
+    CC_SetCDataFlagsj(parser, 0x10000000);
+}
 
 i32 BoltType_FindIDByName(char *name, struct BTWorld_s *world);
 
 void CC_bolt_type(NUFPAR *parser) {
-  if (NuFParGetWord(parser) != 0)
-    CCS.runtime->bolt_type = BoltType_FindIDByName(parser->word_buf, 0);
-  else
-    CCS.runtime->bolt_type = -1;
-  CCS.runtime->bolt_type_2 = CCS.runtime->bolt_type;
+    if (NuFParGetWord(parser) != 0) {
+        CCS.runtime->bolt_type = BoltType_FindIDByName(parser->word_buf, 0);
+    } else {
+        CCS.runtime->bolt_type = -1;
+    }
+    CCS.runtime->bolt_type_2 = CCS.runtime->bolt_type;
 }
 
 void CC_not_using_item_sys(NUFPAR *parser) {
-  CCS.runtime->flags148 |= 0x80000000;
+    CCS.runtime->flags148 |= 0x80000000;
 }
 
-void CC_minikit(NUFPAR *parser) { CC_SetCDataFlagsj(parser, 0x4000000); }
+void CC_minikit(NUFPAR *parser) {
+    CC_SetCDataFlagsj(parser, 0x4000000);
+}
 
 void CC_minikit_with_scene(NUFPAR *parser) {
-  CC_SetCDataFlagsj(parser, 0x4000000);
-  ((CCBits *)&CCS.runtime->b144)->b11 = CCS.character->model_flags >> 26;
+    CC_SetCDataFlagsj(parser, 0x4000000);
+    ((CCBits *)&CCS.runtime->b144)->b11 = CCS.character->model_flags >> 26;
 }
 
 void CC_minikit_noscenewhenplayable(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b144)->b22 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b144)->b22 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_lift_hover(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b144)->b17 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b144)->b17 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_freeze_flash(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b14c)->b22 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b14c)->b22 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_shoot_turning_circle(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b14c)->b23 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b14c)->b23 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_always_regenerate_hearts(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b14c)->b25 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b14c)->b25 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_always_fast_build(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b150)->b1 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b150)->b1 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_flatten_die(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b14c)->b4 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b14c)->b4 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_can_blend_to_shoot(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b14c)->b6 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b14c)->b6 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_can_blend_to_punch(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b14c)->b7 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b14c)->b7 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_supercounter_character(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b14c)->b9 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b14c)->b9 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_critter(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b14c)->b10 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b14c)->b10 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_can_poo(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b148)->b11 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b148)->b11 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_can_super_carry(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b148)->b12 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b148)->b12 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_can_zap(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b148)->b13 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b148)->b13 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_can_electrocute(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b150)->b0 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b150)->b0 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_put_weapon_away_on_shoot(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b148)->b14 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b148)->b14 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_always_stop_to_shoot(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b148)->b15 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b148)->b15 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_second_shot_only(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b148)->b16 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b148)->b16 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_no_start_punch_sfx(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b148)->b17 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b148)->b17 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_single_jump_slam(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b148)->b18 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b148)->b18 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_dont_draw_rider(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b148)->b19 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b148)->b19 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_shoot_backwards(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b148)->b22 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b148)->b22 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_glide_anytime(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b144)->b18 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b144)->b18 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_can_communicate(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b144)->b19 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b144)->b19 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_immune_to_magnets(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b144)->b20 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b144)->b20 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_immune_to_forcepush(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b144)->b21 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b144)->b21 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_cannot_kill(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b144)->b23 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b144)->b23 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_wait_for_weapon_in_out(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b144)->b24 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b144)->b24 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_double_jump_hover(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b144)->b25 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b144)->b25 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_no_category(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b144)->b26 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b144)->b26 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_no_force(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b144)->b27 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b144)->b27 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_white_flash(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b144)->b28 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b144)->b28 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_buck_rider(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b144)->b29 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b144)->b29 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_die_usecurrentlayers(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b144)->b30 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b144)->b30 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_no_weapon_draw(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b148)->b1 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b148)->b1 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_no_jump_fire(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b148)->b2 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b148)->b2 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_hover_over_mud(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b148)->b3 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b148)->b3 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_toggle_if_not_in_collection(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b148)->b4 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b148)->b4 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_toggle_if_in_minikit_bonus(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b148)->b5 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b148)->b5 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_deflect_bolts_in_minikit_bonus(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b148)->b6 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b148)->b6 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_has_grapple(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b148)->b7 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b148)->b7 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_hover_wings(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b148)->b8 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b148)->b8 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_has_whip(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b148)->b9 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b148)->b9 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_can_scream(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b148)->b23 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b148)->b23 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_fight_sequential(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b14c)->b16 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b14c)->b16 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_helicopter(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b14c)->b15 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b14c)->b15 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_super_turn(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b14c)->b26 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b14c)->b26 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
-void CC_respawn(NUFPAR *parser) { CC_SetCDataFlagsj(parser, 0x8000000); }
+void CC_respawn(NUFPAR *parser) {
+    CC_SetCDataFlagsj(parser, 0x8000000);
+}
 
 void CC_vehicle(NUFPAR *parser) {
-  CC_SetCDataFlagsj(parser, 0x2000);
-  CCS.runtime->flags148 |= 0x80000000;
+    CC_SetCDataFlagsj(parser, 0x2000);
+    CCS.runtime->flags148 |= 0x80000000;
 }
 
 void CC_floating_vehicle(NUFPAR *parser) {
-  CC_SetCDataFlagsj(parser, 0x2000);
-  ((CCBits *)&CCS.runtime->b14c)->b13 = CCS.character->model_flags >> 13;
+    CC_SetCDataFlagsj(parser, 0x2000);
+    ((CCBits *)&CCS.runtime->b14c)->b13 = CCS.character->model_flags >> 13;
 }
 
 void CC_flying_vehicle(NUFPAR *parser) {
-  CC_SetCDataFlagsj(parser, 0x2000);
-  ((CCBits *)&CCS.runtime->b14c)->b14 = CCS.character->model_flags >> 13;
+    CC_SetCDataFlagsj(parser, 0x2000);
+    ((CCBits *)&CCS.runtime->b14c)->b14 = CCS.character->model_flags >> 13;
 }
 
 void CC_only_active_when_taken_over(NUFPAR *parser) {
-  CC_SetCDataFlagsj(parser, 0x20000000);
+    CC_SetCDataFlagsj(parser, 0x20000000);
 }
 
-void CC_beast(NUFPAR *parser) { CC_SetCDataFlagsj(parser, 0x40000000); }
+void CC_beast(NUFPAR *parser) {
+    CC_SetCDataFlagsj(parser, 0x40000000);
+}
 
 void CC_prefers_brawling(NUFPAR *parser) {
-  CC_SetCDataFlagsj(parser, 0x80000000);
+    CC_SetCDataFlagsj(parser, 0x80000000);
 }
 
-void CC_dontpush(NUFPAR *parser) { CC_SetCDataFlagsj(parser, 0x4000); }
+void CC_dontpush(NUFPAR *parser) {
+    CC_SetCDataFlagsj(parser, 0x4000);
+}
 
 void CC_dont_move_out_of_way(NUFPAR *parser) {
-  CC_SetGCDataFlagsj(parser, 0x2000);
+    CC_SetGCDataFlagsj(parser, 0x2000);
 }
 
-void CC_dontmove(NUFPAR *parser) { CC_SetGCDataFlagsj(parser, 0x80); }
+void CC_dontmove(NUFPAR *parser) {
+    CC_SetGCDataFlagsj(parser, 0x80);
+}
 
-void CC_jetpack(NUFPAR *parser) { CC_SetCDataFlagsj(parser, 0x8000); }
+void CC_jetpack(NUFPAR *parser) {
+    CC_SetCDataFlagsj(parser, 0x8000);
+}
 
-void CC_oldheadmovement(NUFPAR *parser) { CC_SetCDataFlagsj(parser, 0x20000); }
+void CC_oldheadmovement(NUFPAR *parser) {
+    CC_SetCDataFlagsj(parser, 0x20000);
+}
 
-void CC_atatheadmovement(NUFPAR *parser) { CCS.runtime->flags148 |= 0x400; }
+void CC_atatheadmovement(NUFPAR *parser) {
+    CCS.runtime->flags148 |= 0x400;
+}
 
-void CC_cannotbigjump(NUFPAR *parser) { CC_SetCDataFlagsj(parser, 0x200000); }
+void CC_cannotbigjump(NUFPAR *parser) {
+    CC_SetCDataFlagsj(parser, 0x200000);
+}
 
 void CC_no_offpath_teleport(NUFPAR *parser) {
-  CC_SetCDataFlagsj(parser, 0x400000);
+    CC_SetCDataFlagsj(parser, 0x400000);
 }
 
-void CC_no_kill_parts(NUFPAR *parser) { CC_SetCDataFlagsj(parser, 0x2000000); }
+void CC_no_kill_parts(NUFPAR *parser) {
+    CC_SetCDataFlagsj(parser, 0x2000000);
+}
 
-void CC_high_jump(NUFPAR *parser) { CC_SetGCDataFlagsj(parser, 0x400000); }
+void CC_high_jump(NUFPAR *parser) {
+    CC_SetGCDataFlagsj(parser, 0x400000);
+}
 
-void CC_super_strength(NUFPAR *parser) { CC_SetGCDataFlagsj(parser, 0x800000); }
+void CC_super_strength(NUFPAR *parser) {
+    CC_SetGCDataFlagsj(parser, 0x800000);
+}
 
 struct TRANSFORM_TYPE_s;
 extern TRANSFORM_TYPE_s *TransformTypes;
 
 void CC_transformatron(NUFPAR *parser) {
-  CCS.runtime->flags13c |= 0x1000000;
-  if (NuFParGetWord(parser) != 0 && NuStrICmp(parser->word_buf, "off") == 0)
-    CCS.runtime->flags13c &= ~0x1000000;
-  CCS.runtime->transformatron_type = 0;
-  if (TransformTypes != 0 && parser->word_buf[0] != '\0') {
-    for (i32 i = 0; TransformTypes[i].name != 0; i++) {
-      if (NuStrICmp(parser->word_buf, TransformTypes[i].name) == 0) {
-        CCS.runtime->transformatron_type = i + 1;
-        return;
-      }
+    CCS.runtime->flags13c |= 0x1000000;
+    if (NuFParGetWord(parser) != 0 && NuStrICmp(parser->word_buf, "off") == 0) {
+        CCS.runtime->flags13c &= ~0x1000000;
     }
-  }
+    CCS.runtime->transformatron_type = 0;
+    if (TransformTypes != 0 && parser->word_buf[0] != '\0') {
+        for (i32 i = 0; TransformTypes[i].name != 0; i++) {
+            if (NuStrICmp(parser->word_buf, TransformTypes[i].name) == 0) {
+                CCS.runtime->transformatron_type = i + 1;
+                return;
+            }
+        }
+    }
 }
 
 void CC_bypass_security(NUFPAR *parser) {
-  CC_SetGCDataFlagsj(parser, 0x2000000);
+    CC_SetGCDataFlagsj(parser, 0x2000000);
 }
 
-void CC_techno(NUFPAR *parser) { CC_SetGCDataFlagsj(parser, 0x1); }
+void CC_techno(NUFPAR *parser) {
+    CC_SetGCDataFlagsj(parser, 0x1);
+}
 
 void CC_hazard_protection(NUFPAR *parser) {
-  CC_SetGCDataFlagsj(parser, 0x4000000);
+    CC_SetGCDataFlagsj(parser, 0x4000000);
 }
 
-void CC_wall_jump(NUFPAR *parser) { CC_SetGCDataFlagsj(parser, 0x8000000); }
+void CC_wall_jump(NUFPAR *parser) {
+    CC_SetGCDataFlagsj(parser, 0x8000000);
+}
 
-void CC_got_batarang(NUFPAR *parser) { CC_SetGCDataFlagsj(parser, 0x20000000); }
+void CC_got_batarang(NUFPAR *parser) {
+    CC_SetGCDataFlagsj(parser, 0x20000000);
+}
 
 void CC_tightrope_tilt(NUFPAR *parser) {
-  CC_SetGCDataFlagsj(parser, 0x10000000);
+    CC_SetGCDataFlagsj(parser, 0x10000000);
 }
 
 void CC_combat_roll(NUFPAR *parser) {
-  CCS.runtime->flags13c |= 0x40000000;
-  CCS.runtime->flags144 &= ~0x80000000;
-  CCS.runtime->flags148 &= ~1;
-  while (NuFParGetWord(parser) != 0) {
-    if (NuStrICmp(parser->word_buf, "off") == 0)
-      CCS.runtime->flags13c &= ~0x40000000;
-    else if (NuStrICmp(parser->word_buf, "can_get_up") == 0)
-      CCS.runtime->flags144 |= 0x80000000;
-    else if (NuStrICmp(parser->word_buf, "can_direct_land") == 0)
-      CCS.runtime->flags148 |= 1;
-  }
+    CCS.runtime->flags13c |= 0x40000000;
+    CCS.runtime->flags144 &= ~0x80000000;
+    CCS.runtime->flags148 &= ~1;
+    while (NuFParGetWord(parser) != 0) {
+        if (NuStrICmp(parser->word_buf, "off") == 0) {
+            CCS.runtime->flags13c &= ~0x40000000;
+        } else if (NuStrICmp(parser->word_buf, "can_get_up") == 0) {
+            CCS.runtime->flags144 |= 0x80000000;
+        } else if (NuStrICmp(parser->word_buf, "can_direct_land") == 0) {
+            CCS.runtime->flags148 |= 1;
+        }
+    }
 }
 
 void CC_only_animate_when_taken_over(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b14c)->b19 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b14c)->b19 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_has_scene_element(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b144)->b10 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b144)->b10 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_dont_turn(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b144)->b12 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b144)->b12 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_wheelie(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b14c)->b3 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b14c)->b3 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_no_jump(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b144)->b13 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b144)->b13 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_no_shoot(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b144)->b14 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b144)->b14 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_blobshadow_size(NUFPAR *parser) {
-  CCS.runtime->blobshadow_size = NuFabs(NuFParGetFloat(parser));
+    CCS.runtime->blobshadow_size = NuFabs(NuFParGetFloat(parser));
 }
 
 void CC_blobshadow_alpha(NUFPAR *parser) {
-  CCS.runtime->blobshadow_alpha = NuFParGetInt(parser);
+    CCS.runtime->blobshadow_alpha = NuFParGetInt(parser);
 }
 
 void CC_weight(NUFPAR *parser) {
-  CCS.runtime->weight = NuFabs(NuFParGetFloat(parser));
+    CCS.runtime->weight = NuFabs(NuFParGetFloat(parser));
 }
 
 void CC_stun_die_chance(NUFPAR *parser) {
-  CCS.runtime->stun_die_chance = NuFabs(NuFParGetFloat(parser));
+    CCS.runtime->stun_die_chance = NuFabs(NuFParGetFloat(parser));
 }
 
 void CC_hover_height(NUFPAR *parser) {
-  CCS.runtime->hover_height = NuFParGetFloat(parser);
+    CCS.runtime->hover_height = NuFParGetFloat(parser);
 }
 
 void CC_hover_time(NUFPAR *parser) {
-  CCS.runtime->hover_time = NuFabs(NuFParGetFloat(parser));
+    CCS.runtime->hover_time = NuFabs(NuFParGetFloat(parser));
 }
 
 void CC_maxheadturn(NUFPAR *parser) {
-  CCS.runtime->maxheadturn = NuFParGetFloat(parser) * 3.1415927f / 180.0f;
+    CCS.runtime->maxheadturn = NuFParGetFloat(parser) * 3.1415927f / 180.0f;
 }
 
 void CC_maxheadtilt(NUFPAR *parser) {
-  CCS.runtime->maxheadtilt = NuFParGetFloat(parser) * 3.1415927f / 180.0f;
+    CCS.runtime->maxheadtilt = NuFParGetFloat(parser) * 3.1415927f / 180.0f;
 }
 
 void CC_headrotrate(NUFPAR *parser) {
-  CCS.runtime->headrotrate = NuFParGetFloat(parser) * 3.1415927f / 180.0f;
+    CCS.runtime->headrotrate = NuFParGetFloat(parser) * 3.1415927f / 180.0f;
 }
 
 void CC_coin_value(NUFPAR *parser) {
-  i32 value = NuFParGetInt(parser);
-  if (value > 10000)
-    value = 10000;
-  else if (value < 0)
-    value = 0;
-  CCS.runtime->coin_value = (value / 10) * 10;
+    i32 value = NuFParGetInt(parser);
+    if (value > 10000) {
+        value = 10000;
+    } else if (value < 0) {
+        value = 0;
+    }
+    CCS.runtime->coin_value = (value / 10) * 10;
 }
 
 float NuAToF(const char *s);
 
 static void CC_set_timebaseupdatei(NUFPAR *parser, i32 index) {
-  if (NuFParGetWord(parser) != 0) {
-    f32 distance = NuAToF(parser->word_buf);
     if (NuFParGetWord(parser) != 0) {
-      i32 frames = NuAToI(parser->word_buf);
-      CCS.runtime->ai_update_distance[index] = distance;
-      CCS.runtime->ai_update_interval[index] = frames;
-      CCS.flags |= 0x20;
+        f32 distance = NuAToF(parser->word_buf);
+        if (NuFParGetWord(parser) != 0) {
+            i32 frames = NuAToI(parser->word_buf);
+            CCS.runtime->ai_update_distance[index] = distance;
+            CCS.runtime->ai_update_interval[index] = frames;
+            CCS.flags |= 0x20;
+        }
     }
-  }
 }
 
 // All four pass slot 0 in the shipped code.
 void CC_set_timebaseupdate1(NUFPAR *parser) {
-  CC_set_timebaseupdatei(parser, 0);
+    CC_set_timebaseupdatei(parser, 0);
 }
 
 void CC_set_timebaseupdate2(NUFPAR *parser) {
-  CC_set_timebaseupdatei(parser, 0);
+    CC_set_timebaseupdatei(parser, 0);
 }
 
 void CC_set_timebaseupdate3(NUFPAR *parser) {
-  CC_set_timebaseupdatei(parser, 0);
+    CC_set_timebaseupdatei(parser, 0);
 }
 
 void CC_set_timebaseupdate4(NUFPAR *parser) {
-  CC_set_timebaseupdatei(parser, 0);
+    CC_set_timebaseupdatei(parser, 0);
 }
 
 void CC_rider_action(NUFPAR *parser) {
-  if (NuFParGetWord(parser) != 0)
-    CCS.runtime->rider_action = ActionFromName(parser->word_buf);
+    if (NuFParGetWord(parser) != 0) {
+        CCS.runtime->rider_action = ActionFromName(parser->word_buf);
+    }
 }
 
 void CC_dance_action(NUFPAR *parser) {
-  if (NuFParGetWord(parser) != 0)
-    CCS.runtime->dance_action = ActionFromName(parser->word_buf);
+    if (NuFParGetWord(parser) != 0) {
+        CCS.runtime->dance_action = ActionFromName(parser->word_buf);
+    }
 }
 
 void CC_phobia(NUFPAR *parser) {
-  if (NuFParGetWord(parser) != 0 &&
-      (*(u8(*(*))(char *name)) & g_unk00acc770) != 0) {
-    u8 phobia = (*(u8(*(*))(char *name)) & g_unk00acc770)(parser->word_buf);
-    if (phobia != 0) {
-      if (NuFParGetWord(parser) != 0 && NuStrICmp(parser->word_buf, "off") == 0)
-        CCS.runtime->phobias &= ~phobia;
-      else
-        CCS.runtime->phobias |= phobia;
+    if (NuFParGetWord(parser) != 0 && (*(u8(*(*))(char *name)) & g_unk00acc770) != 0) {
+        u8 phobia = (*(u8(*(*))(char *name)) & g_unk00acc770)(parser->word_buf);
+        if (phobia != 0) {
+            if (NuFParGetWord(parser) != 0 && NuStrICmp(parser->word_buf, "off") == 0) {
+                CCS.runtime->phobias &= ~phobia;
+            } else {
+                CCS.runtime->phobias |= phobia;
+            }
+        }
     }
-  }
 }
 
 void CC_DeflectBolts(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b148)->b24 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b148)->b24 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_HoseLocators(NUFPAR *parser) {
-  i32 i;
-  for (i = 0; i < 4; i++) {
-    if (NuFParGetWord(parser) == 0)
-      break;
-    i32 locator = NuAToI(parser->word_buf);
-    if ((u32)locator > 19)
-      break;
-    CCS.runtime->hose_locators[i] = locator;
-  }
-  for (; i < 4; i++)
-    CCS.runtime->hose_locators[i] = -1;
+    i32 i;
+    for (i = 0; i < 4; i++) {
+        if (NuFParGetWord(parser) == 0) {
+            break;
+        }
+        i32 locator = NuAToI(parser->word_buf);
+        if ((u32)locator > 19) {
+            break;
+        }
+        CCS.runtime->hose_locators[i] = locator;
+    }
+    for (; i < 4; i++) {
+        CCS.runtime->hose_locators[i] = -1;
+    }
 }
 
 void CC_DieAir_PunchChance(NUFPAR *parser) {
-  CCS.runtime->die_air_punch_chance = NuFParGetFloat(parser);
+    CCS.runtime->die_air_punch_chance = NuFParGetFloat(parser);
 }
 
 void CC_NeedsPaddling(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b148)->b25 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b148)->b25 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_CanMindControl(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b148)->b26 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b148)->b26 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_grabber_control(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b148)->b27 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b148)->b27 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_float_high(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b148)->b28 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b148)->b28 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_use_turnmul(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b14c)->b0 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b14c)->b0 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_dont_trigger_vehicle_proximity(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b14c)->b1 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b14c)->b1 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_wall_shuffle_face_wall(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b14c)->b2 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b14c)->b2 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 // NuFabs through an f32 result, on the caller's locals.
 
 void CC_awkward_shape(NUFPAR *parser) {
-  i32 i;
-  f32 f;
-  f32 r;
-  for (i = 0; i < 4; i++) {
-    if (CCS.runtime->awkward_locator[i] == -1)
-      break;
-  }
-  if (i >= 4)
-    return;
-  CCS.runtime->awkward_locator[i] = -1;
-  CCS.runtime->awkward_type[i] = 0;
-  CCS.runtime->awkward_radius[i] = 0.0f;
-  while (NuFParGetWord(parser) != 0) {
-    if (NuStrICmp(parser->word_buf, "locator") == 0) {
-      u32 locator = NuFParGetInt(parser);
-      if (locator <= 19)
-        CCS.runtime->awkward_locator[i] = locator;
-    } else if (NuStrICmp(parser->word_buf, "terrain") == 0) {
-      CCS.runtime->awkward_type[i] = 1;
-    } else if (NuStrICmp(parser->word_buf, "terrain_xz") == 0) {
-      CCS.runtime->awkward_type[i] = 2;
-    } else if (NuStrICmp(parser->word_buf, "terrain_xz_with_radius") == 0) {
-      CCS.runtime->awkward_type[i] = 3;
-    } else if (NuStrICmp(parser->word_buf, "terrain_xz_loc") == 0) {
-      CCS.runtime->awkward_type[i] = 4;
-    } else if (NuStrICmp(parser->word_buf, "radius") == 0) {
-      CCS.runtime->awkward_radius[i] =
-          (f = (NuFParGetFloat(parser)), *(u32 *)&r = *(u32 *)&f & 0x7fffffff,
-           r);
+    i32 i;
+    f32 f;
+    f32 r;
+    for (i = 0; i < 4; i++) {
+        if (CCS.runtime->awkward_locator[i] == -1) {
+            break;
+        }
     }
-  }
+    if (i >= 4) {
+        return;
+    }
+    CCS.runtime->awkward_locator[i] = -1;
+    CCS.runtime->awkward_type[i] = 0;
+    CCS.runtime->awkward_radius[i] = 0.0f;
+    while (NuFParGetWord(parser) != 0) {
+        if (NuStrICmp(parser->word_buf, "locator") == 0) {
+            u32 locator = NuFParGetInt(parser);
+            if (locator <= 19) {
+                CCS.runtime->awkward_locator[i] = locator;
+            }
+        } else if (NuStrICmp(parser->word_buf, "terrain") == 0) {
+            CCS.runtime->awkward_type[i] = 1;
+        } else if (NuStrICmp(parser->word_buf, "terrain_xz") == 0) {
+            CCS.runtime->awkward_type[i] = 2;
+        } else if (NuStrICmp(parser->word_buf, "terrain_xz_with_radius") == 0) {
+            CCS.runtime->awkward_type[i] = 3;
+        } else if (NuStrICmp(parser->word_buf, "terrain_xz_loc") == 0) {
+            CCS.runtime->awkward_type[i] = 4;
+        } else if (NuStrICmp(parser->word_buf, "radius") == 0) {
+            CCS.runtime->awkward_radius[i] = (f = (NuFParGetFloat(parser)), *(u32 *)&r = *(u32 *)&f & 0x7fffffff, r);
+        }
+    }
 }
 
 void CC_wheel_base(NUFPAR *parser) {
-  f32 f;
-  f32 r;
-  f32 back_r;
-  CCS.runtime->flags13c |= 0x200000;
-  CCS.runtime->wheel_pivot = 0;
-  CCS.runtime->flags14c &= ~0x100;
-  while (NuFParGetWord(parser) != 0) {
-    if (NuStrICmp(parser->word_buf, "off") == 0) {
-      CCS.runtime->flags13c &= ~0x200000;
-      return;
-    }
-    if (NuStrICmp(parser->word_buf, "front_x") == 0) {
-      CCS.runtime->wheel_front_x = (f = (NuFParGetFloat(parser)),
-                                    *(u32 *)&r = *(u32 *)&f & 0x7fffffff, r);
-    } else if (NuStrICmp(parser->word_buf, "front_z") == 0) {
-      CCS.runtime->wheel_front_z = NuFParGetFloat(parser);
-    } else if (NuStrICmp(parser->word_buf, "back_x") == 0) {
-      CCS.runtime->wheel_back_x =
-          (f = (NuFParGetFloat(parser)),
-           *(u32 *)&back_r = *(u32 *)&f & 0x7fffffff, back_r);
-    } else if (NuStrICmp(parser->word_buf, "back_z") == 0) {
-      CCS.runtime->wheel_back_z = NuFParGetFloat(parser);
-    } else if (NuStrICmp(parser->word_buf, "pivot") == 0) {
-      if (NuFParGetWord(parser) != 0) {
-        if (NuStrICmp(parser->word_buf, "centre") == 0) {
-          CCS.runtime->wheel_pivot = 1;
-        } else if (NuStrICmp(parser->word_buf, "back_only") == 0) {
-          CCS.runtime->wheel_pivot = 2;
-        } else if (NuStrICmp(parser->word_buf, "front_only") == 0) {
-          CCS.runtime->wheel_pivot = 3;
-        } else if (NuStrICmp(parser->word_buf, "back_to_front") == 0) {
-          CCS.runtime->wheel_pivot = 4;
-        } else if (NuStrICmp(parser->word_buf, "front_to_back") == 0) {
-          CCS.runtime->wheel_pivot = 5;
+    f32 f;
+    f32 r;
+    f32 back_r;
+    CCS.runtime->flags13c |= 0x200000;
+    CCS.runtime->wheel_pivot = 0;
+    CCS.runtime->flags14c &= ~0x100;
+    while (NuFParGetWord(parser) != 0) {
+        if (NuStrICmp(parser->word_buf, "off") == 0) {
+            CCS.runtime->flags13c &= ~0x200000;
+            return;
         }
-      }
-    } else if (NuStrICmp(parser->word_buf, "one_back_wheel") == 0) {
-      CCS.runtime->flags14c |= 0x100;
+        if (NuStrICmp(parser->word_buf, "front_x") == 0) {
+            CCS.runtime->wheel_front_x = (f = (NuFParGetFloat(parser)), *(u32 *)&r = *(u32 *)&f & 0x7fffffff, r);
+        } else if (NuStrICmp(parser->word_buf, "front_z") == 0) {
+            CCS.runtime->wheel_front_z = NuFParGetFloat(parser);
+        } else if (NuStrICmp(parser->word_buf, "back_x") == 0) {
+            CCS.runtime->wheel_back_x = (f = (NuFParGetFloat(parser)), *(u32 *)&back_r = *(u32 *)&f & 0x7fffffff, back_r);
+        } else if (NuStrICmp(parser->word_buf, "back_z") == 0) {
+            CCS.runtime->wheel_back_z = NuFParGetFloat(parser);
+        } else if (NuStrICmp(parser->word_buf, "pivot") == 0) {
+            if (NuFParGetWord(parser) != 0) {
+                if (NuStrICmp(parser->word_buf, "centre") == 0) {
+                    CCS.runtime->wheel_pivot = 1;
+                } else if (NuStrICmp(parser->word_buf, "back_only") == 0) {
+                    CCS.runtime->wheel_pivot = 2;
+                } else if (NuStrICmp(parser->word_buf, "front_only") == 0) {
+                    CCS.runtime->wheel_pivot = 3;
+                } else if (NuStrICmp(parser->word_buf, "back_to_front") == 0) {
+                    CCS.runtime->wheel_pivot = 4;
+                } else if (NuStrICmp(parser->word_buf, "front_to_back") == 0) {
+                    CCS.runtime->wheel_pivot = 5;
+                }
+            }
+        } else if (NuStrICmp(parser->word_buf, "one_back_wheel") == 0) {
+            CCS.runtime->flags14c |= 0x100;
+        }
     }
-  }
 }
 
 void CC_detonator_type(NUFPAR *parser) {
-  CCS.runtime->detonator_type = NuFParGetInt(parser);
+    CCS.runtime->detonator_type = NuFParGetInt(parser);
 }
 
 void CC_swimmer(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b148)->b30 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b148)->b30 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_diver(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b144)->b4 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b144)->b4 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_move_on_rails(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b148)->b29 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b148)->b29 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_deactivate_backtonormal(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b14c)->b11 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b14c)->b11 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_ai_terrain_awkwardshape(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b14c)->b12 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b14c)->b12 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_batarang_target(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b14c)->b17 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b14c)->b17 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_can_scare(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b14c)->b18 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b14c)->b18 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_cannot_freeze(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b14c)->b20 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b14c)->b20 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_sfx_glide_is_brolly(NUFPAR *parser) {
-  ((CCBits *)&CCS.runtime->b14c)->b24 =
-      NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
+    ((CCBits *)&CCS.runtime->b14c)->b24 = NuFParGetWord(parser) == 0 || NuStrICmp(parser->word_buf, "off") != 0;
 }
 
 void CC_backpack_layer(NUFPAR *parser) {
-  i32 i;
-  for (i = 0; i < 4; i++) {
-    if (NuFParGetWord(parser) == 0)
-      break;
-    i32 layer = NuAToI(parser->word_buf);
-    if ((u32)layer > 31)
-      break;
-    CCS.runtime->backpack_layers[i] = layer;
-  }
-  // The shipped code clears the hose locators here, not the layers.
-  for (; i < 4; i++)
-    CCS.runtime->hose_locators[i] = -1;
+    i32 i;
+    for (i = 0; i < 4; i++) {
+        if (NuFParGetWord(parser) == 0) {
+            break;
+        }
+        i32 layer = NuAToI(parser->word_buf);
+        if ((u32)layer > 31) {
+            break;
+        }
+        CCS.runtime->backpack_layers[i] = layer;
+    }
+    // The shipped code clears the hose locators here, not the layers.
+    for (; i < 4; i++) {
+        CCS.runtime->hose_locators[i] = -1;
+    }
 }
 
 struct AnimIncSlot {
-  char *name;
-  char pad4[0x24];
+    char *name;
+    char pad4[0x24];
 };
+
 extern char ConfigBuffer[];
 NUFPAR *NuFParCreate(char *filename);
 void NuFParDestroy(NUFPAR *parser);
@@ -3141,126 +3208,124 @@ extern "C" void *memcpy(void *dst, const void *src, size_t n);
 // Inlined in every caller. The dead `from_end` arm and `align` are inferred:
 // the arm is what makes AnimInclude_Init keep a /GS shadow copy of its last
 // parameter.
-#define AlignCharConfigBuffer(buf, buf_end, from_end)                          \
-  do {                                                                         \
-    i32 align = 4;                                                             \
-    if ((from_end)) {                                                          \
-      (buf_end)->addr = (buf_end)->addr & ~(align - 1);                        \
-    } else {                                                                   \
-      (buf)->addr = ((buf)->addr + align - 1) & ~(align - 1);                  \
-    }                                                                          \
-  } while (0)
+#define AlignCharConfigBuffer(buf, buf_end, from_end)                                                                                      \
+    do {                                                                                                                                   \
+        i32 align = 4;                                                                                                                     \
+        if ((from_end)) {                                                                                                                  \
+            (buf_end)->addr = (buf_end)->addr & ~(align - 1);                                                                              \
+        } else {                                                                                                                           \
+            (buf)->addr = ((buf)->addr + align - 1) & ~(align - 1);                                                                        \
+        }                                                                                                                                  \
+    } while (0)
 
 void AnimInclude_Init(char *filename, VARIPTR *mem, VARIPTR *mem2) {
-  char names[0x31][0x20];
-  char path[0x60];
-  AnimIncEntry list[0x30];
-  void *ptrs[0x30];
-  AlignCharConfigBuffer(mem, mem2, 0);
-  g_unk00acc760 = 0;
-  g_unk00aca858 = 0;
-  if (filename == 0) {
-    return;
-  }
-  NUFPAR *fp = NuFParCreate(filename);
-  if (fp == 0) {
-    return;
-  }
-  i32 n = 0;
-  while (NuFParGetLine(fp)) {
-    if (n >= 0x30) {
-      break;
-    }
-    if (NuFParGetWord(fp) && NuStrLen(fp->word_buf) < 0x20) {
-      NuStrCpy(names[n], fp->word_buf);
-      n++;
-    }
-  }
-  NuFParDestroy(fp);
-  if (n < 1) {
-    return;
-  }
-  names[n][0] = 0;
-  i32 k = 0;
-  while (names[k][0] != 0) {
-    NuStrCpy(path, "chars\\");
-    NuStrCat(path, names[k]);
-    i32 len = NuFileLoadBuffer(path, ConfigBuffer, 0x10000);
-    if (len > 0) {
-      ConfigBuffer[len] = 0;
-      if (Text_StripComments(ConfigBuffer, ConfigBuffer, 1) > 0) {
-        AnimIncEntry *e = &list[g_unk00aca858];
-        NuStrCpy(e->name, names[k]);
-        AlignCharConfigBuffer(mem, mem2, 0);
-        list[g_unk00aca858].data = mem->void_ptr;
-        list[g_unk00aca858].count = 0;
-        memset(&CCS, 0, sizeof(CCState00628a70));
-        CCS.flags = (CCS.flags & ~2) | 0x41;
-        CCS.animation_count = 0;
-        CCS.animations = (CHARACTERANIM_s *)list[g_unk00aca858].data;
-        CCS.arena = mem;
-        CCS.arena_end = mem2;
-        CCS.source_id = 0xffff;
-        NUFPAR *sub = NuFParCreateMem("animinclude", ConfigBuffer, 0xffff);
-        if (sub != 0) {
-          while (NuFParGetLine(sub)) {
-            if (NuFParGetWord(sub) &&
-                NuStrICmp(sub->word_buf, "anim_start") == 0) {
-              FUN_00621fa0(sub);
-            }
-          }
-          NuFParDestroy(sub);
-          if (CCS.animation_count > 0) {
-            for (i32 j = 0; j < CCS.animation_count; j++) {
-              NuStrCpy(mem->char_ptr, CCS.animation_names[j]);
-              ((AnimIncSlot *)list[g_unk00aca858].data)[j].name = mem->char_ptr;
-              mem->addr +=
-                  NuStrLen(((AnimIncSlot *)list[g_unk00aca858].data)[j].name) +
-                  1;
-            }
-            list[g_unk00aca858].count = CCS.animation_count;
-            g_unk00aca858++;
-          }
-        }
-      }
-    }
-    k++;
-  }
-  if (g_unk00aca858 > 0) {
+    char names[0x31][0x20];
+    char path[0x60];
+    AnimIncEntry list[0x30];
+    void *ptrs[0x30];
     AlignCharConfigBuffer(mem, mem2, 0);
-    for (i32 i = 0; i < g_unk00aca858; i++) {
-      ptrs[i] = mem->void_ptr;
-      NuMemCpy(mem->void_ptr, &list[i], 0x28);
-      mem->addr += 0x28;
+    g_unk00acc760 = 0;
+    g_unk00aca858 = 0;
+    if (filename == 0) {
+        return;
     }
-    g_unk00acc760 = mem->void_ptr;
-    for (i32 i = 0; i < g_unk00aca858; i++)
-      ((void **)g_unk00acc760)[i] = ptrs[i];
-    mem->addr += g_unk00aca858 * 4;
-  }
+    NUFPAR *fp = NuFParCreate(filename);
+    if (fp == 0) {
+        return;
+    }
+    i32 n = 0;
+    while (NuFParGetLine(fp)) {
+        if (n >= 0x30) {
+            break;
+        }
+        if (NuFParGetWord(fp) && NuStrLen(fp->word_buf) < 0x20) {
+            NuStrCpy(names[n], fp->word_buf);
+            n++;
+        }
+    }
+    NuFParDestroy(fp);
+    if (n < 1) {
+        return;
+    }
+    names[n][0] = 0;
+    i32 k = 0;
+    while (names[k][0] != 0) {
+        NuStrCpy(path, "chars\\");
+        NuStrCat(path, names[k]);
+        i32 len = NuFileLoadBuffer(path, ConfigBuffer, 0x10000);
+        if (len > 0) {
+            ConfigBuffer[len] = 0;
+            if (Text_StripComments(ConfigBuffer, ConfigBuffer, 1) > 0) {
+                AnimIncEntry *e = &list[g_unk00aca858];
+                NuStrCpy(e->name, names[k]);
+                AlignCharConfigBuffer(mem, mem2, 0);
+                list[g_unk00aca858].data = mem->void_ptr;
+                list[g_unk00aca858].count = 0;
+                memset(&CCS, 0, sizeof(CCState00628a70));
+                CCS.flags = (CCS.flags & ~2) | 0x41;
+                CCS.animation_count = 0;
+                CCS.animations = (CHARACTERANIM_s *)list[g_unk00aca858].data;
+                CCS.arena = mem;
+                CCS.arena_end = mem2;
+                CCS.source_id = 0xffff;
+                NUFPAR *sub = NuFParCreateMem("animinclude", ConfigBuffer, 0xffff);
+                if (sub != 0) {
+                    while (NuFParGetLine(sub)) {
+                        if (NuFParGetWord(sub) && NuStrICmp(sub->word_buf, "anim_start") == 0) {
+                            FUN_00621fa0(sub);
+                        }
+                    }
+                    NuFParDestroy(sub);
+                    if (CCS.animation_count > 0) {
+                        for (i32 j = 0; j < CCS.animation_count; j++) {
+                            NuStrCpy(mem->char_ptr, CCS.animation_names[j]);
+                            ((AnimIncSlot *)list[g_unk00aca858].data)[j].name = mem->char_ptr;
+                            mem->addr += NuStrLen(((AnimIncSlot *)list[g_unk00aca858].data)[j].name) + 1;
+                        }
+                        list[g_unk00aca858].count = CCS.animation_count;
+                        g_unk00aca858++;
+                    }
+                }
+            }
+        }
+        k++;
+    }
+    if (g_unk00aca858 > 0) {
+        AlignCharConfigBuffer(mem, mem2, 0);
+        for (i32 i = 0; i < g_unk00aca858; i++) {
+            ptrs[i] = mem->void_ptr;
+            NuMemCpy(mem->void_ptr, &list[i], 0x28);
+            mem->addr += 0x28;
+        }
+        g_unk00acc760 = mem->void_ptr;
+        for (i32 i = 0; i < g_unk00aca858; i++) {
+            ((void **)g_unk00acc760)[i] = ptrs[i];
+        }
+        mem->addr += g_unk00aca858 * 4;
+    }
 }
 
 // from saga-pc legoapi/charconfig.cpp
-void CharConfig_CalculateJumpStats(float jump_speed, float gravity,
-                                   float *duration, float *height) {
-  f32 ascent_time = NuFdiv(0.0f - jump_speed, gravity);
-  if (duration != NULL) {
-    *duration = ascent_time * 2.0f;
-  }
-  if (height != NULL) {
-    *height =
-        jump_speed * ascent_time + gravity * 0.5 * ascent_time * ascent_time;
-  }
+void CharConfig_CalculateJumpStats(float jump_speed, float gravity, float *duration, float *height) {
+    f32 ascent_time = NuFdiv(0.0f - jump_speed, gravity);
+    if (duration != NULL) {
+        *duration = ascent_time * 2.0f;
+    }
+    if (height != NULL) {
+        *height = jump_speed * ascent_time + gravity * 0.5 * ascent_time * ascent_time;
+    }
 }
 
 void CharConfig_SetGCDataFlagsOnAll(u32 flags) {
-  for (i32 i = 0; i < CHARCOUNT; i++)
-    GCDataList[i].flags13c |= flags;
+    for (i32 i = 0; i < CHARCOUNT; i++) {
+        GCDataList[i].flags13c |= flags;
+    }
 }
 
 void CharConfig_ClearGCDataFlagsOnAll(u32 flags) {
-  for (i32 i = 0; i < CHARCOUNT; i++)
-    GCDataList[i].flags13c &= ~flags;
+    for (i32 i = 0; i < CHARCOUNT; i++) {
+        GCDataList[i].flags13c &= ~flags;
+    }
 }
 
 #define CCDATA ((CHARACTERDATA *)CDataList)
@@ -3274,187 +3339,177 @@ i32 NuFParInterpretWord(NUFPAR *parser);
 void NuFParDestroy(NUFPAR *parser);
 void Unk_00620750(void);
 
-static i32 FUN_00628a40(i32 character_id, i32 source_id, char *directory,
-                        char *filename, VARIPTR *arena, VARIPTR *arena_end,
-                        i32 permanent, char *text, i32 text_length,
-                        i32 redirect, NUFPCOMJMP *game_keywords) {
-  i32 copy_id = source_id;
-  i32 redirected = 0;
-  CHARACTERDATA *character = &CCDATA[character_id];
-  char redirected_name[64];
-  char path[128];
-  CCEffect00628a40 effects[33];
-  CHARLAYER_s layers[32];
-  NUFPAR *parser;
-  char *buffer;
-  i32 length;
-  i32 i;
-  i32 bit;
-  i32 layer;
-  if (text != NULL) {
-    buffer = text;
-    length = text_length;
-  } else {
-    if (directory == NULL) {
-      goto done;
-    }
-    NuStrCpy(path, directory);
-    NuStrCat(path, filename);
-    buffer = MiniBuffer;
-    memset(buffer, 0, 0x8000);
-    length = NuFileLoadBuffer(path, buffer, 0x8000);
-    if (length <= 0) {
-      goto done;
-    }
-    MiniBuffer[length] = 0;
-    length = Text_StripComments(MiniBuffer, MiniBuffer, 1);
-    if (length <= 0) {
-      goto done;
-    }
-    if (redirect != 0) {
-      redirected = RedirectTextFile(MiniBuffer, redirected_name,
-                                    sizeof(redirected_name), &copy_id);
-      if (redirected != 0) {
+static i32 FUN_00628a40(i32 character_id, i32 source_id, char *directory, char *filename, VARIPTR *arena, VARIPTR *arena_end, i32 permanent,
+                        char *text, i32 text_length, i32 redirect, NUFPCOMJMP *game_keywords) {
+    i32 copy_id = source_id;
+    i32 redirected = 0;
+    CHARACTERDATA *character = &CCDATA[character_id];
+    char redirected_name[64];
+    char path[128];
+    CCEffect00628a40 effects[33];
+    CHARLAYER_s layers[32];
+    NUFPAR *parser;
+    char *buffer;
+    i32 length;
+    i32 i;
+    i32 bit;
+    i32 layer;
+    if (text != NULL) {
+        buffer = text;
+        length = text_length;
+    } else {
+        if (directory == NULL) {
+            goto done;
+        }
         NuStrCpy(path, directory);
-        NuStrCat(path, redirected_name);
-        NuStrCat(path, ".txt");
-        length = NuFileLoadBuffer(path, MiniBuffer, 0x8000);
-        if (length > 0) {
-          MiniBuffer[length] = 0;
-          length = Text_StripComments(MiniBuffer, MiniBuffer, 1);
-        } else {
-          redirected = 0;
+        NuStrCat(path, filename);
+        buffer = MiniBuffer;
+        memset(buffer, 0, 0x8000);
+        length = NuFileLoadBuffer(path, buffer, 0x8000);
+        if (length <= 0) {
+            goto done;
         }
-      }
+        MiniBuffer[length] = 0;
+        length = Text_StripComments(MiniBuffer, MiniBuffer, 1);
+        if (length <= 0) {
+            goto done;
+        }
+        if (redirect != 0) {
+            redirected = RedirectTextFile(MiniBuffer, redirected_name, sizeof(redirected_name), &copy_id);
+            if (redirected != 0) {
+                NuStrCpy(path, directory);
+                NuStrCat(path, redirected_name);
+                NuStrCat(path, ".txt");
+                length = NuFileLoadBuffer(path, MiniBuffer, 0x8000);
+                if (length > 0) {
+                    MiniBuffer[length] = 0;
+                    length = Text_StripComments(MiniBuffer, MiniBuffer, 1);
+                } else {
+                    redirected = 0;
+                }
+            }
+        }
     }
-  }
-  if (length <= 0) {
-    goto done;
-  }
+    if (length <= 0) {
+        goto done;
+    }
 
-  memset(&CCS, 0, sizeof(CCState00628a70));
-  CCS.character_id = (i16)character_id;
-  CCS.source_id = -1;
-  CCS.character = character;
-  CCS.runtime = character->game_character;
-  CCS.permanent = permanent;
-  CCS.effect_scratch = effects;
-  CCS.arena = arena;
-  CCS.arena_end = arena_end;
-  memset(effects, 0, sizeof(effects));
-  CCS.named_layers = 0;
-  CCS.layer_scratch = layers;
-  if (CCS.runtime->layers == NULL && (character->model_flags & 1) == 0 &&
-      arena != NULL && arena_end != NULL) {
-    CCS.runtime->layers = layers;
-    CCS.runtime->layer_count = 0;
-    CCS.flags |= 4;
-  } else {
-    CCS.named_layers = CCS.runtime->layer_count > 0;
-  }
-  if (CCS.character->animations == NULL && CCS.arena != NULL &&
-      CCS.arena_end != NULL) {
-    if (copy_id != -1 && CCDATA[copy_id].animations != NULL) {
-      CCS.source_id = (i16)copy_id;
-      CCS.character->animations = CCDATA[copy_id].animations;
-      CCS.character->animation_count = CCDATA[copy_id].animation_count;
-      CCS.character->effects = (void *)CCDATA[copy_id].effects;
-      CCS.flags &= ~0x40;
+    memset(&CCS, 0, sizeof(CCState00628a70));
+    CCS.character_id = (i16)character_id;
+    CCS.source_id = -1;
+    CCS.character = character;
+    CCS.runtime = character->game_character;
+    CCS.permanent = permanent;
+    CCS.effect_scratch = effects;
+    CCS.arena = arena;
+    CCS.arena_end = arena_end;
+    memset(effects, 0, sizeof(effects));
+    CCS.named_layers = 0;
+    CCS.layer_scratch = layers;
+    if (CCS.runtime->layers == NULL && (character->model_flags & 1) == 0 && arena != NULL && arena_end != NULL) {
+        CCS.runtime->layers = layers;
+        CCS.runtime->layer_count = 0;
+        CCS.flags |= 4;
     } else {
-      CCS.arena->addr = (CCS.arena->addr + 3) & ~3u;
-      CCS.character->animations = (CHARACTERANIM_s *)CCS.arena->addr;
-      CCS.flags |= 0x40;
+        CCS.named_layers = CCS.runtime->layer_count > 0;
     }
-  }
-  CCS.animations = CCS.character->animations;
-  for (i = 0; i < 4; ++i) {
-    CCS.runtime->awkward_locator[i] = -1;
-  }
-  parser = NuFParCreateMem("character", buffer, 0xffff);
-  if (parser != NULL) {
-    NuFParPushCom2(parser, ConfigChar_Keywords, game_keywords);
-    while (NuFParGetLine(parser) != 0) {
-      if (NuFParGetWord(parser) != 0) {
-        NuFParInterpretWord(parser);
-      }
-    }
-    NuFParDestroy(parser);
-  }
-  CCS.character->model_flags |= 1;
-  if ((CCS.flags & 8) != 0 && (CCS.flags & 0x10) == 0) {
-    CCS.runtime->high_speed_turn_rate = CCS.runtime->turn_rate;
-  }
-  if ((CCS.flags & 0x20) == 0 && (CCS.character->model_flags & 0x2000) != 0) {
-    for (i = 0; i < 4; ++i) {
-      CCS.runtime->ai_update_distance[i] = vehicle_timebase_dist[i];
-      CCS.runtime->ai_update_interval[i] = (u8)vehicle_timebase_nframes[i];
-    }
-  }
-  CharConfig_CalculateJumpStats(
-      CCS.runtime->jump_speed, CCS.runtime->air_gravity,
-      &CCS.runtime->jump_duration, &CCS.runtime->jump_height);
-  CharConfig_CalculateJumpStats(
-      CCS.runtime->jump_2_speed, CCS.runtime->air_gravity,
-      &CCS.runtime->jump_2_duration, &CCS.runtime->jump_2_height);
-  if ((CCS.flags & 0x40) != 0) {
-    CCS.character->animation_count = CCS.animation_count;
-    CCS.character->animations[CCS.animation_count].name = NULL;
-    CCS.character->animations[CCS.animation_count].animation_id = -1;
-    CCS.animation_count++;
-    CCS.arena->addr = (u32)(character->animations + CCS.animation_count);
-    for (i = 0; i < CCS.animation_count - 1; ++i) {
-      if (CCS.runtime->names == NULL) {
-        CCS.runtime->names = (char *)CCS.arena->addr;
-        CCS.runtime->name_count = 0;
-      }
-      char *name = GCData_FindName(CCS.animation_names[i]);
-      if (name != NULL) {
-        CCS.character->animations[i].name = name;
-      } else {
-        NuStrCpy((char *)CCS.arena->addr, CCS.animation_names[i]);
-        CCS.character->animations[i].name = (char *)CCS.arena->addr;
-        i32 size = NuStrLen(CCS.character->animations[i].name) + 1;
-        CCS.arena->addr += size;
-        CCS.runtime->name_count++;
-      }
-    }
-    if (CCS.effect_count > 0) {
-      effects[CCS.effect_count++].character_id = -1;
-      CCS.arena->addr = (CCS.arena->addr + 3) & ~3u;
-      CCS.character->effects = (void *)((CCEffect00628a40 *)CCS.arena->addr);
-      NuMemCpy((CCEffect00628a40 *)CCS.character->effects, effects,
-               CCS.effect_count * sizeof(CCEffect00628a40));
-      CCS.arena->addr += CCS.effect_count * sizeof(CCEffect00628a40);
-    }
-  }
-  if ((CCS.flags & 4) != 0) {
-    if (CCS.runtime->layer_count <= 0) {
-      CCS.runtime->layers = NULL;
-      CCS.runtime->layer_count = 0;
-    } else {
-      CCS.arena->addr = (CCS.arena->addr + 3) & ~3u;
-      CCS.runtime->layers = (CHARLAYER_s *)CCS.arena->addr;
-      CCS.arena->addr += CCS.runtime->layer_count * sizeof(CHARLAYER_s);
-      NuMemCpy(CCS.runtime->layers, CCS.layer_scratch,
-               CCS.runtime->layer_count * sizeof(CHARLAYER_s));
-      CCS.runtime->layer_lookup = (char *)((i8 *)CCS.arena->addr);
-      CCS.arena->addr += 32;
-      for (bit = 0; bit < 32; ++bit) {
-        for (layer = 0; layer < CCS.runtime->layer_count; ++layer) {
-          if (CCS.runtime->layers[layer].mask_bit == bit) {
-            ((i8 *)CCS.runtime->layer_lookup)[bit] = (i8)layer;
-          }
+    if (CCS.character->animations == NULL && CCS.arena != NULL && CCS.arena_end != NULL) {
+        if (copy_id != -1 && CCDATA[copy_id].animations != NULL) {
+            CCS.source_id = (i16)copy_id;
+            CCS.character->animations = CCDATA[copy_id].animations;
+            CCS.character->animation_count = CCDATA[copy_id].animation_count;
+            CCS.character->effects = (void *)CCDATA[copy_id].effects;
+            CCS.flags &= ~0x40;
+        } else {
+            CCS.arena->addr = (CCS.arena->addr + 3) & ~3u;
+            CCS.character->animations = (CHARACTERANIM_s *)CCS.arena->addr;
+            CCS.flags |= 0x40;
         }
-      }
     }
-  }
-  if (CCS.arena != NULL && CCS.arena_end != NULL &&
-      CCS.arena->addr >= CCS.arena_end->addr) {
-    Unk_00620750();
-  }
+    CCS.animations = CCS.character->animations;
+    for (i = 0; i < 4; ++i) {
+        CCS.runtime->awkward_locator[i] = -1;
+    }
+    parser = NuFParCreateMem("character", buffer, 0xffff);
+    if (parser != NULL) {
+        NuFParPushCom2(parser, ConfigChar_Keywords, game_keywords);
+        while (NuFParGetLine(parser) != 0) {
+            if (NuFParGetWord(parser) != 0) {
+                NuFParInterpretWord(parser);
+            }
+        }
+        NuFParDestroy(parser);
+    }
+    CCS.character->model_flags |= 1;
+    if ((CCS.flags & 8) != 0 && (CCS.flags & 0x10) == 0) {
+        CCS.runtime->high_speed_turn_rate = CCS.runtime->turn_rate;
+    }
+    if ((CCS.flags & 0x20) == 0 && (CCS.character->model_flags & 0x2000) != 0) {
+        for (i = 0; i < 4; ++i) {
+            CCS.runtime->ai_update_distance[i] = vehicle_timebase_dist[i];
+            CCS.runtime->ai_update_interval[i] = (u8)vehicle_timebase_nframes[i];
+        }
+    }
+    CharConfig_CalculateJumpStats(CCS.runtime->jump_speed, CCS.runtime->air_gravity, &CCS.runtime->jump_duration,
+                                  &CCS.runtime->jump_height);
+    CharConfig_CalculateJumpStats(CCS.runtime->jump_2_speed, CCS.runtime->air_gravity, &CCS.runtime->jump_2_duration,
+                                  &CCS.runtime->jump_2_height);
+    if ((CCS.flags & 0x40) != 0) {
+        CCS.character->animation_count = CCS.animation_count;
+        CCS.character->animations[CCS.animation_count].name = NULL;
+        CCS.character->animations[CCS.animation_count].animation_id = -1;
+        CCS.animation_count++;
+        CCS.arena->addr = (u32)(character->animations + CCS.animation_count);
+        for (i = 0; i < CCS.animation_count - 1; ++i) {
+            if (CCS.runtime->names == NULL) {
+                CCS.runtime->names = (char *)CCS.arena->addr;
+                CCS.runtime->name_count = 0;
+            }
+            char *name = GCData_FindName(CCS.animation_names[i]);
+            if (name != NULL) {
+                CCS.character->animations[i].name = name;
+            } else {
+                NuStrCpy((char *)CCS.arena->addr, CCS.animation_names[i]);
+                CCS.character->animations[i].name = (char *)CCS.arena->addr;
+                i32 size = NuStrLen(CCS.character->animations[i].name) + 1;
+                CCS.arena->addr += size;
+                CCS.runtime->name_count++;
+            }
+        }
+        if (CCS.effect_count > 0) {
+            effects[CCS.effect_count++].character_id = -1;
+            CCS.arena->addr = (CCS.arena->addr + 3) & ~3u;
+            CCS.character->effects = (void *)((CCEffect00628a40 *)CCS.arena->addr);
+            NuMemCpy((CCEffect00628a40 *)CCS.character->effects, effects, CCS.effect_count * sizeof(CCEffect00628a40));
+            CCS.arena->addr += CCS.effect_count * sizeof(CCEffect00628a40);
+        }
+    }
+    if ((CCS.flags & 4) != 0) {
+        if (CCS.runtime->layer_count <= 0) {
+            CCS.runtime->layers = NULL;
+            CCS.runtime->layer_count = 0;
+        } else {
+            CCS.arena->addr = (CCS.arena->addr + 3) & ~3u;
+            CCS.runtime->layers = (CHARLAYER_s *)CCS.arena->addr;
+            CCS.arena->addr += CCS.runtime->layer_count * sizeof(CHARLAYER_s);
+            NuMemCpy(CCS.runtime->layers, CCS.layer_scratch, CCS.runtime->layer_count * sizeof(CHARLAYER_s));
+            CCS.runtime->layer_lookup = (char *)((i8 *)CCS.arena->addr);
+            CCS.arena->addr += 32;
+            for (bit = 0; bit < 32; ++bit) {
+                for (layer = 0; layer < CCS.runtime->layer_count; ++layer) {
+                    if (CCS.runtime->layers[layer].mask_bit == bit) {
+                        ((i8 *)CCS.runtime->layer_lookup)[bit] = (i8)layer;
+                    }
+                }
+            }
+        }
+    }
+    if (CCS.arena != NULL && CCS.arena_end != NULL && CCS.arena->addr >= CCS.arena_end->addr) {
+        Unk_00620750();
+    }
 done:
-  g_unk00acc754 = 0;
-  return redirected;
+    g_unk00acc754 = 0;
+    return redirected;
 }
 
 #undef CCDATA
@@ -3463,149 +3518,138 @@ extern variptr_u superbuffer_end;
 extern variptr_u permbuffer_ptr;
 extern variptr_u permbuffer_end;
 
-void *NuFilePakLoad(char *filepath, VARIPTR *buf, VARIPTR buf_end,
-                    i32 alignment);
+void *NuFilePakLoad(char *filepath, VARIPTR *buf, VARIPTR buf_end, i32 alignment);
 i32 NuFilePakGetItem(void *hdr_ptr, char *item_name);
-i32 NuFilePakGetItemInfo(void *hdr_ptr, i32 item_handle, void **addr,
-                         i32 *size);
+i32 NuFilePakGetItemInfo(void *hdr_ptr, i32 item_handle, void **addr, i32 *size);
 
 void CharConfig_ConfigureAll(i32 permanent, NUFPCOMJMP *game_keywords) {
-  if (0) {
-    // Something in this object calls these and the call is optimised out: the
-    // original has a copy of each. Which function it is isn't known.
-    NuCosApprox(0);
-    CC_ReadOnOff(0);
-  }
-  i32 size;
-  void *address;
-  void *pak;
-  char path[256];
-  char filename[256];
-  char directory[256];
-  char original_path[256];
-  g_unk00aca85c = permanent;
-  if (g_unk00962fc4 != 0) {
-    if (permanent != 0) {
-      VARIPTR cursor;
-      cursor.addr = superbuffer_end.addr - 0x100000;
-      pak = NuFilePakLoad("chars\\charstxt.fpk", &cursor, superbuffer_end, 4);
-    } else {
-      pak = NULL;
+    if (0) {
+        // Something in this object calls these and the call is optimised out: the
+        // original has a copy of each. Which function it is isn't known.
+        NuCosApprox(0);
+        CC_ReadOnOff(0);
     }
-  } else {
-    pak = NULL;
-  }
-  CHARACTERDATA *character = CDataList;
-  for (i32 id = 0; id < CHARCOUNT; ++id, ++character) {
-    i32 item;
-    i32 result;
-    i32 end;
-    char saved;
-    if (permanent == 0 && apicharsys->playermodelids[id] == -1) {
-      continue;
-    }
-    NuStrCpy(path, "chars\\");
-    NuStrCat(path, character->dir);
-    NuStrCat(path, "\\");
-    NuStrCpy(directory, path);
-    NuStrCat(path, character->file);
-    NuStrCat(path, ".txt");
-    NuStrCpy(filename, character->file);
-    NuStrCat(filename, ".txt");
-    NuStrCpy(original_path, path);
-    i32 redirect_id = -1;
-    if (pak != NULL) {
-      CharConfigWordDiagnostic(path);
-      item = NuFilePakGetItem(pak, path);
-      if (item != 0) {
-        CharConfigWordDiagnostic();
-        if (NuFilePakGetItemInfo(pak, item, &address, &size) != 0 && size > 0) {
-          end = size;
-          saved = ((char *)address)[end];
-          ((char *)address)[end] = 0;
-          size = Text_StripComments((char *)address, ConfigBuffer, 1);
-          ((char *)address)[end] = saved;
-          if (size <= 0) {
-            continue;
-          }
-          result =
-              RedirectTextFile((char *)address, filename, 64, &redirect_id);
-          if (result != 0) {
-            NuStrCat(filename, ".txt");
-            NuStrCpy(path, directory);
-            NuStrCat(path, filename);
-            item = NuFilePakGetItem(pak, path);
-            if (item == 0 ||
-                NuFilePakGetItemInfo(pak, item, &address, &size) == 0 ||
-                size <= 0) {
-              result = 0;
-            } else {
-              end = size;
-              saved = ((char *)address)[end];
-              ((char *)address)[end] = 0;
-              size = Text_StripComments((char *)address, ConfigBuffer, 1);
-              ((char *)address)[end] = saved;
-              if (size <= 0) {
-                result = 0;
-              }
-            }
-          }
-          if (size > 0) {
-            FUN_00628a40(id, redirect_id, NULL, NULL, &permbuffer_ptr,
-                         &permbuffer_end, 1, ConfigBuffer, size, 0,
-                         game_keywords);
-          }
+    i32 size;
+    void *address;
+    void *pak;
+    char path[256];
+    char filename[256];
+    char directory[256];
+    char original_path[256];
+    g_unk00aca85c = permanent;
+    if (g_unk00962fc4 != 0) {
+        if (permanent != 0) {
+            VARIPTR cursor;
+            cursor.addr = superbuffer_end.addr - 0x100000;
+            pak = NuFilePakLoad("chars\\charstxt.fpk", &cursor, superbuffer_end, 4);
         } else {
-          CharConfigWordDiagnostic();
-          continue;
+            pak = NULL;
         }
-      } else {
-        CharConfigWordDiagnostic(path);
-        continue;
-      }
     } else {
-      if (permanent != 0) {
-        result = FUN_00628a40(id, -1, directory, filename, &permbuffer_ptr,
-                              &permbuffer_end, 1, NULL, 0, 1, game_keywords);
-      } else {
-        result = FUN_00628a40(id, -1, directory, filename, NULL, NULL, 0, NULL,
-                              0, 1, game_keywords);
-      }
+        pak = NULL;
     }
-    if (result != 2) {
-      continue;
+    CHARACTERDATA *character = CDataList;
+    for (i32 id = 0; id < CHARCOUNT; ++id, ++character) {
+        i32 item;
+        i32 result;
+        i32 end;
+        char saved;
+        if (permanent == 0 && apicharsys->playermodelids[id] == -1) {
+            continue;
+        }
+        NuStrCpy(path, "chars\\");
+        NuStrCat(path, character->dir);
+        NuStrCat(path, "\\");
+        NuStrCpy(directory, path);
+        NuStrCat(path, character->file);
+        NuStrCat(path, ".txt");
+        NuStrCpy(filename, character->file);
+        NuStrCat(filename, ".txt");
+        NuStrCpy(original_path, path);
+        i32 redirect_id = -1;
+        if (pak != NULL) {
+            CharConfigWordDiagnostic(path);
+            item = NuFilePakGetItem(pak, path);
+            if (item != 0) {
+                CharConfigWordDiagnostic();
+                if (NuFilePakGetItemInfo(pak, item, &address, &size) != 0 && size > 0) {
+                    end = size;
+                    saved = ((char *)address)[end];
+                    ((char *)address)[end] = 0;
+                    size = Text_StripComments((char *)address, ConfigBuffer, 1);
+                    ((char *)address)[end] = saved;
+                    if (size <= 0) {
+                        continue;
+                    }
+                    result = RedirectTextFile((char *)address, filename, 64, &redirect_id);
+                    if (result != 0) {
+                        NuStrCat(filename, ".txt");
+                        NuStrCpy(path, directory);
+                        NuStrCat(path, filename);
+                        item = NuFilePakGetItem(pak, path);
+                        if (item == 0 || NuFilePakGetItemInfo(pak, item, &address, &size) == 0 || size <= 0) {
+                            result = 0;
+                        } else {
+                            end = size;
+                            saved = ((char *)address)[end];
+                            ((char *)address)[end] = 0;
+                            size = Text_StripComments((char *)address, ConfigBuffer, 1);
+                            ((char *)address)[end] = saved;
+                            if (size <= 0) {
+                                result = 0;
+                            }
+                        }
+                    }
+                    if (size > 0) {
+                        FUN_00628a40(id, redirect_id, NULL, NULL, &permbuffer_ptr, &permbuffer_end, 1, ConfigBuffer, size, 0,
+                                     game_keywords);
+                    }
+                } else {
+                    CharConfigWordDiagnostic();
+                    continue;
+                }
+            } else {
+                CharConfigWordDiagnostic(path);
+                continue;
+            }
+        } else {
+            if (permanent != 0) {
+                result = FUN_00628a40(id, -1, directory, filename, &permbuffer_ptr, &permbuffer_end, 1, NULL, 0, 1, game_keywords);
+            } else {
+                result = FUN_00628a40(id, -1, directory, filename, NULL, NULL, 0, NULL, 0, 1, game_keywords);
+            }
+        }
+        if (result != 2) {
+            continue;
+        }
+        if (pak != NULL) {
+            item = NuFilePakGetItem(pak, original_path);
+            if (item == 0 || NuFilePakGetItemInfo(pak, item, &address, &size) == 0 || size <= 0) {
+                continue;
+            }
+            end = size;
+            saved = ((char *)address)[end];
+            ((char *)address)[end] = 0;
+            size = Text_StripComments((char *)address, ConfigBuffer, 1);
+            ((char *)address)[end] = saved;
+            if (size <= 0) {
+                continue;
+            }
+            g_unk00acc754 = 1;
+            FUN_00628a40(id, redirect_id, NULL, NULL, &permbuffer_ptr, &permbuffer_end, 0, ConfigBuffer, size, 0, game_keywords);
+        } else {
+            g_unk00acc754 = 1;
+            if (permanent != 0) {
+                FUN_00628a40(id, redirect_id, directory, filename, &permbuffer_ptr, &permbuffer_end, 1, NULL, 0, 0, game_keywords);
+            } else {
+                FUN_00628a40(id, redirect_id, directory, filename, NULL, NULL, 0, NULL, 0, 0, game_keywords);
+            }
+        }
     }
-    if (pak != NULL) {
-      item = NuFilePakGetItem(pak, original_path);
-      if (item == 0 || NuFilePakGetItemInfo(pak, item, &address, &size) == 0 ||
-          size <= 0) {
-        continue;
-      }
-      end = size;
-      saved = ((char *)address)[end];
-      ((char *)address)[end] = 0;
-      size = Text_StripComments((char *)address, ConfigBuffer, 1);
-      ((char *)address)[end] = saved;
-      if (size <= 0) {
-        continue;
-      }
-      g_unk00acc754 = 1;
-      FUN_00628a40(id, redirect_id, NULL, NULL, &permbuffer_ptr,
-                   &permbuffer_end, 0, ConfigBuffer, size, 0, game_keywords);
-    } else {
-      g_unk00acc754 = 1;
-      if (permanent != 0) {
-        FUN_00628a40(id, redirect_id, directory, filename, &permbuffer_ptr,
-                     &permbuffer_end, 1, NULL, 0, 0, game_keywords);
-      } else {
-        FUN_00628a40(id, redirect_id, directory, filename, NULL, NULL, 0, NULL,
-                     0, 0, game_keywords);
-      }
+    if (g_unk00acc764 > 0) {
+        CharConfigLimitDiagnostic(g_unk00acc764);
     }
-  }
-  if (g_unk00acc764 > 0) {
-    CharConfigLimitDiagnostic(g_unk00acc764);
-  }
 }
 
-void Unk_00629710(void) {}
+void Unk_00629710(void) {
+}

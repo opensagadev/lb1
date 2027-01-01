@@ -46,56 +46,61 @@ extern HubArcadeEntry HubArcadeEntries[5];
 
 i32 Players_BothActive();
 
-bool Arcade_BothPlayersActive(void) { return Players_BothActive() != 0; }
+bool Arcade_BothPlayersActive(void) {
+    return Players_BothActive() != 0;
+}
 
 struct AREASAVE_s;
 extern AREASAVE_s *Game_AreaSave;
 
 i32 FUN_00648120(void) {
-  if (Arcade == 0)
-    return HubArcadeEntries->index;
-  return -1;
+    if (Arcade == 0) {
+        return HubArcadeEntries->index;
+    }
+    return -1;
 }
 
 AREADATA_s *FUN_00648140(i32 *out, AREADATA_s **tbl[]) {
-  AREADATA_s *l = *tbl[HubArcadeEntries->index];
-  if (l && Game_AreaSave && Game_AreaSave[l->index].open != 0)
-    return l;
-  if (out)
-    *out = 1;
-  return 0;
+    AREADATA_s *l = *tbl[HubArcadeEntries->index];
+    if (l && Game_AreaSave && Game_AreaSave[l->index].open != 0) {
+        return l;
+    }
+    if (out) {
+        *out = 1;
+    }
+    return 0;
 }
 
 // from saga legoapi/menus/screens/arcade.cpp
 i32 Arcade_GetMode(u32 *flags) {
-  if (Arcade == 0) {
-    if (flags != NULL) {
-      *flags = 0;
+    if (Arcade == 0) {
+        if (flags != NULL) {
+            *flags = 0;
+        }
+        return -1;
     }
-    return -1;
-  }
-  if (flags != NULL) {
-    *flags = HubArcadeModes[HubArcadeEntries[1].index].flags;
-  }
-  return HubArcadeEntries[1].index;
+    if (flags != NULL) {
+        *flags = HubArcadeModes[HubArcadeEntries[1].index].flags;
+    }
+    return HubArcadeEntries[1].index;
 }
 
 // name is a Mac pairing hint (order): verify
 // from saga legoapi/menus/screens/arcade.cpp
-void Arcade_ResetPanel() { Arcade_NeedTwoPlayers_Scale = 1.0f; }
+void Arcade_ResetPanel() {
+    Arcade_NeedTwoPlayers_Scale = 1.0f;
+}
 
 // from saga legoapi/menus/screens/arcade.cpp
 void Arcade_UpdatePanel(i32 paused) {
-  if (Arcade == 0 || paused != 0 || Players_BothActive()) {
-    Arcade_NeedTwoPlayers_Scale = 1.0f;
-  } else {
-    Arcade_NeedTwoPlayers_Scale =
-        SeekLinearF(Arcade_NeedTwoPlayers_Scale, 1.0f, FRAMETIME);
-    if (static_cast<i32>(GameTimer.time_elapsed * 2.0f) !=
-        static_cast<i32>(GameTimer.last_time_elapsed * 2.0f)) {
-      GameAudio_PlaySfx(0x48, NULL, 0, 0); // saga (TCS) plays 0x35
+    if (Arcade == 0 || paused != 0 || Players_BothActive()) {
+        Arcade_NeedTwoPlayers_Scale = 1.0f;
+    } else {
+        Arcade_NeedTwoPlayers_Scale = SeekLinearF(Arcade_NeedTwoPlayers_Scale, 1.0f, FRAMETIME);
+        if (static_cast<i32>(GameTimer.time_elapsed * 2.0f) != static_cast<i32>(GameTimer.last_time_elapsed * 2.0f)) {
+            GameAudio_PlaySfx(0x48, NULL, 0, 0); // saga (TCS) plays 0x35
+        }
     }
-  }
 }
 
 i32 Players_BothActive();
@@ -106,27 +111,17 @@ extern i32 Arcade_PlayerKills[2];
 extern char **TTab;
 
 // alpha as i32 here: with u32 VC8 folds the cast into a float-to-unsigned.
-extern "C" void SmartTextEx(char *text, f32 x, f32 y, f32 z, f32 x_scale,
-                            f32 y_scale, f32 z_scale, u32 alignment, u8 red,
-                            u8 green, u8 blue, f32 max_width, i32 max_lines,
-                            void *message_box, i32 suppress_draw, i32 alpha);
+extern "C" void SmartTextEx(char *text, f32 x, f32 y, f32 z, f32 x_scale, f32 y_scale, f32 z_scale, u32 alignment, u8 red, u8 green,
+                            u8 blue, f32 max_width, i32 max_lines, void *message_box, i32 suppress_draw, i32 alpha);
 
 // from saga legoapi/menus/screens/arcade.cpp
 void Arcade_DrawPanel(i32 paused) {
-  if (Arcade != 0 && paused == 0 && Players_BothActive() == 0 &&
-      g_unk00ad017c != 0) {
-    f32 pulse =
-        NuSinApprox((i32)(NuFmod(GameTimer.time_elapsed_mod_seconds, 0.5f) *
-                          2.0f * 65536.0)) *
-            (f64)0.2f +
-        (f64)0.8f;
-    SmartTextEx(TTab[*g_unk00ad017c], 0.0f, -0.55f, 1.0f,
-                Arcade_NeedTwoPlayers_Scale * (f64)0.6f,
-                Arcade_NeedTwoPlayers_Scale * (f64)0.6f,
-                Arcade_NeedTwoPlayers_Scale * (f64)0.6f, 0, 255, 0, 0,
-                Arcade_NeedTwoPlayers_Scale * (f64)1.7f, 1, 0, 0,
-                (i32)(pulse * 128.0));
-  }
+    if (Arcade != 0 && paused == 0 && Players_BothActive() == 0 && g_unk00ad017c != 0) {
+        f32 pulse = NuSinApprox((i32)(NuFmod(GameTimer.time_elapsed_mod_seconds, 0.5f) * 2.0f * 65536.0)) * (f64)0.2f + (f64)0.8f;
+        SmartTextEx(TTab[*g_unk00ad017c], 0.0f, -0.55f, 1.0f, Arcade_NeedTwoPlayers_Scale * (f64)0.6f,
+                    Arcade_NeedTwoPlayers_Scale * (f64)0.6f, Arcade_NeedTwoPlayers_Scale * (f64)0.6f, 0, 255, 0, 0,
+                    Arcade_NeedTwoPlayers_Scale * (f64)1.7f, 1, 0, 0, (i32)(pulse * 128.0));
+    }
 }
 
 struct GameObject_s;
@@ -143,114 +138,112 @@ struct menu_s;
 menu_s *NewMenuBatte(i32, i32, i32);
 void NewRumbleAllPlayers(f32 strength, f32 duration, i32 frames, i32 flag);
 void GameCam_Judder(GAMECAMERA_s *camera, f32 amount, i32 axis, NUVEC *source);
-void GameCam_NewShake(struct GAMECAMERA_s *camera, f32 amount, f32 duration,
-                      f32 extra);
+void GameCam_NewShake(struct GAMECAMERA_s *camera, f32 amount, f32 duration, f32 extra);
 struct GAMEMESSAGE_s *AddGameMsg(ADDGAMEMSG_s *message);
 
 void Arcade_AwardPoint(i32 player_index, i32 reset_score, i32 unused) {
-  ADDGAMEMSG message = AddGameMsg_Default;
-  NUVEC position;
-  char text[32];
-  i32 earned;
-  i32 goal;
-  i32 icon;
-  i32 character_id;
-  if (reset_score != 0) {
-    HubArcadeScore[player_index] = 0;
-    earned = 1;
-  } else {
-    if (BonusWinner != -1) {
-      return;
-    }
-    if (Players_BothActive()) {
-      earned = 1;
-      goal = HubArcadePointGoals[HubArcadeEntries[2].index];
-      g_unk00ad0168[player_index]++;
-      if (goal > 0 && g_unk00ad0168[player_index] >= goal) {
-        SetBonusWinner(player_index);
-        BonusWinFlag = 0;
-        NewMenuBatte(g_unk009620a4, -1, -1);
-        HubArcadeScore[player_index]++;
-      }
+    ADDGAMEMSG message = AddGameMsg_Default;
+    NUVEC position;
+    char text[32];
+    i32 earned;
+    i32 goal;
+    i32 icon;
+    i32 character_id;
+    if (reset_score != 0) {
+        HubArcadeScore[player_index] = 0;
+        earned = 1;
     } else {
-      earned = 0;
-      GameAudio_PlaySfx(0x45, NULL, 0, 0);
-      NewRumbleAllPlayers(0.0f, 0.2f, 0, 1);
+        if (BonusWinner != -1) {
+            return;
+        }
+        if (Players_BothActive()) {
+            earned = 1;
+            goal = HubArcadePointGoals[HubArcadeEntries[2].index];
+            g_unk00ad0168[player_index]++;
+            if (goal > 0 && g_unk00ad0168[player_index] >= goal) {
+                SetBonusWinner(player_index);
+                BonusWinFlag = 0;
+                NewMenuBatte(g_unk009620a4, -1, -1);
+                HubArcadeScore[player_index]++;
+            }
+        } else {
+            earned = 0;
+            GameAudio_PlaySfx(0x45, NULL, 0, 0);
+            NewRumbleAllPlayers(0.0f, 0.2f, 0, 1);
+        }
     }
-  }
-  if (earned != 0) {
-    GameCam_Judder(NULL, qrand() < 0x8000 ? -0.6f : 0.6f, 2, 0);
-    NewRumbleAllPlayers(1.0f, 0.1f, 0, 1);
-    GameCam_NewShake(GameCam, 1.0f, 1.0f, 1.0f);
-    GameAudio_PlaySfx(0x3f, NULL, 0, 0);
-    GameAudio_PlaySfx(0x39, NULL, 0, 0);
-  }
-  if (reset_score != 0) {
-    NuSPrintf(text, "%i", HubArcadeScore[player_index]);
-  } else {
-    NuSPrintf(text, "%i", g_unk00ad0168[player_index]);
-  }
-  if (player_index == 0) {
-    position.x = -0.015f;
-    message.b4f = 8;
-  } else {
-    position.x = 0.015f;
-    message.b4f = 2;
-  }
-  position.y = STATSPOSY;
-  position.z = 1.0f;
-  message.text = text;
-  message.target_position = message.position = &position;
-  message.scale = 0.7f;
-  message.target_scale = 2.1f;
-  message.flags = 0x4028;
-  message.duration = 2.0f;
-  AddGameMsg(&message);
-  if (reset_score != 0) {
-    return;
-  }
-  if (earned == 0) {
-    Arcade_NeedTwoPlayers_Scale = 1.5f;
-    return;
-  }
-  character_id = Player[player_index]->character_id;
-  icon = CDataList[character_id].icon_model;
-  if (icon == -1) {
-    return;
-  }
-  if (GCDataList[character_id].movement_type == 0 && icon != g_unk009621b8) {
-    icon++;
-  }
-  position.x = 0.0f;
-  position.y = g_unk00965918;
-  position.z = 1.0f;
-  message = AddGameMsg_Default;
-  message.scale = 0.333f;
-  message.target_scale = 0.555f;
-  message.position = &position;
-  message.special = &WORLD->lev_objs[icon].special;
-  message.flags = 0x14120;
-  message.duration = 2.5f;
-  AddGameMsg(&message);
-  {
-    i32 marker = player_index == 0 ? g_unk009621b0 : g_unk009621ac;
-    if (WORLD->lev_objs[marker].active != 0) {
-      message.special = &WORLD->lev_objs[marker].special;
-      AddGameMsg(&message);
+    if (earned != 0) {
+        GameCam_Judder(NULL, qrand() < 0x8000 ? -0.6f : 0.6f, 2, 0);
+        NewRumbleAllPlayers(1.0f, 0.1f, 0, 1);
+        GameCam_NewShake(GameCam, 1.0f, 1.0f, 1.0f);
+        GameAudio_PlaySfx(0x3f, NULL, 0, 0);
+        GameAudio_PlaySfx(0x39, NULL, 0, 0);
     }
-  }
+    if (reset_score != 0) {
+        NuSPrintf(text, "%i", HubArcadeScore[player_index]);
+    } else {
+        NuSPrintf(text, "%i", g_unk00ad0168[player_index]);
+    }
+    if (player_index == 0) {
+        position.x = -0.015f;
+        message.b4f = 8;
+    } else {
+        position.x = 0.015f;
+        message.b4f = 2;
+    }
+    position.y = STATSPOSY;
+    position.z = 1.0f;
+    message.text = text;
+    message.target_position = message.position = &position;
+    message.scale = 0.7f;
+    message.target_scale = 2.1f;
+    message.flags = 0x4028;
+    message.duration = 2.0f;
+    AddGameMsg(&message);
+    if (reset_score != 0) {
+        return;
+    }
+    if (earned == 0) {
+        Arcade_NeedTwoPlayers_Scale = 1.5f;
+        return;
+    }
+    character_id = Player[player_index]->character_id;
+    icon = CDataList[character_id].icon_model;
+    if (icon == -1) {
+        return;
+    }
+    if (GCDataList[character_id].movement_type == 0 && icon != g_unk009621b8) {
+        icon++;
+    }
+    position.x = 0.0f;
+    position.y = g_unk00965918;
+    position.z = 1.0f;
+    message = AddGameMsg_Default;
+    message.scale = 0.333f;
+    message.target_scale = 0.555f;
+    message.position = &position;
+    message.special = &WORLD->lev_objs[icon].special;
+    message.flags = 0x14120;
+    message.duration = 2.5f;
+    AddGameMsg(&message);
+    {
+        i32 marker = player_index == 0 ? g_unk009621b0 : g_unk009621ac;
+        if (WORLD->lev_objs[marker].active != 0) {
+            message.special = &WORLD->lev_objs[marker].special;
+            AddGameMsg(&message);
+        }
+    }
 }
 
 void Arcade_PlayerKilled(i32 player_index, i32 extra) {
-  if ((player_index == 0 || player_index == 1) &&
-      (HubArcadeModes[HubArcadeEntries[1].index].flags & 1) != 0) {
-    if (Players_BothActive()) {
-      ++Arcade_PlayerKills[player_index];
-      Arcade_AwardPoint(player_index, 0, extra);
-    } else {
-      Arcade_AwardPoint(player_index, 0, 0);
+    if ((player_index == 0 || player_index == 1) && (HubArcadeModes[HubArcadeEntries[1].index].flags & 1) != 0) {
+        if (Players_BothActive()) {
+            ++Arcade_PlayerKills[player_index];
+            Arcade_AwardPoint(player_index, 0, extra);
+        } else {
+            Arcade_AwardPoint(player_index, 0, 0);
+        }
     }
-  }
 }
 
 extern HubArcadeMode HubArcadeModes[7];
@@ -259,70 +252,67 @@ extern i32 g_unk00ac9448[2];
 void PlaySfx(char *name, nuvec_s *position);
 
 void Arcade_AIKilled(i32 p) {
-  if ((p == 0 || p == 1) &&
-      (HubArcadeModes[HubArcadeEntries[1].index].flags & 2)) {
-    if (Players_BothActive()) {
-      g_unk00ac9448[p] += 1;
-      PlaySfx("env_padLight_on", NULL);
-      if (Player[p] && Player[p]->coin_packet) {
-        Player[p]->coin_packet->scale = 1.5f;
-      }
-      if (g_unk00ac9448[p] >=
-          HubArcadeModes[HubArcadeEntries[1].index].target) {
-        Arcade_AwardPoint(p, 0, 0);
-        g_unk00ac9448[0] = 0;
-        g_unk00ac9448[1] = 0;
-        if (Player[p == 0] && Player[p == 0]->coin_packet) {
-          Player[p == 0]->coin_packet->scale = 1.5f;
+    if ((p == 0 || p == 1) && (HubArcadeModes[HubArcadeEntries[1].index].flags & 2)) {
+        if (Players_BothActive()) {
+            g_unk00ac9448[p] += 1;
+            PlaySfx("env_padLight_on", NULL);
+            if (Player[p] && Player[p]->coin_packet) {
+                Player[p]->coin_packet->scale = 1.5f;
+            }
+            if (g_unk00ac9448[p] >= HubArcadeModes[HubArcadeEntries[1].index].target) {
+                Arcade_AwardPoint(p, 0, 0);
+                g_unk00ac9448[0] = 0;
+                g_unk00ac9448[1] = 0;
+                if (Player[p == 0] && Player[p == 0]->coin_packet) {
+                    Player[p == 0]->coin_packet->scale = 1.5f;
+                }
+            }
+        } else {
+            GameAudio_PlaySfx(0x45, NULL, 0, 0);
+            if (Player[p] && Player[p]->coin_packet) {
+                Player[p]->coin_packet->scale = 1.5f;
+            }
+            Arcade_NeedTwoPlayers_Scale = 1.5f;
         }
-      }
-    } else {
-      GameAudio_PlaySfx(0x45, NULL, 0, 0);
-      if (Player[p] && Player[p]->coin_packet) {
-        Player[p]->coin_packet->scale = 1.5f;
-      }
-      Arcade_NeedTwoPlayers_Scale = 1.5f;
     }
-  }
 }
 
 void FUN_00648820(i32 player_index, u32 *score, u32 previous_score) {
-  GameObject_s *object;
-  COINPACKET_s *packet;
-  i32 other;
-  if ((player_index != 0 && player_index != 1) ||
-      (HubArcadeModes[HubArcadeEntries[1].index].flags & 4) == 0) {
-    return;
-  }
-  if (Players_BothActive()) {
-    object = Player[player_index];
-    if (object == NULL || object->coin_packet == NULL) {
-      return;
+    GameObject_s *object;
+    COINPACKET_s *packet;
+    i32 other;
+    if ((player_index != 0 && player_index != 1) || (HubArcadeModes[HubArcadeEntries[1].index].flags & 4) == 0) {
+        return;
     }
-    packet = object->coin_packet;
-    if (packet->coins < HubArcadeModes[HubArcadeEntries[1].index].target) {
-      return;
-    }
-    Arcade_AwardPoint(player_index, 0, 0);
-    object = Player[0];
-    if (object != NULL && object->coin_packet != NULL) {
-      object->coin_packet->coins = 0;
-    }
-    object = Player[1];
-    if (object != NULL && object->coin_packet != NULL) {
-      object->coin_packet->coins = 0;
-    }
-    if (player_index == 0) {
-      other = 1;
+    if (Players_BothActive()) {
+        object = Player[player_index];
+        if (object == NULL || object->coin_packet == NULL) {
+            return;
+        }
+        packet = object->coin_packet;
+        if (packet->coins < HubArcadeModes[HubArcadeEntries[1].index].target) {
+            return;
+        }
+        Arcade_AwardPoint(player_index, 0, 0);
+        object = Player[0];
+        if (object != NULL && object->coin_packet != NULL) {
+            object->coin_packet->coins = 0;
+        }
+        object = Player[1];
+        if (object != NULL && object->coin_packet != NULL) {
+            object->coin_packet->coins = 0;
+        }
+        if (player_index == 0) {
+            other = 1;
+        } else {
+            other = 0;
+        }
+        object = Player[other];
+        if (object != NULL && object->coin_packet != NULL) {
+            object->coin_packet->scale = 1.5f;
+        }
     } else {
-      other = 0;
+        *score = previous_score;
+        Arcade_NeedTwoPlayers_Scale = 1.25f;
     }
-    object = Player[other];
-    if (object != NULL && object->coin_packet != NULL) {
-      object->coin_packet->scale = 1.5f;
-    }
-  } else {
-    *score = previous_score;
-    Arcade_NeedTwoPlayers_Scale = 1.25f;
-  }
 }

@@ -81,81 +81,81 @@ i32 EDITBUFFERENDSIZE = 0;
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 u32 FUN_0059ef50(void) {
-  return characterbuffer_end.addr - characterbuffer_base.addr;
+    return characterbuffer_end.addr - characterbuffer_base.addr;
 }
 
-i32 FUN_0059ef60(void) { return CHARACTERBUFFERSIZE; }
+i32 FUN_0059ef60(void) {
+    return CHARACTERBUFFERSIZE;
+}
 
 // from saga-pc legoapi/buffers.cpp
 void StartPerm(void) {
-  permbuffer_ptr.addr = permbuffer_base.addr;
-  permbuffer_end.addr = superbuffer_end.addr;
+    permbuffer_ptr.addr = permbuffer_base.addr;
+    permbuffer_end.addr = superbuffer_end.addr;
 }
 
 void EndPerm(void) {
-  u32 aligned = (permbuffer_ptr.addr + 3U) & ~3U;
-  u32 world_start;
-  u32 world_mid;
+    u32 aligned = (permbuffer_ptr.addr + 3U) & ~3U;
+    u32 world_start;
+    u32 world_mid;
 
-  permbuffer_end.addr = aligned;
-  permbuffer_size = (i32)(aligned - permbuffer_base.addr);
+    permbuffer_end.addr = aligned;
+    permbuffer_size = (i32)(aligned - permbuffer_base.addr);
 
-  characterbuffer_ptr.addr = aligned;
-  characterbuffer_base.addr = aligned;
-  world_start = aligned + (u32)CHARACTERBUFFERSIZE;
-  characterbuffer_end.addr = world_start;
-  superbuffer_ptr.addr = world_start;
-  superbuffer_base.addr = world_start;
+    characterbuffer_ptr.addr = aligned;
+    characterbuffer_base.addr = aligned;
+    world_start = aligned + (u32)CHARACTERBUFFERSIZE;
+    characterbuffer_end.addr = world_start;
+    superbuffer_ptr.addr = world_start;
+    superbuffer_base.addr = world_start;
 
-  world_mid = world_start + ((superbuffer_end.addr - world_start) >> 1);
-  WorldInfo->buffer_ptr.addr = world_start;
-  WorldInfo->buffer_start.addr = world_start;
-  WorldInfo->buffer_end.addr = world_mid;
-  WorldInfo[1].buffer_ptr.addr = world_mid;
-  WorldInfo[1].buffer_start.addr = world_mid;
-  WorldInfo[1].buffer_end.addr = superbuffer_end.addr;
-  editbuffer_end.addr = superbuffer_end.addr - (u32)EDITBUFFERENDSIZE;
+    world_mid = world_start + ((superbuffer_end.addr - world_start) >> 1);
+    WorldInfo->buffer_ptr.addr = world_start;
+    WorldInfo->buffer_start.addr = world_start;
+    WorldInfo->buffer_end.addr = world_mid;
+    WorldInfo[1].buffer_ptr.addr = world_mid;
+    WorldInfo[1].buffer_start.addr = world_mid;
+    WorldInfo[1].buffer_end.addr = superbuffer_end.addr;
+    editbuffer_end.addr = superbuffer_end.addr - (u32)EDITBUFFERENDSIZE;
 }
 
 void SetupWorldBuffers(i32 size, i32 mode) {
-  if (size <= 0x100000) {
-    size = 0x100000;
-  }
-  u32 end = size + characterbuffer_base.addr;
-  characterbuffer_end.addr = end;
-  WorldInfo->buffer_start.addr = end;
-  WorldInfo->buffer_ptr.addr = end;
-  if (mode == 1) {
-    WorldInfo[1].buffer_ptr.addr = WorldInfo[1].buffer_start.addr =
-        WorldInfo->buffer_end.addr = WorldInfo[1].buffer_end.addr;
-  } else {
-    WorldInfo[1].buffer_ptr.addr = WorldInfo[1].buffer_start.addr =
-        WorldInfo->buffer_end.addr =
+    if (size <= 0x100000) {
+        size = 0x100000;
+    }
+    u32 end = size + characterbuffer_base.addr;
+    characterbuffer_end.addr = end;
+    WorldInfo->buffer_start.addr = end;
+    WorldInfo->buffer_ptr.addr = end;
+    if (mode == 1) {
+        WorldInfo[1].buffer_ptr.addr = WorldInfo[1].buffer_start.addr = WorldInfo->buffer_end.addr = WorldInfo[1].buffer_end.addr;
+    } else {
+        WorldInfo[1].buffer_ptr.addr = WorldInfo[1].buffer_start.addr = WorldInfo->buffer_end.addr =
             ((WorldInfo[1].buffer_end.addr - end) >> 1) + end;
-  }
+    }
 }
 
 i32 FUN_0059f080(i32 force) {
-  if (force == 0 && g_unk009619c4 != -1 && g_unk009619c4 == g_unk00ac934c) {
-    return 0;
-  }
-  i32 size = CHARACTERBUFFERSIZE;
-  u32 base = characterbuffer_base.addr;
-  characterbuffer_ptr.addr = base;
-  if (size <= 0x100000) {
-    size = 0x100000;
-  }
-  u32 end = size + base;
-  u32 mid = ((WorldInfo[1].buffer_end.addr - end) >> 1) + end;
-  characterbuffer_end.addr = end;
-  WorldInfo->buffer_start.addr = end;
-  WorldInfo->buffer_ptr.addr = end;
-  WorldInfo->buffer_end.addr = mid;
-  WorldInfo[1].buffer_start.addr = mid;
-  WorldInfo[1].buffer_ptr.addr = mid;
-  memset((void *)base, 0, end - base);
-  apicharsys->loaded_model_count = apicharsys->permanent_model_count;
-  apicharsys->i30 = apicharsys->i28;
-  apicharsys->animation_count = apicharsys->i30;
-  return 1;
+    if (force == 0 && g_unk009619c4 != -1 && g_unk009619c4 == g_unk00ac934c) {
+        return 0;
+    }
+    i32 size = CHARACTERBUFFERSIZE;
+    u32 base = characterbuffer_base.addr;
+    characterbuffer_ptr.addr = base;
+    if (size <= 0x100000) {
+        size = 0x100000;
+    }
+    u32 end = size + base;
+    u32 mid = ((WorldInfo[1].buffer_end.addr - end) >> 1) + end;
+    characterbuffer_end.addr = end;
+    WorldInfo->buffer_start.addr = end;
+    WorldInfo->buffer_ptr.addr = end;
+    WorldInfo->buffer_end.addr = mid;
+    WorldInfo[1].buffer_start.addr = mid;
+    WorldInfo[1].buffer_ptr.addr = mid;
+    memset((void *)base, 0, end - base);
+    apicharsys->loaded_model_count = apicharsys->permanent_model_count;
+    apicharsys->i30 = apicharsys->i28;
+    apicharsys->animation_count = apicharsys->i30;
+    return 1;
 }

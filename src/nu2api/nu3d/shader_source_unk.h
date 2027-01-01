@@ -5,10 +5,10 @@
 #define SHADER_SOURCE_UNK_H
 
 struct shadersource_s {
-  char part1[43651];
-  char part2[55598];
-  char part3[48485];
-  char part4[51061 + 1];
+    char part1[43651];
+    char part2[55598];
+    char part3[48485];
+    char part4[51061 + 1];
 };
 
 #ifdef __cplusplus

@@ -4,8 +4,8 @@
 #include "../nucore/common.h"
 
 typedef struct nuvec4_s {
-  f32 x;
-  f32 y;
-  f32 z;
-  f32 w;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 w;
 } NUVEC4;

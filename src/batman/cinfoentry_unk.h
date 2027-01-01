@@ -5,6 +5,6 @@
 #include "../nu2api/nu2api_types.h"
 
 struct CInfoEntry {
-  char pad0[8];
-  u64 flags;
+    char pad0[8];
+    u64 flags;
 };

@@ -21,9 +21,10 @@ nulstnode_s *NuLstGetNext(nulst_s *list, nulstnode_s *node);
 extern nulst_s *bgProcList;
 
 nulstnode_s *bgGetProcActive(void) {
-  if (bgProcActive)
-    return bgProcActive;
-  return NuLstGetNext(bgProcList, bgProcActive);
+    if (bgProcActive) {
+        return bgProcActive;
+    }
+    return NuLstGetNext(bgProcList, bgProcActive);
 }
 
 nulst_s *NuLstCreate(int element_count, int element_size);
@@ -36,106 +37,110 @@ HANDLE g_bgFreezeEvent = 0;
 CRITICAL_SECTION g_bgCritSec = {0};
 
 struct BGPROCREQ {
-  void *fn;     // 0x000
-  void *param;  // 0x004
-  int done : 1; // 0x008
-  int abort : 1;
-  unsigned int pad00c;
-  char data[0x200];     // 0x010
-  struct bgvar_s *vars; // 0x210
-  int var_count;        // 0x214
+    void *fn;     // 0x000
+    void *param;  // 0x004
+    int done : 1; // 0x008
+    int abort : 1;
+    unsigned int pad00c;
+    char data[0x200];     // 0x010
+    struct bgvar_s *vars; // 0x210
+    int var_count;        // 0x214
 };
 
 // saga BGVAR / BGPROCARGTYPE (1 i32, 2 float, 3 string, 4 u32, 5 pointer,
 // 6 bool, 7 end).
 struct bgvar_s {
-  int type;
-  union {
-    int i32_value;
-    unsigned int u32_value;
-    float float_value;
-    void *pointer_value;
-    char *string_value;
-  } value;
+    int type;
+
+    union {
+        int i32_value;
+        unsigned int u32_value;
+        float float_value;
+        void *pointer_value;
+        char *string_value;
+    } value;
 };
 
 nulstnode_s *NuLstAllocTail(nulst_s *list);
 
 BGPROCREQ *bgPostRequestV(void *fn, void *param, int first_type, ...) {
-  BGPROCREQ *req;
+    BGPROCREQ *req;
 
-  EnterCriticalSection(&g_bgCritSec);
-  req = (BGPROCREQ *)NuLstAllocTail(bgProcList);
-  if (req != 0) {
-    req->fn = fn;
-    req->param = param;
-    req->done = 0;
-    req->abort = 0;
-    req->vars = (bgvar_s *)req->data;
-    req->var_count = 0;
+    EnterCriticalSection(&g_bgCritSec);
+    req = (BGPROCREQ *)NuLstAllocTail(bgProcList);
+    if (req != 0) {
+        req->fn = fn;
+        req->param = param;
+        req->done = 0;
+        req->abort = 0;
+        req->vars = (bgvar_s *)req->data;
+        req->var_count = 0;
 
-    bgvar_s *var = req->vars;
-    char *string_end = (char *)&req->vars;
-    va_list args;
-    va_start(args, first_type);
+        bgvar_s *var = req->vars;
+        char *string_end = (char *)&req->vars;
+        va_list args;
+        va_start(args, first_type);
 
-    while (first_type != 7) {
-      var->type = first_type;
-      switch (first_type) {
-      case 1:
-        var->value.i32_value = va_arg(args, int);
-        break;
-      case 2:
-        var->value.float_value = va_arg(args, float);
-        break;
-      case 3: {
-        char *string = va_arg(args, char *);
-        string_end -= NuStrLen(string) + 1;
-        var->value.string_value = string_end;
-        NuStrCpy(string_end, string);
-        break;
-      }
-      case 4:
-        var->value.u32_value = va_arg(args, unsigned int);
-        break;
-      case 5:
-        var->value.pointer_value = va_arg(args, void *);
-        break;
-      case 6:
-        var->value.i32_value = va_arg(args, int);
-        break;
-      }
-      req->var_count++;
-      var++;
-      first_type = va_arg(args, int);
+        while (first_type != 7) {
+            var->type = first_type;
+            switch (first_type) {
+                case 1:
+                    var->value.i32_value = va_arg(args, int);
+                    break;
+                case 2:
+                    var->value.float_value = va_arg(args, float);
+                    break;
+                case 3: {
+                    char *string = va_arg(args, char *);
+                    string_end -= NuStrLen(string) + 1;
+                    var->value.string_value = string_end;
+                    NuStrCpy(string_end, string);
+                    break;
+                }
+                case 4:
+                    var->value.u32_value = va_arg(args, unsigned int);
+                    break;
+                case 5:
+                    var->value.pointer_value = va_arg(args, void *);
+                    break;
+                case 6:
+                    var->value.i32_value = va_arg(args, int);
+                    break;
+            }
+            req->var_count++;
+            var++;
+            first_type = va_arg(args, int);
+        }
+        va_end(args);
     }
-    va_end(args);
-  }
-  LeaveCriticalSection(&g_bgCritSec);
-  if (req != 0)
-    SetEvent(g_bgWorkToDoEvent);
-  return req;
+    LeaveCriticalSection(&g_bgCritSec);
+    if (req != 0) {
+        SetEvent(g_bgWorkToDoEvent);
+    }
+    return req;
 }
 
 BGPROCREQ *bgPostRequest(void *fn, void *param, void *data, int size) {
-  BGPROCREQ *req;
+    BGPROCREQ *req;
 
-  EnterCriticalSection(&g_bgCritSec);
-  req = (BGPROCREQ *)NuLstAllocTail(bgProcList);
-  if (req != 0) {
-    req->fn = fn;
-    req->param = param;
-    req->done = 0;
-    req->abort = 0;
-    req->vars = 0;
-    req->var_count = 0;
-    if (data != 0 && size != 0)
-      memcpy(req->data, data, size);
-  }
-  LeaveCriticalSection(&g_bgCritSec);
-  if (req != 0)
-    SetEvent(g_bgWorkToDoEvent);
-  return req;
+    EnterCriticalSection(&g_bgCritSec);
+    req = (BGPROCREQ *)NuLstAllocTail(bgProcList);
+    if (req != 0) {
+        req->fn = fn;
+        req->param = param;
+        req->done = 0;
+        req->abort = 0;
+        req->vars = 0;
+        req->var_count = 0;
+        if (data != 0 && size != 0) {
+            memcpy(req->data, data, size);
+        }
+    }
+    LeaveCriticalSection(&g_bgCritSec);
+    if (req != 0) {
+        SetEvent(g_bgWorkToDoEvent);
+    }
+    return req;
 }
 
 void NuLstFree(nulstnode_s *node);
@@ -146,110 +151,118 @@ void NuFmvCriticalSection(int unk, int enter);
 typedef void bgprocfn(volatile BGPROCREQ *req);
 
 static DWORD WINAPI bgThreadMain(LPVOID param) {
-  WaitForSingleObject(g_bgWorkToDoEvent, INFINITE);
-  EnterCriticalSection(&g_bgCritSec);
-  bgProcActive = NuLstGetNext(bgProcList, 0);
-  LeaveCriticalSection(&g_bgCritSec);
-  for (;;) {
-    if (WaitForSingleObject(g_bgFreezeEvent, 0) == WAIT_TIMEOUT) {
-      g_bgFrozen = 1;
-      WaitForSingleObject(g_bgFreezeEvent, INFINITE);
-      g_bgFrozen = 0;
-    }
-    if (bgProcActive) {
-      NuFmvCriticalSection(0, 1);
-      BGACTIVE->done = 1;
-      if (BGACTIVE->fn)
-        ((bgprocfn *)BGACTIVE->fn)(BGACTIVE);
-      if (BGACTIVE->param)
-        ((bgprocfn *)BGACTIVE->param)(BGACTIVE);
-      NuFmvCriticalSection(0, 0);
-    }
+    WaitForSingleObject(g_bgWorkToDoEvent, INFINITE);
     EnterCriticalSection(&g_bgCritSec);
-    if (bgProcActive)
-      NuLstFree(bgProcActive);
     bgProcActive = NuLstGetNext(bgProcList, 0);
     LeaveCriticalSection(&g_bgCritSec);
-    while (!bgProcActive) {
-      if (WaitForSingleObject(g_bgFreezeEvent, 0) == WAIT_TIMEOUT) {
-        g_bgFrozen = 1;
-        WaitForSingleObject(g_bgFreezeEvent, INFINITE);
-        g_bgFrozen = 0;
-      }
-      WaitForSingleObject(g_bgWorkToDoEvent, INFINITE);
-      EnterCriticalSection(&g_bgCritSec);
-      bgProcActive = NuLstGetNext(bgProcList, 0);
-      LeaveCriticalSection(&g_bgCritSec);
+    for (;;) {
+        if (WaitForSingleObject(g_bgFreezeEvent, 0) == WAIT_TIMEOUT) {
+            g_bgFrozen = 1;
+            WaitForSingleObject(g_bgFreezeEvent, INFINITE);
+            g_bgFrozen = 0;
+        }
+        if (bgProcActive) {
+            NuFmvCriticalSection(0, 1);
+            BGACTIVE->done = 1;
+            if (BGACTIVE->fn) {
+                ((bgprocfn *)BGACTIVE->fn)(BGACTIVE);
+            }
+            if (BGACTIVE->param) {
+                ((bgprocfn *)BGACTIVE->param)(BGACTIVE);
+            }
+            NuFmvCriticalSection(0, 0);
+        }
+        EnterCriticalSection(&g_bgCritSec);
+        if (bgProcActive) {
+            NuLstFree(bgProcActive);
+        }
+        bgProcActive = NuLstGetNext(bgProcList, 0);
+        LeaveCriticalSection(&g_bgCritSec);
+        while (!bgProcActive) {
+            if (WaitForSingleObject(g_bgFreezeEvent, 0) == WAIT_TIMEOUT) {
+                g_bgFrozen = 1;
+                WaitForSingleObject(g_bgFreezeEvent, INFINITE);
+                g_bgFrozen = 0;
+            }
+            WaitForSingleObject(g_bgWorkToDoEvent, INFINITE);
+            EnterCriticalSection(&g_bgCritSec);
+            bgProcActive = NuLstGetNext(bgProcList, 0);
+            LeaveCriticalSection(&g_bgCritSec);
+        }
     }
-  }
 }
 
 void bgProcInit(void) {
-  if (!bgProcInitialised) {
-    bgProcInitialised = 1;
-    bgProcList = NuLstCreate(0x10, 0x218);
-    InitializeCriticalSection(&g_bgCritSec);
-    g_bgWorkToDoEvent = CreateEventA(0, 0, 0, "BGWorkToDo");
-    g_bgFreezeEvent = CreateEventA(0, 1, 1, "BGFreeze");
-    bgProcActive = 0;
-    g_bgProcThread = CreateThread(0, 0x10000, bgThreadMain, 0, CREATE_SUSPENDED,
-                                  &g_bgProcThreadId);
-    SetThreadPriority(g_bgProcThread, THREAD_PRIORITY_BELOW_NORMAL);
-    ResumeThread(g_bgProcThread);
-  }
+    if (!bgProcInitialised) {
+        bgProcInitialised = 1;
+        bgProcList = NuLstCreate(0x10, 0x218);
+        InitializeCriticalSection(&g_bgCritSec);
+        g_bgWorkToDoEvent = CreateEventA(0, 0, 0, "BGWorkToDo");
+        g_bgFreezeEvent = CreateEventA(0, 1, 1, "BGFreeze");
+        bgProcActive = 0;
+        g_bgProcThread = CreateThread(0, 0x10000, bgThreadMain, 0, CREATE_SUSPENDED, &g_bgProcThreadId);
+        SetThreadPriority(g_bgProcThread, THREAD_PRIORITY_BELOW_NORMAL);
+        ResumeThread(g_bgProcThread);
+    }
 }
 
 void bgProcCancelPending(void) {
-  BGPROCREQ *info = (BGPROCREQ *)NuLstGetNext(bgProcList, bgProcActive);
-  do {
-    BGPROCREQ *next;
-    bgprocfn *ack_fn;
-    if (info == 0) {
-      break;
+    BGPROCREQ *info = (BGPROCREQ *)NuLstGetNext(bgProcList, bgProcActive);
+    do {
+        BGPROCREQ *next;
+        bgprocfn *ack_fn;
+        if (info == 0) {
+            break;
+        }
+        next = (BGPROCREQ *)NuLstGetNext(bgProcList, (nulstnode_s *)info);
+        info->abort = 1;
+        ack_fn = (bgprocfn *)info->param;
+        if (ack_fn != 0) {
+            ack_fn(info);
+        }
+        NuLstFree((nulstnode_s *)info);
+        info = next;
+    } while (info != 0);
+    if (bgProcActive != 0) {
+        BGACTIVE->abort = 1;
     }
-    next = (BGPROCREQ *)NuLstGetNext(bgProcList, (nulstnode_s *)info);
-    info->abort = 1;
-    ack_fn = (bgprocfn *)info->param;
-    if (ack_fn != 0) {
-      ack_fn(info);
-    }
-    NuLstFree((nulstnode_s *)info);
-    info = next;
-  } while (info != 0);
-  if (bgProcActive != 0) {
-    BGACTIVE->abort = 1;
-  }
 }
 
 void bgprocFreeze(void) {
-  g_bgFreezing = 1;
-  ResetEvent(g_bgFreezeEvent);
-  SetEvent(g_bgWorkToDoEvent);
+    g_bgFreezing = 1;
+    ResetEvent(g_bgFreezeEvent);
+    SetEvent(g_bgWorkToDoEvent);
 }
 
 void bgprocUnFreeze(void) {
-  g_bgFreezing = 0;
-  SetEvent(g_bgFreezeEvent);
+    g_bgFreezing = 0;
+    SetEvent(g_bgFreezeEvent);
 }
 
-int bgprocIsFrozen(void) { return g_bgFrozen != 0; }
+int bgprocIsFrozen(void) {
+    return g_bgFrozen != 0;
+}
 
 int bgprocIsFreezing(void) {
-  if (g_bgFrozen || g_bgFreezing)
-    return 1;
-  return 0;
+    if (g_bgFrozen || g_bgFreezing) {
+        return 1;
+    }
+    return 0;
 }
 
 int bgProcIsBgThread(void) {
-  int result = 0;
-  if (GetCurrentThreadId() == g_bgProcThreadId)
-    result = 1;
-  return result;
+    int result = 0;
+    if (GetCurrentThreadId() == g_bgProcThreadId) {
+        result = 1;
+    }
+    return result;
 }
 
 void bgSuspendMain(i32 unused) {
-  if (bgProcList && (bgProcActive || NuLstGetNext(bgProcList, 0)))
-    Sleep(1);
+    if (bgProcList && (bgProcActive || NuLstGetNext(bgProcList, 0))) {
+        Sleep(1);
+    }
 }
 
-void bgProcClose(void) {}
+void bgProcClose(void) {
+}

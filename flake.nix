@@ -46,6 +46,23 @@
             installPhase = "install -Dm755 $src $out/bin/wibo";
           };
 
+          # the version of tools/requirements.txt, which nixpkgs no longer has: others format differently
+          clang-format = pkgs.stdenv.mkDerivation {
+            pname = "clang-format";
+            version = "18.1.8";
+            src = pkgs.fetchurl {
+              url = "https://files.pythonhosted.org/packages/05/a8/d94adc8025c6a313bed5da994c421fff7dc4288d20028b309b1d45e15032/clang_format-18.1.8-py2.py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl";
+              sha256 = "2de122b8aa78ba49e326f974131caab2c79f4ae877c227cd4e3e5d82a98d21e5";
+            };
+            nativeBuildInputs = [
+              pkgs.unzip
+              pkgs.autoPatchelfHook
+            ];
+            buildInputs = [ pkgs.stdenv.cc.cc.lib ];
+            unpackPhase = "unzip -q $src";
+            installPhase = "install -Dm755 clang_format/data/bin/clang-format $out/bin/clang-format";
+          };
+
           python = pkgs.python3.withPackages (
             p: with p; [
               pefile
@@ -86,7 +103,12 @@
           };
         in
         {
-          inherit python wibo toolchain;
+          inherit
+            python
+            wibo
+            toolchain
+            clang-format
+            ;
         };
     in
     {
@@ -188,7 +210,12 @@
       devShells.${system} =
         let
           pkgs = nixpkgs.legacyPackages.${system};
-          inherit (toolsFor pkgs) python wibo toolchain;
+          inherit (toolsFor pkgs)
+            python
+            wibo
+            toolchain
+            clang-format
+            ;
 
           ghidra = pkgs.ghidra.withExtensions (
             e: with e; [
@@ -218,13 +245,14 @@
             packages = [
               python
               wibo
+              clang-format # before clang-unwrapped, which has another version of it
             ]
             ++ (with pkgs; [
               gnumake
               git # make vc8
               p7zip # tools/decomp.py shaders (make link)
               llvmPackages.bintools-unwrapped # llvm-objdump/llvm-ar/llvm-undname on COFF .obj and .lib
-              llvmPackages.clang-unwrapped # clangd + clang-format, unwrapped: no host headers leak into the LSP
+              llvmPackages.clang-unwrapped # clangd, unwrapped: no host headers leak into the LSP
             ]);
 
             # where the compiler is (repo-local, gitignored);

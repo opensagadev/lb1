@@ -31,101 +31,101 @@ void NuMtlUpdate(NUMTL *mtl);
 
 // vtable 0x0085d9f4.
 class LightFlickerOverlay : public InteractiveDisplay {
-public:
-  void Unk00512030(f32 value);
-  void Unk00512040(f32 value);
-  virtual void InitializePerm(char *name, variptr_u *buf, variptr_u *end);
-  virtual void Update(f32 dt);
-  virtual void Render();
+  public:
+    void Unk00512030(f32 value);
+    void Unk00512040(f32 value);
+    virtual void InitializePerm(char *name, variptr_u *buf, variptr_u *end);
+    virtual void Update(f32 dt);
+    virtual void Render();
 
-  f32 f340;   // 0x340
-  f32 f344;   // 0x344
-  f32 f348;   // 0x348
-  f32 f34c;   // 0x34c
-  NUMTL *mtl; // 0x350
+    f32 f340;   // 0x340
+    f32 f344;   // 0x344
+    f32 f348;   // 0x348
+    f32 f34c;   // 0x34c
+    NUMTL *mtl; // 0x350
 };
 
-void LightFlickerOverlay::Unk00512030(f32 value) { depth = value; }
-
-void LightFlickerOverlay::Unk00512040(f32 value) { f234 = value; }
-
-void LightFlickerOverlay::InitializePerm(char *name, variptr_u *buf,
-                                         variptr_u *end) {
-  InteractiveDisplay::InitializePerm(name, buf, end);
-  f34c = 0.0f;
-  f344 = 0.0f;
-  f340 = 0.0f;
-  mtl = NuMtlCreateEx3D(1, 0);
-  mtl->diffuse_r = 0.0f;
-  mtl->diffuse_g = 0.0f;
-  mtl->diffuse_b = 0.0f;
-  mtl->attribs.z_mode = 3;
-  mtl->attribs.alpha_mode = 1;
-  mtl->attribs.filter_mode = 2;
-  mtl->tex_id = 0;
-  NuMtlUpdate(mtl);
+void LightFlickerOverlay::Unk00512030(f32 value) {
+    depth = value;
 }
+
+void LightFlickerOverlay::Unk00512040(f32 value) {
+    f234 = value;
+}
+
+void LightFlickerOverlay::InitializePerm(char *name, variptr_u *buf, variptr_u *end) {
+    InteractiveDisplay::InitializePerm(name, buf, end);
+    f34c = 0.0f;
+    f344 = 0.0f;
+    f340 = 0.0f;
+    mtl = NuMtlCreateEx3D(1, 0);
+    mtl->diffuse_r = 0.0f;
+    mtl->diffuse_g = 0.0f;
+    mtl->diffuse_b = 0.0f;
+    mtl->attribs.z_mode = 3;
+    mtl->attribs.alpha_mode = 1;
+    mtl->attribs.filter_mode = 2;
+    mtl->tex_id = 0;
+    NuMtlUpdate(mtl);
+}
+
 i32 Hub_CheckPlayerFlag(WORLDINFO_s *w);
 WORLDINFO_s *WorldInfo_CurrentlyActive(void);
 float NuRandFloat(void);
 u32 NuRandInt(void);
 float NuFmod(float a, float b);
-void GameCam_NewShake(struct GAMECAMERA_s *camera, f32 amount, f32 duration,
-                      f32 extra);
+void GameCam_NewShake(struct GAMECAMERA_s *camera, f32 amount, f32 duration, f32 extra);
 void GetUnk716ab0(nuvec_s *out);
 void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 
 static const f32 kThunderShakeSpeed = 3.0f;
 
 void LightFlickerOverlay::Update(f32 dt) {
-  InteractiveDisplay::Update(dt);
-  f234 = 0.0f;
-  f34c += dt;
-  if (Hub_CheckPlayerFlag(WorldInfo_CurrentlyActive()) == 0) {
-    return;
-  }
-  f32 v = 0.0f;
-  if (f344 > 0.0f) {
-    v = f340 + dt;
-    f340 = v;
-    f34c = 0.0f;
-    v = v / f344;
-    if (!(v < 1.0f)) {
-      v = 1.0f;
-      f340 = 0.0f;
-      f344 = 0.0f;
-    } else if (!(v > 0.0f)) {
-      v = 0.0f;
+    InteractiveDisplay::Update(dt);
+    f234 = 0.0f;
+    f34c += dt;
+    if (Hub_CheckPlayerFlag(WorldInfo_CurrentlyActive()) == 0) {
+        return;
     }
-    v = (1.0f - NuFabs(NuSinApprox(0x4000 - (i32)(v * -32768.0)))) * f348;
-  } else {
-    f32 limit = NuRandFloat() * 20.0 + 10.0;
-    if (f34c > limit) {
-      f340 = 0.0f;
-      f32 a = NuRandFloat() * (f64)0.45f + (f64)0.3f;
-      f344 = a;
-      f32 b = (a - (f64)0.3f) / (f64)0.45f;
-      f348 = b * (f64)0.1f + (f64)0.1f;
-      GameCam_NewShake(GameCam, f348 * 4.0, a * 1.5, kThunderShakeSpeed);
-      VuVec pos = VuVec_Zero;
-      GetUnk716ab0((nuvec_s *)&pos);
-      i32 r = NuRandInt();
-      f32 cosine = NuCosApprox(r);
-      f32 sine = NuSinApprox(r);
-      VuVec d(sine, 0.0f, cosine, 1.0f);
-      d *= (f64)0.2f / f348;
-      NuVecAddInline(&pos.x, &pos.x, &d.x);
-      GameAudio_PlaySfx(0x83, (nuvec_s *)&pos, 0, 0);
+    f32 v = 0.0f;
+    if (f344 > 0.0f) {
+        v = f340 + dt;
+        f340 = v;
+        f34c = 0.0f;
+        v = v / f344;
+        if (!(v < 1.0f)) {
+            v = 1.0f;
+            f340 = 0.0f;
+            f344 = 0.0f;
+        } else if (!(v > 0.0f)) {
+            v = 0.0f;
+        }
+        v = (1.0f - NuFabs(NuSinApprox(0x4000 - (i32)(v * -32768.0)))) * f348;
+    } else {
+        f32 limit = NuRandFloat() * 20.0 + 10.0;
+        if (f34c > limit) {
+            f340 = 0.0f;
+            f32 a = NuRandFloat() * (f64)0.45f + (f64)0.3f;
+            f344 = a;
+            f32 b = (a - (f64)0.3f) / (f64)0.45f;
+            f348 = b * (f64)0.1f + (f64)0.1f;
+            GameCam_NewShake(GameCam, f348 * 4.0, a * 1.5, kThunderShakeSpeed);
+            VuVec pos = VuVec_Zero;
+            GetUnk716ab0((nuvec_s *)&pos);
+            i32 r = NuRandInt();
+            f32 cosine = NuCosApprox(r);
+            f32 sine = NuSinApprox(r);
+            VuVec d(sine, 0.0f, cosine, 1.0f);
+            d *= (f64)0.2f / f348;
+            NuVecAddInline(&pos.x, &pos.x, &d.x);
+            GameAudio_PlaySfx(0x83, (nuvec_s *)&pos, 0, 0);
+        }
     }
-  }
-  f32 w = (NuSinApprox((i32)(NuFmod(Game_->game_time * 35.0, 360.0f) *
-                             (f64)(65536.0f / 360.0f))) +
-           1.0) *
-          (f64)0.05f;
-  f234 = w + v;
+    f32 w = (NuSinApprox((i32)(NuFmod(Game_->game_time * 35.0, 360.0f) * (f64)(65536.0f / 360.0f))) + 1.0) * (f64)0.05f;
+    f234 = w + v;
 }
 
 void LightFlickerOverlay::Render() {
-  depth = 0.0f;
-  RenderBackground(0, 0, 0, mtl);
+    depth = 0.0f;
+    RenderBackground(0, 0, 0, mtl);
 }

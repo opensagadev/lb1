@@ -102,32 +102,31 @@ i32 g_unk00ac9590 = 0;
 
 // from saga-pc legoapi/explosions.cpp
 void ResetExplosions(void) {
-  memset(Explosion, 0, sizeof(Explosion));
-  i_explosion = 0;
+    memset(Explosion, 0, sizeof(Explosion));
+    i_explosion = 0;
 }
 
-EXPLOSION *AddExplosion(nuvec_s *position, float radius, float strength,
-                        GameObject_s *object, i32 effect, i32 flags, i32 b) {
-  EXPLOSION *explosion = &Explosion[i_explosion];
-  explosion->position = *position;
-  explosion->radius = radius;
-  explosion->time = 0;
-  explosion->duration = strength;
-  explosion->owner = object;
-  explosion->hit_mask_lo = 0;
-  explosion->hit_mask_hi = 0;
-  explosion->field_0x2c = qrand();
-  explosion->effect = effect;
-  explosion->flags = flags;
-  explosion->hit_flags = ObjHitObj_Flags(object);
-  explosion->field_0x34 = b;
-  explosion->field_0x30 = 0;
-  explosion->field_0x32 = 1;
-  explosion->field_0x33 = 0xff;
-  if (++i_explosion == 8) {
-    i_explosion = 0;
-  }
-  return explosion;
+EXPLOSION *AddExplosion(nuvec_s *position, float radius, float strength, GameObject_s *object, i32 effect, i32 flags, i32 b) {
+    EXPLOSION *explosion = &Explosion[i_explosion];
+    explosion->position = *position;
+    explosion->radius = radius;
+    explosion->time = 0;
+    explosion->duration = strength;
+    explosion->owner = object;
+    explosion->hit_mask_lo = 0;
+    explosion->hit_mask_hi = 0;
+    explosion->field_0x2c = qrand();
+    explosion->effect = effect;
+    explosion->flags = flags;
+    explosion->hit_flags = ObjHitObj_Flags(object);
+    explosion->field_0x34 = b;
+    explosion->field_0x30 = 0;
+    explosion->field_0x32 = 1;
+    explosion->field_0x33 = 0xff;
+    if (++i_explosion == 8) {
+        i_explosion = 0;
+    }
+    return explosion;
 }
 
 i32 part_debris_count = 0;
@@ -137,22 +136,22 @@ void edpartSetParticlePage(i32 page);
 i32 NuFileExists(char *name);
 struct nugscn_s;
 i32 edpartLoadPage(char *path, i8 a, nugscn_s *scene);
-PARTDEBRISSYS *InitPartDebris(variptr_u *buf, variptr_u *end, i32 capacity,
-                              i32 named_count, char **names, i32 page);
+PARTDEBRISSYS *InitPartDebris(variptr_u *buf, variptr_u *end, i32 capacity, i32 named_count, char **names, i32 page);
 
-void Unk_005f6e70(void) {}
+void Unk_005f6e70(void) {
+}
 
 void NewBuzz(nupad_s *pad, f32 duration, i32 frames);
 void NewRumbleAllPlayers(f32 a, f32 b, i32 c, i32 d);
 void GameCam_HitJudder(void);
 
 static void FUN_005f6e80(EXPLOSION *o) {
-  if (o->flags & 0x40) {
-    NewRumbleAllPlayers(0.5f, 0.1f, 0, 0);
-    GameCam_HitJudder();
-  } else if (o->owner != 0) {
-    NewBuzz((nupad_s *)o->owner->p112c->bound_pad, 0.1f, 0);
-  }
+    if (o->flags & 0x40) {
+        NewRumbleAllPlayers(0.5f, 0.1f, 0, 0);
+        GameCam_HitJudder();
+    } else if (o->owner != 0) {
+        NewBuzz((nupad_s *)o->owner->p112c->bound_pad, 0.1f, 0);
+    }
 }
 
 extern f32 FRAMETIME;
@@ -172,267 +171,236 @@ typedef struct bolt_s BOLT;
 struct PART_s;
 
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
-i32 AddGameDebrisRot(APIDEBRISSYS_s *system, i32 type, nuvec_s *position,
-                     i32 count, u16 z_rotation, u16 y_rotation);
+i32 AddGameDebrisRot(APIDEBRISSYS_s *system, i32 type, nuvec_s *position, i32 count, u16 z_rotation, u16 y_rotation);
 void NewRumble(nupad_s *pad, float strength, i32);
-i32 SphereSphereOverlapScaleY(nuvec_s *position_a, float radius_a,
-                              float y_radius_a, nuvec_s *position_b,
-                              float radius_b, float y_radius_b);
+i32 SphereSphereOverlapScaleY(nuvec_s *position_a, float radius_a, float y_radius_a, nuvec_s *position_b, float radius_b, float y_radius_b);
 extern "C" f32 NuFsqrt(f32 f);
 i32 qrand(void);
 i32 Arcade_GetMode(u32 *flags);
 void Arcade_PlayerKilled(i32 player_index, i32 extra);
 void Arcade_AIKilled(i32 p);
-void ObjHitShield(GameObject_s *attacker, GameObject_s *target, i32 damage,
-                  bolt_s *bolt);
-i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage,
-              i32 flags, i32 probe, i32 context);
+void ObjHitShield(GameObject_s *attacker, GameObject_s *target, i32 damage, bolt_s *bolt);
+i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage, i32 flags, i32 probe, i32 context);
 struct Obj005dfb30;
 i32 CannotKill(Obj005dfb30 *obj);
 i32 Player_HasInvincibility(GameObject_s *object);
-i32 GizmoBlowUp_Hit(GameObject_s *obj, nuvec_s *points, i32 count, f32 radius,
-                    nuvec_s *minimum, nuvec_s *maximum, bolt_s *bolt_ptr,
+i32 GizmoBlowUp_Hit(GameObject_s *obj, nuvec_s *points, i32 count, f32 radius, nuvec_s *minimum, nuvec_s *maximum, bolt_s *bolt_ptr,
                     i32 as_bolt, u8 *hit_flags);
-PART_s *Bolt_HitParts(BOLT *bolt, nuvec_s *points, nuvec_s *minimum,
-                      nuvec_s *maximum, f32 radius, i32 reason);
+PART_s *Bolt_HitParts(BOLT *bolt, nuvec_s *points, nuvec_s *minimum, nuvec_s *maximum, f32 radius, i32 reason);
 
 void UpdateExplosion_Generic(EXPLOSION *explosion) {
-  f32 progress;
-  f32 radius;
-  f32 inverse;
-  f64 vertical_offset;
-  f32 squared;
-  f32 normalized;
-  u16 angle;
-  u32 hit_flags;
-  i32 i;
-  i32 count;
-  i32 hit_character = 0;
-  i32 damage;
-  i32 vulnerable;
-  u32 hit_type;
-  nuvec_s position;
-  nuvec_s maximum;
-  nuvec_s minimum;
-  nuvec_s points[3];
-  GameObject_s *target;
-  GameObject_s *object;
-  GameObject_s *source;
-  BOLT bolt;
-  f32 x;
-  f32 z;
-  progress = explosion->time / explosion->duration;
-  radius = explosion->radius * progress;
-  angle = explosion->field_0x2c;
-  if ((explosion->flags & 0x10) != 0) {
-    vertical_offset = (f64)progress * (f64)0.1f;
-    for (i = 0; i < 5; ++i) {
-      count = ParticlesPerSecond(40.0f, FRAMETIME);
-      f32 centre_x = explosion->position.x;
-      f32 centre_y = explosion->position.y;
-      f32 centre_z = explosion->position.z;
-      f64 rim_x = radius * NuSinApprox(angle) + centre_x;
-      f64 rim_z = radius * NuCosApprox(angle);
-      rim_z += centre_z;
-      position.x = rim_x;
-      position.y = vertical_offset + centre_y;
-      position.z = rim_z;
-      AddGameDebrisRot(WORLD->debris_sys, (i16)explosion->effect, &position,
-                       count, 0, 0);
-      angle += 0x3333;
-    }
-  }
-  minimum.x = explosion->position.x - radius;
-  minimum.z = explosion->position.z - radius;
-  maximum.x = radius + explosion->position.x;
-  maximum.z = radius + explosion->position.z;
-  minimum.y = explosion->position.y - radius;
-  maximum.y = radius + explosion->position.y;
-  if ((explosion->flags & 0x100) == 0) {
-    target = Obj;
-    for (i = 0; i < HIGHGAMEOBJECT; ++i, ++target) {
-      object = target;
-      if ((object->flags1fc & 1) == 0 || (object->flags1fc & 0x1000) == 0 ||
-          object->b257 != 0) {
-        continue;
-      }
-      if ((CInfo[target->character_context].flags & 0x8000) != 0 ||
-          (CInfo[target->character_context].flags & 0x20000000) != 0) {
-        continue;
-      }
-      if ((object->p54->game_character->flags13c & 0x8000) != 0) {
-        continue;
-      }
-      if ((explosion->flags & 0x80) != 0 &&
-          (object->p54->model_flags & 0x10) != 0) {
-        continue;
-      }
-      if ((explosion->flags & 0x4000) != 0 && object->b24c != -1) {
-        continue;
-      }
-      if ((explosion->flags & 0x20000) != 0 &&
-          object->p54->game_character->detonator_type >= 0 &&
-          object->p54->game_character->detonator_type ==
-              (i8)explosion->field_0x34 &&
-          (object->p1144 == 0 || (object->p1144->flags14 & 4) != 0)) {
-        continue;
-      }
-      if ((explosion->flags & 8) == 0 &&
-          ((object->collide_mask & explosion->hit_mask) != 0 ||
-           explosion->owner == target)) {
-        continue;
-      }
-      if (object->collision_min.x > maximum.x ||
-          object->collision_max.x < minimum.x ||
-          object->collision_min.y > maximum.y ||
-          object->collision_max.y < minimum.y ||
-          object->collision_min.z > maximum.z ||
-          object->collision_max.z < minimum.z) {
-        continue;
-      }
-      if (!SphereSphereOverlapScaleY(&object->collision_position,
-                                     object->radius, object->height,
-                                     &explosion->position, radius, radius)) {
-        continue;
-      }
-      if ((explosion->flags & 8) != 0) {
-        x = object->collision_position.x - explosion->position.x;
-        z = object->collision_position.z - explosion->position.z;
-        if (x == 0.0f && z == 0.0f) {
-          x = qrand() * (1.0f / 65535.0f) - 0.5;
-          z = qrand() * (1.0f / 65535.0f) - 0.5;
-        }
-        squared = x * x + z * z;
-        inverse = 1.0f / NuFsqrt(squared);
-        normalized = x * inverse;
-        object->v200.x = normalized * g_unk00961244;
-        normalized = (f32)(z * inverse);
-        object->v200.z = normalized * g_unk00961244;
-      }
-      if (hit_character || (explosion->flags & 1) == 0) {
-        continue;
-      }
-      if ((object->collide_mask & explosion->hit_mask) != 0 ||
-          target == explosion->owner || target->f1534 > 0.0f ||
-          ((target->flags1410 & 0x4000000) != 0 &&
-           (target->invulnerable_except & 0x200) == 0)) {
-        continue;
-      }
-      if (object->b24c != -1 && !(target->flicker_time <= 0.0f) &&
-          (explosion->flags & 0x2000) == 0) {
-        continue;
-      }
-      if (explosion->owner != 0 &&
-          (Arcade_GetMode(0) != 0 || (explosion->flags & 0x10010) == 0) &&
-          (object->b24c != -1 || explosion->owner->b24c == -1) &&
-          (object->b24c == -1 ||
-           (explosion->owner->b24c != -1 && target->f11cc != 1.0f)) &&
-          ((explosion->owner->flags1f8 ^ object->flags1f8) & 1) == 0) {
-        continue;
-      }
-      explosion->hit_mask |= object->collide_mask;
-      vulnerable = 1;
-      if ((f64)target->f11cc >= (f64)0.99f) {
-        ObjHitShield(explosion->owner, target, target->shield_hitpoints, 0);
-        if ((explosion->flags & 0x20) == 0) {
-          vulnerable = 0;
-        }
-      }
-      if (vulnerable && !CannotKill((Obj005dfb30 *)target)) {
-        if ((object->b1fc & 0x80) != 0 && Player_HasInvincibility(target)) {
-          damage = 0;
-        } else if ((explosion->flags & 0x800) != 0 &&
-                   (target->flags140c & 0x80000000) == 0) {
-          damage = -1;
-        } else if ((explosion->flags & 0x20) != 0 &&
-                   (target->flags140c & 0x80000000) == 0 &&
-                   target->current_hp > 0) {
-          damage = -1;
-        } else {
-          damage = explosion->field_0x32;
-        }
-        source = explosion->owner;
-        if (source == 0) {
-          if (explosion->field_0x33 == 0) {
-            source = Player[0];
-          } else if (explosion->field_0x33 == 1) {
-            source = Player[1];
-          }
-        }
-        hit_flags = explosion->hit_flags | 0x200;
-        if (source != 0) {
-          hit_flags |= ObjHitObj_Flags(source);
-        }
-        if ((explosion->flags & 0x200) != 0) {
-          hit_flags |= 0x4000;
-        }
-        if (ObjHitObj(source, target, damage, hit_flags, 0, 1) == 2) {
-          if (source != 0) {
-            NewRumble((nupad_s *)source->p112c->bound_pad, 0.5f, 0);
-          }
-          ++explosion->field_0x30;
-          if ((explosion->flags & 0x200) != 0 &&
-              (explosion->field_0x33 == 0 || explosion->field_0x33 == 1) &&
-              Arcade != 0) {
-            if (object->b24c == 0 || object->b24c == 1) {
-              Arcade_PlayerKilled(object->b24c == 0, 0);
-            } else if (object->b24c == -1) {
-              Arcade_AIKilled((i8)explosion->field_0x33);
-            }
-          }
-        }
-        FUN_005f6e80(explosion);
-      }
-      hit_character = 1;
-    }
-  }
-  if (!hit_character && (explosion->flags & 2) != 0) {
+    f32 progress;
+    f32 radius;
+    f32 inverse;
+    f64 vertical_offset;
+    f32 squared;
+    f32 normalized;
+    u16 angle;
+    u32 hit_flags;
+    i32 i;
+    i32 count;
+    i32 hit_character = 0;
+    i32 damage;
+    i32 vulnerable;
+    u32 hit_type;
+    nuvec_s position;
+    nuvec_s maximum;
+    nuvec_s minimum;
+    nuvec_s points[3];
+    GameObject_s *target;
+    GameObject_s *object;
+    GameObject_s *source;
+    BOLT bolt;
+    f32 x;
+    f32 z;
+    progress = explosion->time / explosion->duration;
+    radius = explosion->radius * progress;
+    angle = explosion->field_0x2c;
     if ((explosion->flags & 0x10) != 0) {
-      hit_type = 3;
-    } else if ((explosion->flags & 0x100) != 0) {
-      hit_type = 7;
-    } else if ((explosion->flags & 0x200) != 0) {
-      hit_type = 8;
-    } else {
-      hit_type = (explosion->flags & 0x8000) != 0 ? 9 : 2;
+        vertical_offset = (f64)progress * (f64)0.1f;
+        for (i = 0; i < 5; ++i) {
+            count = ParticlesPerSecond(40.0f, FRAMETIME);
+            f32 centre_x = explosion->position.x;
+            f32 centre_y = explosion->position.y;
+            f32 centre_z = explosion->position.z;
+            f64 rim_x = radius * NuSinApprox(angle) + centre_x;
+            f64 rim_z = radius * NuCosApprox(angle);
+            rim_z += centre_z;
+            position.x = rim_x;
+            position.y = vertical_offset + centre_y;
+            position.z = rim_z;
+            AddGameDebrisRot(WORLD->debris_sys, (i16)explosion->effect, &position, count, 0, 0);
+            angle += 0x3333;
+        }
     }
-    if (GizmoBlowUp_Hit(explosion->owner, &explosion->position, 1, radius,
-                        &minimum, &maximum, 0, hit_type, 0)) {
-      FUN_005f6e80(explosion);
-      return;
+    minimum.x = explosion->position.x - radius;
+    minimum.z = explosion->position.z - radius;
+    maximum.x = radius + explosion->position.x;
+    maximum.z = radius + explosion->position.z;
+    minimum.y = explosion->position.y - radius;
+    maximum.y = radius + explosion->position.y;
+    if ((explosion->flags & 0x100) == 0) {
+        target = Obj;
+        for (i = 0; i < HIGHGAMEOBJECT; ++i, ++target) {
+            object = target;
+            if ((object->flags1fc & 1) == 0 || (object->flags1fc & 0x1000) == 0 || object->b257 != 0) {
+                continue;
+            }
+            if ((CInfo[target->character_context].flags & 0x8000) != 0 || (CInfo[target->character_context].flags & 0x20000000) != 0) {
+                continue;
+            }
+            if ((object->p54->game_character->flags13c & 0x8000) != 0) {
+                continue;
+            }
+            if ((explosion->flags & 0x80) != 0 && (object->p54->model_flags & 0x10) != 0) {
+                continue;
+            }
+            if ((explosion->flags & 0x4000) != 0 && object->b24c != -1) {
+                continue;
+            }
+            if ((explosion->flags & 0x20000) != 0 && object->p54->game_character->detonator_type >= 0 &&
+                object->p54->game_character->detonator_type == (i8)explosion->field_0x34 &&
+                (object->p1144 == 0 || (object->p1144->flags14 & 4) != 0)) {
+                continue;
+            }
+            if ((explosion->flags & 8) == 0 && ((object->collide_mask & explosion->hit_mask) != 0 || explosion->owner == target)) {
+                continue;
+            }
+            if (object->collision_min.x > maximum.x || object->collision_max.x < minimum.x || object->collision_min.y > maximum.y ||
+                object->collision_max.y < minimum.y || object->collision_min.z > maximum.z || object->collision_max.z < minimum.z) {
+                continue;
+            }
+            if (!SphereSphereOverlapScaleY(&object->collision_position, object->radius, object->height, &explosion->position, radius,
+                                           radius)) {
+                continue;
+            }
+            if ((explosion->flags & 8) != 0) {
+                x = object->collision_position.x - explosion->position.x;
+                z = object->collision_position.z - explosion->position.z;
+                if (x == 0.0f && z == 0.0f) {
+                    x = qrand() * (1.0f / 65535.0f) - 0.5;
+                    z = qrand() * (1.0f / 65535.0f) - 0.5;
+                }
+                squared = x * x + z * z;
+                inverse = 1.0f / NuFsqrt(squared);
+                normalized = x * inverse;
+                object->v200.x = normalized * g_unk00961244;
+                normalized = (f32)(z * inverse);
+                object->v200.z = normalized * g_unk00961244;
+            }
+            if (hit_character || (explosion->flags & 1) == 0) {
+                continue;
+            }
+            if ((object->collide_mask & explosion->hit_mask) != 0 || target == explosion->owner || target->f1534 > 0.0f ||
+                ((target->flags1410 & 0x4000000) != 0 && (target->invulnerable_except & 0x200) == 0)) {
+                continue;
+            }
+            if (object->b24c != -1 && !(target->flicker_time <= 0.0f) && (explosion->flags & 0x2000) == 0) {
+                continue;
+            }
+            if (explosion->owner != 0 && (Arcade_GetMode(0) != 0 || (explosion->flags & 0x10010) == 0) &&
+                (object->b24c != -1 || explosion->owner->b24c == -1) &&
+                (object->b24c == -1 || (explosion->owner->b24c != -1 && target->f11cc != 1.0f)) &&
+                ((explosion->owner->flags1f8 ^ object->flags1f8) & 1) == 0) {
+                continue;
+            }
+            explosion->hit_mask |= object->collide_mask;
+            vulnerable = 1;
+            if ((f64)target->f11cc >= (f64)0.99f) {
+                ObjHitShield(explosion->owner, target, target->shield_hitpoints, 0);
+                if ((explosion->flags & 0x20) == 0) {
+                    vulnerable = 0;
+                }
+            }
+            if (vulnerable && !CannotKill((Obj005dfb30 *)target)) {
+                if ((object->b1fc & 0x80) != 0 && Player_HasInvincibility(target)) {
+                    damage = 0;
+                } else if ((explosion->flags & 0x800) != 0 && (target->flags140c & 0x80000000) == 0) {
+                    damage = -1;
+                } else if ((explosion->flags & 0x20) != 0 && (target->flags140c & 0x80000000) == 0 && target->current_hp > 0) {
+                    damage = -1;
+                } else {
+                    damage = explosion->field_0x32;
+                }
+                source = explosion->owner;
+                if (source == 0) {
+                    if (explosion->field_0x33 == 0) {
+                        source = Player[0];
+                    } else if (explosion->field_0x33 == 1) {
+                        source = Player[1];
+                    }
+                }
+                hit_flags = explosion->hit_flags | 0x200;
+                if (source != 0) {
+                    hit_flags |= ObjHitObj_Flags(source);
+                }
+                if ((explosion->flags & 0x200) != 0) {
+                    hit_flags |= 0x4000;
+                }
+                if (ObjHitObj(source, target, damage, hit_flags, 0, 1) == 2) {
+                    if (source != 0) {
+                        NewRumble((nupad_s *)source->p112c->bound_pad, 0.5f, 0);
+                    }
+                    ++explosion->field_0x30;
+                    if ((explosion->flags & 0x200) != 0 && (explosion->field_0x33 == 0 || explosion->field_0x33 == 1) && Arcade != 0) {
+                        if (object->b24c == 0 || object->b24c == 1) {
+                            Arcade_PlayerKilled(object->b24c == 0, 0);
+                        } else if (object->b24c == -1) {
+                            Arcade_AIKilled((i8)explosion->field_0x33);
+                        }
+                    }
+                }
+                FUN_005f6e80(explosion);
+            }
+            hit_character = 1;
+        }
     }
-  }
-  if (!((explosion->flags & 0x100) == 0 && (explosion->flags & 4) != 0)) {
-    return;
-  }
-  bolt.owner = explosion->owner;
-  bolt.active = 0;
-  bolt.flags = 0x200;
-  points[1] = explosion->position;
-  bolt.position = explosion->position;
-  bolt.type_id = 1;
-  bolt.type = BoltType_FindByID(1, (BTWorld_s *)WORLD);
-  if (Bolt_HitParts(&bolt, points, &minimum, &maximum, radius, 0) != 0) {
-    FUN_005f6e80(explosion);
-  }
+    if (!hit_character && (explosion->flags & 2) != 0) {
+        if ((explosion->flags & 0x10) != 0) {
+            hit_type = 3;
+        } else if ((explosion->flags & 0x100) != 0) {
+            hit_type = 7;
+        } else if ((explosion->flags & 0x200) != 0) {
+            hit_type = 8;
+        } else {
+            hit_type = (explosion->flags & 0x8000) != 0 ? 9 : 2;
+        }
+        if (GizmoBlowUp_Hit(explosion->owner, &explosion->position, 1, radius, &minimum, &maximum, 0, hit_type, 0)) {
+            FUN_005f6e80(explosion);
+            return;
+        }
+    }
+    if (!((explosion->flags & 0x100) == 0 && (explosion->flags & 4) != 0)) {
+        return;
+    }
+    bolt.owner = explosion->owner;
+    bolt.active = 0;
+    bolt.flags = 0x200;
+    points[1] = explosion->position;
+    bolt.position = explosion->position;
+    bolt.type_id = 1;
+    bolt.type = BoltType_FindByID(1, (BTWorld_s *)WORLD);
+    if (Bolt_HitParts(&bolt, points, &minimum, &maximum, radius, 0) != 0) {
+        FUN_005f6e80(explosion);
+    }
 }
 
 void UpdateExplosions(void) {
-  i32 i;
-  EXPLOSION *explosion = Explosion;
-  f32 time;
-  for (i = 0; i < 8; ++i, ++explosion) {
-    if (explosion->time < explosion->duration) {
-      time = FRAMETIME + explosion->time;
-      explosion->time = time;
-      if (explosion->time >= explosion->duration) {
-        explosion->time = explosion->duration;
-      } else {
-        if (explosion->owner != 0 && (explosion->owner->flags1fc & 1) == 0) {
-          explosion->owner = 0;
+    i32 i;
+    EXPLOSION *explosion = Explosion;
+    f32 time;
+    for (i = 0; i < 8; ++i, ++explosion) {
+        if (explosion->time < explosion->duration) {
+            time = FRAMETIME + explosion->time;
+            explosion->time = time;
+            if (explosion->time >= explosion->duration) {
+                explosion->time = explosion->duration;
+            } else {
+                if (explosion->owner != 0 && (explosion->owner->flags1fc & 1) == 0) {
+                    explosion->owner = 0;
+                }
+                UpdateExplosion_Generic(explosion);
+            }
         }
-        UpdateExplosion_Generic(explosion);
-      }
     }
-  }
 }

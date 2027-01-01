@@ -7,8 +7,8 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void *memset(void *, int, unsigned int);
-void *memcpy(void *, const void *, unsigned int);
+    void *memset(void *, int, unsigned int);
+    void *memcpy(void *, const void *, unsigned int);
 #ifdef __cplusplus
 }
 #endif

@@ -17,11 +17,11 @@
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 struct FADER_s {
-  nuhspecial_s special;         // 0x00
-  nuhspecial_s while_animating; // 0x0c
-  nuhspecial_s draw_at;         // 0x18
-  u8 flags;                     // 0x24
-  u8 pad25[3];
+    nuhspecial_s special;         // 0x00
+    nuhspecial_s while_animating; // 0x0c
+    nuhspecial_s draw_at;         // 0x18
+    u8 flags;                     // 0x24
+    u8 pad25[3];
 };
 
 NUFPAR *NuFParCreateMem(char *name, char *buffer, i32 bufferSize);
@@ -31,64 +31,67 @@ void NuFParDestroy(NUFPAR *parser);
 
 // from saga legoapi/render/light/faders.cpp
 void Faders_Configure(WORLDINFO_s *world, char *config) {
-  world->faders = NULL;
-  world->fader_count = 0;
-  if (world->current_gscn == NULL)
-    return;
-  NUFPAR *parser = NuFParCreateMem("faders", config, 0xffff);
-  if (parser == NULL)
-    return;
-  world->buffer_ptr.addr = (world->buffer_ptr.addr + 3) & ~3;
-  world->faders = (FADER_s *)world->buffer_ptr.addr;
-  FADER_s *fader = world->faders;
-  while (NuFParGetLine(parser) != 0) {
-    NuFParGetWord(parser);
-    if (NuStrICmp(parser->word_buf, "fader") != 0)
-      continue;
-    memset(&fader->special, 0, sizeof(fader->special));
-    memset(&fader->while_animating, 0, sizeof(fader->while_animating));
-    memset(&fader->draw_at, 0, sizeof(fader->draw_at));
-    fader->flags &= ~1;
-    if (NuFParGetWord(parser) == 0 ||
-        NuSpecialFind(world->current_gscn, &fader->special, parser->word_buf,
-                      1) == 0)
-      continue;
-    while (NuFParGetWord(parser) != 0) {
-      if (NuStrICmp(parser->word_buf, "while_animating") == 0) {
-        if (NuFParGetWord(parser) != 0)
-          NuSpecialFind(world->current_gscn, &fader->while_animating,
-                        parser->word_buf, 1);
-      } else if (NuStrICmp(parser->word_buf, "draw_at") == 0) {
-        if (NuFParGetWord(parser) != 0)
-          NuSpecialFind(world->current_gscn, &fader->draw_at, parser->word_buf,
-                        1);
-      } else if (NuStrICmp(parser->word_buf, "fade_up") == 0) {
-        fader->flags &= ~1;
-      }
-    }
-    ++fader;
-    ++world->fader_count;
-  }
-  NuFParDestroy(parser);
-  if (world->fader_count > 0)
-    world->buffer_ptr.addr = ((u32)fader + 3) & ~3;
-  else
     world->faders = NULL;
+    world->fader_count = 0;
+    if (world->current_gscn == NULL) {
+        return;
+    }
+    NUFPAR *parser = NuFParCreateMem("faders", config, 0xffff);
+    if (parser == NULL) {
+        return;
+    }
+    world->buffer_ptr.addr = (world->buffer_ptr.addr + 3) & ~3;
+    world->faders = (FADER_s *)world->buffer_ptr.addr;
+    FADER_s *fader = world->faders;
+    while (NuFParGetLine(parser) != 0) {
+        NuFParGetWord(parser);
+        if (NuStrICmp(parser->word_buf, "fader") != 0) {
+            continue;
+        }
+        memset(&fader->special, 0, sizeof(fader->special));
+        memset(&fader->while_animating, 0, sizeof(fader->while_animating));
+        memset(&fader->draw_at, 0, sizeof(fader->draw_at));
+        fader->flags &= ~1;
+        if (NuFParGetWord(parser) == 0 || NuSpecialFind(world->current_gscn, &fader->special, parser->word_buf, 1) == 0) {
+            continue;
+        }
+        while (NuFParGetWord(parser) != 0) {
+            if (NuStrICmp(parser->word_buf, "while_animating") == 0) {
+                if (NuFParGetWord(parser) != 0) {
+                    NuSpecialFind(world->current_gscn, &fader->while_animating, parser->word_buf, 1);
+                }
+            } else if (NuStrICmp(parser->word_buf, "draw_at") == 0) {
+                if (NuFParGetWord(parser) != 0) {
+                    NuSpecialFind(world->current_gscn, &fader->draw_at, parser->word_buf, 1);
+                }
+            } else if (NuStrICmp(parser->word_buf, "fade_up") == 0) {
+                fader->flags &= ~1;
+            }
+        }
+        ++fader;
+        ++world->fader_count;
+    }
+    NuFParDestroy(parser);
+    if (world->fader_count > 0) {
+        world->buffer_ptr.addr = ((u32)fader + 3) & ~3;
+    } else {
+        world->faders = NULL;
+    }
 }
 
 extern "C" void NuSpecialSetVisibility(void *special_ptr, int visible);
 
 void HideAllFaderSpecials(WORLDINFO_s *obj) {
-  if (obj->faders != 0) {
-    for (i32 i = 0; i < obj->fader_count; i++) {
-      NuSpecialSetVisibility((char *)obj->faders + i * 0x28, 0);
+    if (obj->faders != 0) {
+        for (i32 i = 0; i < obj->fader_count; i++) {
+            NuSpecialSetVisibility((char *)obj->faders + i * 0x28, 0);
+        }
     }
-  }
 }
 
 struct Unk006559b0Cam {
-  u8 pad0[0x30];
-  nuvec_s pos;
+    u8 pad0[0x30];
+    nuvec_s pos;
 };
 struct nucamera_s;
 extern nucamera_s *pNuCam;
@@ -98,40 +101,40 @@ f32 NuSpecialGetAnimPos(nuhspecial_s *sp);
 i32 NuSpecialDrawAtAlpha(nuhspecial_s *handle, numtx_s *matrix, f32 alpha);
 
 void DrawFaders(WORLDINFO_s *world) {
-  FADER_s *fader = world->faders;
-  i32 i;
-  if (fader == NULL) {
-    return;
-  }
-  for (i = 0; i < world->fader_count; ++i, ++fader) {
-    numtx_s matrix;
-    if (NuSpecialExistsFn(&fader->draw_at) != 0) {
-      matrix = *NuSpecialGetDrawMtx(&fader->draw_at);
-    } else {
-      matrix = *NuSpecialGetDrawMtx(&fader->special);
+    FADER_s *fader = world->faders;
+    i32 i;
+    if (fader == NULL) {
+        return;
     }
-    f32 alpha;
-    if (NuSpecialExistsFn(&fader->while_animating) != 0) {
-      alpha = 1.0f - NuSpecialGetAnimPos(&fader->while_animating);
-      if (fader->flags & 1) {
-        alpha = 1.0f - alpha;
-      }
-    } else {
-      f32 distance = NuVecDist((nuvec_s *)&matrix.m30,
-                               &((Unk006559b0Cam *)pNuCam)->pos, NULL);
-      if (distance < 0.5f) {
-        continue;
-      }
-      if (distance < 2.0f) {
-        alpha = (f32)((distance - 0.5) / 1.5);
-      } else {
-        alpha = 1.0f;
-      }
+    for (i = 0; i < world->fader_count; ++i, ++fader) {
+        numtx_s matrix;
+        if (NuSpecialExistsFn(&fader->draw_at) != 0) {
+            matrix = *NuSpecialGetDrawMtx(&fader->draw_at);
+        } else {
+            matrix = *NuSpecialGetDrawMtx(&fader->special);
+        }
+        f32 alpha;
+        if (NuSpecialExistsFn(&fader->while_animating) != 0) {
+            alpha = 1.0f - NuSpecialGetAnimPos(&fader->while_animating);
+            if (fader->flags & 1) {
+                alpha = 1.0f - alpha;
+            }
+        } else {
+            f32 distance = NuVecDist((nuvec_s *)&matrix.m30, &((Unk006559b0Cam *)pNuCam)->pos, NULL);
+            if (distance < 0.5f) {
+                continue;
+            }
+            if (distance < 2.0f) {
+                alpha = (f32)((distance - 0.5) / 1.5);
+            } else {
+                alpha = 1.0f;
+            }
+        }
+        if (alpha > 0.0f) {
+            NuSpecialDrawAtAlpha(&fader->special, &matrix, alpha);
+        }
     }
-    if (alpha > 0.0f) {
-      NuSpecialDrawAtAlpha(&fader->special, &matrix, alpha);
-    }
-  }
 }
 
-void Unk_00655af0(void) {}
+void Unk_00655af0(void) {
+}

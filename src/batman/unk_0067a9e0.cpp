@@ -32,74 +32,77 @@ void NuTexDestroy(i32 tid);
 void NuSevereWarning(const char *fmt, ...);
 
 struct HiresTexture {
-  HiresTexture();
+    HiresTexture();
 
-  WORLDINFO_s *world; // 0x0
-  i32 tid;            // 0x4
-  char *name;         // 0x8
+    WORLDINFO_s *world; // 0x0
+    i32 tid;            // 0x4
+    char *name;         // 0x8
 };
 
-HiresTexture::HiresTexture() : tid(0), name(0) {}
+HiresTexture::HiresTexture() : tid(0), name(0) {
+}
 
 i32 HiresTextureManager::IsLoaded(char *name, WORLDINFO_s *world) {
-  for (i32 i = 0; i < 0x10; i++) {
-    HiresTexture *tex = textures[i];
-    if (tex != 0 && tex->world == world && tex->tid > 0 &&
-        NuStrICmp(tex->name, name) == 0)
-      return tex->tid;
-  }
-  return 0;
+    for (i32 i = 0; i < 0x10; i++) {
+        HiresTexture *tex = textures[i];
+        if (tex != 0 && tex->world == world && tex->tid > 0 && NuStrICmp(tex->name, name) == 0) {
+            return tex->tid;
+        }
+    }
+    return 0;
 }
 
 void HiresTextureManager::DumpLevel(WORLDINFO_s *world) {
-  for (i32 i = 0; i < 0x10; i++) {
-    HiresTexture *tex = m_oSingleton.textures[i];
-    if (tex != 0 && tex->world == world) {
-      if (tex->tid != 0)
-        NuTexDestroy(tex->tid);
-      m_oSingleton.textures[i] = 0;
+    for (i32 i = 0; i < 0x10; i++) {
+        HiresTexture *tex = m_oSingleton.textures[i];
+        if (tex != 0 && tex->world == world) {
+            if (tex->tid != 0) {
+                NuTexDestroy(tex->tid);
+            }
+            m_oSingleton.textures[i] = 0;
+        }
     }
-  }
 }
 
 i32 HiresTextureManager::GetTexture_Internal(char *name, WORLDINFO_s *world) {
-  if (name == 0 || NuStrLen(name) == 0)
-    return 0;
-  i32 tid = IsLoaded(name, world);
-  if (tid != 0)
-    return tid;
-  WORLDINFO_s *w = world;
-  variptr_u *buf = &w->buffer_ptr;
-  void *saved = buf->void_ptr;
-  HiresTexture *tex;
-  i32 slot = -1;
-  for (i32 i = 0; i < 0x10; i++) {
-    tex = textures[i];
-    if (tex == 0) {
-      slot = i;
-      break;
+    if (name == 0 || NuStrLen(name) == 0) {
+        return 0;
     }
-  }
-  if (tex == 0) {
-    buf->addr = (buf->addr + 0xf) & ~0xf;
-    tex = new (buf->void_ptr) HiresTexture;
-    textures[slot] = tex;
-    buf->addr += sizeof(HiresTexture);
-    tex->world = 0;
-    tex->tid = 0;
-    tex->name = "";
-    tid = ((i32 (*)(char *, variptr_u *, variptr_u))NuTexRead)(name, buf,
-                                                               w->buffer_end);
-    tex->tid = tid;
+    i32 tid = IsLoaded(name, world);
     if (tid != 0) {
-      tex->name = name;
-      tex->world = world;
-    } else {
-      buf->void_ptr = saved;
-      textures[slot] = 0;
+        return tid;
     }
-    return tid;
-  }
-  NuSevereWarning(name);
-  return 0;
+    WORLDINFO_s *w = world;
+    variptr_u *buf = &w->buffer_ptr;
+    void *saved = buf->void_ptr;
+    HiresTexture *tex;
+    i32 slot = -1;
+    for (i32 i = 0; i < 0x10; i++) {
+        tex = textures[i];
+        if (tex == 0) {
+            slot = i;
+            break;
+        }
+    }
+    if (tex == 0) {
+        buf->addr = (buf->addr + 0xf) & ~0xf;
+        tex = new (buf->void_ptr) HiresTexture;
+        textures[slot] = tex;
+        buf->addr += sizeof(HiresTexture);
+        tex->world = 0;
+        tex->tid = 0;
+        tex->name = "";
+        tid = ((i32(*)(char *, variptr_u *, variptr_u))NuTexRead)(name, buf, w->buffer_end);
+        tex->tid = tid;
+        if (tid != 0) {
+            tex->name = name;
+            tex->world = world;
+        } else {
+            buf->void_ptr = saved;
+            textures[slot] = 0;
+        }
+        return tid;
+    }
+    NuSevereWarning(name);
+    return 0;
 }

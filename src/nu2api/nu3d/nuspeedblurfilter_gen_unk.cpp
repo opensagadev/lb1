@@ -16,20 +16,23 @@ static f32 motionFactorPull = -0.024f;
 
 void NuVec4Scale(NUVEC4 *out, NUVEC4 *input, f32 scale);
 
-inline NuSpeedBlurFilterGen::NuSpeedBlurFilterGen() {}
+inline NuSpeedBlurFilterGen::NuSpeedBlurFilterGen() {
+}
 
-void NuSpeedBlurFilterGen::initResources() {}
+void NuSpeedBlurFilterGen::initResources() {
+}
 
-void NuSpeedBlurFilterGen::destroyResources() {}
+void NuSpeedBlurFilterGen::destroyResources() {
+}
 
 void NuSpeedBlurFilterGen::initTextureResources(i32 width, i32 height) {
-  texture = NuEffectTexCreate2D(width / 2, height / 2, 1, 0x21, 2);
-  PCGraphicsEffectTextureSetFilterFields(texture, 2, 2, 0);
-  PCGraphicsEffectTextureSetWrapFields(texture, 2, 2);
+    texture = NuEffectTexCreate2D(width / 2, height / 2, 1, 0x21, 2);
+    PCGraphicsEffectTextureSetFilterFields(texture, 2, 2, 0);
+    PCGraphicsEffectTextureSetWrapFields(texture, 2, 2);
 }
 
 void NuSpeedBlurFilterGen::destroyTextureResources() {
-  NuEffectTexDestroy(texture);
+    NuEffectTexDestroy(texture);
 }
 
 void NuVec4MtxTransformH(NUVEC4 *out, const NUVEC4 *v, const NUMTX *m);
@@ -37,91 +40,86 @@ void NuVec4MtxTransformH(NUVEC4 *out, const NUVEC4 *v, const NUMTX *m);
 extern f32 g_unk009a12e0;
 
 struct __declspec(align(16)) NuSpeedBlurConstants {
-  NuSpeedBlurConstants(NuSpeedBlurFilterGen *filter)
-      : zero(0.0f), scale(filter->cam->scale * g_unk009a12e0),
-        blur(filter->computeBlurVec()) {}
-  f32 zero;
-  f32 scale;
-  f32 pad[2];
-  NUVEC4 blur;
+    NuSpeedBlurConstants(NuSpeedBlurFilterGen *filter)
+        : zero(0.0f), scale(filter->cam->scale * g_unk009a12e0), blur(filter->computeBlurVec()) {
+    }
+
+    f32 zero;
+    f32 scale;
+    f32 pad[2];
+    NUVEC4 blur;
 };
 
 // from saga-pc nu2api/nu3d_includes.cpp (NuSpeedBlurFilterGen::render)
 inline void NuSpeedBlurFilterGen::render() {
-  i32 mode = g_unk029dbc24;
-  UnkGraphicsRenderTexture *color =
-      (UnkGraphicsRenderTexture *)g_d3dCoreGrab.textures[0];
-  UnkGraphicsRenderTexture *depth =
-      (UnkGraphicsRenderTexture *)g_d3dCoreGrab.surfaces[2] != 0
-          ? (UnkGraphicsRenderTexture *)g_d3dCoreGrab.surfaces[2]
-          : (UnkGraphicsRenderTexture *)g_d3dCoreGrab.textures[3];
-  NuSpeedBlurConstants values(this);
-  if (texture != 0) {
-    NuPostFilter::copy(texture, 0, (nueffecttex_s *)color, 0, g_unk029f2e2c, 0);
-  }
-  Unk006fe510Shaders *shaders = (Unk006fe510Shaders *)program;
-  PCDeviceSetRenderState(0x16, 1);
-  PCDeviceSetRenderState(0xf, 0);
-  PCDeviceSetRenderState(0x1b, 0);
-  PCDeviceSetRenderState(7, 0);
-  PCDeviceSetRenderState(0x34, 0);
-  Nu3dSetShaders(shaders);
-  PCDeviceSetVertexShaderConstantsF(0x80, &values.zero, 2);
-  PCGraphicsEffectTextureSetFilterFields((nueffecttex_s *)color, 2, 2, 1);
-  PCGraphicsEffectTextureSetLowNibbles((nueffecttex_s *)color, 0, 2);
-  PCGraphicsEffectTextureSetWrapFields((nueffecttex_s *)color, 2, 2);
-  Nu3dIncludesBindEffectTexture(color, 0);
-  PCGraphicsEffectTextureSetFilterFields((nueffecttex_s *)depth, 2, 2, 1);
-  PCGraphicsEffectTextureSetWrapFields((nueffecttex_s *)depth, 2, 2);
-  Nu3dIncludesBindEffectTexture(depth, 4);
-  Nu3dIncludesBindEffectTexture(
-      texture != 0 ? (UnkGraphicsRenderTexture *)texture : color, 9);
-  FUN_006f49b0(mode);
-  FUN_006e8480();
-  PCGraphicsBindEffectTexture(0, 0);
-  PCGraphicsBindEffectTexture(0, 1);
-  PCGraphicsBindEffectTexture(0, 4);
-  PCGraphicsBindEffectTexture(0, 9);
+    i32 mode = g_unk029dbc24;
+    UnkGraphicsRenderTexture *color = (UnkGraphicsRenderTexture *)g_d3dCoreGrab.textures[0];
+    UnkGraphicsRenderTexture *depth = (UnkGraphicsRenderTexture *)g_d3dCoreGrab.surfaces[2] != 0
+                                          ? (UnkGraphicsRenderTexture *)g_d3dCoreGrab.surfaces[2]
+                                          : (UnkGraphicsRenderTexture *)g_d3dCoreGrab.textures[3];
+    NuSpeedBlurConstants values(this);
+    if (texture != 0) {
+        NuPostFilter::copy(texture, 0, (nueffecttex_s *)color, 0, g_unk029f2e2c, 0);
+    }
+    Unk006fe510Shaders *shaders = (Unk006fe510Shaders *)program;
+    PCDeviceSetRenderState(0x16, 1);
+    PCDeviceSetRenderState(0xf, 0);
+    PCDeviceSetRenderState(0x1b, 0);
+    PCDeviceSetRenderState(7, 0);
+    PCDeviceSetRenderState(0x34, 0);
+    Nu3dSetShaders(shaders);
+    PCDeviceSetVertexShaderConstantsF(0x80, &values.zero, 2);
+    PCGraphicsEffectTextureSetFilterFields((nueffecttex_s *)color, 2, 2, 1);
+    PCGraphicsEffectTextureSetLowNibbles((nueffecttex_s *)color, 0, 2);
+    PCGraphicsEffectTextureSetWrapFields((nueffecttex_s *)color, 2, 2);
+    Nu3dIncludesBindEffectTexture(color, 0);
+    PCGraphicsEffectTextureSetFilterFields((nueffecttex_s *)depth, 2, 2, 1);
+    PCGraphicsEffectTextureSetWrapFields((nueffecttex_s *)depth, 2, 2);
+    Nu3dIncludesBindEffectTexture(depth, 4);
+    Nu3dIncludesBindEffectTexture(texture != 0 ? (UnkGraphicsRenderTexture *)texture : color, 9);
+    FUN_006f49b0(mode);
+    FUN_006e8480();
+    PCGraphicsBindEffectTexture(0, 0);
+    PCGraphicsBindEffectTexture(0, 1);
+    PCGraphicsBindEffectTexture(0, 4);
+    PCGraphicsBindEffectTexture(0, 9);
 }
 
 NUVEC4 NuSpeedBlurFilterGen::computeBlurVec() {
-  NUMTX previous_inverse;
-  NUMTX current_inverse;
-  NUVEC4 motion;
-  NuMtxInvH(&previous_inverse, &cam->view);
-  NuMtxInvH(&current_inverse, &cam->proj);
-  NuVec4MtxTransformH(&motion, (NUVEC4 *)&previous_inverse.m30, &cam->proj);
-  if (motion.z < 0.0f) {
-    NuVec4MtxTransformH(&motion, (NUVEC4 *)&current_inverse.m30, &cam->view);
-    motion.x = motion.x * -1.0;
-    motion.y = motion.y * -1.0;
-    motion.z = motion.z * -1.0;
-  }
-  NuVec4Scale(&motion, &motion, 1.0f / motion.w);
-  motion.x *= motionFactorPan;
-  motion.y *= motionFactorPan;
-  motion.z *= motionFactorPull;
-  NuVec4Scale(&motion, &motion, cam->scale);
-  motion.x =
-      motion.x < -motionFactorPanClamp
-          ? -motionFactorPanClamp
-          : (motion.x > motionFactorPanClamp ? motionFactorPanClamp : motion.x);
-  motion.y =
-      motion.y < -motionFactorPanClamp
-          ? -motionFactorPanClamp
-          : (motion.y > motionFactorPanClamp ? motionFactorPanClamp : motion.y);
-  NUVEC4 result = motion;
-  result.w = 0.0f;
-  return result;
+    NUMTX previous_inverse;
+    NUMTX current_inverse;
+    NUVEC4 motion;
+    NuMtxInvH(&previous_inverse, &cam->view);
+    NuMtxInvH(&current_inverse, &cam->proj);
+    NuVec4MtxTransformH(&motion, (NUVEC4 *)&previous_inverse.m30, &cam->proj);
+    if (motion.z < 0.0f) {
+        NuVec4MtxTransformH(&motion, (NUVEC4 *)&current_inverse.m30, &cam->view);
+        motion.x = motion.x * -1.0;
+        motion.y = motion.y * -1.0;
+        motion.z = motion.z * -1.0;
+    }
+    NuVec4Scale(&motion, &motion, 1.0f / motion.w);
+    motion.x *= motionFactorPan;
+    motion.y *= motionFactorPan;
+    motion.z *= motionFactorPull;
+    NuVec4Scale(&motion, &motion, cam->scale);
+    motion.x =
+        motion.x < -motionFactorPanClamp ? -motionFactorPanClamp : (motion.x > motionFactorPanClamp ? motionFactorPanClamp : motion.x);
+    motion.y =
+        motion.y < -motionFactorPanClamp ? -motionFactorPanClamp : (motion.y > motionFactorPanClamp ? motionFactorPanClamp : motion.y);
+    NUVEC4 result = motion;
+    result.w = 0.0f;
+    return result;
 }
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nu3d_includes.cpp
 void NuSpeedBlurSetMotionFactors(f32 pan, f32 pull, f32 clamp) {
-  motionFactorPan = pan;
-  motionFactorPull = pull;
-  motionFactorPanClamp = clamp;
+    motionFactorPan = pan;
+    motionFactorPull = pull;
+    motionFactorPanClamp = clamp;
 }
+
 extern i32 g_unk029dbc24;
 
 // Keeps the header-inline copies above alive until their real callers are

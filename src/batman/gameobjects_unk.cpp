@@ -342,42 +342,41 @@ i32 CurrentAnim(ANIMPACKET_s *packet);
 
 struct GameObject_s;
 extern GameObject_s *Player[8];
-i32 TagCode(GameObject_s *source_in, GameObject_s *destination_in, i32 takeover,
-            i32 blend_camera, i32 unused);
+i32 TagCode(GameObject_s *source_in, GameObject_s *destination_in, i32 takeover, i32 blend_camera, i32 unused);
 void SetPlayerControl(struct GameObject_s *object, i32 on);
 
 unsigned __int64 PlayerItems_GetAllCarriedItemFlags(struct GameObject_s *obj);
 
 static void TakeOver_SetAction(GameObject_s *rider, GameObject_s *vehicle) {
-  if (0) {
-    // Something in this object calls these and the call is optimised out: the
-    // original has a copy of each. Which function it is isn't known.
-    NuCosApprox(0);
-  }
-  GAMECHARACTERDATA_s *data = vehicle->p54->game_character;
-  i32 action = data->rider_action;
-  if (action == -1) {
-    if (!(data->flags148 & 0x2000000)) {
-      goto none;
+    if (0) {
+        // Something in this object calls these and the call is optimised out: the
+        // original has a copy of each. Which function it is isn't known.
+        NuCosApprox(0);
     }
-    if (PlayerItems_GetAllCarriedItemFlags(rider) & 0x40) {
-      action = vehicle->p112c->input_magnitude > 0.0f ? 0x112 : 0x116;
-    } else {
-      action = 0x115;
+    GAMECHARACTERDATA_s *data = vehicle->p54->game_character;
+    i32 action = data->rider_action;
+    if (action == -1) {
+        if (!(data->flags148 & 0x2000000)) {
+            goto none;
+        }
+        if (PlayerItems_GetAllCarriedItemFlags(rider) & 0x40) {
+            action = vehicle->p112c->input_magnitude > 0.0f ? 0x112 : 0x116;
+        } else {
+            action = 0x115;
+        }
     }
-  }
-  if (rider->p50->animations[action] != 0) {
-    rider->context_animation = (i16)action;
-    return;
-  }
+    if (rider->p50->animations[action] != 0) {
+        rider->context_animation = (i16)action;
+        return;
+    }
 none:
-  rider->context_animation = 0x6c;
+    rider->context_animation = 0x6c;
 }
 
 struct __declspec(align(8)) TagScript4a36c0 {
-  i32 pad0[0xb4 / 4];
-  u8 creature_set; // 0xb4
-  i32 padb8[(0xcc - 0xb8) / 4];
+    i32 pad0[0xb4 / 4];
+    u8 creature_set; // 0xb4
+    i32 padb8[(0xcc - 0xb8) / 4];
 };
 
 struct AILOCATOR_s;
@@ -395,15 +394,11 @@ void ReleaseBuildIt(struct GameObject_s *player, i32 blend);
 void FUN_00659f80(GameObject_s *object);
 void Player_ResetContexts(struct GameObject_s *object);
 void SetWeaponIn(struct GameObject_s *object);
-void GameCam_Blend(struct GAMECAMERA_s *camera, f32 duration, f32 curve,
-                   i32 mode);
+void GameCam_Blend(struct GAMECAMERA_s *camera, f32 duration, f32 curve, i32 mode);
 void NewBuzzFrames(nupad_s *pad, i32 frames, i32);
 i32 GetMaxHitPoints(struct GameObject_s *obj);
-i32 AIScriptSetBaseScriptStateByName(struct AISCRIPTPROCESS_s *processor_,
-                                     char *name);
-void AIScriptProcess(AISYS_s *system_, GameObject_s *object,
-                     struct AIPACKET_s *packet_,
-                     struct AISCRIPTPROCESS_s *processor, f32 elapsed);
+i32 AIScriptSetBaseScriptStateByName(struct AISCRIPTPROCESS_s *processor_, char *name);
+void AIScriptProcess(AISYS_s *system_, GameObject_s *object, struct AIPACKET_s *packet_, struct AISCRIPTPROCESS_s *processor, f32 elapsed);
 extern WORLDINFO_s *WORLD;
 struct GAMECAMERA_s;
 extern GAMECAMERA_s *GameCam;
@@ -418,293 +413,289 @@ extern f32 g_unk00964494;
 extern f32 FRAMETIME;
 extern void (*g_unk00aaf8a0)(struct GameObject_s *obj);
 
-i32 TagCode(GameObject_s *source_in, GameObject_s *destination_in, i32 takeover,
-            i32 blend_camera, i32 unused) {
-  GameObject_s *source = source_in;
-  GameObject_s *destination = destination_in;
-  GAMEPAD_s *source_pad;
-  GAMEPAD_s *destination_pad;
-  f32 source_keep_time;
-  i32 source_hp;
-  i32 destination_hp;
-  u32 source_player;
-  u32 destination_player;
-  TagScript4a36c0 source_script;
-  TagScript4a36c0 destination_script;
-  u32 source_ai;
-  u32 destination_ai;
-  i32 player_index;
-  f32 timer;
-  u32 mask;
-  void (*callback)(GameObject_s *object);
-  if (g_unk00aca78c == 0) {
-    source_pad = source->p112c;
-    destination_pad = destination->p112c;
-    source_keep_time = source->f1238;
-    source_hp = source->current_hp;
-    destination_hp = destination->current_hp;
-    source_player = source->player_active;
-    destination_player = destination->player_active;
-    source_ai = 0;
-    destination_ai = 0;
-    if (takeover != 0) {
-      memcpy(&source_script, source->process290, 0xcc);
-      memcpy(&destination_script, destination->process290, 0xcc);
-      source_ai = source->ai_override_control;
-      destination_ai = destination->ai_override_control;
-    } else {
-      GameObject_s *source_rider = source->p1158;
-      if (source_rider != 0 && source->character_context != 0x3b) {
-        source_hp = source_rider->current_hp;
-      }
-      GameObject_s *destination_rider = destination->p1158;
-      if (destination_rider != 0 && destination->character_context != 0x3b) {
-        destination_hp = destination_rider->current_hp;
-      }
-    }
-    Unk0062bef0_Init((Unk0062bef0 *)&source->glow_position.x);
-    Unk0062bef0_Init((Unk0062bef0 *)&destination->glow_position.x);
-    destination->p112c = source_pad;
-    source->p112c = destination_pad;
-    source->f1238 = destination->f1238;
-    destination->f1238 = source_keep_time;
-    struct COINPACKET_s *coins = source->coin_packet;
-    source->coin_packet = destination->coin_packet;
-    destination->coin_packet = coins;
-    player_index = source->b24c;
-    source->b24c = destination->b24c;
-    destination->b24c = player_index;
-    timer = source->powerup_time;
-    source->powerup_time = destination->powerup_time;
-    destination->powerup_time = timer;
-    void *los = source->los_info;
-    source->los_info = destination->los_info;
-    destination->los_info = los;
-    FUN_00486120(source);
-    FUN_00486120(destination);
-    void *link = source->pb94;
-    source->pb94 = destination->pb94;
-    destination->pb94 = link;
-    FUN_0040f450(source);
-    FUN_0040f450(destination);
-    mask = takeover != 0 ? 0x146fd : 0x46f8;
-    {
-      u32 *a = &source->flags1f8;
-      u32 *b = &destination->flags1f8;
-      u32 saved = *a & mask;
-      *a &= ~mask;
-      *a |= *b & mask;
-      *b = (*b & ~mask) | (saved & mask);
-    }
-    callback = source->tag_callback;
-    source->tag_callback = destination->tag_callback;
-    destination->tag_callback = callback;
-    timer = source->f1534;
-    source->f1534 = destination->f1534;
-    destination->f1534 = timer;
-    SetPlayerControl(source, destination_player);
-    SetPlayerControl(destination, source_player);
-    FUN_0041e4f0(source);
-    if (takeover != 0) {
-      if (source->b24c != -1) {
-        Player[source->b24c] = source;
-      }
-      if (destination->b24c != -1) {
-        Player[destination->b24c] = destination;
-      }
-    } else {
-      source->f120c = 0.0f;
-      source->f1234 = TOGGLEHOLDTIME;
-      source->flags1410 = (source->flags1410 & ~0x1800000u) | 0x800;
-      source->f13fc = 0.0f;
-      source->f1400 = 0.0f;
-      destination->f120c = 2.0f;
-      destination->f1234 = TOGGLEHOLDTIME;
-      destination->flags1410 |= 0x800;
-      NewBuzzFrames((nupad_s *)destination->p112c->bound_pad, 2, 0);
-      if (source->b24c != -1) {
-        Player[source->b24c] = source;
-        if (source->p1158 == 0) {
-          source->hitpoints = GetMaxHitPoints(source);
+i32 TagCode(GameObject_s *source_in, GameObject_s *destination_in, i32 takeover, i32 blend_camera, i32 unused) {
+    GameObject_s *source = source_in;
+    GameObject_s *destination = destination_in;
+    GAMEPAD_s *source_pad;
+    GAMEPAD_s *destination_pad;
+    f32 source_keep_time;
+    i32 source_hp;
+    i32 destination_hp;
+    u32 source_player;
+    u32 destination_player;
+    TagScript4a36c0 source_script;
+    TagScript4a36c0 destination_script;
+    u32 source_ai;
+    u32 destination_ai;
+    i32 player_index;
+    f32 timer;
+    u32 mask;
+    void (*callback)(GameObject_s *object);
+    if (g_unk00aca78c == 0) {
+        source_pad = source->p112c;
+        destination_pad = destination->p112c;
+        source_keep_time = source->f1238;
+        source_hp = source->current_hp;
+        destination_hp = destination->current_hp;
+        source_player = source->player_active;
+        destination_player = destination->player_active;
+        source_ai = 0;
+        destination_ai = 0;
+        if (takeover != 0) {
+            memcpy(&source_script, source->process290, 0xcc);
+            memcpy(&destination_script, destination->process290, 0xcc);
+            source_ai = source->ai_override_control;
+            destination_ai = destination->ai_override_control;
         } else {
-          source->hitpoints = source->p54->game_character->hit_points;
+            GameObject_s *source_rider = source->p1158;
+            if (source_rider != 0 && source->character_context != 0x3b) {
+                source_hp = source_rider->current_hp;
+            }
+            GameObject_s *destination_rider = destination->p1158;
+            if (destination_rider != 0 && destination->character_context != 0x3b) {
+                destination_hp = destination_rider->current_hp;
+            }
         }
-      } else {
-        source->hitpoints = source->p54->game_character->hit_points;
-      }
-      if (destination->b24c != -1) {
-        Player[destination->b24c] = destination;
-        if (destination->p1158 == 0) {
-          destination->hitpoints = GetMaxHitPoints(source);
+        Unk0062bef0_Init((Unk0062bef0 *)&source->glow_position.x);
+        Unk0062bef0_Init((Unk0062bef0 *)&destination->glow_position.x);
+        destination->p112c = source_pad;
+        source->p112c = destination_pad;
+        source->f1238 = destination->f1238;
+        destination->f1238 = source_keep_time;
+        struct COINPACKET_s *coins = source->coin_packet;
+        source->coin_packet = destination->coin_packet;
+        destination->coin_packet = coins;
+        player_index = source->b24c;
+        source->b24c = destination->b24c;
+        destination->b24c = player_index;
+        timer = source->powerup_time;
+        source->powerup_time = destination->powerup_time;
+        destination->powerup_time = timer;
+        void *los = source->los_info;
+        source->los_info = destination->los_info;
+        destination->los_info = los;
+        FUN_00486120(source);
+        FUN_00486120(destination);
+        void *link = source->pb94;
+        source->pb94 = destination->pb94;
+        destination->pb94 = link;
+        FUN_0040f450(source);
+        FUN_0040f450(destination);
+        mask = takeover != 0 ? 0x146fd : 0x46f8;
+        {
+            u32 *a = &source->flags1f8;
+            u32 *b = &destination->flags1f8;
+            u32 saved = *a & mask;
+            *a &= ~mask;
+            *a |= *b & mask;
+            *b = (*b & ~mask) | (saved & mask);
+        }
+        callback = source->tag_callback;
+        source->tag_callback = destination->tag_callback;
+        destination->tag_callback = callback;
+        timer = source->f1534;
+        source->f1534 = destination->f1534;
+        destination->f1534 = timer;
+        SetPlayerControl(source, destination_player);
+        SetPlayerControl(destination, source_player);
+        FUN_0041e4f0(source);
+        if (takeover != 0) {
+            if (source->b24c != -1) {
+                Player[source->b24c] = source;
+            }
+            if (destination->b24c != -1) {
+                Player[destination->b24c] = destination;
+            }
         } else {
-          destination->hitpoints = destination->p54->game_character->hit_points;
+            source->f120c = 0.0f;
+            source->f1234 = TOGGLEHOLDTIME;
+            source->flags1410 = (source->flags1410 & ~0x1800000u) | 0x800;
+            source->f13fc = 0.0f;
+            source->f1400 = 0.0f;
+            destination->f120c = 2.0f;
+            destination->f1234 = TOGGLEHOLDTIME;
+            destination->flags1410 |= 0x800;
+            NewBuzzFrames((nupad_s *)destination->p112c->bound_pad, 2, 0);
+            if (source->b24c != -1) {
+                Player[source->b24c] = source;
+                if (source->p1158 == 0) {
+                    source->hitpoints = GetMaxHitPoints(source);
+                } else {
+                    source->hitpoints = source->p54->game_character->hit_points;
+                }
+            } else {
+                source->hitpoints = source->p54->game_character->hit_points;
+            }
+            if (destination->b24c != -1) {
+                Player[destination->b24c] = destination;
+                if (destination->p1158 == 0) {
+                    destination->hitpoints = GetMaxHitPoints(source);
+                } else {
+                    destination->hitpoints = destination->p54->game_character->hit_points;
+                }
+            } else {
+                destination->hitpoints = destination->p54->game_character->hit_points;
+            }
+            destination->current_hp = source_hp;
+            if (destination->current_hp > destination->hitpoints) {
+                destination->current_hp = destination->hitpoints;
+            }
+            if (destination->current_hp == 0 && destination->hitpoints > 0) {
+                destination->current_hp = 1;
+            }
+            if (source->player_active) {
+                source->current_hp = destination_hp;
+            } else if (source->p54->b4 & 0x20) {
+                source->current_hp = source->shield_state;
+            } else {
+                source->current_hp = source->hitpoints;
+            }
         }
-      } else {
-        destination->hitpoints = destination->p54->game_character->hit_points;
-      }
-      destination->current_hp = source_hp;
-      if (destination->current_hp > destination->hitpoints) {
-        destination->current_hp = destination->hitpoints;
-      }
-      if (destination->current_hp == 0 && destination->hitpoints > 0) {
-        destination->current_hp = 1;
-      }
-      if (source->player_active) {
-        source->current_hp = destination_hp;
-      } else if (source->p54->b4 & 0x20) {
-        source->current_hp = source->shield_state;
-      } else {
-        source->current_hp = source->hitpoints;
-      }
+        destination->flags1410 &= ~0x1800000u;
+        destination->f13fc = 0.0f;
+        destination->f1400 = 0.0f;
+        destination->f9e8 = g_unk0096448c;
+        if ((source_in == g_unk009c8f58 && destination_in != g_unk009c8f5c) ||
+            (destination_in == g_unk009c8f58 && source_in != g_unk009c8f5c)) {
+            g_unk009c8f58 = 0;
+            g_unk009c8f60 = 0.0f;
+            g_unk009c8f5c = 0;
+            g_unk009c8f64 = 0;
+        }
+        if (takeover != 0) {
+            void *script = destination->process290;
+            if (AIScriptSetBaseScriptStateByName((struct AISCRIPTPROCESS_s *)script, "JustBeenTakenOver") != 0) {
+                AIScriptProcess(WORLD->aisys, destination, (struct AIPACKET_s *)script, (struct AISCRIPTPROCESS_s *)script, FRAMETIME);
+            }
+            memcpy(source->process290, &destination_script, 0xcc);
+            memcpy(destination->process290, &source_script, 0xcc);
+            source->process290[180] = source_script.creature_set;
+            destination->process290[180] = destination_script.creature_set;
+            FUN_0041e4f0(source);
+            source->ai_override_control = destination_ai;
+            destination->ai_override_control = source_ai;
+            FUN_004c6fa0(source, 0);
+            ReleaseBuildIt(source, 0);
+            FUN_00659f80(source);
+            Player_ResetContexts(source);
+            if ((source->flags140c & 0x100) == 0) {
+                SetWeaponIn(source);
+            }
+            source->p1158 = destination;
+            destination->p1158 = source;
+            source->takeover_target = 0;
+            destination->takeover_target = 0;
+            source->last_takeover = destination;
+            source->character_context = 0x3b;
+            TakeOver_SetAction(source, source->p1158);
+            source->takeover_timer = g_unk00964494;
+            source->external_force = source->position;
+            if (g_unk00aaf8a0 != 0) {
+                g_unk00aaf8a0(source);
+            }
+            if (blend_camera != 0) {
+                GameCam_Blend((GAMECAMERA_s *)GameCam, 0.5f, 0.0f, 1);
+            }
+            if (destination->p54->game_character->hover_height > 0.0f) {
+                destination->velocity.y -= (f64)source->p54->game_character->jump_speed * 0.5;
+            }
+        }
+        return 1;
     }
-    destination->flags1410 &= ~0x1800000u;
-    destination->f13fc = 0.0f;
-    destination->f1400 = 0.0f;
-    destination->f9e8 = g_unk0096448c;
-    if ((source_in == g_unk009c8f58 && destination_in != g_unk009c8f5c) ||
-        (destination_in == g_unk009c8f58 && source_in != g_unk009c8f5c)) {
-      g_unk009c8f58 = 0;
-      g_unk009c8f60 = 0.0f;
-      g_unk009c8f5c = 0;
-      g_unk009c8f64 = 0;
-    }
-    if (takeover != 0) {
-      void *script = destination->process290;
-      if (AIScriptSetBaseScriptStateByName((struct AISCRIPTPROCESS_s *)script,
-                                           "JustBeenTakenOver") != 0) {
-        AIScriptProcess(WORLD->aisys, destination, (struct AIPACKET_s *)script,
-                        (struct AISCRIPTPROCESS_s *)script, FRAMETIME);
-      }
-      memcpy(source->process290, &destination_script, 0xcc);
-      memcpy(destination->process290, &source_script, 0xcc);
-      source->process290[180] = source_script.creature_set;
-      destination->process290[180] = destination_script.creature_set;
-      FUN_0041e4f0(source);
-      source->ai_override_control = destination_ai;
-      destination->ai_override_control = source_ai;
-      FUN_004c6fa0(source, 0);
-      ReleaseBuildIt(source, 0);
-      FUN_00659f80(source);
-      Player_ResetContexts(source);
-      if ((source->flags140c & 0x100) == 0) {
-        SetWeaponIn(source);
-      }
-      source->p1158 = destination;
-      destination->p1158 = source;
-      source->takeover_target = 0;
-      destination->takeover_target = 0;
-      source->last_takeover = destination;
-      source->character_context = 0x3b;
-      TakeOver_SetAction(source, source->p1158);
-      source->takeover_timer = g_unk00964494;
-      source->external_force = source->position;
-      if (g_unk00aaf8a0 != 0) {
-        g_unk00aaf8a0(source);
-      }
-      if (blend_camera != 0) {
-        GameCam_Blend((GAMECAMERA_s *)GameCam, 0.5f, 0.0f, 1);
-      }
-      if (destination->p54->game_character->hover_height > 0.0f) {
-        destination->velocity.y -=
-            (f64)source->p54->game_character->jump_speed * 0.5;
-      }
-    }
-    return 1;
-  }
-  return 0;
+    return 0;
 }
 
 i32 TagCharacter(GameObject_s *a, GameObject_s *b, i32 c) {
-  i32 index;
-  i32 found;
-  GameObject_s *candidate;
-  u32 source_active;
-  u32 target_active;
-  i32 result;
-  found = 0;
-  if (((b) && (b->flags1fc & 1) && (b->flags1fc & 0x1000) && b != a &&
-       b->b257 == 0 && ((b->flags1fc & 0x80) == 0) && !(b->tag_flags & 2))) {
-    found = 1;
-  } else {
-    for (index = 0; index < 8; ++index) {
-      candidate = Player[index];
-      if (((candidate) && (candidate->flags1fc & 1) &&
-           (candidate->flags1fc & 0x1000) && candidate != a &&
-           candidate->b257 == 0 && ((candidate->flags1fc & 0x80) == 0) &&
-           !(candidate->tag_flags & 2))) {
-        b = candidate;
+    i32 index;
+    i32 found;
+    GameObject_s *candidate;
+    u32 source_active;
+    u32 target_active;
+    i32 result;
+    found = 0;
+    if (((b) && (b->flags1fc & 1) && (b->flags1fc & 0x1000) && b != a && b->b257 == 0 && ((b->flags1fc & 0x80) == 0) &&
+         !(b->tag_flags & 2))) {
         found = 1;
-        break;
-      }
+    } else {
+        for (index = 0; index < 8; ++index) {
+            candidate = Player[index];
+            if (((candidate) && (candidate->flags1fc & 1) && (candidate->flags1fc & 0x1000) && candidate != a && candidate->b257 == 0 &&
+                 ((candidate->flags1fc & 0x80) == 0) && !(candidate->tag_flags & 2))) {
+                b = candidate;
+                found = 1;
+                break;
+            }
+        }
     }
-  }
-  if (found != 0) {
-    source_active = (a->flags1fc >> 7) & 1;
-    target_active = (b->flags1fc >> 7) & 1;
-    result = TagCode(a, b, 0, 0, c);
-    if (result == 2) {
-      a->f9e8 = 3.0f;
-      a->pending_tag_target = b;
-      a->tag_flags = (a->tag_flags & ~8) | 4;
-      return 0;
+    if (found != 0) {
+        source_active = (a->flags1fc >> 7) & 1;
+        target_active = (b->flags1fc >> 7) & 1;
+        result = TagCode(a, b, 0, 0, c);
+        if (result == 2) {
+            a->f9e8 = 3.0f;
+            a->pending_tag_target = b;
+            a->tag_flags = (a->tag_flags & ~8) | 4;
+            return 0;
+        }
+        if (result != 0) {
+            SetPlayerControl(b, source_active);
+            SetPlayerControl(a, target_active);
+            return 1;
+        }
     }
-    if (result != 0) {
-      SetPlayerControl(b, source_active);
-      SetPlayerControl(a, target_active);
-      return 1;
-    }
-  }
-  return 0;
+    return 0;
 }
 
 void Obj_GetSlotPos_004a3fc0(GameObject_s *o, nuvec_s *out) {
-  i32 s = o->p54->game_character->ride_locator;
-  if (s != -1 && o->p50->points_of_interest[s] != 0) {
-    *out = *(nuvec_s *)&o->locator_matrices[s].m30;
-  } else {
-    out->x = o->position.x;
-    out->y = o->upper_position.y;
-    out->z = o->position.z;
-  }
+    i32 s = o->p54->game_character->ride_locator;
+    if (s != -1 && o->p50->points_of_interest[s] != 0) {
+        *out = *(nuvec_s *)&o->locator_matrices[s].m30;
+    } else {
+        out->x = o->position.x;
+        out->y = o->upper_position.y;
+        out->z = o->position.z;
+    }
 }
 
 struct Obj_004a4040 {
-  char pad0[0x58];
-  i16 s58;
-  i16 s5a;
-  nuvec_s v5c;
-  char pad1[0xb8 - 0x68];
-  char mtx[0x244 - 0xb8];
-  i16 s244;
-  i16 s246;
-  i16 s248;
-  char pad2[0x1158 - 0x24a];
-  GameObject_s *p1158;
+    char pad0[0x58];
+    i16 s58;
+    i16 s5a;
+    nuvec_s v5c;
+    char pad1[0xb8 - 0x68];
+    char mtx[0x244 - 0xb8];
+    i16 s244;
+    i16 s246;
+    i16 s248;
+    char pad2[0x1158 - 0x24a];
+    GameObject_s *p1158;
 };
+
 void GameObjectOrigin(GameObject_s *);
 
 static void FUN_004a4040(nuvec_s *v, Obj_004a4040 *o) {
-  if (o->p1158 != 0) {
-    if (v != 0) {
-      o->v5c = *v;
-    } else {
-      Obj_GetSlotPos_004a3fc0(o->p1158, &o->v5c);
+    if (o->p1158 != 0) {
+        if (v != 0) {
+            o->v5c = *v;
+        } else {
+            Obj_GetSlotPos_004a3fc0(o->p1158, &o->v5c);
+        }
+        o->s244 = 0;
+        o->s248 = 0;
+        o->s246 = (i16)o->p1158->facing_angle;
+        o->s58 = (i16)o->p1158->facing_angle;
+        o->s5a = (i16)o->p1158->facing_angle;
+        NuMtxSetTranslation((numtx_s *)o->mtx, &o->v5c);
+        NuMtxPreRotateY((numtx_s *)o->mtx, (u16)o->s246);
     }
-    o->s244 = 0;
-    o->s248 = 0;
-    o->s246 = (i16)o->p1158->facing_angle;
-    o->s58 = (i16)o->p1158->facing_angle;
-    o->s5a = (i16)o->p1158->facing_angle;
-    NuMtxSetTranslation((numtx_s *)o->mtx, &o->v5c);
-    NuMtxPreRotateY((numtx_s *)o->mtx, (u16)o->s246);
-  }
-  GameObjectOrigin((GameObject_s *)o);
+    GameObjectOrigin((GameObject_s *)o);
 }
 
 struct AISYS_s;
+
 struct Locator004a40f0 {
-  u8 pad0[0x10];
-  nuvec_s pos; // 0x10
+    u8 pad0[0x10];
+    nuvec_s pos; // 0x10
 };
 struct AILOCATOR_s;
 struct AIPACKET_s;
@@ -729,134 +720,128 @@ extern f32 FRAMETIME;
 f32 g_unk0093e990[4] = {0.0f, 0.0f, 0.0f, 1.0f};
 
 static i32 AreaFlag40_004a40f0(void) {
-  if (WORLD && WORLD->area && (*(u8 *)&WORLD->area->flags & 0x40)) {
-    return 1;
-  }
-  return 0;
+    if (WORLD && WORLD->area && (*(u8 *)&WORLD->area->flags & 0x40)) {
+        return 1;
+    }
+    return 0;
 }
 
 void ReleaseTakeOver(GameObject_s *obj, i32 a) {
-  GameObject_s *self = obj;
-  i32 special = 0;
-  if (g_unk009c8f68 != 0) {
-    return;
-  }
-  GameObject_s *other = self->p1158;
-  if (other == NULL) {
-    return;
-  }
-  GameObject_s *rider;
-  GameObject_s *object;
-  if (self->character_context == 0x6a) {
-    special = 1;
-    rider = self;
-    object = self->p1158;
-    self->flags1f8 = (self->flags1f8 & ~4) | (i8)self->b15ae;
-    object->flags1f8 = (object->flags1f8 & 0xfffefffb) | (i8)object->b15ae;
-    object->current_hp = 1;
-  } else if ((self->flags1418 & 0x800) != 0) {
-    rider = other;
-    object = self;
-    rider->flags1f8 = (rider->flags1f8 & ~4) | (i8)rider->b15ae;
-    object->flags1f8 = (object->flags1f8 & 0xfffefffb) | (i8)object->b15ae;
-    object->current_hp = 1;
-    special = 1;
-  } else if (self->character_context == 0x3b) {
-    rider = self;
-    object = other;
-  } else {
-    object = self;
-    rider = other;
-  }
-  AISCRIPTPROCESS_s rider_script = (*(AISCRIPTPROCESS_s *)&rider->u290);
-  AISCRIPTPROCESS_s object_script = (*(AISCRIPTPROCESS_s *)&object->u290);
-  i32 rider_flag = rider->ai_override_control;
-  i32 object_flag = object->ai_override_control;
-  if ((rider->b1414 & 0x10) != 0 || TagCode(rider, object, 1, 0, 0) != 0) {
-    u8 object_set = object_script.unknown_b0;
-    (*(AISCRIPTPROCESS_s *)&rider->u290) = object_script;
-    (*(AISCRIPTPROCESS_s *)&object->u290) = rider_script;
-    rider->creature_set = rider_script.unknown_b0;
-    object->creature_set = object_set;
-    FUN_0041e4f0(object);
-    rider->ai_override_control = object_flag;
-    object->ai_override_control = rider_flag;
-    rider->p1158 = NULL;
-    rider->character_context = -1;
-    if (special == 0) {
-      FUN_004a4040(0, (Obj_004a4040 *)rider);
-      if ((u16)object->character_id == id_TREX) {
-        f32 saved = g_unk0096449c;
-        g_unk0096449c = 0.5f;
-        FUN_006383f0(rider, object);
-        g_unk0096449c = saved;
-      } else {
-        FUN_006383f0(rider, object);
-      }
+    GameObject_s *self = obj;
+    i32 special = 0;
+    if (g_unk009c8f68 != 0) {
+        return;
+    }
+    GameObject_s *other = self->p1158;
+    if (other == NULL) {
+        return;
+    }
+    GameObject_s *rider;
+    GameObject_s *object;
+    if (self->character_context == 0x6a) {
+        special = 1;
+        rider = self;
+        object = self->p1158;
+        self->flags1f8 = (self->flags1f8 & ~4) | (i8)self->b15ae;
+        object->flags1f8 = (object->flags1f8 & 0xfffefffb) | (i8)object->b15ae;
+        object->current_hp = 1;
+    } else if ((self->flags1418 & 0x800) != 0) {
+        rider = other;
+        object = self;
+        rider->flags1f8 = (rider->flags1f8 & ~4) | (i8)rider->b15ae;
+        object->flags1f8 = (object->flags1f8 & 0xfffefffb) | (i8)object->b15ae;
+        object->current_hp = 1;
+        special = 1;
+    } else if (self->character_context == 0x3b) {
+        rider = self;
+        object = other;
     } else {
-      FUN_004b62e0(rider);
-      FUN_004b62e0(object);
+        object = self;
+        rider = other;
     }
-    if (object->p54->game_character->hover_height > 0.0f) {
-      object->velocity.y -= rider->velocity.y * 0.5;
-    }
-    object->p1158 = NULL;
-    rider->flags1310 &= ~2;
-    object->flags1310 &= ~2;
-    rider->path_flags3f6 &= ~1;
-    object->saved_position = object->position;
-    if (rider->b24c != -1 || object->b24c != -1) {
-      GameCam_Blend((GAMECAMERA_s *)GameCam, 0.3f, 0.0f, 1);
-    }
-    if (AIScriptSetBaseScriptStateByName((AISCRIPTPROCESS_s *)&rider->u290,
-                                         "ReleasedTakeOver") != 0) {
-      AIScriptProcess(WORLD->aisys, rider, (AIPACKET_s *)&rider->u290,
-                      (AISCRIPTPROCESS_s *)&rider->u290, FRAMETIME);
-    }
-    if (AIScriptSetBaseScriptStateByName((AISCRIPTPROCESS_s *)&object->u290,
-                                         "ReleasedTakeOver") != 0) {
-      AIScriptProcess(WORLD->aisys, object, (AIPACKET_s *)&object->u290,
-                      (AISCRIPTPROCESS_s *)&object->u290, FRAMETIME);
-    }
-  }
-  if (WORLD != NULL && WORLD->area != NULL &&
-      (*(u8 *)&WORLD->area->flags & 0x40) && WORLD->aisys != NULL) {
-    Locator004a40f0 *best = NULL;
-    f32 best_dist = 0.0f;
-    for (i32 i = 0; i < 3; i++) {
-      char name[16];
-      NuSPrintf(name, "ejectLocator%i", i);
-      Locator004a40f0 *loc =
-          (Locator004a40f0 *)AIPathFindLocator(WORLD->aisys, name);
-      if (loc != NULL) {
-        VuVec delta = VuVec(loc->pos) - VuVec(rider->position);
-        f32 dist = delta.Length();
-        if (best == NULL || best_dist > dist) {
-          best_dist = dist;
-          best = loc;
+    AISCRIPTPROCESS_s rider_script = (*(AISCRIPTPROCESS_s *)&rider->u290);
+    AISCRIPTPROCESS_s object_script = (*(AISCRIPTPROCESS_s *)&object->u290);
+    i32 rider_flag = rider->ai_override_control;
+    i32 object_flag = object->ai_override_control;
+    if ((rider->b1414 & 0x10) != 0 || TagCode(rider, object, 1, 0, 0) != 0) {
+        u8 object_set = object_script.unknown_b0;
+        (*(AISCRIPTPROCESS_s *)&rider->u290) = object_script;
+        (*(AISCRIPTPROCESS_s *)&object->u290) = rider_script;
+        rider->creature_set = rider_script.unknown_b0;
+        object->creature_set = object_set;
+        FUN_0041e4f0(object);
+        rider->ai_override_control = object_flag;
+        object->ai_override_control = rider_flag;
+        rider->p1158 = NULL;
+        rider->character_context = -1;
+        if (special == 0) {
+            FUN_004a4040(0, (Obj_004a4040 *)rider);
+            if ((u16)object->character_id == id_TREX) {
+                f32 saved = g_unk0096449c;
+                g_unk0096449c = 0.5f;
+                FUN_006383f0(rider, object);
+                g_unk0096449c = saved;
+            } else {
+                FUN_006383f0(rider, object);
+            }
+        } else {
+            FUN_004b62e0(rider);
+            FUN_004b62e0(object);
         }
-      }
+        if (object->p54->game_character->hover_height > 0.0f) {
+            object->velocity.y -= rider->velocity.y * 0.5;
+        }
+        object->p1158 = NULL;
+        rider->flags1310 &= ~2;
+        object->flags1310 &= ~2;
+        rider->path_flags3f6 &= ~1;
+        object->saved_position = object->position;
+        if (rider->b24c != -1 || object->b24c != -1) {
+            GameCam_Blend((GAMECAMERA_s *)GameCam, 0.3f, 0.0f, 1);
+        }
+        if (AIScriptSetBaseScriptStateByName((AISCRIPTPROCESS_s *)&rider->u290, "ReleasedTakeOver") != 0) {
+            AIScriptProcess(WORLD->aisys, rider, (AIPACKET_s *)&rider->u290, (AISCRIPTPROCESS_s *)&rider->u290, FRAMETIME);
+        }
+        if (AIScriptSetBaseScriptStateByName((AISCRIPTPROCESS_s *)&object->u290, "ReleasedTakeOver") != 0) {
+            AIScriptProcess(WORLD->aisys, object, (AIPACKET_s *)&object->u290, (AISCRIPTPROCESS_s *)&object->u290, FRAMETIME);
+        }
     }
-    if (best != NULL) {
-      if (Player[0] != NULL) {
-        Player[0]->velocity = *(nuvec_s *)g_unk0093e990;
-        Player[0]->position = best->pos;
-      }
-      if (Player[1] != NULL) {
-        Player[1]->velocity = *(nuvec_s *)g_unk0093e990;
-        Player[1]->position = best->pos;
-      }
+    if (WORLD != NULL && WORLD->area != NULL && (*(u8 *)&WORLD->area->flags & 0x40) && WORLD->aisys != NULL) {
+        Locator004a40f0 *best = NULL;
+        f32 best_dist = 0.0f;
+        for (i32 i = 0; i < 3; i++) {
+            char name[16];
+            NuSPrintf(name, "ejectLocator%i", i);
+            Locator004a40f0 *loc = (Locator004a40f0 *)AIPathFindLocator(WORLD->aisys, name);
+            if (loc != NULL) {
+                VuVec delta = VuVec(loc->pos) - VuVec(rider->position);
+                f32 dist = delta.Length();
+                if (best == NULL || best_dist > dist) {
+                    best_dist = dist;
+                    best = loc;
+                }
+            }
+        }
+        if (best != NULL) {
+            if (Player[0] != NULL) {
+                Player[0]->velocity = *(nuvec_s *)g_unk0093e990;
+                Player[0]->position = best->pos;
+            }
+            if (Player[1] != NULL) {
+                Player[1]->velocity = *(nuvec_s *)g_unk0093e990;
+                Player[1]->position = best->pos;
+            }
+        }
     }
-  }
 }
 
 void ReleaseAllTakeOvers(void) {
-  i32 index;
-  for (index = 0; index < 8; ++index) {
-    if (Player[index] != NULL) {
-      ReleaseTakeOver(Player[index], 0);
+    i32 index;
+    for (index = 0; index < 8; ++index) {
+        if (Player[index] != NULL) {
+            ReleaseTakeOver(Player[index], 0);
+        }
     }
-  }
 }
 
 void TakeOverGameObject2(GameObject_s *rider, GameObject_s *vehicle, i32 c);
@@ -876,105 +861,98 @@ void SetWeaponIn(struct GameObject_s *object);
 void NewBuzzFrames(struct nupad_s *pad, i32 frames, i32);
 void GameCam_Judder(GAMECAMERA_s *camera, f32 amount, i32 axis, NUVEC *source);
 
-i32 TakeOverStart_004a4750(GameObject_s *obj, GameObject_s *other, i32 blend,
-                           i32 unused) {
-  FUN_004c6fa0(obj, 0);
-  ReleaseBuildIt(obj, 0);
-  FUN_00659f80(obj);
-  Player_ResetContexts(obj);
-  if ((obj->flags140c & 0x100) == 0) {
-    SetWeaponIn(obj);
-  }
-  obj->p1158 = other;
-  other->p1158 = obj;
-  obj->takeover_target = 0;
-  other->takeover_target = 0;
-  GameObject_s *vehicle = obj->p1158;
-  obj->last_takeover = other;
-  obj->character_context = 0x3b;
-  TakeOver_SetAction(obj, vehicle);
-  obj->takeover_timer = g_unk00964494;
-  obj->external_force = obj->position;
-  if (blend != 0) {
-    GameCam_Blend((GAMECAMERA_s *)GameCam, 0.5f, 0.0f, 1);
-  }
-  NewBuzzFrames((nupad_s *)other->p112c->bound_pad, 2, 0);
-  GameCam_Judder((GAMECAMERA_s *)GameCam, 0.1f, 0, 0);
-  return 1;
+i32 TakeOverStart_004a4750(GameObject_s *obj, GameObject_s *other, i32 blend, i32 unused) {
+    FUN_004c6fa0(obj, 0);
+    ReleaseBuildIt(obj, 0);
+    FUN_00659f80(obj);
+    Player_ResetContexts(obj);
+    if ((obj->flags140c & 0x100) == 0) {
+        SetWeaponIn(obj);
+    }
+    obj->p1158 = other;
+    other->p1158 = obj;
+    obj->takeover_target = 0;
+    other->takeover_target = 0;
+    GameObject_s *vehicle = obj->p1158;
+    obj->last_takeover = other;
+    obj->character_context = 0x3b;
+    TakeOver_SetAction(obj, vehicle);
+    obj->takeover_timer = g_unk00964494;
+    obj->external_force = obj->position;
+    if (blend != 0) {
+        GameCam_Blend((GAMECAMERA_s *)GameCam, 0.5f, 0.0f, 1);
+    }
+    NewBuzzFrames((nupad_s *)other->p112c->bound_pad, 2, 0);
+    GameCam_Judder((GAMECAMERA_s *)GameCam, 0.1f, 0, 0);
+    return 1;
 }
 
 void TakeOverGameObject2(GameObject_s *rider, GameObject_s *vehicle, i32 c) {
-  GameObject_s *a = rider;
-  GameObject_s *b = vehicle;
-  if (a && ((char)a->b1fc & 1)) {
-    if (b && ((char)b->b1fc & 1) && a->p1158 == 0 && b->p1158 == 0) {
-      i32 r;
-      if ((char)a->b1414 & 0x10) {
-        r = TakeOverStart_004a4750(a, b, c, 1);
-      } else {
-        RegisterTakeOverObject(b);
-        r = TagCode(a, b, 1, c, 1);
-      }
-      if (r == 2) {
-        a->tag_flags |= 4;
-        a->f9e8 = g_unk0096448c;
-        a->tag_flags |= 8;
-        a->pending_tag_target = b;
-      }
+    GameObject_s *a = rider;
+    GameObject_s *b = vehicle;
+    if (a && ((char)a->b1fc & 1)) {
+        if (b && ((char)b->b1fc & 1) && a->p1158 == 0 && b->p1158 == 0) {
+            i32 r;
+            if ((char)a->b1414 & 0x10) {
+                r = TakeOverStart_004a4750(a, b, c, 1);
+            } else {
+                RegisterTakeOverObject(b);
+                r = TagCode(a, b, 1, c, 1);
+            }
+            if (r == 2) {
+                a->tag_flags |= 4;
+                a->f9e8 = g_unk0096448c;
+                a->tag_flags |= 8;
+                a->pending_tag_target = b;
+            }
+        }
     }
-  }
 }
 
 extern GameObject_s *Obj;
 extern i32 HIGHGAMEOBJECT;
-extern f32 AnimDuration(i32 character_id, i32 animation, f32 start_frame,
-                        f32 end_frame, i32 subtract_blend_out);
+extern f32 AnimDuration(i32 character_id, i32 animation, f32 start_frame, f32 end_frame, i32 subtract_blend_out);
 struct ANIMPACKET_s;
 void ResetAnimPacket(ANIMPACKET_s *packet, i32 animation);
 void PlayJumpSfx(struct GameObject_s *object_, i32 type);
 
 void TakeOver2GetIn(GameObject_s *rider, GameObject_s *vehicle) {
-  GameObject_s *a = rider;
-  GameObject_s *b = vehicle;
-  i32 i;
-  GameObject_s *o = Obj;
-  for (i = 0; i < HIGHGAMEOBJECT; i++) {
-    if ((o->flags1fc & 1) && (o->flags1fc & 0x1000) &&
-        o->character_context == 0x3c && o->force_target == b) {
-      return;
+    GameObject_s *a = rider;
+    GameObject_s *b = vehicle;
+    i32 i;
+    GameObject_s *o = Obj;
+    for (i = 0; i < HIGHGAMEOBJECT; i++) {
+        if ((o->flags1fc & 1) && (o->flags1fc & 0x1000) && o->character_context == 0x3c && o->force_target == b) {
+            return;
+        }
+        o++;
     }
-    o++;
-  }
-  if (a && ((char)a->b1fc & 1) && b && ((char)b->b1fc & 1) && a->p1158 == 0 &&
-      b->p1158 == 0) {
-    a->character_context = 0x3c;
-    if (a->p50->animations[a->jump_animation] != 0) {
-      ResetAnimPacket((ANIMPACKET_s *)&a->anim_time, -1);
-      a->context_animation = (u16)a->jump_animation;
-      a->context_duration =
-          AnimDuration(a->character_id, a->jump_animation, 0.0f, 0.0f, 1);
-    } else {
-      a->context_duration = 0.5f;
-      a->context_animation = 5;
+    if (a && ((char)a->b1fc & 1) && b && ((char)b->b1fc & 1) && a->p1158 == 0 && b->p1158 == 0) {
+        a->character_context = 0x3c;
+        if (a->p50->animations[a->jump_animation] != 0) {
+            ResetAnimPacket((ANIMPACKET_s *)&a->anim_time, -1);
+            a->context_animation = (u16)a->jump_animation;
+            a->context_duration = AnimDuration(a->character_id, a->jump_animation, 0.0f, 0.0f, 1);
+        } else {
+            a->context_duration = 0.5f;
+            a->context_animation = 5;
+        }
+        a->context_timer = 0.0f;
+        a->external_force = a->position;
+        a->start_angle = a->movement_angle;
+        a->force_target = b;
+        a->takeover_target = 0;
+        b->takeover_target = 0;
+        PlayJumpSfx(a, 0);
     }
-    a->context_timer = 0.0f;
-    a->external_force = a->position;
-    a->start_angle = a->movement_angle;
-    a->force_target = b;
-    a->takeover_target = 0;
-    b->takeover_target = 0;
-    PlayJumpSfx(a, 0);
-  }
 }
 
-void TakeOverGameObject(struct GameObject_s *rider,
-                        struct GameObject_s *vehicle, i32 blend_camera,
-                        i32 immediate) {
-  if (immediate != 0) {
-    TakeOverGameObject2(rider, vehicle, blend_camera);
-  } else {
-    TakeOver2GetIn(rider, vehicle);
-  }
+void TakeOverGameObject(struct GameObject_s *rider, struct GameObject_s *vehicle, i32 blend_camera, i32 immediate) {
+    if (immediate != 0) {
+        TakeOverGameObject2(rider, vehicle, blend_camera);
+    } else {
+        TakeOver2GetIn(rider, vehicle);
+    }
 }
 
 extern CHARCONTEXTINFO *CInfo;
@@ -1011,197 +989,170 @@ extern f32 g_unk00964494;
 extern WORLDINFO_s *WORLD;
 
 void TakeOverCode(GameObject_s *object_, i32 tag_pressed) {
-  GameObject_s *object = object_;
-  nuvec_s dest;
+    GameObject_s *object = object_;
+    nuvec_s dest;
 
-  if (object->character_context == 0x3c) {
-    GameObject_s *target = object->force_target;
-    if (target == NULL) {
-      object->character_context = -1;
-      return;
-    }
-    f32 timer = FRAMETIME + object->context_timer;
-    object->context_timer = timer;
-    if (timer >= object->context_duration) {
-      object->character_context = -1;
-      if (object->flags1fc & 0x80) {
-        if (object->p54->game_character->flags148 & 0x8000000) {
-          Hint_SetComplete(g_unk0095fdd4);
-        } else if (target->p54->model_flags & 0x40000000) {
-          Hint_SetComplete(g_unk0095fdd0);
-        } else {
-          Hint_SetComplete(g_unk0095fdc8);
+    if (object->character_context == 0x3c) {
+        GameObject_s *target = object->force_target;
+        if (target == NULL) {
+            object->character_context = -1;
+            return;
         }
-      }
-      if (WORLD->grabber_sys != 0 &&
-          (object->force_target->p54->game_character->flags148 & 0x8000000)) {
-        PlaySfx("env_crane_in", &object->collision_position);
-      } else {
-        PlayLandSfx(object_, 0, 0);
-      }
-      NewBuzz((nupad_s *)object->p112c->bound_pad, 0.1f, 0);
-      TakeOverGameObject2(object, object->force_target, 1);
-      return;
-    }
-    f32 fraction = timer / object->context_duration;
-    Obj_GetSlotPos_004a3fc0(target, &dest);
-    object->position.x = (dest.x - object->external_force.x) * fraction +
-                         object->external_force.x;
-    object->position.y = (dest.y - object->external_force.y) * fraction +
-                         object->external_force.y;
-    object->position.z = (dest.z - object->external_force.z) * fraction +
-                         object->external_force.z;
-    f32 height = target->height;
-    if ((((Unk63a1d0Ent *)APIActionInfo)[object->context_animation].flags &
-         0x400) ||
-        object->context_animation == 0xca) {
-      if (object->p54->game_character->jump_height > height) {
-        height = object->p54->game_character->jump_height;
-      }
-    }
-    object->position.y += NuSinApprox((i32)(fraction * 32768.0f)) * height;
-    object->facing_angle = object->movement_facing_angle =
-        object->movement_angle =
-            (u16)((1.0f -
-                   (NuSinApprox(0x4000 - (i32)(fraction * -32768.0f)) + 1.0f) *
-                       0.5f) *
+        f32 timer = FRAMETIME + object->context_timer;
+        object->context_timer = timer;
+        if (timer >= object->context_duration) {
+            object->character_context = -1;
+            if (object->flags1fc & 0x80) {
+                if (object->p54->game_character->flags148 & 0x8000000) {
+                    Hint_SetComplete(g_unk0095fdd4);
+                } else if (target->p54->model_flags & 0x40000000) {
+                    Hint_SetComplete(g_unk0095fdd0);
+                } else {
+                    Hint_SetComplete(g_unk0095fdc8);
+                }
+            }
+            if (WORLD->grabber_sys != 0 && (object->force_target->p54->game_character->flags148 & 0x8000000)) {
+                PlaySfx("env_crane_in", &object->collision_position);
+            } else {
+                PlayLandSfx(object_, 0, 0);
+            }
+            NewBuzz((nupad_s *)object->p112c->bound_pad, 0.1f, 0);
+            TakeOverGameObject2(object, object->force_target, 1);
+            return;
+        }
+        f32 fraction = timer / object->context_duration;
+        Obj_GetSlotPos_004a3fc0(target, &dest);
+        object->position.x = (dest.x - object->external_force.x) * fraction + object->external_force.x;
+        object->position.y = (dest.y - object->external_force.y) * fraction + object->external_force.y;
+        object->position.z = (dest.z - object->external_force.z) * fraction + object->external_force.z;
+        f32 height = target->height;
+        if ((((Unk63a1d0Ent *)APIActionInfo)[object->context_animation].flags & 0x400) || object->context_animation == 0xca) {
+            if (object->p54->game_character->jump_height > height) {
+                height = object->p54->game_character->jump_height;
+            }
+        }
+        object->position.y += NuSinApprox((i32)(fraction * 32768.0f)) * height;
+        object->facing_angle = object->movement_facing_angle = object->movement_angle =
+            (u16)((1.0f - (NuSinApprox(0x4000 - (i32)(fraction * -32768.0f)) + 1.0f) * 0.5f) *
                       RotDiff(object->start_angle, target->movement_angle) +
                   object->start_angle);
-    return;
-  }
+        return;
+    }
 
-  object->tag_flags &= 0xfe;
-  if (object->p1158 != NULL) {
-    if (object->character_context != 0x3b) {
-      return;
+    object->tag_flags &= 0xfe;
+    if (object->p1158 != NULL) {
+        if (object->character_context != 0x3b) {
+            return;
+        }
+        TakeOver_SetAction(object, object->p1158);
+        GameObject_s *target = object->p1158;
+        if (FUN_00631c00(target) != 0 || !((g_unk00964498 != 0 && (target->p112c->buttons_pressed & g_unk0095e728)) ||
+                                           (g_unk00964498 == 0 && (target->p112c->buttons_pressed & g_unk0095e734)))) {
+            FUN_004a4040(0, (Obj_004a4040 *)object);
+            object->takeover_timer = g_unk00964494;
+            return;
+        }
+        if (TagHasEntry(object) == 0 && TagHasEntry(target) == 0) {
+            ReleaseTakeOver(object_, 1);
+            if (object->flags1fc & 0x80) {
+                Hint_SetComplete(g_unk0095fdcc);
+            }
+            return;
+        }
+        if (g_unk00964498 == 0) {
+            object->tag_flags |= 4;
+            target->tag_flags |= 4;
+        }
+        return;
     }
-    TakeOver_SetAction(object, object->p1158);
-    GameObject_s *target = object->p1158;
-    if (FUN_00631c00(target) != 0 ||
-        !((g_unk00964498 != 0 &&
-           (target->p112c->buttons_pressed & g_unk0095e728)) ||
-          (g_unk00964498 == 0 &&
-           (target->p112c->buttons_pressed & g_unk0095e734)))) {
-      FUN_004a4040(0, (Obj_004a4040 *)object);
-      object->takeover_timer = g_unk00964494;
-      return;
-    }
-    if (TagHasEntry(object) == 0 && TagHasEntry(target) == 0) {
-      ReleaseTakeOver(object_, 1);
-      if (object->flags1fc & 0x80) {
-        Hint_SetComplete(g_unk0095fdcc);
-      }
-      return;
-    }
-    if (g_unk00964498 == 0) {
-      object->tag_flags |= 4;
-      target->tag_flags |= 4;
-    }
-    return;
-  }
 
-  if (object->takeover_timer >= 0.0f) {
-    object->takeover_timer -= FRAMETIME;
-    return;
-  }
-  if (MiniCutCam != 0 || !(object->flags1fc & 0x80) || (u8)object->b257 != 0 ||
-      !(object->takeover_timer <= 0.0f) || object->character_context == 0x2b) {
-    return;
-  }
-  if (object->p50->animations[0x6c] == NULL &&
-      ((object->p54->game_character->flags13c & 0x80000000) ||
-       (object->p54->game_character->flags14c & 0x200000))) {
-    return;
-  }
-  i32 special;
-  if (Unk_0065c490(object) != 0 && object->f127c > 0.0f &&
-      ObjLandReady(object) != 0) {
-    special = 1;
-  } else {
-    special = object->character_context == 0x4b;
-  }
-  i32 crane = TurnOnCraneDirtyHack() != 0;
-  if (special == 0 && object->character_context != -1 &&
-      (object->character_context != 0 ||
-       (i8)object->action_movement_state == 3 ||
-       (i8)object->action_movement_state == 4)) {
-    return;
-  }
-  f32 nearest_distance = 9.0f;
-  GameObject_s *nearest = NULL;
-  if ((u8)object->ground_flags == 0 && special == 0 && crane == 0) {
-    return;
-  }
-  GameObject_s *candidate = Obj;
-  for (i32 i = 0; i < HIGHGAMEOBJECT; i++, candidate++) {
-    if (!(candidate->flags1fc & 1) || !(candidate->flags1fc & 0x1000) ||
-        (u8)candidate->b257 != 0 || candidate->b24c != -1 ||
-        (CInfo[candidate->character_context].flags & 0x8000) ||
-        candidate->p1158 != NULL ||
-        !(candidate->p54->game_character->flags13c & 0x40) ||
-        ((candidate->p54->model_flags & 0x40000000) &&
-         candidate->character_context == 0x3e) ||
-        (candidate->tag_flags & 2) || !Grabber_IsActiveGrabber(candidate)) {
-      continue;
+    if (object->takeover_timer >= 0.0f) {
+        object->takeover_timer -= FRAMETIME;
+        return;
     }
-    if (crane != 0 && !CraneDirtyHackCheck(object, candidate)) {
-      continue;
+    if (MiniCutCam != 0 || !(object->flags1fc & 0x80) || (u8)object->b257 != 0 || !(object->takeover_timer <= 0.0f) ||
+        object->character_context == 0x2b) {
+        return;
     }
-    GameObject_s *part =
-        candidate->i1164 == 2 && candidate->coupled_trailer != NULL
-            ? candidate->coupled_trailer
-            : candidate;
-    if ((void *)WORLD->current_level == (void *)g_unk009c9868 &&
-        (u16)candidate->character_id == id_WATER_CANNON) {
-      if (object->collision_min.y > part->collision_max.y + 0.5) {
-        continue;
-      }
-      if (object->collision_max.y < part->collision_min.y - 0.5) {
-        continue;
-      }
+    if (object->p50->animations[0x6c] == NULL &&
+        ((object->p54->game_character->flags13c & 0x80000000) || (object->p54->game_character->flags14c & 0x200000))) {
+        return;
+    }
+    i32 special;
+    if (Unk_0065c490(object) != 0 && object->f127c > 0.0f && ObjLandReady(object) != 0) {
+        special = 1;
     } else {
-      if (object->collision_min.y > part->collision_max.y ||
-          object->collision_max.y < part->collision_min.y) {
-        continue;
-      }
+        special = object->character_context == 0x4b;
     }
-    f32 range;
-    if ((void *)WORLD->current_level == (void *)g_unk009c9868 &&
-        (u16)candidate->character_id == id_WATER_CANNON) {
-      range = part->radius * 2.0 + object->radius * 2.0;
-    } else {
-      range = part->radius * 2.0f + object->radius;
+    i32 crane = TurnOnCraneDirtyHack() != 0;
+    if (special == 0 && object->character_context != -1 &&
+        (object->character_context != 0 || (i8)object->action_movement_state == 3 || (i8)object->action_movement_state == 4)) {
+        return;
     }
-    dest.x = part->collision_position.x - object->collision_position.x;
-    dest.z = part->collision_position.z - object->collision_position.z;
-    if (object->facing_direction.x * dest.x +
-            object->facing_direction.z * dest.z >
-        0.0) {
-      f32 distance = dest.x * dest.x + dest.z * dest.z;
-      range *= range;
-      if (distance < range && distance < nearest_distance) {
-        nearest_distance = distance;
-        nearest = candidate;
-      }
+    f32 nearest_distance = 9.0f;
+    GameObject_s *nearest = NULL;
+    if ((u8)object->ground_flags == 0 && special == 0 && crane == 0) {
+        return;
     }
-  }
-  if (nearest != NULL) {
-    if (tag_pressed == 0) {
-      object->tag_flags |= 1;
-      if (object->flags1fc & 0x80) {
-        nearest->flags1310 |= 2;
-      }
-    } else {
-      TakeOver2GetIn(object, nearest);
+    GameObject_s *candidate = Obj;
+    for (i32 i = 0; i < HIGHGAMEOBJECT; i++, candidate++) {
+        if (!(candidate->flags1fc & 1) || !(candidate->flags1fc & 0x1000) || (u8)candidate->b257 != 0 || candidate->b24c != -1 ||
+            (CInfo[candidate->character_context].flags & 0x8000) || candidate->p1158 != NULL ||
+            !(candidate->p54->game_character->flags13c & 0x40) ||
+            ((candidate->p54->model_flags & 0x40000000) && candidate->character_context == 0x3e) || (candidate->tag_flags & 2) ||
+            !Grabber_IsActiveGrabber(candidate)) {
+            continue;
+        }
+        if (crane != 0 && !CraneDirtyHackCheck(object, candidate)) {
+            continue;
+        }
+        GameObject_s *part = candidate->i1164 == 2 && candidate->coupled_trailer != NULL ? candidate->coupled_trailer : candidate;
+        if ((void *)WORLD->current_level == (void *)g_unk009c9868 && (u16)candidate->character_id == id_WATER_CANNON) {
+            if (object->collision_min.y > part->collision_max.y + 0.5) {
+                continue;
+            }
+            if (object->collision_max.y < part->collision_min.y - 0.5) {
+                continue;
+            }
+        } else {
+            if (object->collision_min.y > part->collision_max.y || object->collision_max.y < part->collision_min.y) {
+                continue;
+            }
+        }
+        f32 range;
+        if ((void *)WORLD->current_level == (void *)g_unk009c9868 && (u16)candidate->character_id == id_WATER_CANNON) {
+            range = part->radius * 2.0 + object->radius * 2.0;
+        } else {
+            range = part->radius * 2.0f + object->radius;
+        }
+        dest.x = part->collision_position.x - object->collision_position.x;
+        dest.z = part->collision_position.z - object->collision_position.z;
+        if (object->facing_direction.x * dest.x + object->facing_direction.z * dest.z > 0.0) {
+            f32 distance = dest.x * dest.x + dest.z * dest.z;
+            range *= range;
+            if (distance < range && distance < nearest_distance) {
+                nearest_distance = distance;
+                nearest = candidate;
+            }
+        }
     }
-  }
+    if (nearest != NULL) {
+        if (tag_pressed == 0) {
+            object->tag_flags |= 1;
+            if (object->flags1fc & 0x80) {
+                nearest->flags1310 |= 2;
+            }
+        } else {
+            TakeOver2GetIn(object, nearest);
+        }
+    }
 }
 
 struct Tag4a54c0Target {
-  u8 pad0[0x34];
-  nuvec_s pos; // 0x34
-  u8 pad40[0x71 - 0x40];
-  u8 f71; // 0x71
+    u8 pad0[0x34];
+    nuvec_s pos; // 0x34
+    u8 pad40[0x71 - 0x40];
+    u8 f71; // 0x71
 };
 
 struct HINT_s;
@@ -1235,135 +1186,117 @@ extern i32 g_unk009c97c0;
 extern i32 buildit_gizmotype_id;
 
 i32 Tag_UpdateHint(HINT_s *hint) {
-  if (*(i16 *)hint == -1) {
+    if (*(i16 *)hint == -1) {
+        return 0;
+    }
+    if ((WORLD->area != NULL && (*(u8 *)&WORLD->area->flags & 0x40) != 0) ||
+        (WORLD->current_level != NULL && (WORLD->current_level->flags & 0x400) != 0)) {
+        return 0;
+    }
+    WORLDINFO_s *info = WorldInfo_CurrentlyActive();
+    i32 id = *(i16 *)hint;
+    if (id == g_unk0095fe38) {
+        if (g_unk009c8f54 != 0) {
+            Unk_005d5310((Unk005d5310View *)hint);
+            return 0;
+        }
+        if (VehicleArea != 0 && g_unk00aaf938 != 0) {
+            return 0;
+        }
+        if (WORLD->area != NULL && (*(u8 *)&WORLD->area->flags & 0x40) != 0) {
+            return 0;
+        }
+        if ((player) != NULL && (player->flags1fc & 0x80) != 0 && player->p1158 != NULL) {
+            return 0;
+        }
+        if (player2 != NULL && (player2->flags1fc & 0x80) != 0 && player2->p1158 != NULL) {
+            return 0;
+        }
+        i32 active = 0;
+        i32 count = 0;
+        if ((i32)(u8 *)WORLD->current_level != g_unk009c97c0) {
+            return 0;
+        }
+        f32 dist[2];
+        Tag4a54c0Target *target = *(Tag4a54c0Target **)GizmoFindByName(info->gizmo_sys, buildit_gizmotype_id, "buildit5");
+        for (i32 i = 0; i < 2; i++) {
+            if (Player[i] != NULL) {
+                ++count;
+                dist[i] = NuVecDistSqr(&target->pos, &Player[i]->collision_position, NULL);
+                if ((Player[i]->flags1fc & 0x1000) != 0 && (Player[i]->flags1fc & 0x80) != 0) {
+                    ++active;
+                }
+            }
+        }
+        if (count == 2 && active == count) {
+            return 0;
+        }
+        if (!(((player) != NULL && player->p1158 == NULL) || (player2 != NULL && player2->p1158 == NULL))) {
+            return 0;
+        }
+        if (target != NULL && target->f71 != 0 && (dist[0] < 2.25f || dist[1] < 2.25f)) {
+            return 1;
+        }
+    } else if (id == g_unk0095fe3c) {
+        HINT *other = Hint_FindHint(g_unk0095fe38);
+        if (g_unk009c8f54 == 2) {
+            Unk_005d5310((Unk005d5310View *)hint);
+            return 0;
+        }
+        if (g_unk009c8f54 != 1) {
+            return 0;
+        }
+        if (other != NULL && Unk_GetByte16_005d4810((const unsigned char *)(void *)other) == 0) {
+            return 0;
+        }
+        if (VehicleArea != 0 && g_unk00aaf938 != 0) {
+            return 0;
+        }
+        if (WORLD->area != NULL && (*(u8 *)&WORLD->area->flags & 0x40) != 0) {
+            return 0;
+        }
+        if (((player) != NULL && player->p1158 == NULL) || (player2 != NULL && player2->p1158 == NULL)) {
+            AIAREA_s *area = AISysFindArea(WORLD->aisys, "BankOut");
+            i32 index = ((u8 *)area - (u8 *)WORLD->aisys->areas) >> 6;
+            if (area != NULL) {
+                if (((player) != NULL && (player->area_mask & ((u64)1 << index)) != 0) ||
+                    (player2 != NULL && (player2->area_mask & ((u64)1 << index)) != 0)) {
+                    return 1;
+                }
+            }
+        }
+    } else if (id == g_unk0095fdcc) {
+        if ((Player[0] != NULL && (Player[0]->flags1fc & 0x80) != 0 && Player[0]->p1158 != NULL && Player[0]->takeover_target == 0 &&
+             (Player[0]->flags1418 & 0x800) == 0) ||
+            (Player[1] != NULL && (Player[1]->flags1fc & 0x80) != 0 && Player[1]->p1158 != NULL && Player[1]->takeover_target == 0 &&
+             (Player[1]->flags1418 & 0x800) == 0)) {
+            return 1;
+        }
+    } else if (id == g_unk0095fdc8 || id == g_unk0095fdd0 || id == g_unk0095fdd4) {
+        GameObject_s *obj = Obj;
+        for (i32 i = 0; i < HIGHGAMEOBJECT; i++, obj++) {
+            if ((obj->flags1fc & 1) == 0 || (obj->flags1fc & 0x1000) == 0 || obj->b257 != 0 || (obj->b1310 & 2) == 0) {
+                continue;
+            }
+            if ((obj->p54->game_character->flags148 & 0x8000000) != 0) {
+                if (id == g_unk0095fdd4) {
+                    return 1;
+                }
+            } else if ((obj->p54->model_flags & 0x40000000) != 0) {
+                if (id == g_unk0095fdd0) {
+                    return 1;
+                }
+            } else if (id == g_unk0095fdc8) {
+                return 1;
+            }
+        }
+    } else if (id == g_unk0095fdd8) {
+        if ((Player[0] != NULL && (Player[0]->flags1fc & 0x80) != 0 && (Player[0]->p54->game_character->flags148 & 0x8000000) != 0) ||
+            (Player[1] != NULL && (Player[1]->flags1fc & 0x80) != 0 && (Player[1]->p54->game_character->flags148 & 0x8000000) != 0)) {
+            return 1;
+        }
+    }
     return 0;
-  }
-  if ((WORLD->area != NULL && (*(u8 *)&WORLD->area->flags & 0x40) != 0) ||
-      (WORLD->current_level != NULL &&
-       (WORLD->current_level->flags & 0x400) != 0)) {
-    return 0;
-  }
-  WORLDINFO_s *info = WorldInfo_CurrentlyActive();
-  i32 id = *(i16 *)hint;
-  if (id == g_unk0095fe38) {
-    if (g_unk009c8f54 != 0) {
-      Unk_005d5310((Unk005d5310View *)hint);
-      return 0;
-    }
-    if (VehicleArea != 0 && g_unk00aaf938 != 0) {
-      return 0;
-    }
-    if (WORLD->area != NULL && (*(u8 *)&WORLD->area->flags & 0x40) != 0) {
-      return 0;
-    }
-    if ((player) != NULL && (player->flags1fc & 0x80) != 0 &&
-        player->p1158 != NULL) {
-      return 0;
-    }
-    if (player2 != NULL && (player2->flags1fc & 0x80) != 0 &&
-        player2->p1158 != NULL) {
-      return 0;
-    }
-    i32 active = 0;
-    i32 count = 0;
-    if ((i32)(u8 *)WORLD->current_level != g_unk009c97c0) {
-      return 0;
-    }
-    f32 dist[2];
-    Tag4a54c0Target *target = *(Tag4a54c0Target **)GizmoFindByName(
-        info->gizmo_sys, buildit_gizmotype_id, "buildit5");
-    for (i32 i = 0; i < 2; i++) {
-      if (Player[i] != NULL) {
-        ++count;
-        dist[i] =
-            NuVecDistSqr(&target->pos, &Player[i]->collision_position, NULL);
-        if ((Player[i]->flags1fc & 0x1000) != 0 &&
-            (Player[i]->flags1fc & 0x80) != 0) {
-          ++active;
-        }
-      }
-    }
-    if (count == 2 && active == count) {
-      return 0;
-    }
-    if (!(((player) != NULL && player->p1158 == NULL) ||
-          (player2 != NULL && player2->p1158 == NULL))) {
-      return 0;
-    }
-    if (target != NULL && target->f71 != 0 &&
-        (dist[0] < 2.25f || dist[1] < 2.25f)) {
-      return 1;
-    }
-  } else if (id == g_unk0095fe3c) {
-    HINT *other = Hint_FindHint(g_unk0095fe38);
-    if (g_unk009c8f54 == 2) {
-      Unk_005d5310((Unk005d5310View *)hint);
-      return 0;
-    }
-    if (g_unk009c8f54 != 1) {
-      return 0;
-    }
-    if (other != NULL &&
-        Unk_GetByte16_005d4810((const unsigned char *)(void *)other) == 0) {
-      return 0;
-    }
-    if (VehicleArea != 0 && g_unk00aaf938 != 0) {
-      return 0;
-    }
-    if (WORLD->area != NULL && (*(u8 *)&WORLD->area->flags & 0x40) != 0) {
-      return 0;
-    }
-    if (((player) != NULL && player->p1158 == NULL) ||
-        (player2 != NULL && player2->p1158 == NULL)) {
-      AIAREA_s *area = AISysFindArea(WORLD->aisys, "BankOut");
-      i32 index = ((u8 *)area - (u8 *)WORLD->aisys->areas) >> 6;
-      if (area != NULL) {
-        if (((player) != NULL &&
-             (player->area_mask & ((u64)1 << index)) != 0) ||
-            (player2 != NULL &&
-             (player2->area_mask & ((u64)1 << index)) != 0)) {
-          return 1;
-        }
-      }
-    }
-  } else if (id == g_unk0095fdcc) {
-    if ((Player[0] != NULL && (Player[0]->flags1fc & 0x80) != 0 &&
-         Player[0]->p1158 != NULL && Player[0]->takeover_target == 0 &&
-         (Player[0]->flags1418 & 0x800) == 0) ||
-        (Player[1] != NULL && (Player[1]->flags1fc & 0x80) != 0 &&
-         Player[1]->p1158 != NULL && Player[1]->takeover_target == 0 &&
-         (Player[1]->flags1418 & 0x800) == 0)) {
-      return 1;
-    }
-  } else if (id == g_unk0095fdc8 || id == g_unk0095fdd0 ||
-             id == g_unk0095fdd4) {
-    GameObject_s *obj = Obj;
-    for (i32 i = 0; i < HIGHGAMEOBJECT; i++, obj++) {
-      if ((obj->flags1fc & 1) == 0 || (obj->flags1fc & 0x1000) == 0 ||
-          obj->b257 != 0 || (obj->b1310 & 2) == 0) {
-        continue;
-      }
-      if ((obj->p54->game_character->flags148 & 0x8000000) != 0) {
-        if (id == g_unk0095fdd4) {
-          return 1;
-        }
-      } else if ((obj->p54->model_flags & 0x40000000) != 0) {
-        if (id == g_unk0095fdd0) {
-          return 1;
-        }
-      } else if (id == g_unk0095fdc8) {
-        return 1;
-      }
-    }
-  } else if (id == g_unk0095fdd8) {
-    if ((Player[0] != NULL && (Player[0]->flags1fc & 0x80) != 0 &&
-         (Player[0]->p54->game_character->flags148 & 0x8000000) != 0) ||
-        (Player[1] != NULL && (Player[1]->flags1fc & 0x80) != 0 &&
-         (Player[1]->p54->game_character->flags148 & 0x8000000) != 0)) {
-      return 1;
-    }
-  }
-  return 0;
 }
 
 struct COLLECTID;
@@ -1402,192 +1335,179 @@ extern void (*g_unk00acd074)(GameObject_s *obj);
 static void Unk_004a6250(void);
 
 void Tag_Check(GameObject_s *object) {
-  if (0) {
-    // Called somewhere in this object and optimised out; where isn't known.
-    Unk_004a6250();
-  }
-  GameObject_s *from = NULL;
-  GameObject_s *to = NULL;
-  i32 result;
-
-  if (FUN_006648f0(WORLD, object) != 0) {
-    return;
-  }
-  if (object->character_context == 0x72) {
-    return;
-  }
-  if (Customiser_GetSlotState_006102d0(0) == 2) {
-    return;
-  }
-  if (Customiser_GetSlotState_006102d0(1) == 2) {
-    return;
-  }
-  if (Arcade != 0 || object->b9ed_lo != 0 ||
-      object->character_context == 0x51) {
-    if (object->b9ed_lo != 0 || object->character_context == 0x51) {
-      object->f120c = 0.0f;
+    if (0) {
+        // Called somewhere in this object and optimised out; where isn't known.
+        Unk_004a6250();
     }
-    object->flags1410 &= ~0x1800000;
-    object->f13fc = 0.0f;
-    object->f1400 = 0.0f;
-    if (Arcade == 0) {
-      return;
-    }
-  }
-  if (object->b24c == -1) {
-    return;
-  }
+    GameObject_s *from = NULL;
+    GameObject_s *to = NULL;
+    i32 result;
 
-  if (object->b9ed_2 == 0) {
-    object->b9ec = -1;
-    u32 flags = object->flags1fc;
-    if ((flags & 0x80) != 0 && object->b257 == 0 &&
-        (CInfo[object->character_context].flags & 0x800) == 0 &&
-        (flags & 0x100) == 0 && object->f9e8 <= 0.0f) {
-      if (VehicleArea != 0 && g_unk00aaf938 != 0) {
-        if ((object->p112c->buttons_pressed & g_unk0095e734) != 0) {
-          object->f120c = 2.0f;
+    if (FUN_006648f0(WORLD, object) != 0) {
+        return;
+    }
+    if (object->character_context == 0x72) {
+        return;
+    }
+    if (Customiser_GetSlotState_006102d0(0) == 2) {
+        return;
+    }
+    if (Customiser_GetSlotState_006102d0(1) == 2) {
+        return;
+    }
+    if (Arcade != 0 || object->b9ed_lo != 0 || object->character_context == 0x51) {
+        if (object->b9ed_lo != 0 || object->character_context == 0x51) {
+            object->f120c = 0.0f;
         }
-      } else if ((object->p112c->buttons_pressed & g_unk0095e734) != 0) {
-        if (g_unk00aca78c != 0) {
-          object->f120c = 2.0f;
-          object->f1234 = TOGGLEHOLDTIME;
-        } else if (Arcade == 0 && g_unk00964484 == 3 && g_unk009c4a00 == 0) {
-          if (object->character_context == -1 ||
-              object->character_context == 0x17 ||
-              (CInfo[object->character_context].flags & 4) != 0 ||
-              (CInfo[object->character_context].flags & 0x1000000000ULL) != 0) {
+        object->flags1410 &= ~0x1800000;
+        object->f13fc = 0.0f;
+        object->f1400 = 0.0f;
+        if (Arcade == 0) {
+            return;
+        }
+    }
+    if (object->b24c == -1) {
+        return;
+    }
+
+    if (object->b9ed_2 == 0) {
+        object->b9ec = -1;
+        u32 flags = object->flags1fc;
+        if ((flags & 0x80) != 0 && object->b257 == 0 && (CInfo[object->character_context].flags & 0x800) == 0 && (flags & 0x100) == 0 &&
+            object->f9e8 <= 0.0f) {
+            if (VehicleArea != 0 && g_unk00aaf938 != 0) {
+                if ((object->p112c->buttons_pressed & g_unk0095e734) != 0) {
+                    object->f120c = 2.0f;
+                }
+            } else if ((object->p112c->buttons_pressed & g_unk0095e734) != 0) {
+                if (g_unk00aca78c != 0) {
+                    object->f120c = 2.0f;
+                    object->f1234 = TOGGLEHOLDTIME;
+                } else if (Arcade == 0 && g_unk00964484 == 3 && g_unk009c4a00 == 0) {
+                    if (object->character_context == -1 || object->character_context == 0x17 ||
+                        (CInfo[object->character_context].flags & 4) != 0 ||
+                        (CInfo[object->character_context].flags & 0x1000000000ULL) != 0) {
+                        from = object;
+                        to = (GameObject_s *)Tag_FindGameObject_TRANSFER(object);
+                        if (to != NULL) {
+                            if (InCollectList_Index(to->character_id, NULL, 0) == -1 ||
+                                (to->script294 != NULL && NuStrICmp(*(char **)(to->script294 + 8), "arkham_goon") == 0)) {
+                                GameAudio_PlaySfx(0x32, &object->collision_position, 0, 0);
+                                NewBuzzFrames((nupad_s *)object->p112c->bound_pad, 2, 0);
+                                if (AIScriptSetBaseScriptStateByName((AISCRIPTPROCESS_s *)&to->u290, "MapRunAway")) {
+                                    AIScriptProcess(WORLD->aisys, to, (AIPACKET_s *)&to->u290, (AISCRIPTPROCESS_s *)&to->u290, FRAMETIME);
+                                }
+                                from = NULL;
+                            }
+                            if (from != NULL && object->batarang != 0) {
+                                to->batarang = object->batarang;
+                                object->batarang = 0;
+                            }
+                        }
+                    }
+                } else if ((object->flags1418 & 0x800) != 0) {
+                    ReleaseTakeOver(object, 1);
+                } else if (Arcade == 0) {
+                    if (g_unk00964484 != 2) {
+                        if (object->character_context == -1 || object->character_context == 0x17 ||
+                            (CInfo[object->character_context].flags & 4) != 0 ||
+                            (CInfo[object->character_context].flags & 0x1000000000ULL) != 0) {
+                            if (g_unk00964484 == 1) {
+                                to = (GameObject_s *)Tag_FindGameObject_TRANSFER(object);
+                                if (to != NULL && to->b24c != -1) {
+                                    object->b9ec = to->b24c;
+                                }
+                            } else {
+                                from = object;
+                                to = (GameObject_s *)Tag_FindGameObject_HUBTOGGLE(object);
+                            }
+                        }
+                    } else {
+                        object->b9ec = (char)Tag_FindGameObject_TOGGLE(object);
+                    }
+                    if (object->b9ec >= 0) {
+                        to = Player[object->b9ec];
+                        from = object;
+                    } else if ((GetUnk00acd070() & 8) != 0 && to == NULL) {
+                        GameAudio_PlaySfx(0x32, &object->collision_position, 0, 0);
+                    }
+                }
+
+                if (from != NULL && to != NULL) {
+                    if ((to->flags1414 & 0x10) != 0) {
+                        TakeOver2GetIn(to, from);
+                    } else if ((from->flags1fc & 0x80) != 0 && (to->flags1fc & 0x80) != 0) {
+                        if (g_unk009c8f60 > 0.0f && g_unk009c8f58 == from && g_unk009c8f5c == to) {
+                            g_unk009c8f64 = 1;
+                        } else {
+                            g_unk009c8f58 = to;
+                            g_unk009c8f60 = g_unk00964490;
+                            g_unk009c8f5c = from;
+                        }
+                    } else {
+                        result = TagCode(from, to, 0, 0, 1);
+                        if (result == 2) {
+                            object->b9ed_2 = 1;
+                            object->f9e8 = g_unk0096448c;
+                            object->pending_tag_target = to;
+                            object->b9ed_3 = 0;
+                        }
+                        goto check;
+                    }
+                } else if (object->p1158 == NULL) {
+                    object->f120c = 2.0f;
+                }
+            }
+        }
+        goto draw;
+    } else {
+        f32 time = object->f9e8 - FRAMETIME;
+        object->f9e8 = time;
+        result = 0;
+        if (time > 0.0f) {
+            to = object->pending_tag_target;
             from = object;
-            to = (GameObject_s *)Tag_FindGameObject_TRANSFER(object);
             if (to != NULL) {
-              if (InCollectList_Index(to->character_id, NULL, 0) == -1 ||
-                  (to->script294 != NULL &&
-                   NuStrICmp(*(char **)(to->script294 + 8), "arkham_goon") ==
-                       0)) {
-                GameAudio_PlaySfx(0x32, &object->collision_position, 0, 0);
-                NewBuzzFrames((nupad_s *)object->p112c->bound_pad, 2, 0);
-                if (AIScriptSetBaseScriptStateByName(
-                        (AISCRIPTPROCESS_s *)&to->u290, "MapRunAway")) {
-                  AIScriptProcess(WORLD->aisys, to, (AIPACKET_s *)&to->u290,
-                                  (AISCRIPTPROCESS_s *)&to->u290, FRAMETIME);
+                if ((object->flags1414 & 0x10) != 0) {
+                    result = TakeOverStart_004a4750(object, to, 0, 1);
+                } else {
+                    result = TagCode(object, to, object->b9ed_3, 0, 1);
                 }
-                from = NULL;
-              }
-              if (from != NULL && object->batarang != 0) {
-                to->batarang = object->batarang;
-                object->batarang = 0;
-              }
             }
-          }
-        } else if ((object->flags1418 & 0x800) != 0) {
-          ReleaseTakeOver(object, 1);
-        } else if (Arcade == 0) {
-          if (g_unk00964484 != 2) {
-            if (object->character_context == -1 ||
-                object->character_context == 0x17 ||
-                (CInfo[object->character_context].flags & 4) != 0 ||
-                (CInfo[object->character_context].flags & 0x1000000000ULL) !=
-                    0) {
-              if (g_unk00964484 == 1) {
-                to = (GameObject_s *)Tag_FindGameObject_TRANSFER(object);
-                if (to != NULL && to->b24c != -1) {
-                  object->b9ec = to->b24c;
-                }
-              } else {
-                from = object;
-                to = (GameObject_s *)Tag_FindGameObject_HUBTOGGLE(object);
-              }
-            }
-          } else {
-            object->b9ec = (char)Tag_FindGameObject_TOGGLE(object);
-          }
-          if (object->b9ec >= 0) {
-            to = Player[object->b9ec];
-            from = object;
-          } else if ((GetUnk00acd070() & 8) != 0 && to == NULL) {
-            GameAudio_PlaySfx(0x32, &object->collision_position, 0, 0);
-          }
         }
-
-        if (from != NULL && to != NULL) {
-          if ((to->flags1414 & 0x10) != 0) {
-            TakeOver2GetIn(to, from);
-          } else if ((from->flags1fc & 0x80) != 0 &&
-                     (to->flags1fc & 0x80) != 0) {
-            if (g_unk009c8f60 > 0.0f && g_unk009c8f58 == from &&
-                g_unk009c8f5c == to) {
-              g_unk009c8f64 = 1;
-            } else {
-              g_unk009c8f58 = to;
-              g_unk009c8f60 = g_unk00964490;
-              g_unk009c8f5c = from;
-            }
-          } else {
-            result = TagCode(from, to, 0, 0, 1);
-            if (result == 2) {
-              object->b9ed_2 = 1;
-              object->f9e8 = g_unk0096448c;
-              object->pending_tag_target = to;
-              object->b9ed_3 = 0;
-            }
-            goto check;
-          }
-        } else if (object->p1158 == NULL) {
-          object->f120c = 2.0f;
+        if (result == 0) {
+            object->b9ed_2 = 0;
         }
-      }
     }
-    goto draw;
-  } else {
-    f32 time = object->f9e8 - FRAMETIME;
-    object->f9e8 = time;
-    result = 0;
-    if (time > 0.0f) {
-      to = object->pending_tag_target;
-      from = object;
-      if (to != NULL) {
-        if ((object->flags1414 & 0x10) != 0) {
-          result = TakeOverStart_004a4750(object, to, 0, 1);
-        } else {
-          result = TagCode(object, to, object->b9ed_3, 0, 1);
-        }
-      }
-    }
-    if (result == 0) {
-      object->b9ed_2 = 0;
-    }
-  }
 
 check:
-  if (result == 1) {
-    object->b9ed_2 = 0;
-    GameAudio_PlaySfx(0x31, &from->collision_position, 0, 0);
-    if (to->b254 == 0 &&
-        !(NuVecDistSqr(&object->position, &to->position, NULL) < 25.0) &&
-        (GetUnk00acd070() & 4) == 0) {
-      GameCam_Reset((GAMECAMERA_s *)((CamResetView *)(void *)GameCam));
-    } else {
-      GameCam_Blend((GAMECAMERA_s *)GameCam, 0.75f, 0.0f, 1);
+    if (result == 1) {
+        object->b9ed_2 = 0;
+        GameAudio_PlaySfx(0x31, &from->collision_position, 0, 0);
+        if (to->b254 == 0 && !(NuVecDistSqr(&object->position, &to->position, NULL) < 25.0) && (GetUnk00acd070() & 4) == 0) {
+            GameCam_Reset((GAMECAMERA_s *)((CamResetView *)(void *)GameCam));
+        } else {
+            GameCam_Blend((GAMECAMERA_s *)GameCam, 0.75f, 0.0f, 1);
+        }
+        RememberPlayerIDs(0, Player[0] != NULL ? Player[0]->character_id : -1, Player[1] != NULL ? Player[1]->character_id : -1);
+        FUN_00638070(from, to);
+        Tag_SetDone(to);
+        if ((from->b24c == 0 || from->b24c == 1) && (to->b24c == 0 || to->b24c == 1)) {
+            ResetTimer(&JoinInTimer, 0.0f);
+        }
     }
-    RememberPlayerIDs(0, Player[0] != NULL ? Player[0]->character_id : -1,
-                      Player[1] != NULL ? Player[1]->character_id : -1);
-    FUN_00638070(from, to);
-    Tag_SetDone(to);
-    if ((from->b24c == 0 || from->b24c == 1) &&
-        (to->b24c == 0 || to->b24c == 1)) {
-      ResetTimer(&JoinInTimer, 0.0f);
-    }
-  }
 
 draw:
-  if (g_unk00acd074 != NULL) {
-    g_unk00acd074(object);
-  }
+    if (g_unk00acd074 != NULL) {
+        g_unk00acd074(object);
+    }
 }
 
-static void Unk_004a6250(void) {}
+static void Unk_004a6250(void) {
+}
 
-void Unk_004a6260(i32 a, i32 b) {}
+void Unk_004a6260(i32 a, i32 b) {
+}
 
 extern i32 g_unk009c8f54;
 extern GameObject_s *g_unk009c8f58;

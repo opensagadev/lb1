@@ -6,9 +6,10 @@
 #include "../nu2api/numath/nutrig_unk.h"
 
 struct IndexEntryView {
-  char *name;
-  i32 *idx;
+    char *name;
+    i32 *idx;
 };
+
 extern i32 dat_009c51d8[4];
 
 IndexEntryView dat_0093c674[5] = {
@@ -31,15 +32,16 @@ void edSpline_RegisterSplineTypes(struct IndexEntryView *entries);
 static void Unk_00478190(void);
 
 void Status_LoadVec(void) {
-  if (0) {
-    // Called somewhere in this object and optimised out; where isn't known.
-    Unk_00478190();
-  }
-  edSpline_RegisterSplineTypes(dat_0093c674);
-  g_unk00ad0fdc = dat_009c51d8[1];
-  dat_00ad0fd0 = dat_009c51d8[2];
-  g_unk00ad0fd8 = dat_009c51d8[0];
-  g_unk00ad0fd4 = dat_009c51d8[3];
+    if (0) {
+        // Called somewhere in this object and optimised out; where isn't known.
+        Unk_00478190();
+    }
+    edSpline_RegisterSplineTypes(dat_0093c674);
+    g_unk00ad0fdc = dat_009c51d8[1];
+    dat_00ad0fd0 = dat_009c51d8[2];
+    g_unk00ad0fd8 = dat_009c51d8[0];
+    g_unk00ad0fd4 = dat_009c51d8[3];
 }
 
-static void Unk_00478190(void) {}
+static void Unk_00478190(void) {
+}

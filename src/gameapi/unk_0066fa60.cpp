@@ -21,143 +21,145 @@ i32 gizrandom_gizmotype_id = -1;
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 typedef struct GIZRANDOM_s {
-  char name[0x10];       // 0x00
-  i32 output_count;      // 0x10
-  i32 output_weights[8]; // 0x14
-  i32 selected_output;   // 0x34
-  u8 active : 1;         // 0x38
+    char name[0x10];       // 0x00
+    i32 output_count;      // 0x10
+    i32 output_weights[8]; // 0x14
+    i32 selected_output;   // 0x34
+    u8 active : 1;         // 0x38
 } GIZRANDOM;
 
 typedef struct GIZRANDOMSYS_s {
-  GIZRANDOM *randoms; // 0x00
-  i32 count;          // 0x04
-  i32 capacity;       // 0x08
+    GIZRANDOM *randoms; // 0x00
+    i32 count;          // 0x04
+    i32 capacity;       // 0x08
 } GIZRANDOMSYS;
 
 GIZMO *AddGizmo(GIZMOSYS_s *gizmo_sys, i32 type_id, char *name, void *object);
 WORLDINFO_s *WorldInfo_CurrentlyLoading(void);
 
 i32 GizRandom_GetMaxGizmos(void *world_ptr) {
-  WORLDINFO_s *world = (WORLDINFO_s *)world_ptr;
-  if (world == NULL || world->current_level == NULL)
-    return 0;
-  return world->current_level->max_gizrandoms;
+    WORLDINFO_s *world = (WORLDINFO_s *)world_ptr;
+    if (world == NULL || world->current_level == NULL) {
+        return 0;
+    }
+    return world->current_level->max_gizrandoms;
 }
 
-void GizRandom_AddGizmos(GIZMOSYS_s *gizmo_sys, i32 type_id, void *world_ptr,
-                         void *unused) {
-  WORLDINFO_s *world = (WORLDINFO_s *)world_ptr;
-  for (i32 i = 0; i < world->giz_randoms->count; i++) {
-    if (NuStrLen(world->giz_randoms->randoms[i].name) != 0)
-      AddGizmo(gizmo_sys, type_id, NULL, &world->giz_randoms->randoms[i]);
-  }
+void GizRandom_AddGizmos(GIZMOSYS_s *gizmo_sys, i32 type_id, void *world_ptr, void *unused) {
+    WORLDINFO_s *world = (WORLDINFO_s *)world_ptr;
+    for (i32 i = 0; i < world->giz_randoms->count; i++) {
+        if (NuStrLen(world->giz_randoms->randoms[i].name) != 0) {
+            AddGizmo(gizmo_sys, type_id, NULL, &world->giz_randoms->randoms[i]);
+        }
+    }
 }
 
 char *GizRandom_GetGizmoName(GIZMO *gizmo) {
-  return gizmo != NULL ? ((GIZRANDOM *)gizmo->object)->name : NULL;
+    return gizmo != NULL ? ((GIZRANDOM *)gizmo->object)->name : NULL;
 }
 
 i32 GizRandom_GetOutput(GIZMO *gizmo, i32 output_index, i32 b) {
-  GIZRANDOM *random = (GIZRANDOM *)gizmo->object;
-  if (!random->active)
-    return 0;
-  return output_index == random->selected_output;
+    GIZRANDOM *random = (GIZRANDOM *)gizmo->object;
+    if (!random->active) {
+        return 0;
+    }
+    return output_index == random->selected_output;
 }
 
 char *GizRandom_GetOutputName(GIZMO *gizmo, i32 output_index) {
-  return "Random Output";
+    return "Random Output";
 }
 
 i32 GizRandom_GetNumOutputs(GIZMO *gizmo) {
-  return ((GIZRANDOM *)gizmo->object)->output_count;
+    return ((GIZRANDOM *)gizmo->object)->output_count;
 }
 
 void GizRandom_Activate(GIZMO *gizmo, i32 active) {
-  GIZRANDOM *random = (GIZRANDOM *)gizmo->object;
-  i32 cumulative = 0;
-  if (active != 0) {
-    random->active = 1;
-    random->selected_output = -1;
-    i32 roll = 1 - (i32)((qrand() * (1.0f / 65535.0f)) * -100.0f);
-    for (i32 i = 0; i < random->output_count; i++) {
-      if (roll >= cumulative &&
-          roll <= cumulative + random->output_weights[i]) {
-        random->selected_output = i;
-        break;
-      }
-      cumulative += random->output_weights[i];
+    GIZRANDOM *random = (GIZRANDOM *)gizmo->object;
+    i32 cumulative = 0;
+    if (active != 0) {
+        random->active = 1;
+        random->selected_output = -1;
+        i32 roll = 1 - (i32)((qrand() * (1.0f / 65535.0f)) * -100.0f);
+        for (i32 i = 0; i < random->output_count; i++) {
+            if (roll >= cumulative && roll <= cumulative + random->output_weights[i]) {
+                random->selected_output = i;
+                break;
+            }
+            cumulative += random->output_weights[i];
+        }
+    } else {
+        random->active = 0;
     }
-  } else {
-    random->active = 0;
-  }
 }
 
 void *GizRandom_ReserveBufferSpace(void *world_ptr) {
-  WORLDINFO_s *world = (WORLDINFO_s *)world_ptr;
-  world->giz_randoms = NULL;
-  if (world->current_level->max_gizrandoms > 0) {
-    world->buffer_ptr.addr = (world->buffer_ptr.addr + 3) & ~3;
-    world->giz_randoms = (GIZRANDOMSYS *)world->buffer_ptr.void_ptr;
-    world->buffer_ptr.addr =
-        (world->buffer_ptr.addr + sizeof(GIZRANDOMSYS) + 3) & ~3;
-    world->giz_randoms->randoms = (GIZRANDOM *)world->buffer_ptr.void_ptr;
-    world->buffer_ptr.addr +=
-        world->current_level->max_gizrandoms * sizeof(GIZRANDOM);
-    world->giz_randoms->capacity = world->current_level->max_gizrandoms;
-  }
-  return world->giz_randoms;
+    WORLDINFO_s *world = (WORLDINFO_s *)world_ptr;
+    world->giz_randoms = NULL;
+    if (world->current_level->max_gizrandoms > 0) {
+        world->buffer_ptr.addr = (world->buffer_ptr.addr + 3) & ~3;
+        world->giz_randoms = (GIZRANDOMSYS *)world->buffer_ptr.void_ptr;
+        world->buffer_ptr.addr = (world->buffer_ptr.addr + sizeof(GIZRANDOMSYS) + 3) & ~3;
+        world->giz_randoms->randoms = (GIZRANDOM *)world->buffer_ptr.void_ptr;
+        world->buffer_ptr.addr += world->current_level->max_gizrandoms * sizeof(GIZRANDOM);
+        world->giz_randoms->capacity = world->current_level->max_gizrandoms;
+    }
+    return world->giz_randoms;
 }
 
-GIZMO *createGizRandom(void *unused, i32 output_count, i32 *output_weights,
-                       char *name) {
-  WORLDINFO_s *world = WorldInfo_CurrentlyLoading();
-  if (world == NULL)
-    return NULL;
-  if (world->giz_randoms->count == world->current_level->max_gizrandoms)
-    return NULL;
-  GIZRANDOM *random = &world->giz_randoms->randoms[world->giz_randoms->count];
-  random->output_count = output_count;
-  for (i32 i = 0; i < output_count; i++)
-    random->output_weights[i] = output_weights[i];
-  NuStrNCpy(random->name, name, sizeof(random->name));
-  world->giz_randoms->count++;
-  return AddGizmo(world->gizmo_sys, gizrandom_gizmotype_id, NULL, random);
+GIZMO *createGizRandom(void *unused, i32 output_count, i32 *output_weights, char *name) {
+    WORLDINFO_s *world = WorldInfo_CurrentlyLoading();
+    if (world == NULL) {
+        return NULL;
+    }
+    if (world->giz_randoms->count == world->current_level->max_gizrandoms) {
+        return NULL;
+    }
+    GIZRANDOM *random = &world->giz_randoms->randoms[world->giz_randoms->count];
+    random->output_count = output_count;
+    for (i32 i = 0; i < output_count; i++) {
+        random->output_weights[i] = output_weights[i];
+    }
+    NuStrNCpy(random->name, name, sizeof(random->name));
+    world->giz_randoms->count++;
+    return AddGizmo(world->gizmo_sys, gizrandom_gizmotype_id, NULL, random);
 }
 
 ADDGIZMOTYPE *GizRandom_RegisterGizmo(i32 type_id) {
-  static ADDGIZMOTYPE addtype;
+    static ADDGIZMOTYPE addtype;
 
-  addtype = Default_ADDGIZMOTYPE;
-  addtype.name = "GizRandom";
-  addtype.prefix = "rnd_";
-  addtype.progress_size = 0;
-  addtype.fns.get_max_gizmos_fn = GizRandom_GetMaxGizmos;
-  addtype.fns.add_gizmos_fn = GizRandom_AddGizmos;
-  addtype.fns.early_update_fn = NULL;
-  addtype.fns.late_update_fn = NULL;
-  addtype.fns.draw_fn = NULL;
-  addtype.fns.panel_draw_fn = NULL;
-  addtype.fns.get_gizmo_name_fn = GizRandom_GetGizmoName;
-  addtype.fns.get_output_fn = GizRandom_GetOutput;
-  addtype.fns.get_output_name_fn = GizRandom_GetOutputName;
-  addtype.fns.get_num_outputs_fn = GizRandom_GetNumOutputs;
-  addtype.fns.activate_fn = GizRandom_Activate;
-  addtype.fns.activate_rev_fn = NULL;
-  addtype.fns.set_visibility_fn = NULL;
-  addtype.fns.get_visibility_fn = NULL;
-  addtype.fns.get_pos_fn = NULL;
-  addtype.fns.using_special_fn = NULL;
-  addtype.fns.bolt_hit_plat_fn = NULL;
-  addtype.fns.get_best_bolt_target_fn = NULL;
-  addtype.fns.bolt_hit_fn = NULL;
-  addtype.fns.allocate_progress_data_fn = NULL;
-  addtype.fns.clear_progress_fn = NULL;
-  addtype.fns.store_progress_fn = NULL;
-  addtype.fns.reset_fn = NULL;
-  addtype.fns.reserve_buffer_space_fn = GizRandom_ReserveBufferSpace;
-  addtype.fns.load_fn = NULL;
-  gizrandom_gizmotype_id = type_id;
-  return &addtype;
+    addtype = Default_ADDGIZMOTYPE;
+    addtype.name = "GizRandom";
+    addtype.prefix = "rnd_";
+    addtype.progress_size = 0;
+    addtype.fns.get_max_gizmos_fn = GizRandom_GetMaxGizmos;
+    addtype.fns.add_gizmos_fn = GizRandom_AddGizmos;
+    addtype.fns.early_update_fn = NULL;
+    addtype.fns.late_update_fn = NULL;
+    addtype.fns.draw_fn = NULL;
+    addtype.fns.panel_draw_fn = NULL;
+    addtype.fns.get_gizmo_name_fn = GizRandom_GetGizmoName;
+    addtype.fns.get_output_fn = GizRandom_GetOutput;
+    addtype.fns.get_output_name_fn = GizRandom_GetOutputName;
+    addtype.fns.get_num_outputs_fn = GizRandom_GetNumOutputs;
+    addtype.fns.activate_fn = GizRandom_Activate;
+    addtype.fns.activate_rev_fn = NULL;
+    addtype.fns.set_visibility_fn = NULL;
+    addtype.fns.get_visibility_fn = NULL;
+    addtype.fns.get_pos_fn = NULL;
+    addtype.fns.using_special_fn = NULL;
+    addtype.fns.bolt_hit_plat_fn = NULL;
+    addtype.fns.get_best_bolt_target_fn = NULL;
+    addtype.fns.bolt_hit_fn = NULL;
+    addtype.fns.allocate_progress_data_fn = NULL;
+    addtype.fns.clear_progress_fn = NULL;
+    addtype.fns.store_progress_fn = NULL;
+    addtype.fns.reset_fn = NULL;
+    addtype.fns.reserve_buffer_space_fn = GizRandom_ReserveBufferSpace;
+    addtype.fns.load_fn = NULL;
+    gizrandom_gizmotype_id = type_id;
+    return &addtype;
 }
 
-void Unk_0066fdf0(void) {}
+void Unk_0066fdf0(void) {
+}

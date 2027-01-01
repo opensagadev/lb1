@@ -23,9 +23,10 @@
 #include <string.h>
 
 typedef struct nugscn_s NUGSCN;
+
 typedef struct CHARSCENE_s {
-  NUGSCN *scene;      // 0x00
-  NUHSPECIAL special; // 0x04
+    NUGSCN *scene;      // 0x00
+    NUHSPECIAL special; // 0x04
 } CHARSCENE;
 
 i32 g_unk00962c54 = -1;
@@ -48,8 +49,7 @@ GCDATA g_unk00962cd0 = {
     {-1, -1, -1, -1},
     {0},
     {0},
-    {{{0}, {2.0f, 2.0f, 1.0f}, 0.82f, 0.0f, 0.0f, {0}, 0, 0, -1, {0}},
-     {{0}, {2.0f, 2.0f, 1.0f}, 0.82f, 0.0f, 0.0f, {0}, 0, 0, -1, {0}}},
+    {{{0}, {2.0f, 2.0f, 1.0f}, 0.82f, 0.0f, 0.0f, {0}, 0, 0, -1, {0}}, {{0}, {2.0f, 2.0f, 1.0f}, 0.82f, 0.0f, 0.0f, {0}, 0, 0, -1, {0}}},
     {0},
     0.1f,
     0.0f,
@@ -213,114 +213,114 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 typedef CHARLAYER_s CHARLAYER;
 
-void CharacterBitsClear() { memset(g_unk00aca840, 0, 0x2c); }
+void CharacterBitsClear() {
+    memset(g_unk00aca840, 0, 0x2c);
+}
 
 void Unk_0061f0f0(i32 idx) {
-  if (idx >= 0 && idx < CHARCOUNT) {
-    g_unk00aca840[idx / 32] |= idx & 0x1f;
-  }
+    if (idx >= 0 && idx < CHARCOUNT) {
+        g_unk00aca840[idx / 32] |= idx & 0x1f;
+    }
 }
 
 i32 Unk_0061f120(i32 idx) {
-  if (idx >= 0 && idx < CHARCOUNT) {
-    if ((g_unk00aca840[idx / 32] & idx) & 0x1f)
-      return 1;
-  }
-  return 0;
+    if (idx >= 0 && idx < CHARCOUNT) {
+        if ((g_unk00aca840[idx / 32] & idx) & 0x1f) {
+            return 1;
+        }
+    }
+    return 0;
 }
 
 i32 CharIDFromName(char *name) {
-  for (i32 i = 0; i < CHARCOUNT; i++) {
-    if (NuStrICmp(CDataList[i].file, name) == 0) {
-      return i;
+    for (i32 i = 0; i < CHARCOUNT; i++) {
+        if (NuStrICmp(CDataList[i].file, name) == 0) {
+            return i;
+        }
     }
-  }
 
-  return -1;
+    return -1;
 }
 
 // from saga legoapi/characters/core/characters.cpp
 CHARACTERDATA *CDataFromName(char *name) {
-  for (i32 i = 0; i < CHARCOUNT; i++) {
-    if (NuStrICmp(CDataList[i].file, name) == 0)
-      return &CDataList[i];
-  }
-  return NULL;
+    for (i32 i = 0; i < CHARCOUNT; i++) {
+        if (NuStrICmp(CDataList[i].file, name) == 0) {
+            return &CDataList[i];
+        }
+    }
+    return NULL;
 }
 
 typedef struct ANIMREDIRECT_s {
-  char *name;
-  i16 animation_id; // 0x04
+    char *name;
+    i16 animation_id; // 0x04
 } ANIMREDIRECT;
 
 typedef struct ANIMLIST_s {
-  char *name;       // 0x00
-  u32 flags;        // 0x04, 8 = BSA
-  i16 animation_id; // 0x08
+    char *name;       // 0x00
+    u32 flags;        // 0x04, 8 = BSA
+    i16 animation_id; // 0x08
 } ANIMLIST;
 
 // saga legoapi/characters/core/characters.cpp, plus a NULL check; the path
 // is built in the last argument here.
-i32 RedirectAnim(char *directory, ANIMREDIRECT *redirects, ANIMLIST *animation,
-                 char *path) {
-  char *name;
+i32 RedirectAnim(char *directory, ANIMREDIRECT *redirects, ANIMLIST *animation, char *path) {
+    char *name;
 
-  if (redirects == NULL)
-    return 0;
-  for (ANIMREDIRECT *redirect = redirects; (name = redirect->name) != NULL;
-       ++redirect) {
-    if (redirect->animation_id == animation->animation_id &&
-        NuStrICmp(name, animation->name) == 0) {
-      NuStrCpy(path, directory);
-      NuStrCat(path, animation->name);
-      animation->flags &= ~8;
-      return 1;
+    if (redirects == NULL) {
+        return 0;
     }
-  }
-  return 0;
+    for (ANIMREDIRECT *redirect = redirects; (name = redirect->name) != NULL; ++redirect) {
+        if (redirect->animation_id == animation->animation_id && NuStrICmp(name, animation->name) == 0) {
+            NuStrCpy(path, directory);
+            NuStrCat(path, animation->name);
+            animation->flags &= ~8;
+            return 1;
+        }
+    }
+    return 0;
 }
 
 // from saga legoapi/characters/core/characters.cpp
 void CharScenes_Init(VARIPTR *buf, VARIPTR *buf_end) {
-  i32 size = CHARCOUNT * sizeof(CHARSCENE);
-  CHARSCENE *area = (CHARSCENE *)((buf->addr + 3) & ~3);
-  CharScene_Area = area;
-  buf->addr = (u32)area + size;
-  memset(area, 0, size);
+    i32 size = CHARCOUNT * sizeof(CHARSCENE);
+    CHARSCENE *area = (CHARSCENE *)((buf->addr + 3) & ~3);
+    CharScene_Area = area;
+    buf->addr = (u32)area + size;
+    memset(area, 0, size);
 }
 
 extern "C" nugscn_s *NuGScnRead(variptr_u *buf, variptr_u buf_end, char *path);
 i32 NuSpecialFind(NUGSCN *scene, NUHSPECIAL *out, char *name, i32 flags);
 
 // Static here (scene in ecx); the Mac name.
-static void CharScene_Load(i32 id, CHARSCENE *scene, VARIPTR *buf,
-                           VARIPTR buf_end) {
-  char path[128];
-  NUGSCN *gscn;
+static void CharScene_Load(i32 id, CHARSCENE *scene, VARIPTR *buf, VARIPTR buf_end) {
+    char path[128];
+    NUGSCN *gscn;
 
-  NuSPrintf(path, "chars\\%s\\%s.gsc", CDataList[id].dir, CDataList[id].file);
-  gscn = NuGScnRead(buf, buf_end, path);
-  scene->scene = gscn;
-  if (gscn != NULL)
-    NuSpecialFind(gscn, &scene->special, CDataList[id].file, 1);
+    NuSPrintf(path, "chars\\%s\\%s.gsc", CDataList[id].dir, CDataList[id].file);
+    gscn = NuGScnRead(buf, buf_end, path);
+    scene->scene = gscn;
+    if (gscn != NULL) {
+        NuSpecialFind(gscn, &scene->special, CDataList[id].file, 1);
+    }
 }
 
 typedef struct CUTSCENESYS_s {
-  u8 pad0[8];
-  u32 *character_flags; // 0x08, bit per character
+    u8 pad0[8];
+    u32 *character_flags; // 0x08, bit per character
 } CUTSCENESYS;
 
 // Batman's form of saga legoapi/characters/core/characters.cpp
 void CharScenes_LevelLoad(WORLDINFO_s *world) {
-  for (i32 i = 0; i < CHARCOUNT; i++) {
-    world->character_scenes[i].scene = NULL;
-    if ((CharScene_Area == NULL || CharScene_Area[i].scene == NULL) &&
-        (GCDataList[i].flags144 & 0x400) && world->cutscene_sys != NULL &&
-        ((*(u32 **)((char *)world->cutscene_sys + 0x8))[i / 32] &
-         (1 << (i & 31))))
-      CharScene_Load(i, &world->character_scenes[i], &world->buffer_ptr,
-                     world->buffer_end);
-  }
+    for (i32 i = 0; i < CHARCOUNT; i++) {
+        world->character_scenes[i].scene = NULL;
+        if ((CharScene_Area == NULL || CharScene_Area[i].scene == NULL) && (GCDataList[i].flags144 & 0x400) &&
+            world->cutscene_sys != NULL && ((*(u32 **)((char *)world->cutscene_sys + 0x8))[i / 32] & (1 << (i & 31)))) {
+            CharScene_Load(i, &world->character_scenes[i], &world->buffer_ptr, world->buffer_end);
+        }
+    }
 }
 
 i32 NuSpecialExistsFn(NUHSPECIAL *sp);
@@ -329,156 +329,158 @@ void NuGScnRemove(nugscn_s *scene);
 
 i32 InModelList(APICHARACTERMODELLIST_s *list, i32 id, i32 *out_index);
 
-void CharScenes_AreaLoad(struct APICHARACTERMODELLIST_s *list, VARIPTR *buf,
-                         VARIPTR buf_end) {
-  if (CharScene_Area == NULL) {
-    return;
-  }
-  for (i32 i = 0; i < apicharsys->loaded_model_count; i++) {
-    i32 id = apicharsys->models[i].model_id;
-    if (CharScene_Area[id].scene == NULL && (GCDataList[id].flags144 & 0x400)) {
-      if (InModelList(list, id, &i) != 0 && list[i].load != 0) {
-        CharScene_Load(id, &CharScene_Area[id], buf, buf_end);
-      }
+void CharScenes_AreaLoad(struct APICHARACTERMODELLIST_s *list, VARIPTR *buf, VARIPTR buf_end) {
+    if (CharScene_Area == NULL) {
+        return;
     }
-  }
+    for (i32 i = 0; i < apicharsys->loaded_model_count; i++) {
+        i32 id = apicharsys->models[i].model_id;
+        if (CharScene_Area[id].scene == NULL && (GCDataList[id].flags144 & 0x400)) {
+            if (InModelList(list, id, &i) != 0 && list[i].load != 0) {
+                CharScene_Load(id, &CharScene_Area[id], buf, buf_end);
+            }
+        }
+    }
 }
 
 // from saga legoapi/characters/core/characters.cpp
 NUHSPECIAL *CharScene_FindHSpecial(struct WORLDINFO_s *world_, i32 id) {
-  WORLDINFO_s *world = world_;
-  NUHSPECIAL *special;
-  if (CharScene_Area != NULL && CharScene_Area[id].scene != NULL) {
-    special = &CharScene_Area[id].special;
-  } else if (world->character_scenes[id].scene != NULL) {
-    special = &world->character_scenes[id].special;
-  } else {
-    special = NULL;
-  }
-  if (special != NULL && NuSpecialExistsFn(special) == 0) {
-    special = NULL;
-  }
-  return special;
+    WORLDINFO_s *world = world_;
+    NUHSPECIAL *special;
+    if (CharScene_Area != NULL && CharScene_Area[id].scene != NULL) {
+        special = &CharScene_Area[id].special;
+    } else if (world->character_scenes[id].scene != NULL) {
+        special = &world->character_scenes[id].special;
+    } else {
+        special = NULL;
+    }
+    if (special != NULL && NuSpecialExistsFn(special) == 0) {
+        special = NULL;
+    }
+    return special;
 }
 
 // from saga legoapi/characters/core/characters.cpp
-void CharScene_Draw(WORLDINFO_s *world, i32 id, struct numtx_s *mtx,
-                    struct numtx_s *reflection_mtx) {
-  NUHSPECIAL *special = CharScene_FindHSpecial(world, id);
-  if (special != NULL) {
-    if (mtx != NULL)
-      NuSpecialDrawAt(special, mtx);
-    if (reflection_mtx != NULL)
-      NuSpecialDrawAt(special, reflection_mtx);
-  }
+void CharScene_Draw(WORLDINFO_s *world, i32 id, struct numtx_s *mtx, struct numtx_s *reflection_mtx) {
+    NUHSPECIAL *special = CharScene_FindHSpecial(world, id);
+    if (special != NULL) {
+        if (mtx != NULL) {
+            NuSpecialDrawAt(special, mtx);
+        }
+        if (reflection_mtx != NULL) {
+            NuSpecialDrawAt(special, reflection_mtx);
+        }
+    }
 }
 
 void CharScenes_LevelDump(WORLDINFO_s *world) {
-  if (world->character_scenes != NULL) {
-    for (i32 i = 0; i < CHARCOUNT; i++) {
-      if (world->character_scenes[i].scene != NULL)
-        NuGScnRemove(world->character_scenes[i].scene);
-      world->character_scenes[i].scene = NULL;
+    if (world->character_scenes != NULL) {
+        for (i32 i = 0; i < CHARCOUNT; i++) {
+            if (world->character_scenes[i].scene != NULL) {
+                NuGScnRemove(world->character_scenes[i].scene);
+            }
+            world->character_scenes[i].scene = NULL;
+        }
     }
-  }
 }
 
 // from saga legoapi/characters/core/characters.cpp
 void CharScenes_AreaDump() {
-  CHARSCENE *area = CharScene_Area;
-  if (area == NULL)
-    return;
-  for (i32 i = 0; i < CHARCOUNT; ++i) {
-    if (area[i].scene != NULL) {
-      NuGScnRemove(area[i].scene);
-      area = CharScene_Area;
+    CHARSCENE *area = CharScene_Area;
+    if (area == NULL) {
+        return;
     }
-    area[i].scene = NULL;
-  }
+    for (i32 i = 0; i < CHARCOUNT; ++i) {
+        if (area[i].scene != NULL) {
+            NuGScnRemove(area[i].scene);
+            area = CharScene_Area;
+        }
+        area[i].scene = NULL;
+    }
 }
 
 // from saga legoapi/menus/screens/gamemenuall.cpp
 void IconScenes_Init(char *path, VARIPTR *buf, VARIPTR *buf_end) {
-  i32 size = CHARCOUNT * sizeof(NUGSCN *);
-  NUGSCN **table = (NUGSCN **)((buf->addr + 3) & ~3);
-  IconScene = table;
-  buf->addr = (u32)table + size;
-  memset(table, 0, size);
+    i32 size = CHARCOUNT * sizeof(NUGSCN *);
+    NUGSCN **table = (NUGSCN **)((buf->addr + 3) & ~3);
+    IconScene = table;
+    buf->addr = (u32)table + size;
+    memset(table, 0, size);
 
-  if (path != NULL && NuStrLen(path) < 0x40)
-    NuStrCpy(IconPath, path);
+    if (path != NULL && NuStrLen(path) < 0x40) {
+        NuStrCpy(IconPath, path);
+    }
 }
 
 // from saga legoapi/menus/screens/gamemenuall.cpp
 NUGSCN *IconScene_FindById(i32 id) {
-  if (id < 0 || id >= CHARCOUNT)
-    return NULL;
-  return IconScene[id];
+    if (id < 0 || id >= CHARCOUNT) {
+        return NULL;
+    }
+    return IconScene[id];
 }
 
 extern "C" i32 NuMtlSetCurrentRenderPlane(i32 plane);
 char *LevelObject_FindNameFromIndex(i32 index);
 
-void IconScenes_Load(APICHARACTERMODELLIST_s *list, i32 unused, VARIPTR *buf_a,
-                     VARIPTR *buf_end) {
-  char name[96];
-  char hat[64];
-  char path[256];
-  i32 plane;
-  i32 id;
-  NUGSCN *scene;
+void IconScenes_Load(APICHARACTERMODELLIST_s *list, i32 unused, VARIPTR *buf_a, VARIPTR *buf_end) {
+    char name[96];
+    char hat[64];
+    char path[256];
+    i32 plane;
+    i32 id;
+    NUGSCN *scene;
 
-  if (list != NULL && IconScene != NULL) {
-    plane = NuMtlSetCurrentRenderPlane(0);
-    id = list->model_id;
-    while (id != -1) {
-      i32 lvl;
-      if (IconScene[id] == NULL && list->load != 0 &&
-          (lvl = CDataList[id].icon_model) != -1) {
-        memset(GCDataList[id].icon_special, 0, 12);
-        NuStrCpy(name, LevelObject_FindNameFromIndex(lvl));
-        NuStrCpy(path, IconPath);
-        NuStrCat(path, name);
-        NuStrCat(path, ".gsc");
-        scene = NuGScnRead(buf_a, *buf_end, path);
-        IconScene[id] = scene;
-        if (scene != NULL) {
-          nugscn_s *view = scene;
-          char *p;
-          if (view->display_list != NULL)
-            *(u32 *)((u8 *)view->display_list + 0x74) |= 0x10;
-          char *found = NuStrIStr(name, "icon_");
-          p = (found == name) ? name + 5 : name;
-          NuStrCpy(hat, "hat_");
-          NuStrCat(hat, p);
-          NuSpecialFind(IconScene[id],
-                        (NUHSPECIAL *)GCDataList[id].icon_special, hat, 1);
+    if (list != NULL && IconScene != NULL) {
+        plane = NuMtlSetCurrentRenderPlane(0);
+        id = list->model_id;
+        while (id != -1) {
+            i32 lvl;
+            if (IconScene[id] == NULL && list->load != 0 && (lvl = CDataList[id].icon_model) != -1) {
+                memset(GCDataList[id].icon_special, 0, 12);
+                NuStrCpy(name, LevelObject_FindNameFromIndex(lvl));
+                NuStrCpy(path, IconPath);
+                NuStrCat(path, name);
+                NuStrCat(path, ".gsc");
+                scene = NuGScnRead(buf_a, *buf_end, path);
+                IconScene[id] = scene;
+                if (scene != NULL) {
+                    nugscn_s *view = scene;
+                    char *p;
+                    if (view->display_list != NULL) {
+                        *(u32 *)((u8 *)view->display_list + 0x74) |= 0x10;
+                    }
+                    char *found = NuStrIStr(name, "icon_");
+                    p = (found == name) ? name + 5 : name;
+                    NuStrCpy(hat, "hat_");
+                    NuStrCat(hat, p);
+                    NuSpecialFind(IconScene[id], (NUHSPECIAL *)GCDataList[id].icon_special, hat, 1);
+                }
+            }
+            list++;
+            id = list->model_id;
         }
-      }
-      list++;
-      id = list->model_id;
+        NuMtlSetCurrentRenderPlane(plane);
     }
-    NuMtlSetCurrentRenderPlane(plane);
-  }
 }
 
 // saga legoapi/menus/screens/gamemenuall.cpp, plus the icon special reset
 void IconScenes_Dump() {
-  if (IconScene == NULL)
-    return;
-  for (i32 i = 0; i < CHARCOUNT; ++i) {
-    if (IconScene[i] != NULL) {
-      NuGScnRemove(IconScene[i]);
-      IconScene[i] = NULL;
-      memset(GCDataList[i].icon_special, 0, sizeof(GCDataList[i].icon_special));
+    if (IconScene == NULL) {
+        return;
     }
-  }
+    for (i32 i = 0; i < CHARCOUNT; ++i) {
+        if (IconScene[i] != NULL) {
+            NuGScnRemove(IconScene[i]);
+            IconScene[i] = NULL;
+            memset(GCDataList[i].icon_special, 0, sizeof(GCDataList[i].icon_special));
+        }
+    }
 }
 
 struct WORLDINFO_s;
 WORLDINFO_s *WorldInfo_CurrentlyActive(void);
-i32 DrawPanel3DObject(f32 x, f32 y, f32 z, f32 scale_x, f32 scale_y,
-                      f32 scale_z, u16 rotate_x, u16 rotate_y, u16 rotate_z,
+i32 DrawPanel3DObject(f32 x, f32 y, f32 z, f32 scale_x, f32 scale_y, f32 scale_z, u16 rotate_x, u16 rotate_y, u16 rotate_z,
                       nuhspecial_s *special, i32 rotate_order, f32 alpha);
 struct LEVELOBJECT;
 extern LEVELOBJECT *ObjTabList;
@@ -486,148 +488,153 @@ extern nugscn_s *things_scene;
 extern i32 g_unk009621b4;
 extern i32 g_unk009621b8;
 
-void FUN_0061f8c0(i32 id, SUIT_s *name, f32 x, f32 y, f32 z, f32 scale,
-                  i32 special_index, f32 alpha_a, f32 alpha_b, i32 draw_icon,
+void FUN_0061f8c0(i32 id, SUIT_s *name, f32 x, f32 y, f32 z, f32 scale, i32 special_index, f32 alpha_a, f32 alpha_b, i32 draw_icon,
                   NUHSPECIAL *special) {
-  NUHSPECIAL local;
-  char path[96];
-  f32 draw_z;
-  f32 draw_z2;
-  i32 saved;
-  i32 idx;
-  NUGSCN *scene;
-  WORLDINFO_s *world;
+    NUHSPECIAL local;
+    char path[96];
+    f32 draw_z;
+    f32 draw_z2;
+    i32 saved;
+    i32 idx;
+    NUGSCN *scene;
+    WORLDINFO_s *world;
 
-  world = WorldInfo_CurrentlyActive();
-  saved = g_unk00aca844;
-  g_unk00aca844 = 0;
-  drawcharicon_i_panel = -1;
-  if ((Unk426270Sc *)ObjTabList == 0 || world == 0)
-    return;
-  if (special_index != -1) {
-    if (saved != 0)
-      NuSpecialFind(things_scene, &local,
-                    ((Unk426270Sc *)ObjTabList)[special_index].name, 1);
-    else
-      local = world->lev_objs[special_index].special;
-    if (NuSpecialExistsFn(&local)) {
-      draw_z = z + 1.0;
-      DrawPanel3DObject(x, y, draw_z, scale, scale, scale, 0, 0, 0, &local, 0,
-                        alpha_b);
-    }
-  }
-  if (draw_icon == 0)
-    return;
-  if (special != 0 && NuSpecialExistsFn(special) != 0) {
-    draw_z = z + 1.0;
-    DrawPanel3DObject(x, y, draw_z, scale, scale, scale, 0, 0, 0, special, 0,
-                      alpha_a);
-  } else {
-    if (id == -1) {
-      idx = g_unk009621b4;
-    } else {
-      idx = CDataList[id].icon_model;
-      if (idx == -1)
+    world = WorldInfo_CurrentlyActive();
+    saved = g_unk00aca844;
+    g_unk00aca844 = 0;
+    drawcharicon_i_panel = -1;
+    if ((Unk426270Sc *)ObjTabList == 0 || world == 0) {
         return;
-      if (GCDataList[id].movement_type == 0 && idx != g_unk009621b8)
-        idx = idx + 1;
     }
-    if (idx == -1)
-      return;
-    if (name != 0 && name->text != 0) {
-      scene = IconScene_FindById(id);
-      if (scene != 0) {
-        NuStrCpy(path, ((Unk426270Sc *)ObjTabList)[idx].name);
-        NuStrCat(path, name->text);
-        NuSpecialFind(scene, &local, path, 1);
-        goto check;
-      }
-    }
-    if (saved != 0) {
-      if (id != -1) {
-        scene = IconScene_FindById(id);
-        if (scene != 0) {
-          NuSpecialFind(scene, &local, ((Unk426270Sc *)ObjTabList)[idx].name,
-                        1);
-          goto check;
+    if (special_index != -1) {
+        if (saved != 0) {
+            NuSpecialFind(things_scene, &local, ((Unk426270Sc *)ObjTabList)[special_index].name, 1);
+        } else {
+            local = world->lev_objs[special_index].special;
         }
-      }
-      NuSpecialFind(things_scene, &local, ((Unk426270Sc *)ObjTabList)[idx].name,
-                    1);
-    } else {
-      local = world->lev_objs[idx].special;
+        if (NuSpecialExistsFn(&local)) {
+            draw_z = z + 1.0;
+            DrawPanel3DObject(x, y, draw_z, scale, scale, scale, 0, 0, 0, &local, 0, alpha_b);
+        }
     }
-  check:
-    if (NuSpecialExistsFn(&local) == 0)
-      return;
-    special = &local;
-    draw_z2 = z + 1.0;
-    DrawPanel3DObject(x, y, draw_z2, scale, scale, scale, 0, 0, 0, special, 0,
-                      alpha_a);
-  }
+    if (draw_icon == 0) {
+        return;
+    }
+    if (special != 0 && NuSpecialExistsFn(special) != 0) {
+        draw_z = z + 1.0;
+        DrawPanel3DObject(x, y, draw_z, scale, scale, scale, 0, 0, 0, special, 0, alpha_a);
+    } else {
+        if (id == -1) {
+            idx = g_unk009621b4;
+        } else {
+            idx = CDataList[id].icon_model;
+            if (idx == -1) {
+                return;
+            }
+            if (GCDataList[id].movement_type == 0 && idx != g_unk009621b8) {
+                idx = idx + 1;
+            }
+        }
+        if (idx == -1) {
+            return;
+        }
+        if (name != 0 && name->text != 0) {
+            scene = IconScene_FindById(id);
+            if (scene != 0) {
+                NuStrCpy(path, ((Unk426270Sc *)ObjTabList)[idx].name);
+                NuStrCat(path, name->text);
+                NuSpecialFind(scene, &local, path, 1);
+                goto check;
+            }
+        }
+        if (saved != 0) {
+            if (id != -1) {
+                scene = IconScene_FindById(id);
+                if (scene != 0) {
+                    NuSpecialFind(scene, &local, ((Unk426270Sc *)ObjTabList)[idx].name, 1);
+                    goto check;
+                }
+            }
+            NuSpecialFind(things_scene, &local, ((Unk426270Sc *)ObjTabList)[idx].name, 1);
+        } else {
+            local = world->lev_objs[idx].special;
+        }
+    check:
+        if (NuSpecialExistsFn(&local) == 0) {
+            return;
+        }
+        special = &local;
+        draw_z2 = z + 1.0;
+        DrawPanel3DObject(x, y, draw_z2, scale, scale, scale, 0, 0, 0, special, 0, alpha_a);
+    }
 }
 
 // from saga legoapi/characters/core/charconfig.cpp
 i32 LayerFromName(GCDATA *character, char *name) {
-  for (i32 i = 0; i < character->layer_count; i++) {
-    if (NuStrICmp(name, character->layers[i].name) == 0)
-      return character->layers[i].mask_bit;
-  }
-  return -1;
+    for (i32 i = 0; i < character->layer_count; i++) {
+        if (NuStrICmp(name, character->layers[i].name) == 0) {
+            return character->layers[i].mask_bit;
+        }
+    }
+    return -1;
 }
 
 // from saga legoapi/characters/core/charconfig.cpp
 i32 MakeLayerList_Name(CHARACTERMODEL_s *model, i16 *output, u32 mask) {
-  if (model == NULL || output == NULL)
-    return 0;
-  GCDATA *data = &GCDataList[model->model_id];
-  i32 count = 0;
-  u32 flag = 1;
-  for (i32 bit = 0; bit < 32; ++bit, flag <<= 1) {
-    if ((mask & flag) == 0 || bit >= data->layer_count)
-      continue;
-    i32 layer;
-    if (data->layer_lookup != NULL) {
-      layer = data->layer_lookup[bit];
-    } else {
-      for (layer = 0; layer < data->layer_count; ++layer) {
-        if (data->layers[layer].mask_bit == bit)
-          break;
-      }
-      if (layer == data->layer_count)
-        continue;
+    if (model == NULL || output == NULL) {
+        return 0;
     }
-    if (layer == -1)
-      continue;
-    const i16 hierarchy_layer = data->layers[layer].hierarchy_layer_index;
-    if (hierarchy_layer != -1) {
-      *output++ = hierarchy_layer;
-      ++count;
+    GCDATA *data = &GCDataList[model->model_id];
+    i32 count = 0;
+    u32 flag = 1;
+    for (i32 bit = 0; bit < 32; ++bit, flag <<= 1) {
+        if ((mask & flag) == 0 || bit >= data->layer_count) {
+            continue;
+        }
+        i32 layer;
+        if (data->layer_lookup != NULL) {
+            layer = data->layer_lookup[bit];
+        } else {
+            for (layer = 0; layer < data->layer_count; ++layer) {
+                if (data->layers[layer].mask_bit == bit) {
+                    break;
+                }
+            }
+            if (layer == data->layer_count) {
+                continue;
+            }
+        }
+        if (layer == -1) {
+            continue;
+        }
+        const i16 hierarchy_layer = data->layers[layer].hierarchy_layer_index;
+        if (hierarchy_layer != -1) {
+            *output++ = hierarchy_layer;
+            ++count;
+        }
     }
-  }
-  return count;
+    return count;
 }
 
 // Batman's form of saga legoapi/characters/motion/move.cpp: one loop, every
 // test optional.
-void SetMoveAndAnimateFunctions(u32 model_flag_mask, u32 model_flag_value,
-                                u32 game_flag_mask, u32 game_flag_value,
-                                i32 movement_type, void *move_function,
-                                void *animate_function, void *draw_function) {
-  for (i32 i = 0; i < CHARCOUNT; i++) {
-    if ((model_flag_mask == 0 ||
-         (CDataList[i].model_flags & model_flag_mask) == model_flag_value) &&
-        (game_flag_mask == 0 ||
-         (GCDataList[i].flags13c & game_flag_mask) == game_flag_value) &&
-        (movement_type == -1 || GCDataList[i].movement_type == movement_type)) {
-      if (move_function != 0)
-        CDataList[i].move_fn = (void (*)(GameObject_s *))move_function;
-      if (animate_function != 0)
-        CDataList[i].animate_fn = animate_function;
-      if (draw_function != 0)
-        CDataList[i].post_animate_fn = draw_function;
+void SetMoveAndAnimateFunctions(u32 model_flag_mask, u32 model_flag_value, u32 game_flag_mask, u32 game_flag_value, i32 movement_type,
+                                void *move_function, void *animate_function, void *draw_function) {
+    for (i32 i = 0; i < CHARCOUNT; i++) {
+        if ((model_flag_mask == 0 || (CDataList[i].model_flags & model_flag_mask) == model_flag_value) &&
+            (game_flag_mask == 0 || (GCDataList[i].flags13c & game_flag_mask) == game_flag_value) &&
+            (movement_type == -1 || GCDataList[i].movement_type == movement_type)) {
+            if (move_function != 0) {
+                CDataList[i].move_fn = (void (*)(GameObject_s *))move_function;
+            }
+            if (animate_function != 0) {
+                CDataList[i].animate_fn = animate_function;
+            }
+            if (draw_function != 0) {
+                CDataList[i].post_animate_fn = draw_function;
+            }
+        }
     }
-  }
 }
 
 extern AREADATA *ADataList;
@@ -637,106 +644,107 @@ void *CutScenePlayer_Active(void);
 // Batman's form of saga legoapi/items/objects/gameobjects.cpp (two more
 // pass-through arguments, an area flag instead of HUB_ADATA); same as the
 // Mac's.
-void GameLoadCharacterModels(APICHARACTERMODELLIST_s *list, i32 append,
-                             VARIPTR *buf, VARIPTR *buf_end, i32 area_models,
-                             i32 area, void *a, void *b) {
-  if (area_models != 0) {
-    i32 strip;
-    APICHARACTERMODELLIST_s *model;
+void GameLoadCharacterModels(APICHARACTERMODELLIST_s *list, i32 append, VARIPTR *buf, VARIPTR *buf_end, i32 area_models, i32 area, void *a,
+                             void *b) {
+    if (area_models != 0) {
+        i32 strip;
+        APICHARACTERMODELLIST_s *model;
 
-    if (CutScenePlayer_Active() != 0 && area != -1 &&
-        !(ADataList[area].flags & 0x40))
-      strip = 1;
-    else
-      strip = 0;
-    for (model = list; model->model_id != -1; model++) {
-      if (model->load != 2 && strip)
-        model->load = 0;
+        if (CutScenePlayer_Active() != 0 && area != -1 && !(ADataList[area].flags & 0x40)) {
+            strip = 1;
+        } else {
+            strip = 0;
+        }
+        for (model = list; model->model_id != -1; model++) {
+            if (model->load != 2 && strip) {
+                model->load = 0;
+            }
+        }
     }
-  }
-  APILoadCharacterModels(list, append, buf, *buf_end, area_models, a, b, 1);
+    APILoadCharacterModels(list, append, buf, *buf_end, area_models, a, b, 1);
 }
 
 i32 Collection_Got(i32 id);
 
-i32 Ability_InModelList(APICHARACTERMODELLIST_s *list, u32 ability,
-                        i32 *index) {
-  if (list != NULL) {
-    i32 i = 0;
-    for (; list->model_id != -1; list++, i++) {
-      if ((GCDataList[list->model_id].abilities & ability) == ability &&
-          Collection_Got(list->model_id)) {
-        if (index != NULL)
-          *index = i;
-        return 1;
-      }
+i32 Ability_InModelList(APICHARACTERMODELLIST_s *list, u32 ability, i32 *index) {
+    if (list != NULL) {
+        i32 i = 0;
+        for (; list->model_id != -1; list++, i++) {
+            if ((GCDataList[list->model_id].abilities & ability) == ability && Collection_Got(list->model_id)) {
+                if (index != NULL) {
+                    *index = i;
+                }
+                return 1;
+            }
+        }
     }
-  }
-  return 0;
+    return 0;
 }
 
 void CharVariants_Init(CHARVARIANT *variants, i32 count) {
-  if (variants != NULL && count > 0) {
-    CharVariants = variants;
-    CharVariantCount = count;
-  }
+    if (variants != NULL && count > 0) {
+        CharVariants = variants;
+        CharVariantCount = count;
+    }
 }
 
 i32 CharVariant_Find(char *name) {
-  if (CharVariants != NULL) {
-    for (i32 i = 0; i < CharVariantCount; i++) {
-      if (NuStrICmp(CharVariants[i].name, name) == 0)
-        return i;
+    if (CharVariants != NULL) {
+        for (i32 i = 0; i < CharVariantCount; i++) {
+            if (NuStrICmp(CharVariants[i].name, name) == 0) {
+                return i;
+            }
+        }
     }
-  }
-  return -1;
+    return -1;
 }
 
 // Inlined into ExtraModels_MakeList, emitted all the same.
 static i32 IdInList(i32 id, i16 *list, i32 count) {
-  for (i32 i = 0; i < count; i++) {
-    if (list[i] == id)
-      return 1;
-  }
-  return 0;
+    for (i32 i = 0; i < count; i++) {
+        if (list[i] == id) {
+            return 1;
+        }
+    }
+    return 0;
 }
 
 // Batman's form of the Mac's ExtraModels_MakeList.
-void ExtraModels_MakeList(APICHARACTERMODELLIST_s *models, i32 count,
-                          EXTRAMODEL *extra, i16 *out, i32 max) {
-  i32 n;
-  i32 i;
-  i16 id;
+void ExtraModels_MakeList(APICHARACTERMODELLIST_s *models, i32 count, EXTRAMODEL *extra, i16 *out, i32 max) {
+    i32 n;
+    i32 i;
+    i16 id;
 
-  if (models == NULL || count < 1 || extra == NULL || out == NULL || max < 2)
-    return;
-  n = 0;
-  while (n < max - 1) {
-    if (extra->required == NULL && extra->type == -1)
-      break;
-    if (extra->list != NULL && (id = *extra->list) != -1 &&
-        !IdInList(id, out, n)) {
-      if (extra->required != NULL) {
-        if (*extra->required != -1) {
-          for (i = 0; i < count; i++) {
-            if (models[i].model_id == *extra->required) {
-              out[n++] = id;
-              break;
-            }
-          }
-        }
-      } else {
-        for (i = 0; i < count; i++) {
-          if (GCDataList[models[i].model_id].movement_type == extra->type) {
-            out[n++] = id;
-            break;
-          }
-        }
-      }
+    if (models == NULL || count < 1 || extra == NULL || out == NULL || max < 2) {
+        return;
     }
-    extra++;
-  }
-  out[n] = -1;
+    n = 0;
+    while (n < max - 1) {
+        if (extra->required == NULL && extra->type == -1) {
+            break;
+        }
+        if (extra->list != NULL && (id = *extra->list) != -1 && !IdInList(id, out, n)) {
+            if (extra->required != NULL) {
+                if (*extra->required != -1) {
+                    for (i = 0; i < count; i++) {
+                        if (models[i].model_id == *extra->required) {
+                            out[n++] = id;
+                            break;
+                        }
+                    }
+                }
+            } else {
+                for (i = 0; i < count; i++) {
+                    if (GCDataList[models[i].model_id].movement_type == extra->type) {
+                        out[n++] = id;
+                        break;
+                    }
+                }
+            }
+        }
+        extra++;
+    }
+    out[n] = -1;
 }
 
 struct GameObject_s;
@@ -744,36 +752,39 @@ struct numtl_s;
 struct numtx_s;
 
 struct HOSEPART_s {
-  u8 pad0[0x9a];
-  u8 type; // 0x9a, 5 = hose texture
-  u8 pad9b[0xb8 - 0x9b];
-  u16 tid; // 0xb8
+    u8 pad0[0x9a];
+    u8 type; // 0x9a, 5 = hose texture
+    u8 pad9b[0xb8 - 0x9b];
+    u16 tid; // 0xb8
 };
 
 struct HOSEPARTS_s {
-  u8 pad0[0xc];
-  HOSEPART_s **parts; // 0x0c
-  i32 count;          // 0x10
+    u8 pad0[0xc];
+    HOSEPART_s **parts; // 0x0c
+    i32 count;          // 0x10
 };
 
 struct HOSECHARDATA_s {
-  u8 pad0[0x204];
-  u8 hose_locator; // 0x204, 0xff = none
+    u8 pad0[0x204];
+    u8 hose_locator; // 0x204, 0xff = none
 };
 
 struct HOSEOBJ_s {
-  u8 pad0[0x50];
-  struct {
-    u8 pad0[4];
-    HOSEPARTS_s *parts; // 0x04
-  } *p50;               // 0x50
-  struct {
-    u8 pad0[0x24];
-    HOSECHARDATA_s *data; // 0x24
-  } *p54;                 // 0x54
-  u8 pad58[0xb98 - 0x58];
-  u8 locator_mtx[0x11d4 - 0xb98]; // 0xb98
-  f32 hose_width;                 // 0x11d4
+    u8 pad0[0x50];
+
+    struct {
+        u8 pad0[4];
+        HOSEPARTS_s *parts; // 0x04
+    } *p50;                 // 0x50
+
+    struct {
+        u8 pad0[0x24];
+        HOSECHARDATA_s *data; // 0x24
+    } *p54;                   // 0x54
+
+    u8 pad58[0xb98 - 0x58];
+    u8 locator_mtx[0x11d4 - 0xb98]; // 0xb98
+    f32 hose_width;                 // 0x11d4
 };
 
 void NuMtlUpdate(numtl_s *mtl);
@@ -781,159 +792,171 @@ numtl_s *NuMtlCreate(i32 count);
 
 // same as the Mac's initHose
 void initHose() {
-  g_hoseMtl = (SHADOWMTL_s *)NuMtlCreate(1);
-  g_hoseMtl->f54 = 1.0f;
-  g_hoseMtl->f58 = 1.0f;
-  g_hoseMtl->f5c = 1.0f;
-  g_hoseMtl->attrib12 = 2;
-  g_hoseMtl->z_mode = 0;
-  g_hoseMtl->f70 = 1.0f;
-  g_hoseMtl->filter_mode = 0;
-  NuMtlUpdate((numtl_s *)g_hoseMtl);
-  g_hoseMtlTextured = (SHADOWMTL_s *)NuMtlCreate(1);
+    g_hoseMtl = (SHADOWMTL_s *)NuMtlCreate(1);
+    g_hoseMtl->f54 = 1.0f;
+    g_hoseMtl->f58 = 1.0f;
+    g_hoseMtl->f5c = 1.0f;
+    g_hoseMtl->attrib12 = 2;
+    g_hoseMtl->z_mode = 0;
+    g_hoseMtl->f70 = 1.0f;
+    g_hoseMtl->filter_mode = 0;
+    NuMtlUpdate((numtl_s *)g_hoseMtl);
+    g_hoseMtlTextured = (SHADOWMTL_s *)NuMtlCreate(1);
 }
-extern "C" void NuRndrCurve(f32 *points, i32 count, i32 a, f32 b, f32 c,
-                            SHADOWMTL_s *material, u32 colour, f32 d);
 
-void DrawHoseEx(HOSECHARDATA_s *data, numtx_s *mtx, SHADOWMTL_s *mtl,
-                f32 width) {
-  nuvec_s in[4];
-  __declspec(align(16)) f32 out[4][4];
-  i8 *loc;
-  i32 n;
-  i32 i;
-  if (data != 0 && mtx != 0 && !(width < 1.0f)) {
-    if (mtl == 0)
-      mtl = g_hoseMtl;
-    loc = (i8 *)&data->hose_locator;
-    if (loc[0] != -1) {
-      n = 0;
-      for (i = 0; i < 4; i++) {
-        i32 ix = loc[i];
-        if (ix != -1) {
-          in[n] = *(nuvec_s *)&mtx[ix].m30;
-          n++;
+extern "C" void NuRndrCurve(f32 *points, i32 count, i32 a, f32 b, f32 c, SHADOWMTL_s *material, u32 colour, f32 d);
+
+void DrawHoseEx(HOSECHARDATA_s *data, numtx_s *mtx, SHADOWMTL_s *mtl, f32 width) {
+    nuvec_s in[4];
+    __declspec(align(16)) f32 out[4][4];
+    i8 *loc;
+    i32 n;
+    i32 i;
+    if (data != 0 && mtx != 0 && !(width < 1.0f)) {
+        if (mtl == 0) {
+            mtl = g_hoseMtl;
         }
-      }
-      if (n >= 3) {
-        for (i = 0; i < n; i++) {
-          nuvec_s *p = &in[i];
-          f32 *o = out[i];
-          o[0] = p->x;
-          o[1] = p->y;
-          o[2] = p->z;
-          o[3] = 1.0f;
+        loc = (i8 *)&data->hose_locator;
+        if (loc[0] != -1) {
+            n = 0;
+            for (i = 0; i < 4; i++) {
+                i32 ix = loc[i];
+                if (ix != -1) {
+                    in[n] = *(nuvec_s *)&mtx[ix].m30;
+                    n++;
+                }
+            }
+            if (n >= 3) {
+                for (i = 0; i < n; i++) {
+                    nuvec_s *p = &in[i];
+                    f32 *o = out[i];
+                    o[0] = p->x;
+                    o[1] = p->y;
+                    o[2] = p->z;
+                    o[3] = 1.0f;
+                }
+                NuRndrCurve(out[0], n, 3, 10.0f, g_unk00962fb0, mtl, -1, 0.0f);
+            }
         }
-        NuRndrCurve(out[0], n, 3, 10.0f, g_unk00962fb0, mtl, -1, 0.0f);
-      }
     }
-  }
 }
 
 void DrawHose(GameObject_s *object) {
-  HOSEOBJ_s *obj = (HOSEOBJ_s *)object;
-  SHADOWMTL_s *mtl = g_hoseMtl;
-  if (obj != 0 && obj->p54->data->hose_locator != 0xff) {
-    for (i32 i = 0; g_hoseUseCharTexture != 0 && i < obj->p50->parts->count;
-         i++) {
-      HOSEPART_s *part = obj->p50->parts->parts[i];
-      if (part->type == 5) {
-        g_hoseMtlTextured->tid = part->tid;
-        NuMtlUpdate((numtl_s *)g_hoseMtlTextured);
-        mtl = g_hoseMtlTextured;
-      }
+    HOSEOBJ_s *obj = (HOSEOBJ_s *)object;
+    SHADOWMTL_s *mtl = g_hoseMtl;
+    if (obj != 0 && obj->p54->data->hose_locator != 0xff) {
+        for (i32 i = 0; g_hoseUseCharTexture != 0 && i < obj->p50->parts->count; i++) {
+            HOSEPART_s *part = obj->p50->parts->parts[i];
+            if (part->type == 5) {
+                g_hoseMtlTextured->tid = part->tid;
+                NuMtlUpdate((numtl_s *)g_hoseMtlTextured);
+                mtl = g_hoseMtlTextured;
+            }
+        }
+        DrawHoseEx(obj->p54->data, (numtx_s *)obj->locator_mtx, mtl, obj->hose_width);
     }
-    DrawHoseEx(obj->p54->data, (numtx_s *)obj->locator_mtx, mtl,
-               obj->hose_width);
-  }
 }
 
 struct CharPlayerView {
-  char pad0[0x84];
-  i16 a;
-  i16 b;
+    char pad0[0x84];
+    i16 a;
+    i16 b;
 };
 
 void CharacterBitsAlloc(u32 *cursor) {
-  *cursor = (*cursor + 3) & ~3;
-  g_unk00aca840 = (u32 *)*cursor;
-  *cursor += 0x2c;
-  memset(g_unk00aca840, 0, 0x2c);
+    *cursor = (*cursor + 3) & ~3;
+    g_unk00aca840 = (u32 *)*cursor;
+    *cursor += 0x2c;
+    memset(g_unk00aca840, 0, 0x2c);
 }
 
 char *FUN_00620410(u32 mask) {
-  i32 i;
-  for (i = 0; i < apicharsys->loaded_model_count; i++) {
-    i32 id = apicharsys->models[i].model_id;
-    if (Collection_Got(id) && (GCDataList[id].abilities & mask) == mask) {
-      CharPlayerView *p = (CharPlayerView *)g_obj00ac9d30.chars;
-      if (p == NULL || (id != p->a && id != p->b))
-        return (char *)&apicharsys->models[i].model_id;
+    i32 i;
+    for (i = 0; i < apicharsys->loaded_model_count; i++) {
+        i32 id = apicharsys->models[i].model_id;
+        if (Collection_Got(id) && (GCDataList[id].abilities & mask) == mask) {
+            CharPlayerView *p = (CharPlayerView *)g_obj00ac9d30.chars;
+            if (p == NULL || (id != p->a && id != p->b)) {
+                return (char *)&apicharsys->models[i].model_id;
+            }
+        }
     }
-  }
-  return NULL;
+    return NULL;
 }
 
 void Move_DEFAULT(struct GameObject_s *object);
 
 i32 FUN_006204a0(u32 mask, struct APICHARACTERMODELLIST_s *list, i32 flag) {
-  i16 ids[500];
-  i32 n = 0;
-  CHARACTERDATA *c = CDataList;
-  GCDATA *g = GCDataList;
-  for (i32 i = 0; i < CHARCOUNT; i++, c++, g++) {
-    if (list != NULL && InModelList(list, i, NULL) != 0)
-      continue;
-    if (flag != 0 && FUN_00620410(mask) != NULL)
-      continue;
-    if ((CharPlayerView *)g_obj00ac9d30.chars != NULL &&
-        (i == ((CharPlayerView *)g_obj00ac9d30.chars)->a ||
-         i == ((CharPlayerView *)g_obj00ac9d30.chars)->b))
-      continue;
-    if ((void *)c->move_fn == (void *)Move_DEFAULT)
-      continue;
-    if ((g->abilities & mask) != mask)
-      continue;
-    if (Collection_Got(i) == 0)
-      continue;
-    if (n < 500)
-      ids[n++] = (i16)i;
-  }
-  if (n > 0) {
-    if (n > 1)
-      return ids[qrand() / (0xffff / n + 1)];
-    return ids[0];
-  }
-  return -1;
+    i16 ids[500];
+    i32 n = 0;
+    CHARACTERDATA *c = CDataList;
+    GCDATA *g = GCDataList;
+    for (i32 i = 0; i < CHARCOUNT; i++, c++, g++) {
+        if (list != NULL && InModelList(list, i, NULL) != 0) {
+            continue;
+        }
+        if (flag != 0 && FUN_00620410(mask) != NULL) {
+            continue;
+        }
+        if ((CharPlayerView *)g_obj00ac9d30.chars != NULL &&
+            (i == ((CharPlayerView *)g_obj00ac9d30.chars)->a || i == ((CharPlayerView *)g_obj00ac9d30.chars)->b)) {
+            continue;
+        }
+        if ((void *)c->move_fn == (void *)Move_DEFAULT) {
+            continue;
+        }
+        if ((g->abilities & mask) != mask) {
+            continue;
+        }
+        if (Collection_Got(i) == 0) {
+            continue;
+        }
+        if (n < 500) {
+            ids[n++] = (i16)i;
+        }
+    }
+    if (n > 0) {
+        if (n > 1) {
+            return ids[qrand() / (0xffff / n + 1)];
+        }
+        return ids[0];
+    }
+    return -1;
 }
 
 i32 FUN_00620610(u32 mask, i32 want) {
-  i16 ids[500];
-  i32 n = 0;
-  CHARACTERDATA *c = CDataList;
-  GCDATA *g = GCDataList;
-  for (i32 i = 0; i < CHARCOUNT; i++, c++, g++) {
-    CharPlayerView *value4;
-    value4 = (CharPlayerView *)g_obj00ac9d30.chars;
-    if (value4 != NULL && (i == value4->a || i == value4->b))
-      continue;
-    if ((void *)c->move_fn == (void *)Move_DEFAULT)
-      continue;
-    if ((g->abilities & mask) == mask && Collection_Got(i) != 0 && n < 500)
-      ids[n++] = (i16)i;
-  }
-  if (n > 0) {
-    if (n > 1) {
-      for (i32 i = 0; i < CHARCOUNT; i++) {
-        if (want == ids[i])
-          return ids[i];
-      }
+    i16 ids[500];
+    i32 n = 0;
+    CHARACTERDATA *c = CDataList;
+    GCDATA *g = GCDataList;
+    for (i32 i = 0; i < CHARCOUNT; i++, c++, g++) {
+        CharPlayerView *value4;
+        value4 = (CharPlayerView *)g_obj00ac9d30.chars;
+        if (value4 != NULL && (i == value4->a || i == value4->b)) {
+            continue;
+        }
+        if ((void *)c->move_fn == (void *)Move_DEFAULT) {
+            continue;
+        }
+        if ((g->abilities & mask) == mask && Collection_Got(i) != 0 && n < 500) {
+            ids[n++] = (i16)i;
+        }
     }
-    return ids[0];
-  }
-  return -1;
+    if (n > 0) {
+        if (n > 1) {
+            for (i32 i = 0; i < CHARCOUNT; i++) {
+                if (want == ids[i]) {
+                    return ids[i];
+                }
+            }
+        }
+        return ids[0];
+    }
+    return -1;
 }
 
-void Unk_00620750(void) {}
+void Unk_00620750(void) {
+}
 
-void Unk_00620760(void) {}
+void Unk_00620760(void) {
+}

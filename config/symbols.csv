@@ -39827,7 +39827,7 @@ address,symbol,size,ctype,unit
 0x009c5130,batman/gameai_unk.cpp:?addtype@?1??AIProcessor_RegisterGizmo@@YAPAUADDGIZMOTYPE_s@@H@Z@4U2@A,124,,
 0x009c51c4,?g_unk009c51c4@@3HA,4,,batman/aiactions_unk.cpp
 0x009c51c8,?script_spline_selected@@3PAUnugspline_s@@A,4,,batman/aiactions_unk.cpp
-0x009c51d0,batman/aiactions_unk.cpp:?prev_droid_ix@?5??Action_SetOpponent@@YAHPAUAISYS_s@@PAUAISCRIPTPROCESS_s@@PAUAIPACKET_s@@PAPADHHM@Z@4HA,4,,
+0x009c51d0,batman/aiactions_unk.cpp:?prev_droid_ix@?7??Action_SetOpponent@@YAHPAUAISYS_s@@PAUAISCRIPTPROCESS_s@@PAUAIPACKET_s@@PAPADHHM@Z@4HA,4,,
 0x009c51d4,?g_unk009c51d4@@3IA,4,,batman/aiactions_unk.cpp
 0x009c51d8,?dat_009c51d8@@3PAHA,16,,batman/status_unk.cpp
 0x009c51ec,?g_unk009c51ec@@3MA,4,,batman/unk_004782f0.cpp
@@ -39929,8 +39929,8 @@ address,symbol,size,ctype,unit
 0x009c88cc,?g_unk009c88cc@@3HA,4,,batman/hub_unk.cpp
 0x009c88d0,?g_unk009c88d0@@3MA,4,,batman/hub_unk.cpp
 0x009c88d8,?HubFreePlayDrawList@@3PAUAPICHARACTERMODELLIST_s@@A,1592,,batman/hub_unk.cpp
-0x009c8f10,batman/hub_unk.cpp:?offs@?L@??FUN_0049e860@@YAXH@Z@4PAUVuVec@@A,48,,
-0x009c8f4c,batman/hub_unk.cpp:?$S1@?L@??FUN_0049e860@@YAXH@Z@4IA,4,,
+0x009c8f10,batman/hub_unk.cpp:?offs@?N@??FUN_0049e860@@YAXH@Z@4PAUVuVec@@A,48,,
+0x009c8f4c,batman/hub_unk.cpp:?$S1@?N@??FUN_0049e860@@YAXH@Z@4IA,4,,
 0x009c8f50,?g_unk009c8f50@@3HA,4,,batman/hub_unk.cpp
 0x009c8f54,?g_unk009c8f54@@3HA,4,,batman/gameobjects_unk.cpp
 0x009c8f58,?g_unk009c8f58@@3PAUGameObject_s@@A,4,,batman/gameobjects_unk.cpp
@@ -40769,7 +40769,7 @@ address,symbol,size,ctype,unit
 0x009ce570,?g_unk009ce570@@3HA,4,,batman/levels_unk.cpp
 0x009ce574,?g_unk009ce574@@3HA,4,,batman/levels_unk.cpp
 0x009ce578,?g_unk009ce578@@3PAHA,8,,batman/levels_unk.cpp
-0x009ce590,batman/levels_unk.cpp:?sc@?6??FUN_00513a10@SecurityCamera@@QAEXXZ@4UVuVec@@A,16,,
+0x009ce590,batman/levels_unk.cpp:?sc@?7??FUN_00513a10@SecurityCamera@@QAEXXZ@4UVuVec@@A,16,,
 0x009ce5b0,batman/levels_unk.cpp:?pos@?1??FUN_00513a10@SecurityCamera@@QAEXXZ@4PAUVuVec@@A,32,,
 0x009ce5d8,batman/levels_unk.cpp:?$S1@?1??FUN_00513a10@SecurityCamera@@QAEXXZ@4IA,4,,
 0x009ce5e0,batman/levels_unk.cpp:?vt@?N@??Render@SecurityCamera@@UAEXXZ@4UVuVec@@A,16,,
@@ -40786,8 +40786,8 @@ address,symbol,size,ctype,unit
 0x009ce69c,?g_unk009ce69c@@3PADA,40,,batman/worldmap_unk.cpp
 0x009ce6c4,batman/worldmap_unk.cpp:?width@?1??FUN_0051a1a0@WMGrid@@QAEXABUVuVec@@HM@Z@4MA,4,,
 0x009ce6c8,batman/worldmap_unk.cpp:?$S1@?1??FUN_0051a1a0@WMGrid@@QAEXABUVuVec@@HM@Z@4IA,4,,
-0x009ce6cc,batman/worldmap_unk.cpp:?size@?7??RenderSelectedLocationInfo@WorldMap@@QAEXXZ@4MA,4,,
-0x009ce6d0,batman/worldmap_unk.cpp:?along@?7??RenderSelectedLocationInfo@WorldMap@@QAEXXZ@4MA,4,,
+0x009ce6cc,batman/worldmap_unk.cpp:?size@?L@??RenderSelectedLocationInfo@WorldMap@@QAEXXZ@4MA,4,,
+0x009ce6d0,batman/worldmap_unk.cpp:?along@?L@??RenderSelectedLocationInfo@WorldMap@@QAEXXZ@4MA,4,,
 0x009ce6d4,batman/worldmap_unk.cpp:?text@?1??RenderSelectedLocationInfo@WorldMap@@QAEXXZ@4MA,4,,
 0x009ce6d8,batman/worldmap_unk.cpp:?line@?1??RenderSelectedLocationInfo@WorldMap@@QAEXXZ@4MA,4,,
 0x009ce6dc,batman/worldmap_unk.cpp:?height@?1??RenderSelectedLocationInfo@WorldMap@@QAEXXZ@4MA,4,,
@@ -42381,9 +42381,9 @@ address,symbol,size,ctype,unit
 0x00ad2c20,_NuShaderKeyHash,16,,nu2api/nu3d/unk_00693590.cpp
 0x00ad2c30,?CRC16TablePC@@3PAIA,1024,,nu2api/nu3d/unk_00696150.cpp
 0x00ad3030,?g_unk00ad3030@@3VCRC16@@A,1,,nu2api/nu3d/unk_00696150.cpp
-0x00ad3040,nu2api/nu3d/unk_0069cab0.cpp:?table@?3??FUN_0069cad0@@YAXPAUShaderParamTableView@@PAUUnk0069cad0Material@@@Z@4PAUUnk0069cad0Water@@A,512,,
+0x00ad3040,nu2api/nu3d/unk_0069cab0.cpp:?table@?4??FUN_0069cad0@@YAXPAUShaderParamTableView@@PAUUnk0069cad0Material@@@Z@4PAUUnk0069cad0Water@@A,512,,
 0x00ad3240,?g_unk00ad3240@@3PAUUnk0069cad0Material@@A,4,,nu2api/nu3d/unk_0069cab0.cpp
-0x00ad3244,nu2api/nu3d/unk_0069cab0.cpp:?$S1@?3??FUN_0069cad0@@YAXPAUShaderParamTableView@@PAUUnk0069cad0Material@@@Z@4IA,4,,
+0x00ad3244,nu2api/nu3d/unk_0069cab0.cpp:?$S1@?4??FUN_0069cad0@@YAXPAUShaderParamTableView@@PAUUnk0069cad0Material@@@Z@4IA,4,,
 0x00ad3248,?ShaderLexicalClasses@@3PADA,256,,nu2api/nu3d/unk_0069cab0.cpp
 0x00ad3348,?g_ad4348@@3MA,4,,gameapi/ai/aisys/AIBugPit.cpp
 0x00ad334c,?g_ad434c@@3MA,4,,gameapi/ai/aisys/AIBugPit.cpp

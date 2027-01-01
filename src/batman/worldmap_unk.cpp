@@ -18,17 +18,14 @@
 #include "hirestexturemanager_unk.h"
 #include "worldinfo_unk.h"
 
-char *g_unk00944e54[7] = {
-    "batmobile",  "batboat",    "batwing",
-    "twofacevan", "penguinsub", "jokercopter"}; // per-episode cutscene names
+char *g_unk00944e54[7] = {"batmobile", "batboat", "batwing", "twofacevan", "penguinsub", "jokercopter"}; // per-episode cutscene names
 __declspec(align(16)) f32 g_unk00944f10[4] = {1.0f, 1.0f, 0.0f, 1.0f};
 f32 g_unk00944f28 = 0.08f;
 f32 g_unk00944f2c = 0.001f;
 f32 g_unk00944f30 = 0.035f;
 u8 g_unk00944f61 = 128;
 u8 g_unk00944f62 = 32;
-char *g_unk00944f64[7] = {"dummychar_1", "dummychar_3", "dummychar_5",
-                          "dummychar_1", "dummychar_2", "dummychar_3"};
+char *g_unk00944f64[7] = {"dummychar_1", "dummychar_3", "dummychar_5", "dummychar_1", "dummychar_2", "dummychar_3"};
 char g_unk009ce69c[40] = {0}; // shared name buffer
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
@@ -56,22 +53,22 @@ void NuGScnRemove(nugscn_s *scene);
 
 // Mac WorldMapLocation, see src/batman/unk_00679810.cpp.
 struct WorldMapLocation {
-  VuVec pos; // 0x00
-  u8 pad10[0x20 - 0x10];
-  void *area; // 0x20
-  u8 pad24[0x30 - 0x24];
-  i32 open;     // 0x30
-  i32 complete; // 0x34
-  u8 pad38[0x50 - 0x38];
+    VuVec pos; // 0x00
+    u8 pad10[0x20 - 0x10];
+    void *area; // 0x20
+    u8 pad24[0x30 - 0x24];
+    i32 open;     // 0x30
+    i32 complete; // 0x34
+    u8 pad38[0x50 - 0x38];
 };
 
 // 0x14 bytes each; only the location pointer is evidenced.
 struct WMBEACON_s {
-  WorldMapLocation *location; // 0x00
-  f32 f4;                     // 0x04, ring position
-  f32 f8;                     // 0x08
-  f32 fc;                     // 0x0c
-  i32 i10;                    // 0x10
+    WorldMapLocation *location; // 0x00
+    f32 f4;                     // 0x04, ring position
+    f32 f8;                     // 0x08
+    f32 fc;                     // 0x0c
+    i32 i10;                    // 0x10
 };
 
 // Raw views for UpdatePlayerCharacterIcons.
@@ -101,245 +98,270 @@ struct nuvec_s;
 #include "interactivedisplay_unk.h"
 
 struct PointerDisplay {
-  void Unk0067abc0(f32 scale, f32 alpha);
+    void Unk0067abc0(f32 scale, f32 alpha);
 };
 
 class WorldMapBase : public InteractiveDisplay {
-public:
-  virtual void InitializePerm(char *name, variptr_u *buf, variptr_u *end);
-  virtual void InitializeLevel(WORLDINFO_s *world);
-  virtual void DumpLevel(WORLDINFO_s *world);
-  virtual void Update(f32 dt);
-  void SetAreaOpenComplete(i32 area, i32 open, i32 complete);
-  void ToggleInteractive(int on, int instant);
-  WorldMapLocation *GetLocation(const AREADATA_s *area);
+  public:
+    virtual void InitializePerm(char *name, variptr_u *buf, variptr_u *end);
+    virtual void InitializeLevel(WORLDINFO_s *world);
+    virtual void DumpLevel(WORLDINFO_s *world);
+    virtual void Update(f32 dt);
+    void SetAreaOpenComplete(i32 area, i32 open, i32 complete);
+    void ToggleInteractive(int on, int instant);
+    WorldMapLocation *GetLocation(const AREADATA_s *area);
 };
 
 class WorldMap : public WorldMapBase {
-public:
-  virtual char *GetPointerSpecialName(WORLDINFO_s *world,
-                                      int pointer) const; // 22
-  virtual f32 GetPointerRadiusWithMaxScale() const;       // 23
-  virtual f32 GetPointerRadiusWithScale() const;          // 24
-  void InitializePerm(char *name, variptr_u *buf, variptr_u *end);
-  void InitializeLevel(WORLDINFO_s *world);
-  void ActivateLevel(WORLDINFO_s *world);
-  void Update(f32 dt);
-  void DumpLevel(WORLDINFO_s *world);
-  void RenderLocations();
-  void RenderFadeLayer();
-  void RenderSelectedLocationInfo();
-  void RenderPointer();
-  void Render();
-  void UpdateOverallMode();
-  i32 IsBeaconVisible(int index) const;
-  f32 GetPointerRadius() const { return pointer_radius; }
-  const VuVec &GetPointerPos() const { return pointer_pos; }
-  void RenderTrueHeroInfo(f32 dt);
+  public:
+    virtual char *GetPointerSpecialName(WORLDINFO_s *world,
+                                        int pointer) const; // 22
+    virtual f32 GetPointerRadiusWithMaxScale() const;       // 23
+    virtual f32 GetPointerRadiusWithScale() const;          // 24
+    void InitializePerm(char *name, variptr_u *buf, variptr_u *end);
+    void InitializeLevel(WORLDINFO_s *world);
+    void ActivateLevel(WORLDINFO_s *world);
+    void Update(f32 dt);
+    void DumpLevel(WORLDINFO_s *world);
+    void RenderLocations();
+    void RenderFadeLayer();
+    void RenderSelectedLocationInfo();
+    void RenderPointer();
+    void Render();
+    void UpdateOverallMode();
+    i32 IsBeaconVisible(int index) const;
 
-  u8 pad340[0x344 - 0x340];
-  i32 episode_id; // 0x344, WorldMapBase
-  i32 mode;       // 0x348, WorldMapBase
-  u8 pad34c[0x360 - 0x34c];
-  i32 current_location; // 0x360, WorldMapBase
-  u8 pad364[0x370 - 0x364];
-  WorldMapLocation locations[0x10]; // 0x370, 0x50 each (count unproven)
-  i32 location_count;               // 0x870
-  u8 pad874[0x888 - 0x874];
-  f32 pointer_radius; // 0x888
-  u8 pad88c[0x930 - 0x88c];
-  VuVec pointer_pos; // 0x930
-  u8 pad940[0x954 - 0x940];
-  void *area954;      // 0x954
-  nugscn_s *scene958; // 0x958
-  u8 pad95c[0x968 - 0x95c];
-  i32 tick968[3];  // 0x968
-  numtl_s *mtl974; // 0x974
-  u8 pad978[0x980 - 0x978];
-  WMBEACON_s *beacons;      // 0x980
-  f32 f984;                 // 0x984
-  f32 f988;                 // 0x988
-  f32 location_depth;       // 0x98c
-  i32 i990;                 // 0x990
-  numtl_s *mtl994;          // 0x994, circle_a
-  numtl_s *mtl998;          // 0x998
-  numtl_s *mtl99c;          // 0x99c
-  numtl_s *mtl9a0;          // 0x9a0
-  numtl_s *mtl9a4;          // 0x9a4
-  f32 f9a8;                 // 0x9a8
-  f32 f9ac;                 // 0x9ac
-  WorldMapLocation *loc9b0; // 0x9b0
-  i32 i9b4;                 // 0x9b4
-  f32 f9b8;                 // 0x9b8
-  char *obj9bc;             // 0x9bc
-  nugscn_s *scene;          // 0x9c0
-  void *icons[8];           // 0x9c4
+    f32 GetPointerRadius() const {
+        return pointer_radius;
+    }
+
+    const VuVec &GetPointerPos() const {
+        return pointer_pos;
+    }
+
+    void RenderTrueHeroInfo(f32 dt);
+
+    u8 pad340[0x344 - 0x340];
+    i32 episode_id; // 0x344, WorldMapBase
+    i32 mode;       // 0x348, WorldMapBase
+    u8 pad34c[0x360 - 0x34c];
+    i32 current_location; // 0x360, WorldMapBase
+    u8 pad364[0x370 - 0x364];
+    WorldMapLocation locations[0x10]; // 0x370, 0x50 each (count unproven)
+    i32 location_count;               // 0x870
+    u8 pad874[0x888 - 0x874];
+    f32 pointer_radius; // 0x888
+    u8 pad88c[0x930 - 0x88c];
+    VuVec pointer_pos; // 0x930
+    u8 pad940[0x954 - 0x940];
+    void *area954;      // 0x954
+    nugscn_s *scene958; // 0x958
+    u8 pad95c[0x968 - 0x95c];
+    i32 tick968[3];  // 0x968
+    numtl_s *mtl974; // 0x974
+    u8 pad978[0x980 - 0x978];
+    WMBEACON_s *beacons;      // 0x980
+    f32 f984;                 // 0x984
+    f32 f988;                 // 0x988
+    f32 location_depth;       // 0x98c
+    i32 i990;                 // 0x990
+    numtl_s *mtl994;          // 0x994, circle_a
+    numtl_s *mtl998;          // 0x998
+    numtl_s *mtl99c;          // 0x99c
+    numtl_s *mtl9a0;          // 0x9a0
+    numtl_s *mtl9a4;          // 0x9a4
+    f32 f9a8;                 // 0x9a8
+    f32 f9ac;                 // 0x9ac
+    WorldMapLocation *loc9b0; // 0x9b0
+    i32 i9b4;                 // 0x9b4
+    f32 f9b8;                 // 0x9b8
+    char *obj9bc;             // 0x9bc
+    nugscn_s *scene;          // 0x9c0
+    void *icons[8];           // 0x9c4
 };
 
 struct ThisRet_00518520 {
-  ThisRet_00518520 *Self();
+    ThisRet_00518520 *Self();
 };
 
 struct Field20_005184f0 {
-  char pad0[0x20];
-  int field20;
-  bool Has20();
+    char pad0[0x20];
+    int field20;
+    bool Has20();
 };
 
 struct Depth_005184c0 {
-  char pad0[0x22c];
-  f32 depth;
-  void StepDepth();
+    char pad0[0x22c];
+    f32 depth;
+    void StepDepth();
 };
 
 struct Unk_005184b0_s {
-  u8 unk_00[0x2cc];
-  i32 value; // 0x2cc
-  i32 Get();
+    u8 unk_00[0x2cc];
+    i32 value; // 0x2cc
+    i32 Get();
 };
 
-i32 Unk_005184b0_s::Get() { return value; }
+i32 Unk_005184b0_s::Get() {
+    return value;
+}
 
-void Depth_005184c0::StepDepth() { depth = (f32)(depth - (f64)0.05f); }
+void Depth_005184c0::StepDepth() {
+    depth = (f32)(depth - (f64)0.05f);
+}
 
 struct Unk_005184e0_s {
-  u8 unk_00[0x338];
-  f32 value; // 0x338
-  void Clear();
+    u8 unk_00[0x338];
+    f32 value; // 0x338
+    void Clear();
 };
 
-void Unk_005184e0_s::Clear() { value = 0.0f; }
+void Unk_005184e0_s::Clear() {
+    value = 0.0f;
+}
 
-bool Field20_005184f0::Has20() { return field20 != 0; }
+bool Field20_005184f0::Has20() {
+    return field20 != 0;
+}
 
 struct Unk_00518500_s {
-  u8 unk_00[0x30];
-  i32 value; // 0x30
-  i32 Get();
+    u8 unk_00[0x30];
+    i32 value; // 0x30
+    i32 Get();
 };
 
-i32 Unk_00518500_s::Get() { return value; }
+i32 Unk_00518500_s::Get() {
+    return value;
+}
 
 struct Unk_00518510_s {
-  u8 unk_00[0x34];
-  i32 value; // 0x34
-  i32 Get();
+    u8 unk_00[0x34];
+    i32 value; // 0x34
+    i32 Get();
 };
 
-i32 Unk_00518510_s::Get() { return value; }
+i32 Unk_00518510_s::Get() {
+    return value;
+}
 
-ThisRet_00518520 *ThisRet_00518520::Self() { return this; }
+ThisRet_00518520 *ThisRet_00518520::Self() {
+    return this;
+}
 
 struct Field870_00518570 {
-  char pad0[0x870];
-  int field870;
-  int Get870();
+    char pad0[0x870];
+    int field870;
+    int Get870();
 };
 
 struct Unk_00518530_s {
-  u8 unk_00[0x20];
-  i32 value; // 0x20
-  i32 Get();
+    u8 unk_00[0x20];
+    i32 value; // 0x20
+    i32 Get();
 };
 
-i32 Unk_00518530_s::Get() { return value; }
+i32 Unk_00518530_s::Get() {
+    return value;
+}
 
 struct Unk_00518540_s {
-  u8 unk_00[0x930];
-  i32 value; // 0x930
-  i32 *Get();
+    u8 unk_00[0x930];
+    i32 value; // 0x930
+    i32 *Get();
 };
 
-i32 *Unk_00518540_s::Get() { return &value; }
+i32 *Unk_00518540_s::Get() {
+    return &value;
+}
 
 struct Unk_00518550_s {
-  struct Item {
-    u8 unk_00[0x50];
-  };
-  u8 unk_00[0x370];
-  Item items[1]; // 0x370
-  Item *Get(i32 index);
+    struct Item {
+        u8 unk_00[0x50];
+    };
+
+    u8 unk_00[0x370];
+    Item items[1]; // 0x370
+    Item *Get(i32 index);
 };
 
-Unk_00518550_s::Item *Unk_00518550_s::Get(i32 index) { return &items[index]; }
+Unk_00518550_s::Item *Unk_00518550_s::Get(i32 index) {
+    return &items[index];
+}
 
-int Field870_00518570::Get870() { return field870; }
+int Field870_00518570::Get870() {
+    return field870;
+}
 
 struct Color_005185f0 {
-  char pad0[0x890];
-  f32 r;
-  f32 g;
-  f32 b;
-  u32 Pack(u8 a);
+    char pad0[0x890];
+    f32 r;
+    f32 g;
+    f32 b;
+    u32 Pack(u8 a);
 };
 
 struct Unk_00518580_s {
-  u8 unk_00[0x360];
-  i32 value; // 0x360
-  i32 Get();
+    u8 unk_00[0x360];
+    i32 value; // 0x360
+    i32 Get();
 };
 
-i32 Unk_00518580_s::Get() { return value; }
+i32 Unk_00518580_s::Get() {
+    return value;
+}
 
 u32 __stdcall Unk_00518590(f32 r, f32 g, f32 b, u8 a) {
-  return ((((a & 0xff) << 8 | (((i32)(b * 255.0)) & 0xff)) << 8 |
-           (((i32)(g * 255.0)) & 0xff))
-          << 8) |
-         (((i32)(r * 255.0)) & 0xff);
+    return ((((a & 0xff) << 8 | (((i32)(b * 255.0)) & 0xff)) << 8 | (((i32)(g * 255.0)) & 0xff)) << 8) | (((i32)(r * 255.0)) & 0xff);
 }
 
 u32 Color_005185f0::Pack(u8 a) {
-  struct C3 {
-    f32 r, g, b;
-  } c = *(C3 *)&r;
-  return ((((a & 0xff) << 8 | (((i32)(c.b * 255.0)) & 0xff)) << 8 |
-           (((i32)(c.g * 255.0)) & 0xff))
-          << 8) |
-         (((i32)(c.r * 255.0)) & 0xff);
+    struct C3 {
+        f32 r, g, b;
+    } c = *(C3 *)&r;
+
+    return ((((a & 0xff) << 8 | (((i32)(c.b * 255.0)) & 0xff)) << 8 | (((i32)(c.g * 255.0)) & 0xff)) << 8) | (((i32)(c.r * 255.0)) & 0xff);
 }
 
 struct Color_00518680 {
-  char pad0[0x89c];
-  f32 r;
-  f32 g;
-  f32 b;
-  u32 Pack(u8 a);
+    char pad0[0x89c];
+    f32 r;
+    f32 g;
+    f32 b;
+    u32 Pack(u8 a);
 };
 
 u32 Color_00518680::Pack(u8 a) {
-  struct C3 {
-    f32 r, g, b;
-  } c = *(C3 *)&r;
-  return ((((a & 0xff) << 8 | (((i32)(c.b * 255.0)) & 0xff)) << 8 |
-           (((i32)(c.g * 255.0)) & 0xff))
-          << 8) |
-         (((i32)(c.r * 255.0)) & 0xff);
+    struct C3 {
+        f32 r, g, b;
+    } c = *(C3 *)&r;
+
+    return ((((a & 0xff) << 8 | (((i32)(c.b * 255.0)) & 0xff)) << 8 | (((i32)(c.g * 255.0)) & 0xff)) << 8) | (((i32)(c.r * 255.0)) & 0xff);
 }
 
 extern f32 FRAMETIME;
 
 struct Unk_00518710_s {
-  i32 value; // 0x0
-  f32 f4;    // 0x4
-  f32 f8;    // 0x8
-  f32 fc;    // 0xc
-  i32 f10;   // 0x10
-  void FUN_00518710(i32 unused);
+    i32 value; // 0x0
+    f32 f4;    // 0x4
+    f32 f8;    // 0x8
+    f32 fc;    // 0xc
+    i32 f10;   // 0x10
+    void FUN_00518710(i32 unused);
 };
 
 void Unk_00518710_s::FUN_00518710(i32 unused) {
-  f32 rest = (f32)(1.0 - f4 * (1.0 - (f64)0.15f));
-  f4 += rest * FRAMETIME;
-  f8 += FRAMETIME;
-  if (f4 > 1.0f) {
-    f4 = 0.0f;
-    if (f10 < 2) {
-      f32 t = f10 == 1 ? f8 : fc;
-      f10++;
-      fc = t;
+    f32 rest = (f32)(1.0 - f4 * (1.0 - (f64)0.15f));
+    f4 += rest * FRAMETIME;
+    f8 += FRAMETIME;
+    if (f4 > 1.0f) {
+        f4 = 0.0f;
+        if (f10 < 2) {
+            f32 t = f10 == 1 ? f8 : fc;
+            f10++;
+            fc = t;
+        }
+        f8 = 0.0f;
     }
-    f8 = 0.0f;
-  }
 }
 
 f32 SeekValF(f32 current, f32 target, f32 rate);
@@ -347,81 +369,85 @@ void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 i32 GetMenuID();
 
 struct Unk_005187a0_s {
-  i32 value; // 0x0
-  f32 scale; // 0x4
-  f32 f8;    // 0x8
-  f32 fc;    // 0xc
-  i32 f10;   // 0x10
-  void Init(i32 v, f32 s);
+    i32 value; // 0x0
+    f32 scale; // 0x4
+    f32 f8;    // 0x8
+    f32 fc;    // 0xc
+    i32 f10;   // 0x10
+    void Init(i32 v, f32 s);
 };
 
 void Unk_005187a0_s::Init(i32 v, f32 s) {
-  f8 = fc = 0.0f;
-  f10 = 0;
-  value = v;
-  scale = s;
+    f8 = fc = 0.0f;
+    f10 = 0;
+    value = v;
+    scale = s;
 }
 
 struct Unk_005187d0_s {
-  i32 value; // 0x0
-  i32 Get();
+    i32 value; // 0x0
+    i32 Get();
 };
 
-i32 Unk_005187d0_s::Get() { return value; }
+i32 Unk_005187d0_s::Get() {
+    return value;
+}
 
 struct Unk_005187e0_s {
-  u8 unk_00[0x4];
-  f32 value; // 0x4
-  f32 Scale(f32 scale);
+    u8 unk_00[0x4];
+    f32 value; // 0x4
+    f32 Scale(f32 scale);
 };
 
 f32 Unk_005187e0_s::Scale(f32 scale) {
-  scale *= value;
-  return scale;
+    scale *= value;
+    return scale;
 }
 
 struct Unk_00518800_s {
-  u8 unk_00[0x4];
-  f32 value; // 0x4
-  f32 Get();
+    u8 unk_00[0x4];
+    f32 value; // 0x4
+    f32 Get();
 };
 
-f32 Unk_00518800_s::Get() { return value; }
+f32 Unk_00518800_s::Get() {
+    return value;
+}
 
 struct Unk_00518810_s {
-  u8 unk_00[0x8];
-  f32 f8; // 0x8
-  f32 fc; // 0xc
-  f32 Ratio();
+    u8 unk_00[0x8];
+    f32 f8; // 0x8
+    f32 fc; // 0xc
+    f32 Ratio();
 };
 
 f32 Unk_00518810_s::Ratio() {
-  f32 r = fc > 0.0f ? f8 / fc : 0.0f;
-  return r;
+    f32 r = fc > 0.0f ? f8 / fc : 0.0f;
+    return r;
 }
 
 struct WMSquare {
-  char pad0[0x22c];
-  f32 depth;
-  char pad230[0x9d4 - 0x230];
-  numtl_s *mtl9d4;
-  numtl_s *mtl9d8;
-  numtl_s *mtl9dc;
-  numtl_s *mtl9e0;
-  void FUN_0051ad10(const VuVec &pos, i32 alt, f32 alpha);
-  void FUN_0051ab40(const VuVec &pos, i32 a, i32 b, f32 alpha);
+    char pad0[0x22c];
+    f32 depth;
+    char pad230[0x9d4 - 0x230];
+    numtl_s *mtl9d4;
+    numtl_s *mtl9d8;
+    numtl_s *mtl9dc;
+    numtl_s *mtl9e0;
+    void FUN_0051ad10(const VuVec &pos, i32 alt, f32 alpha);
+    void FUN_0051ab40(const VuVec &pos, i32 a, i32 b, f32 alpha);
 };
 
 // Raw view of WorldMap for the pointer-frame grid.
 struct WMGrid {
-  char pad0[0x22c];
-  f32 depth;
-  char pad230[0x9c4 - 0x230];
-  numtl_s *mtl9c4;
-  numtl_s *mtl9c8;
-  numtl_s *mtl9cc;
-  numtl_s *mtl9d0;
-  void FUN_0051a1a0(const VuVec &pos, i32 count, f32 alpha);
+    char pad0[0x22c];
+    f32 depth;
+    char pad230[0x9c4 - 0x230];
+    numtl_s *mtl9c4;
+    numtl_s *mtl9c8;
+    numtl_s *mtl9cc;
+    numtl_s *mtl9d0;
+    void FUN_0051a1a0(const VuVec &pos, i32 count, f32 alpha);
 };
 
 extern const f32 g_unk0085f904 = 0.12f;
@@ -430,78 +456,84 @@ extern const i32 g_unk0085fafc[3] = {0, 10000, -10000};
 typedef f32(__thiscall *WMGridVFn)(void *self);
 
 void WorldMap::ActivateLevel(WORLDINFO_s *world) {
-  if (NuStrICmp((char *)world, level_name) == 0)
-    obj9bc = 0;
+    if (NuStrICmp((char *)world, level_name) == 0) {
+        obj9bc = 0;
+    }
 }
 
 void WorldMap::DumpLevel(WORLDINFO_s *world) {
-  WorldMapBase::DumpLevel(world);
-  if (NuStrICmp((char *)world, level_name) == 0) {
-    mode = 0;
-    i990 = 0;
-    if (mtl994 != 0)
-      mtl994 = 0;
-    if (mtl998 != 0) {
-      mtl998->tex_id = 0;
-      NuMtlUpdate(mtl998);
+    WorldMapBase::DumpLevel(world);
+    if (NuStrICmp((char *)world, level_name) == 0) {
+        mode = 0;
+        i990 = 0;
+        if (mtl994 != 0) {
+            mtl994 = 0;
+        }
+        if (mtl998 != 0) {
+            mtl998->tex_id = 0;
+            NuMtlUpdate(mtl998);
+        }
+        if (mtl99c != 0) {
+            mtl99c->tex_id = 0;
+            NuMtlUpdate(mtl99c);
+        }
+        if (mtl9a0 != 0) {
+            mtl9a0->tex_id = 0;
+            NuMtlUpdate(mtl9a0);
+        }
+        if (mtl9a4 != 0) {
+            mtl9a4->tex_id = 0;
+            NuMtlUpdate(mtl9a4);
+        }
+        if (scene != 0) {
+            NuGScnRemove(scene);
+            scene = 0;
+        }
     }
-    if (mtl99c != 0) {
-      mtl99c->tex_id = 0;
-      NuMtlUpdate(mtl99c);
-    }
-    if (mtl9a0 != 0) {
-      mtl9a0->tex_id = 0;
-      NuMtlUpdate(mtl9a0);
-    }
-    if (mtl9a4 != 0) {
-      mtl9a4->tex_id = 0;
-      NuMtlUpdate(mtl9a4);
-    }
-    if (scene != 0) {
-      NuGScnRemove(scene);
-      scene = 0;
-    }
-  }
 }
 
 void WorldMap::UpdateOverallMode() {
-  if (g_unk009c4870 == 0 && GetMenuID() == 0x10 &&
-      *(i16 *)g_unk00aca6c8 == episode_id) {
-    if (!IsInteractiveMode()) {
-      Hub_SetLevelSelectedCutscene(g_unk00944e54[episode_id]);
-      ToggleInteractive(1, 0);
+    if (g_unk009c4870 == 0 && GetMenuID() == 0x10 && *(i16 *)g_unk00aca6c8 == episode_id) {
+        if (!IsInteractiveMode()) {
+            Hub_SetLevelSelectedCutscene(g_unk00944e54[episode_id]);
+            ToggleInteractive(1, 0);
+        }
+        return;
     }
-    return;
-  }
-  if (MenuHasParentWithId(0x10) && *(i16 *)g_unk00aca6c8 == episode_id) {
-    i990 = 1;
-    mode = 2;
-    return;
-  }
-  if (mode != 0)
-    transition = 0.0f;
-  mode = 0;
-  i990 = 0;
+    if (MenuHasParentWithId(0x10) && *(i16 *)g_unk00aca6c8 == episode_id) {
+        i990 = 1;
+        mode = 2;
+        return;
+    }
+    if (mode != 0) {
+        transition = 0.0f;
+    }
+    mode = 0;
+    i990 = 0;
 }
 
 void UpdatePlayerCharacterIcons() {
-  for (i32 i = 0; i < 2; i++) {
-    if (Player[i] && Player[i]->p54 && PlayerID[i] >= 0 && CDataList &&
-        NuStrIStr(Player[i]->p54->file, "dummychar"))
-      Player[i]->p54->icon_model = CDataList[PlayerID[i]].icon_model;
-  }
+    for (i32 i = 0; i < 2; i++) {
+        if (Player[i] && Player[i]->p54 && PlayerID[i] >= 0 && CDataList && NuStrIStr(Player[i]->p54->file, "dummychar")) {
+            Player[i]->p54->icon_model = CDataList[PlayerID[i]].icon_model;
+        }
+    }
 }
 
 i32 WorldMap::IsBeaconVisible(int index) const {
-  WorldMapLocation *const &loc = beacons[index].location;
-  if (loc->area == 0)
+    WorldMapLocation *const &loc = beacons[index].location;
+    if (loc->area == 0) {
+        return 0;
+    }
+    if (index == current_location) {
+        return 0;
+    }
+    if (loc->open || loc->complete) {
+        return 1;
+    }
     return 0;
-  if (index == current_location)
-    return 0;
-  if (loc->open || loc->complete)
-    return 1;
-  return 0;
 }
+
 char *NuIToA(i32 value, char *buffer, i32 radix);
 
 #define BeaconProgress(b) ((f32)((b)->fc > 0.0f ? (b)->f8 / (b)->fc : 0.0f))
@@ -510,380 +542,347 @@ static const f32 kLocationSize = 0.06f;
 static const f32 kRingWidth = 0.005f;
 
 void WorldMap::RenderLocations() {
-  i32 count = location_count;
-  for (i32 i = 0; i < count; i++) {
-    if (!IsBeaconVisible(i)) {
-      continue;
-    }
-    WMBEACON_s *b = &beacons[i];
-    WorldMapLocation *loc = b->location;
-    u8 s20 = (u8)((1.0 - b->f4) * 16.0);
-    u8 s24 = (u8)((1.0 - b->f4) * 95.0);
-    u32 col1 = InteractiveDisplay::MakeColour32(g_unk00944f62, g_unk00944f62,
-                                                g_unk00944f62, s20, mtl974, 0);
-    u32 col2 = InteractiveDisplay::MakeColour32(g_unk00944f61, g_unk00944f61,
-                                                g_unk00944f61, s24, mtl974, 0);
+    i32 count = location_count;
+    for (i32 i = 0; i < count; i++) {
+        if (!IsBeaconVisible(i)) {
+            continue;
+        }
+        WMBEACON_s *b = &beacons[i];
+        WorldMapLocation *loc = b->location;
+        u8 s20 = (u8)((1.0 - b->f4) * 16.0);
+        u8 s24 = (u8)((1.0 - b->f4) * 95.0);
+        u32 col1 = InteractiveDisplay::MakeColour32(g_unk00944f62, g_unk00944f62, g_unk00944f62, s20, mtl974, 0);
+        u32 col2 = InteractiveDisplay::MakeColour32(g_unk00944f61, g_unk00944f61, g_unk00944f61, s24, mtl974, 0);
 
-    f32 r = (f32)(b->f4 * 0.35f);
-    Unk005c5050(&loc->pos.x, r, kRingWidth, 0x40, mtl974, col2);
-    f32 r2 = (f32)(b->f4 * 0.35f);
-    Unk005c5050(&loc->pos.x, (f32)(r2 - kRingWidth), kRingWidth, 0x40, mtl974,
-                col2);
-    f32 d1 = (f32)(depth + 0.05f);
-    depth = d1;
-    u8 hi;
-    if (loc9b0 != 0 && loc9b0->area != b->location->area) {
-      hi = (u8)(f9b8 * 128.0);
-    } else {
-      hi = 0x80;
-    }
-    u32 colour = b->location->complete == 0
-                     ? ((Color_00518680 *)this)->Pack(hi)
-                     : ((Color_005185f0 *)this)->Pack(hi);
-    RenderSquare(loc->pos, kLocationSize, colour, mtl998, d1);
-    f32 d_pop = (f32)(depth - 0.05f);
-    depth = d_pop;
+        f32 r = (f32)(b->f4 * 0.35f);
+        Unk005c5050(&loc->pos.x, r, kRingWidth, 0x40, mtl974, col2);
+        f32 r2 = (f32)(b->f4 * 0.35f);
+        Unk005c5050(&loc->pos.x, (f32)(r2 - kRingWidth), kRingWidth, 0x40, mtl974, col2);
+        f32 d1 = (f32)(depth + 0.05f);
+        depth = d1;
+        u8 hi;
+        if (loc9b0 != 0 && loc9b0->area != b->location->area) {
+            hi = (u8)(f9b8 * 128.0);
+        } else {
+            hi = 0x80;
+        }
+        u32 colour = b->location->complete == 0 ? ((Color_00518680 *)this)->Pack(hi) : ((Color_005185f0 *)this)->Pack(hi);
+        RenderSquare(loc->pos, kLocationSize, colour, mtl998, d1);
+        f32 d_pop = (f32)(depth - 0.05f);
+        depth = d_pop;
 
-    f32 u = (f32)(1.0 - BeaconProgress(b));
-    f32 sv = 0.0f > NuSinApprox((i32)(BeaconProgress(b) * 360.0 *
-                                      182.04444885253906 * 3.0))
-                 ? 0.0f
-                 : NuSinApprox((i32)(BeaconProgress(b) * 360.0 *
-                                     182.04444885253906 * 3.0));
-    f32 v = sv * u;
-    if (b->location->complete == 0) {
-      colour = ((Color_00518680 *)this)->Pack((u8)(i32)(hi * v));
-    } else {
-      colour = ((Color_005185f0 *)this)->Pack((u8)(i32)(hi * v));
-    }
-    RenderSquare(loc->pos, 0.089999996f, colour, mtl99c, d_pop);
+        f32 u = (f32)(1.0 - BeaconProgress(b));
+        f32 sv = 0.0f > NuSinApprox((i32)(BeaconProgress(b) * 360.0 * 182.04444885253906 * 3.0))
+                     ? 0.0f
+                     : NuSinApprox((i32)(BeaconProgress(b) * 360.0 * 182.04444885253906 * 3.0));
+        f32 v = sv * u;
+        if (b->location->complete == 0) {
+            colour = ((Color_00518680 *)this)->Pack((u8)(i32)(hi * v));
+        } else {
+            colour = ((Color_005185f0 *)this)->Pack((u8)(i32)(hi * v));
+        }
+        RenderSquare(loc->pos, 0.089999996f, colour, mtl99c, d_pop);
 
-    depth += 0.05f;
-    depth += 0.05f;
-    RenderSolidCircle((IDVEC2_s *)loc, (f32)(b->f4 * 0.35f), 0x40, mtl974,
-                      col1);
-    char buf[3];
-    NuIToA(((i32)((i8)((u8 *)b->location->area)[0x8f])) + 1, buf, 10);
-    f32 saved = depth;
-    depth = f988;
-    f32 s = (f32)(v * 0.012f * u + 0.03f);
-    RenderText(buf, &loc->pos.x, s, 0, 0xff, 0xff, 0xff, hi, 0, 0);
-    depth = (f32)(saved + 0.05f);
-  }
-  depth = (f32)(depth + 0.05f);
+        depth += 0.05f;
+        depth += 0.05f;
+        RenderSolidCircle((IDVEC2_s *)loc, (f32)(b->f4 * 0.35f), 0x40, mtl974, col1);
+        char buf[3];
+        NuIToA(((i32)((i8)((u8 *)b->location->area)[0x8f])) + 1, buf, 10);
+        f32 saved = depth;
+        depth = f988;
+        f32 s = (f32)(v * 0.012f * u + 0.03f);
+        RenderText(buf, &loc->pos.x, s, 0, 0xff, 0xff, 0xff, hi, 0, 0);
+        depth = (f32)(saved + 0.05f);
+    }
+    depth = (f32)(depth + 0.05f);
 }
 
 char *WorldMap::GetPointerSpecialName(WORLDINFO_s *world, int pointer) const {
-  char *suffix = "A";
-  if (pointer == 1)
-    suffix = "B";
-  else if (pointer == 2)
-    suffix = "C";
-  if (NuStrIStr((char *)world, "batcave_f") != 0)
-    NuSPrintf(g_unk009ce69c, "villain_pointer_%s", suffix);
-  else
-    NuSPrintf(g_unk009ce69c, "hero_pointer_%s", suffix);
-  return g_unk009ce69c;
+    char *suffix = "A";
+    if (pointer == 1) {
+        suffix = "B";
+    } else if (pointer == 2) {
+        suffix = "C";
+    }
+    if (NuStrIStr((char *)world, "batcave_f") != 0) {
+        NuSPrintf(g_unk009ce69c, "villain_pointer_%s", suffix);
+    } else {
+        NuSPrintf(g_unk009ce69c, "hero_pointer_%s", suffix);
+    }
+    return g_unk009ce69c;
 }
 
 typedef f32(__thiscall *WMVFn)(WorldMap *self);
 
 void WorldMap::RenderPointer() {
-  {
-    f32 size = GetPointerRadius() +
-               (GetPointerRadiusWithScale() - GetPointerRadius()) * 1.3f;
-    RenderSquare(
-        GetPointerPos(), size * 2.0f,
-        InteractiveDisplay::MakeColour32(0xff, 0xff, 0xff, 0x3c, mtl994, 0),
-        mtl994, depth);
-  }
-  depth += 0.05f;
-  ((PointerDisplay *)this)->Unk0067abc0(1.0f, 1.0f);
-  i32 count = location_count;
-  VuVec line[2];
-  VuVec axis; // never read, in the Mac build too
-  axis = VuVec_X / GetDisplayAspectRatio();
-  {
-    VuVec placed[10];
-    i32 placed_count = 0;
-    for (i32 i = 0; i < count; i++) {
-      if (IsBeaconVisible(i)) {
-        WMBEACON_s *b = &beacons[i];
-        WorldMapLocation *loc = b->location;
-        VuVec dir;
-        dir = loc->pos - GetPointerPos();
-        dir.z = dir.w = 0.0f;
-        NuVec4NormInline(&dir.x, &dir.x);
-        line[0] = dir * (GetPointerRadius() + 0.0075f);
-        line->x /= GetDisplayAspectRatio();
-        f32 inner_len = line[0].Length();
-        line[0] += GetPointerPos();
-        line[1] = (GetPointerRadiusWithScale() - 0.0075f) * dir;
-        line[1].x /= GetDisplayAspectRatio();
-        f32 outer_len = line[1].Length();
-        line[1] += GetPointerPos();
-        if (outer_len > inner_len) {
-          u32 color = InteractiveDisplay::MakeColour32(0xff, 0xff, 0xff, 0x5a,
-                                                       mtl974, 0);
-          VuVec mid = 0.5f * (line[1] + line[0]);
-          f32 r = (GetPointerRadiusWithScale() - GetPointerRadius()) * 0.5f -
-                  0.0075f;
-          for (i32 k = 0; k < placed_count; k++) {
-            if ((mid - placed[k]).Length() < r * 2.0f) {
-              depth += 0.05f;
-              break;
+    {
+        f32 size = GetPointerRadius() + (GetPointerRadiusWithScale() - GetPointerRadius()) * 1.3f;
+        RenderSquare(GetPointerPos(), size * 2.0f, InteractiveDisplay::MakeColour32(0xff, 0xff, 0xff, 0x3c, mtl994, 0), mtl994, depth);
+    }
+    depth += 0.05f;
+    ((PointerDisplay *)this)->Unk0067abc0(1.0f, 1.0f);
+    i32 count = location_count;
+    VuVec line[2];
+    VuVec axis; // never read, in the Mac build too
+    axis = VuVec_X / GetDisplayAspectRatio();
+    {
+        VuVec placed[10];
+        i32 placed_count = 0;
+        for (i32 i = 0; i < count; i++) {
+            if (IsBeaconVisible(i)) {
+                WMBEACON_s *b = &beacons[i];
+                WorldMapLocation *loc = b->location;
+                VuVec dir;
+                dir = loc->pos - GetPointerPos();
+                dir.z = dir.w = 0.0f;
+                NuVec4NormInline(&dir.x, &dir.x);
+                line[0] = dir * (GetPointerRadius() + 0.0075f);
+                line->x /= GetDisplayAspectRatio();
+                f32 inner_len = line[0].Length();
+                line[0] += GetPointerPos();
+                line[1] = (GetPointerRadiusWithScale() - 0.0075f) * dir;
+                line[1].x /= GetDisplayAspectRatio();
+                f32 outer_len = line[1].Length();
+                line[1] += GetPointerPos();
+                if (outer_len > inner_len) {
+                    u32 color = InteractiveDisplay::MakeColour32(0xff, 0xff, 0xff, 0x5a, mtl974, 0);
+                    VuVec mid = 0.5f * (line[1] + line[0]);
+                    f32 r = (GetPointerRadiusWithScale() - GetPointerRadius()) * 0.5f - 0.0075f;
+                    for (i32 k = 0; k < placed_count; k++) {
+                        if ((mid - placed[k]).Length() < r * 2.0f) {
+                            depth += 0.05f;
+                            break;
+                        }
+                    }
+                    RenderSolidCircle((IDVEC2_s *)&mid, r, 16, mtl974, color);
+                    placed[placed_count] = mid;
+                    placed_count++;
+                }
             }
-          }
-          RenderSolidCircle((IDVEC2_s *)&mid, r, 16, mtl974, color);
-          placed[placed_count] = mid;
-          placed_count++;
         }
-      }
     }
-  }
-  {
-    u32 color =
-        InteractiveDisplay::MakeColour32(0xff, 0xff, 0xff, 0x20, mtl974, 0);
-    f32 r = GetPointerRadiusWithScale() + 0.01f;
-    f32 saved = depth;
-    if (area954 != 0) {
-      depth = location_depth;
+    {
+        u32 color = InteractiveDisplay::MakeColour32(0xff, 0xff, 0xff, 0x20, mtl974, 0);
+        f32 r = GetPointerRadiusWithScale() + 0.01f;
+        f32 saved = depth;
+        if (area954 != 0) {
+            depth = location_depth;
+        }
+        line[0] = line[1] = GetPointerPos();
+        line->y -= r;
+        line[1].y = 0.0f;
+        Unk005c5640(&line->x, 2, 1, 0.0025f, 1.0f, mtl974, color, 0, 0, 0, 0);
+        line->y += r * 2.0f;
+        line[1].y = 1.0f;
+        Unk005c5640(&line->x, 2, 1, 0.0025f, 1.0f, mtl974, color, 0, 0, 0, 0);
+        line[1] = line[0] = GetPointerPos();
+        line->x -= r / GetDisplayAspectRatio();
+        line[1].x = 0.0f;
+        Unk005c5640(&line->x, 2, 1, 0.0025f, 1.0f, mtl974, color, 0, 0, 0, 0);
+        line->x += r * 2.0f / GetDisplayAspectRatio();
+        line[1].x = 1.0f;
+        Unk005c5640(&line->x, 2, 1, 0.0025f, 1.0f, mtl974, color, 0, 0, 0, 0);
+        if (area954 != 0) {
+            depth = saved;
+        }
     }
-    line[0] = line[1] = GetPointerPos();
-    line->y -= r;
-    line[1].y = 0.0f;
-    Unk005c5640(&line->x, 2, 1, 0.0025f, 1.0f, mtl974, color, 0, 0, 0, 0);
-    line->y += r * 2.0f;
-    line[1].y = 1.0f;
-    Unk005c5640(&line->x, 2, 1, 0.0025f, 1.0f, mtl974, color, 0, 0, 0, 0);
-    line[1] = line[0] = GetPointerPos();
-    line->x -= r / GetDisplayAspectRatio();
-    line[1].x = 0.0f;
-    Unk005c5640(&line->x, 2, 1, 0.0025f, 1.0f, mtl974, color, 0, 0, 0, 0);
-    line->x += r * 2.0f / GetDisplayAspectRatio();
-    line[1].x = 1.0f;
-    Unk005c5640(&line->x, 2, 1, 0.0025f, 1.0f, mtl974, color, 0, 0, 0, 0);
-    if (area954 != 0) {
-      depth = saved;
-    }
-  }
 }
 
 static const f32 kHeroInfoDimAlpha = 0.3f;
 
 void WorldMap::RenderTrueHeroInfo(f32 dt) {
-  VuVec pos;
-  f32 target;
-  void *area = area954;
-  WorldMapLocation *loc = GetLocation((const AREADATA_s *)area);
-  if ((i32)loc != i9b4) {
-    if (loc != 0) {
-      Unk005c4090(&pos.x, &loc->pos.x);
-      GameAudio_PlaySfx(0xbf, (nuvec_s *)&pos, 0, 0);
-    } else if (loc9b0 != 0) {
-      Unk005c4090(&pos.x, &loc9b0->pos.x);
-      GameAudio_PlaySfx(0xc0, (nuvec_s *)&pos, 0, 0);
+    VuVec pos;
+    f32 target;
+    void *area = area954;
+    WorldMapLocation *loc = GetLocation((const AREADATA_s *)area);
+    if ((i32)loc != i9b4) {
+        if (loc != 0) {
+            Unk005c4090(&pos.x, &loc->pos.x);
+            GameAudio_PlaySfx(0xbf, (nuvec_s *)&pos, 0, 0);
+        } else if (loc9b0 != 0) {
+            Unk005c4090(&pos.x, &loc9b0->pos.x);
+            GameAudio_PlaySfx(0xc0, (nuvec_s *)&pos, 0, 0);
+        }
+        i9b4 = (i32)loc;
     }
-    i9b4 = (i32)loc;
-  }
-  loc9b0 = loc != 0 ? loc : loc9b0;
-  if (loc != 0 && GetMenuID() != 0x13) {
-    target = 1.0f;
-  } else {
-    target = 0.0f;
-  }
-  f9ac = SeekValF(f9ac, target, (f32)(dt * 500.0));
-  if (loc != 0) {
-    target = kHeroInfoDimAlpha;
-  } else {
-    target = 1.0f;
-  }
-  f9b8 = SeekValF(f9b8, target, (f32)(dt * 250.0));
+    loc9b0 = loc != 0 ? loc : loc9b0;
+    if (loc != 0 && GetMenuID() != 0x13) {
+        target = 1.0f;
+    } else {
+        target = 0.0f;
+    }
+    f9ac = SeekValF(f9ac, target, (f32)(dt * 500.0));
+    if (loc != 0) {
+        target = kHeroInfoDimAlpha;
+    } else {
+        target = 1.0f;
+    }
+    f9b8 = SeekValF(f9b8, target, (f32)(dt * 250.0));
 }
 
 VuVec FUN_0051a0a0(const VuVec &v, f32 s) {
-  VuVec r = VuVec_Zero;
-  f32 q = v.y / v.x;
-  f32 t = 1.0f + q * q * s * s;
-  f32 u = t / (s * s);
-  f32 w = 1.0f / u;
-  r.x = NuFsqrt(w);
-  if (v.x < 0.0f) {
-    r.x = (f32)(r.x * -1.0);
-  }
-  r.y = r.x * q;
-  return r;
+    VuVec r = VuVec_Zero;
+    f32 q = v.y / v.x;
+    f32 t = 1.0f + q * q * s * s;
+    f32 u = t / (s * s);
+    f32 w = 1.0f / u;
+    r.x = NuFsqrt(w);
+    if (v.x < 0.0f) {
+        r.x = (f32)(r.x * -1.0);
+    }
+    r.y = r.x * q;
+    return r;
 }
 
 // 2x5 grid of small squares along the pointer frame; count lit squares use the
 // bright material.
 void WMGrid::FUN_0051a1a0(const VuVec &pos, i32 count, f32 alpha) {
-  static f32 width = g_unk0085f904;
-  const VuVec &right = VuVec_X;
-  const VuVec &up = VuVec_Y;
-  u8 a = (u8)(alpha * 128.0);
-  f32 size =
-      (f32)(g_unk00944f28 / (f64)(*(WMGridVFn *)(*(char **)this + 0x44))(this));
-  f32 step = (width - size) / 5.0f;
-  f32 height = g_unk00944f30 * 0.5f;
-  VuVec corner =
-      pos - right * (width * 0.5f - size) - up * 0.5f * g_unk00944f30;
-  for (i32 i = 0; i < 2; i++) {
-    for (i32 j = 0; j < 5; j++) {
-      VuVec lo = corner + right * (j * step - g_unk00944f2c) +
-                 up * (i * height - g_unk00944f2c);
-      lo.z = lo.w = 0.0f;
-      VuVec hi = lo + right * (step - g_unk00944f2c * 2.0f) +
-                 up * (height - g_unk00944f2c * 2.0f);
-      hi.z = hi.w = 1.0f;
-      numtl_s *mtl = count > 0 ? mtl9d0 : mtl9cc;
-      u8 al = count > 0 ? a : (u8)(a * 0.4f);
-      f32 d = depth;
-      ((InteractiveDisplay *)this)
-          ->Unk005c47c0(
-              (IDVEC2_s *)&lo, (IDVEC2_s *)&hi,
-              InteractiveDisplay::MakeColour32(0xff, 0xff, 0xff, al, mtl, 0),
-              mtl, d, 0);
-      count--;
+    static f32 width = g_unk0085f904;
+    const VuVec &right = VuVec_X;
+    const VuVec &up = VuVec_Y;
+    u8 a = (u8)(alpha * 128.0);
+    f32 size = (f32)(g_unk00944f28 / (f64)(*(WMGridVFn *)(*(char **)this + 0x44))(this));
+    f32 step = (width - size) / 5.0f;
+    f32 height = g_unk00944f30 * 0.5f;
+    VuVec corner = pos - right * (width * 0.5f - size) - up * 0.5f * g_unk00944f30;
+    for (i32 i = 0; i < 2; i++) {
+        for (i32 j = 0; j < 5; j++) {
+            VuVec lo = corner + right * (j * step - g_unk00944f2c) + up * (i * height - g_unk00944f2c);
+            lo.z = lo.w = 0.0f;
+            VuVec hi = lo + right * (step - g_unk00944f2c * 2.0f) + up * (height - g_unk00944f2c * 2.0f);
+            hi.z = hi.w = 1.0f;
+            numtl_s *mtl = count > 0 ? mtl9d0 : mtl9cc;
+            u8 al = count > 0 ? a : (u8)(a * 0.4f);
+            f32 d = depth;
+            ((InteractiveDisplay *)this)
+                ->Unk005c47c0((IDVEC2_s *)&lo, (IDVEC2_s *)&hi, InteractiveDisplay::MakeColour32(0xff, 0xff, 0xff, al, mtl, 0), mtl, d, 0);
+            count--;
+        }
     }
-  }
-  VuVec p = corner - right * (size + g_unk00944f2c * 2.0f) +
-            up * 0.5f * (g_unk00944f30 - g_unk00944f28);
-  VuVec q = p + right * size + up * (g_unk00944f28 - g_unk00944f2c * 2.0f);
-  VuVec centre = (p + q) * 0.5f;
-  numtl_s *mtl = count >= 0 ? mtl9c8 : mtl9c4;
-  {
-    u32 color = InteractiveDisplay::MakeColour32(0xff, 0xff, 0xff, a, mtl, 0);
-    ((InteractiveDisplay *)this)
-        ->RenderSquare(centre, g_unk00944f28, color, mtl, depth);
-  }
+    VuVec p = corner - right * (size + g_unk00944f2c * 2.0f) + up * 0.5f * (g_unk00944f30 - g_unk00944f28);
+    VuVec q = p + right * size + up * (g_unk00944f28 - g_unk00944f2c * 2.0f);
+    VuVec centre = (p + q) * 0.5f;
+    numtl_s *mtl = count >= 0 ? mtl9c8 : mtl9c4;
+    {
+        u32 color = InteractiveDisplay::MakeColour32(0xff, 0xff, 0xff, a, mtl, 0);
+        ((InteractiveDisplay *)this)->RenderSquare(centre, g_unk00944f28, color, mtl, depth);
+    }
 }
 
 void WMSquare::FUN_0051ab40(const VuVec &pos, i32 a, i32 b, f32 alpha) {
-  u8 al = (u8)(alpha * 128.0);
-  i32 sel = (a != 0 || b != 0);
-  VuVec p = pos;
-  numtl_s *mtl = sel ? mtl9d8 : mtl9d4;
-  if (mtl != 0) {
-    u32 color = InteractiveDisplay::MakeColour32(0xff, 0xff, 0xff, al, mtl, 0);
-    ((InteractiveDisplay *)this)
-        ->RenderSquare(p, g_unk00944f28, color, mtl, depth);
-  }
+    u8 al = (u8)(alpha * 128.0);
+    i32 sel = (a != 0 || b != 0);
+    VuVec p = pos;
+    numtl_s *mtl = sel ? mtl9d8 : mtl9d4;
+    if (mtl != 0) {
+        u32 color = InteractiveDisplay::MakeColour32(0xff, 0xff, 0xff, al, mtl, 0);
+        ((InteractiveDisplay *)this)->RenderSquare(p, g_unk00944f28, color, mtl, depth);
+    }
 }
 
 void WMSquare::FUN_0051ad10(const VuVec &pos, i32 alt, f32 alpha) {
-  u8 a = (u8)(alpha * 128.0);
-  VuVec p = pos;
-  numtl_s *mtl = alt ? mtl9e0 : mtl9dc;
-  {
-    u32 color = InteractiveDisplay::MakeColour32(0xff, 0xff, 0xff, a, mtl, 0);
-    ((InteractiveDisplay *)this)
-        ->RenderSquare(p, g_unk00944f28, color, mtl, depth);
-  }
+    u8 a = (u8)(alpha * 128.0);
+    VuVec p = pos;
+    numtl_s *mtl = alt ? mtl9e0 : mtl9dc;
+    {
+        u32 color = InteractiveDisplay::MakeColour32(0xff, 0xff, 0xff, a, mtl, 0);
+        ((InteractiveDisplay *)this)->RenderSquare(p, g_unk00944f28, color, mtl, depth);
+    }
 }
 
 void WorldMap::RenderFadeLayer() {
-  VuVec pos;
-  if (!(f9a8 < 0.001f)) {
-    numtl_s *mtl = (numtl_s *)white_noise_mtl;
-    pos.x = (f32)(g_unk00944f10[0] * 0.5);
-    pos.y = (f32)(g_unk00944f10[1] * 0.5);
-    pos.z = (f32)(g_unk00944f10[2] * 0.5);
-    u8 al = (u8)(f9a8 * 128.0);
-    u32 color = InteractiveDisplay::MakeColour32(0, 0, 0, al, mtl, 0);
-    numtl_s *m2 = (numtl_s *)white_noise_mtl;
-    f32 depth_ = depth;
-    RenderRectangle((IDVEC2_s *)&pos, GetDisplayAspectRatio(), 1.0f, &color, m2,
-                    depth_);
-  }
+    VuVec pos;
+    if (!(f9a8 < 0.001f)) {
+        numtl_s *mtl = (numtl_s *)white_noise_mtl;
+        pos.x = (f32)(g_unk00944f10[0] * 0.5);
+        pos.y = (f32)(g_unk00944f10[1] * 0.5);
+        pos.z = (f32)(g_unk00944f10[2] * 0.5);
+        u8 al = (u8)(f9a8 * 128.0);
+        u32 color = InteractiveDisplay::MakeColour32(0, 0, 0, al, mtl, 0);
+        numtl_s *m2 = (numtl_s *)white_noise_mtl;
+        f32 depth_ = depth;
+        RenderRectangle((IDVEC2_s *)&pos, GetDisplayAspectRatio(), 1.0f, &color, m2, depth_);
+    }
 }
 
 void WorldMap::InitializePerm(char *name, variptr_u *buf, variptr_u *end) {
-  WorldMapBase::InitializePerm(name, buf, end);
-  i32 count = location_count;
-  beacons = (WMBEACON_s *)buf->void_ptr;
-  buf->addr += count * sizeof(WMBEACON_s);
-  for (i32 i = 0; i < count; i++) {
-    f32 base = (f32)i / (f32)count;
-    f32 pos = base + (NuRandFloat() - 0.5f) / (f32)count;
-    WMBEACON_s *beacon = &beacons[i];
-    beacon->location = &locations[i];
-    beacon->i10 = 0;
-    beacon->fc = 0.0f;
-    beacon->f8 = 0.0f;
-    beacon->f4 = pos;
-  }
-  f984 = 1.0f;
-  f988 = 0.0f;
-  location_depth = 0.0f;
-  mtl994 = 0;
-  mtl998 = DynamicMaterialManager::m_oSingleton.GetMaterial(
-      "stuff/interactivedisplay/worldmap/map_locations/map_location_outer",
-      level_name, 2);
-  mtl99c = DynamicMaterialManager::m_oSingleton.GetMaterial(
-      "stuff/interactivedisplay/worldmap/map_locations/map_location_inner",
-      level_name, 2);
-  mtl9a0 = DynamicMaterialManager::m_oSingleton.GetMaterial(
-      "stuff/interactivedisplay/worldmap/map_icons/rescue_no", level_name, 3);
-  mtl9a4 = DynamicMaterialManager::m_oSingleton.GetMaterial(
-      "stuff/interactivedisplay/worldmap/map_icons/rescue_yes", level_name, 3);
-  scene = 0;
-  i9b4 = 0;
-  f9ac = 0.0f;
-  loc9b0 = &locations[1];
-  f9b8 = 1.0f;
-  f9a8 = 0.0f;
-  obj9bc = 0;
+    WorldMapBase::InitializePerm(name, buf, end);
+    i32 count = location_count;
+    beacons = (WMBEACON_s *)buf->void_ptr;
+    buf->addr += count * sizeof(WMBEACON_s);
+    for (i32 i = 0; i < count; i++) {
+        f32 base = (f32)i / (f32)count;
+        f32 pos = base + (NuRandFloat() - 0.5f) / (f32)count;
+        WMBEACON_s *beacon = &beacons[i];
+        beacon->location = &locations[i];
+        beacon->i10 = 0;
+        beacon->fc = 0.0f;
+        beacon->f8 = 0.0f;
+        beacon->f4 = pos;
+    }
+    f984 = 1.0f;
+    f988 = 0.0f;
+    location_depth = 0.0f;
+    mtl994 = 0;
+    mtl998 = DynamicMaterialManager::m_oSingleton.GetMaterial("stuff/interactivedisplay/worldmap/map_locations/map_location_outer",
+                                                              level_name, 2);
+    mtl99c = DynamicMaterialManager::m_oSingleton.GetMaterial("stuff/interactivedisplay/worldmap/map_locations/map_location_inner",
+                                                              level_name, 2);
+    mtl9a0 = DynamicMaterialManager::m_oSingleton.GetMaterial("stuff/interactivedisplay/worldmap/map_icons/rescue_no", level_name, 3);
+    mtl9a4 = DynamicMaterialManager::m_oSingleton.GetMaterial("stuff/interactivedisplay/worldmap/map_icons/rescue_yes", level_name, 3);
+    scene = 0;
+    i9b4 = 0;
+    f9ac = 0.0f;
+    loc9b0 = &locations[1];
+    f9b8 = 1.0f;
+    f9a8 = 0.0f;
+    obj9bc = 0;
 }
 
 void WorldMap::InitializeLevel(WORLDINFO_s *world) {
-  WorldMapBase::InitializeLevel(world);
-  if (NuStrICmp((char *)world, level_name) == 0) {
-    nuhspecial_s sp;
-    mtl994 = 0;
-    NuSpecialFind(scene958, &sp, "circle_a", 0);
-    if (NuSpecialExistsFn(&sp))
-      mtl994 = NuSpecialGetMtl(&sp, 0);
-    if (mtl998 != 0) {
-      mtl998->tex_id = HiresTextureManager::m_oSingleton.GetTexture_Internal(
-          "stuff/interactivedisplay/worldmap/map_locations/map_location_outer",
-          world);
-      NuMtlUpdate(mtl998);
+    WorldMapBase::InitializeLevel(world);
+    if (NuStrICmp((char *)world, level_name) == 0) {
+        nuhspecial_s sp;
+        mtl994 = 0;
+        NuSpecialFind(scene958, &sp, "circle_a", 0);
+        if (NuSpecialExistsFn(&sp)) {
+            mtl994 = NuSpecialGetMtl(&sp, 0);
+        }
+        if (mtl998 != 0) {
+            mtl998->tex_id = HiresTextureManager::m_oSingleton.GetTexture_Internal(
+                "stuff/interactivedisplay/worldmap/map_locations/map_location_outer", world);
+            NuMtlUpdate(mtl998);
+        }
+        if (mtl99c != 0) {
+            mtl99c->tex_id = HiresTextureManager::m_oSingleton.GetTexture_Internal(
+                "stuff/interactivedisplay/worldmap/map_locations/map_location_inner", world);
+            NuMtlUpdate(mtl99c);
+        }
+        if (mtl9a0 != 0) {
+            mtl9a0->tex_id =
+                HiresTextureManager::m_oSingleton.GetTexture_Internal("stuff/interactivedisplay/worldmap/map_icons/rescue_no", world);
+            NuMtlUpdate(mtl9a0);
+        }
+        if (mtl9a4 != 0) {
+            mtl9a4->tex_id =
+                HiresTextureManager::m_oSingleton.GetTexture_Internal("stuff/interactivedisplay/worldmap/map_icons/rescue_yes", world);
+            NuMtlUpdate(mtl9a4);
+        }
+        i32 plane = NuMtlSetCurrentRenderPlane(3);
+        scene = NuGScnRead(&world->buffer_ptr, world->buffer_end, "stuff\\interactivedisplay\\worldmap\\map_icons\\map_icons.gsc");
+        NuMtlSetCurrentRenderPlane(plane);
+        char *names[8] = {"minkit_OFF", "minikit_ON", "bar_OFF", "bar_ON", "truehero_OFF", "truehero_ON", "redBrick_OFF", "redBrick_ON"};
+        if (scene != 0) {
+            for (i32 i = 0; i < 8; i++) {
+                icons[i] = GetFirstSpecialMaterial(scene, names[i]);
+            }
+        }
+        f9ac = 0.0f;
+        loc9b0 = &locations[1];
+        obj9bc = 0;
+        f9b8 = 1.0f;
+        f9a8 = 0.0f;
     }
-    if (mtl99c != 0) {
-      mtl99c->tex_id = HiresTextureManager::m_oSingleton.GetTexture_Internal(
-          "stuff/interactivedisplay/worldmap/map_locations/map_location_inner",
-          world);
-      NuMtlUpdate(mtl99c);
-    }
-    if (mtl9a0 != 0) {
-      mtl9a0->tex_id = HiresTextureManager::m_oSingleton.GetTexture_Internal(
-          "stuff/interactivedisplay/worldmap/map_icons/rescue_no", world);
-      NuMtlUpdate(mtl9a0);
-    }
-    if (mtl9a4 != 0) {
-      mtl9a4->tex_id = HiresTextureManager::m_oSingleton.GetTexture_Internal(
-          "stuff/interactivedisplay/worldmap/map_icons/rescue_yes", world);
-      NuMtlUpdate(mtl9a4);
-    }
-    i32 plane = NuMtlSetCurrentRenderPlane(3);
-    scene = NuGScnRead(
-        &world->buffer_ptr, world->buffer_end,
-        "stuff\\interactivedisplay\\worldmap\\map_icons\\map_icons.gsc");
-    NuMtlSetCurrentRenderPlane(plane);
-    char *names[8] = {"minkit_OFF",   "minikit_ON",   "bar_OFF",
-                      "bar_ON",       "truehero_OFF", "truehero_ON",
-                      "redBrick_OFF", "redBrick_ON"};
-    if (scene != 0) {
-      for (i32 i = 0; i < 8; i++)
-        icons[i] = GetFirstSpecialMaterial(scene, names[i]);
-    }
-    f9ac = 0.0f;
-    loc9b0 = &locations[1];
-    obj9bc = 0;
-    f9b8 = 1.0f;
-    f9a8 = 0.0f;
-  }
 }
 
 extern char **TTab;
@@ -893,7 +892,9 @@ i32 SuperCounter_AreaStatus(i32 id, struct SUPERCOUNTER *obj, u16 *mask);
 
 // Passes a constant through, so that a static's initialiser is not folded into
 // its image and runs on first use.
-static inline f32 AtRunTime(f32 v) { return v; }
+static inline f32 AtRunTime(f32 v) {
+    return v;
+}
 
 extern i32 AREACOUNT;
 struct AREASAVE_s;
@@ -908,187 +909,176 @@ static const f32 kFadeLayerAlpha = 0.5f;
 static const f32 kPointerIdleScale = 1.5f;
 
 void WorldMap::Update(f32 dt) {
-  for (i32 i = 0; i < AREACOUNT; i++) {
-    SetAreaOpenComplete(i, Game_AreaSave[i].open,
-                        Game_->areas[i].area_complete);
-  }
-  UpdateOverallMode();
-  UpdatePlayerCharacterIcons();
-  WorldMapBase::Update(dt);
-  RenderTrueHeroInfo(dt);
-  for (i32 j = 0; j < location_count; j++) {
-    WorldMapLocation *loc = beacons[j].location;
-    WMBEACON_s *b = &beacons[j];
-    if (loc->area != 0 && j != current_location &&
-        (loc->open != 0 || loc->complete != 0)) {
-      f32 t = 1.0f - b->f4 * (1.0 - 0.15f);
-      b->f4 = t * FRAMETIME + b->f4;
-      b->f8 = b->f8 + FRAMETIME;
-      if (b->f4 > 1.0f) {
-        i32 k = b->i10;
-        b->f4 = 0.0f;
-        if (k < 2) {
-          f32 v;
-          if (k == 1) {
-            v = b->f8;
-          } else {
-            v = b->fc;
-          }
-          b->i10 = k + 1;
-          b->fc = v;
+    for (i32 i = 0; i < AREACOUNT; i++) {
+        SetAreaOpenComplete(i, Game_AreaSave[i].open, Game_->areas[i].area_complete);
+    }
+    UpdateOverallMode();
+    UpdatePlayerCharacterIcons();
+    WorldMapBase::Update(dt);
+    RenderTrueHeroInfo(dt);
+    for (i32 j = 0; j < location_count; j++) {
+        WorldMapLocation *loc = beacons[j].location;
+        WMBEACON_s *b = &beacons[j];
+        if (loc->area != 0 && j != current_location && (loc->open != 0 || loc->complete != 0)) {
+            f32 t = 1.0f - b->f4 * (1.0 - 0.15f);
+            b->f4 = t * FRAMETIME + b->f4;
+            b->f8 = b->f8 + FRAMETIME;
+            if (b->f4 > 1.0f) {
+                i32 k = b->i10;
+                b->f4 = 0.0f;
+                if (k < 2) {
+                    f32 v;
+                    if (k == 1) {
+                        v = b->f8;
+                    } else {
+                        v = b->fc;
+                    }
+                    b->i10 = k + 1;
+                    b->fc = v;
+                }
+                b->f8 = 0.0f;
+            }
+            if (IsInteractiveMode() != 0 && beacons[j].f4 == 0.0f) {
+                VuVec pos;
+                Unk005c4090(&pos.x, &beacons[j].location->pos.x);
+                GameAudio_PlaySfx(0xc1, (nuvec_s *)&pos, 0, 0);
+            }
         }
-        b->f8 = 0.0f;
-      }
-      if (IsInteractiveMode() != 0 && beacons[j].f4 == 0.0f) {
-        VuVec pos;
-        Unk005c4090(&pos.x, &beacons[j].location->pos.x);
-        GameAudio_PlaySfx(0xc1, (nuvec_s *)&pos, 0, 0);
-      }
     }
-  }
-  f32 target = area954 != 0 ? 1.0f : kPointerIdleScale;
-  f32 rate = (f32)(dt * 250.0);
-  f984 = SeekValF(f984, target, rate);
-  for (i32 n = 0; n < 3; n++) {
-    tick968[n] += (i32)(g_unk0085fafc[n] * dt);
-  }
-  f32 target2 = mode == 2 ? kFadeLayerAlpha : 0.0f;
-  if (IsInteractiveMode() != 0 || mode == 2) {
-    f9a8 = SeekValF(f9a8, target2, rate);
-  }
-  if (WORLD != 0) {
-    char *obj = obj9bc;
-    if (obj == 0) {
-      obj = (char *)GetNamedGameObject(WORLD->aisys, g_unk00944f64[episode_id]);
+    f32 target = area954 != 0 ? 1.0f : kPointerIdleScale;
+    f32 rate = (f32)(dt * 250.0);
+    f984 = SeekValF(f984, target, rate);
+    for (i32 n = 0; n < 3; n++) {
+        tick968[n] += (i32)(g_unk0085fafc[n] * dt);
     }
-    obj9bc = obj;
-    if (obj != 0 && *(char **)(obj + 0x54) != 0 &&
-        *(i32 *)(*(char **)(obj + 0x54) + 0x24) != 0) {
-      if (Episode_CountOpenAreas(episode_id, -1) != 0) {
-        obj9bc[0x9ed] &= 0xfd;
-      } else {
-        obj9bc[0x9ed] |= 2;
-      }
-      return;
+    f32 target2 = mode == 2 ? kFadeLayerAlpha : 0.0f;
+    if (IsInteractiveMode() != 0 || mode == 2) {
+        f9a8 = SeekValF(f9a8, target2, rate);
     }
-    obj9bc = 0;
-  }
+    if (WORLD != 0) {
+        char *obj = obj9bc;
+        if (obj == 0) {
+            obj = (char *)GetNamedGameObject(WORLD->aisys, g_unk00944f64[episode_id]);
+        }
+        obj9bc = obj;
+        if (obj != 0 && *(char **)(obj + 0x54) != 0 && *(i32 *)(*(char **)(obj + 0x54) + 0x24) != 0) {
+            if (Episode_CountOpenAreas(episode_id, -1) != 0) {
+                obj9bc[0x9ed] &= 0xfd;
+            } else {
+                obj9bc[0x9ed] |= 2;
+            }
+            return;
+        }
+        obj9bc = 0;
+    }
 }
 
 static const f32 kInfoHeight = 0.15f;
 
 void WorldMap::RenderSelectedLocationInfo() {
-  static f32 width = AtRunTime(0.7f);
-  static f32 height = AtRunTime(kInfoHeight);
-  static f32 line = AtRunTime(0.004f);
-  static f32 text = AtRunTime(0.045f);
-  f988 = depth;
-  if (f9ac < 0.001f)
-    return;
-  WorldMapLocation *loc = loc9b0;
-  if (loc == 0)
-    return;
-  AREADATA_s *area = (AREADATA_s *)loc->area;
-  if (area == 0 || area->name_id < 0)
-    return;
-  const VuVec &pos = this->pointer_pos;
-  VuVec ref = *(VuVec *)((char *)this + 0x910);
-  f32 t = 1.0f - pos.y;
-  f32 lo = 0.9f;
-  f32 hi = 4.2f;
-  t = t * t * (hi - lo) + lo;
-  ref.y = pos.y;
-  ref.y += loc->pos.y < 0.5f ? height * t : -height * t;
-  VuVec p = pos;
-  VuVec d = ref - p;
-  NuVecNorm((nuvec_s *)&d, (nuvec_s *)&d);
-  d.w = 1.0f;
-  d = FUN_0051a0a0(d, 1.0f / GetDisplayAspectRatio());
-  p += d * GetPointerRadiusWithScale();
-  depth += 0.05f;
-  u8 glow = (u8)(f9ac * 32.0);
-  u32 color =
-      InteractiveDisplay::MakeColour32(0xff, 0xff, 0xff, glow, mtl974, 0);
-  f32 k = height * 0.5f / NuFabs(d.y);
-  VuVec end = ref - d * k;
-  Unk005c73e0(&p.x, &end.x, line, color, mtl974, 0, (f32 *)&VuVec_X);
-  depth -= 0.05f;
-  RenderRectangle((IDVEC2_s *)&ref, width, height, &color, mtl974, depth);
-  depth += 0.05f;
-  depth += 0.05f;
-  VuVec half = (VuVec_X)*width + (VuVec_Y)*height;
-  half -= (VuVec_X + VuVec_Y) * (line * 2.0f);
-  half.x = half.x / GetDisplayAspectRatio();
-  VuVec v[4];
-  v[0] = ref - half * 0.5f;
-  v[2] = ref + half * 0.5f;
-  v[1] = v[0];
-  v[1].x = v[2].x;
-  v[3] = v[2];
-  v[3].x = v->x;
-  u8 al = (u8)(f9ac * 64.0);
-  Unk005c5640(&v->x, 4, 1, line, 1.0f, mtl974,
-              loc->complete != 0 ? ((Color_005185f0 *)this)->Pack(al)
-                                 : ((Color_00518680 *)this)->Pack(al),
-              1, 1, 0, 0);
-  depth += 0.05f;
-  f988 = depth;
-  depth += 0.05f;
-  static f32 along = AtRunTime(0.02f);
-  static f32 size = AtRunTime(0.035f);
-  VuVec icon = p + d * along;
-  AREADATA_s *where = (AREADATA_s *)loc->area;
-  u8 a = (u8)(f9ac * 0.65f * 128.0);
-  i32 status = SuperCounter_AreaStatus(where->index, g_unk00aaf96c,
-                                       Game_->super_counters);
-  if (status & 2) {
-    u32 color =
-        InteractiveDisplay::MakeColour32(0x80, 0x80, 0x80, a, mtl9a4, 0);
-    RenderSquare(icon, size, color, mtl9a4, depth);
-  } else if (status & 1) {
-    u32 color =
-        InteractiveDisplay::MakeColour32(0x80, 0x80, 0x80, a, mtl9a0, 0);
-    RenderSquare(icon, size, color, mtl9a0, depth);
-  }
-  depth += 0.05f;
-  VuVec c;
-  c.x = ref.x;
-  c.y = ref.y - height * 0.5f + text;
-  c.z = 0.0f;
-  c.w = 1.0f;
-  RenderText(TTab[area->name_id], &c.x, text, 0, 0x80, 0x80, 0x80,
-             (u8)(f9ac * 100.0), 0, 0);
-  f32 alpha = (f32)(f9ac * 100.0 * 0.0078125);
-  c.y = height * 0.5f + ref.y - text;
-  c.x = ref.x - width * 0.2f;
-  ((WMGrid *)this)
-      ->FUN_0051a1a0(c, Game_->areas[area->index].minikit_count, alpha);
-  c.x = ref.x;
-  ((WMSquare *)this)
-      ->FUN_0051ab40(c, Game_->areas[area->index].done[0],
-                     Game_->areas[area->index].done[1], alpha);
-  c.x = width * 0.2f + ref.x;
-  ((WMSquare *)this)
-      ->FUN_0051ad10(c, Game_->areas[area->index].flags7 & 1, alpha);
+    static f32 width = AtRunTime(0.7f);
+    static f32 height = AtRunTime(kInfoHeight);
+    static f32 line = AtRunTime(0.004f);
+    static f32 text = AtRunTime(0.045f);
+    f988 = depth;
+    if (f9ac < 0.001f) {
+        return;
+    }
+    WorldMapLocation *loc = loc9b0;
+    if (loc == 0) {
+        return;
+    }
+    AREADATA_s *area = (AREADATA_s *)loc->area;
+    if (area == 0 || area->name_id < 0) {
+        return;
+    }
+    const VuVec &pos = this->pointer_pos;
+    VuVec ref = *(VuVec *)((char *)this + 0x910);
+    f32 t = 1.0f - pos.y;
+    f32 lo = 0.9f;
+    f32 hi = 4.2f;
+    t = t * t * (hi - lo) + lo;
+    ref.y = pos.y;
+    ref.y += loc->pos.y < 0.5f ? height * t : -height * t;
+    VuVec p = pos;
+    VuVec d = ref - p;
+    NuVecNorm((nuvec_s *)&d, (nuvec_s *)&d);
+    d.w = 1.0f;
+    d = FUN_0051a0a0(d, 1.0f / GetDisplayAspectRatio());
+    p += d * GetPointerRadiusWithScale();
+    depth += 0.05f;
+    u8 glow = (u8)(f9ac * 32.0);
+    u32 color = InteractiveDisplay::MakeColour32(0xff, 0xff, 0xff, glow, mtl974, 0);
+    f32 k = height * 0.5f / NuFabs(d.y);
+    VuVec end = ref - d * k;
+    Unk005c73e0(&p.x, &end.x, line, color, mtl974, 0, (f32 *)&VuVec_X);
+    depth -= 0.05f;
+    RenderRectangle((IDVEC2_s *)&ref, width, height, &color, mtl974, depth);
+    depth += 0.05f;
+    depth += 0.05f;
+    VuVec half = (VuVec_X)*width + (VuVec_Y)*height;
+    half -= (VuVec_X + VuVec_Y) * (line * 2.0f);
+    half.x = half.x / GetDisplayAspectRatio();
+    VuVec v[4];
+    v[0] = ref - half * 0.5f;
+    v[2] = ref + half * 0.5f;
+    v[1] = v[0];
+    v[1].x = v[2].x;
+    v[3] = v[2];
+    v[3].x = v->x;
+    u8 al = (u8)(f9ac * 64.0);
+    Unk005c5640(&v->x, 4, 1, line, 1.0f, mtl974,
+                loc->complete != 0 ? ((Color_005185f0 *)this)->Pack(al) : ((Color_00518680 *)this)->Pack(al), 1, 1, 0, 0);
+    depth += 0.05f;
+    f988 = depth;
+    depth += 0.05f;
+    static f32 along = AtRunTime(0.02f);
+    static f32 size = AtRunTime(0.035f);
+    VuVec icon = p + d * along;
+    AREADATA_s *where = (AREADATA_s *)loc->area;
+    u8 a = (u8)(f9ac * 0.65f * 128.0);
+    i32 status = SuperCounter_AreaStatus(where->index, g_unk00aaf96c, Game_->super_counters);
+    if (status & 2) {
+        u32 color = InteractiveDisplay::MakeColour32(0x80, 0x80, 0x80, a, mtl9a4, 0);
+        RenderSquare(icon, size, color, mtl9a4, depth);
+    } else if (status & 1) {
+        u32 color = InteractiveDisplay::MakeColour32(0x80, 0x80, 0x80, a, mtl9a0, 0);
+        RenderSquare(icon, size, color, mtl9a0, depth);
+    }
+    depth += 0.05f;
+    VuVec c;
+    c.x = ref.x;
+    c.y = ref.y - height * 0.5f + text;
+    c.z = 0.0f;
+    c.w = 1.0f;
+    RenderText(TTab[area->name_id], &c.x, text, 0, 0x80, 0x80, 0x80, (u8)(f9ac * 100.0), 0, 0);
+    f32 alpha = (f32)(f9ac * 100.0 * 0.0078125);
+    c.y = height * 0.5f + ref.y - text;
+    c.x = ref.x - width * 0.2f;
+    ((WMGrid *)this)->FUN_0051a1a0(c, Game_->areas[area->index].minikit_count, alpha);
+    c.x = ref.x;
+    ((WMSquare *)this)->FUN_0051ab40(c, Game_->areas[area->index].done[0], Game_->areas[area->index].done[1], alpha);
+    c.x = width * 0.2f + ref.x;
+    ((WMSquare *)this)->FUN_0051ad10(c, Game_->areas[area->index].flags7 & 1, alpha);
 }
 
 void WorldMap::Render() {
-  depth = 0.0f;
-  depth += 0.05f;
-  RenderBackground(0x66, 0x66, 0x66, 0);
-  depth += 0.05f;
-  RenderLocations();
-  location_depth = depth;
-  depth += 0.05f;
-  RenderSelectedLocationInfo();
-  depth += 0.05f;
-  RenderPointer();
-  depth += 0.05f;
-  RenderFadeLayer();
-  depth += 0.05f;
-  RenderInterlacePattern();
-  depth += 0.05f;
-  RenderStrobePattern();
-  depth += 0.05f;
-  RenderOverlay();
+    depth = 0.0f;
+    depth += 0.05f;
+    RenderBackground(0x66, 0x66, 0x66, 0);
+    depth += 0.05f;
+    RenderLocations();
+    location_depth = depth;
+    depth += 0.05f;
+    RenderSelectedLocationInfo();
+    depth += 0.05f;
+    RenderPointer();
+    depth += 0.05f;
+    RenderFadeLayer();
+    depth += 0.05f;
+    RenderInterlacePattern();
+    depth += 0.05f;
+    RenderStrobePattern();
+    depth += 0.05f;
+    RenderOverlay();
 }

@@ -32,358 +32,398 @@ i32 NuFileWrite(NUFILE file, void *src, i32 size);
 i64 NuFileSize(char *path);
 NUFILE NuMemFileOpen(void *buf, i32 buf_size, i32 mode);
 i32 NuFilePakGetItem(void *pak, char *name);
-i32 NuFilePakGetItemInfo(void *hdr_ptr, i32 item_handle, void **addr,
-                         i32 *size);
+i32 NuFilePakGetItemInfo(void *hdr_ptr, i32 item_handle, void **addr, i32 *size);
 
-i32 Unk0059cb30(void) { return 0; }
+i32 Unk0059cb30(void) {
+    return 0;
+}
 
-void Unk0059cb40(void) {}
+void Unk0059cb40(void) {
+}
 
-void SetUnk00a94798(i32 value) { g_unk00a94798 = value; }
+void SetUnk00a94798(i32 value) {
+    g_unk00a94798 = value;
+}
 
-i32 edmainQueryLocVec(void) { return g_unk00a94798; }
+i32 edmainQueryLocVec(void) {
+    return g_unk00a94798;
+}
 
 extern "C" void EdFileSwapEndianess16(void *data) {
-  char *bytes;
-  char tmp;
+    char *bytes;
+    char tmp;
 
-  bytes = (char *)data;
-  tmp = bytes[0];
-  bytes[0] = bytes[1];
-  bytes[1] = tmp;
+    bytes = (char *)data;
+    tmp = bytes[0];
+    bytes[0] = bytes[1];
+    bytes[1] = tmp;
 }
 
 extern "C" void EdFileSwapEndianess32(void *data) {
-  char *bytes;
-  char tmp;
+    char *bytes;
+    char tmp;
 
-  bytes = (char *)data;
-  tmp = bytes[0];
-  bytes[0] = bytes[3];
-  bytes[3] = tmp;
-  tmp = bytes[1];
-  bytes[1] = bytes[2];
-  bytes[2] = tmp;
+    bytes = (char *)data;
+    tmp = bytes[0];
+    bytes[0] = bytes[3];
+    bytes[3] = tmp;
+    tmp = bytes[1];
+    bytes[1] = bytes[2];
+    bytes[2] = tmp;
 }
 
-extern "C" void EdFileSetReadWrongEndianess(i32 value) {}
+extern "C" void EdFileSetReadWrongEndianess(i32 value) {
+}
 
-extern "C" void EdFileSetMedia(i32 media) { edfile_media = media; }
+extern "C" void EdFileSetMedia(i32 media) {
+    edfile_media = media;
+}
 
-extern "C" void EdFileSetPakFile(void *pak) { edfile_pakfile = pak; }
+extern "C" void EdFileSetPakFile(void *pak) {
+    edfile_pakfile = pak;
+}
 
 extern "C" void EdFileResetBuffers(void) {
-  memset(edfile_buffer, 0, sizeof(edfile_buffer));
-  edfile_buffer_pointer = 0;
-  edfile_lock[1] = 0;
-  edfile_lock[0] = 0;
+    memset(edfile_buffer, 0, sizeof(edfile_buffer));
+    edfile_buffer_pointer = 0;
+    edfile_lock[1] = 0;
+    edfile_lock[0] = 0;
 }
 
 extern "C" void EdFileFillBuffer(void) {
-  if (edfile_handle != -1) {
-    memset(edfile_buffer, 0, sizeof(edfile_buffer));
-    switch (edfile_media) {
-    case 0:
-      return;
-    case 1:
-      NuFileRead(edfile_handle, edfile_buffer, 0x1000);
-      edfile_buffer_pointer = 0;
-      break;
+    if (edfile_handle != -1) {
+        memset(edfile_buffer, 0, sizeof(edfile_buffer));
+        switch (edfile_media) {
+            case 0:
+                return;
+            case 1:
+                NuFileRead(edfile_handle, edfile_buffer, 0x1000);
+                edfile_buffer_pointer = 0;
+                break;
+        }
     }
-  }
 }
 
 extern "C" i32 EdFileOpen(char *filepath, i32 mode) {
-  i32 item_handle;
-  void *item;
-  i32 item_size;
+    i32 item_handle;
+    void *item;
+    i32 item_size;
 
-  if (edfile_handle != -1)
-    return 0;
-  EdFileResetBuffers();
-  edfile_handle = -1;
-  edfile_write_flag = 0;
-  switch (edfile_media) {
-  case 0:
-    return 0;
-  case 1:
-    switch (mode) {
-    case 0:
-      if (edfile_pakfile != NULL) {
-        item_handle = NuFilePakGetItem(edfile_pakfile, filepath);
-        if (item_handle != 0) {
-          NuFilePakGetItemInfo(edfile_pakfile, item_handle, &item, &item_size);
-          edfile_handle = NuMemFileOpen(item, item_size, 0);
-          if (edfile_handle > 0) {
-            EdFileFillBuffer();
-            return 1;
-          }
-          edfile_handle = -1;
-        }
-      }
-      edfile_handle = NuFileOpen(filepath, 0);
-      if (edfile_handle > 0) {
-        EdFileFillBuffer();
-        return 1;
-      }
-      edfile_handle = -1;
-      return 0;
-    case 1:
-      edfile_write_flag = 1;
-      edfile_handle = NuFileOpen(filepath, 1);
-      if (edfile_handle > 0)
-        return 1;
-      edfile_handle = -1;
-      return 0;
+    if (edfile_handle != -1) {
+        return 0;
     }
-    break;
-  }
-  return 0;
+    EdFileResetBuffers();
+    edfile_handle = -1;
+    edfile_write_flag = 0;
+    switch (edfile_media) {
+        case 0:
+            return 0;
+        case 1:
+            switch (mode) {
+                case 0:
+                    if (edfile_pakfile != NULL) {
+                        item_handle = NuFilePakGetItem(edfile_pakfile, filepath);
+                        if (item_handle != 0) {
+                            NuFilePakGetItemInfo(edfile_pakfile, item_handle, &item, &item_size);
+                            edfile_handle = NuMemFileOpen(item, item_size, 0);
+                            if (edfile_handle > 0) {
+                                EdFileFillBuffer();
+                                return 1;
+                            }
+                            edfile_handle = -1;
+                        }
+                    }
+                    edfile_handle = NuFileOpen(filepath, 0);
+                    if (edfile_handle > 0) {
+                        EdFileFillBuffer();
+                        return 1;
+                    }
+                    edfile_handle = -1;
+                    return 0;
+                case 1:
+                    edfile_write_flag = 1;
+                    edfile_handle = NuFileOpen(filepath, 1);
+                    if (edfile_handle > 0) {
+                        return 1;
+                    }
+                    edfile_handle = -1;
+                    return 0;
+            }
+            break;
+    }
+    return 0;
 }
 
 extern "C" void EdFileFlushBuffer(void) {
-  if (edfile_handle != -1 && edfile_buffer_pointer != 0) {
-    switch (edfile_media) {
-    case 0:
-      return;
-    case 1:
-      NuFileWrite(edfile_handle, edfile_buffer, edfile_buffer_pointer);
-      edfile_buffer_pointer = 0;
-      break;
+    if (edfile_handle != -1 && edfile_buffer_pointer != 0) {
+        switch (edfile_media) {
+            case 0:
+                return;
+            case 1:
+                NuFileWrite(edfile_handle, edfile_buffer, edfile_buffer_pointer);
+                edfile_buffer_pointer = 0;
+                break;
+        }
     }
-  }
 }
 
 extern "C" i32 EdFileClose(void) {
-  edfile_pakfile = NULL;
-  if (edfile_handle != -1) {
-    if (edfile_write_flag != 0)
-      EdFileFlushBuffer();
-    switch (edfile_media) {
-    case 0:
-      return 0;
-    case 1:
-      NuFileClose(edfile_handle);
-      edfile_handle = -1;
-      edfile_media = 0;
-      return 1;
+    edfile_pakfile = NULL;
+    if (edfile_handle != -1) {
+        if (edfile_write_flag != 0) {
+            EdFileFlushBuffer();
+        }
+        switch (edfile_media) {
+            case 0:
+                return 0;
+            case 1:
+                NuFileClose(edfile_handle);
+                edfile_handle = -1;
+                edfile_media = 0;
+                return 1;
+        }
     }
-  }
-  return 0;
+    return 0;
 }
 
 extern "C" void EdFileWrite(void *data, i32 len) {
-  i32 to_write;
+    i32 to_write;
 
-  while (len > 0) {
-    to_write = 0x1000 - edfile_buffer_pointer;
-    if (len < to_write)
-      to_write = len;
-    memcpy(edfile_buffer + edfile_buffer_pointer, data, to_write);
-    edfile_buffer_pointer += to_write;
-    len -= to_write;
-    data = (char *)data + to_write;
-    if (edfile_buffer_pointer == 0x1000)
-      EdFileFlushBuffer();
-  }
+    while (len > 0) {
+        to_write = 0x1000 - edfile_buffer_pointer;
+        if (len < to_write) {
+            to_write = len;
+        }
+        memcpy(edfile_buffer + edfile_buffer_pointer, data, to_write);
+        edfile_buffer_pointer += to_write;
+        len -= to_write;
+        data = (char *)data + to_write;
+        if (edfile_buffer_pointer == 0x1000) {
+            EdFileFlushBuffer();
+        }
+    }
 }
 
 extern "C" void EdFileWriteFloat(f32 value) {
-  f32 data = value;
-  if (edfile_readwrongendianess)
-    EdFileSwapEndianess32(&data);
-  EdFileWrite(&data, 4);
+    f32 data = value;
+    if (edfile_readwrongendianess) {
+        EdFileSwapEndianess32(&data);
+    }
+    EdFileWrite(&data, 4);
 }
 
 extern "C" void EdFileWriteInt(i32 value) {
-  i32 data = value;
-  if (edfile_readwrongendianess)
-    EdFileSwapEndianess32(&data);
-  EdFileWrite(&data, 4);
+    i32 data = value;
+    if (edfile_readwrongendianess) {
+        EdFileSwapEndianess32(&data);
+    }
+    EdFileWrite(&data, 4);
 }
 
 extern "C" void EdFileWriteUnsignedInt(u32 value) {
-  u32 data = value;
-  if (edfile_readwrongendianess)
-    EdFileSwapEndianess32(&data);
-  EdFileWrite(&data, 4);
+    u32 data = value;
+    if (edfile_readwrongendianess) {
+        EdFileSwapEndianess32(&data);
+    }
+    EdFileWrite(&data, 4);
 }
 
 extern "C" void EdFileWriteShort(i16 value) {
-  i16 data = value;
-  if (edfile_readwrongendianess)
-    EdFileSwapEndianess16(&data);
-  EdFileWrite(&data, 2);
+    i16 data = value;
+    if (edfile_readwrongendianess) {
+        EdFileSwapEndianess16(&data);
+    }
+    EdFileWrite(&data, 2);
 }
 
 extern "C" void EdFileWriteUnsignedShort(u16 value) {
-  u16 data = value;
-  if (edfile_readwrongendianess)
-    EdFileSwapEndianess16(&data);
-  EdFileWrite(&data, 2);
+    u16 data = value;
+    if (edfile_readwrongendianess) {
+        EdFileSwapEndianess16(&data);
+    }
+    EdFileWrite(&data, 2);
 }
 
-extern "C" void EdFileWriteChar(char value) { EdFileWrite(&value, 1); }
+extern "C" void EdFileWriteChar(char value) {
+    EdFileWrite(&value, 1);
+}
 
-extern "C" void EdFileWriteUnsignedChar(u8 value) { EdFileWrite(&value, 1); }
+extern "C" void EdFileWriteUnsignedChar(u8 value) {
+    EdFileWrite(&value, 1);
+}
 
 extern "C" void EdFileWriteNuVec(nuvec_s *value) {
-  EdFileWriteFloat(value->x);
-  EdFileWriteFloat(value->y);
-  EdFileWriteFloat(value->z);
+    EdFileWriteFloat(value->x);
+    EdFileWriteFloat(value->y);
+    EdFileWriteFloat(value->z);
 }
 
-extern "C" void EdFileWriteString(char *s) { EdFileWrite(s, strlen(s)); }
+extern "C" void EdFileWriteString(char *s) {
+    EdFileWrite(s, strlen(s));
+}
 
 extern "C" void EdFileWriteStringV(char *fmt, ...) {
-  char buf[0x400];
-  va_list args;
+    char buf[0x400];
+    va_list args;
 
-  va_start(args, fmt);
-  vsprintf(buf, fmt, args);
-  EdFileWrite(buf, strlen(buf));
+    va_start(args, fmt);
+    vsprintf(buf, fmt, args);
+    EdFileWrite(buf, strlen(buf));
 }
 
 extern "C" void EdFileRead(void *buf, i32 len) {
-  i32 to_read;
+    i32 to_read;
 
-  while (len > 0) {
-    to_read = 0x1000 - edfile_buffer_pointer;
-    if (len < to_read)
-      to_read = len;
-    if (to_read <= 0)
-      return;
-    memcpy(buf, edfile_buffer + edfile_buffer_pointer, to_read);
-    edfile_buffer_pointer += to_read;
-    len -= to_read;
-    buf = (char *)buf + to_read;
-    if (edfile_buffer_pointer == 0x1000)
-      EdFileFillBuffer();
-  }
+    while (len > 0) {
+        to_read = 0x1000 - edfile_buffer_pointer;
+        if (len < to_read) {
+            to_read = len;
+        }
+        if (to_read <= 0) {
+            return;
+        }
+        memcpy(buf, edfile_buffer + edfile_buffer_pointer, to_read);
+        edfile_buffer_pointer += to_read;
+        len -= to_read;
+        buf = (char *)buf + to_read;
+        if (edfile_buffer_pointer == 0x1000) {
+            EdFileFillBuffer();
+        }
+    }
 }
 
 extern "C" void EdFileMovePointer(i32 len) {
-  i32 to_move;
+    i32 to_move;
 
-  while (len > 0) {
-    to_move = 0x1000 - edfile_buffer_pointer;
-    if (len < to_move)
-      to_move = len;
-    edfile_buffer_pointer += to_move;
-    len -= to_move;
-    if (edfile_buffer_pointer == 0x1000)
-      EdFileFillBuffer();
-  }
+    while (len > 0) {
+        to_move = 0x1000 - edfile_buffer_pointer;
+        if (len < to_move) {
+            to_move = len;
+        }
+        edfile_buffer_pointer += to_move;
+        len -= to_move;
+        if (edfile_buffer_pointer == 0x1000) {
+            EdFileFillBuffer();
+        }
+    }
 }
 
 extern "C" f32 EdFileReadFloat(void) {
-  f32 data;
+    f32 data;
 
-  EdFileRead(&data, 4);
-  if (edfile_readwrongendianess)
-    EdFileSwapEndianess32(&data);
-  return data;
+    EdFileRead(&data, 4);
+    if (edfile_readwrongendianess) {
+        EdFileSwapEndianess32(&data);
+    }
+    return data;
 }
 
 extern "C" i32 EdFileReadInt(void) {
-  i32 data;
+    i32 data;
 
-  EdFileRead(&data, 4);
-  if (edfile_readwrongendianess)
-    EdFileSwapEndianess32(&data);
-  return data;
+    EdFileRead(&data, 4);
+    if (edfile_readwrongendianess) {
+        EdFileSwapEndianess32(&data);
+    }
+    return data;
 }
 
 extern "C" u32 EdFileReadUnsignedInt(void) {
-  u32 data;
+    u32 data;
 
-  EdFileRead(&data, 4);
-  if (edfile_readwrongendianess)
-    EdFileSwapEndianess32(&data);
-  return data;
+    EdFileRead(&data, 4);
+    if (edfile_readwrongendianess) {
+        EdFileSwapEndianess32(&data);
+    }
+    return data;
 }
 
 extern "C" i16 EdFileReadShort(void) {
-  i16 data;
+    i16 data;
 
-  EdFileRead(&data, 2);
-  if (edfile_readwrongendianess)
-    EdFileSwapEndianess16(&data);
-  return data;
+    EdFileRead(&data, 2);
+    if (edfile_readwrongendianess) {
+        EdFileSwapEndianess16(&data);
+    }
+    return data;
 }
 
 extern "C" u16 EdFileReadUnsignedShort(void) {
-  u16 data;
+    u16 data;
 
-  EdFileRead(&data, 2);
-  if (edfile_readwrongendianess)
-    EdFileSwapEndianess16(&data);
-  return data;
+    EdFileRead(&data, 2);
+    if (edfile_readwrongendianess) {
+        EdFileSwapEndianess16(&data);
+    }
+    return data;
 }
 
 extern "C" char EdFileReadChar(void) {
-  char data;
+    char data;
 
-  EdFileRead(&data, 1);
-  return data;
+    EdFileRead(&data, 1);
+    return data;
 }
 
 extern "C" u8 EdFileReadUnsignedChar(void) {
-  u8 data;
+    u8 data;
 
-  EdFileRead(&data, 1);
-  return data;
+    EdFileRead(&data, 1);
+    return data;
 }
 
 extern "C" void EdFileReadNuVec(nuvec_s *out) {
-  out->x = EdFileReadFloat();
-  out->y = EdFileReadFloat();
-  out->z = EdFileReadFloat();
+    out->x = EdFileReadFloat();
+    out->y = EdFileReadFloat();
+    out->z = EdFileReadFloat();
 }
 
 extern "C" i32 EdFileWriteMemCard(char *filename, i32 size, void *data) {
-  EdFileSetMedia(2);
-  if (EdFileOpen(filename, 1)) {
-    EdFileWrite(data, size);
-    return EdFileClose();
-  }
-  return 0;
+    EdFileSetMedia(2);
+    if (EdFileOpen(filename, 1)) {
+        EdFileWrite(data, size);
+        return EdFileClose();
+    }
+    return 0;
 }
 
 extern "C" i32 EdFileReadMemCard(char *filename, i32 size, void *data) {
-  EdFileSetMedia(2);
-  if (!EdFileOpen(filename, 0))
-    return 0;
-  EdFileRead(data, size);
-  return EdFileClose();
+    EdFileSetMedia(2);
+    if (!EdFileOpen(filename, 0)) {
+        return 0;
+    }
+    EdFileRead(data, size);
+    return EdFileClose();
 }
 
 extern "C" i32 EdFileBackup(char *source, char *destination) {
-  i64 remaining = NuFileSize(source);
-  NUFILE output;
-  NUFILE input;
+    i64 remaining = NuFileSize(source);
+    NUFILE output;
+    NUFILE input;
 
-  if (remaining <= 0)
-    return 0;
-  output = NuFileOpen(destination, 1);
-  input = NuFileOpen(source, 0);
-  if (input > 0 && output > 0) {
-    while (remaining > 0) {
-      NuFileRead(input, edfile_buffer,
-                 (i32)remaining < 0x1000 ? (i32)remaining : 0x1000);
-      NuFileWrite(output, edfile_buffer,
-                  (i32)remaining < 0x1000 ? (i32)remaining : 0x1000);
-      remaining -= 0x1000;
+    if (remaining <= 0) {
+        return 0;
     }
-    NuFileClose(input);
-    NuFileClose(output);
-    return 1;
-  }
-  if (input > 0)
-    NuFileClose(input);
-  if (output > 0)
-    NuFileClose(output);
-  return 0;
+    output = NuFileOpen(destination, 1);
+    input = NuFileOpen(source, 0);
+    if (input > 0 && output > 0) {
+        while (remaining > 0) {
+            NuFileRead(input, edfile_buffer, (i32)remaining < 0x1000 ? (i32)remaining : 0x1000);
+            NuFileWrite(output, edfile_buffer, (i32)remaining < 0x1000 ? (i32)remaining : 0x1000);
+            remaining -= 0x1000;
+        }
+        NuFileClose(input);
+        NuFileClose(output);
+        return 1;
+    }
+    if (input > 0) {
+        NuFileClose(input);
+    }
+    if (output > 0) {
+        NuFileClose(output);
+    }
+    return 0;
 }
 
-void Unk_0059d650(void) {}
+void Unk_0059d650(void) {
+}

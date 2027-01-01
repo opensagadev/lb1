@@ -14,27 +14,31 @@ struct WORLDINFO_s;
 // Mac: LoadScreenDisplay (same file on the Mac, right after
 // LightFlickerOverlay).
 class LoadScreenDisplay : public InteractiveDisplay {
-public:
-  void Unk00512530();
-  virtual void InitializePerm(char *name, variptr_u *buf, variptr_u *end);
-  virtual void Update(f32 dt);
-  virtual void Render();
+  public:
+    void Unk00512530();
+    virtual void InitializePerm(char *name, variptr_u *buf, variptr_u *end);
+    virtual void Update(f32 dt);
+    virtual void Render();
 };
+
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
-void LoadScreenDisplay::Unk00512530() { depth += 0.05f; }
-
-void LoadScreenDisplay::InitializePerm(char *name, variptr_u *buf,
-                                       variptr_u *end) {
-  LoadSettings(name);
-  InteractiveDisplay::InitializePerm(name, buf, end);
+void LoadScreenDisplay::Unk00512530() {
+    depth += 0.05f;
 }
 
-void LoadScreenDisplay::Update(f32 dt) { InteractiveDisplay::Update(dt); }
+void LoadScreenDisplay::InitializePerm(char *name, variptr_u *buf, variptr_u *end) {
+    LoadSettings(name);
+    InteractiveDisplay::InitializePerm(name, buf, end);
+}
+
+void LoadScreenDisplay::Update(f32 dt) {
+    InteractiveDisplay::Update(dt);
+}
 
 void LoadScreenDisplay::Render() {
-  depth = 0.0f;
-  RenderBackground(0, 0, 0, 0);
-  depth += 0.05f;
-  m_bForceAllVisible = 0;
+    depth = 0.0f;
+    RenderBackground(0, 0, 0, 0);
+    depth += 0.05f;
+    m_bForceAllVisible = 0;
 }

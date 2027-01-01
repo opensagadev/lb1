@@ -25,73 +25,75 @@
 #include <string.h>
 
 struct GizPanelDrawInfo {
-  i32 base;       // 0x00
-  i32 i4;         // 0x04
-  i32 lid;        // 0x08
-  i32 handle;     // 0x0c
-  i32 animated;   // 0x10
-  i32 i14;        // 0x14
-  i32 transition; // 0x18
-  i32 state_on;   // 0x1c
-  i32 state_off;  // 0x20
-  i32 target;     // 0x24
-  i32 arm;        // 0x28
-  f32 arm_y;      // 0x2c
-  f32 arm_z;      // 0x30
-  char *use_sfx;  // 0x34
-  char *sfx;      // 0x38
+    i32 base;       // 0x00
+    i32 i4;         // 0x04
+    i32 lid;        // 0x08
+    i32 handle;     // 0x0c
+    i32 animated;   // 0x10
+    i32 i14;        // 0x14
+    i32 transition; // 0x18
+    i32 state_on;   // 0x1c
+    i32 state_off;  // 0x20
+    i32 target;     // 0x24
+    i32 arm;        // 0x28
+    f32 arm_y;      // 0x2c
+    f32 arm_z;      // 0x30
+    char *use_sfx;  // 0x34
+    char *sfx;      // 0x38
 };
 
 f32 g_unk0093d704 = -0.123f;
 f32 g_unk0093d708 = 0.0775f;
 f32 g_unk0093d70c = 0.001f;
 i32 panel_gizmotype_id = -1;
-GizPanelDrawInfo g_unk0093d714[1] = {{237, -1, 240, -1, -1, -1, -1, 242, 241,
-                                      64, -1, 0.0f, 0.0f, "ElecHand_Mach",
-                                      "Joker_Buzzer_Motor_lp"}};
+GizPanelDrawInfo g_unk0093d714[1] = {
+    {237, -1, 240, -1, -1, -1, -1, 242, 241, 64, -1, 0.0f, 0.0f, "ElecHand_Mach", "Joker_Buzzer_Motor_lp"}};
 
 static f32 NuSinApprox(i32 angle);
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 typedef struct GIZPANEL_s {
-  numtx_s mtx;      // 0x00
-  char name[0x10];  // 0x40
-  nuvec_s position; // 0x50
-  u16 y_rotation;   // 0x5c
-  u8 pad5e[0x61 - 0x5e];
-  u8 model_variant; // 0x61
-  union {
-    u8 b62; // 0x62
-    struct {
-      u8 b62_0 : 1;       // 0x62
-      u8 output : 1;      // 0x62 bit 1
-      u8 b62_2 : 1;       // 0x62 bit 2
-      u8 b62_3 : 1;       // 0x62 bit 3
-      u8 b62_4 : 1;       // 0x62 bit 4
-      u8 hide_base : 1;   // 0x62 bit 5
-      u8 hide_target : 1; // 0x62 bit 6
-      u8 baddie : 1;      // 0x62 bit 7
+    numtx_s mtx;      // 0x00
+    char name[0x10];  // 0x40
+    nuvec_s position; // 0x50
+    u16 y_rotation;   // 0x5c
+    u8 pad5e[0x61 - 0x5e];
+    u8 model_variant; // 0x61
+
+    union {
+        u8 b62; // 0x62
+
+        struct {
+            u8 b62_0 : 1;       // 0x62
+            u8 output : 1;      // 0x62 bit 1
+            u8 b62_2 : 1;       // 0x62 bit 2
+            u8 b62_3 : 1;       // 0x62 bit 3
+            u8 b62_4 : 1;       // 0x62 bit 4
+            u8 hide_base : 1;   // 0x62 bit 5
+            u8 hide_target : 1; // 0x62 bit 6
+            u8 baddie : 1;      // 0x62 bit 7
+        };
     };
-  };
-  u8 alt_model : 1;       // 0x63
-  u8 no_shadow_reset : 1; // 0x63 bit 1
-  u8 legacy : 1;          // 0x63 bit 2
-  nuvec_s v64;            // 0x64
-  nuvec_s target_offset;  // 0x70
-  u16 arm_pitch;          // 0x7c
-  u16 arm_roll;           // 0x7e
-  u16 arm_x_rotation;     // 0x80
-  u16 target_pitch;       // 0x82
-  u16 target_roll;        // 0x84
-  i16 platform_id;        // 0x86
-  f32 activation_time;    // 0x88
-  f32 target_scale;       // 0x8c
-  f32 anim_time;          // 0x90
+
+    u8 alt_model : 1;       // 0x63
+    u8 no_shadow_reset : 1; // 0x63 bit 1
+    u8 legacy : 1;          // 0x63 bit 2
+    nuvec_s v64;            // 0x64
+    nuvec_s target_offset;  // 0x70
+    u16 arm_pitch;          // 0x7c
+    u16 arm_roll;           // 0x7e
+    u16 arm_x_rotation;     // 0x80
+    u16 target_pitch;       // 0x82
+    u16 target_roll;        // 0x84
+    i16 platform_id;        // 0x86
+    f32 activation_time;    // 0x88
+    f32 target_scale;       // 0x8c
+    f32 anim_time;          // 0x90
 } GIZPANEL;
 
 typedef struct GIZPANELSYS_s {
-  i32 count;        // 0x00
-  GIZPANEL *panels; // 0x04
+    i32 count;        // 0x00
+    GIZPANEL *panels; // 0x04
 } GIZPANELSYS;
 
 GIZMO *AddGizmo(GIZMOSYS_s *gizmo_sys, i32 type_id, char *name, void *object);
@@ -101,13 +103,16 @@ extern "C" i32 NewPlatPickupInst(void *object, i32 type);
 extern "C" void PlatInstRotate(i32 id, i32 rotate);
 
 static void GizPanel_CreateTerrain(GIZPANEL *panel) {
-  if (panel == NULL)
-    return;
-  if (panel->platform_id != -1)
-    DeletePlatinst(panel->platform_id);
-  if (panel->model_variant == 0)
-    panel->platform_id = NewPlatPickupInst(panel, 7);
-  PlatInstRotate(panel->platform_id, 1);
+    if (panel == NULL) {
+        return;
+    }
+    if (panel->platform_id != -1) {
+        DeletePlatinst(panel->platform_id);
+    }
+    if (panel->model_variant == 0) {
+        panel->platform_id = NewPlatPickupInst(panel, 7);
+    }
+    PlatInstRotate(panel->platform_id, 1);
 }
 
 extern "C" i32 EdFileReadInt(void);
@@ -118,192 +123,194 @@ extern "C" void EdFileRead(void *buf, i32 len);
 extern "C" void EdFileReadNuVec(nuvec_s *out);
 
 void FUN_0048f030(WORLDINFO_s *w) {
-  if (w->gizpanel_sys != 0) {
-    for (i32 i = 0; i < w->gizpanel_sys->count; i++) {
-      w->gizpanel_sys->panels[i].platform_id = -1;
-      GIZPANEL *p = &w->gizpanel_sys->panels[i];
-      if (p != 0) {
-        if (p->platform_id != -1)
-          DeletePlatinst(p->platform_id);
-        if (p->model_variant == 0)
-          p->platform_id = NewPlatPickupInst(p, 7);
-        PlatInstRotate(p->platform_id, 1);
-      }
+    if (w->gizpanel_sys != 0) {
+        for (i32 i = 0; i < w->gizpanel_sys->count; i++) {
+            w->gizpanel_sys->panels[i].platform_id = -1;
+            GIZPANEL *p = &w->gizpanel_sys->panels[i];
+            if (p != 0) {
+                if (p->platform_id != -1) {
+                    DeletePlatinst(p->platform_id);
+                }
+                if (p->model_variant == 0) {
+                    p->platform_id = NewPlatPickupInst(p, 7);
+                }
+                PlatInstRotate(p->platform_id, 1);
+            }
+        }
     }
-  }
 }
 
 struct Unk0048f100Obj {
-  char pad0[0x50];
-  nuvec_s pos; // 0x50
+    char pad0[0x50];
+    nuvec_s pos; // 0x50
 };
 
-static __declspec(noinline) void Unk_0048f100(Unk0048f100Obj *obj,
-                                              nuvec_s *out) {
-  *out = obj->pos;
+static __declspec(noinline) void Unk_0048f100(Unk0048f100Obj *obj, nuvec_s *out) {
+    *out = obj->pos;
 }
 
 static i32 GizPanels_Load(void *world_pointer, void *unused) {
-  if (0) {
-    // Something in this object calls these and the call is optimised out: the
-    // original has a copy of each. Which function it is isn't known.
-    Unk_0048f100(0, 0);
-  }
-  WORLDINFO_s *world = (WORLDINFO_s *)world_pointer;
-  GIZPANELSYS *system;
-  i32 version;
-  i32 index;
-  i32 length;
-  u8 value;
-  if (world == NULL || world->gizpanel_sys == NULL) {
-    return 0;
-  }
-  system = world->gizpanel_sys;
-  if (world->gizpanel_sys->count == 0) {
-    version = EdFileReadInt();
-    system->count = EdFileReadInt();
-    for (index = 0; index < system->count; ++index) {
-      length = EdFileReadInt();
-      EdFileRead(system->panels[index].name, length);
-      EdFileReadNuVec(&system->panels[index].position);
-      system->panels[index].y_rotation = EdFileReadUnsignedShort();
-      value = (u8)EdFileReadChar();
-      system->panels[index].model_variant = value;
-      if (version >= 3) {
-        value = (u8)EdFileReadChar();
-        system->panels[index].hide_base = value & 1;
-      }
-      if (version >= 4) {
-        EdFileReadNuVec(&system->panels[index].target_offset);
-        system->panels[index].target_scale = EdFileReadFloat();
-      } else {
-        system->panels[index].target_offset.y = 0.0f;
-        system->panels[index].target_offset.x = 0.0f;
-        system->panels[index].target_offset.z = -0.4f;
-        system->panels[index].target_scale = 1.0f;
-      }
-      if (version >= 5) {
-        value = (u8)EdFileReadChar();
-        system->panels[index].hide_target = value & 1;
-      }
-      if (version >= 6) {
-        value = (u8)EdFileReadChar();
-        system->panels[index].baddie = value & 1;
-        value = (u8)EdFileReadChar();
-        system->panels[index].alt_model = value & 1;
-      }
-      if (version >= 7) {
-        value = (u8)EdFileReadChar();
-        system->panels[index].no_shadow_reset = value & 1;
-      }
-      if (version >= 8) {
-        value = (u8)EdFileReadChar();
-        system->panels[index].legacy = value != 0;
-      } else {
-        system->panels[index].legacy = 0;
-      }
+    if (0) {
+        // Something in this object calls these and the call is optimised out: the
+        // original has a copy of each. Which function it is isn't known.
+        Unk_0048f100(0, 0);
     }
-    return 1;
-  }
-  return 0;
+    WORLDINFO_s *world = (WORLDINFO_s *)world_pointer;
+    GIZPANELSYS *system;
+    i32 version;
+    i32 index;
+    i32 length;
+    u8 value;
+    if (world == NULL || world->gizpanel_sys == NULL) {
+        return 0;
+    }
+    system = world->gizpanel_sys;
+    if (world->gizpanel_sys->count == 0) {
+        version = EdFileReadInt();
+        system->count = EdFileReadInt();
+        for (index = 0; index < system->count; ++index) {
+            length = EdFileReadInt();
+            EdFileRead(system->panels[index].name, length);
+            EdFileReadNuVec(&system->panels[index].position);
+            system->panels[index].y_rotation = EdFileReadUnsignedShort();
+            value = (u8)EdFileReadChar();
+            system->panels[index].model_variant = value;
+            if (version >= 3) {
+                value = (u8)EdFileReadChar();
+                system->panels[index].hide_base = value & 1;
+            }
+            if (version >= 4) {
+                EdFileReadNuVec(&system->panels[index].target_offset);
+                system->panels[index].target_scale = EdFileReadFloat();
+            } else {
+                system->panels[index].target_offset.y = 0.0f;
+                system->panels[index].target_offset.x = 0.0f;
+                system->panels[index].target_offset.z = -0.4f;
+                system->panels[index].target_scale = 1.0f;
+            }
+            if (version >= 5) {
+                value = (u8)EdFileReadChar();
+                system->panels[index].hide_target = value & 1;
+            }
+            if (version >= 6) {
+                value = (u8)EdFileReadChar();
+                system->panels[index].baddie = value & 1;
+                value = (u8)EdFileReadChar();
+                system->panels[index].alt_model = value & 1;
+            }
+            if (version >= 7) {
+                value = (u8)EdFileReadChar();
+                system->panels[index].no_shadow_reset = value & 1;
+            }
+            if (version >= 8) {
+                value = (u8)EdFileReadChar();
+                system->panels[index].legacy = value != 0;
+            } else {
+                system->panels[index].legacy = 0;
+            }
+        }
+        return 1;
+    }
+    return 0;
 }
 
 static void *GizPanels_ReserveBufferSpace(void *world_ptr) {
-  WORLDINFO_s *world = (WORLDINFO_s *)world_ptr;
-  world->gizpanel_sys = NULL;
-  if (world->current_level->max_gizpanels > 0) {
-    world->buffer_ptr.addr = (world->buffer_ptr.addr + 0xf) & ~0xf;
-    world->gizpanel_sys = (GIZPANELSYS *)world->buffer_ptr.void_ptr;
-    world->buffer_ptr.addr += sizeof(GIZPANELSYS);
-    memset(world->gizpanel_sys, 0, sizeof(GIZPANELSYS));
-    world->buffer_ptr.addr = (world->buffer_ptr.addr + 0xf) & ~0xf;
-    world->gizpanel_sys->panels = (GIZPANEL *)world->buffer_ptr.void_ptr;
-    world->buffer_ptr.addr +=
-        world->current_level->max_gizpanels * sizeof(GIZPANEL);
-    memset(world->gizpanel_sys->panels, 0,
-           world->current_level->max_gizpanels * sizeof(GIZPANEL));
-  }
-  return world->gizpanel_sys;
+    WORLDINFO_s *world = (WORLDINFO_s *)world_ptr;
+    world->gizpanel_sys = NULL;
+    if (world->current_level->max_gizpanels > 0) {
+        world->buffer_ptr.addr = (world->buffer_ptr.addr + 0xf) & ~0xf;
+        world->gizpanel_sys = (GIZPANELSYS *)world->buffer_ptr.void_ptr;
+        world->buffer_ptr.addr += sizeof(GIZPANELSYS);
+        memset(world->gizpanel_sys, 0, sizeof(GIZPANELSYS));
+        world->buffer_ptr.addr = (world->buffer_ptr.addr + 0xf) & ~0xf;
+        world->gizpanel_sys->panels = (GIZPANEL *)world->buffer_ptr.void_ptr;
+        world->buffer_ptr.addr += world->current_level->max_gizpanels * sizeof(GIZPANEL);
+        memset(world->gizpanel_sys->panels, 0, world->current_level->max_gizpanels * sizeof(GIZPANEL));
+    }
+    return world->gizpanel_sys;
 }
 
 static void GizPanel_SetVisibility(GIZMO *gizmo, i32 visible) {
-  if (gizmo == NULL || gizmo->object == NULL)
-    return;
-  GIZPANEL *panel = (GIZPANEL *)gizmo->object;
-  i32 was_visible = panel->b62_2;
-  panel->b62_2 = visible != 0;
-  if (panel->b62_2 && !was_visible)
-    GizPanel_CreateTerrain(panel);
-  else if (!panel->b62_2 && was_visible)
-    DeletePlatinst(panel->platform_id);
+    if (gizmo == NULL || gizmo->object == NULL) {
+        return;
+    }
+    GIZPANEL *panel = (GIZPANEL *)gizmo->object;
+    i32 was_visible = panel->b62_2;
+    panel->b62_2 = visible != 0;
+    if (panel->b62_2 && !was_visible) {
+        GizPanel_CreateTerrain(panel);
+    } else if (!panel->b62_2 && was_visible) {
+        DeletePlatinst(panel->platform_id);
+    }
 }
 
 // TCS layout, from saga-pc legoapi/gizmos/object/hatmachine.h
-struct HATMACHINE {       // size 0xa0
-  NUMTX matrix;           // 0x00
-  char name[16];          // 0x40
-  NUVEC position;         // 0x50
-  u16 yaw;                // 0x5c
-  u8 configured_hat;      // 0x5e
-  u8 displayed_hat;       // 0x5f
-  i8 animation_state;     // 0x60
-  u8 model_letter;        // 0x61
-  i8 model_special_index; // 0x62
+struct HATMACHINE {         // size 0xa0
+    NUMTX matrix;           // 0x00
+    char name[16];          // 0x40
+    NUVEC position;         // 0x50
+    u16 yaw;                // 0x5c
+    u8 configured_hat;      // 0x5e
+    u8 displayed_hat;       // 0x5f
+    i8 animation_state;     // 0x60
+    u8 model_letter;        // 0x61
+    i8 model_special_index; // 0x62
 
-  union { // size 0x1
-    u8 flags;
+    union { // size 0x1
+        u8 flags;
 
-    struct {                      // size 0x1
-      u8 state_bit0 : 1;          // 0x63:0
-      u8 state_bit1 : 1;          // 0x63:1
-      u8 visible : 1;             // 0x63:2
-      u8 enabled : 1;             // 0x63:3
-      u8 reserved_state_bits : 4; // 0x63:4
-    };
-  }; // 0x63
+        struct {                        // size 0x1
+            u8 state_bit0 : 1;          // 0x63:0
+            u8 state_bit1 : 1;          // 0x63:1
+            u8 visible : 1;             // 0x63:2
+            u8 enabled : 1;             // 0x63:3
+            u8 reserved_state_bits : 4; // 0x63:4
+        };
+    }; // 0x63
 
-  NUVEC player_position; // 0x64
-  NUVEC target_offset;   // 0x70
-  u16 terrain_pitch;     // 0x7c
-  u16 terrain_roll;      // 0x7e
-  i16 platform_id;       // 0x80
-  u16 reserved_82;       // 0x82
-  f32 hat_delay;         // 0x84
-  f32 state_duration;    // 0x88
-  f32 state_elapsed;     // 0x8c
-  f32 scale;             // 0x90
-  f32 animation_time;    // 0x94
-  f32 idle_bounce_timer; // 0x98
-  u8 reserved_9c[4];     // 0x9c
+    NUVEC player_position; // 0x64
+    NUVEC target_offset;   // 0x70
+    u16 terrain_pitch;     // 0x7c
+    u16 terrain_roll;      // 0x7e
+    i16 platform_id;       // 0x80
+    u16 reserved_82;       // 0x82
+    f32 hat_delay;         // 0x84
+    f32 state_duration;    // 0x88
+    f32 state_elapsed;     // 0x8c
+    f32 scale;             // 0x90
+    f32 animation_time;    // 0x94
+    f32 idle_bounce_timer; // 0x98
+    u8 reserved_9c[4];     // 0x9c
 };
 
 // from saga-pc legogame/hatmachine.cpp
 extern "C" void Hat_GetAbsTargetPos(HATMACHINE *machine, NUVEC *position) {
-  if (machine != NULL && position != NULL) {
-    NUVEC offset = machine->target_offset;
-    NuVecRotateY(&offset, &offset, machine->yaw);
-    offset.x += machine->position.x;
-    offset.z += machine->position.z;
-    *position = offset;
-  }
+    if (machine != NULL && position != NULL) {
+        NUVEC offset = machine->target_offset;
+        NuVecRotateY(&offset, &offset, machine->yaw);
+        offset.x += machine->position.x;
+        offset.z += machine->position.z;
+        *position = offset;
+    }
 }
 
 struct SwOther {
-  char pad0[0x61];
-  u8 f61;
+    char pad0[0x61];
+    u8 f61;
 };
+
 i32 SuperWeirdo(GameObject_s *object);
 
 i32 Unk_ObjectWeirdTest(GameObject_s *obj, SwOther *other) {
-  if (other != 0 && obj != 0) {
-    if (SuperWeirdo(obj) != 0) {
-      return 1;
+    if (other != 0 && obj != 0) {
+        if (SuperWeirdo(obj) != 0) {
+            return 1;
+        }
+        if (other->f61 == 0 && (obj->p54->game_character->b150 & 1)) {
+            return 1;
+        }
     }
-    if (other->f61 == 0 && (obj->p54->game_character->b150 & 1)) {
-      return 1;
-    }
-  }
-  return 0;
+    return 0;
 }
 
 struct nuinstanim_s;
@@ -322,449 +329,427 @@ u16 SeekRot(u16 current, u16 target, f32 rate);
 void PlaySfx(char *name, nuvec_s *position);
 
 struct HatFindPanel {
-  char pad0[0x40];
-  char name[0x21]; // 0x40
-  u8 f61;          // 0x61
-  u8 flags;        // 0x62
-  char pad63[5];
-  f32 f68;
-  char pad6c[0x8c - 0x6c];
-  f32 f8c; // 0x8c
-  char pad90[0x94 - 0x90];
+    char pad0[0x40];
+    char name[0x21]; // 0x40
+    u8 f61;          // 0x61
+    u8 flags;        // 0x62
+    char pad63[5];
+    f32 f68;
+    char pad6c[0x8c - 0x6c];
+    f32 f8c; // 0x8c
+    char pad90[0x94 - 0x90];
 };
+
 i32 Unk_ObjectWeirdTest(GameObject_s *obj, SwOther *other);
 
 HatFindPanel *FUN_0048f580(WORLDINFO_s *world, const char *name) {
-  if (world == NULL || world->gizpanel_sys == NULL) {
-    return NULL;
-  }
-  HatFindPanel *panel = (HatFindPanel *)world->gizpanel_sys->panels;
-  for (i32 i = 0; i < world->gizpanel_sys->count; i++, panel++) {
-    if (NuStrICmp(panel->name, name) == 0) {
-      return panel;
+    if (world == NULL || world->gizpanel_sys == NULL) {
+        return NULL;
     }
-  }
-  return NULL;
+    HatFindPanel *panel = (HatFindPanel *)world->gizpanel_sys->panels;
+    for (i32 i = 0; i < world->gizpanel_sys->count; i++, panel++) {
+        if (NuStrICmp(panel->name, name) == 0) {
+            return panel;
+        }
+    }
+    return NULL;
 }
 
-HatFindPanel *FUN_0048f5f0(WORLDINFO_s *world, nuvec_s *pos, GameObject_s *obj,
-                           f32 *out_dist, i32 check) {
-  f32 best = 1e9f;
-  HatFindPanel *result = NULL;
-  if (world != NULL && world->gizpanel_sys != NULL) {
-    for (i32 i = 0; i < world->gizpanel_sys->count; i++) {
-      HatFindPanel *p = &*(HatFindPanel *)&world->gizpanel_sys->panels[i];
-      f32 d;
-      if (obj != NULL) {
-        if ((p->flags & 8) && (p->flags & 4) && !(p->flags & 3) &&
-            p->f68 != 2000000.0 &&
-            (!check || Unk_ObjectWeirdTest(obj, (SwOther *)p) != 0)) {
-          nuvec_s target;
-          ((void (*)(HATMACHINE *, nuvec_s *, i32))Hat_GetAbsTargetPos)(
-              (HATMACHINE *)p, &target, 0);
-          d = NuVecDistSqr(pos, &target, 0);
-        } else {
-          continue;
+HatFindPanel *FUN_0048f5f0(WORLDINFO_s *world, nuvec_s *pos, GameObject_s *obj, f32 *out_dist, i32 check) {
+    f32 best = 1e9f;
+    HatFindPanel *result = NULL;
+    if (world != NULL && world->gizpanel_sys != NULL) {
+        for (i32 i = 0; i < world->gizpanel_sys->count; i++) {
+            HatFindPanel *p = &*(HatFindPanel *)&world->gizpanel_sys->panels[i];
+            f32 d;
+            if (obj != NULL) {
+                if ((p->flags & 8) && (p->flags & 4) && !(p->flags & 3) && p->f68 != 2000000.0 &&
+                    (!check || Unk_ObjectWeirdTest(obj, (SwOther *)p) != 0)) {
+                    nuvec_s target;
+                    ((void (*)(HATMACHINE *, nuvec_s *, i32))Hat_GetAbsTargetPos)((HATMACHINE *)p, &target, 0);
+                    d = NuVecDistSqr(pos, &target, 0);
+                } else {
+                    continue;
+                }
+            } else {
+                d = NuVecDistSqr(pos, (nuvec_s *)&p->name[16], 0);
+            }
+            if (d < best) {
+                best = d;
+                result = p;
+            }
         }
-      } else {
-        d = NuVecDistSqr(pos, (nuvec_s *)&p->name[16], 0);
-      }
-      if (d < best) {
-        best = d;
-        result = p;
-      }
+        if (out_dist != NULL) {
+            *out_dist = best;
+        }
+        return result;
     }
-    if (out_dist != NULL) {
-      *out_dist = best;
-    }
-    return result;
-  }
-  return NULL;
+    return NULL;
 }
 
 static void GizPanel_Update(void *world_pointer, void *unused, f32 delta_time) {
-  nuvec_s position;
-  nuvec_s direction;
-  u16 target_x;
-  u16 target_y;
-  WORLDINFO_s *world = (WORLDINFO_s *)world_pointer;
-  GIZPANELSYS *system = world->gizpanel_sys;
-  GameObject_s *nearest_player = NULL;
-  nuvec_s nearest_direction;
-  i32 index;
-  if (system == NULL) {
-    return;
-  }
-  for (index = 0; index < system->count; ++index) {
-    GIZPANEL *panel = &system->panels[index];
-    if (panel->b62_0 || panel->output) {
-      i32 idx = g_unk0093d714[panel->model_variant].lid;
-      if (idx != -1) {
-        if (world->lev_objs[idx].active != 0) {
-          nuhspecial_s *sp = &world->lev_objs[idx].special;
-          nuinstanim_s *anim = NuSpecialGetInstAnim(sp);
-          if (anim != NULL) {
-            f32 end = NuGScnInstanceAnimEndFrame(things_scene, anim);
-            f32 t = anim->tfactor * delta_time * 30.0 + panel->anim_time;
-            panel->anim_time = t;
-            if (end < t) {
-              panel->anim_time = 1.0f;
+    nuvec_s position;
+    nuvec_s direction;
+    u16 target_x;
+    u16 target_y;
+    WORLDINFO_s *world = (WORLDINFO_s *)world_pointer;
+    GIZPANELSYS *system = world->gizpanel_sys;
+    GameObject_s *nearest_player = NULL;
+    nuvec_s nearest_direction;
+    i32 index;
+    if (system == NULL) {
+        return;
+    }
+    for (index = 0; index < system->count; ++index) {
+        GIZPANEL *panel = &system->panels[index];
+        if (panel->b62_0 || panel->output) {
+            i32 idx = g_unk0093d714[panel->model_variant].lid;
+            if (idx != -1) {
+                if (world->lev_objs[idx].active != 0) {
+                    nuhspecial_s *sp = &world->lev_objs[idx].special;
+                    nuinstanim_s *anim = NuSpecialGetInstAnim(sp);
+                    if (anim != NULL) {
+                        f32 end = NuGScnInstanceAnimEndFrame(things_scene, anim);
+                        f32 t = anim->tfactor * delta_time * 30.0 + panel->anim_time;
+                        panel->anim_time = t;
+                        if (end < t) {
+                            panel->anim_time = 1.0f;
+                        }
+                        Hint_SetComplete(g_unk0095fe90);
+                    }
+                }
             }
-            Hint_SetComplete(g_unk0095fe90);
-          }
         }
-      }
-    }
-    if (panel->b62_3) {
-      f32 nearest_distance = 1000000000.0f;
-      f32 maximum_distance;
-      i32 player_index;
-      nearest_player = NULL;
-      maximum_distance = panel->b62_4 ? 1.21f : 0.80999994f;
-      for (player_index = 0; player_index < 8; ++player_index) {
-        GameObject_s *player = Player[player_index];
-        if (player != NULL && (player->flags1fc & 0x1000) != 0 &&
-            player->b257 == 0) {
-          f32 distance;
-          position = panel->position;
-          distance =
-              NuVecDistSqr(&position, &player->collision_position, &direction);
-          if (distance < nearest_distance && distance < maximum_distance) {
-            nearest_distance = distance;
-            nearest_direction = direction;
-            nearest_player = Player[player_index];
-          }
+        if (panel->b62_3) {
+            f32 nearest_distance = 1000000000.0f;
+            f32 maximum_distance;
+            i32 player_index;
+            nearest_player = NULL;
+            maximum_distance = panel->b62_4 ? 1.21f : 0.80999994f;
+            for (player_index = 0; player_index < 8; ++player_index) {
+                GameObject_s *player = Player[player_index];
+                if (player != NULL && (player->flags1fc & 0x1000) != 0 && player->b257 == 0) {
+                    f32 distance;
+                    position = panel->position;
+                    distance = NuVecDistSqr(&position, &player->collision_position, &direction);
+                    if (distance < nearest_distance && distance < maximum_distance) {
+                        nearest_distance = distance;
+                        nearest_direction = direction;
+                        nearest_player = Player[player_index];
+                    }
+                }
+            }
         }
-      }
-    }
-    if (panel->output) {
-      PlaySfx(g_unk0093d714[panel->model_variant].sfx, &panel->position);
-    }
-    if (nearest_player != NULL) {
-      u16 previous_x = panel->arm_pitch;
-      u16 previous_y = panel->arm_roll;
-      FindAnglesXY(&nearest_direction, &target_x, &target_y);
-      target_y -= panel->y_rotation;
-      if (previous_y <= 0x4000 && target_y > 0x4000 && target_y < 0xc000) {
-        target_y = 0x4000;
-      } else if (previous_y >= 0xc000 && target_y > 0x4000 &&
-                 target_y < 0xc000) {
-        target_y = 0xc000;
-      }
-      if (previous_x <= 0x4000 && target_x > 0x4000 && target_x < 0xc000) {
-        target_x = (u16)(panel->y_rotation + 0x4000);
-      } else if (previous_x >= 0xc000 && target_x > 0x4000 &&
-                 target_x < 0xc000) {
-        target_x = 0xc000;
-      }
-      panel->arm_pitch = SeekRot(panel->arm_pitch, target_x, 5.0f);
-      panel->arm_roll = SeekRot(panel->arm_roll, target_y, 5.0f);
-      if (!panel->b62_4) {
-        panel->activation_time = 0.0f;
-        panel->b62_4 = 1;
-        PlaySfx("DPanelAct", &panel->position);
-      } else {
-        f32 time = panel->activation_time + FRAMETIME;
-        panel->activation_time = time;
-        if ((f64)time > (f64)0.8f) {
-          panel->activation_time = 0.8f;
+        if (panel->output) {
+            PlaySfx(g_unk0093d714[panel->model_variant].sfx, &panel->position);
         }
-      }
-    } else {
-      panel->arm_pitch = SeekRot(panel->arm_pitch, 0xe000, 10.0f);
-      panel->arm_roll = SeekRot(panel->arm_roll, 0, 10.0f);
-      if (panel->b62_4) {
-        PlaySfx("DPanelDis", &panel->position);
-      }
-      panel->b62_4 = 0;
-      if (panel->activation_time > 0.0f) {
-        f32 time = panel->activation_time - delta_time;
-        panel->activation_time = time;
-        if (time < 0.0f) {
-          panel->activation_time = 0.0f;
+        if (nearest_player != NULL) {
+            u16 previous_x = panel->arm_pitch;
+            u16 previous_y = panel->arm_roll;
+            FindAnglesXY(&nearest_direction, &target_x, &target_y);
+            target_y -= panel->y_rotation;
+            if (previous_y <= 0x4000 && target_y > 0x4000 && target_y < 0xc000) {
+                target_y = 0x4000;
+            } else if (previous_y >= 0xc000 && target_y > 0x4000 && target_y < 0xc000) {
+                target_y = 0xc000;
+            }
+            if (previous_x <= 0x4000 && target_x > 0x4000 && target_x < 0xc000) {
+                target_x = (u16)(panel->y_rotation + 0x4000);
+            } else if (previous_x >= 0xc000 && target_x > 0x4000 && target_x < 0xc000) {
+                target_x = 0xc000;
+            }
+            panel->arm_pitch = SeekRot(panel->arm_pitch, target_x, 5.0f);
+            panel->arm_roll = SeekRot(panel->arm_roll, target_y, 5.0f);
+            if (!panel->b62_4) {
+                panel->activation_time = 0.0f;
+                panel->b62_4 = 1;
+                PlaySfx("DPanelAct", &panel->position);
+            } else {
+                f32 time = panel->activation_time + FRAMETIME;
+                panel->activation_time = time;
+                if ((f64)time > (f64)0.8f) {
+                    panel->activation_time = 0.8f;
+                }
+            }
+        } else {
+            panel->arm_pitch = SeekRot(panel->arm_pitch, 0xe000, 10.0f);
+            panel->arm_roll = SeekRot(panel->arm_roll, 0, 10.0f);
+            if (panel->b62_4) {
+                PlaySfx("DPanelDis", &panel->position);
+            }
+            panel->b62_4 = 0;
+            if (panel->activation_time > 0.0f) {
+                f32 time = panel->activation_time - delta_time;
+                panel->activation_time = time;
+                if (time < 0.0f) {
+                    panel->activation_time = 0.0f;
+                }
+            }
         }
-      }
     }
-  }
 }
+
 extern i32 editor_active;
 
 void EnableShadowMapRendering(i32 mode);
 void ResetShadowMapRendering(void);
 int NuSpecialDrawAt(nuhspecial_s *sp, numtx_s *mtx);
 i32 NuSpecialDrawAtAlpha(nuhspecial_s *handle, numtx_s *matrix, f32 alpha);
-void EvalAnim(nuhspecial_s *special, float frame, numtx_s *matrix,
-              i32 include_instance_translation);
+void EvalAnim(nuhspecial_s *special, float frame, numtx_s *matrix, i32 include_instance_translation);
 
 static void GizPanels_Draw(void *world_pointer, void *unused, f32 unused_time) {
-  WORLDINFO_s *world = (WORLDINFO_s *)world_pointer;
-  if (world == NULL) {
-    return;
-  }
-  GIZPANELSYS *system = world->gizpanel_sys;
-  if (system == NULL || system->count == 0) {
-    return;
-  }
-  u16 target_spin =
-      (u16)((f64)NuFmod(GameTimer.time_elapsed, 5.0f) / 5.0 * 65536.0);
-  f32 target_alpha =
-      (f64)NuSinApprox(
-          (i32)((f64)NuFmod(GameTimer.time_elapsed_mod_seconds, 0.5f) * 2.0 *
-                65536.0)) *
-          (f64)0.2f +
-      (f64)0.8f;
-  numtx_s base_matrix;
-  for (i32 i = 0; i < system->count; i++) {
-    GIZPANEL *panel = &system->panels[i];
-    GizPanelDrawInfo *info = &g_unk0093d714[panel->model_variant];
-    if (!panel->b62_2 && editor_active == 0) {
-      continue;
+    WORLDINFO_s *world = (WORLDINFO_s *)world_pointer;
+    if (world == NULL) {
+        return;
     }
-    if (!panel->no_shadow_reset) {
-      EnableShadowMapRendering(0);
-    } else {
-      ResetShadowMapRendering();
+    GIZPANELSYS *system = world->gizpanel_sys;
+    if (system == NULL || system->count == 0) {
+        return;
     }
-    NuMtxSetRotationY(&base_matrix, panel->y_rotation);
-    NuMtxTranslate(&base_matrix, &panel->position);
-    if (!panel->hide_base && info->base != -1 &&
-        world->lev_objs[info->base].active) {
-      NuSpecialDrawAt(&world->lev_objs[info->base].special, &base_matrix);
-    }
-    if (!panel->hide_base) {
-      i32 state = panel->output ? info->state_on : info->state_off;
-      if (state != -1 && world->lev_objs[state].active) {
-        NuSpecialDrawAt(&world->lev_objs[state].special, &base_matrix);
-      }
-    }
-    if (!panel->hide_base &&
-        (panel->activation_time > 0.0f || editor_active != 0) &&
-        info->animated != -1 && world->lev_objs[info->animated].active) {
-      nuvec_s picture_offset;
-      nuvec_s transition_offset;
-      numtx_s transition_base;
-      numtx_s animated_matrix;
-      f32 frame;
-      picture_offset.x = 0.0f;
-      picture_offset.y = g_unk0093d708;
-      picture_offset.z = g_unk0093d704;
-      transition_offset.x = 0.0f;
-      transition_offset.y = g_unk0093d708;
-      transition_offset.z = (f64)g_unk0093d704 - (f64)0.0005f;
-      NuVecRotateY(&picture_offset, &picture_offset, panel->y_rotation);
-      NuVecRotateY(&transition_offset, &transition_offset, panel->y_rotation);
-      transition_base = base_matrix;
-      NuMtxTranslate(&base_matrix, &picture_offset);
-      NuMtxTranslate(&transition_base, &transition_offset);
-      if (panel->activation_time < 1.2f && editor_active == 0 &&
-          info->transition != -1 && world->lev_objs[info->transition].active) {
-        f32 progress = panel->activation_time / 1.2f;
-        frame = panel->activation_time / 1.2f * 23.0 + 1.0;
-        EvalAnim(&world->lev_objs[info->transition].special, frame,
-                 &animated_matrix, 0);
-        animated_matrix.m32 = 0.0f;
-        animated_matrix.m31 = 0.0f;
-        animated_matrix.m30 = 0.0f;
-        NuMtxMulVU0(&animated_matrix, &animated_matrix, &transition_base);
-        f32 alpha = 1.0f - progress;
-        NuSpecialDrawAtAlpha(&world->lev_objs[info->transition].special,
-                             &animated_matrix, alpha);
-        frame = (f64)panel->activation_time / (f64)0.8f * 24.0 + 1.0;
-        EvalAnim(&world->lev_objs[info->animated].special, frame,
-                 &animated_matrix, 0);
-        animated_matrix.m32 = 0.0f;
-        animated_matrix.m31 = 0.0f;
-        animated_matrix.m30 = 0.0f;
-        NuMtxMulVU0(&animated_matrix, &animated_matrix, &base_matrix);
-        NuSpecialDrawAtAlpha(&world->lev_objs[info->animated].special,
-                             &animated_matrix, 1.0f);
-      } else {
-        frame = (f64)panel->activation_time / (f64)0.8f * 24.0 + 1.0;
-        EvalAnim(&world->lev_objs[info->animated].special, frame,
-                 &animated_matrix, 0);
-        animated_matrix.m32 = 0.0f;
-        animated_matrix.m31 = 0.0f;
-        animated_matrix.m30 = 0.0f;
-        NuMtxMulVU0(&animated_matrix, &animated_matrix, &base_matrix);
-        NuSpecialDrawAtAlpha(&world->lev_objs[info->animated].special,
-                             &animated_matrix, 1.0f);
-      }
-    }
-    if (!panel->hide_target && panel->b62_3 &&
-        panel->target_offset.y != 2000000.0 && info->target != -1 &&
-        world->lev_objs[info->target].active) {
-      nuvec_s target_position;
-      ((void (*)(HATMACHINE *, nuvec_s *, i32))Hat_GetAbsTargetPos)(
-          (HATMACHINE *)panel, &target_position, 0);
-      NuMtxSetRotationY(&base_matrix, target_spin);
-      if (panel->target_roll != 0) {
-        NuMtxRotateZ(&base_matrix, panel->target_roll);
-      }
-      if (panel->target_pitch != 0) {
-        NuMtxRotateX(&base_matrix, panel->target_pitch);
-      }
-      NuMtxTranslate(&base_matrix, &target_position);
-      NuMtxPreScaleU(&base_matrix, panel->target_scale);
-      NuSpecialDrawAtAlpha(&world->lev_objs[info->target].special, &base_matrix,
-                           panel->b62_0 ? 0.0f : target_alpha);
-    }
-    if (!panel->hide_base && info->arm != -1 &&
-        world->lev_objs[info->arm].active) {
-      nuvec_s arm_offset;
-      arm_offset.x = 0.0f;
-      arm_offset.y = info->arm_y;
-      arm_offset.z = info->arm_z;
-      NuVecRotateX(&arm_offset, &arm_offset, panel->arm_x_rotation);
-      NuVecRotateY(&arm_offset, &arm_offset, panel->y_rotation);
-      NuMtxSetRotationX(&base_matrix, panel->arm_x_rotation);
-      NuMtxRotateY(&base_matrix, panel->y_rotation);
-      NuMtxPreRotateX(&base_matrix, panel->arm_pitch);
-      NuMtxRotateY(&base_matrix, panel->arm_roll);
-      NuMtxTranslate(&base_matrix, &panel->position);
-      NuMtxTranslate(&base_matrix, &arm_offset);
-      NuSpecialDrawAt(&world->lev_objs[info->arm].special, &base_matrix);
-    }
-    if (!panel->hide_base && info->lid != -1 &&
-        world->lev_objs[info->lid].active) {
-      nuvec_s offset;
-      offset.x = 0.0f;
-      offset.y = 0.1448f;
-      offset.z = -0.2819f;
-      if (NuSpecialGetInstAnim(&world->lev_objs[info->lid].special) != NULL) {
-        EvalAnim(&world->lev_objs[info->lid].special, panel->anim_time,
-                 &base_matrix, 0);
-        NuMtxTranslate(&base_matrix, &offset);
-        NuMtxRotateY(&base_matrix, panel->y_rotation);
+    u16 target_spin = (u16)((f64)NuFmod(GameTimer.time_elapsed, 5.0f) / 5.0 * 65536.0);
+    f32 target_alpha =
+        (f64)NuSinApprox((i32)((f64)NuFmod(GameTimer.time_elapsed_mod_seconds, 0.5f) * 2.0 * 65536.0)) * (f64)0.2f + (f64)0.8f;
+    numtx_s base_matrix;
+    for (i32 i = 0; i < system->count; i++) {
+        GIZPANEL *panel = &system->panels[i];
+        GizPanelDrawInfo *info = &g_unk0093d714[panel->model_variant];
+        if (!panel->b62_2 && editor_active == 0) {
+            continue;
+        }
+        if (!panel->no_shadow_reset) {
+            EnableShadowMapRendering(0);
+        } else {
+            ResetShadowMapRendering();
+        }
+        NuMtxSetRotationY(&base_matrix, panel->y_rotation);
         NuMtxTranslate(&base_matrix, &panel->position);
-        NuSpecialDrawAt(&world->lev_objs[info->lid].special, &base_matrix);
-        NuMtxPreRotateZ(&base_matrix, 0x1555);
-        NuVecNeg(&offset, &offset);
-        NuMtxPreTranslate(&base_matrix, &offset);
-      }
+        if (!panel->hide_base && info->base != -1 && world->lev_objs[info->base].active) {
+            NuSpecialDrawAt(&world->lev_objs[info->base].special, &base_matrix);
+        }
+        if (!panel->hide_base) {
+            i32 state = panel->output ? info->state_on : info->state_off;
+            if (state != -1 && world->lev_objs[state].active) {
+                NuSpecialDrawAt(&world->lev_objs[state].special, &base_matrix);
+            }
+        }
+        if (!panel->hide_base && (panel->activation_time > 0.0f || editor_active != 0) && info->animated != -1 &&
+            world->lev_objs[info->animated].active) {
+            nuvec_s picture_offset;
+            nuvec_s transition_offset;
+            numtx_s transition_base;
+            numtx_s animated_matrix;
+            f32 frame;
+            picture_offset.x = 0.0f;
+            picture_offset.y = g_unk0093d708;
+            picture_offset.z = g_unk0093d704;
+            transition_offset.x = 0.0f;
+            transition_offset.y = g_unk0093d708;
+            transition_offset.z = (f64)g_unk0093d704 - (f64)0.0005f;
+            NuVecRotateY(&picture_offset, &picture_offset, panel->y_rotation);
+            NuVecRotateY(&transition_offset, &transition_offset, panel->y_rotation);
+            transition_base = base_matrix;
+            NuMtxTranslate(&base_matrix, &picture_offset);
+            NuMtxTranslate(&transition_base, &transition_offset);
+            if (panel->activation_time < 1.2f && editor_active == 0 && info->transition != -1 && world->lev_objs[info->transition].active) {
+                f32 progress = panel->activation_time / 1.2f;
+                frame = panel->activation_time / 1.2f * 23.0 + 1.0;
+                EvalAnim(&world->lev_objs[info->transition].special, frame, &animated_matrix, 0);
+                animated_matrix.m32 = 0.0f;
+                animated_matrix.m31 = 0.0f;
+                animated_matrix.m30 = 0.0f;
+                NuMtxMulVU0(&animated_matrix, &animated_matrix, &transition_base);
+                f32 alpha = 1.0f - progress;
+                NuSpecialDrawAtAlpha(&world->lev_objs[info->transition].special, &animated_matrix, alpha);
+                frame = (f64)panel->activation_time / (f64)0.8f * 24.0 + 1.0;
+                EvalAnim(&world->lev_objs[info->animated].special, frame, &animated_matrix, 0);
+                animated_matrix.m32 = 0.0f;
+                animated_matrix.m31 = 0.0f;
+                animated_matrix.m30 = 0.0f;
+                NuMtxMulVU0(&animated_matrix, &animated_matrix, &base_matrix);
+                NuSpecialDrawAtAlpha(&world->lev_objs[info->animated].special, &animated_matrix, 1.0f);
+            } else {
+                frame = (f64)panel->activation_time / (f64)0.8f * 24.0 + 1.0;
+                EvalAnim(&world->lev_objs[info->animated].special, frame, &animated_matrix, 0);
+                animated_matrix.m32 = 0.0f;
+                animated_matrix.m31 = 0.0f;
+                animated_matrix.m30 = 0.0f;
+                NuMtxMulVU0(&animated_matrix, &animated_matrix, &base_matrix);
+                NuSpecialDrawAtAlpha(&world->lev_objs[info->animated].special, &animated_matrix, 1.0f);
+            }
+        }
+        if (!panel->hide_target && panel->b62_3 && panel->target_offset.y != 2000000.0 && info->target != -1 &&
+            world->lev_objs[info->target].active) {
+            nuvec_s target_position;
+            ((void (*)(HATMACHINE *, nuvec_s *, i32))Hat_GetAbsTargetPos)((HATMACHINE *)panel, &target_position, 0);
+            NuMtxSetRotationY(&base_matrix, target_spin);
+            if (panel->target_roll != 0) {
+                NuMtxRotateZ(&base_matrix, panel->target_roll);
+            }
+            if (panel->target_pitch != 0) {
+                NuMtxRotateX(&base_matrix, panel->target_pitch);
+            }
+            NuMtxTranslate(&base_matrix, &target_position);
+            NuMtxPreScaleU(&base_matrix, panel->target_scale);
+            NuSpecialDrawAtAlpha(&world->lev_objs[info->target].special, &base_matrix, panel->b62_0 ? 0.0f : target_alpha);
+        }
+        if (!panel->hide_base && info->arm != -1 && world->lev_objs[info->arm].active) {
+            nuvec_s arm_offset;
+            arm_offset.x = 0.0f;
+            arm_offset.y = info->arm_y;
+            arm_offset.z = info->arm_z;
+            NuVecRotateX(&arm_offset, &arm_offset, panel->arm_x_rotation);
+            NuVecRotateY(&arm_offset, &arm_offset, panel->y_rotation);
+            NuMtxSetRotationX(&base_matrix, panel->arm_x_rotation);
+            NuMtxRotateY(&base_matrix, panel->y_rotation);
+            NuMtxPreRotateX(&base_matrix, panel->arm_pitch);
+            NuMtxRotateY(&base_matrix, panel->arm_roll);
+            NuMtxTranslate(&base_matrix, &panel->position);
+            NuMtxTranslate(&base_matrix, &arm_offset);
+            NuSpecialDrawAt(&world->lev_objs[info->arm].special, &base_matrix);
+        }
+        if (!panel->hide_base && info->lid != -1 && world->lev_objs[info->lid].active) {
+            nuvec_s offset;
+            offset.x = 0.0f;
+            offset.y = 0.1448f;
+            offset.z = -0.2819f;
+            if (NuSpecialGetInstAnim(&world->lev_objs[info->lid].special) != NULL) {
+                EvalAnim(&world->lev_objs[info->lid].special, panel->anim_time, &base_matrix, 0);
+                NuMtxTranslate(&base_matrix, &offset);
+                NuMtxRotateY(&base_matrix, panel->y_rotation);
+                NuMtxTranslate(&base_matrix, &panel->position);
+                NuSpecialDrawAt(&world->lev_objs[info->lid].special, &base_matrix);
+                NuMtxPreRotateZ(&base_matrix, 0x1555);
+                NuVecNeg(&offset, &offset);
+                NuMtxPreTranslate(&base_matrix, &offset);
+            }
+        }
+        if (!panel->hide_base && info->handle != -1 && world->lev_objs[info->handle].active) {
+            nuvec_s offset;
+            offset.x = -0.0381f;
+            offset.y = 0.2438f;
+            offset.z = 0.0f;
+            NuSpecialGetInstAnim(&world->lev_objs[info->handle].special);
+            EvalAnim(&world->lev_objs[info->handle].special, panel->anim_time, &base_matrix, 0);
+            NuMtxTranslate(&base_matrix, &offset);
+            NuMtxRotateY(&base_matrix, panel->y_rotation);
+            NuMtxTranslate(&base_matrix, &panel->position);
+            NuSpecialDrawAt(&world->lev_objs[info->handle].special, &base_matrix);
+        }
     }
-    if (!panel->hide_base && info->handle != -1 &&
-        world->lev_objs[info->handle].active) {
-      nuvec_s offset;
-      offset.x = -0.0381f;
-      offset.y = 0.2438f;
-      offset.z = 0.0f;
-      NuSpecialGetInstAnim(&world->lev_objs[info->handle].special);
-      EvalAnim(&world->lev_objs[info->handle].special, panel->anim_time,
-               &base_matrix, 0);
-      NuMtxTranslate(&base_matrix, &offset);
-      NuMtxRotateY(&base_matrix, panel->y_rotation);
-      NuMtxTranslate(&base_matrix, &panel->position);
-      NuSpecialDrawAt(&world->lev_objs[info->handle].special, &base_matrix);
-    }
-  }
-  ResetShadowMapRendering();
+    ResetShadowMapRendering();
 }
 
 static i32 GizPanels_GetMaxGizmos(void *world_ptr) {
-  WORLDINFO_s *world = (WORLDINFO_s *)world_ptr;
-  if (world != NULL)
-    return world->current_level->max_gizpanels;
-  return 0;
+    WORLDINFO_s *world = (WORLDINFO_s *)world_ptr;
+    if (world != NULL) {
+        return world->current_level->max_gizpanels;
+    }
+    return 0;
 }
 
-static void GizPanels_AddGizmos(GIZMOSYS_s *gizmo_sys, i32 type_id,
-                                void *world_ptr, void *unused) {
-  WORLDINFO_s *world = (WORLDINFO_s *)world_ptr;
-  if (world == NULL || world->gizpanel_sys == NULL)
-    return;
-  for (i32 i = 0; i < world->gizpanel_sys->count; i++) {
-    if (NuStrLen(world->gizpanel_sys->panels[i].name) != 0)
-      AddGizmo(gizmo_sys, type_id, NULL, &world->gizpanel_sys->panels[i]);
-  }
+static void GizPanels_AddGizmos(GIZMOSYS_s *gizmo_sys, i32 type_id, void *world_ptr, void *unused) {
+    WORLDINFO_s *world = (WORLDINFO_s *)world_ptr;
+    if (world == NULL || world->gizpanel_sys == NULL) {
+        return;
+    }
+    for (i32 i = 0; i < world->gizpanel_sys->count; i++) {
+        if (NuStrLen(world->gizpanel_sys->panels[i].name) != 0) {
+            AddGizmo(gizmo_sys, type_id, NULL, &world->gizpanel_sys->panels[i]);
+        }
+    }
 }
 
 static char *GizPanel_GetGizmoName(GIZMO *gizmo) {
-  GIZPANEL *panel;
-  if (gizmo != NULL && (panel = (GIZPANEL *)gizmo->object) != NULL)
-    return panel->name;
-  return NULL;
+    GIZPANEL *panel;
+    if (gizmo != NULL && (panel = (GIZPANEL *)gizmo->object) != NULL) {
+        return panel->name;
+    }
+    return NULL;
 }
 
 #define PANEL_IN_USE 0x1 /* a character works the panel */
 
 // TCS layout, from saga-pc legoapi/gizmos/object/gizpanel.h
 typedef struct panel_movement_s { // size 0x90
-  NUMTX matrix;                   // 0x00
-  char name[16];                  // 0x40
-  NUVEC position;                 // 0x50
-  u16 y_rotation;                 // 0x5c
-  u8 unknown_5e[3];               // 0x5e
-  u8 model_variant;               // 0x61
+    NUMTX matrix;                 // 0x00
+    char name[16];                // 0x40
+    NUVEC position;               // 0x50
+    u16 y_rotation;               // 0x5c
+    u8 unknown_5e[3];             // 0x5e
+    u8 model_variant;             // 0x61
 
-  union { // size 0x1
-    u8 flags;
+    union { // size 0x1
+        u8 flags;
 
-    struct {               // size 0x1
-      u8 in_use : 1;       // 0x62:0
-      u8 used : 1;         // 0x62:1
-      u8 visible : 1;      // 0x62:2
-      u8 active : 1;       // 0x62:3
-      u8 arm_out : 1;      // 0x62:4
-      u8 no_models : 1;    // 0x62:5
-      u8 no_target : 1;    // 0x62:6
-      u8 alt_animated : 1; // 0x62:7
-    };
-  }; // 0x62
+        struct {                 // size 0x1
+            u8 in_use : 1;       // 0x62:0
+            u8 used : 1;         // 0x62:1
+            u8 visible : 1;      // 0x62:2
+            u8 active : 1;       // 0x62:3
+            u8 arm_out : 1;      // 0x62:4
+            u8 no_models : 1;    // 0x62:5
+            u8 no_target : 1;    // 0x62:6
+            u8 alt_animated : 1; // 0x62:7
+        };
+    }; // 0x62
 
-  union { // size 0x1
-    u8 draw_flags;
+    union { // size 0x1
+        u8 draw_flags;
 
-    struct {                    // size 0x1
-      u8 alt_base : 1;          // 0x63:0
-      u8 casts_shadow : 1;      // 0x63:1
-      u8 no_voice_in_story : 1; // 0x63:2
-      u8 : 5;                   // 0x63:3
-    };
-  }; // 0x63
+        struct {                      // size 0x1
+            u8 alt_base : 1;          // 0x63:0
+            u8 casts_shadow : 1;      // 0x63:1
+            u8 no_voice_in_story : 1; // 0x63:2
+            u8 : 5;                   // 0x63:3
+        };
+    }; // 0x63
 
-  NUVEC floor_position; // 0x64
-  NUVEC target_offset;  // 0x70
-  u16 arm_pitch;        // 0x7c
-  u16 arm_roll;         // 0x7e
-  u16 arm_x_rotation;   // 0x80
-  u16 target_pitch;     // 0x82
-  u16 target_roll;      // 0x84
-  i16 platform_id;      // 0x86
-  f32 activation_time;  // 0x88
-  f32 target_scale;     // 0x8c
+    NUVEC floor_position; // 0x64
+    NUVEC target_offset;  // 0x70
+    u16 arm_pitch;        // 0x7c
+    u16 arm_roll;         // 0x7e
+    u16 arm_x_rotation;   // 0x80
+    u16 target_pitch;     // 0x82
+    u16 target_roll;      // 0x84
+    i16 platform_id;      // 0x86
+    f32 activation_time;  // 0x88
+    f32 target_scale;     // 0x8c
 } PANEL_MOVEMENT;
 
 // from saga-pc legogame/gizpanel.cpp
 extern "C" i32 GizPanel_BeingUsed(PANEL_MOVEMENT *panel) {
-  return panel->flags & PANEL_IN_USE;
+    return panel->flags & PANEL_IN_USE;
 }
 
 static i32 GizPanel_GetOutput(GIZMO *gizmo, i32 a, i32 b) {
-  GIZPANEL *panel = (GIZPANEL *)gizmo->object;
-  if (panel->b62_3 && panel->b62_2)
-    return panel->output;
-  return 0;
+    GIZPANEL *panel = (GIZPANEL *)gizmo->object;
+    if (panel->b62_3 && panel->b62_2) {
+        return panel->output;
+    }
+    return 0;
 }
 
 static char *GizPanel_GetOutputName(GIZMO *gizmo, i32 output_index) {
-  return output_index == 0 ? "Finished" : NULL;
+    return output_index == 0 ? "Finished" : NULL;
 }
 
-static i32 GizPanel_GetNumOutputs(GIZMO *gizmo) { return 1; }
+static i32 GizPanel_GetNumOutputs(GIZMO *gizmo) {
+    return 1;
+}
 
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 
 static void *GizPanels_AllocateProgressData(VARIPTR *buf, VARIPTR *buf_end) {
-  return GizmoBufferAlloc(buf, buf_end, 0xc);
+    return GizmoBufferAlloc(buf, buf_end, 0xc);
 }
 
 static void GizPanels_ClearProgress(void *world, void *progress_ptr) {
-  i32 *progress = (i32 *)progress_ptr;
-  if (progress != NULL) {
-    progress[0] = 0;
-    progress[1] = -1;
-    progress[2] = -1;
-  }
+    i32 *progress = (i32 *)progress_ptr;
+    if (progress != NULL) {
+        progress[0] = 0;
+        progress[1] = -1;
+        progress[2] = -1;
+    }
 }
 
 static void GizPanel_Update(void *world, void *unused, f32 dt);
@@ -772,42 +757,48 @@ static void GizPanels_Draw(void *world, void *unused, f32 dt);
 static void *GizPanels_ReserveBufferSpace(void *world);
 
 static void GizPanels_StoreProgress(void *world_ptr, void *unused, void *data) {
-  WORLDINFO_s *world = (WORLDINFO_s *)world_ptr;
-  u32 *progress = (u32 *)data;
-  if (progress == NULL)
-    return;
-  progress[0] = 0;
-  memset(&progress[1], 0xff, 8);
-  if (world == NULL || world->gizpanel_sys == NULL ||
-      world->gizpanel_sys->panels == NULL)
-    return;
-  for (i32 i = 0; i < world->gizpanel_sys->count; i++) {
-    if (i >= 32)
-      break;
-    GIZPANEL *panel = &world->gizpanel_sys->panels[i];
-    i32 word = i / 32;
-    u32 bit = 1 << (i % 32);
-    if (panel->output)
-      progress[word] |= bit;
-    if (!panel->b62_2)
-      progress[word + 2] &= ~bit;
-    if (!panel->b62_3)
-      progress[word + 1] &= ~bit;
-  }
+    WORLDINFO_s *world = (WORLDINFO_s *)world_ptr;
+    u32 *progress = (u32 *)data;
+    if (progress == NULL) {
+        return;
+    }
+    progress[0] = 0;
+    memset(&progress[1], 0xff, 8);
+    if (world == NULL || world->gizpanel_sys == NULL || world->gizpanel_sys->panels == NULL) {
+        return;
+    }
+    for (i32 i = 0; i < world->gizpanel_sys->count; i++) {
+        if (i >= 32) {
+            break;
+        }
+        GIZPANEL *panel = &world->gizpanel_sys->panels[i];
+        i32 word = i / 32;
+        u32 bit = 1 << (i % 32);
+        if (panel->output) {
+            progress[word] |= bit;
+        }
+        if (!panel->b62_2) {
+            progress[word + 2] &= ~bit;
+        }
+        if (!panel->b62_3) {
+            progress[word + 1] &= ~bit;
+        }
+    }
 }
 
-void AddLevelSfxFromName(char *sfx_name, i32 *sfx_ids, i32 *sfx_count,
-                         i32 max_sfx_count);
+void AddLevelSfxFromName(char *sfx_name, i32 *sfx_ids, i32 *sfx_count, i32 max_sfx_count);
 
-static void GizPanels_AddLevelSfx(void *world_ptr, void *unused, i32 *sfx_ids,
-                                  i32 *sfx_count, i32 max_sfx) {
-  WORLDINFO_s *world = (WORLDINFO_s *)world_ptr;
-  if (world->gizpanel_sys == NULL || world->gizpanel_sys->count == 0)
-    return;
-  if (g_unk0093d714->use_sfx != NULL)
-    AddLevelSfxFromName(g_unk0093d714->use_sfx, sfx_ids, sfx_count, max_sfx);
-  if (g_unk0093d714->sfx != NULL)
-    AddLevelSfxFromName(g_unk0093d714->sfx, sfx_ids, sfx_count, max_sfx);
+static void GizPanels_AddLevelSfx(void *world_ptr, void *unused, i32 *sfx_ids, i32 *sfx_count, i32 max_sfx) {
+    WORLDINFO_s *world = (WORLDINFO_s *)world_ptr;
+    if (world->gizpanel_sys == NULL || world->gizpanel_sys->count == 0) {
+        return;
+    }
+    if (g_unk0093d714->use_sfx != NULL) {
+        AddLevelSfxFromName(g_unk0093d714->use_sfx, sfx_ids, sfx_count, max_sfx);
+    }
+    if (g_unk0093d714->sfx != NULL) {
+        AddLevelSfxFromName(g_unk0093d714->sfx, sfx_ids, sfx_count, max_sfx);
+    }
 }
 
 void GizPanel_Reset(GIZPANEL_s *panel);
@@ -818,51 +809,48 @@ extern NUVEC nusound_special_positions[5];
 
 // from saga-pc legogame/gizpanel.cpp
 extern "C" void GizPanel_PlaySfx(char *name, NUVEC *position, i32 player_bits) {
-  i16 sfx_id;
-  if (name == NULL || position == NULL) {
-    return;
-  }
-  sfx_id = (i16)GetSfxId(name);
-  if (sfx_id == -1) {
-    return;
-  }
-  if (player_bits != 0) {
-    if ((player_bits & 1) != 0) {
-      nusound_special_positions[1] = *position;
-      PlaySfxById(sfx_id, &nusound_special_positions[1]);
-      nusound_special_positions[1] = nusound_special_positions[0];
+    i16 sfx_id;
+    if (name == NULL || position == NULL) {
+        return;
     }
-    if ((player_bits & 2) != 0) {
-      nusound_special_positions[2] = *position;
-      PlaySfxById(sfx_id, &nusound_special_positions[2]);
-      nusound_special_positions[2] = nusound_special_positions[0];
+    sfx_id = (i16)GetSfxId(name);
+    if (sfx_id == -1) {
+        return;
     }
-  } else {
-    PlaySfxById(sfx_id, position);
-  }
+    if (player_bits != 0) {
+        if ((player_bits & 1) != 0) {
+            nusound_special_positions[1] = *position;
+            PlaySfxById(sfx_id, &nusound_special_positions[1]);
+            nusound_special_positions[1] = nusound_special_positions[0];
+        }
+        if ((player_bits & 2) != 0) {
+            nusound_special_positions[2] = *position;
+            PlaySfxById(sfx_id, &nusound_special_positions[2]);
+            nusound_special_positions[2] = nusound_special_positions[0];
+        }
+    } else {
+        PlaySfxById(sfx_id, position);
+    }
 }
 
 struct Obj00490af0Inner {
-  u8 pad0[0x62];
-  u8 f62;
+    u8 pad0[0x62];
+    u8 f62;
 };
 
 void Obj00490af0ClearFlag(GameObject_s *o_) {
-  GameObject_s *o = o_;
-  if (o && (u8)o->character_context == 0xb && o->context_object) {
-    ((Obj00490af0Inner *)o->context_object)->f62 &= 0xfe;
-  }
+    GameObject_s *o = o_;
+    if (o && (u8)o->character_context == 0xb && o->context_object) {
+        ((Obj00490af0Inner *)o->context_object)->f62 &= 0xfe;
+    }
 }
 
 struct ANIMPACKET_s;
-extern f32 *AnimPlaying(ANIMPACKET_s *packet, i32 animation, i32 target,
-                        i32 source);
-extern f32 AnimDuration(i32 character_id, i32 animation, f32 start_frame,
-                        f32 end_frame, i32 subtract_blend_out);
+extern f32 *AnimPlaying(ANIMPACKET_s *packet, i32 animation, i32 target, i32 source);
+extern f32 AnimDuration(i32 character_id, i32 animation, f32 start_frame, f32 end_frame, i32 subtract_blend_out);
 i32 qrand(void);
-extern void NuLgtLaser(i32 type, f32 width, f32 segment_length,
-                       f32 width_wobble, nuvec_s *start, nuvec_s *delta,
-                       i32 colour, f32 end_width, f32 length);
+extern void NuLgtLaser(i32 type, f32 width, f32 segment_length, f32 width_wobble, nuvec_s *start, nuvec_s *delta, i32 colour, f32 end_width,
+                       f32 length);
 struct nupad_s;
 void NewRumble(nupad_s *pad, float strength, i32);
 void NewBuzz(nupad_s *pad, float duration, i32);
@@ -879,262 +867,256 @@ extern i32 g_unk009c49c8;
 extern nuvec_s v000;
 
 void GizPanel_MoveCode(WORLDINFO_s *world, GameObject_s *game_object, i32 use) {
-  GameObject_s *object = game_object;
-  f32 delay = object->panel_delay;
-  if (delay > 0.0f) {
-    object->panel_delay -= FRAMETIME;
-  }
-  if (object->character_context == 0xb && object->gizpanel != 0) {
-    if (object->p50->animations[object->context_animation] != 0 &&
-        AnimPlaying((ANIMPACKET_s *)&object->anim_time,
-                    object->context_animation, 1, 0) == 0) {
-      f32 time = object->context_timer - FRAMETIME;
-      object->context_timer = time;
-      if (!(time <= 0.0f)) {
-        return;
-      }
-      if (object->gizpanel != 0) {
-        NewBuzz((nupad_s *)object->p112c->bound_pad, 0.1f, 0);
-        if (g_unk0093d714[object->gizpanel->model_variant].use_sfx != 0) {
-          PlaySfx(g_unk0093d714[object->gizpanel->model_variant].use_sfx,
-                  &object->gizpanel->position);
-        }
-      } else {
-        NewRumble((nupad_s *)object->p112c->bound_pad, 0.5f, 0);
-      }
-    } else {
-      i32 first = 0;
-      if ((object->flags130c & 0x2000) == 0) {
-        first = 1;
-      }
-      f32 use_time = object->f988 + FRAMETIME;
-      object->f988 = use_time;
-      if (use_time > 1.0f) {
-        object->f988 = 1.0f;
-      }
-      if (first) {
-        object->flags130c |= 0x2000;
-        if (g_unk0093d714[object->gizpanel->model_variant].use_sfx != 0) {
-          PlaySfx(g_unk0093d714[object->gizpanel->model_variant].use_sfx,
-                  &object->gizpanel->position);
-        }
-      }
-      if (object->gizpanel->model_variant == 0) {
-        qrand();
-        static nuvec_s offset = v000;
-        nuvec_s target = object->gizpanel->position;
-        nuvec_s origin = *FUN_0042fe30(object);
-        nuvec_s delta;
-        f32 length = NuVecDist(&target, &origin, &delta);
-        NuLgtLaser(g_unk009c49c8, g_unk00935c64, g_unk00935c68, g_unk00935c6c,
-                   &origin, &delta, 0xfff0f0f0, g_unk00935c70, length);
-      }
-      object->context_timer -= FRAMETIME;
-      if (!(object->context_timer <= 0.0f)) {
-        return;
-      }
+    GameObject_s *object = game_object;
+    f32 delay = object->panel_delay;
+    if (delay > 0.0f) {
+        object->panel_delay -= FRAMETIME;
     }
-    object->character_context = -1;
-    object->gizpanel->b62_0 = 0;
-    object->gizpanel->output = 1;
-    object->gizpanel = 0;
-    return;
-  }
-  if (object->character_context != -1 && object->character_context != 1 &&
-      object->character_context != 2 && !NetCharMatches(object, 0xb)) {
-    return;
-  }
-  f32 distance;
-  GIZPANEL *panel =
-      (GIZPANEL *)FUN_0048f5f0(WORLD, &object->position, object, &distance, 1);
-  if (panel != 0) {
-    f32 range = (object->radius + 0.25) * panel->target_scale;
-    f32 range_sqr = range * range;
-    if (distance < range_sqr) {
-      if (use == 0) {
-        if (object->i9c0 != 1) {
-          return;
+    if (object->character_context == 0xb && object->gizpanel != 0) {
+        if (object->p50->animations[object->context_animation] != 0 &&
+            AnimPlaying((ANIMPACKET_s *)&object->anim_time, object->context_animation, 1, 0) == 0) {
+            f32 time = object->context_timer - FRAMETIME;
+            object->context_timer = time;
+            if (!(time <= 0.0f)) {
+                return;
+            }
+            if (object->gizpanel != 0) {
+                NewBuzz((nupad_s *)object->p112c->bound_pad, 0.1f, 0);
+                if (g_unk0093d714[object->gizpanel->model_variant].use_sfx != 0) {
+                    PlaySfx(g_unk0093d714[object->gizpanel->model_variant].use_sfx, &object->gizpanel->position);
+                }
+            } else {
+                NewRumble((nupad_s *)object->p112c->bound_pad, 0.5f, 0);
+            }
+        } else {
+            i32 first = 0;
+            if ((object->flags130c & 0x2000) == 0) {
+                first = 1;
+            }
+            f32 use_time = object->f988 + FRAMETIME;
+            object->f988 = use_time;
+            if (use_time > 1.0f) {
+                object->f988 = 1.0f;
+            }
+            if (first) {
+                object->flags130c |= 0x2000;
+                if (g_unk0093d714[object->gizpanel->model_variant].use_sfx != 0) {
+                    PlaySfx(g_unk0093d714[object->gizpanel->model_variant].use_sfx, &object->gizpanel->position);
+                }
+            }
+            if (object->gizpanel->model_variant == 0) {
+                qrand();
+                static nuvec_s offset = v000;
+                nuvec_s target = object->gizpanel->position;
+                nuvec_s origin = *FUN_0042fe30(object);
+                nuvec_s delta;
+                f32 length = NuVecDist(&target, &origin, &delta);
+                NuLgtLaser(g_unk009c49c8, g_unk00935c64, g_unk00935c68, g_unk00935c6c, &origin, &delta, 0xfff0f0f0, g_unk00935c70, length);
+            }
+            object->context_timer -= FRAMETIME;
+            if (!(object->context_timer <= 0.0f)) {
+                return;
+            }
         }
-        if (object->p9c4 == 0) {
-          return;
-        }
-      }
-      panel->b62_0 = 1;
-      object->movement_facing_angle = panel->y_rotation;
-      object->f988 = 0.0f;
-      object->flags130c &= ~0x2000;
-      object->delayed_turn_timer = 0.0f;
-      object->character_context = 0xb;
-      object->gizpanel = panel;
-      object->context_phase = 0;
-      FastWeaponIn(game_object, 0);
-      object->flags1310 |= 0x1000;
-      if (object->gizpanel->model_variant == 0) {
-        if (object->p50->animations[0x11a] != 0) {
-          object->context_animation = 0x11a;
-        }
-      } else {
-        object->context_animation = 0x18;
-      }
-      object->context_timer = AnimDuration(
-          object->character_id, object->context_animation, 0.0f, 0.0f, 1);
-      if (object->context_timer <= 0.0f) {
-        object->context_timer = 2.0f;
-      }
-      object->panel_delay = 0.0f;
+        object->character_context = -1;
+        object->gizpanel->b62_0 = 0;
+        object->gizpanel->output = 1;
+        object->gizpanel = 0;
+        return;
     }
-  } else if (use != 0 && (object->flags1fc & 0x80) != 0 &&
-             (object->p54->b4 & 0x20) != 0 && object->panel_delay <= 0.0f) {
-    GizPanel_PlaySfx("TC14_VLN", &object->collision_position,
-                     1 << object->b24c);
-    object->panel_delay = 0.5f;
-  }
+    if (object->character_context != -1 && object->character_context != 1 && object->character_context != 2 &&
+        !NetCharMatches(object, 0xb)) {
+        return;
+    }
+    f32 distance;
+    GIZPANEL *panel = (GIZPANEL *)FUN_0048f5f0(WORLD, &object->position, object, &distance, 1);
+    if (panel != 0) {
+        f32 range = (object->radius + 0.25) * panel->target_scale;
+        f32 range_sqr = range * range;
+        if (distance < range_sqr) {
+            if (use == 0) {
+                if (object->i9c0 != 1) {
+                    return;
+                }
+                if (object->p9c4 == 0) {
+                    return;
+                }
+            }
+            panel->b62_0 = 1;
+            object->movement_facing_angle = panel->y_rotation;
+            object->f988 = 0.0f;
+            object->flags130c &= ~0x2000;
+            object->delayed_turn_timer = 0.0f;
+            object->character_context = 0xb;
+            object->gizpanel = panel;
+            object->context_phase = 0;
+            FastWeaponIn(game_object, 0);
+            object->flags1310 |= 0x1000;
+            if (object->gizpanel->model_variant == 0) {
+                if (object->p50->animations[0x11a] != 0) {
+                    object->context_animation = 0x11a;
+                }
+            } else {
+                object->context_animation = 0x18;
+            }
+            object->context_timer = AnimDuration(object->character_id, object->context_animation, 0.0f, 0.0f, 1);
+            if (object->context_timer <= 0.0f) {
+                object->context_timer = 2.0f;
+            }
+            object->panel_delay = 0.0f;
+        }
+    } else if (use != 0 && (object->flags1fc & 0x80) != 0 && (object->p54->b4 & 0x20) != 0 && object->panel_delay <= 0.0f) {
+        GizPanel_PlaySfx("TC14_VLN", &object->collision_position, 1 << object->b24c);
+        object->panel_delay = 0.5f;
+    }
 }
 
 extern "C" nuvec_s ShadNorm;
-f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
-               i32 terrain_mask);
+f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height, i32 terrain_mask);
 void FindAnglesZX(nuvec_s *normal, u16 *x_rotation, u16 *z_rotation);
 
 i32 FUN_004910e0(i16 *arg) {
-  if (WORLD->area && (WORLD->area->flags & 0x40)) {
-    return 0;
-  }
-  for (i32 i = 0; i < 8; i++) {
-    GameObject_s *p = Player[i];
-    if (p && (p->flags1fc & 0x80) &&
-        p->p54->game_character->hover_fall_mode == 0xb) {
-      f32 dist;
-      HatFindPanel *panel = FUN_0048f5f0(WORLD, &p->position, p, &dist, 0);
-      if (panel && (panel->flags & 8) && !(panel->flags & 3)) {
-        f32 range = (Player[i]->radius + 1.0) * panel->f8c;
-        f32 temp3;
-        temp3 = range * range;
-        if (dist < temp3 && panel->f61 == 0) {
-          return *arg == 0x1b3;
-        }
-      }
+    if (WORLD->area && (WORLD->area->flags & 0x40)) {
+        return 0;
     }
-  }
-  return 0;
+    for (i32 i = 0; i < 8; i++) {
+        GameObject_s *p = Player[i];
+        if (p && (p->flags1fc & 0x80) && p->p54->game_character->hover_fall_mode == 0xb) {
+            f32 dist;
+            HatFindPanel *panel = FUN_0048f5f0(WORLD, &p->position, p, &dist, 0);
+            if (panel && (panel->flags & 8) && !(panel->flags & 3)) {
+                f32 range = (Player[i]->radius + 1.0) * panel->f8c;
+                f32 temp3;
+                temp3 = range * range;
+                if (dist < temp3 && panel->f61 == 0) {
+                    return *arg == 0x1b3;
+                }
+            }
+        }
+    }
+    return 0;
 }
 
 void GizPanel_Reset(GIZPANEL_s *o) {
-  nuvec_s *v64 = &o->v64;
-  nuvec_s t;
-  nuvec_s p;
-  f32 h;
-  o->v64.y = 0.0f;
-  o->v64.x = 0.0f;
-  o->v64.z = 0.4f;
-  NuVecRotateY(v64, v64, o->y_rotation + 0x8000);
-  NuVecAdd(v64, v64, &o->position);
-  t = o->target_offset;
-  NuVecRotateY(&t, &t, o->y_rotation);
-  t.x = o->position.x + t.x;
-  t.z = o->position.z + t.z;
-  p = t;
-  p.y = o->position.y;
-  o->v64.y = GameShadow(0, v64, 0.2f, -1);
-  h = GameShadow(0, &p, 0.2f, -1);
-  o->target_offset.y = h;
-  if (h != 2000000.0) {
-    o->target_offset.y = h + g_unk0093d70c;
-    FindAnglesZX(&ShadNorm, &o->target_pitch, &o->target_roll);
-  }
-  o->b62 = (o->b62 & 0xfc) | 0xc;
-  o->arm_x_rotation = 0;
-  o->activation_time = 0.0f;
-  o->anim_time = 1.0f;
-  NuMtxSetRotationY(&o->mtx, o->y_rotation);
-  NuMtxTranslate((numtx_s *)o, &o->position);
+    nuvec_s *v64 = &o->v64;
+    nuvec_s t;
+    nuvec_s p;
+    f32 h;
+    o->v64.y = 0.0f;
+    o->v64.x = 0.0f;
+    o->v64.z = 0.4f;
+    NuVecRotateY(v64, v64, o->y_rotation + 0x8000);
+    NuVecAdd(v64, v64, &o->position);
+    t = o->target_offset;
+    NuVecRotateY(&t, &t, o->y_rotation);
+    t.x = o->position.x + t.x;
+    t.z = o->position.z + t.z;
+    p = t;
+    p.y = o->position.y;
+    o->v64.y = GameShadow(0, v64, 0.2f, -1);
+    h = GameShadow(0, &p, 0.2f, -1);
+    o->target_offset.y = h;
+    if (h != 2000000.0) {
+        o->target_offset.y = h + g_unk0093d70c;
+        FindAnglesZX(&ShadNorm, &o->target_pitch, &o->target_roll);
+    }
+    o->b62 = (o->b62 & 0xfc) | 0xc;
+    o->arm_x_rotation = 0;
+    o->activation_time = 0.0f;
+    o->anim_time = 1.0f;
+    NuMtxSetRotationY(&o->mtx, o->y_rotation);
+    NuMtxTranslate((numtx_s *)o, &o->position);
 }
 
 static void GizPanels_Reset(void *world_ptr, void *unused, void *data) {
-  WORLDINFO_s *world = (WORLDINFO_s *)world_ptr;
-  u32 *progress = (u32 *)data;
-  if (world == NULL)
-    return;
-  GIZPANELSYS *sys = world->gizpanel_sys;
-  if (sys == NULL || sys->panels == NULL)
-    return;
-  for (i32 i = 0; i < sys->count; i++) {
-    GIZPANEL *panel = &sys->panels[i];
-    GizPanel_Reset(panel);
-    if (progress != NULL && i < 32) {
-      i32 word = i / 32;
-      u32 bit = 1 << (i % 32);
-      if (progress[word] & bit)
-        panel->output = 1;
-      panel->b62_2 = (progress[word + 2] & bit) != 0;
-      panel->b62_3 = (progress[word + 1] & bit) != 0;
+    WORLDINFO_s *world = (WORLDINFO_s *)world_ptr;
+    u32 *progress = (u32 *)data;
+    if (world == NULL) {
+        return;
     }
-  }
+    GIZPANELSYS *sys = world->gizpanel_sys;
+    if (sys == NULL || sys->panels == NULL) {
+        return;
+    }
+    for (i32 i = 0; i < sys->count; i++) {
+        GIZPANEL *panel = &sys->panels[i];
+        GizPanel_Reset(panel);
+        if (progress != NULL && i < 32) {
+            i32 word = i / 32;
+            u32 bit = 1 << (i % 32);
+            if (progress[word] & bit) {
+                panel->output = 1;
+            }
+            panel->b62_2 = (progress[word + 2] & bit) != 0;
+            panel->b62_3 = (progress[word + 1] & bit) != 0;
+        }
+    }
 }
 
 void FUN_004914b0(PANEL_MOVEMENT *panel, NUVEC *position) {
-  if (position != NULL && panel != NULL) {
-    if (panel->model_variant == 0) {
-      ((void (*)(PANEL_MOVEMENT *, NUVEC *, i32))Hat_GetAbsTargetPos)(
-          panel, position, 0);
-      return;
+    if (position != NULL && panel != NULL) {
+        if (panel->model_variant == 0) {
+            ((void (*)(PANEL_MOVEMENT *, NUVEC *, i32))Hat_GetAbsTargetPos)(panel, position, 0);
+            return;
+        }
+        *position = panel->floor_position;
     }
-    *position = panel->floor_position;
-  }
 }
 
 static void GizPanel_Activate(GIZMO *gizmo, i32 active) {
-  if (gizmo != NULL && gizmo->object != NULL) {
-    GIZPANEL *panel = (GIZPANEL *)gizmo->object;
-    panel->b62_3 = active != 0;
-    if (active)
-      GizPanel_Reset(panel);
-  }
+    if (gizmo != NULL && gizmo->object != NULL) {
+        GIZPANEL *panel = (GIZPANEL *)gizmo->object;
+        panel->b62_3 = active != 0;
+        if (active) {
+            GizPanel_Reset(panel);
+        }
+    }
 }
 
 static void Unk_004916b0(void);
 
 ADDGIZMOTYPE *GizPanel_RegisterGizmo(i32 type_id) {
-  if (0) {
-    // Called somewhere in this object and optimised out; where isn't known.
-    Unk_004916b0();
-  }
-  static ADDGIZMOTYPE addtype;
+    if (0) {
+        // Called somewhere in this object and optimised out; where isn't known.
+        Unk_004916b0();
+    }
+    static ADDGIZMOTYPE addtype;
 
-  addtype = Default_ADDGIZMOTYPE;
-  addtype.fns.early_update_fn = NULL;
-  addtype.fns.panel_draw_fn = NULL;
-  addtype.fns.activate_rev_fn = NULL;
-  addtype.fns.get_visibility_fn = NULL;
-  addtype.fns.get_pos_fn = NULL;
-  addtype.fns.using_special_fn = NULL;
-  addtype.fns.bolt_hit_plat_fn = NULL;
-  addtype.fns.get_best_bolt_target_fn = NULL;
-  addtype.fns.bolt_hit_fn = NULL;
-  addtype.fns.pre_load_fn = NULL;
-  addtype.fns.post_load_fn = NULL;
-  panel_gizmotype_id = type_id;
-  addtype.name = "Panel";
-  addtype.prefix = "";
-  addtype.progress_size = 0xc;
-  addtype.fns.get_max_gizmos_fn = GizPanels_GetMaxGizmos;
-  addtype.fns.add_gizmos_fn = GizPanels_AddGizmos;
-  addtype.fns.late_update_fn = GizPanel_Update;
-  addtype.fns.draw_fn = GizPanels_Draw;
-  addtype.fns.get_gizmo_name_fn = GizPanel_GetGizmoName;
-  addtype.fns.get_output_fn = GizPanel_GetOutput;
-  addtype.fns.get_output_name_fn = GizPanel_GetOutputName;
-  addtype.fns.get_num_outputs_fn = GizPanel_GetNumOutputs;
-  addtype.fns.activate_fn = GizPanel_Activate;
-  addtype.fns.set_visibility_fn = GizPanel_SetVisibility;
-  addtype.fns.allocate_progress_data_fn = GizPanels_AllocateProgressData;
-  addtype.fns.clear_progress_fn = GizPanels_ClearProgress;
-  addtype.fns.store_progress_fn = GizPanels_StoreProgress;
-  addtype.fns.reset_fn = GizPanels_Reset;
-  addtype.fns.reserve_buffer_space_fn = GizPanels_ReserveBufferSpace;
-  addtype.fns.load_fn = GizPanels_Load;
-  addtype.fns.add_level_sfx_fn = GizPanels_AddLevelSfx;
-  return &addtype;
+    addtype = Default_ADDGIZMOTYPE;
+    addtype.fns.early_update_fn = NULL;
+    addtype.fns.panel_draw_fn = NULL;
+    addtype.fns.activate_rev_fn = NULL;
+    addtype.fns.get_visibility_fn = NULL;
+    addtype.fns.get_pos_fn = NULL;
+    addtype.fns.using_special_fn = NULL;
+    addtype.fns.bolt_hit_plat_fn = NULL;
+    addtype.fns.get_best_bolt_target_fn = NULL;
+    addtype.fns.bolt_hit_fn = NULL;
+    addtype.fns.pre_load_fn = NULL;
+    addtype.fns.post_load_fn = NULL;
+    panel_gizmotype_id = type_id;
+    addtype.name = "Panel";
+    addtype.prefix = "";
+    addtype.progress_size = 0xc;
+    addtype.fns.get_max_gizmos_fn = GizPanels_GetMaxGizmos;
+    addtype.fns.add_gizmos_fn = GizPanels_AddGizmos;
+    addtype.fns.late_update_fn = GizPanel_Update;
+    addtype.fns.draw_fn = GizPanels_Draw;
+    addtype.fns.get_gizmo_name_fn = GizPanel_GetGizmoName;
+    addtype.fns.get_output_fn = GizPanel_GetOutput;
+    addtype.fns.get_output_name_fn = GizPanel_GetOutputName;
+    addtype.fns.get_num_outputs_fn = GizPanel_GetNumOutputs;
+    addtype.fns.activate_fn = GizPanel_Activate;
+    addtype.fns.set_visibility_fn = GizPanel_SetVisibility;
+    addtype.fns.allocate_progress_data_fn = GizPanels_AllocateProgressData;
+    addtype.fns.clear_progress_fn = GizPanels_ClearProgress;
+    addtype.fns.store_progress_fn = GizPanels_StoreProgress;
+    addtype.fns.reset_fn = GizPanels_Reset;
+    addtype.fns.reserve_buffer_space_fn = GizPanels_ReserveBufferSpace;
+    addtype.fns.load_fn = GizPanels_Load;
+    addtype.fns.add_level_sfx_fn = GizPanels_AddLevelSfx;
+    return &addtype;
 }
 
-static void Unk_004916b0(void) {}
+static void Unk_004916b0(void) {
+}

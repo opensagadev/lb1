@@ -22,36 +22,39 @@ i32 SecurityDoor_FindTypeIX(char *name);
 
 // The parser state (charconfig_unk.cpp).
 struct CCState00628a70 {
-  void *character;
-  GAMECHARACTERDATA_s *runtime;
+    void *character;
+    GAMECHARACTERDATA_s *runtime;
 };
 
 extern CCState00628a70 CCS;
 
 static void CC_variant(NUFPAR *parser) {
-  if (NuFParGetWord(parser) != 0) {
-    if (NuStrICmp(parser->word_buf, "off") == 0)
-      CCS.runtime->movement_type = -1;
-    else
-      CCS.runtime->movement_type = CharVariant_Find(parser->word_buf);
-  }
+    if (NuFParGetWord(parser) != 0) {
+        if (NuStrICmp(parser->word_buf, "off") == 0) {
+            CCS.runtime->movement_type = -1;
+        } else {
+            CCS.runtime->movement_type = CharVariant_Find(parser->word_buf);
+        }
+    }
 }
 
 // keywords "security_guard" and "security_type"
 static void CC_security_guard(NUFPAR *parser) {
-  if (NuFParGetWord(parser) != 0) {
-    CCS.runtime->security_guard = SecurityDoor_FindTypeIX(parser->word_buf);
-    if (NuFParGetWord(parser) != 0 && NuStrICmp(parser->word_buf, "off") == 0)
-      CCS.runtime->security_guard = 0xff;
-  }
+    if (NuFParGetWord(parser) != 0) {
+        CCS.runtime->security_guard = SecurityDoor_FindTypeIX(parser->word_buf);
+        if (NuFParGetWord(parser) != 0 && NuStrICmp(parser->word_buf, "off") == 0) {
+            CCS.runtime->security_guard = 0xff;
+        }
+    }
 }
 
 static void CC_security_access(NUFPAR *parser) {
-  if (NuFParGetWord(parser) != 0) {
-    CCS.runtime->security_access = SecurityDoor_FindTypeIX(parser->word_buf);
-    if (NuFParGetWord(parser) != 0 && NuStrICmp(parser->word_buf, "off") == 0)
-      CCS.runtime->security_access = 0xff;
-  }
+    if (NuFParGetWord(parser) != 0) {
+        CCS.runtime->security_access = SecurityDoor_FindTypeIX(parser->word_buf);
+        if (NuFParGetWord(parser) != 0 && NuStrICmp(parser->word_buf, "off") == 0) {
+            CCS.runtime->security_access = 0xff;
+        }
+    }
 }
 
 nufpcomjmp_s g_unk00935288[5] = {
@@ -67,12 +70,12 @@ extern i32 g_unk009c4a04;
 
 // Name from the Mac order (after CC_security_access); same shape there.
 i32 InitDefaultGame(void) {
-  i32 ok = 0;
-  if (g_unk00935e38 == 0) {
-    g_unk009c4a04 = 0;
-    g_unk00935e34 = 1;
-    g_unk009c4a00 = 0;
-    ok = 1;
-  }
-  return ok;
+    i32 ok = 0;
+    if (g_unk00935e38 == 0) {
+        g_unk009c4a04 = 0;
+        g_unk00935e34 = 1;
+        g_unk009c4a00 = 0;
+        ok = 1;
+    }
+    return ok;
 }

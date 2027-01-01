@@ -22,126 +22,126 @@ typedef void (*NuErrorFunctionPtr)(char *, ...);
 typedef void (*NuDebugTTYFunctionPtr)(i32, char *, ...);
 
 void NuSetErrorMsgHandler(void (*handler)(char *)) {
-  nuerror_handler = handler;
+    nuerror_handler = handler;
 }
 
 void NuSetWarningMsgHandler(void (*handler)(char *)) {
-  nuwarning_handler = handler;
+    nuwarning_handler = handler;
 }
 
 void NuSetSevereWarningMsgHandler(void (*handler)(char *)) {
-  nusevere_warning_handler = handler;
+    nusevere_warning_handler = handler;
 }
 
 void NuSetDebugMsgHandler(void (*handler)(char *)) {
-  nudebug_handler = handler;
+    nudebug_handler = handler;
 }
 
 static void NuErrorFunction(char *format, ...) {
-  va_list args;
+    va_list args;
 
-  sprintf(captxt, "NuError - %s(%d) : ", nufile, nuline);
-  va_start(args, format);
-  vsprintf(txt, format, args);
-  va_end(args);
-  NuStrCat(captxt, txt);
-  NuStrCat(captxt, "\n");
-  if (nuerror_handler != 0) {
-    nuerror_handler(captxt);
-  }
-  NuErrorPrint(captxt);
-}
-
-NuErrorFunctionPtr NuErrorProlog(char *file, i32 line) {
-  nufile = file;
-  nuline = line;
-  return NuErrorFunction;
-}
-
-static void NuSevereWarningFunction(char *format, ...) {
-  va_list args;
-
-  sprintf(captxt, "NuSevereWarning - %s(%d) : ", nufile, nuline);
-  va_start(args, format);
-  vsprintf(txt, format, args);
-  va_end(args);
-  NuStrCat(captxt, txt);
-  NuStrCat(captxt, "\n");
-  if (nusevere_warning_handler != 0) {
-    nusevere_warning_handler(captxt);
-  }
-  NuSevereWarningPrint(captxt);
-}
-
-NuErrorFunctionPtr NuSevereWarningProlog(char *file, i32 line) {
-  nufile = file;
-  nuline = line;
-  return NuSevereWarningFunction;
-}
-
-static void NuWarningFunction(char *format, ...) {
-  va_list args;
-
-  if (!DisableDebugMsg) {
-    sprintf(captxt, "NuWarning - %s(%d) : ", nufile, nuline);
+    sprintf(captxt, "NuError - %s(%d) : ", nufile, nuline);
     va_start(args, format);
     vsprintf(txt, format, args);
     va_end(args);
     NuStrCat(captxt, txt);
     NuStrCat(captxt, "\n");
-    if (nuwarning_handler != 0) {
-      nuwarning_handler(captxt);
+    if (nuerror_handler != 0) {
+        nuerror_handler(captxt);
     }
-    NuWarningPrint(captxt);
-  }
+    NuErrorPrint(captxt);
+}
+
+NuErrorFunctionPtr NuErrorProlog(char *file, i32 line) {
+    nufile = file;
+    nuline = line;
+    return NuErrorFunction;
+}
+
+static void NuSevereWarningFunction(char *format, ...) {
+    va_list args;
+
+    sprintf(captxt, "NuSevereWarning - %s(%d) : ", nufile, nuline);
+    va_start(args, format);
+    vsprintf(txt, format, args);
+    va_end(args);
+    NuStrCat(captxt, txt);
+    NuStrCat(captxt, "\n");
+    if (nusevere_warning_handler != 0) {
+        nusevere_warning_handler(captxt);
+    }
+    NuSevereWarningPrint(captxt);
+}
+
+NuErrorFunctionPtr NuSevereWarningProlog(char *file, i32 line) {
+    nufile = file;
+    nuline = line;
+    return NuSevereWarningFunction;
+}
+
+static void NuWarningFunction(char *format, ...) {
+    va_list args;
+
+    if (!DisableDebugMsg) {
+        sprintf(captxt, "NuWarning - %s(%d) : ", nufile, nuline);
+        va_start(args, format);
+        vsprintf(txt, format, args);
+        va_end(args);
+        NuStrCat(captxt, txt);
+        NuStrCat(captxt, "\n");
+        if (nuwarning_handler != 0) {
+            nuwarning_handler(captxt);
+        }
+        NuWarningPrint(captxt);
+    }
 }
 
 NuErrorFunctionPtr NuWarningProlog(char *file, i32 line) {
-  nufile = file;
-  nuline = line;
-  return NuWarningFunction;
+    nufile = file;
+    nuline = line;
+    return NuWarningFunction;
 }
 
 static void NuDebugMsgFunction(char *format, ...) {
-  char buf[1024];
-  va_list args;
+    char buf[1024];
+    va_list args;
 
-  if (!DisableDebugMsg) {
-    sprintf(buf, "NuDebugMsg - %s(%d) :", nufile, nuline);
-    va_start(args, format);
-    vsprintf(txt, format, args);
-    va_end(args);
-    NuStrCat(buf, txt);
-    NuStrCat(buf, "\n");
-    if (nudebug_handler != 0) {
-      nudebug_handler(buf);
+    if (!DisableDebugMsg) {
+        sprintf(buf, "NuDebugMsg - %s(%d) :", nufile, nuline);
+        va_start(args, format);
+        vsprintf(txt, format, args);
+        va_end(args);
+        NuStrCat(buf, txt);
+        NuStrCat(buf, "\n");
+        if (nudebug_handler != 0) {
+            nudebug_handler(buf);
+        }
+        NuDebugMsgPrint(buf);
     }
-    NuDebugMsgPrint(buf);
-  }
 }
 
 static void NuDebugMsgFunctionTTY(i32 channel, char *format, ...) {
-  va_list args;
+    va_list args;
 
-  if (!DisableDebugMsg) {
-    sprintf(captxt, "NuDebugMsg - %s(%d) :", nufile, nuline);
-    va_start(args, format);
-    vsprintf(txt, format, args);
-    va_end(args);
-    NuStrCat(txt, "\n");
-    NuDebugMsgPrint(captxt);
-    NuDebugMsgPrint(txt);
-  }
+    if (!DisableDebugMsg) {
+        sprintf(captxt, "NuDebugMsg - %s(%d) :", nufile, nuline);
+        va_start(args, format);
+        vsprintf(txt, format, args);
+        va_end(args);
+        NuStrCat(txt, "\n");
+        NuDebugMsgPrint(captxt);
+        NuDebugMsgPrint(txt);
+    }
 }
 
 NuErrorFunctionPtr NuDebugMsgProlog(char *file, i32 line) {
-  nufile = file;
-  nuline = line;
-  return NuDebugMsgFunction;
+    nufile = file;
+    nuline = line;
+    return NuDebugMsgFunction;
 }
 
 NuDebugTTYFunctionPtr NuDebugMsgPrologTTY(char *file, i32 line) {
-  nufile = file;
-  nuline = line;
-  return NuDebugMsgFunctionTTY;
+    nufile = file;
+    nuline = line;
+    return NuDebugMsgFunctionTTY;
 }

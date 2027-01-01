@@ -7,6 +7,6 @@
 struct Unk0043ee70ItemType;
 
 struct Unk5f1300Mid {
-  i32 pad0[2];
-  Unk0043ee70ItemType *type; // 0x08
+    i32 pad0[2];
+    Unk0043ee70ItemType *type; // 0x08
 };

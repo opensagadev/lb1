@@ -22,12 +22,12 @@ extern i32 MenuA;
 void _DrawMenuEntryEx(struct menu_s *, char *, u8);
 
 __declspec(noinline) void GameDrawMenuEntry(struct menu_s *menu_, char *text) {
-  menu_s *menu = menu_;
-  if (Paused != 0) {
-    dme_align = PauseMenus_Align;
-    menu->draw_x = PauseMenus_X;
-  }
-  _DrawMenuEntryEx(menu, text, (u8)MenuA);
+    menu_s *menu = menu_;
+    if (Paused != 0) {
+        dme_align = PauseMenus_Align;
+        menu->draw_x = PauseMenus_X;
+    }
+    _DrawMenuEntryEx(menu, text, (u8)MenuA);
 }
 
 extern i32 g_unk0099d384;
@@ -36,66 +36,68 @@ struct MENUFNINFO;
 extern MENUFNINFO MenuInfo[0x64];
 
 i32 GetMenuID() {
-  if (0) {
-    // Something in this object calls these and the call is optimised out: the
-    // original has a copy of each. Which function it is isn't known.
-    NuSinApprox(0);
-  }
-  i16 menu = GameMenu[g_unk0099d384].menu;
-  if (menu == -1) {
-    return -1;
-  }
-  return MenuInfo[menu].id;
+    if (0) {
+        // Something in this object calls these and the call is optimised out: the
+        // original has a copy of each. Which function it is isn't known.
+        NuSinApprox(0);
+    }
+    i16 menu = GameMenu[g_unk0099d384].menu;
+    if (menu == -1) {
+        return -1;
+    }
+    return MenuInfo[menu].id;
 }
 
 i32 GetParentMenuID() {
-  i32 i = g_unk0099d384;
-  if (i <= 1) {
-    return -1;
-  }
-  i--;
-  i16 menu = GameMenu[i].menu;
-  if (menu == -1) {
-    return -1;
-  }
-  return MenuInfo[GameMenu[i].menu].id;
+    i32 i = g_unk0099d384;
+    if (i <= 1) {
+        return -1;
+    }
+    i--;
+    i16 menu = GameMenu[i].menu;
+    if (menu == -1) {
+        return -1;
+    }
+    return MenuInfo[GameMenu[i].menu].id;
 }
 
 extern i16 HubFreePlayModel[2];
 extern u8 MissionPacket[];
 
 i32 MenuHasParentWithId(i32 id) {
-  i32 i = g_unk0099d384 - 1;
-  if (i > 0) {
-    do {
-      i16 menu = GameMenu[i].menu;
-      if (menu >= 0 && MenuInfo[menu].id == id) {
-        return 1;
-      }
-      i--;
-    } while (i > 0);
-  }
-  return 0;
+    i32 i = g_unk0099d384 - 1;
+    if (i > 0) {
+        do {
+            i16 menu = GameMenu[i].menu;
+            if (menu >= 0 && MenuInfo[menu].id == id) {
+                return 1;
+            }
+            i--;
+        } while (i > 0);
+    }
+    return 0;
 }
 
 void MakeMenuPacket() {
-  i32 i = 0;
-  do {
-    GameObject_s *p = Player[i];
-    if (p != NULL) {
-      HubFreePlayModel[i] = p->character_id;
-      MissionPacket[i] = (p->flags1fc >> 7) & 1;
-    } else {
-      HubFreePlayModel[i] = 0xffff;
-      MissionPacket[i] = 0;
-    }
-    MissionPacket[i + 2] = 0;
-    i++;
-  } while (i < 2);
+    i32 i = 0;
+    do {
+        GameObject_s *p = Player[i];
+        if (p != NULL) {
+            HubFreePlayModel[i] = p->character_id;
+            MissionPacket[i] = (p->flags1fc >> 7) & 1;
+        } else {
+            HubFreePlayModel[i] = 0xffff;
+            MissionPacket[i] = 0;
+        }
+        MissionPacket[i + 2] = 0;
+        i++;
+    } while (i < 2);
 }
 
-void Unk_0060cfe0(...) {}
+void Unk_0060cfe0(...) {
+}
 
-void Unk_0060cff0(void) {}
+void Unk_0060cff0(void) {
+}
 
 static f32 NuSinApprox(i32 angle);

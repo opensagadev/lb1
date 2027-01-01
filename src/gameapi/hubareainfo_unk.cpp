@@ -60,113 +60,124 @@ extern AREASAVE_s *Game_AreaSave; // per-area progress, 12 bytes each
 extern i32 EPISODECOUNT;
 extern LEVELDATA_s *BatcaveLevelE;
 
-i32 GetUnk00ac98b4() { return (i32)BatcaveLevelE; }
+i32 GetUnk00ac98b4() {
+    return (i32)BatcaveLevelE;
+}
 
-void HubAreaInfo_Set(HUBAREAINFO *info) { g_unk00aca6e4 = info; }
+void HubAreaInfo_Set(HUBAREAINFO *info) {
+    g_unk00aca6e4 = info;
+}
 
-HUBAREAINFO *HubAreaInfo_Get() { return g_unk00aca6e4; }
+HUBAREAINFO *HubAreaInfo_Get() {
+    return g_unk00aca6e4;
+}
 
 void HubAreaInfo_Init(WORLDINFO_s *world) {
-  HUBAREAINFO *info = g_unk00aca6e4;
-  if (info != NULL && info->area != NULL) {
-    HUBAREAINFO *e = info;
-    do {
-      e->gizmo_ptr = e->gizmo != NULL
-                         ? GizmoFindByName(world->gizmo_sys, -1, e->gizmo)
-                         : NULL;
-      e->gizmo2_ptr = e->gizmo2 != NULL
-                          ? GizmoFindByName(world->gizmo_sys, -1, e->gizmo2)
-                          : NULL;
-      e->camera_gizmo = NULL;
-      e->camera_spline = NULL;
-      if (e->camera != NULL) {
-        char name[32];
-        e->camera_gizmo = GizmoFindByName(world->gizmo_sys, -1, e->camera);
-        NuSPrintf(name, "cam_%s", e->camera);
-        e->camera_spline = NuSplineFind(world->current_gscn, name);
-        if (e->camera_spline != NULL && e->camera_spline->length < 2)
-          e->camera_spline = NULL;
-      }
-      e->areadata = Area_FindByName(e->area, NULL);
-      if (e->special != NULL)
-        NuSpecialFind(world->current_gscn, &e->sp, e->special, 1);
-      else
-        memset(&e->sp, 0, sizeof(e->sp));
-      e++;
-    } while (e->area != NULL);
-  }
+    HUBAREAINFO *info = g_unk00aca6e4;
+    if (info != NULL && info->area != NULL) {
+        HUBAREAINFO *e = info;
+        do {
+            e->gizmo_ptr = e->gizmo != NULL ? GizmoFindByName(world->gizmo_sys, -1, e->gizmo) : NULL;
+            e->gizmo2_ptr = e->gizmo2 != NULL ? GizmoFindByName(world->gizmo_sys, -1, e->gizmo2) : NULL;
+            e->camera_gizmo = NULL;
+            e->camera_spline = NULL;
+            if (e->camera != NULL) {
+                char name[32];
+                e->camera_gizmo = GizmoFindByName(world->gizmo_sys, -1, e->camera);
+                NuSPrintf(name, "cam_%s", e->camera);
+                e->camera_spline = NuSplineFind(world->current_gscn, name);
+                if (e->camera_spline != NULL && e->camera_spline->length < 2) {
+                    e->camera_spline = NULL;
+                }
+            }
+            e->areadata = Area_FindByName(e->area, NULL);
+            if (e->special != NULL) {
+                NuSpecialFind(world->current_gscn, &e->sp, e->special, 1);
+            } else {
+                memset(&e->sp, 0, sizeof(e->sp));
+            }
+            e++;
+        } while (e->area != NULL);
+    }
 }
 
 HUBAREAINFO *HubAreaInfo_FindFromAreaIndex(i32 index) {
-  HUBAREAINFO *info = g_unk00aca6e4;
-  if (info != NULL && info->area != NULL) {
-    do {
-      if (info->areadata != NULL && info->areadata->index == index)
-        return info;
-      info++;
-    } while (info->area != NULL);
-  }
-  return NULL;
+    HUBAREAINFO *info = g_unk00aca6e4;
+    if (info != NULL && info->area != NULL) {
+        do {
+            if (info->areadata != NULL && info->areadata->index == index) {
+                return info;
+            }
+            info++;
+        } while (info->area != NULL);
+    }
+    return NULL;
 }
 
 i32 HubAreaInfo_IsAreaOpen(WORLDINFO_s *world, HUBAREAINFO *info) {
-  if (Game_AreaSave[info->areadata->index].open)
-    return 1;
-  if (info->gizmo2_ptr != NULL &&
-      GizmoGetOutput(world->gizmo_sys, info->gizmo2_ptr, 0, 0))
-    return 1;
-  return info->b1d == 1;
+    if (Game_AreaSave[info->areadata->index].open) {
+        return 1;
+    }
+    if (info->gizmo2_ptr != NULL && GizmoGetOutput(world->gizmo_sys, info->gizmo2_ptr, 0, 0)) {
+        return 1;
+    }
+    return info->b1d == 1;
 }
 
-void HubEpisodeInfo_Set(HUBEPISODEINFO *info) { g_unk00aca6e8 = info; }
+void HubEpisodeInfo_Set(HUBEPISODEINFO *info) {
+    g_unk00aca6e8 = info;
+}
 
-HUBEPISODEINFO *HubEpisodeInfo_Get() { return g_unk00aca6e8; }
+HUBEPISODEINFO *HubEpisodeInfo_Get() {
+    return g_unk00aca6e8;
+}
 
 void HubEpisodeInfo_Init(WORLDINFO_s *world) {
-  HUBEPISODEINFO *info = g_unk00aca6e8;
-  if (info != NULL && info->episode != -1) {
-    HUBEPISODEINFO *e = info;
-    do {
-      if (e->episode >= 0 && e->episode < EPISODECOUNT)
-        e->level = &EDataList[e->episode];
-      else
-        e->level = NULL;
-      e->gizmo_ptr = e->gizmo != NULL
-                         ? GizmoFindByName(world->gizmo_sys, -1, e->gizmo)
-                         : NULL;
-      if (e->special != NULL)
-        NuSpecialFind(world->current_gscn, &e->sp, e->special, 1);
-      else
-        memset(&e->sp, 0, sizeof(e->sp));
-      if (e->special2 != NULL)
-        NuSpecialFind(world->current_gscn, &e->sp2, e->special2, 1);
-      else
-        memset(&e->sp2, 0, sizeof(e->sp2));
-      e->spline_ptr = e->spline != NULL
-                          ? NuSplineFind(world->current_gscn, e->spline)
-                          : NULL;
-      e++;
-    } while (e->episode != -1);
-  }
+    HUBEPISODEINFO *info = g_unk00aca6e8;
+    if (info != NULL && info->episode != -1) {
+        HUBEPISODEINFO *e = info;
+        do {
+            if (e->episode >= 0 && e->episode < EPISODECOUNT) {
+                e->level = &EDataList[e->episode];
+            } else {
+                e->level = NULL;
+            }
+            e->gizmo_ptr = e->gizmo != NULL ? GizmoFindByName(world->gizmo_sys, -1, e->gizmo) : NULL;
+            if (e->special != NULL) {
+                NuSpecialFind(world->current_gscn, &e->sp, e->special, 1);
+            } else {
+                memset(&e->sp, 0, sizeof(e->sp));
+            }
+            if (e->special2 != NULL) {
+                NuSpecialFind(world->current_gscn, &e->sp2, e->special2, 1);
+            } else {
+                memset(&e->sp2, 0, sizeof(e->sp2));
+            }
+            e->spline_ptr = e->spline != NULL ? NuSplineFind(world->current_gscn, e->spline) : NULL;
+            e++;
+        } while (e->episode != -1);
+    }
 }
 
 HUBEPISODEINFO *HubEpisodeInfo_FindFromEpisodeIndex(i32 index) {
-  if (index < 0)
+    if (index < 0) {
+        return NULL;
+    }
+    HUBEPISODEINFO *info = g_unk00aca6e8;
+    if (info != NULL && info->episode != -1) {
+        HUBEPISODEINFO *e = info;
+        do {
+            if (e->level != NULL) {
+                if (e->level->index == e->episode && e->episode == index) {
+                    return e;
+                }
+            } else if (e->episode >= EPISODECOUNT && e->episode == index) {
+                return e;
+            }
+            e++;
+        } while (e->episode != -1);
+    }
     return NULL;
-  HUBEPISODEINFO *info = g_unk00aca6e8;
-  if (info != NULL && info->episode != -1) {
-    HUBEPISODEINFO *e = info;
-    do {
-      if (e->level != NULL) {
-        if (e->level->index == e->episode && e->episode == index)
-          return e;
-      } else if (e->episode >= EPISODECOUNT && e->episode == index) {
-        return e;
-      }
-      e++;
-    } while (e->episode != -1);
-  }
-  return NULL;
 }
 
 i32 NuSpecialExistsFn(nuhspecial_s *sp);
@@ -175,36 +186,34 @@ extern GameObject_s *Player[8];
 
 // nearest episode special to the given players (mask)
 HUBEPISODEINFO *HubEpisodeInfo_FindNearestMapToPlayers(u32 players) {
-  HUBEPISODEINFO *best = NULL;
-  HUBEPISODEINFO *info = g_unk00aca6e8;
-  if (g_unk00aca6e8 != NULL) {
-    f32 best_dist = 25.0f;
-    if (g_unk00aca6e8->episode != -1) {
-      do {
+    HUBEPISODEINFO *best = NULL;
+    HUBEPISODEINFO *info = g_unk00aca6e8;
+    if (g_unk00aca6e8 != NULL) {
+        f32 best_dist = 25.0f;
+        if (g_unk00aca6e8->episode != -1) {
+            do {
+                if (NuSpecialExistsFn(&info->sp2)) {
+                    HUBEPISODEINFO *temp9 = 1 + info;
 
-        if (NuSpecialExistsFn(&info->sp2)) {
-          HUBEPISODEINFO *temp9 = 1 + info;
-
-          {
-            for (i32 i = 0; i < 2; i++) {
-              if (players & (1 << i)) {
-                f32 d = NuVecDistSqr(NuSpecialGetDrawPos(&info->sp2),
-                                     &Player[i]->position, NULL);
-                if (d < best_dist) {
-                  best_dist = d;
-                  best = info;
+                    {
+                        for (i32 i = 0; i < 2; i++) {
+                            if (players & (1 << i)) {
+                                f32 d = NuVecDistSqr(NuSpecialGetDrawPos(&info->sp2), &Player[i]->position, NULL);
+                                if (d < best_dist) {
+                                    best_dist = d;
+                                    best = info;
+                                }
+                            }
+                        }
+                    }
+                    info = temp9;
+                } else {
+                    info++;
                 }
-              }
-            }
-          }
-          info = temp9;
-        } else {
-          info++;
+            } while (info->episode != -1);
         }
-      } while (info->episode != -1);
     }
-  }
-  return best;
+    return best;
 }
 
 // Raw view of AREADATA_s (0xbc bytes, area_unk.cpp).
@@ -220,36 +229,37 @@ void Hint_CancelCurrent();
 struct menu_s;
 extern menu_s *NewMenuBatte(i32 a, i32 b, i32 c);
 
-void Hub_ActivateDoorMenu(WORLDINFO_s *world, DOOR_s *door,
-                          HIDOORLEVEL_s **level) {
-  i32 area = (*level)->area_index;
-  i32 menu;
+void Hub_ActivateDoorMenu(WORLDINFO_s *world, DOOR_s *door, HIDOORLEVEL_s **level) {
+    i32 area = (*level)->area_index;
+    i32 menu;
 
-  if (area == -1)
-    return;
-  if (last_hub_area == -1) {
-    HUBAREAINFO *info = HubAreaInfo_FindFromAreaIndex(area);
-    if (info != NULL && info->gizmo_ptr == NULL &&
-        HubAreaInfo_IsAreaOpen(world, info))
-      last_hub_area = area;
-  }
-  if (last_hub_area != area) {
+    if (area == -1) {
+        return;
+    }
+    if (last_hub_area == -1) {
+        HUBAREAINFO *info = HubAreaInfo_FindFromAreaIndex(area);
+        if (info != NULL && info->gizmo_ptr == NULL && HubAreaInfo_IsAreaOpen(world, info)) {
+            last_hub_area = area;
+        }
+    }
+    if (last_hub_area != area) {
+        *level = NULL;
+        return;
+    }
+    menu = (ADataList[area].flags & 4) ? g_unk009620b4 : g_unk009620b8;
+    if (menu == -1) {
+        return;
+    }
+    MakeMenuPacket();
+    hub_new_level = ADataList[area].levels[0];
     *level = NULL;
-    return;
-  }
-  menu = (ADataList[area].flags & 4) ? g_unk009620b4 : g_unk009620b8;
-  if (menu == -1)
-    return;
-  MakeMenuPacket();
-  hub_new_level = ADataList[area].levels[0];
-  *level = NULL;
-  HubAreaTime = 0.0f;
-  HubEpisodeTime = 0.0f;
-  MainRenderTargetTime = 0.0f;
-  NeedScreenGrab(1);
-  BackDrop_ResetColours();
-  Hint_CancelCurrent();
-  NewMenuBatte(menu, -1, -1);
+    HubAreaTime = 0.0f;
+    HubEpisodeTime = 0.0f;
+    MainRenderTargetTime = 0.0f;
+    NeedScreenGrab(1);
+    BackDrop_ResetColours();
+    Hint_CancelCurrent();
+    NewMenuBatte(menu, -1, -1);
 }
 
 extern TERRSURFACE_s SurfaceTypes[32];
@@ -258,95 +268,102 @@ extern i32 g_unk0095f57c;
 extern i32 g_unk0095f580;
 
 u32 Hub_CanStartMenu(u32 mask, u32 *out) {
-  u32 players = 0;
-  i32 i;
+    u32 players = 0;
+    i32 i;
 
-  if (out != NULL)
-    *out = 0;
-  for (i = 0; i < 2; i++) {
-    GameObject_s *obj = Player[i];
-    if (obj == NULL || !(obj->flags1fc & 0x80))
-      continue;
-    if (obj->ground_flags == 0 && !(obj->ground_contact_grace_timer > 0.0f))
-      continue;
-    if (!ObjLandReady(obj) &&
-        (g_unk0095f57c == -1 || obj->character_context != g_unk0095f57c) &&
-        (g_unk0095f580 == -1 || obj->character_context != g_unk0095f580))
-      continue;
-    i32 surface = obj->surface;
-    u32 flags = SurfaceTypes[surface].flags;
-    if (surface == 12) {
-      if (mask == 0x10) {
-        players |= 1 << i;
-        if (out != NULL)
-          *out |= 0x10;
-        continue;
-      }
+    if (out != NULL) {
+        *out = 0;
     }
-    if ((u32)surface < 32 && (mask & flags)) {
-      players |= 1 << i;
-      if (out != NULL)
-        *out |= SurfaceTypes[obj->surface].flags & mask;
+    for (i = 0; i < 2; i++) {
+        GameObject_s *obj = Player[i];
+        if (obj == NULL || !(obj->flags1fc & 0x80)) {
+            continue;
+        }
+        if (obj->ground_flags == 0 && !(obj->ground_contact_grace_timer > 0.0f)) {
+            continue;
+        }
+        if (!ObjLandReady(obj) && (g_unk0095f57c == -1 || obj->character_context != g_unk0095f57c) &&
+            (g_unk0095f580 == -1 || obj->character_context != g_unk0095f580)) {
+            continue;
+        }
+        i32 surface = obj->surface;
+        u32 flags = SurfaceTypes[surface].flags;
+        if (surface == 12) {
+            if (mask == 0x10) {
+                players |= 1 << i;
+                if (out != NULL) {
+                    *out |= 0x10;
+                }
+                continue;
+            }
+        }
+        if ((u32)surface < 32 && (mask & flags)) {
+            players |= 1 << i;
+            if (out != NULL) {
+                *out |= SurfaceTypes[obj->surface].flags & mask;
+            }
+        }
     }
-  }
-  return players;
+    return players;
 }
 
 i32 Hub_GetSelectAreaCamPos(nuvec_s *start, nuvec_s *next) {
-  if (g_unk00aca6c8 != NULL && g_unk00aca6c8->spline_ptr != NULL) {
-    if (start != NULL)
-      *start = g_unk00aca6c8->spline_ptr->pts[0];
-    if (next != NULL)
-      *next = g_unk00aca6c8->spline_ptr->pts[1];
-  }
-  return 1;
+    if (g_unk00aca6c8 != NULL && g_unk00aca6c8->spline_ptr != NULL) {
+        if (start != NULL) {
+            *start = g_unk00aca6c8->spline_ptr->pts[0];
+        }
+        if (next != NULL) {
+            *next = g_unk00aca6c8->spline_ptr->pts[1];
+        }
+    }
+    return 1;
 }
 
-void Unk_006186c0(void) {}
+void Unk_006186c0(void) {
+}
 
-void Unk_006186d0(char *name, char *unused2, char *unused3) {}
+void Unk_006186d0(char *name, char *unused2, char *unused3) {
+}
 
-HUBAREAINFO g_unk0093da80[33] = {
-    {"gothamstreets", "h1_1", 0, 0, "mini_01", 0.0f, 1.0f, 1},
-    {"factory", "h1_2", 0, 0, "mini_02", 0.0f, 1.0f, 1},
-    {"streetschase", "h1_3", 0, 0, "mini_03", 0.0f, 1.0f, 1},
-    {"botanicgardens", "h1_4", 0, 0, "mini_04", 0.0f, 1.0f, 1},
-    {"fortblox", "h1_5", 0, 0, "mini_05", 0.0f, 1.0f, 1},
-    {"rooftops", "h2_1", 0, 0, "mini_06", 0.0f, 1.0f, 1},
-    {"theharbour", "h2_2", 0, 0, "mini_07", 0.0f, 1.0f, 1},
-    {"sewers", "h2_3", 0, 0, "mini_08", 0.0f, 1.0f, 1},
-    {"zoo", "h2_4", 0, 0, "mini_09", 0.0f, 1.0f, 1},
-    {"arctic", "h2_5", 0, 0, "mini_10", 0.0f, 1.0f, 1},
-    {"chemicalworks", "h3_1", 0, 0, "mini_11", 0.0f, 1.0f, 1},
-    {"fairground", "h3_2", 0, 0, "mini_12", 0.0f, 1.0f, 1},
-    {"rooftopflight", "h3_3", 0, 0, "mini_13", 0.0f, 1.0f, 1},
-    {"slums", "h3_4", 0, 0, "mini_14", 0.0f, 1.0f, 1},
-    {"cathedral", "h3_5", 0, 0, "mini_15", 0.0f, 1.0f, 1},
-    {"evilstreets", "v1_1", 0, 0, "mini_16", 0.0f, 1.0f, 1},
-    {"evilicecream", "v1_2", 0, 0, "mini_17", 0.0f, 1.0f, 1},
-    {"botanicvillain", "v1_3", 0, 0, "mini_18", 0.0f, 1.0f, 1},
-    {"waynevillain", "v1_4", 0, 0, "mini_19", 0.0f, 1.0f, 1},
-    {"fortbloxvillain", "v1_5", 0, 0, "mini_20", 0.0f, 1.0f, 1},
-    {"evil_docks", "v2_1", 0, 0, "mini_21", 0.0f, 1.0f, 1},
-    {"roofbottoms", "v2_2", 0, 0, "mini_22", 0.0f, 1.0f, 1},
-    {"evilharbour", "v2_3", 0, 0, "mini_23", 0.0f, 1.0f, 1},
-    {"nastysewers", "v2_4", 0, 0, "mini_24", 0.0f, 1.0f, 1},
-    {"evilarctic", "v2_5", 0, 0, "mini_25", 0.0f, 1.0f, 1},
-    {"fairgroundbad", "v3_1", 0, 0, "mini_26", 0.0f, 1.0f, 1},
-    {"flight", "v3_2", 0, 0, "mini_27", 0.0f, 1.0f, 1},
-    {"gallery", "v3_3", 0, 0, "mini_28", 0.0f, 1.0f, 1},
-    {"evilslums", "v3_4", 0, 0, "mini_29", 0.0f, 1.0f, 1},
-    {"evilcathedral", "v3_5", 0, 0, "mini_30", 0.0f, 1.0f, 1},
-    {"WayneManor", "herobonus", 0, 0, "super_01", 0.0f, 1.0f, 1},
-    {"ArkhamAsylum", "villainbonus", 0, 0, "super_02", 0.0f, 1.0f, 1},
-    {0}};
-HUBEPISODEINFO g_unk0093e2c0[9] = {
-    {0, 1, "DE_1", "lock_1_on", "herolevselect1_on", "level_cam1"},
-    {1, 1, "DE_2", "lock_2_on", "herolevselect2_on", "level_cam2"},
-    {2, 1, "DE_3", "lock_3_on", "herolevselect3_on", "level_cam3"},
-    {3, 1, "DE_4", "lock_4_on", "villevselect1_on", "level_cam4"},
-    {4, 1, "DE_5", "lock_5_on", "villevselect2_on", "level_cam5"},
-    {5, 1, "DE_6", "lock_6_on", "villevselect3_on", "level_cam6"},
-    {102, 1, "DE_7", "lock_7_on", 0, 0, 1},
-    {100, 2, "stats", 0, 0, 0, 1},
-    {-1, 0, 0, 0, 0, 0}};
+HUBAREAINFO g_unk0093da80[33] = {{"gothamstreets", "h1_1", 0, 0, "mini_01", 0.0f, 1.0f, 1},
+                                 {"factory", "h1_2", 0, 0, "mini_02", 0.0f, 1.0f, 1},
+                                 {"streetschase", "h1_3", 0, 0, "mini_03", 0.0f, 1.0f, 1},
+                                 {"botanicgardens", "h1_4", 0, 0, "mini_04", 0.0f, 1.0f, 1},
+                                 {"fortblox", "h1_5", 0, 0, "mini_05", 0.0f, 1.0f, 1},
+                                 {"rooftops", "h2_1", 0, 0, "mini_06", 0.0f, 1.0f, 1},
+                                 {"theharbour", "h2_2", 0, 0, "mini_07", 0.0f, 1.0f, 1},
+                                 {"sewers", "h2_3", 0, 0, "mini_08", 0.0f, 1.0f, 1},
+                                 {"zoo", "h2_4", 0, 0, "mini_09", 0.0f, 1.0f, 1},
+                                 {"arctic", "h2_5", 0, 0, "mini_10", 0.0f, 1.0f, 1},
+                                 {"chemicalworks", "h3_1", 0, 0, "mini_11", 0.0f, 1.0f, 1},
+                                 {"fairground", "h3_2", 0, 0, "mini_12", 0.0f, 1.0f, 1},
+                                 {"rooftopflight", "h3_3", 0, 0, "mini_13", 0.0f, 1.0f, 1},
+                                 {"slums", "h3_4", 0, 0, "mini_14", 0.0f, 1.0f, 1},
+                                 {"cathedral", "h3_5", 0, 0, "mini_15", 0.0f, 1.0f, 1},
+                                 {"evilstreets", "v1_1", 0, 0, "mini_16", 0.0f, 1.0f, 1},
+                                 {"evilicecream", "v1_2", 0, 0, "mini_17", 0.0f, 1.0f, 1},
+                                 {"botanicvillain", "v1_3", 0, 0, "mini_18", 0.0f, 1.0f, 1},
+                                 {"waynevillain", "v1_4", 0, 0, "mini_19", 0.0f, 1.0f, 1},
+                                 {"fortbloxvillain", "v1_5", 0, 0, "mini_20", 0.0f, 1.0f, 1},
+                                 {"evil_docks", "v2_1", 0, 0, "mini_21", 0.0f, 1.0f, 1},
+                                 {"roofbottoms", "v2_2", 0, 0, "mini_22", 0.0f, 1.0f, 1},
+                                 {"evilharbour", "v2_3", 0, 0, "mini_23", 0.0f, 1.0f, 1},
+                                 {"nastysewers", "v2_4", 0, 0, "mini_24", 0.0f, 1.0f, 1},
+                                 {"evilarctic", "v2_5", 0, 0, "mini_25", 0.0f, 1.0f, 1},
+                                 {"fairgroundbad", "v3_1", 0, 0, "mini_26", 0.0f, 1.0f, 1},
+                                 {"flight", "v3_2", 0, 0, "mini_27", 0.0f, 1.0f, 1},
+                                 {"gallery", "v3_3", 0, 0, "mini_28", 0.0f, 1.0f, 1},
+                                 {"evilslums", "v3_4", 0, 0, "mini_29", 0.0f, 1.0f, 1},
+                                 {"evilcathedral", "v3_5", 0, 0, "mini_30", 0.0f, 1.0f, 1},
+                                 {"WayneManor", "herobonus", 0, 0, "super_01", 0.0f, 1.0f, 1},
+                                 {"ArkhamAsylum", "villainbonus", 0, 0, "super_02", 0.0f, 1.0f, 1},
+                                 {0}};
+HUBEPISODEINFO g_unk0093e2c0[9] = {{0, 1, "DE_1", "lock_1_on", "herolevselect1_on", "level_cam1"},
+                                   {1, 1, "DE_2", "lock_2_on", "herolevselect2_on", "level_cam2"},
+                                   {2, 1, "DE_3", "lock_3_on", "herolevselect3_on", "level_cam3"},
+                                   {3, 1, "DE_4", "lock_4_on", "villevselect1_on", "level_cam4"},
+                                   {4, 1, "DE_5", "lock_5_on", "villevselect2_on", "level_cam5"},
+                                   {5, 1, "DE_6", "lock_6_on", "villevselect3_on", "level_cam6"},
+                                   {102, 1, "DE_7", "lock_7_on", 0, 0, 1},
+                                   {100, 2, "stats", 0, 0, 0, 1},
+                                   {-1, 0, 0, 0, 0, 0}};

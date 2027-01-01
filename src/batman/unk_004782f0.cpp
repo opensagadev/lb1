@@ -35,71 +35,76 @@ static f32 NuCosApprox(i32 angle);
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 struct Unk_00478320 {
-  f32 a;
-  f32 b;
-  void SetB(f32 v);
+    f32 a;
+    f32 b;
+    void SetB(f32 v);
 };
-void Unk_00478320::SetB(f32 v) { b = v; }
+
+void Unk_00478320::SetB(f32 v) {
+    b = v;
+}
 
 struct WORLDINFO_s;
 
 void Status_SceneName(WORLDINFO_s *world, char *out) {
-  char hero[] = "stuff\\status\\hero_";
-  char villain[] = "stuff\\status\\villain_";
-  char name[4];
-  i32 mode = 0;
-  if (world == 0) {
-    return;
-  }
-  memset(out, 0, 32);
-  name[0] = name[1] = name[2] = name[3] = 0;
-  if (world->area->flags & 4) {
-    if (world->area->flags & 0x4000) {
-      mode = 0;
-    } else if (world->area->flags & 0x8000) {
-      mode = 1;
+    char hero[] = "stuff\\status\\hero_";
+    char villain[] = "stuff\\status\\villain_";
+    char name[4];
+    i32 mode = 0;
+    if (world == 0) {
+        return;
     }
-  } else if (world->area->flags & 0x4000) {
-    mode = 2;
-  } else if (world->area->flags & 0x8000) {
-    mode = 3;
-  }
-  switch (mode) {
-  case 0:
-    NuStrCpy(out, hero);
-    NuSPrintf(name, "%d", qrand() / 21846 + 1);
-    break;
-  case 1:
-    NuStrCpy(out, villain);
-    NuSPrintf(name, "%d", qrand() / 21846 + 1);
-    break;
-  case 2:
-    NuStrCpy(out, hero);
-    NuSPrintf(name, "%d", world->area->episode_index + 1);
-    break;
-  case 3:
-    NuStrCpy(out, villain);
-    NuSPrintf(name, "%d", world->area->episode_index - 2);
-    break;
-  }
-  NuStrCat(out, name);
+    memset(out, 0, 32);
+    name[0] = name[1] = name[2] = name[3] = 0;
+    if (world->area->flags & 4) {
+        if (world->area->flags & 0x4000) {
+            mode = 0;
+        } else if (world->area->flags & 0x8000) {
+            mode = 1;
+        }
+    } else if (world->area->flags & 0x4000) {
+        mode = 2;
+    } else if (world->area->flags & 0x8000) {
+        mode = 3;
+    }
+    switch (mode) {
+        case 0:
+            NuStrCpy(out, hero);
+            NuSPrintf(name, "%d", qrand() / 21846 + 1);
+            break;
+        case 1:
+            NuStrCpy(out, villain);
+            NuSPrintf(name, "%d", qrand() / 21846 + 1);
+            break;
+        case 2:
+            NuStrCpy(out, hero);
+            NuSPrintf(name, "%d", world->area->episode_index + 1);
+            break;
+        case 3:
+            NuStrCpy(out, villain);
+            NuSPrintf(name, "%d", world->area->episode_index - 2);
+            break;
+    }
+    NuStrCat(out, name);
 }
 
 struct Unk4785a0Special {
-  i32 a;
-  i32 b;
-  i32 c;
+    i32 a;
+    i32 b;
+    i32 c;
 };
+
 struct Unk4785a0Ent {
-  void *draw;                // 0x00
-  void *update;              // 0x04
-  void *reset;               // 0x08
-  i32 id;                    // 0x0c
-  i32 f10;                   // 0x10
-  char *name;                // 0x14
-  Unk4785a0Special *special; // 0x18
-  u8 pad1c[0x2c - 0x1c];
+    void *draw;                // 0x00
+    void *update;              // 0x04
+    void *reset;               // 0x08
+    i32 id;                    // 0x0c
+    i32 f10;                   // 0x10
+    char *name;                // 0x14
+    Unk4785a0Special *special; // 0x18
+    u8 pad1c[0x2c - 0x1c];
 };
+
 void FUN_0047be50(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current);
 void FUN_0047bae0(STATUS_STAGE_s *stage, void *packet, f32 elapsed);
 void FUN_0047bad0(i32 unused, STATUSPACKET_s *packet);
@@ -131,8 +136,7 @@ void FUN_00480f10(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current);
 void FUN_00480dc0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed);
 void Unk_00480db0(void *stage, STATUSPACKET_s *packet);
 void BonusWin_Draw(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current);
-void BonusWin_Update(STATUS_STAGE_s *stage, STATUSPACKET_s *packet,
-                     f32 elapsed);
+void BonusWin_Update(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed);
 void Unk_004812f0(void);
 void FUN_004811a0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current);
 void BonusTime_Update(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 dt);
@@ -149,8 +153,7 @@ struct nuhspecial_s;
 i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *dest, char *name, i32 flags);
 i32 NuSpecialExistsFn(nuhspecial_s *sp);
 i32 NuSpecialCompare(nuhspecial_s *a, nuhspecial_s *b);
-extern "C" void NuSpecialGetBounds(Unk4785a0Special *special, f32 *min,
-                                   f32 *max);
+extern "C" void NuSpecialGetBounds(Unk4785a0Special *special, f32 *min, f32 *max);
 
 f32 g_unk009c51ec = 0.0f;
 f32 g_unk009c51f0 = 0.0f;
@@ -178,40 +181,23 @@ static f32 g_unk0093c7a4 = 0.7f;
 static f32 g_unk0093c7a8 = 1.0f;
 f32 g_unk0093c7ac = 0.7f;
 Unk4785a0Ent g_unk0093c7b0[23] = {
-    {(void *)FUN_00480420, (void *)FUN_0047ffe0, (void *)FUN_0047ff80, 13, 3,
-     "status_01"},
-    {(void *)FUN_0047be50, (void *)FUN_0047bae0, (void *)FUN_0047bad0, 18, 4,
-     "status_02"},
-    {(void *)FUN_0047ea60, (void *)FUN_0047e7a0, (void *)FUN_0047e790, 5, 5,
-     "status_03"},
-    {(void *)FUN_0047f9b0, (void *)FUN_0047f770, (void *)FUN_0047f700, 35, 6,
-     "status_04"},
-    {(void *)FUN_0047c860, (void *)FUN_0047c410, (void *)FUN_0047c3c0, 3, 7,
-     "status_05"},
-    {(void *)TrueHero_Draw, (void *)TrueHero_Update, (void *)FUN_00478f30, 1, 8,
-     "status_06"},
-    {(void *)TrueHero_Draw, (void *)TrueHero_Update, (void *)FUN_00478f30, 2, 3,
-     "status_07"},
-    {(void *)FUN_0047ae20, (void *)MiniKit_Update, (void *)FUN_0047a600, 4, 4,
-     "status_08"},
-    {(void *)FUN_0047b790, (void *)FUN_0047b660, (void *)FUN_0047b640, 17, 5,
-     "status_09"},
-    {(void *)FUN_0047d990, (void *)FUN_0047d2a0, (void *)FUN_0047d280, 19, 6,
-     "status_01"},
-    {(void *)FUN_00480420, (void *)FUN_0047ffe0, (void *)FUN_0047ff80, 8, 7,
-     "status_02"},
-    {(void *)FUN_00480420, (void *)FUN_0047ffe0, (void *)FUN_0047ff80, 14, 8,
-     "status_03"},
-    {(void *)FUN_00480420, (void *)FUN_0047ffe0, (void *)FUN_0047ff80, 23, 3,
-     "status_04"},
-    {(void *)FUN_00480420, (void *)FUN_0047ffe0, (void *)FUN_0047ff80, 26, 4,
-     "status_05"},
-    {(void *)FUN_00480f10, (void *)FUN_00480dc0, (void *)Unk_00480db0, 22, 5,
-     "status_06"},
-    {(void *)BonusWin_Draw, (void *)BonusWin_Update, (void *)Unk_004812f0, 20,
-     6, "status_04"},
-    {(void *)FUN_004811a0, (void *)BonusTime_Update, (void *)Unk_00481060, 21,
-     65535, 0},
+    {(void *)FUN_00480420, (void *)FUN_0047ffe0, (void *)FUN_0047ff80, 13, 3, "status_01"},
+    {(void *)FUN_0047be50, (void *)FUN_0047bae0, (void *)FUN_0047bad0, 18, 4, "status_02"},
+    {(void *)FUN_0047ea60, (void *)FUN_0047e7a0, (void *)FUN_0047e790, 5, 5, "status_03"},
+    {(void *)FUN_0047f9b0, (void *)FUN_0047f770, (void *)FUN_0047f700, 35, 6, "status_04"},
+    {(void *)FUN_0047c860, (void *)FUN_0047c410, (void *)FUN_0047c3c0, 3, 7, "status_05"},
+    {(void *)TrueHero_Draw, (void *)TrueHero_Update, (void *)FUN_00478f30, 1, 8, "status_06"},
+    {(void *)TrueHero_Draw, (void *)TrueHero_Update, (void *)FUN_00478f30, 2, 3, "status_07"},
+    {(void *)FUN_0047ae20, (void *)MiniKit_Update, (void *)FUN_0047a600, 4, 4, "status_08"},
+    {(void *)FUN_0047b790, (void *)FUN_0047b660, (void *)FUN_0047b640, 17, 5, "status_09"},
+    {(void *)FUN_0047d990, (void *)FUN_0047d2a0, (void *)FUN_0047d280, 19, 6, "status_01"},
+    {(void *)FUN_00480420, (void *)FUN_0047ffe0, (void *)FUN_0047ff80, 8, 7, "status_02"},
+    {(void *)FUN_00480420, (void *)FUN_0047ffe0, (void *)FUN_0047ff80, 14, 8, "status_03"},
+    {(void *)FUN_00480420, (void *)FUN_0047ffe0, (void *)FUN_0047ff80, 23, 3, "status_04"},
+    {(void *)FUN_00480420, (void *)FUN_0047ffe0, (void *)FUN_0047ff80, 26, 4, "status_05"},
+    {(void *)FUN_00480f10, (void *)FUN_00480dc0, (void *)Unk_00480db0, 22, 5, "status_06"},
+    {(void *)BonusWin_Draw, (void *)BonusWin_Update, (void *)Unk_004812f0, 20, 6, "status_04"},
+    {(void *)FUN_004811a0, (void *)BonusTime_Update, (void *)Unk_00481060, 21, 65535, 0},
     {(void *)FUN_0047e300, (void *)FUN_0047e030, 0, 9, 6, "status_07"},
     {(void *)FUN_0047e300, (void *)FUN_0047e030, 0, 9, 6, "status_07"},
     {0, (void *)FUN_00481860, 0, 10, 65535, 0},
@@ -236,97 +222,100 @@ static const f32 kPercentX = 0.5f;
 static const f32 kRewardFadeTime = 0.75f;
 
 void FUN_004785a0(WORLDINFO_s *obj) {
-  i32 count = 0;
-  if (obj != 0) {
-    if (obj->u53c0 == 0) {
-      u32 p = (obj->buffer_ptr.addr + 3) & ~3u;
-      obj->buffer_ptr.addr = p;
-      if (p + 0x6c <= obj->buffer_end.addr) {
-        obj->u53c0 = (nuhspecial_s *)p;
-        obj->buffer_ptr.addr = p + 0x6c;
-      }
-    }
-    Unk4785a0Special found;
-    Unk4785a0Special *specials = (Unk4785a0Special *)obj->u53c0;
-    for (i32 k = 0; g_unk0093c7b0[k].id != -1; k++) {
-      memset(&found, 0, sizeof found);
-      if (NuSpecialFind(obj->current_gscn, (nuhspecial_s *)&found,
-                        g_unk0093c7b0[k].name, 0)) {
-        i32 j = 0;
-        do {
-          if (NuSpecialExistsFn((nuhspecial_s *)&specials[j])) {
-            if (NuSpecialCompare((nuhspecial_s *)&specials[j],
-                                 (nuhspecial_s *)&found) != 0) {
-              g_unk0093c7b0[k].special = &specials[j];
-              break;
+    i32 count = 0;
+    if (obj != 0) {
+        if (obj->u53c0 == 0) {
+            u32 p = (obj->buffer_ptr.addr + 3) & ~3u;
+            obj->buffer_ptr.addr = p;
+            if (p + 0x6c <= obj->buffer_end.addr) {
+                obj->u53c0 = (nuhspecial_s *)p;
+                obj->buffer_ptr.addr = p + 0x6c;
             }
-          } else {
-            count++;
-            specials[j] = found;
-            g_unk0093c7b0[k].special = &specials[j];
-            break;
-          }
-          j++;
-        } while (j <= count);
-        nuvec_s mx;
-        nuvec_s mn;
-        NuSpecialGetBounds(specials, &mn.x, &mx.x);
-        g_unk0093c774 = mx.x - mn.x;
-        g_unk0093c778 = mx.z - mn.z;
-        g_unk009c51ec = -g_unk0093c774;
-        g_unk009c51f0 = -g_unk0093c778;
-      }
+        }
+        Unk4785a0Special found;
+        Unk4785a0Special *specials = (Unk4785a0Special *)obj->u53c0;
+        for (i32 k = 0; g_unk0093c7b0[k].id != -1; k++) {
+            memset(&found, 0, sizeof found);
+            if (NuSpecialFind(obj->current_gscn, (nuhspecial_s *)&found, g_unk0093c7b0[k].name, 0)) {
+                i32 j = 0;
+                do {
+                    if (NuSpecialExistsFn((nuhspecial_s *)&specials[j])) {
+                        if (NuSpecialCompare((nuhspecial_s *)&specials[j], (nuhspecial_s *)&found) != 0) {
+                            g_unk0093c7b0[k].special = &specials[j];
+                            break;
+                        }
+                    } else {
+                        count++;
+                        specials[j] = found;
+                        g_unk0093c7b0[k].special = &specials[j];
+                        break;
+                    }
+                    j++;
+                } while (j <= count);
+                nuvec_s mx;
+                nuvec_s mn;
+                NuSpecialGetBounds(specials, &mn.x, &mx.x);
+                g_unk0093c774 = mx.x - mn.x;
+                g_unk0093c778 = mx.z - mn.z;
+                g_unk009c51ec = -g_unk0093c774;
+                g_unk009c51f0 = -g_unk0093c778;
+            }
+        }
     }
-  }
 }
 
 f32 FUN_00478770(STATUSPACKET_s *obj) {
-  STATUS_STAGE_s *p = obj->stage;
-  if (p->type != 0xc && p->type != 0xb && p->type != 0xa && obj->stage != 0)
-    return 1.0f;
-  return 0.0f;
+    STATUS_STAGE_s *p = obj->stage;
+    if (p->type != 0xc && p->type != 0xb && p->type != 0xa && obj->stage != 0) {
+        return 1.0f;
+    }
+    return 0.0f;
 }
 
-void FUN_004787a0(i32 **obj) { **obj = 0; }
+void FUN_004787a0(i32 **obj) {
+    **obj = 0;
+}
 
 i32 FUN_004787b0(void) {
-  g_unk009c51ec = -g_unk0093c774;
-  g_unk00964318[0] = g_unk0096431c = 0xa2;
-  g_unk009c51f0 = -g_unk0093c778;
-  g_unk009c51f4 = kPercentStartX;
-  return 0;
+    g_unk009c51ec = -g_unk0093c774;
+    g_unk00964318[0] = g_unk0096431c = 0xa2;
+    g_unk009c51f0 = -g_unk0093c778;
+    g_unk009c51f4 = kPercentStartX;
+    return 0;
 }
 
-i32 Unk_00478800(void) { return 0; }
+i32 Unk_00478800(void) {
+    return 0;
+}
 
 void FUN_00478810(AREADATA_s *obj) {
-  i32 k;
-  i32 i;
-  i32 n;
-  if (obj == 0) {
-    return;
-  }
-  n = EPISODECOUNT;
-  i = 0;
-  k = -1;
-  for (; i < n; i++) {
-    if (EDataList[i].flags & 1) {
-      k++;
-      if (EDataList[i].area_ids[EDataList[i].regular_areas - 1] == obj->index) {
-        i32 j = -1;
-        for (i = 0; i < n; i++) {
-          if (EDataList[i].flags & 2) {
-            j++;
-            if (j == k) {
-              Game_->areas[EDataList[i].area_ids[0]].open = 1;
-              return;
-            }
-          }
-        }
+    i32 k;
+    i32 i;
+    i32 n;
+    if (obj == 0) {
         return;
-      }
     }
-  }
+    n = EPISODECOUNT;
+    i = 0;
+    k = -1;
+    for (; i < n; i++) {
+        if (EDataList[i].flags & 1) {
+            k++;
+            if (EDataList[i].area_ids[EDataList[i].regular_areas - 1] == obj->index) {
+                i32 j = -1;
+                for (i = 0; i < n; i++) {
+                    if (EDataList[i].flags & 2) {
+                        j++;
+                        if (j == k) {
+                            Game_->areas[EDataList[i].area_ids[0]].open = 1;
+                            return;
+                        }
+                    }
+                }
+                return;
+            }
+        }
+    }
 }
 
 extern f32 FRAMETIME;
@@ -341,97 +330,88 @@ struct AREASAVE_s;
 extern AREASAVE_s *Game_AreaSave;
 
 void FUN_00478900(STATUSPACKET_s *obj) {
-  i32 i = 0;
-  i32 slot = -1;
-  i32 hit = 0;
-  nuvec_s v = v000;
-  f32 w;
-  f32 z = 0.0f;
-  if (g_unk009c51f4 < z) {
-    f32 t = (f32)((g_unk009c51f4 - -3.0) / 3.0);
-    w = NuCosApprox((i32)(t * 16384.0 + 49152.0));
-  } else {
-    f32 t = (f32)(1.0 - (g_unk009c51f4 - z) / (0.5 - z));
-    w = (f32)(NuCosApprox((i32)(t * 16384.0 + 49152.0)) * 0.75 + 0.25);
-  }
-  for (; g_unk0093c7b0[i].id != -1; i++) {
-    i32 s = i % 9;
-    STATUS_STAGE_s *a = obj->stage;
-    if (a->s10 == -1 && obj->previous != 0) {
-      STATUS_STAGE_s *b = obj->previous;
-      if (b->s10 == -1 && obj->previous2 != 0) {
-        if (g_unk0093c7b0[i].id == obj->previous2->type) {
-          hit = 1;
-          slot = s;
-        }
-      } else if (g_unk0093c7b0[i].id == b->type) {
-        hit = 1;
-        slot = s;
-      }
-    } else if (g_unk0093c7b0[i].id == a->type) {
-      slot = s;
-    }
-    if (i < 9) {
-      numtx_s m;
-      i32 row = s % g_unk0093c784;
-      i32 col = -(s / g_unk0093c784);
-      NuMtxSetIdentity(&m);
-      NuMtxSetRotationX(&m, -0x4000);
-      v.x = row * g_unk0093c774 + g_unk009c51ec;
-      v.y = col * g_unk0093c778 - g_unk009c51f0;
-      v.z = (f32)(0.88f - g_unk009c51f4);
-      NuMtxTranslate(&m, &v);
-      NuSpecialDrawAtAlpha((nuhspecial_s *)g_unk0093c7b0[i].special, &m, w);
-    }
-  }
-  if (obj->stage->state == -1) {
-    f32 q;
-    STATUS_STAGE_s *a = obj->stage;
-    f32 lim = 3.1f;
-    if (hit != 0 && a->timer < lim) {
-      a->timer = lim;
-    }
-    obj->stage->timer = obj->stage->timer + FRAMETIME;
-    a = obj->stage;
-    if (a->timer < 1.0f) {
-      q = (f32)(1.0 -
-                (NuSinApprox(0x4000 - (i32)(a->timer * -32768.0)) + 1.0) * 0.5);
-      q = (f32)(q * 0.25);
-      g_unk009c51f4 = SeekLinearF(g_unk009c51f4, 0.0f, q);
-    } else if (a->timer < 2.0f) {
-      q = (f32)(a->timer - 1.0);
-      q = (f32)(NuCosApprox((i32)(q * 16384.0 + 32768.0)) + 1.0);
-      g_unk009c51ec =
-          g_unk009c51ec +
-          ((f32)(-slot % g_unk0093c784) * g_unk0093c774 - g_unk009c51ec) * q;
-      g_unk009c51f0 =
-          g_unk009c51f0 +
-          ((f32) - (slot / g_unk0093c784) * g_unk0093c778 - g_unk009c51f0) * q;
-    } else if (a->timer < 2.1f && !(obj->flag_bits & 2)) {
-      q = (f32)(a->timer - 2.0);
-      q = (f32)(1.0 - q / 0.1f);
-      q = NuCosApprox((i32)(q * 16384.0 + 49152.0));
-      g_unk009c51ec =
-          g_unk009c51ec +
-          ((f32)(-slot % g_unk0093c784) * g_unk0093c774 - g_unk009c51ec) * q;
-      g_unk009c51f0 =
-          g_unk009c51f0 +
-          ((f32) - (slot / g_unk0093c784) * g_unk0093c778 - g_unk009c51f0) * q;
-    } else if (a->timer < lim && !(obj->flag_bits & 2)) {
-      q = (f32)(a->timer - 2.1f);
-      if (g_unk0093c780 == 1.1f) {
-        a->timer = lim;
-        return;
-      }
-      q = (f32)(1.0 - (NuSinApprox(0x4000 - (i32)(q * -32768.0)) + 1.0) * 0.5);
-      q = (f32)(q * 0.25);
-      g_unk009c51f4 = SeekLinearF(g_unk009c51f4, kPercentX, q);
+    i32 i = 0;
+    i32 slot = -1;
+    i32 hit = 0;
+    nuvec_s v = v000;
+    f32 w;
+    f32 z = 0.0f;
+    if (g_unk009c51f4 < z) {
+        f32 t = (f32)((g_unk009c51f4 - -3.0) / 3.0);
+        w = NuCosApprox((i32)(t * 16384.0 + 49152.0));
     } else {
-      a->timer = 0.0f;
-      obj->stage->state = 0;
-      obj->previous2 = 0;
+        f32 t = (f32)(1.0 - (g_unk009c51f4 - z) / (0.5 - z));
+        w = (f32)(NuCosApprox((i32)(t * 16384.0 + 49152.0)) * 0.75 + 0.25);
     }
-  }
+    for (; g_unk0093c7b0[i].id != -1; i++) {
+        i32 s = i % 9;
+        STATUS_STAGE_s *a = obj->stage;
+        if (a->s10 == -1 && obj->previous != 0) {
+            STATUS_STAGE_s *b = obj->previous;
+            if (b->s10 == -1 && obj->previous2 != 0) {
+                if (g_unk0093c7b0[i].id == obj->previous2->type) {
+                    hit = 1;
+                    slot = s;
+                }
+            } else if (g_unk0093c7b0[i].id == b->type) {
+                hit = 1;
+                slot = s;
+            }
+        } else if (g_unk0093c7b0[i].id == a->type) {
+            slot = s;
+        }
+        if (i < 9) {
+            numtx_s m;
+            i32 row = s % g_unk0093c784;
+            i32 col = -(s / g_unk0093c784);
+            NuMtxSetIdentity(&m);
+            NuMtxSetRotationX(&m, -0x4000);
+            v.x = row * g_unk0093c774 + g_unk009c51ec;
+            v.y = col * g_unk0093c778 - g_unk009c51f0;
+            v.z = (f32)(0.88f - g_unk009c51f4);
+            NuMtxTranslate(&m, &v);
+            NuSpecialDrawAtAlpha((nuhspecial_s *)g_unk0093c7b0[i].special, &m, w);
+        }
+    }
+    if (obj->stage->state == -1) {
+        f32 q;
+        STATUS_STAGE_s *a = obj->stage;
+        f32 lim = 3.1f;
+        if (hit != 0 && a->timer < lim) {
+            a->timer = lim;
+        }
+        obj->stage->timer = obj->stage->timer + FRAMETIME;
+        a = obj->stage;
+        if (a->timer < 1.0f) {
+            q = (f32)(1.0 - (NuSinApprox(0x4000 - (i32)(a->timer * -32768.0)) + 1.0) * 0.5);
+            q = (f32)(q * 0.25);
+            g_unk009c51f4 = SeekLinearF(g_unk009c51f4, 0.0f, q);
+        } else if (a->timer < 2.0f) {
+            q = (f32)(a->timer - 1.0);
+            q = (f32)(NuCosApprox((i32)(q * 16384.0 + 32768.0)) + 1.0);
+            g_unk009c51ec = g_unk009c51ec + ((f32)(-slot % g_unk0093c784) * g_unk0093c774 - g_unk009c51ec) * q;
+            g_unk009c51f0 = g_unk009c51f0 + ((f32) - (slot / g_unk0093c784) * g_unk0093c778 - g_unk009c51f0) * q;
+        } else if (a->timer < 2.1f && !(obj->flag_bits & 2)) {
+            q = (f32)(a->timer - 2.0);
+            q = (f32)(1.0 - q / 0.1f);
+            q = NuCosApprox((i32)(q * 16384.0 + 49152.0));
+            g_unk009c51ec = g_unk009c51ec + ((f32)(-slot % g_unk0093c784) * g_unk0093c774 - g_unk009c51ec) * q;
+            g_unk009c51f0 = g_unk009c51f0 + ((f32) - (slot / g_unk0093c784) * g_unk0093c778 - g_unk009c51f0) * q;
+        } else if (a->timer < lim && !(obj->flag_bits & 2)) {
+            q = (f32)(a->timer - 2.1f);
+            if (g_unk0093c780 == 1.1f) {
+                a->timer = lim;
+                return;
+            }
+            q = (f32)(1.0 - (NuSinApprox(0x4000 - (i32)(q * -32768.0)) + 1.0) * 0.5);
+            q = (f32)(q * 0.25);
+            g_unk009c51f4 = SeekLinearF(g_unk009c51f4, kPercentX, q);
+        } else {
+            a->timer = 0.0f;
+            obj->stage->state = 0;
+            obj->previous2 = 0;
+        }
+    }
 }
 
 extern i16 g_unk009cc8bc;
@@ -450,16 +430,11 @@ extern i16 g_unk009cc904;
 extern char **TTab;
 
 void FUN_0064f4d0(STATUSPACKET_s *packet, i32 selected, f32 alpha);
-void FUN_0064e870(f32 x, f32 y, f32 z, f32 scale, f32 collected_scale,
-                  i32 max_pieces, STATUSPACKET_s *packet, f32 phase);
-void FUN_00650760(f32 a, f32 b, f32 c, f32 d, f32 e, i32 index,
-                  STATUSPACKET_s *player, f32 f, i32 g);
-void CoinTotal_Draw(i32 total, f32 y, f32 scale, i32 remember, f32 phase,
-                    i32 red, i32 green, i32 blue);
-void DrawPlayerIconPrompts(i32 a, i32 b, f32 c, i32 d, i32 e, i32 f, i32 g,
-                           i32 h, i32 i, f32 j, i32 k, i32 l, i32 m, i32 n);
-void FUN_0064c5a0(void *text, u16 angle, f32 x, f32 y, f32 scale, u32 colour,
-                  i32 mode);
+void FUN_0064e870(f32 x, f32 y, f32 z, f32 scale, f32 collected_scale, i32 max_pieces, STATUSPACKET_s *packet, f32 phase);
+void FUN_00650760(f32 a, f32 b, f32 c, f32 d, f32 e, i32 index, STATUSPACKET_s *player, f32 f, i32 g);
+void CoinTotal_Draw(i32 total, f32 y, f32 scale, i32 remember, f32 phase, i32 red, i32 green, i32 blue);
+void DrawPlayerIconPrompts(i32 a, i32 b, f32 c, i32 d, i32 e, i32 f, i32 g, i32 h, i32 i, f32 j, i32 k, i32 l, i32 m, i32 n);
+void FUN_0064c5a0(void *text, u16 angle, f32 x, f32 y, f32 scale, u32 colour, i32 mode);
 
 extern f32 g_unk00ad0278;
 extern i32 g_unk00ad05ac;
@@ -470,191 +445,187 @@ char *SetDrawGoldBrick(struct STATUSPACKET_s *packet, i32 unused);
 void NewStatusRumbleBuzz(i32 pad, f32 duration, f32 delay, i32 mode);
 void PlaySfx(char *name, nuvec_s *pos);
 void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
-void AddFancyMessage(char *text, float x, float y, float scale, float duration,
-                     i32 message_id, i32 colour_type);
+void AddFancyMessage(char *text, float x, float y, float scale, float duration, i32 message_id, i32 colour_type);
 
 void FUN_00478f30(i32 unused, STATUSPACKET_s *packet) {
-  NextStatusStage(packet);
+    NextStatusStage(packet);
 }
 
 void TrueHero_Update(STATUS_STAGE_s *stage, void *pkt, f32 dt) {
-  STATUSPACKET_s *raw = (STATUSPACKET_s *)pkt;
-  f32 now;
-  f32 *percent = &raw->true_hero_percent;
-  if (g_unk00ad0278 > 0.0f) {
-    g_unk00ad0278 -= dt;
-  } else {
-    g_unk00ad0278 = 0.0f;
-  }
-  switch (stage->state) {
-  case -1:
-    return;
-  case 0:
-    stage->state = 1;
-    stage->timer = 0.0f;
-    g_unk009c51fc = 0;
-    stage->duration = 0.5f;
-    *percent = 0.0f;
-    break;
-  case 1:
-    stage->timer += dt;
-    g_unk009c51fc += (u16)(dt * 65536.0 * 4.0);
-    if (stage->timer >= stage->duration) {
-      stage->timer = 0.0f;
-      stage->state = 2;
-      stage->duration = 0.5f;
-    }
-    break;
-  case 2:
-    stage->timer += dt;
-    g_unk009c51fc += (u16)(dt * 65536.0 * 4.0);
-    if (stage->timer >= stage->duration) {
-      NewStatusRumbleBuzz(-1, 0.6f, 0.0f, 0);
-      stage->timer = 0.0f;
-      stage->state = 3;
-      stage->duration = 0.5f;
-      raw->true_hero_percent = 0.0f;
-      g_unk0093c790 = 5.0f;
-      if (raw->stage->type == 0x17 && raw->challenge_state == 3) {
-        GameAudio_PlaySfx(0x45, 0, 0, 0);
-      } else if (raw->stage->type == 0x1a && raw->mission_state == 3) {
-        GameAudio_PlaySfx(0x45, 0, 0, 0);
-      } else {
-        GameAudio_PlaySfx(0x3e, 0, 0, 0);
-      }
-    }
-    break;
-  case 3:
-    g_unk009c51fc = 0;
-    stage->timer += dt;
-    if (stage->timer >= stage->duration) {
-      stage->timer = 0.0f;
-      stage->state = 4;
-      stage->duration = 0.5f;
-    }
-    break;
-  case 4:
-    stage->timer += dt;
-    g_unk009c51fc += (u16)(dt * 65536.0 * 4.0);
-    if (stage->timer >= stage->duration) {
-      NewStatusRumbleBuzz(-1, 0.6f, 0.0f, 0);
-      stage->timer = 0.0f;
-      stage->state = 5;
-      stage->duration = 3.0f;
-      if (raw->stage->type == 0x17 && raw->challenge_state == 3) {
-        GameAudio_PlaySfx(0x45, 0, 0, 0);
-      } else if (raw->stage->type == 0x1a && raw->mission_state == 3) {
-        GameAudio_PlaySfx(0x45, 0, 0, 0);
-      } else {
-        GameAudio_PlaySfx(0x3e, 0, 0, 0);
-      }
-    }
-    break;
-  case 5:
-    SetDrawGoldBrick((STATUSPACKET_s *)pkt, 3);
-    if ((raw->flag_bits & 4) == 0) {
-      now = raw->collected_score * 100.0 / raw->true_hero_target;
-      if (now > 99.0f) {
-        now = 99.0f;
-      }
+    STATUSPACKET_s *raw = (STATUSPACKET_s *)pkt;
+    f32 now;
+    f32 *percent = &raw->true_hero_percent;
+    if (g_unk00ad0278 > 0.0f) {
+        g_unk00ad0278 -= dt;
     } else {
-      now = 100.0f;
+        g_unk00ad0278 = 0.0f;
     }
-    stage->timer = stage->timer + dt;
-    *percent = 100.0 / stage->duration * dt + *percent;
-    if (now < *percent) {
-      *percent = now;
-    } else if (*percent >= g_unk0093c790) {
-      PlaySfx("Status_GoldBarDec", 0);
-      g_unk0093c790 += 10.0;
+    switch (stage->state) {
+        case -1:
+            return;
+        case 0:
+            stage->state = 1;
+            stage->timer = 0.0f;
+            g_unk009c51fc = 0;
+            stage->duration = 0.5f;
+            *percent = 0.0f;
+            break;
+        case 1:
+            stage->timer += dt;
+            g_unk009c51fc += (u16)(dt * 65536.0 * 4.0);
+            if (stage->timer >= stage->duration) {
+                stage->timer = 0.0f;
+                stage->state = 2;
+                stage->duration = 0.5f;
+            }
+            break;
+        case 2:
+            stage->timer += dt;
+            g_unk009c51fc += (u16)(dt * 65536.0 * 4.0);
+            if (stage->timer >= stage->duration) {
+                NewStatusRumbleBuzz(-1, 0.6f, 0.0f, 0);
+                stage->timer = 0.0f;
+                stage->state = 3;
+                stage->duration = 0.5f;
+                raw->true_hero_percent = 0.0f;
+                g_unk0093c790 = 5.0f;
+                if (raw->stage->type == 0x17 && raw->challenge_state == 3) {
+                    GameAudio_PlaySfx(0x45, 0, 0, 0);
+                } else if (raw->stage->type == 0x1a && raw->mission_state == 3) {
+                    GameAudio_PlaySfx(0x45, 0, 0, 0);
+                } else {
+                    GameAudio_PlaySfx(0x3e, 0, 0, 0);
+                }
+            }
+            break;
+        case 3:
+            g_unk009c51fc = 0;
+            stage->timer += dt;
+            if (stage->timer >= stage->duration) {
+                stage->timer = 0.0f;
+                stage->state = 4;
+                stage->duration = 0.5f;
+            }
+            break;
+        case 4:
+            stage->timer += dt;
+            g_unk009c51fc += (u16)(dt * 65536.0 * 4.0);
+            if (stage->timer >= stage->duration) {
+                NewStatusRumbleBuzz(-1, 0.6f, 0.0f, 0);
+                stage->timer = 0.0f;
+                stage->state = 5;
+                stage->duration = 3.0f;
+                if (raw->stage->type == 0x17 && raw->challenge_state == 3) {
+                    GameAudio_PlaySfx(0x45, 0, 0, 0);
+                } else if (raw->stage->type == 0x1a && raw->mission_state == 3) {
+                    GameAudio_PlaySfx(0x45, 0, 0, 0);
+                } else {
+                    GameAudio_PlaySfx(0x3e, 0, 0, 0);
+                }
+            }
+            break;
+        case 5:
+            SetDrawGoldBrick((STATUSPACKET_s *)pkt, 3);
+            if ((raw->flag_bits & 4) == 0) {
+                now = raw->collected_score * 100.0 / raw->true_hero_target;
+                if (now > 99.0f) {
+                    now = 99.0f;
+                }
+            } else {
+                now = 100.0f;
+            }
+            stage->timer = stage->timer + dt;
+            *percent = 100.0 / stage->duration * dt + *percent;
+            if (now < *percent) {
+                *percent = now;
+            } else if (*percent >= g_unk0093c790) {
+                PlaySfx("Status_GoldBarDec", 0);
+                g_unk0093c790 += 10.0;
+            }
+            if (stage->timer > stage->duration) {
+                stage->timer = 0.0f;
+                stage->duration = 1.0f;
+                if (raw->stage->type == 2) {
+                    stage->state = 7;
+                    PlaySfx("TrueJedi_NOT", 0);
+                } else {
+                    stage->state = 6;
+                    GameAudio_PlaySfx(0x3f, 0, 0, 0);
+                }
+            }
+            break;
+        case 6:
+            if (stage->timer == 0.0f) {
+                NewStatusRumbleBuzz(-1, 0.6f, 0.0f, 0);
+            }
+        case 7:
+            g_unk009c51fc = 0;
+            stage->timer += dt;
+            if (stage->timer >= stage->duration) {
+                stage->timer = 0.0f;
+                stage->state = 8;
+                stage->duration = 1.0f;
+            }
+            break;
+        case 8:
+            stage->timer += dt;
+            g_unk009c51fc += (u16)(dt * 65536.0 * 4.0);
+            if (stage->timer >= stage->duration) {
+                if (raw->stage->type == 2) {
+                    NextStatusStage((STATUSPACKET_s *)pkt);
+                    return;
+                }
+                stage->timer = 0.0f;
+                stage->state = 9;
+                stage->duration = 0.0f;
+                g_unk00ad05ac = raw->minikit_current;
+                g_unk009c51fc = 0;
+            }
+            break;
+        case 9:
+            stage->timer += dt;
+            if (stage->timer >= 0.0f && stage->timer < 1.0f && stage->duration == 1.0f) {
+                g_unk009c51fc += (u16)(dt * 65536.0 * 4.0);
+                g_unk00ad0280 = 1.0f;
+            } else if (stage->duration == 2.0f) {
+                g_unk009c51fc = 0;
+                if (stage->duration < stage->timer) {
+                    char text[8];
+                    i32 n = raw->minikit_current + raw->fa4;
+                    g_unk00ad0278 = 0.5f;
+                    g_unk00ad05ac = n;
+                    g_unk00ad0280 = 0.0f;
+                    NuSPrintf(text, "%i/%i", n, raw->fc4);
+                    AddFancyMessage(text, 0.0f, g_unk00965b50, g_unk00965b50, 0.5f, 0, 0);
+                    NewStatusRumbleBuzz(-1, 0.0f, 0.1f, 0);
+                    GameAudio_PlaySfx(0x39, 0, 0, 0);
+                } else if (stage->timer > stage->duration - g_unk00965b48 - g_unk00965b4c &&
+                           stage->timer <= stage->duration - g_unk00965b48) {
+                    g_unk00ad0280 = (stage->duration - stage->timer - g_unk00965b48) / g_unk00965b4c;
+                }
+            } else if (stage->duration == 3.0f) {
+                g_unk009c51fc = 0;
+            } else if (stage->duration == 4.0f) {
+                NextStatusStage((STATUSPACKET_s *)pkt);
+            }
+            if (stage->timer >= stage->duration) {
+                if (stage->duration == 1.0f) {
+                    if (raw->stage->type == 0x17 && raw->challenge_state == 3) {
+                        GameAudio_PlaySfx(0x45, 0, 0, 0);
+                    } else if (raw->stage->type == 0x1a && raw->mission_state == 3) {
+                        GameAudio_PlaySfx(0x45, 0, 0, 0);
+                    } else {
+                        GameAudio_PlaySfx(0x3e, 0, 0, 0);
+                    }
+                }
+                stage->duration = stage->duration + 1.0;
+                if (stage->duration == 1.0f) {
+                    stage->timer = 0.0f;
+                }
+                g_unk009c51fc = 0;
+            }
+            break;
     }
-    if (stage->timer > stage->duration) {
-      stage->timer = 0.0f;
-      stage->duration = 1.0f;
-      if (raw->stage->type == 2) {
-        stage->state = 7;
-        PlaySfx("TrueJedi_NOT", 0);
-      } else {
-        stage->state = 6;
-        GameAudio_PlaySfx(0x3f, 0, 0, 0);
-      }
-    }
-    break;
-  case 6:
-    if (stage->timer == 0.0f) {
-      NewStatusRumbleBuzz(-1, 0.6f, 0.0f, 0);
-    }
-  case 7:
-    g_unk009c51fc = 0;
-    stage->timer += dt;
-    if (stage->timer >= stage->duration) {
-      stage->timer = 0.0f;
-      stage->state = 8;
-      stage->duration = 1.0f;
-    }
-    break;
-  case 8:
-    stage->timer += dt;
-    g_unk009c51fc += (u16)(dt * 65536.0 * 4.0);
-    if (stage->timer >= stage->duration) {
-      if (raw->stage->type == 2) {
-        NextStatusStage((STATUSPACKET_s *)pkt);
-        return;
-      }
-      stage->timer = 0.0f;
-      stage->state = 9;
-      stage->duration = 0.0f;
-      g_unk00ad05ac = raw->minikit_current;
-      g_unk009c51fc = 0;
-    }
-    break;
-  case 9:
-    stage->timer += dt;
-    if (stage->timer >= 0.0f && stage->timer < 1.0f &&
-        stage->duration == 1.0f) {
-      g_unk009c51fc += (u16)(dt * 65536.0 * 4.0);
-      g_unk00ad0280 = 1.0f;
-    } else if (stage->duration == 2.0f) {
-      g_unk009c51fc = 0;
-      if (stage->duration < stage->timer) {
-        char text[8];
-        i32 n = raw->minikit_current + raw->fa4;
-        g_unk00ad0278 = 0.5f;
-        g_unk00ad05ac = n;
-        g_unk00ad0280 = 0.0f;
-        NuSPrintf(text, "%i/%i", n, raw->fc4);
-        AddFancyMessage(text, 0.0f, g_unk00965b50, g_unk00965b50, 0.5f, 0, 0);
-        NewStatusRumbleBuzz(-1, 0.0f, 0.1f, 0);
-        GameAudio_PlaySfx(0x39, 0, 0, 0);
-      } else if (stage->timer >
-                     stage->duration - g_unk00965b48 - g_unk00965b4c &&
-                 stage->timer <= stage->duration - g_unk00965b48) {
-        g_unk00ad0280 =
-            (stage->duration - stage->timer - g_unk00965b48) / g_unk00965b4c;
-      }
-    } else if (stage->duration == 3.0f) {
-      g_unk009c51fc = 0;
-    } else if (stage->duration == 4.0f) {
-      NextStatusStage((STATUSPACKET_s *)pkt);
-    }
-    if (stage->timer >= stage->duration) {
-      if (stage->duration == 1.0f) {
-        if (raw->stage->type == 0x17 && raw->challenge_state == 3) {
-          GameAudio_PlaySfx(0x45, 0, 0, 0);
-        } else if (raw->stage->type == 0x1a && raw->mission_state == 3) {
-          GameAudio_PlaySfx(0x45, 0, 0, 0);
-        } else {
-          GameAudio_PlaySfx(0x3e, 0, 0, 0);
-        }
-      }
-      stage->duration = stage->duration + 1.0;
-      if (stage->duration == 1.0f) {
-        stage->timer = 0.0f;
-      }
-      g_unk009c51fc = 0;
-    }
-    break;
-  }
 }
 
 extern i16 g_unk009cc6ec;
@@ -669,25 +640,24 @@ void FUN_004dda50(f32 x, f32 y, i32 w, i32 h, f32 a, f32 b, f32 c, u16 d);
 extern "C" int sprintf(char *buf, const char *fmt, ...);
 
 static __inline f32 StatusFadeRatio(STATUS_STAGE_s *stage, f32 length) {
-  f32 ratio = 0.0f;
-  if (stage->duration > 1.0f && stage->timer > stage->duration - length) {
-    ratio = (stage->timer - (stage->duration - length)) / length;
-  }
-  return ratio;
+    f32 ratio = 0.0f;
+    if (stage->duration > 1.0f && stage->timer > stage->duration - length) {
+        ratio = (stage->timer - (stage->duration - length)) / length;
+    }
+    return ratio;
 }
+
 static __inline f32 StatusFadeRatio2(f32 time, f32 duration, f32 length) {
-  f32 ratio = 0.0f;
-  if (duration > 1.0f && time > duration - length) {
-    ratio = (time - (duration - length)) / length;
-  }
-  return ratio;
+    f32 ratio = 0.0f;
+    if (duration > 1.0f && time > duration - length) {
+        ratio = (time - (duration - length)) / length;
+    }
+    return ratio;
 }
+
 // Packs an alpha byte and the panel's three colour bytes.
-#define PACK_COLOUR(a, r, g, b)                                                \
-  ((((((((u32)(a)) << 8) | ((r) & 0xff)) << 8) | ((g) & 0xff)) << 8) |         \
-   ((b) & 0xff))
-#define PANEL_COLOUR(a)                                                        \
-  PACK_COLOUR(a, g_unk00ad0a08, g_unk00965b5c, g_unk00965b58)
+#define PACK_COLOUR(a, r, g, b) ((((((((u32)(a)) << 8) | ((r) & 0xff)) << 8) | ((g) & 0xff)) << 8) | ((b) & 0xff))
+#define PANEL_COLOUR(a) PACK_COLOUR(a, g_unk00ad0a08, g_unk00965b5c, g_unk00965b58)
 
 // Guess: retail reads a named constant somewhere in 0x00479990, 0x0047be50,
 // 0x0047ea60 and 0x00480420. Other 1.0f sites in them match as well; with
@@ -695,757 +665,679 @@ static __inline f32 StatusFadeRatio2(f32 time, f32 duration, f32 length) {
 static const f32 kPanelZ = 1.0f;
 
 void TrueHero_Draw(STATUS_STAGE_s *stage, void *pkt, i32 current) {
-  STATUSPACKET_s *raw = (STATUSPACKET_s *)pkt;
-  char text[32];
-  f32 full_fade = 1.0f;
-  f32 scale_in = 1.0f;
-  f32 scale_out = 1.0f;
-  f32 title_alpha;
-  f32 bar_alpha;
-  f32 percent_alpha;
-  f32 percent_scale;
-  f32 mode_scale;
-  f32 title_scale;
-  f32 extra;
-  u16 title_angle;
-  u16 mode_angle;
-  u32 percent_angle;
-  WORLDINFO_s *world;
-  i32 step;
-  u32 colour;
-  world = WorldInfo_CurrentlyActive();
-  extra = 0.0f;
-  if (current == 0) {
-    return;
-  }
-  title_alpha = 0.0f;
-  bar_alpha = 0.0f;
-  percent_alpha = 0.0f;
-  percent_scale = 0.0f;
-  mode_scale = 0.0f;
-  title_scale = 0.0f;
-  mode_angle = 0;
-  title_angle = 0;
-  percent_angle = 0;
-  step = stage->state;
-  switch (step) {
-  case -1:
-    return;
-  case 0:
-    percent_angle = 0;
-    mode_angle = 0;
-    g_unk0093c788 = 0.33f;
-    title_angle = 0;
-    g_unk0093c78c = -0.7f;
-    title_scale = 0.0f;
-    mode_scale = 0.0f;
-    bar_alpha = 0.0f;
+    STATUSPACKET_s *raw = (STATUSPACKET_s *)pkt;
+    char text[32];
+    f32 full_fade = 1.0f;
+    f32 scale_in = 1.0f;
+    f32 scale_out = 1.0f;
+    f32 title_alpha;
+    f32 bar_alpha;
+    f32 percent_alpha;
+    f32 percent_scale;
+    f32 mode_scale;
+    f32 title_scale;
+    f32 extra;
+    u16 title_angle;
+    u16 mode_angle;
+    u32 percent_angle;
+    WORLDINFO_s *world;
+    i32 step;
+    u32 colour;
+    world = WorldInfo_CurrentlyActive();
+    extra = 0.0f;
+    if (current == 0) {
+        return;
+    }
     title_alpha = 0.0f;
-    break;
-  case 1:
-    bar_alpha =
-        (f32)(1.0 - (NuSinApprox(0x4000 -
-                                 (i32)(NuFdiv(stage->timer, stage->duration) *
-                                       -32768.0)) +
-                     1.0) *
-                        0.5);
-    percent_angle = g_unk009c51fc;
-    mode_angle = 0;
-    title_angle = 0;
-    title_alpha = bar_alpha;
-    percent_scale = bar_alpha;
+    bar_alpha = 0.0f;
+    percent_alpha = 0.0f;
+    percent_scale = 0.0f;
+    mode_scale = 0.0f;
     title_scale = 0.0f;
-    mode_scale = 0.0f;
-    break;
-  case 2:
-    bar_alpha = 1.0f;
-    title_alpha = 1.0f;
-    percent_scale = 1.0f;
-    title_scale =
-        (f32)(NuSinApprox(
-                  (i32)(stage->timer / stage->duration * 16384.0 + 32768.0) +
-                  0x4000) +
-              1.0);
-    title_angle = g_unk009c51fc;
-    mode_angle = 0;
-    percent_angle = 0;
-    mode_scale = 0.0f;
-    break;
-  case 3:
     mode_angle = 0;
     title_angle = 0;
-    bar_alpha = 1.0f;
     percent_angle = 0;
-    title_alpha = 1.0f;
-    percent_scale = 1.0f;
-    title_scale = 1.0f;
-    mode_scale = 0.0f;
-    break;
-  case 4:
-    bar_alpha = 1.0f;
-    title_alpha = 1.0f;
-    percent_scale = 1.0f;
-    title_scale = 1.0f;
-    mode_scale =
-        (f32)(NuSinApprox(
-                  (i32)(stage->timer / stage->duration * 16384.0 + 32768.0) +
-                  0x4000) +
-              1.0);
-    percent_angle = 0;
-    title_angle = 0;
-    mode_angle = (u16)-g_unk009c51fc;
-    break;
-  case 5:
-    percent_angle = 0;
-    mode_angle = 0;
-    title_angle = 0;
-    bar_alpha = 1.0f;
-    title_alpha = 1.0f;
-    percent_scale = 1.0f;
-    mode_scale = 1.0f;
-    title_scale = 1.0f;
-    full_fade = stage->timer;
-    if (full_fade > 1.0f) {
-      full_fade = 1.0f;
+    step = stage->state;
+    switch (step) {
+        case -1:
+            return;
+        case 0:
+            percent_angle = 0;
+            mode_angle = 0;
+            g_unk0093c788 = 0.33f;
+            title_angle = 0;
+            g_unk0093c78c = -0.7f;
+            title_scale = 0.0f;
+            mode_scale = 0.0f;
+            bar_alpha = 0.0f;
+            title_alpha = 0.0f;
+            break;
+        case 1:
+            bar_alpha = (f32)(1.0 - (NuSinApprox(0x4000 - (i32)(NuFdiv(stage->timer, stage->duration) * -32768.0)) + 1.0) * 0.5);
+            percent_angle = g_unk009c51fc;
+            mode_angle = 0;
+            title_angle = 0;
+            title_alpha = bar_alpha;
+            percent_scale = bar_alpha;
+            title_scale = 0.0f;
+            mode_scale = 0.0f;
+            break;
+        case 2:
+            bar_alpha = 1.0f;
+            title_alpha = 1.0f;
+            percent_scale = 1.0f;
+            title_scale = (f32)(NuSinApprox((i32)(stage->timer / stage->duration * 16384.0 + 32768.0) + 0x4000) + 1.0);
+            title_angle = g_unk009c51fc;
+            mode_angle = 0;
+            percent_angle = 0;
+            mode_scale = 0.0f;
+            break;
+        case 3:
+            mode_angle = 0;
+            title_angle = 0;
+            bar_alpha = 1.0f;
+            percent_angle = 0;
+            title_alpha = 1.0f;
+            percent_scale = 1.0f;
+            title_scale = 1.0f;
+            mode_scale = 0.0f;
+            break;
+        case 4:
+            bar_alpha = 1.0f;
+            title_alpha = 1.0f;
+            percent_scale = 1.0f;
+            title_scale = 1.0f;
+            mode_scale = (f32)(NuSinApprox((i32)(stage->timer / stage->duration * 16384.0 + 32768.0) + 0x4000) + 1.0);
+            percent_angle = 0;
+            title_angle = 0;
+            mode_angle = (u16)-g_unk009c51fc;
+            break;
+        case 5:
+            percent_angle = 0;
+            mode_angle = 0;
+            title_angle = 0;
+            bar_alpha = 1.0f;
+            title_alpha = 1.0f;
+            percent_scale = 1.0f;
+            mode_scale = 1.0f;
+            title_scale = 1.0f;
+            full_fade = stage->timer;
+            if (full_fade > 1.0f) {
+                full_fade = 1.0f;
+            }
+            full_fade = (f32)(1.0 - (NuSinApprox(0x4000 - (i32)(full_fade * -32768.0)) + 1.0) * 0.5);
+            break;
+        case 6:
+            percent_angle = 0;
+            mode_angle = 0;
+            title_angle = 0;
+            bar_alpha = 1.0f;
+            title_alpha = 1.0f;
+            percent_scale = 1.0f;
+            mode_scale = 1.0f;
+            title_scale = 1.0f;
+            if (stage->timer < 1.0f) {
+                full_fade = stage->timer;
+            } else {
+                full_fade = stage->timer < stage->duration ? 1.0f : 1.0f;
+            }
+            full_fade = (f32)(1.0 - (NuSinApprox(0x4000 - (i32)(full_fade * -32768.0)) + 1.0) * 0.5);
+            if (full_fade < 1.0f) {
+                scale_in = (f32)(1.0 + full_fade * 0.5);
+                scale_out = (f32)(1.0 - full_fade * 0.5);
+            }
+            break;
+        case 7:
+            percent_angle = 0;
+            mode_angle = 0;
+            title_angle = 0;
+            percent_scale = 1.0f;
+            mode_scale = 1.0f;
+            title_scale = 1.0f;
+            bar_alpha = 1.0f;
+            title_alpha = 1.0f;
+            percent_alpha = (f32)(1.0 - (1.0 - (NuSinApprox(0x4000 - (i32)(stage->timer / stage->duration * -32768.0)) + 1.0) * 0.5));
+            break;
+        case 8:
+            if (stage->timer < 1.0f) {
+                full_fade = 1.0f - stage->timer;
+            } else {
+                full_fade = 0.0f;
+            }
+            percent_angle = g_unk009c51fc;
+            title_angle = g_unk009c51fc;
+            mode_angle = (u16)-g_unk009c51fc;
+            full_fade = NuCosApprox((i32)(full_fade * 16384.0 + 49152.0));
+            bar_alpha = full_fade;
+            title_alpha = full_fade;
+            percent_scale = full_fade;
+            mode_scale = full_fade;
+            title_scale = full_fade;
+            break;
+        case 9:
+            percent_scale = 1.0f;
+            mode_scale = 1.0f;
+            title_scale = 1.0f;
+            if (stage->duration > 1.0f && stage->timer > stage->duration - g_unk00965b48) {
+                extra = (stage->timer - (stage->duration - g_unk00965b48)) / g_unk00965b48;
+            } else {
+                extra = 0.0f;
+            }
+            if (stage->timer < 1.0f) {
+                full_fade = stage->timer;
+            } else if (stage->timer >= stage->duration) {
+                full_fade = 1.0f;
+                g_unk0093c79c = 1.0f;
+            } else {
+                full_fade = 1.0f;
+            }
+            break;
     }
-    full_fade =
-        (f32)(1.0 -
-              (NuSinApprox(0x4000 - (i32)(full_fade * -32768.0)) + 1.0) * 0.5);
-    break;
-  case 6:
-    percent_angle = 0;
-    mode_angle = 0;
-    title_angle = 0;
-    bar_alpha = 1.0f;
-    title_alpha = 1.0f;
-    percent_scale = 1.0f;
-    mode_scale = 1.0f;
-    title_scale = 1.0f;
-    if (stage->timer < 1.0f) {
-      full_fade = stage->timer;
+    if (step <= 0) {
+        return;
+    }
+    if (world->area->flags & 0x4000) {
+        NuStrCpy(text, (char *)TTab[g_unk009cc6ec]);
     } else {
-      full_fade = stage->timer < stage->duration ? 1.0f : 1.0f;
+        NuStrCpy(text, (char *)TTab[g_unk009cc6f0]);
     }
-    full_fade =
-        (f32)(1.0 -
-              (NuSinApprox(0x4000 - (i32)(full_fade * -32768.0)) + 1.0) * 0.5);
-    if (full_fade < 1.0f) {
-      scale_in = (f32)(1.0 + full_fade * 0.5);
-      scale_out = (f32)(1.0 - full_fade * 0.5);
-    }
-    break;
-  case 7:
-    percent_angle = 0;
-    mode_angle = 0;
-    title_angle = 0;
-    percent_scale = 1.0f;
-    mode_scale = 1.0f;
-    title_scale = 1.0f;
-    bar_alpha = 1.0f;
-    title_alpha = 1.0f;
-    percent_alpha =
-        (f32)(1.0 -
-              (1.0 - (NuSinApprox(0x4000 - (i32)(stage->timer /
-                                                 stage->duration * -32768.0)) +
-                      1.0) *
-                         0.5));
-    break;
-  case 8:
-    if (stage->timer < 1.0f) {
-      full_fade = 1.0f - stage->timer;
-    } else {
-      full_fade = 0.0f;
-    }
-    percent_angle = g_unk009c51fc;
-    title_angle = g_unk009c51fc;
-    mode_angle = (u16)-g_unk009c51fc;
-    full_fade = NuCosApprox((i32)(full_fade * 16384.0 + 49152.0));
-    bar_alpha = full_fade;
-    title_alpha = full_fade;
-    percent_scale = full_fade;
-    mode_scale = full_fade;
-    title_scale = full_fade;
-    break;
-  case 9:
-    percent_scale = 1.0f;
-    mode_scale = 1.0f;
-    title_scale = 1.0f;
-    if (stage->duration > 1.0f &&
-        stage->timer > stage->duration - g_unk00965b48) {
-      extra =
-          (stage->timer - (stage->duration - g_unk00965b48)) / g_unk00965b48;
-    } else {
-      extra = 0.0f;
-    }
-    if (stage->timer < 1.0f) {
-      full_fade = stage->timer;
-    } else if (stage->timer >= stage->duration) {
-      full_fade = 1.0f;
-      g_unk0093c79c = 1.0f;
-    } else {
-      full_fade = 1.0f;
-    }
-    break;
-  }
-  if (step <= 0) {
-    return;
-  }
-  if (world->area->flags & 0x4000) {
-    NuStrCpy(text, (char *)TTab[g_unk009cc6ec]);
-  } else {
-    NuStrCpy(text, (char *)TTab[g_unk009cc6f0]);
-  }
-  colour = PANEL_COLOUR((u8)(title_alpha * 255.0));
-  FUN_0064c5a0(text, title_angle, title_scale * g_unk009c5204,
-               g_unk00965b50 * title_scale, title_scale, colour, 0);
-  NuStrCpy(
-      text,
-      (char *)TTab[(raw->flag_bits & 0x40) ? g_unk009cc8dc : g_unk009cc8d8]);
-  FUN_0064c5a0(text, mode_angle, mode_scale * g_unk009c5204,
-               -g_unk00965b50 * mode_scale, mode_scale,
-               PANEL_COLOUR((u8)(title_alpha * 255.0)), 0);
-  if (stage->state == 6) {
-    FUN_0064c5a0("100%%", 0, 0.0f, -0.2f, scale_in,
-                 PANEL_COLOUR((u8)((1.0f - full_fade) * 64.0)), 0);
-    FUN_0064c5a0("100%%", 0, 0.0f, -0.2f, scale_out,
-                 PANEL_COLOUR((u8)((1.0f - full_fade) * 64.0)), 0);
-  } else if (stage->state == 7) {
-    sprintf(text, "%i%%", (i32)raw->true_hero_percent);
-    FUN_0064c5a0(text, percent_angle, 0.0f, -0.2f, percent_scale,
-                 PANEL_COLOUR((u8)(percent_alpha * 255.0)), 0);
-  } else if (stage->state < 6) {
-    sprintf(text, "%i%%", (i32)raw->true_hero_percent);
-    FUN_0064c5a0(text, percent_angle, 0.0f, -0.2f, percent_scale,
+    colour = PANEL_COLOUR((u8)(title_alpha * 255.0));
+    FUN_0064c5a0(text, title_angle, title_scale * g_unk009c5204, g_unk00965b50 * title_scale, title_scale, colour, 0);
+    NuStrCpy(text, (char *)TTab[(raw->flag_bits & 0x40) ? g_unk009cc8dc : g_unk009cc8d8]);
+    FUN_0064c5a0(text, mode_angle, mode_scale * g_unk009c5204, -g_unk00965b50 * mode_scale, mode_scale,
                  PANEL_COLOUR((u8)(title_alpha * 255.0)), 0);
-  } else if (stage->state == 9) {
-    percent_alpha = stage->timer;
-    if (stage->timer >= 0.0f && stage->timer < 1.0f && stage->duration < 2.0f) {
-      percent_alpha =
-          (f32)(1.0 -
-                (NuSinApprox(0x4000 - (i32)(percent_alpha * -32768.0)) + 1.0) *
-                    0.5);
-    } else {
-      if (stage->timer >= 0.0f && stage->timer < 1.0f &&
-          stage->duration >= 3.0f) {
-        percent_alpha =
-            (f32)(1.0 - (1.0 - (NuSinApprox(0x4000 -
-                                            (i32)(percent_alpha * -32768.0)) +
-                                1.0) *
-                                   0.5));
-      } else {
-        percent_alpha = 1.0f;
-      }
+    if (stage->state == 6) {
+        FUN_0064c5a0("100%%", 0, 0.0f, -0.2f, scale_in, PANEL_COLOUR((u8)((1.0f - full_fade) * 64.0)), 0);
+        FUN_0064c5a0("100%%", 0, 0.0f, -0.2f, scale_out, PANEL_COLOUR((u8)((1.0f - full_fade) * 64.0)), 0);
+    } else if (stage->state == 7) {
+        sprintf(text, "%i%%", (i32)raw->true_hero_percent);
+        FUN_0064c5a0(text, percent_angle, 0.0f, -0.2f, percent_scale, PANEL_COLOUR((u8)(percent_alpha * 255.0)), 0);
+    } else if (stage->state < 6) {
+        sprintf(text, "%i%%", (i32)raw->true_hero_percent);
+        FUN_0064c5a0(text, percent_angle, 0.0f, -0.2f, percent_scale, PANEL_COLOUR((u8)(title_alpha * 255.0)), 0);
+    } else if (stage->state == 9) {
+        percent_alpha = stage->timer;
+        if (stage->timer >= 0.0f && stage->timer < 1.0f && stage->duration < 2.0f) {
+            percent_alpha = (f32)(1.0 - (NuSinApprox(0x4000 - (i32)(percent_alpha * -32768.0)) + 1.0) * 0.5);
+        } else {
+            if (stage->timer >= 0.0f && stage->timer < 1.0f && stage->duration >= 3.0f) {
+                percent_alpha = (f32)(1.0 - (1.0 - (NuSinApprox(0x4000 - (i32)(percent_alpha * -32768.0)) + 1.0) * 0.5));
+            } else {
+                percent_alpha = 1.0f;
+            }
+        }
+        if (stage->duration < 5.0f) {
+            f32 t = (f32)(percent_alpha * 0.333f);
+            FUN_00650760(0.0f, 0.0f, kPanelZ, t, t, raw->minikit_current + raw->fa4, raw, extra, g_unk00ad02b4);
+            FUN_0064c5a0(TTab[(raw->area->flags & 0x4000) ? (i32)g_unk009cc908 : (i32)g_unk009cc90c], (u16)(percent_alpha * 196608.0), 0.0f,
+                         -g_unk00965b50, percent_alpha, PANEL_COLOUR(-1), 0);
+        }
     }
-    if (stage->duration < 5.0f) {
-      f32 t = (f32)(percent_alpha * 0.333f);
-      FUN_00650760(0.0f, 0.0f, kPanelZ, t, t, raw->minikit_current + raw->fa4,
-                   raw, extra, g_unk00ad02b4);
-      FUN_0064c5a0(TTab[(raw->area->flags & 0x4000) ? (i32)g_unk009cc908
-                                                    : (i32)g_unk009cc90c],
-                   (u16)(percent_alpha * 196608.0), 0.0f, -g_unk00965b50,
-                   percent_alpha, PANEL_COLOUR(-1), 0);
+    if (stage->state != 9) {
+        FUN_004dda50(0.0f, percent_scale * -0.0, (i32)raw->true_hero_percent, 100, 1.0f, (f32)(percent_scale * 1.5), bar_alpha,
+                     percent_angle);
     }
-  }
-  if (stage->state != 9) {
-    FUN_004dda50(0.0f, percent_scale * -0.0, (i32)raw->true_hero_percent, 100,
-                 1.0f, (f32)(percent_scale * 1.5), bar_alpha, percent_angle);
-  }
 }
 
 extern i32 g_unk00ad025c;
 
 struct GAMEMESSAGE_s;
-int FindGameMsgs(int type, int unused, int clear, int player,
-                 GAMEMESSAGE_s *exclude, GAMEMESSAGE_s **out);
-void AddGameMsgCount(nuvec_s *position, i32 count, i32 total, unsigned char red,
-                     unsigned char green, unsigned char blue, float field_0xd4);
+int FindGameMsgs(int type, int unused, int clear, int player, GAMEMESSAGE_s *exclude, GAMEMESSAGE_s **out);
+void AddGameMsgCount(nuvec_s *position, i32 count, i32 total, unsigned char red, unsigned char green, unsigned char blue, float field_0xd4);
 int FUN_0064e7e0(int unused, f32 *p);
 void FUN_0064eee0(i32 count, i32 id);
 
 void FUN_0047a600(STATUS_STAGE_s *stage, STATUSPACKET_s *packet) {
-  g_unk00ad0274 = packet->minikit_count;
-  if (packet->flag_bits & 0x10) {
-    if ((stage->state != 5 || !(stage->timer >= stage->duration)) &&
-        stage->state != -1) {
-      i32 done =
-          AllMiniKitsDone((char *)Game_AreaSave, packet->area->flags & 0xc000);
-      unsigned __int64 amount;
-      if (done) {
-        amount = 1000000;
-      } else {
-        amount = 50000;
-      }
-      IncreaseScore(packet->score, amount, 0);
-      stage->timer = stage->duration;
-      stage->state = 5;
-      NextStatusStage(packet);
+    g_unk00ad0274 = packet->minikit_count;
+    if (packet->flag_bits & 0x10) {
+        if ((stage->state != 5 || !(stage->timer >= stage->duration)) && stage->state != -1) {
+            i32 done = AllMiniKitsDone((char *)Game_AreaSave, packet->area->flags & 0xc000);
+            unsigned __int64 amount;
+            if (done) {
+                amount = 1000000;
+            } else {
+                amount = 50000;
+            }
+            IncreaseScore(packet->score, amount, 0);
+            stage->timer = stage->duration;
+            stage->state = 5;
+            NextStatusStage(packet);
+        }
+    } else {
+        NextStatusStage(packet);
     }
-  } else {
-    NextStatusStage(packet);
-  }
 }
 
 void MiniKit_Update(STATUS_STAGE_s *stage, void *pkt, f32 dt) {
-  STATUSPACKET_s *raw = (STATUSPACKET_s *)pkt;
-  f32 now;
-  if (g_unk00ad0278 > 0.0f) {
-    g_unk00ad0278 -= dt;
-  } else {
-    g_unk00ad0278 = 0.0f;
-  }
-  switch (stage->state) {
-  case 0:
-    g_unk00ad025c = raw->new_minikits;
-    if (g_unk00ad025c <= 0) {
-      g_unk00ad0274 = Game_->areas[raw->area->index].minikit_count;
+    STATUSPACKET_s *raw = (STATUSPACKET_s *)pkt;
+    f32 now;
+    if (g_unk00ad0278 > 0.0f) {
+        g_unk00ad0278 -= dt;
     } else {
-      g_unk00ad0274 =
-          Game_->areas[raw->area->index].minikit_count - g_unk00ad025c;
+        g_unk00ad0278 = 0.0f;
     }
-    stage->timer = 0.0f;
-    stage->duration = 1.0f;
-    g_unk009c51fc = 0;
-    stage->state = 1;
-    break;
-  case 1:
-    g_unk009c51fc += (u16)(dt * 65536.0 * 4.0);
-    stage->timer += dt;
-    if (stage->duration <= stage->timer) {
-      stage->timer = 0.0f;
-      if (g_unk00ad025c == 0 &&
-          Game_->areas[raw->area->index].minikit_complete == 0) {
-        PlaySfx("TrueJedi_NOT", 0);
-        stage->duration = 1.0f;
-        stage->state = 4;
-        g_unk009c522c = 0.0f;
-      } else {
-        stage->state = 2;
-        stage->duration = 0.5f;
-        g_unk00ad0280 = 1.0f;
-        if ((raw->stage->type == 0x17 && raw->challenge_state == 3) ||
-            (raw->stage->type == 0x1a && raw->mission_state == 3)) {
-          GameAudio_PlaySfx(0x45, 0, 0, 0);
-        } else {
-          GameAudio_PlaySfx(0x3e, 0, 0, 0);
+    switch (stage->state) {
+        case 0:
+            g_unk00ad025c = raw->new_minikits;
+            if (g_unk00ad025c <= 0) {
+                g_unk00ad0274 = Game_->areas[raw->area->index].minikit_count;
+            } else {
+                g_unk00ad0274 = Game_->areas[raw->area->index].minikit_count - g_unk00ad025c;
+            }
+            stage->timer = 0.0f;
+            stage->duration = 1.0f;
+            g_unk009c51fc = 0;
+            stage->state = 1;
+            break;
+        case 1:
+            g_unk009c51fc += (u16)(dt * 65536.0 * 4.0);
+            stage->timer += dt;
+            if (stage->duration <= stage->timer) {
+                stage->timer = 0.0f;
+                if (g_unk00ad025c == 0 && Game_->areas[raw->area->index].minikit_complete == 0) {
+                    PlaySfx("TrueJedi_NOT", 0);
+                    stage->duration = 1.0f;
+                    stage->state = 4;
+                    g_unk009c522c = 0.0f;
+                } else {
+                    stage->state = 2;
+                    stage->duration = 0.5f;
+                    g_unk00ad0280 = 1.0f;
+                    if ((raw->stage->type == 0x17 && raw->challenge_state == 3) || (raw->stage->type == 0x1a && raw->mission_state == 3)) {
+                        GameAudio_PlaySfx(0x45, 0, 0, 0);
+                    } else {
+                        GameAudio_PlaySfx(0x3e, 0, 0, 0);
+                    }
+                }
+            }
+            break;
+        case 2:
+            now = stage->timer + dt;
+            g_unk009c51fc = 0;
+            stage->timer = now;
+            if (stage->duration <= now) {
+                stage->timer = 0.0f;
+                stage->duration = kMiniKitWait;
+                stage->state = 3;
+                PlaySfx("Jump", 0);
+            }
+            break;
+        case 3:
+            if (g_unk00ad025c > 0) {
+                f32 previous = stage->timer;
+                stage->timer += dt;
+                now = stage->duration - g_unk00965b48;
+                if (previous < now && stage->timer >= now) {
+                    NewStatusRumbleBuzz(-1, 0.0f, 0.1f, 0);
+                    GameAudio_PlaySfx(0x39, 0, 0, 0);
+                }
+                if (FUN_0064e7e0((int)pkt, (f32 *)stage) == 1) {
+                    char text[8];
+                    NuSPrintf(text, "%i/%i", g_unk00ad0274, raw->minikit_max);
+                    AddFancyMessage(text, 0.0f, -g_unk00965b50, g_unk00965b50, 0.5f, 0, 0);
+                    if (g_unk00ad0274 >= raw->minikit_count) {
+                        stage->state = 4;
+                        stage->duration = 1.0f;
+                        stage->timer = 0.0f;
+                        g_unk009c522c = 0.0f;
+                    } else {
+                        stage->state = 2;
+                        stage->duration = 0.5f;
+                        stage->timer = 0.0f;
+                    }
+                }
+            } else {
+                stage->timer = 0.0f;
+                stage->state = 4;
+                stage->duration = 3.0f;
+                g_unk009c522c = 0.0f;
+                AddGameMsgCount(&g_unk0093cd50, g_unk00ad0274, raw->minikit_max, 0xff, 0xff, 0xff, 0.8f);
+            }
+            if (stage->state == 4) {
+                if (raw->flag_bits & 0x10) {
+                    stage->duration = 1.0f;
+                    stage->state = 5;
+                } else {
+                    PlaySfx("TrueJedi_NOT", 0);
+                }
+            }
+            break;
+        case 4:
+            g_unk009c51fc = 0;
+            stage->timer += dt;
+            if (stage->duration <= stage->timer) {
+                NextStatusStage((STATUSPACKET_s *)pkt);
+            }
+            break;
+        case 5: {
+            SetDrawGoldBrick((STATUSPACKET_s *)pkt, 5);
+            f32 previous = stage->timer;
+            stage->timer += dt;
+            if (stage->duration <= stage->timer) {
+                if (previous < stage->duration) {
+                    if (AllMiniKitsDone((char *)Game_AreaSave, raw->area->flags & 0xc000)) {
+                        FUN_0064eee0(0x14, 3);
+                    } else {
+                        FUN_0064eee0(0xa, 2);
+                    }
+                    NewStatusRumbleBuzz(-1, 1.0f, 0.1f, 0);
+                    GameAudio_PlaySfx(0x83, 0, 0, 0);
+                } else if (!FindGameMsgs(1, 0, 0, -1, 0, 0)) {
+                    PlaySfx("Shop_BuyCheat", 0);
+                    NextStatusStage((STATUSPACKET_s *)pkt);
+                }
+            } else {
+                u32 frame = GameTimer.update_count;
+                if (frame % 6 < 3 && (frame - 1) % 6 >= 3) {
+                    NewStatusRumbleBuzz(-1, 0.0f, 0.0f, 2);
+                }
+            }
+            break;
         }
-      }
     }
-    break;
-  case 2:
-    now = stage->timer + dt;
-    g_unk009c51fc = 0;
-    stage->timer = now;
-    if (stage->duration <= now) {
-      stage->timer = 0.0f;
-      stage->duration = kMiniKitWait;
-      stage->state = 3;
-      PlaySfx("Jump", 0);
-    }
-    break;
-  case 3:
-    if (g_unk00ad025c > 0) {
-      f32 previous = stage->timer;
-      stage->timer += dt;
-      now = stage->duration - g_unk00965b48;
-      if (previous < now && stage->timer >= now) {
-        NewStatusRumbleBuzz(-1, 0.0f, 0.1f, 0);
-        GameAudio_PlaySfx(0x39, 0, 0, 0);
-      }
-      if (FUN_0064e7e0((int)pkt, (f32 *)stage) == 1) {
-        char text[8];
-        NuSPrintf(text, "%i/%i", g_unk00ad0274, raw->minikit_max);
-        AddFancyMessage(text, 0.0f, -g_unk00965b50, g_unk00965b50, 0.5f, 0, 0);
-        if (g_unk00ad0274 >= raw->minikit_count) {
-          stage->state = 4;
-          stage->duration = 1.0f;
-          stage->timer = 0.0f;
-          g_unk009c522c = 0.0f;
-        } else {
-          stage->state = 2;
-          stage->duration = 0.5f;
-          stage->timer = 0.0f;
-        }
-      }
-    } else {
-      stage->timer = 0.0f;
-      stage->state = 4;
-      stage->duration = 3.0f;
-      g_unk009c522c = 0.0f;
-      AddGameMsgCount(&g_unk0093cd50, g_unk00ad0274, raw->minikit_max, 0xff,
-                      0xff, 0xff, 0.8f);
-    }
-    if (stage->state == 4) {
-      if (raw->flag_bits & 0x10) {
-        stage->duration = 1.0f;
-        stage->state = 5;
-      } else {
-        PlaySfx("TrueJedi_NOT", 0);
-      }
-    }
-    break;
-  case 4:
-    g_unk009c51fc = 0;
-    stage->timer += dt;
-    if (stage->duration <= stage->timer) {
-      NextStatusStage((STATUSPACKET_s *)pkt);
-    }
-    break;
-  case 5: {
-    SetDrawGoldBrick((STATUSPACKET_s *)pkt, 5);
-    f32 previous = stage->timer;
-    stage->timer += dt;
-    if (stage->duration <= stage->timer) {
-      if (previous < stage->duration) {
-        if (AllMiniKitsDone((char *)Game_AreaSave, raw->area->flags & 0xc000)) {
-          FUN_0064eee0(0x14, 3);
-        } else {
-          FUN_0064eee0(0xa, 2);
-        }
-        NewStatusRumbleBuzz(-1, 1.0f, 0.1f, 0);
-        GameAudio_PlaySfx(0x83, 0, 0, 0);
-      } else if (!FindGameMsgs(1, 0, 0, -1, 0, 0)) {
-        PlaySfx("Shop_BuyCheat", 0);
-        NextStatusStage((STATUSPACKET_s *)pkt);
-      }
-    } else {
-      u32 frame = GameTimer.update_count;
-      if (frame % 6 < 3 && (frame - 1) % 6 >= 3) {
-        NewStatusRumbleBuzz(-1, 0.0f, 0.0f, 2);
-      }
-    }
-    break;
-  }
-  }
 }
 
 void FUN_0047ae20(STATUS_STAGE_s *ctx, STATUSPACKET_s *player, f32 x) {
-  f32 b = 1.0f;
-  f32 a = 1.0f;
-  f32 c = 0.0f;
-  f32 d = 0.0f;
-  i32 idx = 0;
-  if (*(i32 *)&x == 0) {
-    return;
-  }
-  switch (ctx->state) {
-  case -1:
-    return;
-  case 0:
-    b = 0.0f;
-    g_unk009c520c = 0.0f;
-    g_unk0093c7a4 = 0.7f;
-    g_unk0093c7a8 = g_unk0093c7a0;
-    break;
-  case 1:
-    a = ctx->timer / ctx->duration;
-    b = a;
-    a = (f32)(1.0 - (NuSinApprox(0x4000 - (i32)(a * -32768.0)) + 1.0) * 0.5);
-    c = a;
-    {
-      f32 s = NuSinApprox(0x4000 -
-                          (i32)(NuFdiv(ctx->timer, ctx->duration) * -32768.0));
-      g_unk0093c7a8 =
-          (f32)(1.0 + (1.0 - (1.0 - (s + 1.0) * 0.5)) * g_unk0093c7a0);
+    f32 b = 1.0f;
+    f32 a = 1.0f;
+    f32 c = 0.0f;
+    f32 d = 0.0f;
+    i32 idx = 0;
+    if (*(i32 *)&x == 0) {
+        return;
     }
-    if (player->new_minikits <= 0) {
-      idx = Game_->areas[player->area->index].minikit_count;
-    } else {
-      idx = g_unk00ad0274;
+    switch (ctx->state) {
+        case -1:
+            return;
+        case 0:
+            b = 0.0f;
+            g_unk009c520c = 0.0f;
+            g_unk0093c7a4 = 0.7f;
+            g_unk0093c7a8 = g_unk0093c7a0;
+            break;
+        case 1:
+            a = ctx->timer / ctx->duration;
+            b = a;
+            a = (f32)(1.0 - (NuSinApprox(0x4000 - (i32)(a * -32768.0)) + 1.0) * 0.5);
+            c = a;
+            {
+                f32 s = NuSinApprox(0x4000 - (i32)(NuFdiv(ctx->timer, ctx->duration) * -32768.0));
+                g_unk0093c7a8 = (f32)(1.0 + (1.0 - (1.0 - (s + 1.0) * 0.5)) * g_unk0093c7a0);
+            }
+            if (player->new_minikits <= 0) {
+                idx = Game_->areas[player->area->index].minikit_count;
+            } else {
+                idx = g_unk00ad0274;
+            }
+            if (idx < 0) {
+                idx = 0;
+            }
+            break;
+        case 2:
+            a = 1.0f;
+            b = 1.0f;
+            c = 1.0f;
+            {
+                if (ctx->timer < ctx->duration - 0.25) {
+                    g_unk0093c7a8 = (f32)(NuSinApprox((i32)(NuFdiv(ctx->timer, ctx->duration - 0.25) * 16384.0 + 49152.0) + 0x4000) *
+                                          (f64)kMiniKitSize);
+                } else {
+                    g_unk0093c7a8 = kMiniKitSize;
+                }
+            }
+            if (player->new_minikits <= 0) {
+                idx = Game_->areas[player->area->index].minikit_count;
+            } else {
+                idx = g_unk00ad0274;
+            }
+            if (idx < 0) {
+                idx = 0;
+            }
+            break;
+        case 3:
+            c = 1.0f;
+            a = 1.0f;
+            b = 1.0f;
+            {
+                if (ctx->timer > ctx->duration - g_unk00965b48) {
+                    d = (ctx->timer - (ctx->duration - g_unk00965b48)) / g_unk00965b48;
+                } else {
+                    d = 0.0f;
+                }
+                g_unk0093c7a8 = 1.0f;
+            }
+            if (player->new_minikits <= 0) {
+                idx = Game_->areas[player->area->index].minikit_count;
+            } else {
+                idx = g_unk00ad0274;
+            }
+            idx = idx + 1;
+            if (idx < 0) {
+                idx = 0;
+            }
+            {
+                f32 s = NuSinApprox(0x4000 - (i32)(d * -32768.0));
+                s = NuFabs(s);
+                d = (f32)(1.0 + (f32)(1.0 - s) * 0.25);
+            }
+            break;
+        case 4: {
+            i32 t = g_unk00ad0274;
+            b = 1.0f;
+            f32 q = (f32)(ctx->timer / (ctx->duration * 0.5)) - 1.0;
+            a = NuFabs(q);
+            c = 1.0f;
+            if (player->new_minikits <= 0) {
+                idx = Game_->areas[player->area->index].minikit_count;
+            } else {
+                idx = t;
+            }
+            if (t == 0) {
+                g_unk0093c7a8 = 1.0f;
+            } else {
+                f32 s = NuSinApprox(0x4000 - (i32)(NuFdiv(ctx->timer, ctx->duration) * -32768.0));
+                g_unk0093c7a8 = (f32)(1.0 - (s + 1.0) * 0.5);
+            }
+            break;
+        }
+        case 5:
+            a = 1.0f;
+            c = 1.0f;
+            {
+                f64 r = ctx->timer / ctx->duration;
+                b = (f32)(1.0f - r);
+                g_unk0093c7a8 = 1.0f;
+                if (player->new_minikits <= 0) {
+                    idx = Game_->areas[player->area->index].minikit_count;
+                } else {
+                    idx = g_unk00ad0274;
+                }
+                if (ctx->timer < ctx->duration) {
+                    f32 y = g_unk0094280c + (STATSPOSY - g_unk0094280c) * NuSinApprox((i32)(r * 16384.0));
+                    CoinTotal_Draw(*player->score, y, CoinTotalScale, 1, 1.0f, g_unk00965b58, g_unk00965b5c, g_unk00ad0a08);
+                } else {
+                    f32 y = (STATSPOSY - g_unk0094280c) + g_unk0094280c;
+                    CoinTotal_Draw(*player->score, y, CoinTotalScale, 1, 1.0f, g_unk00965b58, g_unk00965b5c, g_unk00ad0a08);
+                }
+            }
+            break;
+        default:
+            break;
     }
-    if (idx < 0) {
-      idx = 0;
+    if (ctx->state <= 0) {
+        return;
     }
-    break;
-  case 2:
-    a = 1.0f;
-    b = 1.0f;
-    c = 1.0f;
-    {
-      if (ctx->timer < ctx->duration - 0.25) {
-        g_unk0093c7a8 =
-            (f32)(NuSinApprox(
-                      (i32)(NuFdiv(ctx->timer, ctx->duration - 0.25) * 16384.0 +
-                            49152.0) +
-                      0x4000) *
-                  (f64)kMiniKitSize);
-      } else {
-        g_unk0093c7a8 = kMiniKitSize;
-      }
+    if (ctx->state < 5 || ctx->timer < ctx->duration) {
+        u32 colour = ((u32)(u8)(i32)(b * 255.0) << 24) | ((u32)(u8)g_unk00ad0a08 << 16) | ((u32)(u8)g_unk00965b5c << 8) | (u8)g_unk00965b58;
+        FUN_0064c5a0(TTab[g_unk009cc904], g_unk009c51fc, 0.0f, c * g_unk00965b50, c, colour, 0);
     }
-    if (player->new_minikits <= 0) {
-      idx = Game_->areas[player->area->index].minikit_count;
-    } else {
-      idx = g_unk00ad0274;
+    if (idx == 0) {
+        u32 colour = ((u32)(u8)(i32)(a * 255.0) << 24) | ((u32)(u8)g_unk00ad0a08 << 16) | ((u32)(u8)g_unk00965b5c << 8) | (u8)g_unk00965b58;
+        FUN_0064c5a0("?", idx, 0.0f, 0.0f, (f32)(c * (f64)1.2f), colour, idx);
+        return;
     }
-    if (idx < 0) {
-      idx = 0;
+    if (ctx->state < 5 || ctx->timer < ctx->duration) {
+        FUN_0064e870(0.0f, 0.0f, 1.1f, kMiniKitSize, (f32)(g_unk0093c7a8 * (f64)kMiniKitSize), idx, player, d);
     }
-    break;
-  case 3:
-    c = 1.0f;
-    a = 1.0f;
-    b = 1.0f;
-    {
-      if (ctx->timer > ctx->duration - g_unk00965b48) {
-        d = (ctx->timer - (ctx->duration - g_unk00965b48)) / g_unk00965b48;
-      } else {
-        d = 0.0f;
-      }
-      g_unk0093c7a8 = 1.0f;
-    }
-    if (player->new_minikits <= 0) {
-      idx = Game_->areas[player->area->index].minikit_count;
-    } else {
-      idx = g_unk00ad0274;
-    }
-    idx = idx + 1;
-    if (idx < 0) {
-      idx = 0;
-    }
-    {
-      f32 s = NuSinApprox(0x4000 - (i32)(d * -32768.0));
-      s = NuFabs(s);
-      d = (f32)(1.0 + (f32)(1.0 - s) * 0.25);
-    }
-    break;
-  case 4: {
-    i32 t = g_unk00ad0274;
-    b = 1.0f;
-    f32 q = (f32)(ctx->timer / (ctx->duration * 0.5)) - 1.0;
-    a = NuFabs(q);
-    c = 1.0f;
-    if (player->new_minikits <= 0) {
-      idx = Game_->areas[player->area->index].minikit_count;
-    } else {
-      idx = t;
-    }
-    if (t == 0) {
-      g_unk0093c7a8 = 1.0f;
-    } else {
-      f32 s = NuSinApprox(0x4000 -
-                          (i32)(NuFdiv(ctx->timer, ctx->duration) * -32768.0));
-      g_unk0093c7a8 = (f32)(1.0 - (s + 1.0) * 0.5);
-    }
-    break;
-  }
-  case 5:
-    a = 1.0f;
-    c = 1.0f;
-    {
-      f64 r = ctx->timer / ctx->duration;
-      b = (f32)(1.0f - r);
-      g_unk0093c7a8 = 1.0f;
-      if (player->new_minikits <= 0) {
-        idx = Game_->areas[player->area->index].minikit_count;
-      } else {
-        idx = g_unk00ad0274;
-      }
-      if (ctx->timer < ctx->duration) {
-        f32 y = g_unk0094280c +
-                (STATSPOSY - g_unk0094280c) * NuSinApprox((i32)(r * 16384.0));
-        CoinTotal_Draw(*player->score, y, CoinTotalScale, 1, 1.0f,
-                       g_unk00965b58, g_unk00965b5c, g_unk00ad0a08);
-      } else {
-        f32 y = (STATSPOSY - g_unk0094280c) + g_unk0094280c;
-        CoinTotal_Draw(*player->score, y, CoinTotalScale, 1, 1.0f,
-                       g_unk00965b58, g_unk00965b5c, g_unk00ad0a08);
-      }
-    }
-    break;
-  default:
-    break;
-  }
-  if (ctx->state <= 0) {
-    return;
-  }
-  if (ctx->state < 5 || ctx->timer < ctx->duration) {
-    u32 colour = ((u32)(u8)(i32)(b * 255.0) << 24) |
-                 ((u32)(u8)g_unk00ad0a08 << 16) |
-                 ((u32)(u8)g_unk00965b5c << 8) | (u8)g_unk00965b58;
-    FUN_0064c5a0(TTab[g_unk009cc904], g_unk009c51fc, 0.0f, c * g_unk00965b50, c,
-                 colour, 0);
-  }
-  if (idx == 0) {
-    u32 colour = ((u32)(u8)(i32)(a * 255.0) << 24) |
-                 ((u32)(u8)g_unk00ad0a08 << 16) |
-                 ((u32)(u8)g_unk00965b5c << 8) | (u8)g_unk00965b58;
-    FUN_0064c5a0("?", idx, 0.0f, 0.0f, (f32)(c * (f64)1.2f), colour, idx);
-    return;
-  }
-  if (ctx->state < 5 || ctx->timer < ctx->duration) {
-    FUN_0064e870(0.0f, 0.0f, 1.1f, kMiniKitSize,
-                 (f32)(g_unk0093c7a8 * (f64)kMiniKitSize), idx, player, d);
-  }
 }
 
 i32 AddToCollection(i32 id);
 
 void FUN_0047b640(i32 unused, STATUSPACKET_s *packet) {
-  AddToCollection(-1);
-  NextStatusStage(packet);
+    AddToCollection(-1);
+    NextStatusStage(packet);
 }
 
 void FUN_0047b660(STATUS_STAGE_s *stage, void *packet, f32 elapsed) {
-  switch (stage->state) {
-  case 0:
-    stage->state = 1;
-    stage->timer = 0.0f;
-    stage->duration = 6.5f;
-    break;
-  case 1: {
-    f32 previous = stage->timer;
-    stage->timer = stage->timer + elapsed;
-    if (stage->timer >= stage->duration) {
-      NextStatusStage((STATUSPACKET_s *)packet);
-    } else if (previous < 0.5f && stage->timer >= 0.5f) {
-      GameAudio_PlaySfx(0x3e, 0, 0, 0);
-      NewStatusRumbleBuzz(-1, 0.6f, 0.0f, 0);
-    } else if (previous < 4.0f && stage->timer >= 4.0f) {
-      PlaySfx("Char_Icon_App", 0);
+    switch (stage->state) {
+        case 0:
+            stage->state = 1;
+            stage->timer = 0.0f;
+            stage->duration = 6.5f;
+            break;
+        case 1: {
+            f32 previous = stage->timer;
+            stage->timer = stage->timer + elapsed;
+            if (stage->timer >= stage->duration) {
+                NextStatusStage((STATUSPACKET_s *)packet);
+            } else if (previous < 0.5f && stage->timer >= 0.5f) {
+                GameAudio_PlaySfx(0x3e, 0, 0, 0);
+                NewStatusRumbleBuzz(-1, 0.6f, 0.0f, 0);
+            } else if (previous < 4.0f && stage->timer >= 4.0f) {
+                PlaySfx("Char_Icon_App", 0);
+            }
+            break;
+        }
     }
-    break;
-  }
-  }
 }
 
 struct SUIT_s;
 #include "../nu2api/nu3d/nuhspecial.h"
 extern i16 g_unk009cc764;
-void FUN_0061f8c0(i32 id, SUIT_s *name, f32 x, f32 y, f32 z, f32 scale,
-                  i32 special_index, f32 alpha_a, f32 alpha_b, i32 draw_icon,
+void FUN_0061f8c0(i32 id, SUIT_s *name, f32 x, f32 y, f32 z, f32 scale, i32 special_index, f32 alpha_a, f32 alpha_b, i32 draw_icon,
                   NUHSPECIAL *special);
-extern "C" void SmartTextEx(char *text, f32 x, f32 y, f32 z, f32 x_scale,
-                            f32 y_scale, f32 z_scale, u32 alignment, u8 red,
-                            u8 green, u8 blue, f32 max_width, i32 max_lines,
-                            void *message_box, i32 suppress_draw, i32 alpha);
+extern "C" void SmartTextEx(char *text, f32 x, f32 y, f32 z, f32 x_scale, f32 y_scale, f32 z_scale, u32 alignment, u8 red, u8 green,
+                            u8 blue, f32 max_width, i32 max_lines, void *message_box, i32 suppress_draw, i32 alpha);
 
 void FUN_0047b790(STATUS_STAGE_s *stage, void *packet, i32 current) {
-  f32 icon_alpha = 0.0f;
-  f32 title_alpha;
-  i32 sliding;
-  if (current == 0 || stage->state <= 0) {
-    return;
-  }
-  sliding = 1;
-  if (stage->timer < 0.5f) {
-    title_alpha = stage->timer * 2.0f;
-  } else if (stage->timer < 3.5) {
-    title_alpha = 1.0f;
-  } else if (stage->timer < 4.0f) {
-    icon_alpha = (stage->timer - 3.5) * 2.0;
-    title_alpha = 1.0f - icon_alpha;
-  } else {
-    title_alpha = 0.0f;
-    if (stage->timer < 6.0f) {
-      icon_alpha = 1.0f;
-    } else if (stage->timer < 6.5) {
-      icon_alpha = 1.0f - (stage->timer - 6.0) * 2.0;
-      sliding = 0;
-    } else {
-      return;
+    f32 icon_alpha = 0.0f;
+    f32 title_alpha;
+    i32 sliding;
+    if (current == 0 || stage->state <= 0) {
+        return;
     }
-  }
-  if (icon_alpha > 0.0f) {
-    FUN_0061f8c0(
-        -1, NULL, 0.0f,
-        (sliding ? (1.0f - NuSinApprox((i32)(icon_alpha * 16384.0f))) * -0.5f
-                 : 0.0f) +
-            0.225f,
-        0.0f, 0.4f, 0x86, icon_alpha, icon_alpha, 1, NULL);
-    SmartTextEx((char *)TTab[CDataList[-1].name_id], 0.0f, -0.1f, 1.0f, 0.5f,
-                0.5f, 0.5f, 0, (u8)g_unk00965b58, (u8)g_unk00965b5c,
-                (u8)g_unk00ad0a08, 1.7f, 1, NULL, 0,
-                (i32)(icon_alpha * 128.0f));
-  }
-  if (title_alpha > 0.0f) {
-    FUN_0064c5a0(
-        TTab[g_unk009cc764], g_unk009c51fc, 0.0f, 0.225f, g_unk0093c7ac,
-        ((u32)(title_alpha * 255.0) << 24) | ((u32)(u8)g_unk00ad0a08 << 16) |
-            ((u32)(u8)g_unk00965b5c << 8) | (u8)g_unk00965b58,
-        0);
-  }
+    sliding = 1;
+    if (stage->timer < 0.5f) {
+        title_alpha = stage->timer * 2.0f;
+    } else if (stage->timer < 3.5) {
+        title_alpha = 1.0f;
+    } else if (stage->timer < 4.0f) {
+        icon_alpha = (stage->timer - 3.5) * 2.0;
+        title_alpha = 1.0f - icon_alpha;
+    } else {
+        title_alpha = 0.0f;
+        if (stage->timer < 6.0f) {
+            icon_alpha = 1.0f;
+        } else if (stage->timer < 6.5) {
+            icon_alpha = 1.0f - (stage->timer - 6.0) * 2.0;
+            sliding = 0;
+        } else {
+            return;
+        }
+    }
+    if (icon_alpha > 0.0f) {
+        FUN_0061f8c0(-1, NULL, 0.0f, (sliding ? (1.0f - NuSinApprox((i32)(icon_alpha * 16384.0f))) * -0.5f : 0.0f) + 0.225f, 0.0f, 0.4f,
+                     0x86, icon_alpha, icon_alpha, 1, NULL);
+        SmartTextEx((char *)TTab[CDataList[-1].name_id], 0.0f, -0.1f, 1.0f, 0.5f, 0.5f, 0.5f, 0, (u8)g_unk00965b58, (u8)g_unk00965b5c,
+                    (u8)g_unk00ad0a08, 1.7f, 1, NULL, 0, (i32)(icon_alpha * 128.0f));
+    }
+    if (title_alpha > 0.0f) {
+        FUN_0064c5a0(
+            TTab[g_unk009cc764], g_unk009c51fc, 0.0f, 0.225f, g_unk0093c7ac,
+            ((u32)(title_alpha * 255.0) << 24) | ((u32)(u8)g_unk00ad0a08 << 16) | ((u32)(u8)g_unk00965b5c << 8) | (u8)g_unk00965b58, 0);
+    }
 }
 
 void FUN_0047bad0(i32 unused, STATUSPACKET_s *packet) {
-  NextStatusStage(packet);
+    NextStatusStage(packet);
 }
 
 void FUN_0047bae0(STATUS_STAGE_s *stage, void *packet, f32 elapsed) {
-  if (stage->state >= 0) {
-    stage->timer = elapsed + stage->timer;
-  }
-  switch (stage->state) {
-  case 0:
-    g_unk009c51fc = 0;
-    stage->timer = 0.0f;
-    stage->state = 1;
-    stage->duration = 0.5f;
-    break;
-  case 1:
-    g_unk009c51fc = 0;
-    if (stage->timer >= stage->duration) {
-      stage->timer = 0.0f;
-      stage->state = 2;
-      stage->duration = 0.5f;
+    if (stage->state >= 0) {
+        stage->timer = elapsed + stage->timer;
     }
-    break;
-  case 2:
-    g_unk009c51fc += (i16)((f64)elapsed * 65536.0 * 4.0);
-    if (stage->timer >= stage->duration) {
-      GameAudio_PlaySfx(0x3f, 0, 0, 0);
-      NewStatusRumbleBuzz(-1, 0.6f, 0.0f, 0);
-      stage->timer = 0.0f;
-      stage->duration = 0.5f;
-      stage->state = 3;
+    switch (stage->state) {
+        case 0:
+            g_unk009c51fc = 0;
+            stage->timer = 0.0f;
+            stage->state = 1;
+            stage->duration = 0.5f;
+            break;
+        case 1:
+            g_unk009c51fc = 0;
+            if (stage->timer >= stage->duration) {
+                stage->timer = 0.0f;
+                stage->state = 2;
+                stage->duration = 0.5f;
+            }
+            break;
+        case 2:
+            g_unk009c51fc += (i16)((f64)elapsed * 65536.0 * 4.0);
+            if (stage->timer >= stage->duration) {
+                GameAudio_PlaySfx(0x3f, 0, 0, 0);
+                NewStatusRumbleBuzz(-1, 0.6f, 0.0f, 0);
+                stage->timer = 0.0f;
+                stage->duration = 0.5f;
+                stage->state = 3;
+            }
+            break;
+        case 3:
+            g_unk009c51fc = 0;
+            if (stage->timer >= stage->duration) {
+                stage->timer = 0.0f;
+                stage->state = 4;
+                stage->duration = 0.5f;
+            }
+            break;
+        case 4:
+            g_unk009c51fc += (i16)((f64)elapsed * 65536.0 * 4.0);
+            if (stage->timer >= stage->duration) {
+                GameAudio_PlaySfx(0x3f, 0, 0, 0);
+                NewStatusRumbleBuzz(-1, 0.6f, 0.0f, 0);
+                stage->timer = 0.0f;
+                stage->duration = 0.5f;
+                stage->state = 5;
+            }
+            break;
+        case 5:
+            g_unk009c51fc = 0;
+            if (stage->timer >= stage->duration) {
+                stage->timer = 0.0f;
+                stage->state = 6;
+                stage->duration = 0.5f;
+            }
+            break;
+        case 6:
+            g_unk009c51fc = 0;
+            if (stage->timer >= stage->duration) {
+                stage->timer = 0.0f;
+                stage->state = 7;
+                stage->duration = 0.5f;
+            }
+            break;
+        case 7:
+            g_unk009c51fc += (i16)((f64)elapsed * 65536.0 * 4.0);
+            if (stage->timer >= stage->duration) {
+                NextStatusStage((STATUSPACKET_s *)packet);
+            }
+            break;
     }
-    break;
-  case 3:
-    g_unk009c51fc = 0;
-    if (stage->timer >= stage->duration) {
-      stage->timer = 0.0f;
-      stage->state = 4;
-      stage->duration = 0.5f;
-    }
-    break;
-  case 4:
-    g_unk009c51fc += (i16)((f64)elapsed * 65536.0 * 4.0);
-    if (stage->timer >= stage->duration) {
-      GameAudio_PlaySfx(0x3f, 0, 0, 0);
-      NewStatusRumbleBuzz(-1, 0.6f, 0.0f, 0);
-      stage->timer = 0.0f;
-      stage->duration = 0.5f;
-      stage->state = 5;
-    }
-    break;
-  case 5:
-    g_unk009c51fc = 0;
-    if (stage->timer >= stage->duration) {
-      stage->timer = 0.0f;
-      stage->state = 6;
-      stage->duration = 0.5f;
-    }
-    break;
-  case 6:
-    g_unk009c51fc = 0;
-    if (stage->timer >= stage->duration) {
-      stage->timer = 0.0f;
-      stage->state = 7;
-      stage->duration = 0.5f;
-    }
-    break;
-  case 7:
-    g_unk009c51fc += (i16)((f64)elapsed * 65536.0 * 4.0);
-    if (stage->timer >= stage->duration) {
-      NextStatusStage((STATUSPACKET_s *)packet);
-    }
-    break;
-  }
 }
 
 struct Unk47c860Panel {
-  u8 pad0[0xe];
-  u8 on; // 0xe
-  u8 pad0f;
+    u8 pad0[0xe];
+    u8 on; // 0xe
+    u8 pad0f;
 };
 struct nuhspecial_s;
 extern WORLDINFO_s *WORLD;
@@ -1453,229 +1345,199 @@ extern CHEATSYSTEM_s *CheatSystem;
 extern TIMER g_unk00a94ff0;
 extern i16 g_unk009cc76c;
 float NuFmod(float a, float b);
-i32 DrawPanel3DObjectNoAlpha(f32 x, f32 y, f32 z, f32 scale_x, f32 scale_y,
-                             f32 scale_z, u16 rotate_x, u16 rotate_y,
-                             u16 rotate_z, nuhspecial_s *special,
-                             i32 rotate_order);
+i32 DrawPanel3DObjectNoAlpha(f32 x, f32 y, f32 z, f32 scale_x, f32 scale_y, f32 scale_z, u16 rotate_x, u16 rotate_y, u16 rotate_z,
+                             nuhspecial_s *special, i32 rotate_order);
 
 void FUN_0047be50(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current) {
-  if (current == 0 || stage->state <= 0) {
-    return;
-  }
-  f32 title_scale = 0.0f;
-  f32 cheat_scale = 0.0f;
-  f32 title_alpha = 0.0f;
-  f32 cheat_alpha = 0.0f;
-  f32 brick_scale = 1.0f;
-  i32 title_angle = 0;
-  i32 cheat_angle = 0;
-  switch (stage->state) {
-  case 1:
-    brick_scale =
-        1.0 - (NuSinApprox(0x4000 -
-                           (i32)(stage->timer / stage->duration * -32768.0)) +
-               1.0) *
-                  0.5;
-    title_angle = 0;
-    cheat_angle = 0;
-    cheat_alpha = 0.0f;
-    cheat_scale = 0.0f;
-    title_alpha = 0.0f;
-    title_scale = 0.0f;
-    break;
-  case 2:
-    cheat_alpha =
-        1.0 - (NuSinApprox(0x4000 -
-                           (i32)(stage->timer / stage->duration * -32768.0)) +
-               1.0) *
-                  0.5;
-    cheat_angle = g_unk009c51fc;
-    title_angle = 0;
-    cheat_scale = cheat_alpha;
-    title_alpha = 0.0f;
-    title_scale = 0.0f;
-    break;
-  case 3:
-    cheat_alpha = 1.0f;
-    title_angle = 0;
-    cheat_scale = 1.0f;
-    cheat_angle = 0;
-    title_alpha = 0.0f;
-    title_scale = 0.0f;
-    break;
-  case 4:
-    cheat_alpha = 1.0f;
-    cheat_scale = 1.0f;
-    title_alpha =
-        1.0 - (NuSinApprox(0x4000 -
-                           (i32)(stage->timer / stage->duration * -32768.0)) +
-               1.0) *
-                  0.5;
-    cheat_angle = 0;
-    title_angle = (u16)-g_unk009c51fc;
-    title_scale = title_alpha;
-    break;
-  case 5:
-    cheat_alpha = 1.0f;
-    title_angle = 0;
-    cheat_scale = 1.0f;
-    cheat_angle = 0;
-    title_alpha = 1.0f;
-    title_scale = 1.0f;
-    break;
-  case 6:
-    title_alpha = 1.0f;
-    title_angle = 0;
-    title_scale = 1.0f;
-    cheat_angle = 0;
-    cheat_alpha = 1.0f;
-    cheat_scale = 1.0f;
-    brick_scale =
-        NuSinApprox((i32)(stage->timer / stage->duration * 32768.0)) * 0.25 +
-        1.0;
-    break;
-  case 7:
-    title_alpha =
-        1.0 - (1.0 - (NuSinApprox(0x4000 - (i32)(stage->timer /
-                                                 stage->duration * -32768.0)) +
-                      1.0) *
-                         0.5);
-    cheat_angle = g_unk009c51fc;
-    title_angle = (u16)-g_unk009c51fc;
-    cheat_alpha = title_alpha;
-    title_scale = title_alpha;
-    cheat_scale = title_alpha;
-    brick_scale = title_alpha;
-    break;
-  }
-  FUN_0064c5a0(TTab[*CheatSystem->cheats[packet->area->cheat].cheat->text_id],
-               cheat_angle, 0.0f, cheat_scale * g_unk00965b50, cheat_scale,
-               ((u32)(cheat_alpha * 255.0) << 24) |
-                   ((u32)(u8)g_unk00ad0a08 << 16) |
-                   ((u32)(u8)g_unk00965b5c << 8) | (u8)g_unk00965b58,
-               0);
-  u16 rotation =
-      (u16)(NuFmod(g_unk00a94ff0.time_elapsed, 4.0f) * 0.25 * 65536.0);
-  DrawPanel3DObjectNoAlpha(
-      0.0f, 0.0f, kPanelZ, brick_scale, brick_scale, brick_scale,
-      (u16)(NuSinApprox(rotation * 2) * 1820.0), rotation, 0,
-      (nuhspecial_s *)((Unk47c860Panel *)WORLD->lev_objs + 180), 2);
-  FUN_0064c5a0(TTab[g_unk009cc76c], title_angle, 0.0f,
-               title_scale * -g_unk00965b50, title_scale,
-               ((u32)(title_alpha * 255.0) << 24) |
-                   ((u32)(u8)g_unk00ad0a08 << 16) |
-                   ((u32)(u8)g_unk00965b5c << 8) | (u8)g_unk00965b58,
-               0);
+    if (current == 0 || stage->state <= 0) {
+        return;
+    }
+    f32 title_scale = 0.0f;
+    f32 cheat_scale = 0.0f;
+    f32 title_alpha = 0.0f;
+    f32 cheat_alpha = 0.0f;
+    f32 brick_scale = 1.0f;
+    i32 title_angle = 0;
+    i32 cheat_angle = 0;
+    switch (stage->state) {
+        case 1:
+            brick_scale = 1.0 - (NuSinApprox(0x4000 - (i32)(stage->timer / stage->duration * -32768.0)) + 1.0) * 0.5;
+            title_angle = 0;
+            cheat_angle = 0;
+            cheat_alpha = 0.0f;
+            cheat_scale = 0.0f;
+            title_alpha = 0.0f;
+            title_scale = 0.0f;
+            break;
+        case 2:
+            cheat_alpha = 1.0 - (NuSinApprox(0x4000 - (i32)(stage->timer / stage->duration * -32768.0)) + 1.0) * 0.5;
+            cheat_angle = g_unk009c51fc;
+            title_angle = 0;
+            cheat_scale = cheat_alpha;
+            title_alpha = 0.0f;
+            title_scale = 0.0f;
+            break;
+        case 3:
+            cheat_alpha = 1.0f;
+            title_angle = 0;
+            cheat_scale = 1.0f;
+            cheat_angle = 0;
+            title_alpha = 0.0f;
+            title_scale = 0.0f;
+            break;
+        case 4:
+            cheat_alpha = 1.0f;
+            cheat_scale = 1.0f;
+            title_alpha = 1.0 - (NuSinApprox(0x4000 - (i32)(stage->timer / stage->duration * -32768.0)) + 1.0) * 0.5;
+            cheat_angle = 0;
+            title_angle = (u16)-g_unk009c51fc;
+            title_scale = title_alpha;
+            break;
+        case 5:
+            cheat_alpha = 1.0f;
+            title_angle = 0;
+            cheat_scale = 1.0f;
+            cheat_angle = 0;
+            title_alpha = 1.0f;
+            title_scale = 1.0f;
+            break;
+        case 6:
+            title_alpha = 1.0f;
+            title_angle = 0;
+            title_scale = 1.0f;
+            cheat_angle = 0;
+            cheat_alpha = 1.0f;
+            cheat_scale = 1.0f;
+            brick_scale = NuSinApprox((i32)(stage->timer / stage->duration * 32768.0)) * 0.25 + 1.0;
+            break;
+        case 7:
+            title_alpha = 1.0 - (1.0 - (NuSinApprox(0x4000 - (i32)(stage->timer / stage->duration * -32768.0)) + 1.0) * 0.5);
+            cheat_angle = g_unk009c51fc;
+            title_angle = (u16)-g_unk009c51fc;
+            cheat_alpha = title_alpha;
+            title_scale = title_alpha;
+            cheat_scale = title_alpha;
+            brick_scale = title_alpha;
+            break;
+    }
+    FUN_0064c5a0(
+        TTab[*CheatSystem->cheats[packet->area->cheat].cheat->text_id], cheat_angle, 0.0f, cheat_scale * g_unk00965b50, cheat_scale,
+        ((u32)(cheat_alpha * 255.0) << 24) | ((u32)(u8)g_unk00ad0a08 << 16) | ((u32)(u8)g_unk00965b5c << 8) | (u8)g_unk00965b58, 0);
+    u16 rotation = (u16)(NuFmod(g_unk00a94ff0.time_elapsed, 4.0f) * 0.25 * 65536.0);
+    DrawPanel3DObjectNoAlpha(0.0f, 0.0f, kPanelZ, brick_scale, brick_scale, brick_scale, (u16)(NuSinApprox(rotation * 2) * 1820.0),
+                             rotation, 0, (nuhspecial_s *)((Unk47c860Panel *)WORLD->lev_objs + 180), 2);
+    FUN_0064c5a0(TTab[g_unk009cc76c], title_angle, 0.0f, title_scale * -g_unk00965b50, title_scale,
+                 ((u32)(title_alpha * 255.0) << 24) | ((u32)(u8)g_unk00ad0a08 << 16) | ((u32)(u8)g_unk00965b5c << 8) | (u8)g_unk00965b58,
+                 0);
 }
 
 void NextStatusStage(struct STATUSPACKET_s *packet);
 
 void FUN_0047c3c0(i32 unused, STATUSPACKET_s *obj) {
-  IncreaseScore(obj->score, obj->coins_remaining[0] + obj->coins_remaining[1],
-                0);
-  obj->coins_remaining[0] = 0;
-  obj->coins_remaining[1] = 0;
-  NextStatusStage(obj);
+    IncreaseScore(obj->score, obj->coins_remaining[0] + obj->coins_remaining[1], 0);
+    obj->coins_remaining[0] = 0;
+    obj->coins_remaining[1] = 0;
+    NextStatusStage(obj);
 }
 
 extern i32 g_unk00ad0270;
 
 void FUN_0047c410(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 dt) {
-  switch (stage->state) {
-  case 0:
-    stage->timer = 0.0f;
-    stage->state = 1;
-    stage->duration = 1.5f;
-    g_unk00ad0270 = 1;
-    g_unk009c51fc = 0;
-    break;
-  case 1: {
-    f32 previous = stage->timer;
-    stage->timer += dt;
-    g_unk00ad0270 = 1;
-    if (previous <= 0.5f && stage->timer >= 0.5f) {
-      if (packet->stage->type == 0x17 && packet->challenge_state == 3 ||
-          packet->stage->type == 0x1a && packet->mission_state == 3) {
-        GameAudio_PlaySfx(0x45, 0, 0, 0);
-      } else {
-        GameAudio_PlaySfx(0x3e, 0, 0, 0);
-      }
-    }
-    if (stage->timer >= stage->duration) {
-      stage->state = 2;
-      if (packet->stage->type == 0x17 && packet->challenge_state == 3) {
-        GameAudio_PlaySfx(0x45, 0, 0, 0);
-      } else if (packet->stage->type == 0x1a && packet->mission_state == 3) {
-        GameAudio_PlaySfx(0x45, 0, 0, 0);
-      } else {
-        GameAudio_PlaySfx(0x3e, 0, 0, 0);
-      }
-    }
-    g_unk009c51fc += (u16)(dt * 65536.0 * 8.0);
-    break;
-  }
-  case 2: {
-    g_unk009c5230 = 0;
-    g_unk009c51fc = 0;
-    g_unk00ad0270 = 1;
-    for (i32 i = 0; i < 2; i++) {
-      u32 remaining = packet->coins_remaining[i];
-      if (remaining > 0) {
-        i32 rate = 40;
-        u32 threshold = 100;
-        while (packet->coins_remaining[i] >= threshold) {
-          threshold *= 10;
-          rate *= 10;
+    switch (stage->state) {
+        case 0:
+            stage->timer = 0.0f;
+            stage->state = 1;
+            stage->duration = 1.5f;
+            g_unk00ad0270 = 1;
+            g_unk009c51fc = 0;
+            break;
+        case 1: {
+            f32 previous = stage->timer;
+            stage->timer += dt;
+            g_unk00ad0270 = 1;
+            if (previous <= 0.5f && stage->timer >= 0.5f) {
+                if (packet->stage->type == 0x17 && packet->challenge_state == 3 ||
+                    packet->stage->type == 0x1a && packet->mission_state == 3) {
+                    GameAudio_PlaySfx(0x45, 0, 0, 0);
+                } else {
+                    GameAudio_PlaySfx(0x3e, 0, 0, 0);
+                }
+            }
+            if (stage->timer >= stage->duration) {
+                stage->state = 2;
+                if (packet->stage->type == 0x17 && packet->challenge_state == 3) {
+                    GameAudio_PlaySfx(0x45, 0, 0, 0);
+                } else if (packet->stage->type == 0x1a && packet->mission_state == 3) {
+                    GameAudio_PlaySfx(0x45, 0, 0, 0);
+                } else {
+                    GameAudio_PlaySfx(0x3e, 0, 0, 0);
+                }
+            }
+            g_unk009c51fc += (u16)(dt * 65536.0 * 8.0);
+            break;
         }
-        i32 amount = (i32)((f32)rate * dt);
-        if ((u32)amount > remaining) {
-          amount = remaining;
-        } else if (amount < 1) {
-          amount = 1;
+        case 2: {
+            g_unk009c5230 = 0;
+            g_unk009c51fc = 0;
+            g_unk00ad0270 = 1;
+            for (i32 i = 0; i < 2; i++) {
+                u32 remaining = packet->coins_remaining[i];
+                if (remaining > 0) {
+                    i32 rate = 40;
+                    u32 threshold = 100;
+                    while (packet->coins_remaining[i] >= threshold) {
+                        threshold *= 10;
+                        rate *= 10;
+                    }
+                    i32 amount = (i32)((f32)rate * dt);
+                    if ((u32)amount > remaining) {
+                        amount = remaining;
+                    } else if (amount < 1) {
+                        amount = 1;
+                    }
+                    packet->coins_remaining[i] = remaining - amount;
+                    IncreaseScore(packet->score, amount, 0);
+                    if (packet->coins_remaining[i] == 0) {
+                        g_unk009c5230++;
+                    }
+                } else {
+                    g_unk009c5230++;
+                }
+            }
+            PlaySfx("PickupCoin", 0);
+            if (g_unk009c5230 == 2) {
+                stage->state = 3;
+                stage->timer = 0.0f;
+                stage->duration = 1.0f;
+                if (packet->coins_collected[0] + packet->coins_collected[1] == 0) {
+                    GameAudio_PlaySfx(0x45, 0, 0, 0);
+                    NewStatusRumbleBuzz(-1, 0.6f, 0.0f, 0);
+                } else {
+                    PlaySfx("Shop_BuyCheat", 0);
+                    NewStatusRumbleBuzz(-1, 0.6f, 0.0f, 0);
+                }
+            }
+            break;
         }
-        packet->coins_remaining[i] = remaining - amount;
-        IncreaseScore(packet->score, amount, 0);
-        if (packet->coins_remaining[i] == 0) {
-          g_unk009c5230++;
+        case 3:
+            stage->timer += dt;
+            g_unk00ad0270 = 1;
+            if (stage->timer >= stage->duration) {
+                stage->timer = 0.0f;
+                stage->state = 4;
+                stage->duration = 0.5f;
+            }
+            break;
+        case 4: {
+            f32 now = stage->timer + dt;
+            stage->timer = now;
+            g_unk009c51fc += (u16)(dt * 65536.0 * 4.0);
+            if (now >= stage->duration) {
+                NextStatusStage(packet);
+            }
+            break;
         }
-      } else {
-        g_unk009c5230++;
-      }
     }
-    PlaySfx("PickupCoin", 0);
-    if (g_unk009c5230 == 2) {
-      stage->state = 3;
-      stage->timer = 0.0f;
-      stage->duration = 1.0f;
-      if (packet->coins_collected[0] + packet->coins_collected[1] == 0) {
-        GameAudio_PlaySfx(0x45, 0, 0, 0);
-        NewStatusRumbleBuzz(-1, 0.6f, 0.0f, 0);
-      } else {
-        PlaySfx("Shop_BuyCheat", 0);
-        NewStatusRumbleBuzz(-1, 0.6f, 0.0f, 0);
-      }
-    }
-    break;
-  }
-  case 3:
-    stage->timer += dt;
-    g_unk00ad0270 = 1;
-    if (stage->timer >= stage->duration) {
-      stage->timer = 0.0f;
-      stage->state = 4;
-      stage->duration = 0.5f;
-    }
-    break;
-  case 4: {
-    f32 now = stage->timer + dt;
-    stage->timer = now;
-    g_unk009c51fc += (u16)(dt * 65536.0 * 4.0);
-    if (now >= stage->duration) {
-      NextStatusStage(packet);
-    }
-    break;
-  }
-  }
 }
 
 extern f32 PANEL_COINX;
@@ -1689,439 +1551,371 @@ extern f32 g_unk00964310;
 extern f32 text3d_width;
 extern i16 g_unk009cc910;
 
-i32 DrawPanel3DObject(f32 x, f32 y, f32 z, f32 scale_x, f32 scale_y,
-                      f32 scale_z, u16 rotate_x, u16 rotate_y, u16 rotate_z,
+i32 DrawPanel3DObject(f32 x, f32 y, f32 z, f32 scale_x, f32 scale_y, f32 scale_z, u16 rotate_x, u16 rotate_y, u16 rotate_z,
                       nuhspecial_s *special, i32 rotate_order, f32 alpha);
-void Text3DEx(char *text, f32 x, f32 y, f32 z, f32 sx, f32 sy, f32 sz,
-              u32 alignment, u32 red, u32 green, u32 blue, u8 alpha);
+void Text3DEx(char *text, f32 x, f32 y, f32 z, f32 sx, f32 sy, f32 sz, u32 alignment, u32 red, u32 green, u32 blue, u8 alpha);
 void Text_MakeScore(u32 score, char *text);
 
 void FUN_0047c860(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current) {
-  f32 players_scale = 0.0f;
-  f32 total_scale = 0.0f;
-  f32 total_ratio = 0.0f;
-  f32 title_alpha = 1.0f;
-  f32 y_offset = g_unk0094280c;
-  u16 title_angle = 0;
-  f32 players_y;
-  f32 blend;
-  i32 player;
-  char text[8];
-  if (current == 0) {
-    return;
-  }
-  switch (stage->state) {
-  case 0:
-    title_alpha = 0.0f;
-    break;
-  case 1:
-    if (stage->timer < 0.5f) {
-      total_scale =
-          1.0 - (NuSinApprox(0x4000 -
-                             (i32)((stage->timer + stage->timer) * -32768.0)) +
-                 1.0) *
-                    0.5;
-      title_angle = g_unk009c51fc;
-      players_scale = 0.0f;
-    } else if (stage->timer < 1.0f) {
-      total_scale = 1.0f;
-      players_scale =
-          1.0 - (NuSinApprox(0x4000 -
-                             (i32)(((stage->timer - 0.5) * 2.0) * -32768.0)) +
-                 1.0) *
-                    0.5;
-      title_angle = 0;
+    f32 players_scale = 0.0f;
+    f32 total_scale = 0.0f;
+    f32 total_ratio = 0.0f;
+    f32 title_alpha = 1.0f;
+    f32 y_offset = g_unk0094280c;
+    u16 title_angle = 0;
+    f32 players_y;
+    f32 blend;
+    i32 player;
+    char text[8];
+    if (current == 0) {
+        return;
+    }
+    switch (stage->state) {
+        case 0:
+            title_alpha = 0.0f;
+            break;
+        case 1:
+            if (stage->timer < 0.5f) {
+                total_scale = 1.0 - (NuSinApprox(0x4000 - (i32)((stage->timer + stage->timer) * -32768.0)) + 1.0) * 0.5;
+                title_angle = g_unk009c51fc;
+                players_scale = 0.0f;
+            } else if (stage->timer < 1.0f) {
+                total_scale = 1.0f;
+                players_scale = 1.0 - (NuSinApprox(0x4000 - (i32)(((stage->timer - 0.5) * 2.0) * -32768.0)) + 1.0) * 0.5;
+                title_angle = 0;
+            } else {
+                total_scale = 1.0f;
+                players_scale = 1.0f;
+                title_angle = 0;
+            }
+            title_alpha = stage->timer;
+            blend = stage->timer / stage->duration;
+            blend = 1.0 - (NuSinApprox(0x4000 - (i32)(blend * -32768.0)) + 1.0) * 0.5;
+            y_offset = (STATSPOSY - g_unk0094280c) * blend + g_unk0094280c + PANEL_COINY;
+            break;
+        case 2:
+            title_angle = 0;
+            y_offset = (STATSPOSY - g_unk0094280c) + g_unk0094280c + PANEL_COINY;
+            players_scale = 1.0f;
+            total_scale = 1.0f;
+            break;
+        case 3:
+            title_angle = 0;
+            y_offset = (STATSPOSY - g_unk0094280c) + g_unk0094280c + PANEL_COINY;
+            players_scale = 1.0f;
+            total_scale = 1.0f;
+            total_ratio = stage->timer / stage->duration;
+            break;
+        case 4:
+            title_angle = g_unk009c51fc;
+            title_alpha = 1.0f - stage->timer;
+            players_scale = 1.0 - (NuSinApprox(0x4000 - (i32)((1.0f - stage->timer / stage->duration) * -32768.0)) + 1.0) * 0.5;
+            total_scale = players_scale;
+            blend = stage->timer / stage->duration;
+            blend = 1.0 - (NuSinApprox(0x4000 - (i32)((1.0f - blend) * -32768.0)) + 1.0) * 0.5;
+            y_offset = (STATSPOSY - g_unk0094280c) * blend + g_unk0094280c + PANEL_COINY;
+            break;
+    }
+    if (stage->state <= 0) {
+        return;
+    }
+    players_y = y_offset - (f64)0.01f;
+    for (player = 0; player < 2; player++) {
+        f32 alpha;
+        f32 coin_x;
+        f32 text_x;
+        u32 coins;
+        i32 object_index;
+        if (packet->player_active[player] != 0) {
+            alpha = 1.0f;
+        } else {
+            alpha = title_alpha * 0.25;
+        }
+        coins = packet->coins_remaining[player];
+        object_index = coins >= 10000 ? 0xbc : coins >= 1000 ? 0xa2 : coins >= 100 ? 0x9a : 0x92;
+        if (player == 0) {
+            coin_x = -PANEL_COINX;
+            text_x = -HudScoreX;
+        } else {
+            coin_x = PANEL_COINX;
+            text_x = HudScoreX;
+        }
+        if (WORLD->lev_objs[object_index].active != 0) {
+            DrawPanel3DObject(coin_x, y_offset - (f64)0.04f, 1.0f, PANEL_COINSCALE_END, PANEL_COINSCALE_END, PANEL_COINSCALE_END, 0, 0, 0,
+                              &WORLD->lev_objs[object_index].special, 0, alpha);
+        }
+        Text_MakeScore(packet->coins_remaining[player], text);
+        FUN_0064c5a0(text, 0, (player != 0 ? 0.12f : -0.12f) + text_x, players_y, HudScoreScale + (f64)0.13f,
+                     PACK_COLOUR((u8)(alpha * 255.0), (u8)g_unk00ad0a08, (u8)g_unk00965b5c, (u8)g_unk00965b58), player != 0 ? 8 : 2);
+    }
+    if (stage->state == 3) {
+        char total[32];
+        f64 size;
+        f32 grow;
+        f32 shrink;
+        f32 coin_scale;
+        f32 coin_size;
+        Text_MakeScore(*packet->score, total);
+        size = g_unk00964308 * players_scale * total_scale * 1.5;
+        grow = 1.0f + total_ratio * 0.5;
+        grow = grow * size;
+        shrink = 1.0f - total_ratio * 0.5;
+        shrink = shrink * size;
+        Text3DEx(total, 0.0f, 0.0f, 1.0f, shrink, shrink, shrink, 0, (u8)g_unk00965b58, (u8)g_unk00965b5c, (u8)g_unk00ad0a08,
+                 (u8)(i32)((1.0f - total_ratio) * 128.0));
+        Text3DEx(total, 0.0f, 0.0f, 1.0f, grow, grow, grow, 0, (u8)g_unk00965b58, (u8)g_unk00965b5c, (u8)g_unk00ad0a08,
+                 (u8)(i32)((1.0f - total_ratio) * 128.0));
+        coin_scale = total_scale * 1.5;
+        coin_size = g_unk0096430c * coin_scale * NuSinApprox((i32)(title_alpha * 16384.0));
+        if (WORLD->lev_objs[g_unk00964318[0]].active != 0) {
+            DrawPanel3DObject(-(text3d_width * 0.5) - coin_scale * g_unk00964310, 0.0f, 1.0f, coin_size, coin_size, coin_size, 0, 0, 0,
+                              &WORLD->lev_objs[g_unk00964318[0]].special, 0, 1.0f);
+        }
+        if (WORLD->lev_objs[g_unk0096431c].active != 0) {
+            DrawPanel3DObject(coin_scale * g_unk00964310 + text3d_width * 0.5, 0.0f, 1.0f, coin_size, coin_size, coin_size, 0, 0, 0,
+                              &WORLD->lev_objs[g_unk0096431c].special, 0, 1.0f);
+        }
     } else {
-      total_scale = 1.0f;
-      players_scale = 1.0f;
-      title_angle = 0;
+        CoinTotal_Draw(*packet->score, 0.0f, total_scale * 1.5, 1, title_alpha, g_unk00965b58, g_unk00965b5c, g_unk00ad0a08);
     }
-    title_alpha = stage->timer;
-    blend = stage->timer / stage->duration;
-    blend = 1.0 - (NuSinApprox(0x4000 - (i32)(blend * -32768.0)) + 1.0) * 0.5;
-    y_offset =
-        (STATSPOSY - g_unk0094280c) * blend + g_unk0094280c + PANEL_COINY;
-    break;
-  case 2:
-    title_angle = 0;
-    y_offset = (STATSPOSY - g_unk0094280c) + g_unk0094280c + PANEL_COINY;
-    players_scale = 1.0f;
-    total_scale = 1.0f;
-    break;
-  case 3:
-    title_angle = 0;
-    y_offset = (STATSPOSY - g_unk0094280c) + g_unk0094280c + PANEL_COINY;
-    players_scale = 1.0f;
-    total_scale = 1.0f;
-    total_ratio = stage->timer / stage->duration;
-    break;
-  case 4:
-    title_angle = g_unk009c51fc;
-    title_alpha = 1.0f - stage->timer;
-    players_scale =
-        1.0 -
-        (NuSinApprox(0x4000 - (i32)((1.0f - stage->timer / stage->duration) *
-                                    -32768.0)) +
-         1.0) *
-            0.5;
-    total_scale = players_scale;
-    blend = stage->timer / stage->duration;
-    blend =
-        1.0 -
-        (NuSinApprox(0x4000 - (i32)((1.0f - blend) * -32768.0)) + 1.0) * 0.5;
-    y_offset =
-        (STATSPOSY - g_unk0094280c) * blend + g_unk0094280c + PANEL_COINY;
-    break;
-  }
-  if (stage->state <= 0) {
-    return;
-  }
-  players_y = y_offset - (f64)0.01f;
-  for (player = 0; player < 2; player++) {
-    f32 alpha;
-    f32 coin_x;
-    f32 text_x;
-    u32 coins;
-    i32 object_index;
-    if (packet->player_active[player] != 0) {
-      alpha = 1.0f;
-    } else {
-      alpha = title_alpha * 0.25;
+    if (title_alpha < 0.0f) {
+        title_alpha = 0.0f;
+    } else if (title_alpha > 1.0f) {
+        title_alpha = 1.0f;
     }
-    coins = packet->coins_remaining[player];
-    object_index = coins >= 10000  ? 0xbc
-                   : coins >= 1000 ? 0xa2
-                   : coins >= 100  ? 0x9a
-                                   : 0x92;
-    if (player == 0) {
-      coin_x = -PANEL_COINX;
-      text_x = -HudScoreX;
-    } else {
-      coin_x = PANEL_COINX;
-      text_x = HudScoreX;
-    }
-    if (WORLD->lev_objs[object_index].active != 0) {
-      DrawPanel3DObject(coin_x, y_offset - (f64)0.04f, 1.0f,
-                        PANEL_COINSCALE_END, PANEL_COINSCALE_END,
-                        PANEL_COINSCALE_END, 0, 0, 0,
-                        &WORLD->lev_objs[object_index].special, 0, alpha);
-    }
-    Text_MakeScore(packet->coins_remaining[player], text);
-    FUN_0064c5a0(text, 0, (player != 0 ? 0.12f : -0.12f) + text_x, players_y,
-                 HudScoreScale + (f64)0.13f,
-                 PACK_COLOUR((u8)(alpha * 255.0), (u8)g_unk00ad0a08,
-                             (u8)g_unk00965b5c, (u8)g_unk00965b58),
-                 player != 0 ? 8 : 2);
-  }
-  if (stage->state == 3) {
-    char total[32];
-    f64 size;
-    f32 grow;
-    f32 shrink;
-    f32 coin_scale;
-    f32 coin_size;
-    Text_MakeScore(*packet->score, total);
-    size = g_unk00964308 * players_scale * total_scale * 1.5;
-    grow = 1.0f + total_ratio * 0.5;
-    grow = grow * size;
-    shrink = 1.0f - total_ratio * 0.5;
-    shrink = shrink * size;
-    Text3DEx(total, 0.0f, 0.0f, 1.0f, shrink, shrink, shrink, 0,
-             (u8)g_unk00965b58, (u8)g_unk00965b5c, (u8)g_unk00ad0a08,
-             (u8)(i32)((1.0f - total_ratio) * 128.0));
-    Text3DEx(total, 0.0f, 0.0f, 1.0f, grow, grow, grow, 0, (u8)g_unk00965b58,
-             (u8)g_unk00965b5c, (u8)g_unk00ad0a08,
-             (u8)(i32)((1.0f - total_ratio) * 128.0));
-    coin_scale = total_scale * 1.5;
-    coin_size =
-        g_unk0096430c * coin_scale * NuSinApprox((i32)(title_alpha * 16384.0));
-    if (WORLD->lev_objs[g_unk00964318[0]].active != 0) {
-      DrawPanel3DObject(-(text3d_width * 0.5) - coin_scale * g_unk00964310,
-                        0.0f, 1.0f, coin_size, coin_size, coin_size, 0, 0, 0,
-                        &WORLD->lev_objs[g_unk00964318[0]].special, 0, 1.0f);
-    }
-    if (WORLD->lev_objs[g_unk0096431c].active != 0) {
-      DrawPanel3DObject(coin_scale * g_unk00964310 + text3d_width * 0.5, 0.0f,
-                        1.0f, coin_size, coin_size, coin_size, 0, 0, 0,
-                        &WORLD->lev_objs[g_unk0096431c].special, 0, 1.0f);
-    }
-  } else {
-    CoinTotal_Draw(*packet->score, 0.0f, total_scale * 1.5, 1, title_alpha,
-                   g_unk00965b58, g_unk00965b5c, g_unk00ad0a08);
-  }
-  if (title_alpha < 0.0f) {
-    title_alpha = 0.0f;
-  } else if (title_alpha > 1.0f) {
-    title_alpha = 1.0f;
-  }
-  FUN_0064c5a0(TTab[g_unk009cc910], title_angle, 0.0f,
-               total_scale * g_unk00965b50, total_scale,
-               PACK_COLOUR((u32)(title_alpha * 255.0), (u8)g_unk00ad0a08,
-                           (u8)g_unk00965b5c, (u8)g_unk00965b58),
-               0);
+    FUN_0064c5a0(TTab[g_unk009cc910], title_angle, 0.0f, total_scale * g_unk00965b50, total_scale,
+                 PACK_COLOUR((u32)(title_alpha * 255.0), (u8)g_unk00ad0a08, (u8)g_unk00965b5c, (u8)g_unk00965b58), 0);
 }
 
 void FUN_0047d280(i32 unused, STATUSPACKET_s *packet) {
-  if (Game_->gold_bricks <= 0x3c) {
-    NextStatusStage(packet);
-  }
+    if (Game_->gold_bricks <= 0x3c) {
+        NextStatusStage(packet);
+    }
 }
 
 void Text_MakeScore(u32 score, char *text);
-struct GAMEMESSAGE_s *AddGameMessage(char *text, nuvec_s *position, float scale,
-                                     nuvec_s *target_position,
-                                     float target_scale, unsigned char red,
-                                     unsigned char green, unsigned char blue,
-                                     u32 flags, float duration);
+struct GAMEMESSAGE_s *AddGameMessage(char *text, nuvec_s *position, float scale, nuvec_s *target_position, float target_scale,
+                                     unsigned char red, unsigned char green, unsigned char blue, u32 flags, float duration);
 
 void FUN_0047d2a0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
-  f32 previous = stage->timer;
-  char text[256];
-  nuvec_s position;
-  f32 accumulated = elapsed + stage->timer;
-  stage->timer = accumulated;
-  switch (stage->state) {
-  case 0:
-    g_unk009c51fc = 0;
-    stage->timer = g_unk00ad0278 = 0.0f;
-    stage->state = 1;
-    stage->duration = 0.5f;
-    break;
-  case 1:
-    g_unk009c51fc = 0;
-    if (stage->duration <= accumulated) {
-      stage->timer = 0.0f;
-      stage->state = 2;
-      stage->duration = 0.5f;
+    f32 previous = stage->timer;
+    char text[256];
+    nuvec_s position;
+    f32 accumulated = elapsed + stage->timer;
+    stage->timer = accumulated;
+    switch (stage->state) {
+        case 0:
+            g_unk009c51fc = 0;
+            stage->timer = g_unk00ad0278 = 0.0f;
+            stage->state = 1;
+            stage->duration = 0.5f;
+            break;
+        case 1:
+            g_unk009c51fc = 0;
+            if (stage->duration <= accumulated) {
+                stage->timer = 0.0f;
+                stage->state = 2;
+                stage->duration = 0.5f;
+            }
+            break;
+        case 2:
+            g_unk009c51fc += (i16)((f64)elapsed * 65536.0 * 4.0);
+            if (stage->duration <= accumulated) {
+                GameAudio_PlaySfx(0x3f, 0, 0, 0);
+                NewStatusRumbleBuzz(-1, 0.6f, 0.0f, 0);
+                stage->timer = 0.0f;
+                stage->duration = 0.5f;
+                stage->state = 3;
+            }
+            break;
+        case 3:
+            g_unk009c51fc = 0;
+            if (stage->duration <= accumulated) {
+                stage->timer = 0.0f;
+                stage->state = 4;
+                stage->duration = 0.5f;
+            }
+            break;
+        case 4:
+            g_unk009c51fc += (i16)((f64)elapsed * 65536.0 * 4.0);
+            if (stage->duration <= accumulated) {
+                stage->timer = 0.0f;
+                stage->state = 5;
+                stage->duration = 0.5f;
+            }
+            break;
+        case 5:
+            g_unk009c51fc = 0;
+            if (stage->duration <= accumulated) {
+                stage->timer = 0.0f;
+                stage->state = 6;
+                stage->duration = 2.5f;
+            }
+            break;
+        case 6:
+            g_unk009c51fc = 0;
+            if (stage->duration <= accumulated) {
+                if (packet->displayed_gold_bricks < Game_->gold_bricks) {
+                    stage->timer = 0.0f;
+                    stage->duration = 2.5f;
+                    stage->state = 6;
+                } else {
+                    stage->timer = 0.0f;
+                    stage->duration = 0.5f;
+                    stage->state = 7;
+                }
+            } else if (previous == 0.0f) {
+                i16 message_id;
+                char *message;
+                GameAudio_PlaySfx(0x3f, 0, 0, 0);
+                NewStatusRumbleBuzz(-1, 0.6f, 0.0f, 0);
+                packet->displayed_gold_bricks++;
+                position.x = 0.0f;
+                position.y = 0.0375f;
+                position.z = 1.0f;
+                message_id = packet->messages[packet->displayed_gold_bricks];
+                if (message_id == g_unk009cc6ec || message_id == g_unk009cc6f0) {
+                    NuStrCpy(text, (char *)TTab[message_id]);
+                    NuStrCat(text, " - ");
+                    NuStrCat(text, (char *)TTab[(packet->flag_bits & 0x40) != 0 ? g_unk009cc8dc : g_unk009cc8d8]);
+                    message = text;
+                } else {
+                    message = (char *)TTab[message_id];
+                }
+                AddGameMessage(message, &position, 0.7f, &position, 0.7f, 255, 0, 127, 0x4020, 2.0f);
+                if (packet->displayed_gold_bricks > 60) {
+                    IncreaseScore(packet->score, 100000, 0);
+                    CoinTotalScale = 1.5f;
+                    PlaySfx("Shop_BuyCheat", 0);
+                    Text_MakeScore(100000, text);
+                    AddFancyMessage(text, 0.0f, -STATSPOSY, 0.5f, 1.25f, 0, 0);
+                }
+            }
+            break;
+        case 7:
+            g_unk009c51fc = 0;
+            if (stage->duration <= accumulated) {
+                stage->state = 8;
+                stage->timer = 0.0f;
+                stage->duration = 0.5f;
+            }
+        case 8:
+            g_unk009c51fc += (i16)((f64)elapsed * 65536.0 * 4.0);
+            if (stage->timer >= stage->duration) {
+                NextStatusStage(packet);
+            }
+            break;
     }
-    break;
-  case 2:
-    g_unk009c51fc += (i16)((f64)elapsed * 65536.0 * 4.0);
-    if (stage->duration <= accumulated) {
-      GameAudio_PlaySfx(0x3f, 0, 0, 0);
-      NewStatusRumbleBuzz(-1, 0.6f, 0.0f, 0);
-      stage->timer = 0.0f;
-      stage->duration = 0.5f;
-      stage->state = 3;
-    }
-    break;
-  case 3:
-    g_unk009c51fc = 0;
-    if (stage->duration <= accumulated) {
-      stage->timer = 0.0f;
-      stage->state = 4;
-      stage->duration = 0.5f;
-    }
-    break;
-  case 4:
-    g_unk009c51fc += (i16)((f64)elapsed * 65536.0 * 4.0);
-    if (stage->duration <= accumulated) {
-      stage->timer = 0.0f;
-      stage->state = 5;
-      stage->duration = 0.5f;
-    }
-    break;
-  case 5:
-    g_unk009c51fc = 0;
-    if (stage->duration <= accumulated) {
-      stage->timer = 0.0f;
-      stage->state = 6;
-      stage->duration = 2.5f;
-    }
-    break;
-  case 6:
-    g_unk009c51fc = 0;
-    if (stage->duration <= accumulated) {
-      if (packet->displayed_gold_bricks < Game_->gold_bricks) {
-        stage->timer = 0.0f;
-        stage->duration = 2.5f;
-        stage->state = 6;
-      } else {
-        stage->timer = 0.0f;
-        stage->duration = 0.5f;
-        stage->state = 7;
-      }
-    } else if (previous == 0.0f) {
-      i16 message_id;
-      char *message;
-      GameAudio_PlaySfx(0x3f, 0, 0, 0);
-      NewStatusRumbleBuzz(-1, 0.6f, 0.0f, 0);
-      packet->displayed_gold_bricks++;
-      position.x = 0.0f;
-      position.y = 0.0375f;
-      position.z = 1.0f;
-      message_id = packet->messages[packet->displayed_gold_bricks];
-      if (message_id == g_unk009cc6ec || message_id == g_unk009cc6f0) {
-        NuStrCpy(text, (char *)TTab[message_id]);
-        NuStrCat(text, " - ");
-        NuStrCat(text,
-                 (char *)TTab[(packet->flag_bits & 0x40) != 0 ? g_unk009cc8dc
-                                                              : g_unk009cc8d8]);
-        message = text;
-      } else {
-        message = (char *)TTab[message_id];
-      }
-      AddGameMessage(message, &position, 0.7f, &position, 0.7f, 255, 0, 127,
-                     0x4020, 2.0f);
-      if (packet->displayed_gold_bricks > 60) {
-        IncreaseScore(packet->score, 100000, 0);
-        CoinTotalScale = 1.5f;
-        PlaySfx("Shop_BuyCheat", 0);
-        Text_MakeScore(100000, text);
-        AddFancyMessage(text, 0.0f, -STATSPOSY, 0.5f, 1.25f, 0, 0);
-      }
-    }
-    break;
-  case 7:
-    g_unk009c51fc = 0;
-    if (stage->duration <= accumulated) {
-      stage->state = 8;
-      stage->timer = 0.0f;
-      stage->duration = 0.5f;
-    }
-  case 8:
-    g_unk009c51fc += (i16)((f64)elapsed * 65536.0 * 4.0);
-    if (stage->timer >= stage->duration) {
-      NextStatusStage(packet);
-    }
-    break;
-  }
 }
 
 extern i16 g_unk009cc7a4;
 extern i16 g_unk009cc7a8;
 extern i32 GOLDBRICKPOINTS;
-void FUN_0064c900(i32 current, i32 total, f32 x, f32 y, u16 angle, f32 scale,
-                  u32 colour, f32 animation, f32 animation_duration);
+void FUN_0064c900(i32 current, i32 total, f32 x, f32 y, u16 angle, f32 scale, u32 colour, f32 animation, f32 animation_duration);
 
 void FUN_0047d990(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current) {
-  if (current == 0 || stage->state <= 0) {
-    return;
-  }
-  f32 brick_scale = 0.0f;
-  f32 count_scale = 0.0f;
-  f32 title_scale = 0.0f;
-  f32 count_alpha = 0.0f;
-  f32 title_alpha = 0.0f;
-  i32 count_angle = 0;
-  i32 title_angle = 0;
-  switch (stage->state) {
-  case 1:
-    brick_scale =
-        1.0 - (NuSinApprox(0x4000 -
-                           (i32)(stage->timer / stage->duration * -32768.0)) +
-               1.0) *
-                  0.5;
-    count_angle = 0;
-    title_angle = 0;
-    title_alpha = 0.0f;
-    title_scale = 0.0f;
-    count_alpha = 0.0f;
-    count_scale = 0.0f;
-    break;
-  case 2:
-    brick_scale = 1.0f;
-    title_alpha =
-        1.0 - (NuSinApprox(0x4000 -
-                           (i32)(stage->timer / stage->duration * -32768.0)) +
-               1.0) *
-                  0.5;
-    title_angle = g_unk009c51fc;
-    count_angle = 0;
-    title_scale = title_alpha;
-    count_alpha = 0.0f;
-    count_scale = 0.0f;
-    break;
-  case 3:
-    brick_scale = 1.0f;
-    count_angle = 0;
-    title_alpha = 1.0f;
-    title_angle = 0;
-    title_scale = 1.0f;
-    count_alpha = 0.0f;
-    count_scale = 0.0f;
-    break;
-  case 4:
-    brick_scale = 1.0f;
-    title_alpha = 1.0f;
-    title_scale = 1.0f;
-    count_alpha =
-        1.0 - (NuSinApprox(0x4000 -
-                           (i32)(stage->timer / stage->duration * -32768.0)) +
-               1.0) *
-                  0.5;
-    title_angle = 0;
-    count_angle = (u16)-g_unk009c51fc;
-    count_scale = count_alpha;
-    break;
-  case 5:
-    brick_scale = 1.0f;
-    count_angle = 0;
-    title_alpha = 1.0f;
-    title_angle = 0;
-    title_scale = 1.0f;
-    count_alpha = 1.0f;
-    count_scale = 1.0f;
-    break;
-  case 6:
-  case 7:
-    title_alpha = 1.0f;
-    count_angle = 0;
-    title_scale = 1.0f;
-    title_angle = 0;
-    count_alpha = 1.0f;
-    count_scale = 1.0f;
-    if (stage->timer < 0.5f) {
-      brick_scale =
-          NuSinApprox((i32)(stage->timer / 0.5f * 32768.0)) * 0.25 + 1.0;
-    } else {
-      brick_scale = 1.0f;
+    if (current == 0 || stage->state <= 0) {
+        return;
     }
-    break;
-  case 8:
-    count_alpha =
-        1.0 - (1.0 - (NuSinApprox(0x4000 - (i32)(stage->timer /
-                                                 stage->duration * -32768.0)) +
-                      1.0) *
-                         0.5);
-    title_angle = g_unk009c51fc;
-    count_angle = (u16)-g_unk009c51fc;
-    title_alpha = count_alpha;
-    count_scale = count_alpha;
-    title_scale = count_alpha;
-    brick_scale = count_alpha;
-    break;
-  }
-  i32 displayed = packet->displayed_gold_bricks;
-  if (displayed > 1) {
-    FUN_0064c5a0(TTab[g_unk009cc7a8], title_angle, 0.0f,
-                 title_scale * g_unk00965b50, title_scale,
-                 ((u32)(title_alpha * 255.0) << 24) | 0xc8ff, 0);
-  } else {
-    FUN_0064c5a0(TTab[g_unk009cc7a4], title_angle, 0.0f,
-                 title_scale * g_unk00965b50, title_scale,
-                 ((u32)(title_alpha * 255.0) << 24) | 0xc8ff, 0);
-  }
-  u16 rotation =
-      (u16)(NuFmod(g_unk00a94ff0.time_elapsed, 4.0f) * 0.25 * 65536.0);
-  DrawPanel3DObjectNoAlpha(
-      0.0f, 0.0f, 1.0f, brick_scale, brick_scale, brick_scale,
-      (u16)(NuSinApprox(rotation * 2) * 1820.0), rotation, 0,
-      (nuhspecial_s *)((Unk47c860Panel *)WORLD->lev_objs + 181), 2);
-  if (stage->state == 6 && stage->timer < 1.0f) {
-    FUN_0064c900(displayed, GOLDBRICKPOINTS, 0.0f, -g_unk00965b50 * count_scale,
-                 count_angle, count_scale, 0xbf00c8ff, stage->timer, 1.0f);
-  } else {
-    FUN_0064c900(displayed, GOLDBRICKPOINTS, 0.0f, -g_unk00965b50 * count_scale,
-                 count_angle, count_scale,
-                 ((u32)(count_alpha * 255.0) << 24) | 0xc8ff, 0.0f, 0.0f);
-  }
-  if (Game_->gold_bricks > 0x3c) {
-    static const f32 phase = 1.0f;
-    CoinTotal_Draw(*packet->score,
-                   (STATSPOSY - g_unk0094280c) * title_alpha + g_unk0094280c,
-                   CoinTotalScale, 1, phase, 0xff, 0xbf, 0);
-  }
+    f32 brick_scale = 0.0f;
+    f32 count_scale = 0.0f;
+    f32 title_scale = 0.0f;
+    f32 count_alpha = 0.0f;
+    f32 title_alpha = 0.0f;
+    i32 count_angle = 0;
+    i32 title_angle = 0;
+    switch (stage->state) {
+        case 1:
+            brick_scale = 1.0 - (NuSinApprox(0x4000 - (i32)(stage->timer / stage->duration * -32768.0)) + 1.0) * 0.5;
+            count_angle = 0;
+            title_angle = 0;
+            title_alpha = 0.0f;
+            title_scale = 0.0f;
+            count_alpha = 0.0f;
+            count_scale = 0.0f;
+            break;
+        case 2:
+            brick_scale = 1.0f;
+            title_alpha = 1.0 - (NuSinApprox(0x4000 - (i32)(stage->timer / stage->duration * -32768.0)) + 1.0) * 0.5;
+            title_angle = g_unk009c51fc;
+            count_angle = 0;
+            title_scale = title_alpha;
+            count_alpha = 0.0f;
+            count_scale = 0.0f;
+            break;
+        case 3:
+            brick_scale = 1.0f;
+            count_angle = 0;
+            title_alpha = 1.0f;
+            title_angle = 0;
+            title_scale = 1.0f;
+            count_alpha = 0.0f;
+            count_scale = 0.0f;
+            break;
+        case 4:
+            brick_scale = 1.0f;
+            title_alpha = 1.0f;
+            title_scale = 1.0f;
+            count_alpha = 1.0 - (NuSinApprox(0x4000 - (i32)(stage->timer / stage->duration * -32768.0)) + 1.0) * 0.5;
+            title_angle = 0;
+            count_angle = (u16)-g_unk009c51fc;
+            count_scale = count_alpha;
+            break;
+        case 5:
+            brick_scale = 1.0f;
+            count_angle = 0;
+            title_alpha = 1.0f;
+            title_angle = 0;
+            title_scale = 1.0f;
+            count_alpha = 1.0f;
+            count_scale = 1.0f;
+            break;
+        case 6:
+        case 7:
+            title_alpha = 1.0f;
+            count_angle = 0;
+            title_scale = 1.0f;
+            title_angle = 0;
+            count_alpha = 1.0f;
+            count_scale = 1.0f;
+            if (stage->timer < 0.5f) {
+                brick_scale = NuSinApprox((i32)(stage->timer / 0.5f * 32768.0)) * 0.25 + 1.0;
+            } else {
+                brick_scale = 1.0f;
+            }
+            break;
+        case 8:
+            count_alpha = 1.0 - (1.0 - (NuSinApprox(0x4000 - (i32)(stage->timer / stage->duration * -32768.0)) + 1.0) * 0.5);
+            title_angle = g_unk009c51fc;
+            count_angle = (u16)-g_unk009c51fc;
+            title_alpha = count_alpha;
+            count_scale = count_alpha;
+            title_scale = count_alpha;
+            brick_scale = count_alpha;
+            break;
+    }
+    i32 displayed = packet->displayed_gold_bricks;
+    if (displayed > 1) {
+        FUN_0064c5a0(TTab[g_unk009cc7a8], title_angle, 0.0f, title_scale * g_unk00965b50, title_scale,
+                     ((u32)(title_alpha * 255.0) << 24) | 0xc8ff, 0);
+    } else {
+        FUN_0064c5a0(TTab[g_unk009cc7a4], title_angle, 0.0f, title_scale * g_unk00965b50, title_scale,
+                     ((u32)(title_alpha * 255.0) << 24) | 0xc8ff, 0);
+    }
+    u16 rotation = (u16)(NuFmod(g_unk00a94ff0.time_elapsed, 4.0f) * 0.25 * 65536.0);
+    DrawPanel3DObjectNoAlpha(0.0f, 0.0f, 1.0f, brick_scale, brick_scale, brick_scale, (u16)(NuSinApprox(rotation * 2) * 1820.0), rotation,
+                             0, (nuhspecial_s *)((Unk47c860Panel *)WORLD->lev_objs + 181), 2);
+    if (stage->state == 6 && stage->timer < 1.0f) {
+        FUN_0064c900(displayed, GOLDBRICKPOINTS, 0.0f, -g_unk00965b50 * count_scale, count_angle, count_scale, 0xbf00c8ff, stage->timer,
+                     1.0f);
+    } else {
+        FUN_0064c900(displayed, GOLDBRICKPOINTS, 0.0f, -g_unk00965b50 * count_scale, count_angle, count_scale,
+                     ((u32)(count_alpha * 255.0) << 24) | 0xc8ff, 0.0f, 0.0f);
+    }
+    if (Game_->gold_bricks > 0x3c) {
+        static const f32 phase = 1.0f;
+        CoinTotal_Draw(*packet->score, (STATSPOSY - g_unk0094280c) * title_alpha + g_unk0094280c, CoinTotalScale, 1, phase, 0xff, 0xbf, 0);
+    }
 }
 
 #include "../gameapi/gamepads_unk.h"
@@ -2132,123 +1926,103 @@ extern u32 g_unk0095e778;
 extern i32 g_unk00ad0884;
 
 void FUN_0047e030(STATUS_STAGE_s *ctx, STATUSPACKET_s *packet, f32 elapsed) {
-  i32 selected = 0;
-  i32 moved_up = 0;
-  i32 moved_down = 0;
-  if (ctx->state == 0) {
-    ctx->timer = elapsed + ctx->timer;
-    g_unk00ad0270 = 1;
-    if (ctx->timer >= 0.5f) {
-      for (i32 i = 0;
-           i < 2 && selected == 0 && moved_up == 0 && moved_down == 0; i++) {
-        GAMEPAD_s *pad = &GamePad[i];
-        if (packet->player_active[i] != 0) {
-          if (pad->buttons_pressed & g_unk0095e778) {
-            selected = 1;
-          } else if ((!(packet->flag_bits & 0x40) && (packet->flag_bits & 8) &&
-                      (packet->next_area == -1 ||
-                       (packet->area->flags & 2) != 0 ||
-                       Game_->areas[packet->next_area].open != 0)) ||
-                     (packet->flag_bits & 0x100) ||
-                     packet->challenge_state != 0 ||
-                     packet->mission_state != 0) {
-            if (g_unk00ad0884 > 0 && ((pad->left_pressed & g_unk0095e740) ||
-                                      (pad->buttons_pressed & g_unk0095e740))) {
-              GameAudio_PlaySfx(0x42, NULL, 0, 0);
-              g_unk00ad0884--;
-              moved_up = 1;
-            } else if (g_unk00ad0884 < 1 &&
-                       ((pad->left_pressed & g_unk0095e744) ||
-                        (pad->buttons_pressed & g_unk0095e744))) {
-              GameAudio_PlaySfx(0x42, NULL, 0, 0);
-              g_unk00ad0884++;
-              moved_down = 1;
+    i32 selected = 0;
+    i32 moved_up = 0;
+    i32 moved_down = 0;
+    if (ctx->state == 0) {
+        ctx->timer = elapsed + ctx->timer;
+        g_unk00ad0270 = 1;
+        if (ctx->timer >= 0.5f) {
+            for (i32 i = 0; i < 2 && selected == 0 && moved_up == 0 && moved_down == 0; i++) {
+                GAMEPAD_s *pad = &GamePad[i];
+                if (packet->player_active[i] != 0) {
+                    if (pad->buttons_pressed & g_unk0095e778) {
+                        selected = 1;
+                    } else if ((!(packet->flag_bits & 0x40) && (packet->flag_bits & 8) &&
+                                (packet->next_area == -1 || (packet->area->flags & 2) != 0 || Game_->areas[packet->next_area].open != 0)) ||
+                               (packet->flag_bits & 0x100) || packet->challenge_state != 0 || packet->mission_state != 0) {
+                        if (g_unk00ad0884 > 0 && ((pad->left_pressed & g_unk0095e740) || (pad->buttons_pressed & g_unk0095e740))) {
+                            GameAudio_PlaySfx(0x42, NULL, 0, 0);
+                            g_unk00ad0884--;
+                            moved_up = 1;
+                        } else if (g_unk00ad0884 < 1 && ((pad->left_pressed & g_unk0095e744) || (pad->buttons_pressed & g_unk0095e744))) {
+                            GameAudio_PlaySfx(0x42, NULL, 0, 0);
+                            g_unk00ad0884++;
+                            moved_down = 1;
+                        }
+                    }
+                }
             }
-          }
+            if (selected != 0) {
+                if ((packet->flag_bits & 8) && packet->next_area != -1 && !(packet->area->flags & 2) &&
+                    Game_->areas[packet->next_area].open == 0) {
+                    packet->choice = 1;
+                } else {
+                    packet->choice = (u8)g_unk00ad0884;
+                }
+                GameAudio_PlaySfx(0x43, NULL, 0, 0);
+                ctx->timer = 0.0f;
+                ctx->state = 1;
+                ctx->duration = 0.5f;
+            }
         }
-      }
-      if (selected != 0) {
-        if ((packet->flag_bits & 8) && packet->next_area != -1 &&
-            !(packet->area->flags & 2) &&
-            Game_->areas[packet->next_area].open == 0) {
-          packet->choice = 1;
-        } else {
-          packet->choice = (u8)g_unk00ad0884;
+    } else if (ctx->state == 1) {
+        f32 t = elapsed + ctx->timer;
+        ctx->timer = t;
+        if (ctx->timer > ctx->duration) {
+            NextStatusStage(packet);
         }
-        GameAudio_PlaySfx(0x43, NULL, 0, 0);
-        ctx->timer = 0.0f;
-        ctx->state = 1;
-        ctx->duration = 0.5f;
-      }
     }
-  } else if (ctx->state == 1) {
-    f32 t = elapsed + ctx->timer;
-    ctx->timer = t;
-    if (ctx->timer > ctx->duration) {
-      NextStatusStage(packet);
-    }
-  }
 }
 
 void FUN_0047e300(STATUS_STAGE_s *ctx, STATUSPACKET_s *player, i32 active) {
-  f32 x;
-  f32 y;
-  if (active == 0) {
-    return;
-  }
-  switch (ctx->state) {
-  case -1:
-    break;
-  case 0:
-    if (ctx->timer < 0.5f) {
-      x = NuSinApprox((i32)(ctx->timer * 2.0f * 16384.0));
-      FUN_0064f4d0(player, 0, x);
-    } else {
-      static const f32 full_scale = 1.0f;
-      x = full_scale;
-      FUN_0064f4d0(player, 1, x);
-      DrawPlayerIconPrompts(player->player_active[0], g_unk009cc8bc, 1.0f, -1,
-                            -1, -1, -1, player->player_active[1], g_unk009cc8bc,
-                            1.0f, -1, -1, -1, -1);
+    f32 x;
+    f32 y;
+    if (active == 0) {
+        return;
     }
-    y = NuSinApprox((i32)(x * 16384.0));
-    if (x > 0.0f ? 1 : 0) {
-      g_unk00ad0280 = 0.0f;
-      y = (f32)(y * (f64)kMiniKitEndSize);
-      g_unk00ad0274 = Game_->areas[player->area->index].minikit_count;
-      FUN_0064e870(kMiniKitX, kMiniKitY, 1.1f, y, y,
-                   Game_->areas[player->area->index].minikit_count, player,
-                   0.0f);
-      FUN_00650760(kTrueHeroX, -0.65f, 1.1f, y, y,
-                   Game_->true_hero_count[g_unk00ad02b4], player, 0.0f,
-                   g_unk00ad02b4);
-      CoinTotal_Draw(*player->score,
-                     (STATSPOSY - g_unk0094280c) + g_unk0094280c, 1.0f, 1, x,
-                     g_unk00965b58, g_unk00965b5c, g_unk00ad0a08);
+    switch (ctx->state) {
+        case -1:
+            break;
+        case 0:
+            if (ctx->timer < 0.5f) {
+                x = NuSinApprox((i32)(ctx->timer * 2.0f * 16384.0));
+                FUN_0064f4d0(player, 0, x);
+            } else {
+                static const f32 full_scale = 1.0f;
+                x = full_scale;
+                FUN_0064f4d0(player, 1, x);
+                DrawPlayerIconPrompts(player->player_active[0], g_unk009cc8bc, 1.0f, -1, -1, -1, -1, player->player_active[1],
+                                      g_unk009cc8bc, 1.0f, -1, -1, -1, -1);
+            }
+            y = NuSinApprox((i32)(x * 16384.0));
+            if (x > 0.0f ? 1 : 0) {
+                g_unk00ad0280 = 0.0f;
+                y = (f32)(y * (f64)kMiniKitEndSize);
+                g_unk00ad0274 = Game_->areas[player->area->index].minikit_count;
+                FUN_0064e870(kMiniKitX, kMiniKitY, 1.1f, y, y, Game_->areas[player->area->index].minikit_count, player, 0.0f);
+                FUN_00650760(kTrueHeroX, -0.65f, 1.1f, y, y, Game_->true_hero_count[g_unk00ad02b4], player, 0.0f, g_unk00ad02b4);
+                CoinTotal_Draw(*player->score, (STATSPOSY - g_unk0094280c) + g_unk0094280c, 1.0f, 1, x, g_unk00965b58, g_unk00965b5c,
+                               g_unk00ad0a08);
+            }
+            break;
+        case 1:
+        case 2:
+            x = 1.0f - NuSinApprox((i32)(ctx->timer / ctx->duration * 16384.0));
+            FUN_0064f4d0(player, 0, x);
+            y = NuSinApprox((i32)(x * 16384.0));
+            if (x > 0.0f ? 1 : 0) {
+                y = (f32)(y * (f64)kMiniKitEndSize);
+                g_unk00ad0274 = Game_->areas[player->area->index].minikit_count;
+                FUN_0064e870(kMiniKitX, kMiniKitY, 1.1f, y, y, Game_->areas[player->area->index].minikit_count, player, 0.0f);
+                FUN_00650760(kTrueHeroX, -0.65f, 1.1f, y, y, Game_->true_hero_count[g_unk00ad02b4], player, 0.0f, g_unk00ad02b4);
+                CoinTotal_Draw(*player->score, (STATSPOSY - g_unk0094280c) + g_unk0094280c, 1.0f, 1, x, g_unk00965b58, g_unk00965b5c,
+                               g_unk00ad0a08);
+            }
+            break;
+        default:
+            return;
     }
-    break;
-  case 1:
-  case 2:
-    x = 1.0f - NuSinApprox((i32)(ctx->timer / ctx->duration * 16384.0));
-    FUN_0064f4d0(player, 0, x);
-    y = NuSinApprox((i32)(x * 16384.0));
-    if (x > 0.0f ? 1 : 0) {
-      y = (f32)(y * (f64)kMiniKitEndSize);
-      g_unk00ad0274 = Game_->areas[player->area->index].minikit_count;
-      FUN_0064e870(kMiniKitX, kMiniKitY, 1.1f, y, y,
-                   Game_->areas[player->area->index].minikit_count, player,
-                   0.0f);
-      FUN_00650760(kTrueHeroX, -0.65f, 1.1f, y, y,
-                   Game_->true_hero_count[g_unk00ad02b4], player, 0.0f,
-                   g_unk00ad02b4);
-      CoinTotal_Draw(*player->score,
-                     (STATSPOSY - g_unk0094280c) + g_unk0094280c, 1.0f, 1, x,
-                     g_unk00965b58, g_unk00965b5c, g_unk00ad0a08);
-    }
-    break;
-  default:
-    return;
-  }
 }
 
 char *SetDrawGoldBrick(struct STATUSPACKET_s *packet, i32 unused);
@@ -2258,19 +2032,16 @@ void NewStatusRumbleBuzz(i32 pad, f32 duration, f32 delay, i32 mode);
 void FUN_006503e0(i32 choice);
 
 void FUN_0047e790(i32 unused, i32 a) {
-  NextStatusStage((struct STATUSPACKET_s *)a);
+    NextStatusStage((struct STATUSPACKET_s *)a);
 }
 
 struct SUIT_s;
 struct nuhspecial_s;
-void FUN_0061f8c0(i32 id, SUIT_s *name, f32 x, f32 y, f32 z, f32 scale,
-                  i32 special_index, f32 alpha_a, f32 alpha_b, i32 draw_icon,
+void FUN_0061f8c0(i32 id, SUIT_s *name, f32 x, f32 y, f32 z, f32 scale, i32 special_index, f32 alpha_a, f32 alpha_b, i32 draw_icon,
                   nuhspecial_s *special);
 #define FUN_0073c960(e) ((i32)(e))
-extern "C" void SmartTextEx(char *text, f32 x, f32 y, f32 z, f32 x_scale,
-                            f32 y_scale, f32 z_scale, u32 alignment, u8 red,
-                            u8 green, u8 blue, f32 max_width, i32 max_lines,
-                            void *message_box, i32 suppress_draw, i32 alpha);
+extern "C" void SmartTextEx(char *text, f32 x, f32 y, f32 z, f32 x_scale, f32 y_scale, f32 z_scale, u32 alignment, u8 red, u8 green,
+                            u8 blue, f32 max_width, i32 max_lines, void *message_box, i32 suppress_draw, i32 alpha);
 
 struct SUITTABLE_s;
 extern SUITTABLE_s *g_itemTable;
@@ -2280,296 +2051,272 @@ extern i16 id_ROBIN;
 extern u32 g_itemMask;
 
 void FUN_0047e7a0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
-  f32 previous = stage->timer;
-  if (stage->state >= 0) {
-    stage->timer = elapsed + stage->timer;
-  }
-  switch (stage->state) {
-  case -1:
-    return;
-  case 0:
-    g_unk009c5210 = 0;
-    g_unk009c51f8 = packet->fa8;
-    stage->duration = 0.15f;
-    stage->state = 1;
-    break;
-  case 1:
-    if (stage->timer >= stage->duration) {
-      g_unk009c5210++;
-      stage->timer = 0.0f;
+    f32 previous = stage->timer;
+    if (stage->state >= 0) {
+        stage->timer = elapsed + stage->timer;
     }
-    if (g_unk009c5210 < 10) {
-      break;
+    switch (stage->state) {
+        case -1:
+            return;
+        case 0:
+            g_unk009c5210 = 0;
+            g_unk009c51f8 = packet->fa8;
+            stage->duration = 0.15f;
+            stage->state = 1;
+            break;
+        case 1:
+            if (stage->timer >= stage->duration) {
+                g_unk009c5210++;
+                stage->timer = 0.0f;
+            }
+            if (g_unk009c5210 < 10) {
+                break;
+            }
+            stage->timer = 0.0f;
+            stage->duration = 3.0f;
+            stage->state = 2;
+            g_unk009c5210 = 0;
+            do {
+                if ((g_unk009c51f8 & (1 << g_unk009c5210)) == 0 && (g_itemMask & (1 << g_unk009c5210)) != 0) {
+                    stage->timer = 0.0f;
+                    PlaySfx("LegoClicks", 0);
+                    g_unk009c5214 = 0;
+                    break;
+                }
+                g_unk009c5210++;
+            } while (g_unk009c5210 < 10);
+            if (g_unk009c5210 == 10) {
+                stage->duration = 1.0f;
+                stage->state = 3;
+                stage->timer = 0.0f;
+            }
+            break;
+        case 2:
+            if (previous < 2.5f && stage->timer >= 2.5f) {
+                NewStatusRumbleBuzz(-1, 0.6f, 0.0f, 0);
+            } else if (stage->timer > stage->duration) {
+                g_unk009c51f8 |= 1 << g_unk009c5210;
+                for (g_unk009c5210++; g_unk009c5210 < 10; g_unk009c5210++) {
+                    if ((g_unk009c51f8 & (1 << g_unk009c5210)) == 0 && (g_itemMask & (1 << g_unk009c5210)) != 0) {
+                        stage->timer = 0.0f;
+                        PlaySfx("LegoClicks", 0);
+                        g_unk009c5214 = 0;
+                        break;
+                    }
+                }
+            }
+            if (g_unk009c5210 == 10) {
+                stage->duration = 1.0f;
+                stage->state = 3;
+                stage->timer = 0.0f;
+            }
+            break;
+        case 3:
+            if (stage->timer > stage->duration) {
+                NextStatusStage(packet);
+            }
+            break;
     }
-    stage->timer = 0.0f;
-    stage->duration = 3.0f;
-    stage->state = 2;
-    g_unk009c5210 = 0;
-    do {
-      if ((g_unk009c51f8 & (1 << g_unk009c5210)) == 0 &&
-          (g_itemMask & (1 << g_unk009c5210)) != 0) {
-        stage->timer = 0.0f;
-        PlaySfx("LegoClicks", 0);
-        g_unk009c5214 = 0;
-        break;
-      }
-      g_unk009c5210++;
-    } while (g_unk009c5210 < 10);
-    if (g_unk009c5210 == 10) {
-      stage->duration = 1.0f;
-      stage->state = 3;
-      stage->timer = 0.0f;
-    }
-    break;
-  case 2:
-    if (previous < 2.5f && stage->timer >= 2.5f) {
-      NewStatusRumbleBuzz(-1, 0.6f, 0.0f, 0);
-    } else if (stage->timer > stage->duration) {
-      g_unk009c51f8 |= 1 << g_unk009c5210;
-      for (g_unk009c5210++; g_unk009c5210 < 10; g_unk009c5210++) {
-        if ((g_unk009c51f8 & (1 << g_unk009c5210)) == 0 &&
-            (g_itemMask & (1 << g_unk009c5210)) != 0) {
-          stage->timer = 0.0f;
-          PlaySfx("LegoClicks", 0);
-          g_unk009c5214 = 0;
-          break;
-        }
-      }
-    }
-    if (g_unk009c5210 == 10) {
-      stage->duration = 1.0f;
-      stage->state = 3;
-      stage->timer = 0.0f;
-    }
-    break;
-  case 3:
-    if (stage->timer > stage->duration) {
-      NextStatusStage(packet);
-    }
-    break;
-  }
 }
 
 void FUN_0047ea60(STATUS_STAGE_s *stage, i32 unused, i32 draw) {
-  f32 x;
-  f32 y;
-  f32 alpha;
-  f32 radius;
-  f64 turn;
-  i32 i;
+    f32 x;
+    f32 y;
+    f32 alpha;
+    f32 radius;
+    f64 turn;
+    i32 i;
 
-  if (!draw) {
-    return;
-  }
-  switch (stage->state) {
-  case -1:
-  case 0:
-    return;
-  case 1:
-    for (i = 0; i <= g_unk009c5210; i++) {
-      i32 found = (1 << i) & g_unk009c51f8;
-      i32 id;
-      if (found) {
-        if (g_itemTable->items[i].type == 0x62) {
-          id = id_BATMAN;
-        } else {
-          id = id_ROBIN;
+    if (!draw) {
+        return;
+    }
+    switch (stage->state) {
+        case -1:
+        case 0:
+            return;
+        case 1:
+            for (i = 0; i <= g_unk009c5210; i++) {
+                i32 found = (1 << i) & g_unk009c51f8;
+                i32 id;
+                if (found) {
+                    if (g_itemTable->items[i].type == 0x62) {
+                        id = id_BATMAN;
+                    } else {
+                        id = id_ROBIN;
+                    }
+                } else {
+                    id = -1;
+                }
+                if (i == g_unk009c5210) {
+                    alpha = stage->timer / stage->duration;
+                    radius =
+                        (1.0 - (NuSinApprox(0x4000 - (i32)((f32)(stage->timer / stage->duration) * -32768.0)) + 1.0) * 0.5) * g_unk0093cd60;
+                    turn = i / 10.0;
+                    x = NuSinApprox((i32)(turn * 65536.0)) * radius;
+                    y = NuSinApprox(0x4000 - (i32)(turn * -65536.0)) * radius;
+                    FUN_0061f8c0(id, found ? &g_itemTable->items[i] : 0, x, y, 0.0f, alpha * 0.2f, 0x86, alpha, alpha, 1, 0);
+                } else {
+                    turn = i / 10.0;
+                    x = NuSinApprox((i32)(turn * 65536.0)) * g_unk0093cd60;
+                    y = NuSinApprox(0x4000 - (i32)(turn * -65536.0)) * g_unk0093cd60;
+                    FUN_0061f8c0(id, found ? &g_itemTable->items[i] : 0, x, y, 0.0f, 0.2f, 0x86, 1.0f, 1.0f, 1, 0);
+                }
+            }
+            break;
+        case 2: {
+            radius = g_unk0093cd60;
+            for (i = 0; i < 10; i++) {
+                i32 found = (1 << i) & g_unk009c51f8;
+                i32 id;
+                if (found) {
+                    if (g_itemTable->items[i].type == 0x62) {
+                        id = id_BATMAN;
+                    } else {
+                        id = id_ROBIN;
+                    }
+                } else {
+                    id = -1;
+                }
+                turn = i / 10.0;
+                x = NuSinApprox((i32)(turn * 65536.0)) * radius;
+                y = NuSinApprox(0x4000 - (i32)(turn * -65536.0)) * radius;
+                if (i != g_unk009c5210 || stage->timer < 2.5f) {
+                    FUN_0061f8c0(id, found ? &g_itemTable->items[i] : 0, x, y, 0.0f, 0.2f, 0x86, 1.0f, 1.0f, 1, 0);
+                }
+            }
+            i32 id;
+            SUIT_s *item = &g_itemTable->items[g_unk009c5210];
+            if (g_itemTable->items[g_unk009c5210].type == 0x62) {
+                id = id_BATMAN;
+            } else {
+                id = id_ROBIN;
+            }
+            if (stage->timer < 1.0f) {
+                f32 scale;
+                scale = alpha = stage->timer;
+                alpha = NuCosApprox((i32)(alpha * 16384.0 + 32768.0)) + 1.0;
+                FUN_0061f8c0(id, item, 0.0f, 0.0f, 0.0f, scale * 0.2f, 0x86, alpha, alpha, 1, 0);
+                SmartTextEx(TTab[*g_itemTable->items[g_unk009c5210].p10], 0.0f, kItemNameY, kPanelZ, 0.5f, 0.5f, 0.5f, 0, g_unk00965b58,
+                            g_unk00965b5c, g_unk00ad0a08, 1.7f, 1, 0, 0, (u16)(alpha * 128.0));
+            } else if (stage->timer < 2.0f) {
+                FUN_0061f8c0(id, item, 0.0f, 0.0f, 0.0f, 0.2f, 0x86, 1.0f, 1.0f, 1, 0);
+                SmartTextEx(TTab[*g_itemTable->items[g_unk009c5210].p10], 0.0f, kItemNameY, kPanelZ, 0.5f, 0.5f, 0.5f, 0, g_unk00965b58,
+                            g_unk00965b5c, g_unk00ad0a08, 1.7f, 1, 0, 0, 0x80);
+            } else if (stage->timer < 2.5f) {
+                f32 time = stage->timer - 2.0;
+                f32 slide = time * 2.0;
+                radius = (NuCosApprox((i32)(slide * 16384.0 + 32768.0)) + 1.0) * g_unk0093cd60;
+                FUN_0061f8c0(id, item, NuSinApprox((i32)((g_unk009c5210 / 10.0) * 65536.0)) * radius,
+                             NuSinApprox(0x4000 - (i32)((g_unk009c5210 / 10.0) * -65536.0)) * radius, 0.0f, 0.2f, 0x86, 1.0f, 1.0f, 1, 0);
+                time = time / 0.375;
+                if (time < 0.0f) {
+                    time = 0.0f;
+                } else if (time > 1.0f) {
+                    time = 1.0f;
+                }
+                time = NuCosApprox((i32)((1.0f - time) * 16384.0 + 32768.0)) + 1.0;
+                SmartTextEx(TTab[*g_itemTable->items[g_unk009c5210].p10], 0.0f, kItemNameY, kPanelZ, 0.5f, 0.5f, 0.5f, 0, g_unk00965b58,
+                            g_unk00965b5c, g_unk00ad0a08, 1.7f, 1, 0, 0, (u16)(time * 128.0));
+                if (!g_unk009c5218) {
+                    PlaySfx("Char_Icon_Slide", 0);
+                    g_unk009c5218 = 1;
+                }
+            } else {
+                x = NuSinApprox((i32)((g_unk009c5210 / 10.0) * 65536.0)) * g_unk0093cd60;
+                y = NuSinApprox(0x4000 - (i32)((g_unk009c5210 / 10.0) * -65536.0)) * g_unk0093cd60;
+                f32 scale = stage->timer - 2.5;
+                scale *= 2.0f;
+                scale = 1.0 - NuCosApprox((i32)(scale * 16384.0 + 49152.0));
+                scale = scale * 0.1f + 0.2f;
+                if (!g_unk009c5214) {
+                    PlaySfx("Char_Icon_App", 0);
+                    g_unk009c5214 = 1;
+                }
+                FUN_0061f8c0(id, &g_itemTable->items[g_unk009c5210], x, y, 0.0f, scale, 0x86, 1.0f, 1.0f, 1, 0);
+            }
+            break;
         }
-      } else {
-        id = -1;
-      }
-      if (i == g_unk009c5210) {
-        alpha = stage->timer / stage->duration;
-        radius =
-            (1.0 -
-             (NuSinApprox(0x4000 - (i32)((f32)(stage->timer / stage->duration) *
-                                         -32768.0)) +
-              1.0) *
-                 0.5) *
-            g_unk0093cd60;
-        turn = i / 10.0;
-        x = NuSinApprox((i32)(turn * 65536.0)) * radius;
-        y = NuSinApprox(0x4000 - (i32)(turn * -65536.0)) * radius;
-        FUN_0061f8c0(id, found ? &g_itemTable->items[i] : 0, x, y, 0.0f,
-                     alpha * 0.2f, 0x86, alpha, alpha, 1, 0);
-      } else {
-        turn = i / 10.0;
-        x = NuSinApprox((i32)(turn * 65536.0)) * g_unk0093cd60;
-        y = NuSinApprox(0x4000 - (i32)(turn * -65536.0)) * g_unk0093cd60;
-        FUN_0061f8c0(id, found ? &g_itemTable->items[i] : 0, x, y, 0.0f, 0.2f,
-                     0x86, 1.0f, 1.0f, 1, 0);
-      }
+        case 3:
+            for (i = 0; i < 10; i++) {
+                i32 found = (1 << i) & g_unk009c51f8;
+                i32 id;
+                if (found) {
+                    if (g_itemTable->items[i].type == 0x62) {
+                        id = id_BATMAN;
+                    } else {
+                        id = id_ROBIN;
+                    }
+                } else {
+                    id = -1;
+                }
+                alpha = 1.0f - stage->timer / stage->duration;
+                turn = i / 10.0;
+                x = NuSinApprox((i32)(turn * 65536.0)) * g_unk0093cd60;
+                y = NuSinApprox(0x4000 - (i32)(turn * -65536.0)) * g_unk0093cd60;
+                FUN_0061f8c0(id, found ? &g_itemTable->items[i] : 0, x, y, 0.0f, 0.2f, 0x86, alpha, alpha, 1, 0);
+            }
+            break;
     }
-    break;
-  case 2: {
-    radius = g_unk0093cd60;
-    for (i = 0; i < 10; i++) {
-      i32 found = (1 << i) & g_unk009c51f8;
-      i32 id;
-      if (found) {
-        if (g_itemTable->items[i].type == 0x62) {
-          id = id_BATMAN;
-        } else {
-          id = id_ROBIN;
-        }
-      } else {
-        id = -1;
-      }
-      turn = i / 10.0;
-      x = NuSinApprox((i32)(turn * 65536.0)) * radius;
-      y = NuSinApprox(0x4000 - (i32)(turn * -65536.0)) * radius;
-      if (i != g_unk009c5210 || stage->timer < 2.5f) {
-        FUN_0061f8c0(id, found ? &g_itemTable->items[i] : 0, x, y, 0.0f, 0.2f,
-                     0x86, 1.0f, 1.0f, 1, 0);
-      }
-    }
-    i32 id;
-    SUIT_s *item = &g_itemTable->items[g_unk009c5210];
-    if (g_itemTable->items[g_unk009c5210].type == 0x62) {
-      id = id_BATMAN;
-    } else {
-      id = id_ROBIN;
-    }
-    if (stage->timer < 1.0f) {
-      f32 scale;
-      scale = alpha = stage->timer;
-      alpha = NuCosApprox((i32)(alpha * 16384.0 + 32768.0)) + 1.0;
-      FUN_0061f8c0(id, item, 0.0f, 0.0f, 0.0f, scale * 0.2f, 0x86, alpha, alpha,
-                   1, 0);
-      SmartTextEx(TTab[*g_itemTable->items[g_unk009c5210].p10], 0.0f,
-                  kItemNameY, kPanelZ, 0.5f, 0.5f, 0.5f, 0, g_unk00965b58,
-                  g_unk00965b5c, g_unk00ad0a08, 1.7f, 1, 0, 0,
-                  (u16)(alpha * 128.0));
-    } else if (stage->timer < 2.0f) {
-      FUN_0061f8c0(id, item, 0.0f, 0.0f, 0.0f, 0.2f, 0x86, 1.0f, 1.0f, 1, 0);
-      SmartTextEx(TTab[*g_itemTable->items[g_unk009c5210].p10], 0.0f,
-                  kItemNameY, kPanelZ, 0.5f, 0.5f, 0.5f, 0, g_unk00965b58,
-                  g_unk00965b5c, g_unk00ad0a08, 1.7f, 1, 0, 0, 0x80);
-    } else if (stage->timer < 2.5f) {
-      f32 time = stage->timer - 2.0;
-      f32 slide = time * 2.0;
-      radius =
-          (NuCosApprox((i32)(slide * 16384.0 + 32768.0)) + 1.0) * g_unk0093cd60;
-      FUN_0061f8c0(
-          id, item,
-          NuSinApprox((i32)((g_unk009c5210 / 10.0) * 65536.0)) * radius,
-          NuSinApprox(0x4000 - (i32)((g_unk009c5210 / 10.0) * -65536.0)) *
-              radius,
-          0.0f, 0.2f, 0x86, 1.0f, 1.0f, 1, 0);
-      time = time / 0.375;
-      if (time < 0.0f) {
-        time = 0.0f;
-      } else if (time > 1.0f) {
-        time = 1.0f;
-      }
-      time = NuCosApprox((i32)((1.0f - time) * 16384.0 + 32768.0)) + 1.0;
-      SmartTextEx(TTab[*g_itemTable->items[g_unk009c5210].p10], 0.0f,
-                  kItemNameY, kPanelZ, 0.5f, 0.5f, 0.5f, 0, g_unk00965b58,
-                  g_unk00965b5c, g_unk00ad0a08, 1.7f, 1, 0, 0,
-                  (u16)(time * 128.0));
-      if (!g_unk009c5218) {
-        PlaySfx("Char_Icon_Slide", 0);
-        g_unk009c5218 = 1;
-      }
-    } else {
-      x = NuSinApprox((i32)((g_unk009c5210 / 10.0) * 65536.0)) * g_unk0093cd60;
-      y = NuSinApprox(0x4000 - (i32)((g_unk009c5210 / 10.0) * -65536.0)) *
-          g_unk0093cd60;
-      f32 scale = stage->timer - 2.5;
-      scale *= 2.0f;
-      scale = 1.0 - NuCosApprox((i32)(scale * 16384.0 + 49152.0));
-      scale = scale * 0.1f + 0.2f;
-      if (!g_unk009c5214) {
-        PlaySfx("Char_Icon_App", 0);
-        g_unk009c5214 = 1;
-      }
-      FUN_0061f8c0(id, &g_itemTable->items[g_unk009c5210], x, y, 0.0f, scale,
-                   0x86, 1.0f, 1.0f, 1, 0);
-    }
-    break;
-  }
-  case 3:
-    for (i = 0; i < 10; i++) {
-      i32 found = (1 << i) & g_unk009c51f8;
-      i32 id;
-      if (found) {
-        if (g_itemTable->items[i].type == 0x62) {
-          id = id_BATMAN;
-        } else {
-          id = id_ROBIN;
-        }
-      } else {
-        id = -1;
-      }
-      alpha = 1.0f - stage->timer / stage->duration;
-      turn = i / 10.0;
-      x = NuSinApprox((i32)(turn * 65536.0)) * g_unk0093cd60;
-      y = NuSinApprox(0x4000 - (i32)(turn * -65536.0)) * g_unk0093cd60;
-      FUN_0061f8c0(id, found ? &g_itemTable->items[i] : 0, x, y, 0.0f, 0.2f,
-                   0x86, alpha, alpha, 1, 0);
-    }
-    break;
-  }
 }
 
 extern i16 g_unk00ad0260[];
 i32 AddToCollection(i32 id);
 
 void FUN_0047f700(STATUS_STAGE_s *stage, STATUSPACKET_s *packet) {
-  if (stage->state <= 0) {
-    stage->state = 1;
-  }
-  while (g_unk00ad0260[stage->state - 1] != -1) {
-    AddToCollection(g_unk00ad0260[stage->state - 1]);
-    stage->state++;
-  }
-  NextStatusStage(packet);
+    if (stage->state <= 0) {
+        stage->state = 1;
+    }
+    while (g_unk00ad0260[stage->state - 1] != -1) {
+        AddToCollection(g_unk00ad0260[stage->state - 1]);
+        stage->state++;
+    }
+    NextStatusStage(packet);
 }
 
 void FUN_0047f770(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 dt) {
-  switch (stage->state) {
-  case -1:
-    break;
-  case 0:
-    stage->duration = 1.0f;
-    stage->timer += dt;
-    if (stage->timer >= stage->duration) {
-      stage->state = 1;
-      if (g_unk00ad0260[0] == -1) {
-        GameAudio_PlaySfx(0x45, 0, 0, 0);
-        NewStatusRumbleBuzz(-1, 0.6f, 0.0f, 0);
-        NextStatusStage(packet);
-      } else {
-        stage->timer = 0.0f;
-        stage->duration = 3.0f;
-      }
+    switch (stage->state) {
+        case -1:
+            break;
+        case 0:
+            stage->duration = 1.0f;
+            stage->timer += dt;
+            if (stage->timer >= stage->duration) {
+                stage->state = 1;
+                if (g_unk00ad0260[0] == -1) {
+                    GameAudio_PlaySfx(0x45, 0, 0, 0);
+                    NewStatusRumbleBuzz(-1, 0.6f, 0.0f, 0);
+                    NextStatusStage(packet);
+                } else {
+                    stage->timer = 0.0f;
+                    stage->duration = 3.0f;
+                }
+            }
+            break;
+        case 100:
+            stage->state = 101;
+            stage->timer = 0.0f;
+            stage->duration = 1.0f;
+            break;
+        case 101:
+            stage->timer += dt;
+            if (stage->timer >= stage->duration) {
+                NextStatusStage(packet);
+            }
+            break;
+        default:
+            stage->timer += dt;
+            if (stage->timer >= stage->duration) {
+                AddToCollection(g_unk00ad0260[stage->state - 1]);
+                PlaySfx("LegoClicks", 0);
+                stage->state++;
+                stage->timer = 0.0f;
+                stage->duration = 3.0f;
+                if (g_unk00ad0260[stage->state - 1] == -1) {
+                    stage->state = 100;
+                }
+            }
+            break;
     }
-    break;
-  case 100:
-    stage->state = 101;
-    stage->timer = 0.0f;
-    stage->duration = 1.0f;
-    break;
-  case 101:
-    stage->timer += dt;
-    if (stage->timer >= stage->duration) {
-      NextStatusStage(packet);
-    }
-    break;
-  default:
-    stage->timer += dt;
-    if (stage->timer >= stage->duration) {
-      AddToCollection(g_unk00ad0260[stage->state - 1]);
-      PlaySfx("LegoClicks", 0);
-      stage->state++;
-      stage->timer = 0.0f;
-      stage->duration = 3.0f;
-      if (g_unk00ad0260[stage->state - 1] == -1) {
-        stage->state = 100;
-      }
-    }
-    break;
-  }
 }
 
 struct COLLECTID;
@@ -2577,9 +2324,7 @@ struct APICHARACTERMODELLIST_s;
 struct TextResetView;
 
 COLLECTION_s *VehicleArea_GetCollection(AREADATA *area);
-void Collection_Draw(COLLECTION_s *collection, f32 x, f32 y, f32 scale,
-                     APICHARACTERMODELLIST_s *models, f32 alpha,
-                     i32 hide_selected);
+void Collection_Draw(COLLECTION_s *collection, f32 x, f32 y, f32 scale, APICHARACTERMODELLIST_s *models, f32 alpha, i32 hide_selected);
 i32 InCollectList_Index(i32 id, COLLECTID *list, i32 count);
 void Collection_GetPos(COLLECTION_s *collection, i32 id, float *x, float *y);
 i32 Text_SelectFont(WORLDINFO_s *t);
@@ -2592,173 +2337,166 @@ struct OPTIONSSAVE_s;
 extern OPTIONSSAVE_s *Game_OptionsSave;
 
 void FUN_0047f9b0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 draw) {
-  COLLECTION_s *collection = (packet->flag_bits & 0x80)
-                                 ? VehicleArea_GetCollection(packet->area)
-                                 : &g_unk009c48b8;
-  if (!draw)
-    return;
-  switch (stage->state) {
-  case -1:
-    break;
-  case 0: {
-    f32 start = -((1.0f - NuFabs(g_unk00964968)) + 1.0f);
-    f32 pos = (g_unk00964968 - start) *
-                  NuSinApprox(FUN_0073c960(
-                      NuFdiv(stage->timer, stage->duration) * 16384.0)) +
-              start;
-    Collection_Draw(collection, 0.0f, pos, collection->scale, 0, 1.0f, 0);
-    break;
-  }
-  case 100:
-  case 101: {
-    f32 fade;
-    if (stage->state <= 100)
-      fade = 1.0f;
-    else
-      fade = 1.0f - NuFdiv(stage->timer, stage->duration);
-    Collection_Draw(collection, 0.0f, g_unk00964968, collection->scale, 0, fade,
-                    0);
-    break;
-  }
-  default: {
-    i32 id = g_unk00ad0260[stage->state - 1];
-    if (id == -1)
-      break;
-    Collection_Draw(collection, 0.0f, g_unk00964968, collection->scale, 0, 1.0f,
-                    0);
-    f32 x = 0.0f;
-    f32 y = 0.5f;
-    f32 size = 0.4f;
-    f32 alpha;
-    f32 fade;
-    f32 px;
-    f32 py;
-    f32 t;
-    if (stage->timer < 0.5f) {
-      if (stage->timer > 0.25f && g_unk009c5214 == 0) {
-        PlaySfx("Char_Icon_App", 0);
-        g_unk009c5214 = 1;
-      }
-      px = 0.0f;
-      t = stage->timer * 2.0f;
-      alpha = t;
-      fade = NuSinApprox(FUN_0073c960(t * 16384.0));
-    } else if (stage->timer < 2.0f) {
-      fade = 1.0f;
-      alpha = 1.0f;
-      g_unk009c5214 = 0;
-      g_unk009c5218 = 0;
-    } else {
-      t = (f32)(stage->timer - 2.0);
-      alpha = 1.0f;
-      fade = 1.0f - NuSinApprox(FUN_0073c960(t * 16384.0));
-      if (g_unk009c5218 == 0) {
-        PlaySfx("Char_Icon_Slide", 0);
-        g_unk009c5218 = 1;
-      }
-      t = (f32)(1.0 -
-                (NuSinApprox(0x4000 - FUN_0073c960(t * -32768.0)) + 1.0f) *
-                    0.5);
-      if (InCollectList_Index(id, collection->list, collection->count) != -1) {
-        Collection_GetPos(collection, id, &px, &py);
-        f32 target = collection->scale * MissionPlayerIconSize;
-        if ((u8 *)Game_OptionsSave != 0 && Game_OptionsSave->widescreen != 0)
-          target = (f32)(target * 0.875);
-        x = x + (px - x) * t;
-        y = y + (py - y) * t;
-        size = size + (target - size) * t;
-      }
+    COLLECTION_s *collection = (packet->flag_bits & 0x80) ? VehicleArea_GetCollection(packet->area) : &g_unk009c48b8;
+    if (!draw) {
+        return;
     }
-    FUN_0061f8c0(id, 0, x, y, 0.0f, size, 0x86, alpha, alpha, 1, 0);
-    Text_SelectFont(WORLD);
-    SmartTextEx(TTab[(u32)CDataList[id].name_id], 0.0f, kCharacterNameY, 1.0f,
-                0.5f, 0.5f, 0.5f, 0, g_unk00965b58, g_unk00965b5c,
-                g_unk00ad0a08, 1.7f, 1, 0, 0, FUN_0073c960(fade * 128.0));
-    TextResetState_0059eee0(WORLD);
-    break;
-  }
-  }
+    switch (stage->state) {
+        case -1:
+            break;
+        case 0: {
+            f32 start = -((1.0f - NuFabs(g_unk00964968)) + 1.0f);
+            f32 pos = (g_unk00964968 - start) * NuSinApprox(FUN_0073c960(NuFdiv(stage->timer, stage->duration) * 16384.0)) + start;
+            Collection_Draw(collection, 0.0f, pos, collection->scale, 0, 1.0f, 0);
+            break;
+        }
+        case 100:
+        case 101: {
+            f32 fade;
+            if (stage->state <= 100) {
+                fade = 1.0f;
+            } else {
+                fade = 1.0f - NuFdiv(stage->timer, stage->duration);
+            }
+            Collection_Draw(collection, 0.0f, g_unk00964968, collection->scale, 0, fade, 0);
+            break;
+        }
+        default: {
+            i32 id = g_unk00ad0260[stage->state - 1];
+            if (id == -1) {
+                break;
+            }
+            Collection_Draw(collection, 0.0f, g_unk00964968, collection->scale, 0, 1.0f, 0);
+            f32 x = 0.0f;
+            f32 y = 0.5f;
+            f32 size = 0.4f;
+            f32 alpha;
+            f32 fade;
+            f32 px;
+            f32 py;
+            f32 t;
+            if (stage->timer < 0.5f) {
+                if (stage->timer > 0.25f && g_unk009c5214 == 0) {
+                    PlaySfx("Char_Icon_App", 0);
+                    g_unk009c5214 = 1;
+                }
+                px = 0.0f;
+                t = stage->timer * 2.0f;
+                alpha = t;
+                fade = NuSinApprox(FUN_0073c960(t * 16384.0));
+            } else if (stage->timer < 2.0f) {
+                fade = 1.0f;
+                alpha = 1.0f;
+                g_unk009c5214 = 0;
+                g_unk009c5218 = 0;
+            } else {
+                t = (f32)(stage->timer - 2.0);
+                alpha = 1.0f;
+                fade = 1.0f - NuSinApprox(FUN_0073c960(t * 16384.0));
+                if (g_unk009c5218 == 0) {
+                    PlaySfx("Char_Icon_Slide", 0);
+                    g_unk009c5218 = 1;
+                }
+                t = (f32)(1.0 - (NuSinApprox(0x4000 - FUN_0073c960(t * -32768.0)) + 1.0f) * 0.5);
+                if (InCollectList_Index(id, collection->list, collection->count) != -1) {
+                    Collection_GetPos(collection, id, &px, &py);
+                    f32 target = collection->scale * MissionPlayerIconSize;
+                    if ((u8 *)Game_OptionsSave != 0 && Game_OptionsSave->widescreen != 0) {
+                        target = (f32)(target * 0.875);
+                    }
+                    x = x + (px - x) * t;
+                    y = y + (py - y) * t;
+                    size = size + (target - size) * t;
+                }
+            }
+            FUN_0061f8c0(id, 0, x, y, 0.0f, size, 0x86, alpha, alpha, 1, 0);
+            Text_SelectFont(WORLD);
+            SmartTextEx(TTab[(u32)CDataList[id].name_id], 0.0f, kCharacterNameY, 1.0f, 0.5f, 0.5f, 0.5f, 0, g_unk00965b58, g_unk00965b5c,
+                        g_unk00ad0a08, 1.7f, 1, 0, 0, FUN_0073c960(fade * 128.0));
+            TextResetState_0059eee0(WORLD);
+            break;
+        }
+    }
 }
 
 void FUN_0047ff80(STATUS_STAGE_s *stage, STATUSPACKET_s *packet) {
-  if (stage->type == 0x1a && packet->mission_state == 2) {
-    *packet->score = packet->reward_score;
-  }
-  if (stage->type == 0x17 && packet->challenge_state == 2) {
-    *packet->score = packet->reward_score;
-  }
-  NextStatusStage(packet);
+    if (stage->type == 0x1a && packet->mission_state == 2) {
+        *packet->score = packet->reward_score;
+    }
+    if (stage->type == 0x17 && packet->challenge_state == 2) {
+        *packet->score = packet->reward_score;
+    }
+    NextStatusStage(packet);
 }
 
 void FUN_0047ffe0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
-  switch (stage->state) {
-  case 0:
-    stage->state = 1;
-    stage->timer = 0.0f;
-    g_unk009c51fc = 0;
-    stage->duration = 4.5f;
-    break;
-  case 1: {
-    SetDrawGoldBrick(packet, 1);
-    f32 previous = stage->timer;
-    stage->timer += elapsed;
-    if (stage->timer < 0.5f) {
-      g_unk009c51fc += (i16)((f64)elapsed * 65536.0 * 4.0);
-    } else if (stage->timer < 1.0f) {
-      g_unk009c51fc = 0;
-    } else if (stage->timer < 1.5f) {
-      g_unk009c51fc += (i16)((f64)elapsed * 65536.0 * 4.0);
-    } else if (stage->timer > stage->duration - 0.5) {
-      g_unk009c51fc += (i16)((f64)elapsed * 65536.0 * 4.0);
-    } else {
-      g_unk009c51fc = 0;
+    switch (stage->state) {
+        case 0:
+            stage->state = 1;
+            stage->timer = 0.0f;
+            g_unk009c51fc = 0;
+            stage->duration = 4.5f;
+            break;
+        case 1: {
+            SetDrawGoldBrick(packet, 1);
+            f32 previous = stage->timer;
+            stage->timer += elapsed;
+            if (stage->timer < 0.5f) {
+                g_unk009c51fc += (i16)((f64)elapsed * 65536.0 * 4.0);
+            } else if (stage->timer < 1.0f) {
+                g_unk009c51fc = 0;
+            } else if (stage->timer < 1.5f) {
+                g_unk009c51fc += (i16)((f64)elapsed * 65536.0 * 4.0);
+            } else if (stage->timer > stage->duration - 0.5) {
+                g_unk009c51fc += (i16)((f64)elapsed * 65536.0 * 4.0);
+            } else {
+                g_unk009c51fc = 0;
+            }
+            if (stage->timer >= stage->duration) {
+                if (packet->stage->type == 0x1a && packet->mission_state == 2) {
+                    *packet->score = packet->reward_score;
+                }
+                if (packet->stage->type == 0x17 && packet->challenge_state == 2) {
+                    *packet->score = packet->reward_score;
+                }
+                NextStatusStage(packet);
+                return;
+            }
+            if (previous < 0.5f && stage->timer >= 0.5f) {
+                if (packet->stage->type == 0x17 && packet->challenge_state == 3) {
+                    GameAudio_PlaySfx(0x45, 0, 0, 0);
+                } else if (packet->stage->type == 0x1a && packet->mission_state == 3) {
+                    GameAudio_PlaySfx(0x45, 0, 0, 0);
+                } else {
+                    GameAudio_PlaySfx(0x3e, 0, 0, 0);
+                }
+                NewStatusRumbleBuzz(-1, 0.6f, 0.0f, 0);
+                return;
+            }
+            if (previous < 1.5f && stage->timer >= 1.5f) {
+                if (packet->stage->type == 0x17 && packet->challenge_state == 3) {
+                    GameAudio_PlaySfx(0x45, 0, 0, 0);
+                } else if (packet->stage->type == 0x1a && packet->mission_state == 3) {
+                    GameAudio_PlaySfx(0x45, 0, 0, 0);
+                } else {
+                    GameAudio_PlaySfx(0x3e, 0, 0, 0);
+                }
+                NewStatusRumbleBuzz(-1, 0.6f, 0.0f, 0);
+                return;
+            }
+            if ((packet->stage->type == 0x1a && packet->mission_state == 2) || (stage->type == 0x17 && packet->challenge_state == 2)) {
+                f32 reward_end = stage->duration - kRewardFadeTime;
+                if (previous < reward_end && stage->timer >= reward_end) {
+                    CoinTotalScale = 1.5f;
+                    NewStatusRumbleBuzz(-1, 0.0f, 0.1f, 0);
+                    PlaySfx("Shop_BuyCheat", 0);
+                } else if (stage->timer >= kRewardFadeTime && stage->timer < reward_end) {
+                    PlaySfx("PickupCoin", 0);
+                }
+            }
+            break;
+        }
     }
-    if (stage->timer >= stage->duration) {
-      if (packet->stage->type == 0x1a && packet->mission_state == 2) {
-        *packet->score = packet->reward_score;
-      }
-      if (packet->stage->type == 0x17 && packet->challenge_state == 2) {
-        *packet->score = packet->reward_score;
-      }
-      NextStatusStage(packet);
-      return;
-    }
-    if (previous < 0.5f && stage->timer >= 0.5f) {
-      if (packet->stage->type == 0x17 && packet->challenge_state == 3) {
-        GameAudio_PlaySfx(0x45, 0, 0, 0);
-      } else if (packet->stage->type == 0x1a && packet->mission_state == 3) {
-        GameAudio_PlaySfx(0x45, 0, 0, 0);
-      } else {
-        GameAudio_PlaySfx(0x3e, 0, 0, 0);
-      }
-      NewStatusRumbleBuzz(-1, 0.6f, 0.0f, 0);
-      return;
-    }
-    if (previous < 1.5f && stage->timer >= 1.5f) {
-      if (packet->stage->type == 0x17 && packet->challenge_state == 3) {
-        GameAudio_PlaySfx(0x45, 0, 0, 0);
-      } else if (packet->stage->type == 0x1a && packet->mission_state == 3) {
-        GameAudio_PlaySfx(0x45, 0, 0, 0);
-      } else {
-        GameAudio_PlaySfx(0x3e, 0, 0, 0);
-      }
-      NewStatusRumbleBuzz(-1, 0.6f, 0.0f, 0);
-      return;
-    }
-    if ((packet->stage->type == 0x1a && packet->mission_state == 2) ||
-        (stage->type == 0x17 && packet->challenge_state == 2)) {
-      f32 reward_end = stage->duration - kRewardFadeTime;
-      if (previous < reward_end && stage->timer >= reward_end) {
-        CoinTotalScale = 1.5f;
-        NewStatusRumbleBuzz(-1, 0.0f, 0.1f, 0);
-        PlaySfx("Shop_BuyCheat", 0);
-      } else if (stage->timer >= kRewardFadeTime && stage->timer < reward_end) {
-        PlaySfx("PickupCoin", 0);
-      }
-    }
-    break;
-  }
-  }
 }
 
 extern i16 g_unk009cc74c;
@@ -2770,262 +2508,233 @@ extern i16 g_unk009cc6f4;
 extern i16 g_unk009cc70c;
 
 extern AREADATA *ADataList;
-void FUN_0064c5a0(void *text, u16 angle, f32 x, f32 y, f32 scale, u32 colour,
-                  i32 mode);
+void FUN_0064c5a0(void *text, u16 angle, f32 x, f32 y, f32 scale, u32 colour, i32 mode);
 void IncreaseScore(u32 *total, unsigned __int64 amount, i32 apply_multiplier);
-void CoinTotal_Draw(i32 total, f32 y, f32 scale, i32 remember_positions,
-                    f32 icon_phase, i32 red, i32 green, i32 blue);
-void Text_MakeTime(float time, i32 show_hours, i32 show_minutes,
-                   i32 show_centiseconds, char *text);
-extern "C" void Text3D(char *text, f32 x, f32 y, f32 z, f32 x_scale,
-                       f32 y_scale, f32 z_scale, u32 alignment, u8 red,
-                       u8 green, u8 blue);
+void CoinTotal_Draw(i32 total, f32 y, f32 scale, i32 remember_positions, f32 icon_phase, i32 red, i32 green, i32 blue);
+void Text_MakeTime(float time, i32 show_hours, i32 show_minutes, i32 show_centiseconds, char *text);
+extern "C" void Text3D(char *text, f32 x, f32 y, f32 z, f32 x_scale, f32 y_scale, f32 z_scale, u32 alignment, u8 red, u8 green, u8 blue);
 
-#define STATUS_RGBA(r, g, b, a)                                                \
-  (((((((b) & 0xff) | ((a) << 8)) << 8) | ((g) & 0xff)) << 8) | ((r) & 0xff))
+#define STATUS_RGBA(r, g, b, a) (((((((b) & 0xff) | ((a) << 8)) << 8) | ((g) & 0xff)) << 8) | ((r) & 0xff))
 
 void FUN_00480420(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current) {
-  char text[256];
-  if (current == 0) {
-    return;
-  }
-  if (stage->state > 0) {
-    f32 alpha1;
-    f32 scale1;
-    f32 alpha2;
-    f32 scale2;
-    u16 angle1;
-    u16 angle2;
-    if (stage->timer < 0.5f) {
-      scale1 = alpha1 = stage->timer / 0.5f;
-      angle1 = g_unk009c51fc;
-      angle2 = 0;
-      alpha2 = 0.0f;
-      scale2 = 0.0f;
-    } else if (stage->timer < 1.0f) {
-      angle1 = 0;
-      angle2 = 0;
-      alpha1 = 1.0f;
-      scale1 = 1.0f;
-      alpha2 = 0.0f;
-      scale2 = 0.0f;
-    } else if (stage->timer < 1.5f) {
-      alpha1 = 1.0f;
-      angle1 = 0;
-      scale1 = 1.0f;
-      angle2 = (u16)-g_unk009c51fc;
-      scale2 = alpha2 = (stage->timer - 1.0) / 0.5f;
-    } else if (stage->timer > stage->duration - 0.5) {
-      alpha2 = stage->duration - stage->timer;
-      angle1 = g_unk009c51fc;
-      angle2 = (u16)-g_unk009c51fc;
-      alpha2 = alpha2 / 0.5f;
-      scale2 = alpha2;
-      alpha1 = alpha2;
-      scale1 = alpha2;
-    } else {
-      angle2 = 0;
-      angle1 = 0;
-      alpha2 = 1.0f;
-      scale2 = 1.0f;
-      alpha1 = 1.0f;
-      scale1 = 1.0f;
+    char text[256];
+    if (current == 0) {
+        return;
     }
-    if (alpha1 > 0.0f) {
-      i32 a1 = alpha1 * 255.0;
-      i32 a2 = alpha2 * 255.0;
-      if (stage->type == 0xd) {
-        FUN_0064c5a0(
-            TTab[g_unk009cc74c], angle1, 0.0f, scale1 * g_unk00965b50, scale1,
-            STATUS_RGBA(g_unk00965b58, g_unk00965b5c, g_unk00ad0a08, a1), 0);
-        FUN_0064c5a0(
-            TTab[g_unk009cc750], angle2, 0.0f, -g_unk00965b50 * scale2, scale2,
-            STATUS_RGBA(g_unk00965b58, g_unk00965b5c, g_unk00ad0a08, a2), 0);
-      } else if (stage->type == 8) {
-        FUN_0064c5a0(
-            TTab[g_unk009cca78], angle1, 0.0f, scale1 * g_unk00965b50, scale1,
-            STATUS_RGBA(g_unk00965b58, g_unk00965b5c, g_unk00ad0a08, a1), 0);
-        FUN_0064c5a0(
-            TTab[g_unk009cca7c], angle2, 0.0f, -g_unk00965b50 * scale2, scale2,
-            STATUS_RGBA(g_unk00965b58, g_unk00965b5c, g_unk00ad0a08, a2), 0);
-      } else if (stage->type == 0x17) {
-        i32 red;
-        i32 green;
-        i32 blue;
-        if (packet->challenge_state == 2) {
-          red = green = blue = 0xff;
+    if (stage->state > 0) {
+        f32 alpha1;
+        f32 scale1;
+        f32 alpha2;
+        f32 scale2;
+        u16 angle1;
+        u16 angle2;
+        if (stage->timer < 0.5f) {
+            scale1 = alpha1 = stage->timer / 0.5f;
+            angle1 = g_unk009c51fc;
+            angle2 = 0;
+            alpha2 = 0.0f;
+            scale2 = 0.0f;
+        } else if (stage->timer < 1.0f) {
+            angle1 = 0;
+            angle2 = 0;
+            alpha1 = 1.0f;
+            scale1 = 1.0f;
+            alpha2 = 0.0f;
+            scale2 = 0.0f;
+        } else if (stage->timer < 1.5f) {
+            alpha1 = 1.0f;
+            angle1 = 0;
+            scale1 = 1.0f;
+            angle2 = (u16)-g_unk009c51fc;
+            scale2 = alpha2 = (stage->timer - 1.0) / 0.5f;
+        } else if (stage->timer > stage->duration - 0.5) {
+            alpha2 = stage->duration - stage->timer;
+            angle1 = g_unk009c51fc;
+            angle2 = (u16)-g_unk009c51fc;
+            alpha2 = alpha2 / 0.5f;
+            scale2 = alpha2;
+            alpha1 = alpha2;
+            scale1 = alpha2;
         } else {
-          red = g_unk00965b58;
-          green = g_unk00965b5c;
-          blue = g_unk00ad0a08;
+            angle2 = 0;
+            angle1 = 0;
+            alpha2 = 1.0f;
+            scale2 = 1.0f;
+            alpha1 = 1.0f;
+            scale1 = 1.0f;
         }
-        FUN_0064c5a0(TTab[g_unk009cc898], angle2, 0.0f, scale2 * g_unk00965b50,
-                     scale2, STATUS_RGBA(red, green, blue, a2), 0);
-      } else if (stage->type == 0x1a) {
-        i32 red;
-        i32 green;
-        i32 blue;
-        i32 id;
-        if (packet->mission_state == 2) {
-          id = g_unk009cc6f4;
-          red = green = blue = 0xff;
-        } else {
-          red = g_unk00965b58;
-          green = g_unk00965b5c;
-          blue = g_unk00ad0a08;
-          id = g_unk009cc70c;
+        if (alpha1 > 0.0f) {
+            i32 a1 = alpha1 * 255.0;
+            i32 a2 = alpha2 * 255.0;
+            if (stage->type == 0xd) {
+                FUN_0064c5a0(TTab[g_unk009cc74c], angle1, 0.0f, scale1 * g_unk00965b50, scale1,
+                             STATUS_RGBA(g_unk00965b58, g_unk00965b5c, g_unk00ad0a08, a1), 0);
+                FUN_0064c5a0(TTab[g_unk009cc750], angle2, 0.0f, -g_unk00965b50 * scale2, scale2,
+                             STATUS_RGBA(g_unk00965b58, g_unk00965b5c, g_unk00ad0a08, a2), 0);
+            } else if (stage->type == 8) {
+                FUN_0064c5a0(TTab[g_unk009cca78], angle1, 0.0f, scale1 * g_unk00965b50, scale1,
+                             STATUS_RGBA(g_unk00965b58, g_unk00965b5c, g_unk00ad0a08, a1), 0);
+                FUN_0064c5a0(TTab[g_unk009cca7c], angle2, 0.0f, -g_unk00965b50 * scale2, scale2,
+                             STATUS_RGBA(g_unk00965b58, g_unk00965b5c, g_unk00ad0a08, a2), 0);
+            } else if (stage->type == 0x17) {
+                i32 red;
+                i32 green;
+                i32 blue;
+                if (packet->challenge_state == 2) {
+                    red = green = blue = 0xff;
+                } else {
+                    red = g_unk00965b58;
+                    green = g_unk00965b5c;
+                    blue = g_unk00ad0a08;
+                }
+                FUN_0064c5a0(TTab[g_unk009cc898], angle2, 0.0f, scale2 * g_unk00965b50, scale2, STATUS_RGBA(red, green, blue, a2), 0);
+            } else if (stage->type == 0x1a) {
+                i32 red;
+                i32 green;
+                i32 blue;
+                i32 id;
+                if (packet->mission_state == 2) {
+                    id = g_unk009cc6f4;
+                    red = green = blue = 0xff;
+                } else {
+                    red = g_unk00965b58;
+                    green = g_unk00965b5c;
+                    blue = g_unk00ad0a08;
+                    id = g_unk009cc70c;
+                }
+                FUN_0064c5a0(TTab[id], angle2, 0.0f, 0.0f, g_unk0093cc50, STATUS_RGBA(red, green, blue, a2), 0);
+            }
         }
-        FUN_0064c5a0(TTab[id], angle2, 0.0f, 0.0f, g_unk0093cc50,
-                     STATUS_RGBA(red, green, blue, a2), 0);
-      }
     }
-  }
-  if (stage->type == 0x17 || stage->type == 0x1a) {
-    if ((stage->type == 0x1a && packet->mission_state == 2) ||
-        (stage->type == 0x17 && packet->challenge_state == 2)) {
-      f32 progress;
-      f32 slide;
-      f32 coin_slide;
-      u32 score;
-      f32 time;
-      if (stage->timer < kRewardFadeTime) {
-        slide = stage->timer / 0.7f;
-        progress = 0.0f;
-      } else {
-        time = stage->duration - kRewardFadeTime;
-        if (stage->timer < time) {
-          slide = 1.0f;
-          progress =
-              (stage->timer - kRewardFadeTime) / (time - kRewardFadeTime);
-        } else {
-          slide = 1.0f - (stage->timer - time) / kRewardFadeTime;
-          progress = 1.0f;
+    if (stage->type == 0x17 || stage->type == 0x1a) {
+        if ((stage->type == 0x1a && packet->mission_state == 2) || (stage->type == 0x17 && packet->challenge_state == 2)) {
+            f32 progress;
+            f32 slide;
+            f32 coin_slide;
+            u32 score;
+            f32 time;
+            if (stage->timer < kRewardFadeTime) {
+                slide = stage->timer / 0.7f;
+                progress = 0.0f;
+            } else {
+                time = stage->duration - kRewardFadeTime;
+                if (stage->timer < time) {
+                    slide = 1.0f;
+                    progress = (stage->timer - kRewardFadeTime) / (time - kRewardFadeTime);
+                } else {
+                    slide = 1.0f - (stage->timer - time) / kRewardFadeTime;
+                    progress = 1.0f;
+                }
+            }
+            coin_slide = slide;
+            if (stage->timer >= kRewardFadeTime) {
+                coin_slide = 1.0f;
+            }
+            score = packet->original_score;
+            IncreaseScore(&score, (i64)((u32)(packet->reward_score - packet->original_score) * progress), 0);
+            CoinTotal_Draw(score, (STATSPOSY - g_unk0094280c) * NuSinApprox((i32)(coin_slide * 16384.0)) + g_unk0094280c, CoinTotalScale, 1,
+                           1.0f, g_unk00965b58, g_unk00965b5c, g_unk00ad0a08);
+            if (stage->type == 0x1a) {
+                time = packet->mission->time - packet->elapsed_time;
+                if (time < 0.0f) {
+                    time = 0.0f;
+                }
+                Text_MakeTime((1.0f - progress) * time, 0, 1, 1, text);
+                Text3D(text, 0.0f, -((STATSPOSY - g_unk0094280c) * NuSinApprox((i32)(slide * 16384.0)) + g_unk0094280c), kPanelZ, 0.6f,
+                       0.6f, 0.6f, 0, g_unk00965b58, g_unk00965b5c, g_unk00ad0a08);
+            }
+            if (stage->type == 0x17) {
+                time = ADataList[packet->area_id].challenge_trial_time - packet->elapsed_time;
+                if (time < 0.0f) {
+                    time = 0.0f;
+                }
+                Text_MakeTime((1.0f - progress) * time, 0, 1, 1, text);
+                Text3D(text, 0.0f, -((STATSPOSY - g_unk0094280c) * NuSinApprox((i32)(slide * 16384.0)) + g_unk0094280c), kPanelZ, 0.6f,
+                       0.6f, 0.6f, 0, g_unk00965b58, g_unk00965b5c, g_unk00ad0a08);
+            }
         }
-      }
-      coin_slide = slide;
-      if (stage->timer >= kRewardFadeTime) {
-        coin_slide = 1.0f;
-      }
-      score = packet->original_score;
-      IncreaseScore(&score,
-                    (i64)((u32)(packet->reward_score - packet->original_score) *
-                          progress),
-                    0);
-      CoinTotal_Draw(score,
-                     (STATSPOSY - g_unk0094280c) *
-                             NuSinApprox((i32)(coin_slide * 16384.0)) +
-                         g_unk0094280c,
-                     CoinTotalScale, 1, 1.0f, g_unk00965b58, g_unk00965b5c,
-                     g_unk00ad0a08);
-      if (stage->type == 0x1a) {
-        time = packet->mission->time - packet->elapsed_time;
-        if (time < 0.0f) {
-          time = 0.0f;
-        }
-        Text_MakeTime((1.0f - progress) * time, 0, 1, 1, text);
-        Text3D(text, 0.0f,
-               -((STATSPOSY - g_unk0094280c) *
-                     NuSinApprox((i32)(slide * 16384.0)) +
-                 g_unk0094280c),
-               kPanelZ, 0.6f, 0.6f, 0.6f, 0, g_unk00965b58, g_unk00965b5c,
-               g_unk00ad0a08);
-      }
-      if (stage->type == 0x17) {
-        time = ADataList[packet->area_id].challenge_trial_time -
-               packet->elapsed_time;
-        if (time < 0.0f) {
-          time = 0.0f;
-        }
-        Text_MakeTime((1.0f - progress) * time, 0, 1, 1, text);
-        Text3D(text, 0.0f,
-               -((STATSPOSY - g_unk0094280c) *
-                     NuSinApprox((i32)(slide * 16384.0)) +
-                 g_unk0094280c),
-               kPanelZ, 0.6f, 0.6f, 0.6f, 0, g_unk00965b58, g_unk00965b5c,
-               g_unk00ad0a08);
-      }
     }
-  }
 }
 
 void Unk_00480db0(void *stage, STATUSPACKET_s *packet) {
-  NextStatusStage(packet);
+    NextStatusStage(packet);
 }
 
 void FUN_00480dc0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
-  switch (stage->state) {
-  case 0:
-    stage->timer = 0.0f;
-    stage->state = 1;
-    stage->duration = packet->newly_completed != 0 ? 4.0f : 0.5f;
-    g_unk00ad0270 = 1;
-    break;
-  case 1: {
-    f32 previous = stage->timer;
-    f32 now = stage->timer + elapsed;
-    stage->timer = now;
-    if (stage->duration <= now) {
-      NextStatusStage(packet);
-    } else if (packet->newly_completed != 0 && previous < 0.5f && now >= 0.5f) {
-      GameAudio_PlaySfx(0x3e, 0, 0, 0);
-      NewStatusRumbleBuzz(-1, 0.6f, 0.0f, 0);
+    switch (stage->state) {
+        case 0:
+            stage->timer = 0.0f;
+            stage->state = 1;
+            stage->duration = packet->newly_completed != 0 ? 4.0f : 0.5f;
+            g_unk00ad0270 = 1;
+            break;
+        case 1: {
+            f32 previous = stage->timer;
+            f32 now = stage->timer + elapsed;
+            stage->timer = now;
+            if (stage->duration <= now) {
+                NextStatusStage(packet);
+            } else if (packet->newly_completed != 0 && previous < 0.5f && now >= 0.5f) {
+                GameAudio_PlaySfx(0x3e, 0, 0, 0);
+                NewStatusRumbleBuzz(-1, 0.6f, 0.0f, 0);
+            }
+            break;
+        }
     }
-    break;
-  }
-  }
 }
 
 void FUN_00480f10(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current) {
-  if (current == 0) {
-    return;
-  }
-  if (stage->state > 0 && packet->newly_completed != 0) {
-    f32 alpha;
-    if (stage->timer < 0.5f) {
-      alpha = (f64)stage->timer * 2.0;
-    } else if (stage->timer < 3.5) {
-      alpha = 1.0f;
-    } else {
-      alpha = 1.0 - ((f64)stage->timer - 3.5) * 2.0;
+    if (current == 0) {
+        return;
     }
-    if (alpha > 0.0f) {
-      i32 opacity = (i32)((f64)alpha * 128.0);
-      SmartTextEx(TTab[g_unk009cc74c], 0.0f, 0.5f, 1.0f, g_unk0093cc50,
-                  g_unk0093cc50, g_unk0093cc50, 0, g_unk00965b58, g_unk00965b5c,
-                  g_unk00ad0a08, 1.7f, 1, 0, 0, opacity);
+    if (stage->state > 0 && packet->newly_completed != 0) {
+        f32 alpha;
+        if (stage->timer < 0.5f) {
+            alpha = (f64)stage->timer * 2.0;
+        } else if (stage->timer < 3.5) {
+            alpha = 1.0f;
+        } else {
+            alpha = 1.0 - ((f64)stage->timer - 3.5) * 2.0;
+        }
+        if (alpha > 0.0f) {
+            i32 opacity = (i32)((f64)alpha * 128.0);
+            SmartTextEx(TTab[g_unk009cc74c], 0.0f, 0.5f, 1.0f, g_unk0093cc50, g_unk0093cc50, g_unk0093cc50, 0, g_unk00965b58, g_unk00965b5c,
+                        g_unk00ad0a08, 1.7f, 1, 0, 0, opacity);
+        }
     }
-  }
 }
 
-void Unk_00481060(void) {}
+void Unk_00481060(void) {
+}
 
 void BonusTime_Update(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 dt) {
-  f32 prev;
-  f32 now;
-  switch (stage->state) {
-  case 0:
-    stage->state = 1;
-    stage->timer = 0.0f;
-    stage->duration = 4.0f;
-    break;
-  case 1:
-    SetDrawGoldBrick(packet, packet->current);
-    prev = stage->timer;
-    now = stage->timer + dt;
-    stage->timer = now;
-    if (stage->duration <= now) {
-      NextStatusStage(packet);
-      return;
+    f32 prev;
+    f32 now;
+    switch (stage->state) {
+        case 0:
+            stage->state = 1;
+            stage->timer = 0.0f;
+            stage->duration = 4.0f;
+            break;
+        case 1:
+            SetDrawGoldBrick(packet, packet->current);
+            prev = stage->timer;
+            now = stage->timer + dt;
+            stage->timer = now;
+            if (stage->duration <= now) {
+                NextStatusStage(packet);
+                return;
+            }
+            if (prev < 0.5f && now >= 0.5f) {
+                if (packet->new_best_time != 0.0f) {
+                    PlaySfx("StatusAward", 0);
+                } else {
+                    GameAudio_PlaySfx(0x45, 0, 0, 0);
+                }
+                NewStatusRumbleBuzz(-1, 0.6f, 0.0f, 0);
+            }
+            break;
     }
-    if (prev < 0.5f && now >= 0.5f) {
-      if (packet->new_best_time != 0.0f)
-        PlaySfx("StatusAward", 0);
-      else
-        GameAudio_PlaySfx(0x45, 0, 0, 0);
-      NewStatusRumbleBuzz(-1, 0.6f, 0.0f, 0);
-    }
-    break;
-  }
 }
 
 void FUN_00650690(STATUS_STAGE_s *entry, u32 *src);
@@ -3039,38 +2748,38 @@ extern menu_s *NewMenuBatte(i32 a, i32 b, i32 c);
 void FUN_0064fa30(STATUSPACKET_s *packet, f32 position, i32 alpha);
 
 void FUN_004811a0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current) {
-  f32 alpha;
-  if (current != 0) {
-    if (stage->state > 0) {
-      f32 time = 0.0f;
-      if (stage->timer < 0.5f) {
-        alpha = (f64)stage->timer + (f64)stage->timer;
-      } else {
-        alpha = 1.0f;
-        if (stage->timer < 3.0f) {
-          time = 0.0f;
-        } else {
-          time = (f64)stage->timer - 3.0;
+    f32 alpha;
+    if (current != 0) {
+        if (stage->state > 0) {
+            f32 time = 0.0f;
+            if (stage->timer < 0.5f) {
+                alpha = (f64)stage->timer + (f64)stage->timer;
+            } else {
+                alpha = 1.0f;
+                if (stage->timer < 3.0f) {
+                    time = 0.0f;
+                } else {
+                    time = (f64)stage->timer - 3.0;
+                }
+            }
+            {
+                i32 opacity = (i32)((f64)alpha * 128.0);
+                i32 angle = (i32)((f64)time * -32768.0);
+                f32 position = 1.0 - ((f64)NuSinApprox(0x4000 - angle) + 1.0) * 0.5;
+                FUN_0064fa30(packet, position, opacity);
+            }
         }
-      }
-      {
+    } else if (stage->shown != 0) {
+        alpha = (packet->stage->type == 12 || packet->stage->type == 11 || packet->stage->type == 10)
+                    ? 0.0f
+                    : ((packet->stage == 0) ? 0.0f : 1.0f);
         i32 opacity = (i32)((f64)alpha * 128.0);
-        i32 angle = (i32)((f64)time * -32768.0);
-        f32 position = 1.0 - ((f64)NuSinApprox(0x4000 - angle) + 1.0) * 0.5;
-        FUN_0064fa30(packet, position, opacity);
-      }
+        FUN_0064fa30(packet, 1.0f, opacity);
     }
-  } else if (stage->shown != 0) {
-    alpha = (packet->stage->type == 12 || packet->stage->type == 11 ||
-             packet->stage->type == 10)
-                ? 0.0f
-                : ((packet->stage == 0) ? 0.0f : 1.0f);
-    i32 opacity = (i32)((f64)alpha * 128.0);
-    FUN_0064fa30(packet, 1.0f, opacity);
-  }
 }
 
-void Unk_004812f0(void) {}
+void Unk_004812f0(void) {
+}
 
 struct GAMEMESSAGE_s;
 
@@ -3083,167 +2792,160 @@ extern i32 g_unk00aaf878[];
 extern f32 g_unk00ad02a4;
 extern i16 g_unk009cc788;
 
-void BonusWin_Update(STATUS_STAGE_s *stage, STATUSPACKET_s *packet,
-                     f32 elapsed) {
-  switch (stage->state) {
-  case 0:
-    stage->state = 1;
-    stage->timer = 0.0f;
-    stage->duration = 4.0f;
-    break;
-  case 1: {
-    f32 previous = stage->timer;
-    f32 accumulated = stage->timer + elapsed;
-    stage->timer = accumulated;
-    if (stage->duration <= accumulated) {
-      NextStatusStage(packet);
-    } else if (previous < 2.0f && accumulated >= 2.0f) {
-      ADDGAMEMSG message = AddGameMsg_Default;
-      char text[256];
-      nuvec_s position;
-      PlaySfx("TrueJedi_100pc", 0);
-      NewStatusRumbleBuzz(-1, 0.6f, 0.0f, 0);
-      g_unk00aaf878[(packet->flag_bits >> 5) & 1]++;
-      sprintf(text, "%i", g_unk00aaf878[(packet->flag_bits >> 5) & 1]);
-      if ((packet->flag_bits & 0x20) == 0) {
-        position.x = -0.015f;
-        message.b4f = 8;
-      } else {
-        position.x = 0.015f;
-        message.b4f = 2;
-      }
-      position.y = STATSPOSY;
-      position.z = 1.0f;
-      message.text = text;
-      message.position = &position;
-      message.target_position = &position;
-      message.scale = 0.7f;
-      message.target_scale = 2.1f;
-      message.flags = 0x4028;
-      message.duration = 1.0f;
-      AddGameMsg(&message);
-    } else if (accumulated < 2.0f && (f64)NuFmod(previous, 0.2f) < (f64)0.1f &&
-               (f64)NuFmod(stage->timer, 0.2f) >= (f64)0.1f) {
-      PlaySfx("PickupHeart", 0);
+void BonusWin_Update(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
+    switch (stage->state) {
+        case 0:
+            stage->state = 1;
+            stage->timer = 0.0f;
+            stage->duration = 4.0f;
+            break;
+        case 1: {
+            f32 previous = stage->timer;
+            f32 accumulated = stage->timer + elapsed;
+            stage->timer = accumulated;
+            if (stage->duration <= accumulated) {
+                NextStatusStage(packet);
+            } else if (previous < 2.0f && accumulated >= 2.0f) {
+                ADDGAMEMSG message = AddGameMsg_Default;
+                char text[256];
+                nuvec_s position;
+                PlaySfx("TrueJedi_100pc", 0);
+                NewStatusRumbleBuzz(-1, 0.6f, 0.0f, 0);
+                g_unk00aaf878[(packet->flag_bits >> 5) & 1]++;
+                sprintf(text, "%i", g_unk00aaf878[(packet->flag_bits >> 5) & 1]);
+                if ((packet->flag_bits & 0x20) == 0) {
+                    position.x = -0.015f;
+                    message.b4f = 8;
+                } else {
+                    position.x = 0.015f;
+                    message.b4f = 2;
+                }
+                position.y = STATSPOSY;
+                position.z = 1.0f;
+                message.text = text;
+                message.position = &position;
+                message.target_position = &position;
+                message.scale = 0.7f;
+                message.target_scale = 2.1f;
+                message.flags = 0x4028;
+                message.duration = 1.0f;
+                AddGameMsg(&message);
+            } else if (accumulated < 2.0f && (f64)NuFmod(previous, 0.2f) < (f64)0.1f && (f64)NuFmod(stage->timer, 0.2f) >= (f64)0.1f) {
+                PlaySfx("PickupHeart", 0);
+            }
+            break;
+        }
     }
-    break;
-  }
-  }
 }
 
 void BonusWin_Draw(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current) {
-  if (current != 0) {
-    if (stage->state == 0) {
-      g_unk00ad02a4 = 0.0f;
-      return;
+    if (current != 0) {
+        if (stage->state == 0) {
+            g_unk00ad02a4 = 0.0f;
+            return;
+        }
+        if (stage->timer >= 0.5f) {
+            g_unk00ad02a4 = 1.0f;
+        } else {
+            g_unk00ad02a4 = (f64)stage->timer + (f64)stage->timer;
+        }
+        if (stage->timer < 2.0f && (f64)NuFmod(stage->timer, 0.2f) >= (f64)0.1f) {
+            i32 second = (packet->flag_bits >> 5) & 1;
+            f32 winner_x = second == 0 ? -0.675f : 0.675f;
+            i32 opacity = (i32)((f64)g_unk00ad02a4 * 128.0);
+            SmartTextEx(TTab[g_unk009cc788], winner_x, STATSPOSY, 1.0f, 0.7f, 0.7f, 0.7f, second != 0 ? 8 : 2, 0, 255, 0, 0.35f, 1, 0, 0,
+                        opacity);
+        }
+        FUN_004de370(STATSPOSY, g_unk00ad08a8.player_active[0], g_unk00ad08a8.player_active[1], g_unk00ad02a4, g_unk00aaf878);
+    } else if (stage->shown != 0) {
+        f32 alpha =
+            (packet->stage->type == 12 || packet->stage->type == 11 || packet->stage->type == 10 || packet->stage == 0) ? 0.0f : 1.0f;
+        if (packet->stage->type != 0x19) {
+            FUN_004de370(STATSPOSY, g_unk00ad08a8.player_active[0], g_unk00ad08a8.player_active[1], alpha, g_unk00aaf878);
+        }
     }
-    if (stage->timer >= 0.5f) {
-      g_unk00ad02a4 = 1.0f;
-    } else {
-      g_unk00ad02a4 = (f64)stage->timer + (f64)stage->timer;
-    }
-    if (stage->timer < 2.0f && (f64)NuFmod(stage->timer, 0.2f) >= (f64)0.1f) {
-      i32 second = (packet->flag_bits >> 5) & 1;
-      f32 winner_x = second == 0 ? -0.675f : 0.675f;
-      i32 opacity = (i32)((f64)g_unk00ad02a4 * 128.0);
-      SmartTextEx(TTab[g_unk009cc788], winner_x, STATSPOSY, 1.0f, 0.7f, 0.7f,
-                  0.7f, second != 0 ? 8 : 2, 0, 255, 0, 0.35f, 1, 0, 0,
-                  opacity);
-    }
-    FUN_004de370(STATSPOSY, g_unk00ad08a8.player_active[0],
-                 g_unk00ad08a8.player_active[1], g_unk00ad02a4, g_unk00aaf878);
-  } else if (stage->shown != 0) {
-    f32 alpha = (packet->stage->type == 12 || packet->stage->type == 11 ||
-                 packet->stage->type == 10 || packet->stage == 0)
-                    ? 0.0f
-                    : 1.0f;
-    if (packet->stage->type != 0x19) {
-      FUN_004de370(STATSPOSY, g_unk00ad08a8.player_active[0],
-                   g_unk00ad08a8.player_active[1], alpha, g_unk00aaf878);
-    }
-  }
 }
 
 void FUN_00481860(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
-  if (stage->state >= 0) {
-    stage->timer = (f64)elapsed + (f64)stage->timer;
-  }
-  if (stage->timer >= stage->duration) {
-    NextStatusStage(packet);
-    if (packet->current < packet->stage_count - 1) {
-      stage->duration = 0.1f;
-    } else {
-      FUN_006503e0(packet->choice);
+    if (stage->state >= 0) {
+        stage->timer = (f64)elapsed + (f64)stage->timer;
     }
-  }
+    if (stage->timer >= stage->duration) {
+        NextStatusStage(packet);
+        if (packet->current < packet->stage_count - 1) {
+            stage->duration = 0.1f;
+        } else {
+            FUN_006503e0(packet->choice);
+        }
+    }
 }
 
 void FUN_004818e0(STATUS_STAGE_s *s, STATUSPACKET_s *p, f32 dt) {
-  f32 x;
-  switch (s->state) {
-  case 0:
-    s->state = 1;
-    s->timer = 0.0f;
-    s->duration = 0.5f;
-    return;
-  case 1:
-    x = dt + s->timer;
-    s->timer = x;
-    if (s->duration < x) {
-      if (MenuAutosaveBusyCheck() == 0) {
-        s->state = 2;
-        Text_FillInExtendedSaveInfo();
-        if (TriggerAutoSave() == 0) {
-          s->state = 3;
-          NewMenuBatte(1000, -1, -1);
-        }
-      }
+    f32 x;
+    switch (s->state) {
+        case 0:
+            s->state = 1;
+            s->timer = 0.0f;
+            s->duration = 0.5f;
+            return;
+        case 1:
+            x = dt + s->timer;
+            s->timer = x;
+            if (s->duration < x) {
+                if (MenuAutosaveBusyCheck() == 0) {
+                    s->state = 2;
+                    Text_FillInExtendedSaveInfo();
+                    if (TriggerAutoSave() == 0) {
+                        s->state = 3;
+                        NewMenuBatte(1000, -1, -1);
+                    }
+                }
+            }
+            return;
+        case 2:
+        case 3:
+            if (MenuAutosaveBusyCheck() == 0) {
+                s->state = 4;
+                s->timer = 0.0f;
+                s->duration = 1.0f;
+            }
+            return;
+        case 4:
+            x = dt + s->timer;
+            s->timer = x;
+            if (s->duration <= x) {
+                u32 f = p->flag_bits;
+                if (!(f & 0x400) && p->choice == 0 && !(f & 0x40) && p->mission_state == 0 && p->challenge_state == 0) {
+                    p->flag_bits = f | 0x1000;
+                }
+                NextStatusStage(p);
+            }
+            return;
     }
-    return;
-  case 2:
-  case 3:
-    if (MenuAutosaveBusyCheck() == 0) {
-      s->state = 4;
-      s->timer = 0.0f;
-      s->duration = 1.0f;
-    }
-    return;
-  case 4:
-    x = dt + s->timer;
-    s->timer = x;
-    if (s->duration <= x) {
-      u32 f = p->flag_bits;
-      if (!(f & 0x400) && p->choice == 0 && !(f & 0x40) &&
-          p->mission_state == 0 && p->challenge_state == 0) {
-        p->flag_bits = f | 0x1000;
-      }
-      NextStatusStage(p);
-    }
-    return;
-  }
 }
 
 #include "../gameapi/fadesys_unk.h"
 
 void FUN_00481a70(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
-  switch (stage->state) {
-  case 0:
-    stage->state = 1;
-    stage->timer = 0.0f;
-    stage->duration = 0.6f;
-    break;
-  case 1: {
-    f32 now = stage->timer;
-    now += elapsed;
-    stage->timer = now;
-    if (stage->timer >= stage->duration) {
-      FUN_006503e0(packet->choice);
-      FadeSys.fade = 1.0f;
+    switch (stage->state) {
+        case 0:
+            stage->state = 1;
+            stage->timer = 0.0f;
+            stage->duration = 0.6f;
+            break;
+        case 1: {
+            f32 now = stage->timer;
+            now += elapsed;
+            stage->timer = now;
+            if (stage->timer >= stage->duration) {
+                FUN_006503e0(packet->choice);
+                FadeSys.fade = 1.0f;
+            }
+            break;
+        }
     }
-    break;
-  }
-  }
 }
+
 i32 FUN_004787b0(void);
 void FUN_004787a0(i32 **obj);
 i32 Unk_00478800(void);
@@ -3253,16 +2955,16 @@ int FUN_0064f350(u8 *p);
 i32 FUN_0064f450(STATUSPACKET_s *o);
 
 void FUN_00481af0(void) {
-  u32 buf[12];
-  memset(buf, 0, sizeof(buf));
-  *(f32 *)&buf[8] = 2.0f;
-  buf[0] = (u32)dat_009c521c;
-  buf[1] = (u32)FUN_004787b0;
-  buf[3] = (u32)FUN_004787a0;
-  buf[2] = (u32)Unk_00478800;
-  buf[5] = (u32)FUN_00478810;
-  buf[6] = (u32)FUN_0064f350;
-  buf[7] = (u32)FUN_0064f450;
-  buf[4] = (u32)FUN_00478900;
-  FUN_00650690((STATUS_STAGE_s *)g_unk0093c7b0, buf);
+    u32 buf[12];
+    memset(buf, 0, sizeof(buf));
+    *(f32 *)&buf[8] = 2.0f;
+    buf[0] = (u32)dat_009c521c;
+    buf[1] = (u32)FUN_004787b0;
+    buf[3] = (u32)FUN_004787a0;
+    buf[2] = (u32)Unk_00478800;
+    buf[5] = (u32)FUN_00478810;
+    buf[6] = (u32)FUN_0064f350;
+    buf[7] = (u32)FUN_0064f450;
+    buf[4] = (u32)FUN_00478900;
+    FUN_00650690((STATUS_STAGE_s *)g_unk0093c7b0, buf);
 }

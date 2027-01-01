@@ -5,13 +5,13 @@
 #include "../nu2api/nu2api_types.h"
 
 struct HubArcadeMode {
-  i16 *text;
-  u32 target;
-  u32 flags;
+    i16 *text;
+    u32 target;
+    u32 flags;
 };
 
 struct HubArcadeEntry {
-  i16 *text;
-  i8 index;
-  u8 count;
+    i16 *text;
+    i8 index;
+    u8 count;
 };

@@ -15,20 +15,20 @@
 #include <string.h>
 
 struct Slot005010c0 {
-  i32 i0;
-  u8 pad4;
-  u8 b5;
-  u8 b6;
-  char pad7[9];
-  f32 a[4];
-  f32 b[4];
-  f32 f30;
-  f32 f34;
-  f32 f38;
-  char pad3c[4];
-  f32 f40;
-  char pad44[4];
-  i32 v48[3];
+    i32 i0;
+    u8 pad4;
+    u8 b5;
+    u8 b6;
+    char pad7[9];
+    f32 a[4];
+    f32 b[4];
+    f32 f30;
+    f32 f34;
+    f32 f38;
+    char pad3c[4];
+    f32 f40;
+    char pad44[4];
+    i32 v48[3];
 };
 
 static const f32 g_unk0085e098 = 2.0f;
@@ -55,9 +55,10 @@ numtx_s *NuSpecialGetMtx(nuhspecial_s *sp);
 nuvec_s *NuSpecialGetPos(nuhspecial_s *sp);
 
 struct World00501100 {
-  char pad0[0x140];
-  void *current_gscn;
+    char pad0[0x140];
+    void *current_gscn;
 };
+
 typedef Slot005010c0 Obj00501100;
 extern i32 g_unk0085e0b0;
 struct nugscn_s;
@@ -72,96 +73,96 @@ static i16 NuACos(f32 cos);
 static void NuVec4Copy(f32 *dst, f32 *src);
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
-#define Vec4Set_005010c0(dst, x, y, z, w)                                      \
-  do {                                                                         \
-    __declspec(align(16)) f32 t[4];                                            \
-    NuVec4Set(t, (x), (y), (z), (w));                                          \
-    NuVec4Copy((dst), t);                                                      \
-  } while (0)
+#define Vec4Set_005010c0(dst, x, y, z, w)                                                                                                  \
+    do {                                                                                                                                   \
+        __declspec(align(16)) f32 t[4];                                                                                                    \
+        NuVec4Set(t, (x), (y), (z), (w));                                                                                                  \
+        NuVec4Copy((dst), t);                                                                                                              \
+    } while (0)
 
 struct Unk_005010f0_s {
-  u8 unk_00[0x6];
-  u8 value; // 0x6
-  void Set(u8 v);
+    u8 unk_00[0x6];
+    u8 value; // 0x6
+    void Set(u8 v);
 };
 
-void Unk_005010f0_s::Set(u8 v) { value = v; }
+void Unk_005010f0_s::Set(u8 v) {
+    value = v;
+}
 
 void FUN_00501100(World00501100 *world) {
-  memset(g_unk009cd750, 0, sizeof(g_unk009cd750));
-  NuSpecialFind((nugscn_s *)world->current_gscn, (nuhspecial_s *)g_unk009cd754,
-                "Big_T", 0);
-  if (NuSpecialExistsFn((nuhspecial_s *)g_unk009cd754)) {
-    g_unk009cd750[0] = (Obj00501100 *)NuDynamicLightAlloc();
-    g_unk009cd750[0]->b5 = 1;
-    g_unk009cd750[0]->b6 = 0;
-    g_unk009cd750[0]->i0 = 2;
-    nuvec_s *pos = NuSpecialGetPos((nuhspecial_s *)g_unk009cd754);
-    {
-      __declspec(align(16)) f32 t[4];
-      t[0] = pos->x;
-      t[1] = pos->y;
-      t[2] = pos->z;
-      t[3] = 1.0f;
-      f32 *dst = (*(&g_unk009cd750[0]))->a;
-      dst[0] = t[0];
-      dst[1] = t[1];
-      dst[2] = t[2];
-      dst[3] = t[3];
+    memset(g_unk009cd750, 0, sizeof(g_unk009cd750));
+    NuSpecialFind((nugscn_s *)world->current_gscn, (nuhspecial_s *)g_unk009cd754, "Big_T", 0);
+    if (NuSpecialExistsFn((nuhspecial_s *)g_unk009cd754)) {
+        g_unk009cd750[0] = (Obj00501100 *)NuDynamicLightAlloc();
+        g_unk009cd750[0]->b5 = 1;
+        g_unk009cd750[0]->b6 = 0;
+        g_unk009cd750[0]->i0 = 2;
+        nuvec_s *pos = NuSpecialGetPos((nuhspecial_s *)g_unk009cd754);
+        {
+            __declspec(align(16)) f32 t[4];
+            t[0] = pos->x;
+            t[1] = pos->y;
+            t[2] = pos->z;
+            t[3] = 1.0f;
+            f32 *dst = (*(&g_unk009cd750[0]))->a;
+            dst[0] = t[0];
+            dst[1] = t[1];
+            dst[2] = t[2];
+            dst[3] = t[3];
+        }
+        {
+            Slot005010c0 **light = &g_unk009cd750[0];
+            const nuvec_s &colour = kBigTLightColour;
+            f32 sine = kBigTLightConeCos;
+            *(nuvec_s *)(*light)->v48 = colour;
+            Slot005010c0 *o = *light;
+            o->f38 = (f32)NuACos(sine) * 0.0054931640625;
+            o->f40 = 1.0f;
+        }
+        Slot005010c0 *o = g_unk009cd750[0];
+        o->f30 = 1.0f;
+        o->f34 = g_unk0085e098;
     }
-    {
-      Slot005010c0 **light = &g_unk009cd750[0];
-      const nuvec_s &colour = kBigTLightColour;
-      f32 sine = kBigTLightConeCos;
-      *(nuvec_s *)(*light)->v48 = colour;
-      Slot005010c0 *o = *light;
-      o->f38 = (f32)NuACos(sine) * 0.0054931640625;
-      o->f40 = 1.0f;
-    }
-    Slot005010c0 *o = g_unk009cd750[0];
-    o->f30 = 1.0f;
-    o->f34 = g_unk0085e098;
-  }
 }
 
 void FUN_00501270(void) {
-  nuvec_s v = v001;
-  if (NuSpecialExistsFn((nuhspecial_s *)g_unk009cd754)) {
-    NuVecMtxRotate(&v, &v, NuSpecialGetMtx((nuhspecial_s *)g_unk009cd754));
-    Vec4Set_005010c0(g_unk009cd750[0]->b, v.x, v.y, v.z, 1.0f);
-    nuvec_s *pos = NuSpecialGetPos((nuhspecial_s *)g_unk009cd754);
-    nuvec_s p;
-    p.x = pos->x;
-    p.y = pos->y;
-    p.z = pos->z;
-    Vec4Set_005010c0(g_unk009cd750[0]->a, p.x, p.y, p.z, 1.0f);
-  }
+    nuvec_s v = v001;
+    if (NuSpecialExistsFn((nuhspecial_s *)g_unk009cd754)) {
+        NuVecMtxRotate(&v, &v, NuSpecialGetMtx((nuhspecial_s *)g_unk009cd754));
+        Vec4Set_005010c0(g_unk009cd750[0]->b, v.x, v.y, v.z, 1.0f);
+        nuvec_s *pos = NuSpecialGetPos((nuhspecial_s *)g_unk009cd754);
+        nuvec_s p;
+        p.x = pos->x;
+        p.y = pos->y;
+        p.z = pos->z;
+        Vec4Set_005010c0(g_unk009cd750[0]->a, p.x, p.y, p.z, 1.0f);
+    }
 }
 
 void FUN_00501370(void) {
-  if (g_unk009cd750[0] != 0) {
-    NuDynamicLight::destroy((NuDynamicLight *)g_unk009cd750[0]);
-    g_unk009cd750[0] = 0;
-  }
+    if (g_unk009cd750[0] != 0) {
+        NuDynamicLight::destroy((NuDynamicLight *)g_unk009cd750[0]);
+        g_unk009cd750[0] = 0;
+    }
 }
 
 struct nuvec_s;
-void AddVariableShotDebrisEffectTimed5(i32 effect, nuvec_s *position,
-                                       nuvec_s *momentum, nuvec_s *delta,
-                                       i32 count, f32 duration,
-                                       numtx_s *emitter, numtx_s *particle,
-                                       u16 priority, i8 flags);
+void AddVariableShotDebrisEffectTimed5(i32 effect, nuvec_s *position, nuvec_s *momentum, nuvec_s *delta, i32 count, f32 duration,
+                                       numtx_s *emitter, numtx_s *particle, u16 priority, i8 flags);
+
 struct Unk005014a0Ent {
-  char pad0[0x17];
-  u8 b17;
-  u8 b18;
-  char pad19[0x24 - 0x19];
-  u8 b24;
-  char pad25[0x2c - 0x25];
+    char pad0[0x17];
+    u8 b17;
+    u8 b18;
+    char pad19[0x24 - 0x19];
+    u8 b24;
+    char pad25[0x2c - 0x25];
 };
+
 struct Unk005014a0Effect {
-  i32 effect;
-  i32 pad[4];
+    i32 effect;
+    i32 pad[4];
 };
 
 struct WORLDINFO_s;
@@ -202,143 +203,138 @@ extern GameObject_s *g_aabGhosts[7];
 GameObject_s *GetNamedGameObject(AISYS_s *sys, char *name);
 
 void ArkhamAsylum_B_Reset(WORLDINFO_s *world) {
-  char name[12];
-  GIZMOPICKUP_s *item = world->p5220->list;
-  g_unk009cd74f = 0;
-  g_unk009cd74c = 0;
-  g_unk009cd74e = 0;
-  g_unk009cd74d = 0;
-  g_unk009cd780 = 0;
-  for (i32 i = 0; item != NULL && i < world->p5220->count; i++, item++) {
-    if (!item->collected) {
-      switch (item->b17) {
-      case 1:
-      case 2:
-      case 3:
-        item->b24 = 0;
-      }
+    char name[12];
+    GIZMOPICKUP_s *item = world->p5220->list;
+    g_unk009cd74f = 0;
+    g_unk009cd74c = 0;
+    g_unk009cd74e = 0;
+    g_unk009cd74d = 0;
+    g_unk009cd780 = 0;
+    for (i32 i = 0; item != NULL && i < world->p5220->count; i++, item++) {
+        if (!item->collected) {
+            switch (item->b17) {
+                case 1:
+                case 2:
+                case 3:
+                    item->b24 = 0;
+            }
+        }
     }
-  }
-  g_aabGhostCount = 0;
-  for (i32 i = 0; i < 7; i++) {
-    NuSPrintf(name, "GHOST%d", i + 1);
-    ((void **)g_aabGhosts)[i] = GetNamedGameObject(world->aisys, name);
-    if (((void **)g_aabGhosts)[i] == NULL)
-      break;
-    g_aabGhostCount++;
-  }
+    g_aabGhostCount = 0;
+    for (i32 i = 0; i < 7; i++) {
+        NuSPrintf(name, "GHOST%d", i + 1);
+        ((void **)g_aabGhosts)[i] = GetNamedGameObject(world->aisys, name);
+        if (((void **)g_aabGhosts)[i] == NULL) {
+            break;
+        }
+        g_aabGhostCount++;
+    }
 }
 
 void Unk_005014a0(WORLDINFO_s *world) {
-  u8 a, b, c, d, e;
-  u8 fa, fb, fc, fd, fe;
-  GameObject_s **pp;
-  u32 gi;
-  i32 i;
-  Unk_WorldInfo5220 *lst;
-  if (world == 0 || (lst = world->p5220) == 0) {
-    return;
-  }
-  fa = 0;
-  fb = 0;
-  fc = 0;
-  fd = 0;
-  fe = 0;
-  a = 0;
-  b = 0;
-  c = 0;
-  d = 0;
-  e = 0;
-  for (pp = ((GameObject_s **)Player);
-       (i32)pp < (i32) & ((GameObject_s **)Player)[8]; pp++) {
-    GameObject_s *p = *pp;
-    if (p != 0 && (p->flags1fc & 0x1000) && p->b257 == 0 && p->b24c >= 0 &&
-        p->p1158 != 0 && p->p1158->character_context == 0x3b) {
-      u16 t = p->character_id;
-      if (t == id_POLICEBIKE) {
-        a = ~g_unk009cd780;
-        fa = 0xff;
-      } else if (t == id_ICECREAMVAN) {
-        b = ~g_unk009cd74d;
-        fb = 0xff;
-      } else if (t == id_WALKERSUIT) {
-        c = ~g_unk009cd74e;
-        fc = 0xff;
-      } else if (t == (u16)id_POISONBATTRAP) {
-        d = ~g_unk009cd74c;
-        fd = 0xff;
-      } else if (t == id_BIGMOWER) {
-        e = ~g_unk009cd74f;
-        fe = 0xff;
-      }
+    u8 a, b, c, d, e;
+    u8 fa, fb, fc, fd, fe;
+    GameObject_s **pp;
+    u32 gi;
+    i32 i;
+    Unk_WorldInfo5220 *lst;
+    if (world == 0 || (lst = world->p5220) == 0) {
+        return;
     }
-  }
-  if (fa == 0) {
-    a = g_unk009cd780;
-  }
-  if (fb == 0) {
-    b = g_unk009cd74d;
-  }
-  if (fc == 0) {
-    c = g_unk009cd74e;
-  }
-  if (fd == 0) {
-    d = g_unk009cd74c;
-  }
-  if (fe == 0) {
-    e = g_unk009cd74f;
-  }
-  g_unk009cd780 = fa;
-  g_unk009cd74d = fb;
-  g_unk009cd74e = fc;
-  g_unk009cd74c = fd;
-  g_unk009cd74f = fe;
-  if (e | d | c | b | a) {
-    Unk005014a0Ent *ent = (Unk005014a0Ent *)lst->list;
-    for (i = 0; ent != 0; i++, ent++) {
-      if (i >= world->p5220->count) {
-        break;
-      }
-      if (!(ent->b18 & 8)) {
-        switch (ent->b17) {
-        case 1:
-          ent->b24 = ent->b24 ^ c ^ b;
-          break;
-        case 2:
-          ent->b24 ^= a;
-          break;
-        case 3:
-          ent->b24 = ent->b24 ^ e ^ d;
-          break;
+    fa = 0;
+    fb = 0;
+    fc = 0;
+    fd = 0;
+    fe = 0;
+    a = 0;
+    b = 0;
+    c = 0;
+    d = 0;
+    e = 0;
+    for (pp = ((GameObject_s **)Player); (i32)pp < (i32) & ((GameObject_s **)Player)[8]; pp++) {
+        GameObject_s *p = *pp;
+        if (p != 0 && (p->flags1fc & 0x1000) && p->b257 == 0 && p->b24c >= 0 && p->p1158 != 0 && p->p1158->character_context == 0x3b) {
+            u16 t = p->character_id;
+            if (t == id_POLICEBIKE) {
+                a = ~g_unk009cd780;
+                fa = 0xff;
+            } else if (t == id_ICECREAMVAN) {
+                b = ~g_unk009cd74d;
+                fb = 0xff;
+            } else if (t == id_WALKERSUIT) {
+                c = ~g_unk009cd74e;
+                fc = 0xff;
+            } else if (t == (u16)id_POISONBATTRAP) {
+                d = ~g_unk009cd74c;
+                fd = 0xff;
+            } else if (t == id_BIGMOWER) {
+                e = ~g_unk009cd74f;
+                fe = 0xff;
+            }
         }
-      }
     }
-  }
-  for (gi = 0; gi < g_aabGhostCount; gi++) {
-    if (g_aabGhosts[gi] == 0) {
-      break;
+    if (fa == 0) {
+        a = g_unk009cd780;
     }
-    if ((g_aabGhosts[gi]->flags1fc & 0x1000) && g_aabGhosts[gi]->b254 != 0 &&
-        g_aabGhosts[gi]->ground_flags != 0 &&
-        g_aabGhosts[gi]->velocity_magnitude > (f64)0.1f) {
-      i32 id;
-      f32 dir[3];
-      if (g_aabGhosts[gi]->f2a4 == 1.0f) {
-        id = 0x2d;
-      } else if (g_aabGhosts[gi]->f2a4 == 2.0f) {
-        id = 0x2a;
-      } else {
-        id = 0x2c;
-      }
-      NuVecNeg((nuvec_s *)dir, &g_aabGhosts[gi]->velocity);
-      if (g_aabGhosts[gi]->velocity_magnitude > 1.0f) {
-        NuVecScale((nuvec_s *)dir, (nuvec_s *)dir,
-                   1.0f / g_aabGhosts[gi]->velocity_magnitude);
-      }
-      AddVariableShotDebrisEffectTimed5(
-          (*(Unk005014a0Effect **)((char *)WORLD->debris_sys + 0x8))[id].effect,
-          &g_aabGhosts[gi]->position, 0, (nuvec_s *)dir, 0x20, FRAMETIME, 0, 0,
-          0, 0);
+    if (fb == 0) {
+        b = g_unk009cd74d;
     }
-  }
+    if (fc == 0) {
+        c = g_unk009cd74e;
+    }
+    if (fd == 0) {
+        d = g_unk009cd74c;
+    }
+    if (fe == 0) {
+        e = g_unk009cd74f;
+    }
+    g_unk009cd780 = fa;
+    g_unk009cd74d = fb;
+    g_unk009cd74e = fc;
+    g_unk009cd74c = fd;
+    g_unk009cd74f = fe;
+    if (e | d | c | b | a) {
+        Unk005014a0Ent *ent = (Unk005014a0Ent *)lst->list;
+        for (i = 0; ent != 0; i++, ent++) {
+            if (i >= world->p5220->count) {
+                break;
+            }
+            if (!(ent->b18 & 8)) {
+                switch (ent->b17) {
+                    case 1:
+                        ent->b24 = ent->b24 ^ c ^ b;
+                        break;
+                    case 2:
+                        ent->b24 ^= a;
+                        break;
+                    case 3:
+                        ent->b24 = ent->b24 ^ e ^ d;
+                        break;
+                }
+            }
+        }
+    }
+    for (gi = 0; gi < g_aabGhostCount; gi++) {
+        if (g_aabGhosts[gi] == 0) {
+            break;
+        }
+        if ((g_aabGhosts[gi]->flags1fc & 0x1000) && g_aabGhosts[gi]->b254 != 0 && g_aabGhosts[gi]->ground_flags != 0 &&
+            g_aabGhosts[gi]->velocity_magnitude > (f64)0.1f) {
+            i32 id;
+            f32 dir[3];
+            if (g_aabGhosts[gi]->f2a4 == 1.0f) {
+                id = 0x2d;
+            } else if (g_aabGhosts[gi]->f2a4 == 2.0f) {
+                id = 0x2a;
+            } else {
+                id = 0x2c;
+            }
+            NuVecNeg((nuvec_s *)dir, &g_aabGhosts[gi]->velocity);
+            if (g_aabGhosts[gi]->velocity_magnitude > 1.0f) {
+                NuVecScale((nuvec_s *)dir, (nuvec_s *)dir, 1.0f / g_aabGhosts[gi]->velocity_magnitude);
+            }
+            AddVariableShotDebrisEffectTimed5((*(Unk005014a0Effect **)((char *)WORLD->debris_sys + 0x8))[id].effect,
+                                              &g_aabGhosts[gi]->position, 0, (nuvec_s *)dir, 0x20, FRAMETIME, 0, 0, 0, 0);
+        }
+    }
 }
