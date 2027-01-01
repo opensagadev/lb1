@@ -101,7 +101,6 @@ extern nugspline_s *Door_CutSpline;
 extern i32 Door_UseCutCam;
 extern nuvec_s Door_CutCamPos0;
 extern nuvec_s Door_CutCamPos1;
-extern NUVEC4 g_unk00962900;
 // The two players' start positions.
 extern __declspec(align(16)) NUVEC4 g_unk00aca6f0[2];
 

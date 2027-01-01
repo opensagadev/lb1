@@ -8,10 +8,10 @@ data	ee1e3c5b6bda9bd612136ec39e9956e1	src/batman/cnuconsole_unk.cpp	_VuVec_X
 data	dd83e0169c946e786f3291f264b11c54	src/batman/cnuconsole_unk.cpp	_VuVec_Y
 data	abef9e0a294b113e6ac5c323bf918213	src/batman/cnuconsole_unk.cpp	_VuVec_Z
 data	6844d23b2c261a836459cb7dd4ff78bc	src/batman/cnuconsole_unk.cpp	_VuVec_Zero
+data	1a4f84f3693b4da7ddd09dda01b2c908	src/batman/gameobjects_unk.cpp	_s_emptyString
 data	e70f21a77700df8f8107c75d61f16a5a	src/batman/hub_unk.cpp	_pMissionPacket1
 data	49aa617be48e4f7bc8ba954f6d7b961a	src/batman/pc/windows.cpp	__GUID_9a5ea990_3034_4d6f_9128_01f3c61022bc
 data	c4438951a6af7085bf49fe501dbd1d8d	src/batman/pc/windows.cpp	__GUID_e7b2fb72_d728_49b3_a5f2_18ebf5f1349e
-data	1a4f84f3693b4da7ddd09dda01b2c908	src/batman/thermaldetonators_unk.cpp	_s_emptyString
 data	e5120372268adf19b8f2c2b99cbf3e38	src/batman/unk_00477dd0.cpp	_s_emptyString
 data	13a12d4b838a39176defba730a13edca	src/batman/unk_004782f0.cpp	_kPanelZ
 data	170333c4285b2b94095d3e6014f51d85	src/gameapi/unk_0058b6b0.cpp	__bad_alloc_Message
@@ -482,7 +482,7 @@ fn	06c7b44575a55463d43ec39f8e37f60e	src/gameapi/gizflock_unk.cpp	_sqrtf
 fn	53b3da1fe24e26ba560767b1863772ea	src/gameapi/gizflock_unk.cpp	float __cdecl sqrt(float)
 fn	a0274f8be3e4f44ad1145384e1911cd9	src/gameapi/gizmo_unk.cpp	void __cdecl NuDebugMsgUnk005bba40(...)
 fn	202da26e9114c333c670f734ad5043f2	src/gameapi/gizmo_unk.cpp	void __cdecl NuErrorUnk005bba30(...)
-fn	06d6977c054b2dad522c0f3d83ff328a	src/gameapi/hubareainfo_unk.cpp	void __cdecl `dynamic initializer for 'g_unk00aca6f0''(void)
+fn	3f8033ec73cf435c55369defd9c1b8dc	src/gameapi/hubareainfo_unk.cpp	void __cdecl `dynamic initializer for 'g_unk00aca6f0''(void)
 fn	741a45c7d9378b3de3aa76a99cfa9406	src/gameapi/lighting_unk.cpp	int __cdecl LightingSetSpecularLight(struct nuvec_s *, struct nuvec4_s *)
 fn	82f260f90cb7b3259149949726a161f6	src/gameapi/lighting_unk.cpp	public: void __thiscall LightVec4::SetXYZW(float, float, float, float)
 fn	c3755548eb92bc4ba703879e06df6e67	src/gameapi/menu_unk.cpp	bool __cdecl MenuShadowsChangeable(void)

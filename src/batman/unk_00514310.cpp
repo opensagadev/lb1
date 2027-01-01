@@ -490,7 +490,6 @@ i32 ShopComputer::IsAnyMenuChanging() {
 extern i32 *GetUnk009cbca8Ptr(void);
 extern i32 *GetUnk009cbc48Ptr(void);
 
-extern f32 g_unk00944d60[4];
 extern f32 g_unk00944df0[4];
 
 static const f32 kMenuTextScale = 0.05f;
@@ -501,9 +500,9 @@ i32 ShopComputer::FUN_005151d0(i32 a, char *s, i32 f) {
     depth_f = depth;
     VuVec off;
     char buf[0x80];
-    off.x = g_unk00944d60[0] * depth_f;
-    off.y = g_unk00944d60[1] * depth_f;
-    off.z = depth_f * g_unk00944d60[2];
+    off.x = VuVec_Z.x * depth_f;
+    off.y = VuVec_Z.y * depth_f;
+    off.z = depth_f * VuVec_Z.z;
     VuVec pos(*(VuVec *)g_unk00944df0 + off);
     i32 has_a = (a != 0 && NuStrLen((char *)a) != 0) ? 1 : 0;
     i32 has_b = (s != 0 && NuStrLen(s) != 0) ? 1 : 0;
@@ -539,7 +538,6 @@ void ShopComputer::FUN_00515510() {
 }
 
 extern f32 g_unk00944e3c;
-extern f32 g_unk00944d40[4];
 extern char *g_unk00935e6c[5];
 
 void ShopComputer::FUN_00515570(char *s, f32 *pos, f32 scale, u8 sel) {
@@ -563,9 +561,9 @@ void ShopComputer::FUN_00515570(char *s, f32 *pos, f32 scale, u8 sel) {
     f32 sc = (f32)(len - 1) * scale * g_unk00944e3c;
     sc = sc * 0.5;
 
-    off.x = sc * g_unk00944d40[0];
-    off.y = g_unk00944d40[1] * sc;
-    off.z = sc * g_unk00944d40[2];
+    off.x = sc * VuVec_X.x;
+    off.y = VuVec_X.y * sc;
+    off.z = sc * VuVec_X.z;
     p.x = pos[0] - off.x;
     p.y = pos[1] - off.y;
     p.z = pos[2] - off.z;
@@ -1134,9 +1132,9 @@ void ShopComputer::FUN_00517bc0() {
     if (menu == &menu_data[4]) {
         f32 depth_f = depth;
         VuVec off;
-        off.x = g_unk00944d60[0] * depth_f;
-        off.y = g_unk00944d60[1] * depth_f;
-        off.z = depth_f * g_unk00944d60[2];
+        off.x = VuVec_Z.x * depth_f;
+        off.y = VuVec_Z.y * depth_f;
+        off.z = depth_f * VuVec_Z.z;
         VuVec pos(*(VuVec *)g_unk00944df0 + off);
         FUN_00515570((char *)GetUnk00942d74Ptr(), &pos.x, kCodeTextScale, FUN_004e8b50());
     }
@@ -1252,8 +1250,6 @@ nufpcomjmp_s g_unk00944d00[7] = {{"levelpath", ShopComputer::parse_levelpath},
                                  {"reversedirection", ShopComputer::parse_reversedirection},
                                  {"villainmode", ShopComputer::parse_villainmode},
                                  {0, 0}};
-f32 g_unk00944d40[4] = {1.0f, 0.0f, 0.0f, 1.0f};
-f32 g_unk00944d60[4] = {0.0f, 0.0f, 1.0f, 1.0f};
 f32 g_unk00944df0[4] = {0.5f, 0.725f, 0.0f, 1.0f};
 f32 g_unk00944e3c = 0.4f;
 u8 g_unk00944e40[8] = {32, 128, 64, 32, 95, 128, 75, 95};

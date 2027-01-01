@@ -76,9 +76,6 @@ CustomSet00962510 g_unk00962510[11] = {{"hat", 0x0001ff01, "chars\\weirdo\\all\\
                                        {"under_pants", 0x00010600},
                                        {"leg", 0x00020500}};
 i32 g_unk00962594 = 1;
-f32 g_unk009625a0[4] = {1.0f, 0.0f, 0.0f, 1.0f};
-f32 g_unk009625b0[4] = {0.0f, 1.0f, 0.0f, 1.0f};
-f32 g_unk009625c0[4] = {0.0f, 0.0f, 1.0f, 1.0f};
 i32 g_unk00962640 = -5000;
 i32 g_unk00962644 = -9000;
 i32 g_arr00ac9960[2][5] = {0};
@@ -2218,10 +2215,10 @@ void FUN_00613080(WORLDINFO_s *world) {
             f32 time_x = (side != 0 ? 0.56f : 0.0f) + g_unk00ac9fa0;
             f32 time_y = (side != 0 ? 0.64f : 0.0f) + g_unk00ac9fa0;
             ((CustomiserVec *)((CustomiserSettingsView *)&g_obj00ac9d30)->f150)[side] =
-                *(CustomiserVec *)g_unk009625a0 * 0.01f * NuSinApprox((i32)(NuFmod(time_x * 360.0 * 0.3f, 360.0f) * 182.04444885253906));
+                *(CustomiserVec *)&VuVec_X * 0.01f * NuSinApprox((i32)(NuFmod(time_x * 360.0 * 0.3f, 360.0f) * 182.04444885253906));
             ((CustomiserVec *)((CustomiserSettingsView *)&g_obj00ac9d30)->f150)[side] +=
-                *(CustomiserVec *)g_unk009625c0 * 0.025f * NuSinApprox((i32)(NuFmod(time_y * 360.0 * 0.18f, 360.0f) * 182.04444885253906));
-            ((CustomiserVec *)((CustomiserSettingsView *)&g_obj00ac9d30)->f150)[side] += *(CustomiserVec *)g_unk009625b0 * 0.2f;
+                *(CustomiserVec *)&VuVec_Z * 0.025f * NuSinApprox((i32)(NuFmod(time_y * 360.0 * 0.18f, 360.0f) * 182.04444885253906));
+            ((CustomiserVec *)((CustomiserSettingsView *)&g_obj00ac9d30)->f150)[side] += *(CustomiserVec *)&VuVec_Y * 0.2f;
             if (Customiser_GetSlotState_006102d0(0) == 2 || Customiser_GetSlotState_006102d0(1) == 2) {
                 continue;
             }
@@ -2437,7 +2434,7 @@ void Customiser::Draw3D() {
                           ((Cust006137b0 *)CustomiserMenu::g_obj00ac9d30.chars)->mtx[i * 20 + 0][13],
                           ((Cust006137b0 *)CustomiserMenu::g_obj00ac9d30.chars)->mtx[i * 20 + 0][14],
                           ((Cust006137b0 *)CustomiserMenu::g_obj00ac9d30.chars)->mtx[i * 20 + 0][15]);
-                CustomiserVec up(g_unk009625b0[0] * 1.25, g_unk009625b0[1] * 1.25, g_unk009625b0[2] * 1.25);
+                CustomiserVec up(VuVec_Y.x * 1.25, VuVec_Y.y * 1.25, VuVec_Y.z * 1.25);
                 CustomiserVec pos(((f32(*)[16]) & ((CustomiserSettingsView *)&g_obj00ac9d30)->mtx[12])[i][0],
                                   ((f32(*)[16]) & ((CustomiserSettingsView *)&g_obj00ac9d30)->mtx[12])[i][1],
                                   ((f32(*)[16]) & ((CustomiserSettingsView *)&g_obj00ac9d30)->mtx[12])[i][2]);

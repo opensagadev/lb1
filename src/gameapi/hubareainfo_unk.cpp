@@ -28,7 +28,6 @@ i32 g_unk009628a0 = -1;
 i32 hub_startoutsidebonusdoor_area = -1;
 i32 hub_from_arcade = -1;
 LEVELDATA_s *(*g_unk009628ac)(i32) = (LEVELDATA_s * (*)(i32)) GetUnk00ac98b4;
-__declspec(align(16)) NUVEC4 g_unk00962900 = {0.0f, 0.0f, 0.0f, 1.0f};
 f32 HubEpisodeTime = 0.0f;
 i32 HubArea = 0;
 f32 HubAreaTime = 0.0f;
@@ -45,7 +44,7 @@ i32 g_unk00aca6dc = 0;
 LEVELDATA_s *g_unk00aca6e0 = 0;
 HUBAREAINFO *g_unk00aca6e4 = 0;
 HUBEPISODEINFO *g_unk00aca6e8 = 0;
-__declspec(align(16)) NUVEC4 g_unk00aca6f0[2] = {g_unk00962900, g_unk00962900};
+__declspec(align(16)) NUVEC4 g_unk00aca6f0[2] = {*(NUVEC4 *)&VuVec_Zero, *(NUVEC4 *)&VuVec_Zero};
 GameObject_s *g_unk00aca710 = 0; // CutDeadVehiclePlayer
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
