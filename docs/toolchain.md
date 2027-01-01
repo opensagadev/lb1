@@ -114,24 +114,24 @@ GNU objdump cannot. reccmp is not used.
 
 ## trying the game
 
-`make play` runs the exe made from `src/` under wine and `tools/play.sh run` the
+`make play` runs the exe made from `src/` under wine and `tools/play/play.sh run` the
 original (`docs/setup.md`).
 
-`tools/hybrid.py` links `src/` into `play/game/LB1.exe`, a copy of your exe with
+`tools/play/hybrid.py` links `src/` into `play/game/LB1.exe`, a copy of your exe with
 the bodies of matched functions erased and everything else left
 as the original: a way to tell a wrong function from a wrong link.
-`GAME_EXE=LB1.exe tools/play.sh run` starts it.
+`GAME_EXE=LB1.exe tools/play/play.sh run` starts it.
 Each session writes `play/logs/<time>.log` (the first call of every
 original function, the levels, a crash with its callers) and `<time>.rec`, the
 pad and mapped keys frame by frame (`--crash`, `--no-stubs`, `--skip 0x...`; see
 the top of the script).
 
-- `tools/hybrid.py --replay play/logs/x.rec` plays a session's inputs again, then
+- `tools/play/hybrid.py --replay play/logs/x.rec` plays a session's inputs again, then
   hands you the pad. The mouse and keys the game reads directly (Esc) are not
   recorded, and nothing promises the game does the same thing twice.
-- `tools/playtest.py [--secs N] [--replay REC]` does it unattended in a headless
+- `tools/play/playtest.py [--secs N] [--replay REC]` does it unattended in a headless
   gamescope and says `crashed`, `hung`, `alive` or `exited early`. With no
   recording a crude autopilot starts a new game and walks around; the first
   level takes about two minutes of the 240 s it gets.
-- `tools/playtest.py --replay REC --bisect` finds the moved function behind a
-  failure and prints its line for `tools/hybrid-skip.txt`.
+- `tools/play/playtest.py --replay REC --bisect` finds the moved function behind a
+  failure and prints its line for `tools/play/hybrid-skip.txt`.
