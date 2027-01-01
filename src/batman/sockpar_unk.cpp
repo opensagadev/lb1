@@ -2,7 +2,7 @@
 // symbols); between pcbatman.cpp and pcapi.cpp by link order, file name
 // unproven.
 
-#include "../gameapi/emptystring_unk.h"
+#include <new>
 #include "../nu2api/gamelib/socksys_unk.h"
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/numath/nuinline_unk.h"

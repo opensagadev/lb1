@@ -2,7 +2,7 @@
 // (Mac: InitializePerm, Render, Update) and LoadScreenDisplay's,
 // 0x512030..0x5125f0; the Mac keeps both classes in one file too.
 
-#include "../gameapi/emptystring_unk.h"
+#include <new>
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"

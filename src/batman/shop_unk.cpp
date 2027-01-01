@@ -7,7 +7,7 @@
 #include "../gameapi/collection_unk.h"
 #include "../gameapi/cutsceneplayer_unk.h"
 #include "../gameapi/door_unk.h"
-#include "../gameapi/emptystring_unk.h"
+#include <new>
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gamecamera_unk.h"
 #include "../gameapi/timer_unk.h"

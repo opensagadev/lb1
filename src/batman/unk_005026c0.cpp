@@ -4,7 +4,7 @@
 #include "../gameapi/addpart_unk.h"
 #include "../gameapi/ai/aisys_unk.h"
 #include "../gameapi/bolt_unk.h"
-#include "../gameapi/emptystring_unk.h"
+#include <new>
 #include "../gameapi/gameanim_unk.h"
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gameobject_unk.h"

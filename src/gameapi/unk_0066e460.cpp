@@ -5,7 +5,7 @@
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
-#include "emptystring_unk.h"
+#include <new>
 #include "gizmo_unk.h"
 #include "gizmoblowup_unk.h"
 #include "plug_unk.h"

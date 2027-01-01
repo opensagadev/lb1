@@ -12,7 +12,7 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numusic/sfx_id.h"
 #include "apichar_unk.h"
-#include "emptystring_unk.h"
+#include <new>
 #include "gameapi_types.h"
 #include "gameobject_unk.h"
 #include "gamepads_unk.h"

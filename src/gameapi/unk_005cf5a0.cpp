@@ -9,7 +9,7 @@
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec_api.h"
 #include "climb_unk.h"
-#include "emptystring_unk.h"
+#include <new>
 #include "gameapi_types.h"
 #include "gamecamera_unk.h"
 #include "gameobject1144_unk.h"

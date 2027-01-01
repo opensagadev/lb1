@@ -1,7 +1,7 @@
 // batman/pcbatman.cpp: InitOnce and the command line; the exe has the name in a
 // string.
 
-#include "../gameapi/emptystring_unk.h"
+#include <new>
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gamefog_unk.h"
 #include "../nu2api/nu3d/pc/pc_types.h"

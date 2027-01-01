@@ -9,7 +9,7 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "apichar_unk.h"
 #include "collection_unk.h"
-#include "emptystring_unk.h"
+#include <new>
 #include "fadesys_unk.h"
 #include "gameapi_types.h"
 #include "gamecharacterdata_unk.h"

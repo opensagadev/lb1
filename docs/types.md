@@ -16,6 +16,10 @@ A type with several different bodies is a set of partial views, not a copy.
 - [confirmed] Put the `#include` where the old definition stood: several files
   define types between their includes, and the header must not move past its
   first use.
+- [confirmed] Keep `#include <new>` where nothing seems to use it: it defines
+  the pointer to "bad allocation" that most objects of `batman/` and
+  `gameapi/` have in their `.data` (`__bad_alloc_Message` in
+  `config/symbols.csv`).
 - [confirmed] `WORLDINFO_s`: `batman/worldinfo_unk.h` is the widest, but other
   files' views name fields at offsets it pads over (`doors` 0x47a8, `level_sfx`
   0x4824, `part_debris_sys` 0x13c, `loaded` 0x114, `rooms_visible` 0x29d5) and

@@ -12,7 +12,7 @@
 #include "../nu2api/numath/numtx.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec.h"
-#include "emptystring_unk.h"
+#include <new>
 #include "rippleeffect_unk.h"
 #include "timer_unk.h"
 #include "vtxtc1_unk.h"

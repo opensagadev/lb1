@@ -1,6 +1,6 @@
 #include "gizflow_unk.h"
 #include "../batman/nufpjmp_unk.h"
-#include "emptystring_unk.h"
+#include <new>
 #include <string.h>
 // gameapi/gizflow_unk.cpp: gizmo flow box script parsers (saga
 // legoapi/gizmo/base/gizflow.cpp); file name unproven.

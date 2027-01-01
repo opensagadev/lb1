@@ -2,7 +2,7 @@
 // keyword parsers (keyword table 0x00935288); between pcbatman.cpp and
 // pcapi.cpp by link order, file name unproven.
 
-#include "../gameapi/emptystring_unk.h"
+#include <new>
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gamecharacterdata_unk.h"
 #include "../nu2api/nucore/common.h"

@@ -4,7 +4,7 @@
 #include "../gameapi/ai/aipathcnxhelper_unk.h"
 #include "../gameapi/ai/aisys_unk.h"
 #include "../gameapi/climb_unk.h"
-#include "../gameapi/emptystring_unk.h"
+#include <new>
 #include "../gameapi/gameobject1144_unk.h"
 #include "../gameapi/gameobject_unk.h"
 #include "../gameapi/gamepads_unk.h"

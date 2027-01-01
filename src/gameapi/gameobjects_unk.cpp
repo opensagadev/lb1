@@ -9,7 +9,7 @@
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec_api.h"
-#include "emptystring_unk.h"
+#include <new>
 #include <string.h>
 
 i32 g_unk0095f474 = -1;

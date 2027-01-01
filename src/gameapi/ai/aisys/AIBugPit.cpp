@@ -38,7 +38,7 @@ static void AIDebugUnk006a1090(...) {
 #include "../../../nu2api/numath/nutrig_unk.h"
 #include "../../apichar_unk.h"
 #include "../../characterdata_unk.h"
-#include "../../emptystring_unk.h"
+#include <new>
 #include "../../gameapi_types.h"
 #include "../../gameobject_unk.h"
 #include "../ai_types.h"

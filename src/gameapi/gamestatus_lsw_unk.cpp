@@ -16,7 +16,7 @@
 #include "area_unk.h"
 #include "collection_unk.h"
 #include "edata_unk.h"
-#include "emptystring_unk.h"
+#include <new>
 #include "fadesys_unk.h"
 #include "gameapi_types.h"
 #include "gamemsg_unk.h"

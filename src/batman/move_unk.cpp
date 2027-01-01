@@ -9,7 +9,7 @@
 #include "../gameapi/characterdata_unk.h"
 #include "../gameapi/cheats_unk.h"
 #include "../gameapi/contextopponent_unk.h"
-#include "../gameapi/emptystring_unk.h"
+#include <new>
 #include "../gameapi/fadesys_unk.h"
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gamecamera_unk.h"

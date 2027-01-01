@@ -3,7 +3,7 @@
 
 #include "../gameapi/ai/aisys_alloc.h"
 #include "../gameapi/ai/aitriggerset_unk.h"
-#include "../gameapi/emptystring_unk.h"
+#include <new>
 #include "../gameapi/gameobject_unk.h"
 #include "../gameapi/gizforce_unk.h"
 #include "../gameapi/techno_unk.h"

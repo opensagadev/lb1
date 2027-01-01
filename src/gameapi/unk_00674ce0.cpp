@@ -21,7 +21,7 @@
 #include "../nu2api/numusic/sfx_id.h"
 #include "anim_unk.h"
 #include "basething_unk.h"
-#include "emptystring_unk.h"
+#include <new>
 #include "gameapi_types.h"
 #include <stddef.h>
 #include <stdio.h>

@@ -13,7 +13,7 @@
 #include "../gameapi/cutscene/cutscene_types.h"
 #include "../gameapi/detonator_unk.h"
 #include "../gameapi/edata_unk.h"
-#include "../gameapi/emptystring_unk.h"
+#include <new>
 #include "../gameapi/fadesys_unk.h"
 #include "../gameapi/gameanim_unk.h"
 #include "../gameapi/gameapi_types.h"

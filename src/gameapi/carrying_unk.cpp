@@ -15,7 +15,7 @@
 #include "area_unk.h"
 #include "characterdata_unk.h"
 #include "collection_unk.h"
-#include "emptystring_unk.h"
+#include <new>
 #include "gameapi_types.h"
 #include "gamecamera_unk.h"
 #include "gamecharacterdata_unk.h"

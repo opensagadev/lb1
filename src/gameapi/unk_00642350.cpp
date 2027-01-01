@@ -6,7 +6,7 @@
 #include "../batman/worldinfo_unk.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
-#include "emptystring_unk.h"
+#include <new>
 #include "gameapi_types.h"
 #include "gamecamera_unk.h"
 #include "supercarry_unk.h"

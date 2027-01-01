@@ -11,7 +11,7 @@
 #include "../nu2api/numath/nuvec_api.h"
 #include "door_unk.h"
 #include "edata_unk.h"
-#include "emptystring_unk.h"
+#include <new>
 #include "gameapi_types.h"
 #include <stddef.h>
 #include <string.h>

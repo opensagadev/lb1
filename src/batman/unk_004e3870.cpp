@@ -3,7 +3,7 @@
 
 #include "../gameapi/area_unk.h"
 #include "../gameapi/cutscene/cutinfo_unk.h"
-#include "../gameapi/emptystring_unk.h"
+#include <new>
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec.h"

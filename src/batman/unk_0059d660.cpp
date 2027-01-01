@@ -2,7 +2,7 @@
 // copies (the functions after them are not matched yet).
 
 #include "../gameapi/area_unk.h"
-#include "../gameapi/emptystring_unk.h"
+#include <new>
 #include "../gameapi/gameobject_unk.h"
 #include "../gameapi/menu_unk.h"
 #include "../gameapi/mission_unk.h"

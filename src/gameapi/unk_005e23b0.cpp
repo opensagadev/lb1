@@ -12,7 +12,7 @@
 #include "ai/aisys_unk.h"
 #include "charactermodel_unk.h"
 #include "climb_unk.h"
-#include "emptystring_unk.h"
+#include <new>
 #include "gameapi_types.h"
 #include "gameobject1144_unk.h"
 #include "gameobject_unk.h"

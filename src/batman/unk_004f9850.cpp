@@ -2,7 +2,7 @@
 // copies (the functions after them are not matched yet).
 
 #include "unk_004f9850.h"
-#include "../gameapi/emptystring_unk.h"
+#include <new>
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"

@@ -13,7 +13,7 @@
 #include "../../nu2api/numath/numtx_inline_unk.h"
 #include "../../nu2api/numath/nutrig_unk.h"
 #include "../../nu2api/numath/nuvec4.h"
-#include "../emptystring_unk.h"
+#include <new>
 #include "../memorymanager_unk.h"
 #include "cutload_unk.h"
 #include "cutlocator_unk.h"
