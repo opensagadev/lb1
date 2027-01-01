@@ -181,7 +181,8 @@ i32 Unk_00694a40_s::Get() {
 }
 
 // The vector iterators construct and destroy these with 0x694b40/0x694b50.
-struct NuShaderObject { // size 0x5b0
+class NuShaderObject { // size 0x5b0
+  public:
     i32 state;
     i32 refs; // 0x4
     u32 key;  // 0x8
@@ -326,7 +327,8 @@ struct PC_SHADER_LAYER_WORD {
     u32 selectors;
 };
 
-struct ShaderManagerHLSL : ShaderManagerTemplate<NuShaderObject> {
+class ShaderManagerHLSL : public ShaderManagerTemplate<NuShaderObject> {
+  public:
     HLSLShaderBuilder *compiler;
     ShaderCompilerBufferAllocator a;
     ShaderCompilerBufferAllocator b;

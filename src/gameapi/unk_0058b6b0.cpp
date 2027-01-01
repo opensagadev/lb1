@@ -560,7 +560,7 @@ void EdRefRTL::SetMemberData(void *object, i32 requested_type, void *data, i32, 
 
 struct EdRegistry;
 extern EdRegistry theRegistry;
-struct EdClassInterface;
+class EdClassInterface;
 
 struct EdRegistry {
     u32 *AddTable1cEntry(u32 a, u32 *prev, u32 b, char *name);

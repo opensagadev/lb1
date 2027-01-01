@@ -143,7 +143,7 @@ static u8 g_unk00a9302a = 0;        // paused while inactive
 NuFmvStreamPCBink g_unk00a93030[2]; // the PC FMV streams
 NuFmvBuffer g_unk00a93670[2];
 
-struct NuFmvBuffer;
+class NuFmvBuffer;
 
 // NuFile device (function table; get_path at 0x22c).
 struct NuFileDevice_s {

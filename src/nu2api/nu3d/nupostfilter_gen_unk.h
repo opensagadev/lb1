@@ -24,7 +24,8 @@ struct Unk006fe510Shaders {
     IDirect3DPixelShader9 *pixel;
 };
 
-struct NuPostFilterGen {
+class NuPostFilterGen {
+  public:
     NuPostFilterGen();
 
     virtual ~NuPostFilterGen() {
@@ -180,7 +181,8 @@ struct NuSpeedBlurCam {
     f32 scale; // 0x88
 };
 
-struct NuSpeedBlurFilterGen : NuPostFilterGen {
+class NuSpeedBlurFilterGen : public NuPostFilterGen {
+  public:
     NuSpeedBlurFilterGen();
 
     virtual ~NuSpeedBlurFilterGen() {
@@ -199,7 +201,8 @@ struct NuSpeedBlurFilterGen : NuPostFilterGen {
     NuSpeedBlurCam *cam;    // 0x18
 };
 
-struct NuSpeedBlurFilter : NuSpeedBlurFilterGen {
+class NuSpeedBlurFilter : public NuSpeedBlurFilterGen {
+  public:
     virtual void initResources();
     virtual void initTextureResources(i32 width, i32 height);
     virtual void destroyTextureResources();
@@ -294,7 +297,8 @@ class NuDeferredFilterGen : public NuPostFilterGen {
     i32 deferred_geometry_count; // 0x50
 };
 
-struct NuDeferredFilter : NuDeferredFilterGen {
+class NuDeferredFilter : public NuDeferredFilterGen {
+  public:
     virtual void initResources();
     virtual void initTextureResources(i32 width, i32 height);
     virtual void destroyTextureResources();
@@ -303,7 +307,8 @@ struct NuDeferredFilter : NuDeferredFilterGen {
 };
 
 // Vtable 0x8976f0, bodies in numainfilter_gen_unk.cpp.
-struct NuCopyFilter : NuPostFilterGen {
+class NuCopyFilter : public NuPostFilterGen {
+  public:
     virtual void initResources();
     virtual void destroyResources();
     virtual void reset();

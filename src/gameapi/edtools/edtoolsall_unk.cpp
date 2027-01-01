@@ -39,12 +39,12 @@ struct EdViewItem;
 struct PlaceableHelper;
 struct RiaScene;
 struct SceneInstanceList;
-struct SplineHelper;
+class SplineHelper;
 struct SplineKnot;
 struct SplinePointArray;
 struct VuMtx;
 struct VuVec;
-struct KnotHelper;
+class KnotHelper;
 class BaseEditor;
 class ClassEditor;
 class EdSubSystem;
@@ -738,7 +738,7 @@ class EdFileOutputStream : public EdOutputStream {
 };
 
 // Included here: its in-class bodies come out at this place.
-struct EdRef;
+class EdRef;
 
 struct EdRefList : public CSListHeader<EdRef> {};
 
@@ -1272,7 +1272,8 @@ void Placeable::SetLedFile(u8 value) {
 }
 
 // from saga-pc editor/edlevelall.cpp, vtable 0x90a69c
-struct PlaceableInterface : EdClassInterface {
+class PlaceableInterface : public EdClassInterface {
+  public:
     PlaceableInterface() : scene_id(-1) {
     }
 
@@ -1426,8 +1427,8 @@ class SplineObject : public Placeable, // size 0x60
 
 struct SplineObjectList : public CSListHeader<SplineObject> {};
 
-struct SplineHelper : public PlaceableInterface { // size 0x20
-
+class SplineHelper : public PlaceableInterface { // size 0x20
+  public:
     SplineHelper() : auto_generate_points(1) {
     }
 
@@ -1461,8 +1462,8 @@ struct SplineHelper : public PlaceableInterface { // size 0x20
 
 // The editor's object interface for spline knots (RTTI .?AVKnotHelper@@,
 // vtable 0x90a74c).
-struct KnotHelper : public EdClassInterface { // size 0x14
-
+class KnotHelper : public EdClassInterface { // size 0x14
+  public:
     KnotHelper() {
     }
 

@@ -159,10 +159,10 @@ eh	d38a197fdace41d0e97b24e69c747b56	src/gameapi/unk_00591290.cpp	__ehfuncinfo$?A
 eh	76b1e3f667ce4cbc8a73e2c3a0052f99	src/gameapi/unk_00591290.cpp	__ehhandler$?Add@ParseNode@@QAEPAV1@PAVISerialise@@@Z
 eh	e273855b1624434825aa089ac73c5adb	src/gameapi/unk_00591290.cpp	__unwindfunclet$?Add@ParseNode@@QAEPAV1@PAVISerialise@@@Z$0
 eh	1e56798c93d519ff7e3554c31dfb3a89	src/gameapi/unk_00591290.cpp	__unwindtable$?Add@ParseNode@@QAEPAV1@PAVISerialise@@@Z
-eh	c8da1915082d51f343c1da0ea30743f1	src/gameapi/unk_00674ba0.cpp	__ehfuncinfo$?SfxThingManager_Create@@YAXXZ
-eh	4525764043d029e3d5dd20b0e2f3bd96	src/gameapi/unk_00674ba0.cpp	__ehhandler$?SfxThingManager_Create@@YAXXZ
-eh	15936a1f6a5146b40e75e866229bba9e	src/gameapi/unk_00674ba0.cpp	__unwindfunclet$?SfxThingManager_Create@@YAXXZ$0
-eh	eff056139703b5f0418857eaa5e6ad49	src/gameapi/unk_00674ba0.cpp	__unwindtable$?SfxThingManager_Create@@YAXXZ
+eh	bd5e16f4fac9fe72239fb336dfdf613e	src/gameapi/unk_00674ba0.cpp	__ehfuncinfo$?GameThingManager_Create@@YAXXZ
+eh	c1d295196ff3760ce6454162b495880f	src/gameapi/unk_00674ba0.cpp	__ehhandler$?GameThingManager_Create@@YAXXZ
+eh	6ebd768e5d278cecae2d3db4b7e68070	src/gameapi/unk_00674ba0.cpp	__unwindfunclet$?GameThingManager_Create@@YAXXZ$0
+eh	8ade400697cadb0c9c988ea73c911062	src/gameapi/unk_00674ba0.cpp	__unwindtable$?GameThingManager_Create@@YAXXZ
 eh	3ed370850a936172f75a6fb6948917b4	src/nu2api/nu3d/nu3d_pc_includes.cpp	__CT??_R0?AVbad_alloc@std@@@8??0bad_alloc@std@@QAE@ABV01@@Z12
 eh	728aa20210bc6cd9087461d2188701bf	src/nu2api/nu3d/nu3d_pc_includes.cpp	__CT??_R0?AVexception@std@@@8??0exception@std@@QAE@ABV01@@Z12
 eh	4351009dbf6ee5b39e9a5638fc9a1d44	src/nu2api/nu3d/nu3d_pc_includes.cpp	__CT??_R0?AVlength_error@std@@@8??0length_error@std@@QAE@ABV01@@Z40
@@ -232,13 +232,13 @@ eh	0d2bed85e4af9daa6298df8ffd600511	src/nu2api/nu3d/unk_00695180.cpp	__ehfuncinf
 eh	59b82fc56a766484429c8a229b86924e	src/nu2api/nu3d/unk_00695180.cpp	__ehhandler$??0ShaderManagerHLSL@@QAE@AAUVirtualStackAllocator@@@Z
 eh	35300ca302c381bd1aa8ffedc17d18ba	src/nu2api/nu3d/unk_00695180.cpp	__ehhandler$??1ShaderBuilderGen@@UAE@XZ
 eh	257449ee1401d061fd9f42ff18b11199	src/nu2api/nu3d/unk_00695180.cpp	__ehhandler$??1ShaderManagerHLSL@@UAE@XZ
-eh	060535a8cebe0e61ae4caf1d98c620f9	src/nu2api/nu3d/unk_00695180.cpp	__unwindfunclet$??0ShaderManagerHLSL@@QAE@AAUVirtualStackAllocator@@@Z$0
+eh	939bc5e869e156e774f53cb0d3fc5e99	src/nu2api/nu3d/unk_00695180.cpp	__unwindfunclet$??0ShaderManagerHLSL@@QAE@AAUVirtualStackAllocator@@@Z$0
 eh	9dccd54db7a190b6aa87c4f10f7f85d8	src/nu2api/nu3d/unk_00695180.cpp	__unwindfunclet$??0ShaderManagerHLSL@@QAE@AAUVirtualStackAllocator@@@Z$1
 eh	cb47b6611bf37eab8f37d5def1dd8319	src/nu2api/nu3d/unk_00695180.cpp	__unwindfunclet$??0ShaderManagerHLSL@@QAE@AAUVirtualStackAllocator@@@Z$2
 eh	609f2556e203cdb4a9eaba418ca91578	src/nu2api/nu3d/unk_00695180.cpp	__unwindfunclet$??0ShaderManagerHLSL@@QAE@AAUVirtualStackAllocator@@@Z$3
 eh	3cc577332fdba100c9d8b0b9bf87eabe	src/nu2api/nu3d/unk_00695180.cpp	__unwindfunclet$??1ShaderBuilderGen@@UAE@XZ$0
 eh	45361a5f0cc7c7262b66d7adae08fc87	src/nu2api/nu3d/unk_00695180.cpp	__unwindfunclet$??1ShaderBuilderGen@@UAE@XZ$1
-eh	273b6edcccb6e8c766d2b726f169c6ed	src/nu2api/nu3d/unk_00695180.cpp	__unwindfunclet$??1ShaderManagerHLSL@@UAE@XZ$0
+eh	26a13ebe8746ed666ad70646df791442	src/nu2api/nu3d/unk_00695180.cpp	__unwindfunclet$??1ShaderManagerHLSL@@UAE@XZ$0
 eh	19be908f5892898509c075e854dd719a	src/nu2api/nu3d/unk_00695180.cpp	__unwindfunclet$??1ShaderManagerHLSL@@UAE@XZ$1
 eh	3ca991e43f906fff8216da461c6f3a6f	src/nu2api/nu3d/unk_00695180.cpp	__unwindtable$??0ShaderManagerHLSL@@QAE@AAUVirtualStackAllocator@@@Z
 eh	12cfa54eb2f75dd84d36ac7a4318a6bc	src/nu2api/nu3d/unk_00695180.cpp	__unwindtable$??1ShaderBuilderGen@@UAE@XZ
@@ -424,7 +424,7 @@ fn	cde0ee7db61af2bfcae2b81c0c804186	src/gameapi/debrisall_unk.c	_IsAbove
 fn	6f375dc771fd0923423dd90be532c71c	src/gameapi/debrisall_unk.c	_LpFindPlat
 fn	ea2cc3c29425de425418d1404a22554b	src/gameapi/debrisall_unk.c	_NuFabsX
 fn	be1b6a94726db12a7c10b2ebed54a68d	src/gameapi/edtools/edtoolsall_unk.cpp	float __cdecl VuVecMagnitude(struct VuVec &)
-fn	31ae1c268bcb8095cfbcc9d561d78540	src/gameapi/edtools/edtoolsall_unk.cpp	int __cdecl Unk_InlineUser_0079ba50(class EdStack<struct EdFileInputStream::Block, 8> &, class EdStack<int, 8> &, struct PlaceableInterface &)
+fn	7e7af00cb236d48b38274c4c9871610a	src/gameapi/edtools/edtoolsall_unk.cpp	int __cdecl Unk_InlineUser_0079ba50(class EdStack<struct EdFileInputStream::Block, 8> &, class EdStack<int, 8> &, class PlaceableInterface &)
 fn	f0154af0fe2919ae8f274e902e465860	src/gameapi/edtools/edtoolsall_unk.cpp	public: __thiscall CSListHeader<struct ClassObjectListEntry>::CSListHeader<struct ClassObjectListEntry>(void)
 fn	8f044e53ae440fb86e5e88b7b13507f8	src/gameapi/edtools/edtoolsall_unk.cpp	public: __thiscall EdVuMtx::EdVuMtx(float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float)
 fn	ca94842c595f8cb25fdfa1e196a01398	src/gameapi/edtools/edtoolsall_unk.cpp	public: __thiscall EdVuVec::EdVuVec(float, float, float, float)
@@ -453,7 +453,7 @@ fn	8fb97c8cb0276120a2fdb586aa291242	src/gameapi/ripples_unk.cpp	struct RIPPLE_NO
 fn	ef3f20210385712cb746ffecfba2e6a2	src/gameapi/techno_unk.cpp	int __cdecl SteerToPoint_005adc50(char *)
 fn	28904a57e38a56e3ebe9656b404c18ac	src/gameapi/unk_0058b6b0.cpp	public: virtual __thiscall FogHelper::~FogHelper(void)
 fn	44426ca77c46a860934b0f4755bf974c	src/gameapi/unk_0058b6b0.cpp	public: virtual __thiscall RTLHelper::~RTLHelper(void)
-fn	4f4b8cadac103b1eabf2394d1e43d403	src/gameapi/unk_0058b6b0.cpp	struct RtlFog0058f520 * __cdecl fogAlloc0058f540(void)
+fn	b54bb158ef666c0e497d961b63188166	src/gameapi/unk_0058b6b0.cpp	struct RtlFog0058f520 * __cdecl fogAlloc0058f540(void)
 fn	3f1f71efaff9e6a573d3a914e037525e	src/gameapi/unk_005a63a0.cpp	int __cdecl Unk5a73b0_Wants(struct Unk5a73b0Player *, struct Unk5a73b0Ent *)
 fn	787d0197f6acfc9248a005284379d444	src/gameapi/unk_005d5570.cpp	int __cdecl Unk_005d75b0_Has(struct Unk5d75b0Char_s *)
 fn	46d4406e338c6b060b17aba0127bbc30	src/gameapi/unk_005dfcd0.cpp	float __cdecl LedgeFabs(float)
@@ -515,7 +515,7 @@ fn	9c1903a6b7acef328d709fe41548baf7	src/nu2api/nu3d/nu3dall_unk.cpp	int __cdecl 
 fn	dfc4b50f62dacbdbf3fa7fac18b1c93a	src/nu2api/nu3d/nu3dall_unk.cpp	int __cdecl QfntTexCreateNative(struct nunativetex_s *)
 fn	dde9b37e6608488bfd1dffc13fb1b8c1	src/nu2api/nu3d/nu3dall_unk.cpp	int __cdecl Unk00702370Gather(int, int)
 fn	42940bd1e3cd7126d39b090b250d4d7d	src/nu2api/nu3d/nu3dall_unk.cpp	int __cdecl Unk_00729d00_Ang(float)
-fn	2df7f404c4c0321b67df5e53a581d4cf	src/nu2api/nu3d/nu3dall_unk.cpp	public: __thiscall NuSpeedBlurConstants::NuSpeedBlurConstants(struct NuSpeedBlurFilterGen *)
+fn	439c186cf7f429f73e8e7bd091b4527c	src/nu2api/nu3d/nu3dall_unk.cpp	public: __thiscall NuSpeedBlurConstants::NuSpeedBlurConstants(class NuSpeedBlurFilterGen *)
 fn	977e8dc89a249a09363eb1916668d6b0	src/nu2api/nu3d/nu3dall_unk.cpp	public: __thiscall PostVuVec::PostVuVec(float, float, float, float)
 fn	854441558b3f2d2e6ea5bdeb72319f70	src/nu2api/nu3d/nu3dall_unk.cpp	public: __thiscall PostVuVec::PostVuVec(void)
 fn	61bf38aec357eecba613703967083ced	src/nu2api/nu3d/nu3dall_unk.cpp	public: __thiscall ScaleVec::ScaleVec(float)

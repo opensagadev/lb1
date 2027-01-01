@@ -5,8 +5,8 @@
 
 #include "edclass_unk.h"
 
-struct KnotHelper : public EdClassInterface { // size 0x14
-
+class KnotHelper : public EdClassInterface { // size 0x14
+  public:
     virtual void ClearScene() {
     }
 

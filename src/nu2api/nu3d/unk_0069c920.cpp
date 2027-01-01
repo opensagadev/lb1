@@ -75,7 +75,9 @@ struct ShaderObjView0069c9c0 {
     } c;
 };
 
-void NuShaderObjectBaseUnInit(struct NuShaderObject *s_) {
+class NuShaderObject;
+
+void NuShaderObjectBaseUnInit(NuShaderObject *s_) {
     ShaderObjView0069c9c0 *s = (ShaderObjView0069c9c0 *)s_;
     s->c.d = 0;
     s->c.w.hi = 0;
