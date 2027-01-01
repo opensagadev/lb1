@@ -39,7 +39,7 @@ Inputs (all tracked, so this works on a fresh clone, without the exe):
                                 them src/ produces (linkstat; the site's map)
   config/symbols.csv            the functions src/ has, each with its file
   src/**                        how each is declared (the site's names)
-  brain/fn/*.md                 what each stub waits on (the site's stub board)
+  docs/functions/*.md           what each stub waits on (the site's stub board)
   git history of both           the site's progress chart, recent matches, and who matched what
                                 (author of each squash-merged PR; models from the Co-Authored-By
                                 and Generated-by lines that match .github/agent-trailers.txt)
@@ -89,7 +89,7 @@ THUNKS = (0x401005, 0x402996)  # the exe's 1309 incremental-link jmp thunks
 DATA_LO = 0x850000  # docs/recon.md
 BUILT_AT = "d:\\projects\\"
 SYMBOLS = ROOT / "tools/symbols"
-NOTES = ROOT / "brain/fn"
+NOTES = ROOT / "docs/functions"
 COMPILER_NOTES = "tools/decomp-tools/notes/spots"
 UNPROVEN = "_unk"
 GAME_FOLDER = "batman"
@@ -115,7 +115,7 @@ from annotated.counting import (MATCHED, NAMED, STUB, UNKNOWN, fuzzy_scores, sag
 
 
 # --- stubs: what each one waits on --------------------------------------------
-# From the last finding in brain/fn/<addr>.md, by keyword; the first group that
+# From the last finding in docs/functions/<addr>.md, by keyword; the first group that
 # fits wins. The site counts them, so the habit that would free the most stubs
 # is the one to work out and write up in the shared notes next.
 BLOCKERS = (  # code, label, page in tools/decomp-tools/notes, what the note says
@@ -140,7 +140,7 @@ def stub_notes(state):
     for a, st in state.items():
         if st != STUB:
             continue
-        p = ROOT / f"brain/fn/{a:08x}.md"
+        p = ROOT / f"docs/functions/{a:08x}.md"
         finds = [l[2:].strip() for l in p.read_text(errors="ignore").splitlines()
                  if l.startswith("- ") and "tried by" not in l] if p.exists() else []
         text = re.sub(r"^\[\w+\]\s*", "", finds[-1]) if finds else ""
