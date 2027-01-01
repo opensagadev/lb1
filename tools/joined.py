@@ -1,6 +1,6 @@
 """One copy of what several objects have a copy of: what `make link` does before it links.
 
-objects() is the hook of LINK in tools/settings.py. It also adds the game's shaders and tools/nvidia.cpp.
+objects() is the hook of LINK in tools/settings.py, debug() that of the Debug build. It also adds the game's shaders and tools/nvidia.cpp.
 
 Where src/ splits a file of the original in two, a function often only matches when its file has the other file's
 static again: the variable, or a stand-in for the function. Alone every copy matches, but in an exe each file then
@@ -158,6 +158,19 @@ def join(built):
     (match.BUILD / "exe-joined.txt").write_text("".join(lines))
     done = {obj.unit: obj.written(folder) for obj in objects.values()}
     return [(unit, done.get(unit, path)) for unit, path in built]
+
+
+def debug(built):
+    """objects() for the Debug build, where NuFrameEnd is that of src/debug/debug_build.cpp, which calls the game's own."""
+    out = []
+    for name, path in objects(built):
+        if name == "nu2api/nucore/nucore_includes.cpp":  # it includes nuapi.cpp
+            obj, folder = Object(name, path), match.BUILD / "exe-debug"
+            obj.renamed = {i: "?NuFrameEndOfGame@@YAMXZ" for i, s in obj.symbols.items() if s.name == "?NuFrameEnd@@YAMXZ"}
+            folder.mkdir(exist_ok=True)
+            path = obj.written(folder)
+        out.append((name, path))
+    return out
 
 
 def objects(built):

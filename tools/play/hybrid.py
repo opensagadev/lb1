@@ -25,7 +25,7 @@ Every build names a new session, play/logs/<time>. The game writes <time>.log
 or hang happened in) and <time>.rec (the pad of every frame). --replay plays a
 .rec back, then hands over the pad.
 
-tools/play/hybrid_rt.c is the part that runs inside the exe. GAME_EXE=LB1.exe
+src/debug/play_runtime.c is the part that runs inside the exe. GAME_EXE=LB1.exe
 tools/play/play.sh run starts it; tools/play/playtest.py runs it unattended. This is
 for looking at;
 only matching bytes count.
@@ -49,11 +49,11 @@ LOGS = PLAY / "logs"
 MAP = match.BUILD / "hybrid.map"
 SYMBOLS = match.ROOT / "config"
 SKIP = match.ROOT / "tools/play/hybrid-skip.txt"
-RUNTIME = match.ROOT / "tools/play/hybrid_rt.c"
+RUNTIME = match.ROOT / "src/debug/play_runtime.c"
 FRAME = 0x6e0210  # NuFrameEnd: the runtime gets in front of it
-# what hybrid_rt.c uses of the original's
-RUNTIME_USES = {"_lb1_pad_record": 0xade69c, "_lb1_frame_time": 0xade688, "_lb1_forced_time": 0xade690,
-                "_lb1_world": 0x95f894, "_lb1_menu_id": 0x60ceb0}
+# what src/debug/play_runtime.c uses of the original's:
+# nuapi.pad_record, nuapi.frametime, nuapi.forced_frame_time, WORLD and GetMenuID, as in struct Play
+RUNTIME_USES = (0xade69c, 0xade688, 0xade690, 0x95f894, 0x60ceb0)
 EXEC, WRITE = 0x20000000, 0x80000000  # section flags
 RELOCS = (coff.DIR32, coff.REL32)
 # a symbol whose name says where the original has it
@@ -293,7 +293,7 @@ def load():
     b.names = {int(a, 16): n for a, n, *_ in listed(SYMBOLS / "confirmed.txt")} | match.load_names()
     b.resolver = Resolver(tus, b.exe, b.matched, b.stubs)
 
-    obj = match.BUILD / "hybrid_rt.obj"
+    obj = match.BUILD / "play_runtime.obj"
     r = match.cl(RUNTIME, "/GS-", f"/FoZ:{obj}")
     if r.returncode:
         match.die(f"compile failed for {RUNTIME}:\n{r.stdout}{r.stderr}")
@@ -404,17 +404,8 @@ def link_exe(b, skip=(), no_stubs=False, crash=False, replay=None, limit=0, quie
 
     log, rec = session()
     rt = b.runtime
-    defined = {
-        "_lb1_log_path": cstr(wine_path(log)),
-        "_lb1_rec_path": cstr(wine_path(rec)),
-        "_lb1_replay_path": cstr(wine_path(replay) if replay is not None else ""),
-        "_lb1_time_limit": blob.add(struct.pack("<I", limit), 4),
-    }
-    defined |= RUNTIME_USES
 
     def runtime_symbol(sym, kind):
-        if at := defined.get(sym.name):
-            return at
         return b.resolver.imported(sym.name)
 
     placed, bad = link(blob, rt.sections,
@@ -451,12 +442,15 @@ def link_exe(b, skip=(), no_stubs=False, crash=False, replay=None, limit=0, quie
         jumps[addr] = at, 5
 
     ranges.sort()
-    table = blob.add(b"".join(struct.pack("<III", lo, hi, cstr(text)) for lo, hi, text in ranges), 4)
-    # push count; push ranges; call lb1_init; add esp,8; jmp the exe's entry point
-    entry = blob.add(b"\x68" + struct.pack("<I", len(ranges)) + b"\x68" + struct.pack("<I", table)
-                     + b"\xe8\0\0\0\0\x83\xc4\x08\xe9\0\0\0\0")
-    blob.put(entry + 11, runtime["_lb1_init"] - (entry + 15))
-    blob.put(entry + 19, exe.base + exe.pe.OPTIONAL_HEADER.AddressOfEntryPoint - (entry + 23))
+    table = blob.add(b"".join(struct.pack("<IIII", lo, hi, int(text[2:10], 16), cstr(text)) for lo, hi, text in ranges), 4)
+    # struct Play of src/debug/play_runtime.h
+    play = blob.add(struct.pack("<11I", cstr(wine_path(log)), cstr(wine_path(rec)),
+                                cstr(wine_path(replay) if replay is not None else ""), limit, *RUNTIME_USES,
+                                table, len(ranges)), 4)
+    # push play; call lb1_init; add esp,4; jmp the exe's entry point
+    entry = blob.add(b"\x68" + struct.pack("<I", play) + b"\xe8\0\0\0\0\x83\xc4\x04\xe9\0\0\0\0")
+    blob.put(entry + 6, runtime["_lb1_init"] - (entry + 10))
+    blob.put(entry + 14, exe.base + exe.pe.OPTIONAL_HEADER.AddressOfEntryPoint - (entry + 18))
 
     for addr, (to, erase) in jumps.items():
         data[offset(addr):offset(addr) + erase] = jmp(addr, to) + b"\xcc" * (erase - 5)

@@ -117,6 +117,19 @@ GNU objdump cannot. reccmp is not used.
 `make play` runs the exe made from `src/` under wine and `tools/play/play.sh run` the
 original (`docs/setup.md`).
 
+`make Debug` links `build/LEGOBatman_debug.exe`, the same code and `src/debug/`, with a PDB where Wine can write one;
+`make play-debug [REPLAY=play/logs/x.rec]` runs it. `LEGOBatman_debug.map` has to be beside it for the names. It reads
+these environment variables:
+
+| variable | default | |
+|---|---|---|
+| `LB1_LOG` | the exe's path with `.log` | levels, the engine's messages (`OutputDebugString`), a crash or hang with its callers |
+| `LB1_REC` | the exe's path with `.rec` | the pad and mapped keys, frame by frame |
+| `LB1_REPLAY` | none | a recording to play back before the pad is yours |
+| `LB1_SECS` | 0 | end after that many seconds; an autopilot plays |
+
+`src/debug/play_runtime.c` does this, in the exe of `tools/play/hybrid.py` too, and a recording of one plays in the other.
+
 `tools/play/hybrid.py` links `src/` into `play/game/LB1.exe`, a copy of your exe with
 the bodies of matched functions erased and everything else left
 as the original: a way to tell a wrong function from a wrong link.
@@ -129,9 +142,9 @@ the top of the script).
 - `tools/play/hybrid.py --replay play/logs/x.rec` plays a session's inputs again, then
   hands you the pad. The mouse and keys the game reads directly (Esc) are not
   recorded, and nothing promises the game does the same thing twice.
-- `tools/play/playtest.py [--secs N] [--replay REC]` does it unattended in a headless
-  gamescope and says `crashed`, `hung`, `alive` or `exited early`. With no
+- `tools/play/playtest.py [--secs N] [--replay REC]` runs the Debug build, or with
+  `--hybrid` this exe, unattended in a headless gamescope and says `crashed`, `hung`, `alive` or `exited early`. With no
   recording a crude autopilot starts a new game and walks around; the first
   level takes about two minutes of the 240 s it gets.
-- `tools/play/playtest.py --replay REC --bisect` finds the moved function behind a
+- `tools/play/playtest.py --hybrid --replay REC --bisect` finds the moved function behind a
   failure and prints its line for `tools/play/hybrid-skip.txt`.

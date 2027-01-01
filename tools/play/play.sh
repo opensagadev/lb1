@@ -126,6 +126,9 @@ run() {
   prepare
   if [[ $GAME_EXE == */* ]]; then   # a file from elsewhere: play a copy of it
     install -m755 "$GAME_EXE" "$PLAY/game/LB1src.exe"
+    if [ -f "${GAME_EXE%.exe}.map" ]; then   # the Debug build names the functions in its log by it
+      cp -f "${GAME_EXE%.exe}.map" "$PLAY/game/LB1src.map"
+    fi
     GAME_EXE=LB1src.exe
   fi
   cd "$PLAY/game"

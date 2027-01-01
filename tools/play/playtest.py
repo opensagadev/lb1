@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Run tools/play/hybrid.py's exe unattended, without a window, and say how it went.
+"""Run the Debug build (make Debug) unattended, without a window, and say how it went.
 
-    tools/play/playtest.py [--secs N] [--replay REC] [--bisect]
+    tools/play/playtest.py [--secs N] [--replay REC]
+    tools/play/playtest.py --hybrid [--secs N] [--replay REC] [--bisect]
                       [--skip ADDR[,ADDR...]] [--no-stubs]
+
+--hybrid runs tools/play/hybrid.py's exe instead, src/ in a copy of the original.
 
 The game runs for --secs in gamescope's headless backend, fed the recording of
 --replay (a play/logs/*.rec) and after it, or without one, a pad that taps
@@ -28,13 +31,19 @@ import argparse, os, pathlib, re, signal, subprocess, sys
 import hybrid
 import match
 
+DEBUG = match.ROOT / "build/LEGOBatman_debug.exe"
 OUT = match.BUILD / "playtest.out"  # what wine and gamescope printed
 
 
 def run(build, secs, replay, skip=(), no_stubs=False):
-    """(verdict, the log's lines, log path, stubs linked in, matched moved) of one run."""
-    log, linked, moved = hybrid.link_exe(build, skip, no_stubs, replay=replay, limit=secs, quiet=True)
-    env = os.environ | {"HEADLESS": "1", "GAME_EXE": "LB1.exe"}
+    """(verdict, the log's lines, log path, stubs linked in, matched moved) of one run. build: None for the Debug build."""
+    if build:
+        log, linked, moved = hybrid.link_exe(build, skip, no_stubs, replay=replay, limit=secs, quiet=True)
+        env = os.environ | {"HEADLESS": "1", "GAME_EXE": "LB1.exe"}
+    else:
+        (log, rec), linked, moved = hybrid.session(), set(), set()
+        env = os.environ | {"HEADLESS": "1", "GAME_EXE": str(DEBUG), "LB1_SECS": str(secs), "LB1_LOG": hybrid.wine_path(log),
+                            "LB1_REC": hybrid.wine_path(rec), "LB1_REPLAY": hybrid.wine_path(replay) if replay else ""}
     # a first run makes the prefix: not on the game's time, and never killed halfway
     if subprocess.run([match.ROOT / "tools/play/play.sh", "prepare"], env=env).returncode:
         sys.exit("playtest: tools/play/play.sh prepare failed")
@@ -134,9 +143,10 @@ def bisect(build, secs, replay, skip, no_stubs, linked, moved, target):
 
 
 def main(argv):
-    ap = argparse.ArgumentParser(description="Play tools/play/hybrid.py's exe unattended (see the top of this file).")
+    ap = argparse.ArgumentParser(description="Play the Debug build unattended (see the top of this file).")
     ap.add_argument("--secs", type=int, help="how long the game runs")
     ap.add_argument("--replay", help="a play/logs/*.rec to feed it first")
+    ap.add_argument("--hybrid", action="store_true", help="run tools/play/hybrid.py's exe; the options below need it")
     ap.add_argument("--bisect", action="store_true", help="find the function behind a failure")
     ap.add_argument("--skip", default="", help="addresses to leave to the original, comma separated")
     ap.add_argument("--no-stubs", action="store_true", help="run the original instead of every STUB")
@@ -148,9 +158,15 @@ def main(argv):
         opts.secs = seconds_for(opts.replay)
     if opts.secs <= 0:
         ap.error("--secs must be positive")
+    if not opts.hybrid and (opts.bisect or opts.skip or opts.no_stubs):
+        ap.error("--bisect, --skip and --no-stubs need --hybrid")
+    if opts.replay and not pathlib.Path(opts.replay).is_file():
+        ap.error(f"no recording {opts.replay}")
     skip = {int(a, 16) for a in opts.skip.split(",") if a}
 
-    build = hybrid.load()
+    build = hybrid.load() if opts.hybrid else None
+    if not build and subprocess.run(["make", "--no-print-directory", "Debug"], cwd=match.ROOT).returncode:
+        return 1
     verdict, lines, log, linked, moved = run(build, opts.secs, opts.replay, skip, opts.no_stubs)
     report(verdict, lines, log)
     if verdict == "alive":
