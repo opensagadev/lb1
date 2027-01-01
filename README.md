@@ -1,13 +1,13 @@
 # LB1
 
 <!-- progress -->
-<img src="docs/badges/fuzzy.svg" alt="fuzzy match: 92.682%" width="194" height="28"> <img src="docs/badges/exact.svg" alt="exact match: 92.682%" width="194" height="28"> <img src="docs/badges/executable.svg" alt="whole exe match: 2.340%" width="218" height="28"> <img src="docs/badges/functions.svg" alt="functions matched: 15,985 / 15,989" width="294" height="28">
+<img src="docs/badges/fuzzy.svg" alt="fuzzy match: 97.586%" width="194" height="28"> <img src="docs/badges/exact.svg" alt="exact match: 97.586%" width="194" height="28"> <img src="docs/badges/executable.svg" alt="whole exe match: 2.340%" width="218" height="28"> <img src="docs/badges/functions.svg" alt="functions matched: 15,985 / 15,989" width="294" height="28">
 
 <details>
 <summary>What the numbers mean</summary>
 
 - **Fuzzy match**: the share of the original's code and data, by size, that lines up with ours. A function or variable that differs counts for the part that is the same, one that is not written for nothing.
-- **Exact match**: 4,363,686 of 4,708,243 bytes of code and data are in functions and variables that are the original's byte for byte, addresses included. One differing byte and the whole function or variable does not count. Code alone: 99.33%, data alone: 73.91%.
+- **Exact match**: 4,594,594 of 4,708,231 bytes of code and data are in functions and variables that are the original's byte for byte, addresses included. One differing byte and the whole function or variable does not count. Code alone: 99.33%, data alone: 92.64%.
 - **Whole exe match**: 176,871 of 7,557,088 bytes of the linked program are the same as the original's at the same place in the file. Only the four fields that say when it was linked are left out: the two time stamps, the checksum and the identity of the PDB file. It stays low until the end: what is missing or has another size moves everything behind it to another place.
 - **Functions**: 15,985 of 15,989 are exact, 4 are not written. 1,189 of them are from the libraries that the original is linked with, such as the C runtime; 1,187 of those are exact.
 - Not counted are the bytes that only align the next function or variable, and the tables that the linker makes.
@@ -117,6 +117,7 @@ The source is distributed under the [GNU GPL v3](LICENSE).
 
 This project is not affiliated with, endorsed by or sponsored by TT Games,
 Warner Bros., DC or the LEGO Group. LEGO, Batman and other names are trademarks
-of their owners. No game assets or binaries are distributed; the original game
-remains the property of its owners, and you need your own copy to use this
-project.
+of their owners. The original game remains the property of its owners, and you
+need your own copy to use this project: no game files or binaries are
+distributed. Of the data inside the game's exe, the shader text, the system font
+and three small textures are here as source.
