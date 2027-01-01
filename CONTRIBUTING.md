@@ -132,10 +132,11 @@ that differ. Usual causes: operation order, a field's type (`int` against
 - CI re-checks every match without the exe (`make check`, same thing locally;
   how: `docs/manifest.md`). Red means something doesn't match; Alfred's
   comment on the PR says what and how to fix it (below).
-- Before a commit: `make proof`. It formats, brings `config/symbols.csv` and
-  `matching.json`, with the README's numbers, up to date after a rename or a move, and runs the checks. It
-  needs the compiler, and compares with the exe if you have it. CI fails when
-  `matching.json` is not up to date.
+- Before a commit: `make proof`. It formats, brings `matching.json`, with the
+  README's numbers, up to date, and runs the checks. It needs the compiler. With
+  the exe it also brings `config/symbols.csv` up to date after a rename or a
+  move, and compares with the exe. CI fails when `matching.json` is not up to
+  date.
 - The other generated files (`config/*.tsv`, `*.csv`, `docs/mapping/linkmap.md`) aren't
   updated in a source PR: the maintainer regenerates them on main with
   `make refresh`. What is derived from what: `docs/pipeline.md`.
