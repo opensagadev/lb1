@@ -5511,7 +5511,6 @@ address,symbol,size,ctype,unit
 0x00558cc0,_GroupBuffer_GetSample,125,,gameapi/debrisall_unk.c
 0x00558d40,_GroupBuffer_GetNumInGroup,13,,gameapi/debrisall_unk.c
 0x00558d50,_GroupBuffer_GetSampleByIndex,25,,gameapi/debrisall_unk.c
-0x00558d70,?GetSfxId@@YAHPBD@Z,,,
 0x00558d70,_GetSfxId,137,,gameapi/debrisall_unk.c
 0x00558e00,?FindSfxByName@@YAHPBDH@Z,,,
 0x00558e00,_FindSfxByName,93,,gameapi/debrisall_unk.c
@@ -10697,7 +10696,7 @@ address,symbol,size,ctype,unit
 0x0067b890,?NuFadeObjFreeGrp@@YAXPAUPC_NUFADEGROUP_s@@@Z,10,,batman/unk_0067b750.cpp
 0x0067b8a0,?NuFadeObjAllocData@@YAPAFH@Z,39,,batman/unk_0067b750.cpp
 0x0067b8d0,?NuFadeSetFxCodeMtls@@YAHPAUFadeGeom@@PAE@Z,26,,batman/unk_0067b750.cpp
-0x0067b8f0,?FUN_0067b8f0@@YAPAMPAMPAX@Z,152,,batman/unk_0067b750.cpp
+0x0067b8f0,?FUN_0067b8f0@@YAPAMPAMPAUnuvec_s@@@Z,152,,batman/unk_0067b750.cpp
 0x0067b8f0,_FUN_0067b8f0,,,
 0x0067b990,?FUN_0067b990@@YAXPAM@Z,242,,batman/unk_0067b750.cpp
 0x0067ba90,?NuFadeObjCreateMtx@@YAPAUFadeGrpFull@@PAUFadeSource@@PAUnumtx_s@@FMMH@Z,540,,batman/unk_0067b750.cpp
@@ -14642,7 +14641,6 @@ address,symbol,size,ctype,unit
 0x0070b8a0,?_NuAnimGetAnimLOD@@YAPAXPAXH@Z,82,,nu2api/nu3d/nu3dall_unk.cpp
 0x0070b900,?NuAnimNumNodes@@YAHPAX@Z,30,,nu2api/nu3d/nu3dall_unk.cpp
 0x0070b920,_NuAnimEndFrame,58,,nu2api/nu3d/nu3dall_unk.cpp
-0x0070b960,?NuAnimEndFrameOld@@YAMPAX@Z,,,
 0x0070b960,_NuAnimEndFrameOld,63,,nu2api/nu3d/nu3dall_unk.cpp
 0x0070b9a0,?NuGScnInstanceAnimEndFrame@@YAMPAUnugscn_s@@PAUnuinstanim_s@@@Z,76,,nu2api/nu3d/nu3dall_unk.cpp
 0x0070b9f0,?findrange@@YAHPAUNUHGOBJ_EVAL@@H@Z,73,,nu2api/nu3d/nu3dall_unk.cpp

@@ -6,6 +6,7 @@
 #include "../nu2api/nu3d/nu3d_types.h"
 #include "../nu2api/nu3d/nuhgobj_unk.h"
 #include "../nu2api/nucore/common.h"
+#include "../nu2api/nucore/nufile.h"
 #include "../nu2api/nucore/numem.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/nufile/nufpar.h"
@@ -1553,7 +1554,6 @@ static void FUN_00599240(CHARACTERMODEL_s *sys, char *name, char *h, u16 tag,
   }
 }
 
-extern "C" int NuFileExtConvert(char *dest, char *path, i32 size);
 void *NuFilePakLoad(char *filepath, VARIPTR *buf, VARIPTR buf_end,
                     i32 alignment);
 i32 NuFilePakGetItem(void *hdr_ptr, char *item_name);

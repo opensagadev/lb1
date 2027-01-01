@@ -9,6 +9,7 @@
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numath/nutrig_unk.h"
+#include "../nu2api/numusic/sfx_id.h"
 #include "characterdata_unk.h"
 #include "emptystring_unk.h"
 #include "gameobject_unk.h"
@@ -387,7 +388,6 @@ struct nuhspecial_s;
 struct nuinstanim_s;
 nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp);
 f32 NuSpecialGetAnimEndFrame(nuhspecial_s *special);
-i32 GetSfxId(const char *name);
 
 #define LOADSFX0062A250(sfx, name)                                             \
   {                                                                            \

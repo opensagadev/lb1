@@ -1008,7 +1008,7 @@ __int64 NuFileSize(char *filepath);
 void *NuFileLoad(char *filepath);
 extern "C" void NuMemFreeFn(void *p, const char *file, i32 line);
 
-extern "C" void PCDeviceLoadFileLockedUnk(char *path, u32 c) {
+extern "C" void PCDeviceLoadFileLockedUnk(char *path, void *c) {
   NudxFw_D3DBeginCriticalSection();
   u32 size = (u32)NuFileSize(path);
   if (size > 0) {
@@ -1102,7 +1102,7 @@ extern "C" void PCDeviceUnk005313d0(u32 a, u32 b, u32 c) {
 
 extern "C" void NuMemFreeFn(void *p, const char *file, i32 line);
 
-extern "C" void PCDeviceLoadFileUnk(char *path, u32 c) {
+extern "C" void PCDeviceLoadFileUnk(char *path, void *c) {
   u32 size = (u32)NuFileSize(path);
   if (size > 0) {
     void *data = NuFileLoad(path);

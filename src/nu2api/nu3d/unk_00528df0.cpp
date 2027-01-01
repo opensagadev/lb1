@@ -22,7 +22,7 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 // TCS layout, from saga-pc nu2api/nu3d/nuqfnt.h
 typedef struct vufnt_s VUFNT;
 
-void NuQFntPrintV(VUFNT *font, const char *format, char *arguments);
+void NuQFntPrintV(VUFNT *font, const char *format, va_list args);
 
 void NuQFntSetColour(VUFNT *font, u32 colour);
 
@@ -32,7 +32,7 @@ f32 NuQFntGetHeightScale(void);
 
 f32 NuQFntGetLengthScale(void);
 
-f32 NuQFntPrintLenV(VUFNT *font, const char *format, char *arguments);
+f32 NuQFntPrintLenV(VUFNT *font, const char *format, va_list args);
 
 void Unk_006ecc40(void);
 void NuRndrReleaseVertexBuffer(void);

@@ -165,9 +165,10 @@ struct FadeGrpFull {
 };
 
 extern "C" nuvec_s ShadNorm;
-extern "C" f32 NewShadow(void *position, f32 a, f32 height, i32 terrain_mask);
+extern "C" f32 NewShadow(nuvec_s *position, f32 a, f32 height,
+                         i32 terrain_mask);
 
-f32 *FUN_0067b8f0(f32 *out, void *pos) {
+f32 *FUN_0067b8f0(f32 *out, nuvec_s *pos) {
   out[1] = NewShadow(pos, 0.0f, 5.0f, 0);
   out[0] = (f32)NuAtan2D(ShadNorm.z, ShadNorm.y);
   out[2] = -(f32)NuAtan2D(
@@ -177,7 +178,7 @@ f32 *FUN_0067b8f0(f32 *out, void *pos) {
 
 void FUN_0067b990(f32 *m) {
   f32 *pos = m + 12;
-  m[13] = NewShadow(pos, 0.0f, 5.0f, 0);
+  m[13] = NewShadow((nuvec_s *)pos, 0.0f, 5.0f, 0);
   f32 rot[4];
   rot[0] = (f32)NuAtan2D(ShadNorm.z, ShadNorm.y);
   rot[2] = -(f32)NuAtan2D(

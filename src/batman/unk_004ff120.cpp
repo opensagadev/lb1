@@ -14,6 +14,7 @@
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nutrig_unk.h"
+#include "../nu2api/numusic/sfx_id.h"
 #include "worldinfo_type_unk.h"
 #include <stddef.h>
 
@@ -197,7 +198,6 @@ void AddVariableShotDebrisEffectTimed1(i32 effect, NUVEC *position, i32 count,
                                        f32 time, i16 z_rotation, i16 y_rotation,
                                        NUMTX *particle_orientation);
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
-i32 GetSfxId(const char *name);
 void PlaySfxById(i32 sfx_id, nuvec_s *position);
 struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
