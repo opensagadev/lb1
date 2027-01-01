@@ -97,8 +97,8 @@ Only the last row also changes in a PR.
 `matching.json` has the same format as in every opensaga decomp: each function and variable, exact, different or unwritten,
 and three percentages. Fuzzy and exact match are over all code and data, the libraries' included, and whole exe match compares
 the linked exe with the original byte by byte. A PR that renames, moves or adds something brings `matching.json` up to date
-with `tools/decomp.py results`, which needs the compiler but no exe, and CI fails without that. The whole exe match only
-changes with a refresh. `.github/workflows/matching-report.yml` comments on a PR with what changed in the file.
+with `tools/decomp.py results`, which needs the compiler but no exe. CI runs it too and fails when the file is another one. `README.md` and the badges are left to the refresh. The whole exe match only
+changes with a refresh, and so do the sizes of the original in `program`: CI refuses a PR that merges itself and changes them. `.github/workflows/matching-report.yml` comments on a PR with what changed in the file.
 
 The hashes of functions never depend on `src/`, and CI fails when a hash that main
 has was altered, so a PR can't change what it is judged against. A PR that changes only `src/`, `config/symbols.csv` and `matching.json` merges itself when `check` is

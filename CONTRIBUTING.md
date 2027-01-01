@@ -134,7 +134,10 @@ that differ. Usual causes: operation order, a field's type (`int` against
   comment on the PR says what and how to fix it (below).
 - Before a commit: `make proof`. It formats, brings `config/symbols.csv` and
   `matching.json` up to date after a rename or a move, and runs the checks. It
-  needs the compiler, and compares with the exe if you have it.
+  needs the compiler, and compares with the exe if you have it. CI fails when
+  `matching.json` is not up to date. Leave what it does to `README.md` and
+  `docs/badges/` out of the PR (`git checkout README.md docs/badges`): the
+  refresh does those.
 - The other generated files (`config/*.tsv`, `*.csv`, `docs/mapping/linkmap.md`) aren't
   updated in a source PR: the maintainer regenerates them on main with
   `make refresh`. What is derived from what: `docs/pipeline.md`.
