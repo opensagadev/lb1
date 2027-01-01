@@ -15,7 +15,7 @@ gathered from the files with `pefile`, `objdump`, `strings` and Ghidra.
 - The engine is TT's in-house **NuCore / "nu2api"** plus a **`gameapi`**
   layer. RTTI is mostly off; about 101 type descriptors survive.
 - The macOS build has symbols, which is where the names come from
-  (`tools/macnames.py`, `docs/credits.md`).
+  (`tools/mac/macnames.py`, `docs/credits.md`).
 
 ## files
 

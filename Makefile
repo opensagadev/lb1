@@ -127,7 +127,7 @@ refresh: $(VC8)/bin/cl.exe
 	@mkdir -p build
 	@if [ -f "$(STATS)" ]; then tools/progress.py --functions "$(STATS)"; \
 	 else echo "refresh: no $(STATS) (make ghidra-import), config/functions.tsv left as it is"; fi
-	@if [ -f "res/orig/donors/mac/LEGO Batman" ]; then tools/macnames.py; \
+	@if [ -f "res/orig/donors/mac/LEGO Batman" ]; then tools/mac/macnames.py; \
 	 else echo "refresh: no res/orig/donors/mac/LEGO Batman, config/pc-names.csv left as it is"; fi
 	tools/decomp.py retail
 	tools/decomp.py linkmap > build/linkmap.md && mv build/linkmap.md docs/mapping/linkmap.md

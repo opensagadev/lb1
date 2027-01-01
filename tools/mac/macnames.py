@@ -20,7 +20,7 @@ method: confirmed (config/confirmed.txt, by hand) > strings > calls >
 order / gapfill (hints: verify against the code). Addresses in
 config/rejected.txt (pairs proven wrong) are never paired, and neither
 is a run of functions around one by order: it doesn't line up.
-Usage: tools/macnames.py  (reads res/orig/LEGOBatman.exe, "res/orig/donors/mac/LEGO Batman"
+Usage: tools/mac/macnames.py  (reads res/orig/LEGOBatman.exe, "res/orig/donors/mac/LEGO Batman"
        and config/functions.tsv)
 """
 import bisect, csv, hashlib, os, re, subprocess, sys
@@ -30,7 +30,7 @@ import pefile, lief
 from capstone import Cs, CS_ARCH_X86, CS_MODE_32
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent.parent
 PC = Path(os.environ.get("EXE", ROOT / "res/orig/LEGOBatman.exe"))
 MAC = ROOT / "res/orig/donors/mac/LEGO Batman"
 MAC_SHA256 = "0eea1a078d22b15cfd281ef7f8b238c7527b016edccd1314638dbf87b74b83fe"  # docs/credits.md

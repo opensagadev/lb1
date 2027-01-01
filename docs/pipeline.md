@@ -86,7 +86,7 @@ Only the last row also changes in a PR.
 | file | made from | by |
 |---|---|---|
 | `config/functions.tsv` | Ghidra's stats dump: its rows inside the game code (`GAME` in `tools/progress.py`) | `tools/progress.py --functions` (skipped without the Ghidra project) |
-| `config/pc-names.csv` | exe, Mac binary, `mac-1.0.1.nm`, `functions.tsv`, `confirmed.txt`, `rejected.txt` | `tools/macnames.py` (skipped without the Mac binary) |
+| `config/pc-names.csv` | exe, Mac binary, `mac-1.0.1.nm`, `functions.tsv`, `confirmed.txt`, `rejected.txt` | `tools/mac/macnames.py` (skipped without the Mac binary) |
 | `config/retail-hashes.csv`, and the literals, imports and thunks of `config/symbols.csv` | the exe, `functions.tsv`, `starts.txt`, the variables in `src/` | `tools/decomp.py retail` |
 | `docs/mapping/linkmap.md` | exe, Ghidra's stats dump | `tools/decomp.py linkmap` (skipped without the Ghidra project) |
 | `config/sizes.tsv` | exe, `config/symbols.csv`, the compile | `tools/progress.py --refresh` |
@@ -113,7 +113,7 @@ What pins the inputs that are not in the repo:
 
 - the exe: `config/checksum.sha1`. `make refresh` refuses any other.
 - the Mac binary (`res/orig/donors/mac/LEGO Batman`): its sha256 is in
-  `tools/macnames.py`, the only tool that reads it, which refuses any other.
+  `tools/mac/macnames.py`, the only tool that reads it, which refuses any other.
 - Ghidra's stats dump (`ghidra/LEGOBatman.exe.stats.tsv`, written by
   `make ghidra-import`, `make ghidra-sync` and `make fid`): nothing. It depends
   on the Ghidra version, its analysis options and `src/` at import. What is

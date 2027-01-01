@@ -1,5 +1,5 @@
 # PC addresses whose Mac name pairing was checked by hand and found wrong.
-# tools/macnames.py drops these pairs. One per line: address, reason.
+# tools/mac/macnames.py drops these pairs. One per line: address, reason.
 00684210 float-radian sine polynomial, not NuVecCross
 00684330 SSE NuVec4 family, not the x87 NuVec name paired to it
 00684350 SSE NuVec4 family

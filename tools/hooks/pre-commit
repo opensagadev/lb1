@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# LB1 pre-commit: when the name lists changed (config/confirmed.txt, rejected.txt), re-run tools/macnames.py
+# LB1 pre-commit: when the name lists changed (config/confirmed.txt, rejected.txt), re-run tools/mac/macnames.py
 # (needs the exe, and the Mac binary in res/orig/donors/) and stage config/pc-names.csv. Then the shared checks of
 # tools/decomp-tools/annotated/hooks/pre-commit, for commits that touch src/.
 # Nothing else generated is committed here: the files derived from the exe
@@ -18,7 +18,7 @@ if ! git diff --cached --quiet --diff-filter=ACMR -- config/confirmed.txt config
   fi
   if [ -f "res/orig/donors/mac/LEGO Batman" ] && [ -f res/orig/LEGOBatman.exe ]; then
     echo "pre-commit: name lists changed; re-pairing Mac names"
-    tools/macnames.py 2>&1 | tail -1
+    tools/mac/macnames.py 2>&1 | tail -1
     git add config/pc-names.csv
   else
     echo "pre-commit: name lists changed but res/orig/donors/mac/LEGO Batman or res/orig/LEGOBatman.exe is missing; run make refresh where both are" >&2
