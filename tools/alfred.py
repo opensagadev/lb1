@@ -53,7 +53,7 @@ AUTO = ("Your changes keep to {roots}, so nobody need review them: I shall merge
 REVIEW = "I may not merge this myself: {why}. It waits for the maintainer's review, and he merges it."
 # why not
 BEYOND = "it reaches beyond {roots} ({paths})"
-NOTES = "`brain/` is what agents here are told, so changes to it are read first unless a maintainer made them"
+NOTES = "`docs/functions/` is what agents here are told, so changes to it are read first unless a maintainer made them"
 MANY = "it changes more files than GitHub will list for me"
 MODES = "{path} is not an ordinary file (mode 100644)"
 CACHED = "one of its CI runs left a cache of its own, which a later run would trust (`gh cache list --ref {ref}`)"
@@ -155,9 +155,9 @@ REFRESH_STALE = "`main` has caught up with this, so it is no longer wanted. I ha
 
 # what merges without review: src/, the addresses of what is in it and the list of both are judged by `check`, whoever
 # wrote them.
-# Nothing judges brain/, which agents take instructions from
+# Nothing judges docs/functions/, which agents take instructions from
 ROOTS = ("src/", "config/symbols.csv", "matching.json")
-TRUSTED_ROOTS = (*ROOTS, "brain/")
+TRUSTED_ROOTS = (*ROOTS, "docs/functions/")
 # the permissions that make someone trusted: the right to push here (GitHub says maintain as write)
 TRUSTED = ("admin", "write")
 # what makes GitHub start no workflow for a commit

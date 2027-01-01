@@ -51,8 +51,8 @@ thousand functions matched by agents: read it before your first change.
   does not go in: drop it, and write down why.
 - Learned something: a habit of the compiler goes into those shared notes with
   its address, by a PR to [decomp-tools](https://github.com/opensagadev/decomp-tools).
-  What is true of one function goes into `brain/fn/<addr>.md`. Tag each claim
-  `[confirmed]`/`[likely]`/`[guess]`/`[open]` (`brain/README.md`).
+  What is true of one function goes into `docs/functions/<addr>.md`. Tag each claim
+  `[confirmed]`/`[likely]`/`[guess]`/`[open]` (`docs/functions/README.md`).
 - Blocked on an unknown struct: open an issue labelled `struct` naming the
   type and the functions that use it.
 
@@ -64,7 +64,7 @@ says how to fix what is red. He is a
 program; nobody reads replies (`CONTRIBUTING.md`, "Alfred").
 A PR that changes only `src/`, `config/symbols.csv` and `matching.json` merges
 itself once `check` is green and the branch has all of `main` (he updates it if he can: `git pull` before you push
-again). Anything else, `brain/` from outside contributors included, waits for
+again). Anything else, `docs/functions/` from outside contributors included, waits for
 the maintainer; keep it in a PR of its own.
 
 ## hard rules

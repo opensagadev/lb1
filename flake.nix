@@ -127,7 +127,6 @@
               fileset = pkgs.lib.fileset.difference ./. (
                 pkgs.lib.fileset.unions [
                   ./.github
-                  ./brain
                   ./docs
                   ./site
                   (pkgs.lib.fileset.maybeMissing ./matching.json)
