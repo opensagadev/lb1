@@ -3,10 +3,10 @@
 
 #include "../batman/worldinfo_type_unk.h"
 #include "../nu2api/nucore/nustring.h"
+#include <new>
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nurand.h"
 #include "../nu2api/numath/nutrig_unk.h"
-#include "emptystring_unk.h"
 #include "gizmo_unk.h"
 // The rest of this TU is the Mac's GizTimer file (saga
 // legoapi/gizmos/trigger/giztimers.cpp, GizTimer_GetMaxGizmos ..

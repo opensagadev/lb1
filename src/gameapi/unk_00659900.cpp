@@ -2,11 +2,11 @@
 // copies (the functions after them are not matched yet).
 
 #include "../batman/worldinfo_type_unk.h"
+#include <new>
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec_api.h"
-#include "emptystring_unk.h"
 #include "gameapi_types.h"
 #include "gamecamera_unk.h"
 #include "gamemsg_unk.h"

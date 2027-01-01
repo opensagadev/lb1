@@ -3,9 +3,9 @@
 
 #include "../batman/worldinfo_type_unk.h"
 #include "../nu2api/nucore/nustring.h"
+#include <new>
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
-#include "emptystring_unk.h"
 #include "gizaimessage_unk.h"
 #include "gizmo_unk.h"
 

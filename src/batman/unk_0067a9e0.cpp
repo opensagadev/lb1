@@ -7,7 +7,6 @@
 #include "../nu2api/numath/nuinline_unk.h"
 #include "hirestexturemanager_unk.h"
 #include "worldinfo_type_unk.h"
-#include <new>
 #include <windows.h>
 
 struct HWND__;

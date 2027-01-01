@@ -10,7 +10,6 @@
 #include "../gameapi/cutscene/cutload_unk.h"
 #include "../gameapi/cutscene/cutscene_types.h"
 #include "../gameapi/edata_unk.h"
-#include "../gameapi/emptystring_unk.h"
 #include "../gameapi/fade_unk.h"
 #include "../gameapi/gamecharacterdata_unk.h"
 #include "../gameapi/gamepads_unk.h"

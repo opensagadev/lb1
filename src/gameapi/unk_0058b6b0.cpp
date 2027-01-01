@@ -35,7 +35,6 @@ void FUN_006eb050(nuvec_s *a0, nuvec_s *a1, nuvec_s *a2, nuvec_s *a3, nuvec_s *a
 #include "basething_unk.h"
 #include "rtl_unk.h"
 #include <float.h>
-#include <new>
 #include <stddef.h>
 #include <string.h>
 

@@ -32,7 +32,7 @@ class Fade : public FadeBase {
     virtual i32 GetFadeType() const;
 };
 
-class BlackWipe : public Fade {
+class BlackWipe : public FadeBase {
   public:
     BlackWipe();
     virtual ~BlackWipe();
@@ -43,7 +43,7 @@ class BlackWipe : public Fade {
     virtual i32 GetFadeType() const;
 };
 
-class StillScreenWipe : public Fade {
+class StillScreenWipe : public FadeBase {
   public:
     StillScreenWipe();
     virtual ~StillScreenWipe();
@@ -54,7 +54,7 @@ class StillScreenWipe : public Fade {
     virtual i32 GetFadeType() const;
 };
 
-class CrossFade : public Fade {
+class CrossFade : public FadeBase {
   public:
     CrossFade();
     virtual ~CrossFade();
@@ -65,7 +65,7 @@ class CrossFade : public Fade {
     virtual i32 GetFadeType() const;
 };
 
-class BlackCrossFade : public Fade {
+class BlackCrossFade : public FadeBase {
   public:
     BlackCrossFade();
     virtual ~BlackCrossFade();
@@ -76,7 +76,7 @@ class BlackCrossFade : public Fade {
     virtual i32 GetFadeType() const;
 };
 
-class StillScreen : public Fade {
+class StillScreen : public FadeBase {
   public:
     StillScreen();
     virtual ~StillScreen();
@@ -87,7 +87,7 @@ class StillScreen : public Fade {
     virtual i32 GetFadeType() const;
 };
 
-class SpinWipe : public Fade {
+class SpinWipe : public FadeBase {
   public:
     SpinWipe();
     virtual ~SpinWipe();

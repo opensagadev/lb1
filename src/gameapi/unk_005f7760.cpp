@@ -5,10 +5,10 @@
 #include "../nu2api/nu3d/nuhgobj_unk.h"
 #include "../nu2api/nucore/numem.h"
 #include "../nu2api/nucore/nustring.h"
+#include <new>
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "charactermodel_unk.h"
-#include "emptystring_unk.h"
 #include "gameapi_types.h"
 #include "gameobject1144_unk.h"
 #include "gameobject_unk.h"
