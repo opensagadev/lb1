@@ -1,7 +1,7 @@
 # What needs the maintainer's review before it lands on main (main's ruleset).
 # The last line that matches a path counts: everything does, but for the paths
 # with nobody named. A PR that keeps to src/, config/symbols.csv, matching.json and its numbers in
-# README.md and docs/badges/ is judged by `check` alone and merges itself (tools/alfred.py, which asks for a review when
+# README.md and docs/badges/ is judged by `build` alone and merges itself (tools/alfred.py, which asks for a review when
 # the README's own text changes); docs/functions/ too if a maintainer wrote it.
 *              @wasdhjklxyz
 /src/

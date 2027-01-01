@@ -91,7 +91,7 @@
     return { a, s: size, st: KIND[k].st, kind: KIND[k], ours: !!ours, name: name || null, file, u: file ? unitBy.get(file.replace(/^src\//, "")) : undefined, data: true };
   });
   const M = F.concat(G).sort((a, b) => a.a - b.a);
-  // The linker lays a file out in one run of addresses (tools/manifest.py fails
+  // The linker lays a file out in one run of addresses (make check fails
   // the build if the matched functions of two files interleave), so they say
   // where it starts and ends. The files that rule exempts (D.split) hold
   // several runs, and their strays do not cut another file's range.

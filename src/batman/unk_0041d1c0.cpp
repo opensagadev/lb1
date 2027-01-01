@@ -4228,7 +4228,7 @@ void SetHitPoints(GameObject_s *object, i32 hp);
 i32 FUN_005a2620(GameObject_s *obj_, SOCKSYS_s *system, i32 level_index);
 f32 FUN_004ba060(GameObject_s *object, f32 a);
 // This file's copy of NuSinApprox: ResetPlayer only matches when the compiler
-// does not know the callee. tools/exe.py links the calls to NuSinApprox.
+// does not know the callee. make link links the calls to NuSinApprox.
 f32 FUN_0041d1e0(i32 angle);
 
 void ResetPlayer(GameObject_s *object, i32 reset_moves, nuvec_s *position, i32 snap_to_surface) {

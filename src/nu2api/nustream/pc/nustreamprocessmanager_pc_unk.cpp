@@ -1,6 +1,6 @@
 // nustream/pc/, file unknown: the threads that run the jobs, and their list of
 // commands.
-// Compiled without optimisation (UNOPTIMISED in tools/match.py).
+// Compiled without optimisation (EXCEPTIONS in tools/settings.py).
 #include "../../nucore/nuthread.h"
 #include "../../numath/nuinline_unk.h"
 #include "../nustreamprocess_unk.h"

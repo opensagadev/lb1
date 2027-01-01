@@ -4,9 +4,9 @@ Goal: one `make` compiles `src/`, links it with Microsoft's `link.exe` (no bytes
 of the original pasted into code), and the result has the SHA-1 of
 `res/orig/LEGOBatman.exe`. This is an inventory at `1e6d078f`, plus trial links with
 the missing names stubbed (section 5). Since then `make link`
-(`tools/exe.py`) has come to link `src/` into an exe, not the original's bytes.
+(`tools/settings.py`, `LINK`) has come to link `src/` into an exe, not the original's bytes.
 The addresses are those of GOG's exe. Sections 3 and 4 and the byte counts
-marked GOG are GOG's, from `config/link.tsv` (`tools/decomp.py linkstat`,
+marked GOG are GOG's, from `config/link.tsv` (`tools/decomp-tools/decomp.py linkstat`,
 written by `make refresh`). The other byte counts were taken on Steam's re-link
 of 2025 (`recon.md`), the target until 31 December 2026, and have not been
 measured again. Tags as in [`docs/functions/`](../functions/README.md).
@@ -33,7 +33,7 @@ No legal conclusions are drawn here.
 | SDK libraries, code | 365,910 | `make vc8`, then the link | nothing |
 | SDK libraries, data | 366,136 | same | nothing |
 | unattributed code in the library ranges | 2,563 | 1,276 B: import thunks, from the link; 1,287 B: unknown (section 2) | nothing if a library turns up, else source |
-| NVIDIA code in the game ranges, and `CONST` | 1,543 | `make vc8`: NVIDIA's public `nvapi.lib`, a later one, so not these bytes; `tools/exe/nvidia.cpp` for what it lacks | a source file for four functions |
+| NVIDIA code in the game ranges, and `CONST` | 1,543 | `make vc8`: NVIDIA's public `nvapi.lib`, a later one, so not these bytes; `tools/nvidia.cpp` for what it lacks | a source file for four functions |
 | media resources: icons, GDF, two SPAFILE blobs | 1,516,358 (GOG) | `make link` takes them out of the user's exe | `src/resources/batman.rc` |
 | version and manifest resources | 1,386 (GOG) | compiled from source | `src/resources/batman.rc`, `batman.manifest` |
 | game data: strings, vtables, tables, shaders | 1,126,156 | see below | see below |
@@ -118,7 +118,7 @@ compiler emits for the game's own objects. `[likely]`
   `__nvpmapiNoImplementation` (6 B), then `NVPMInit` (`0x532826`) and
   `NVPMInitialize` (`0x53288a`), then the stubs. The game calls one of them,
   `NVPMShutdown` (`0x532896`).
-- `make link` has `tools/exe/nvidia.cpp` in place of `NVPMShutdown` and the
+- `make link` has `tools/nvidia.cpp` in place of `NVPMShutdown` and the
   three about SLI.
 - The OpenAutomate client glue is already decompiled in
   `src/batman/pc/openautomate_unk.cpp`.

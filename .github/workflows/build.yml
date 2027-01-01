@@ -1,0 +1,46 @@
+# The checks of decomp-tools, in the version that the submodule tools/decomp-tools has (its .github/actions/check/). There is no
+# game exe here, ever.
+name: Build
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push supersedes a running build of the same branch.
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [source, matches, tools]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2 # a pull request's first parent is the current main
+          persist-credentials: false # else the token sits in .git/config, where a build could read it
+      - name: shared tools
+        run: git submodule update --init --depth 1 tools/decomp-tools
+      - uses: ./tools/decomp-tools/.github/actions/check
+        with:
+          part: ${{ matrix.part }}
+
+  # The status that main requires. always(): were it skipped because a job before it failed, GitHub would count it as passed.
+  build:
+    needs: check
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - run: '[ "${{ needs.check.result }}" = success ]'

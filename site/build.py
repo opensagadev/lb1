@@ -17,7 +17,7 @@
 To look at it: site/build.py && python3 -m http.server -d build/site
 
 Reads tracked files only, so it works without the exe and the compiler. Besides
-what tools/progress.py reads:
+what `decomp.py progress` reads:
   matching.json          the numbers, and the names of the variables
   config/exe-map.tsv     what every byte of the exe is, and which of
                                 them src/ produces (linkstat)
@@ -27,18 +27,19 @@ what tools/progress.py reads:
                                 (author of each squash-merged PR; models from the Co-Authored-By
                                 and Generated-by lines that match agent-trailers.txt)
 """
-import ast, bisect, datetime, json, os, re, shutil, subprocess, sys
+import bisect, datetime, json, os, re, shutil, subprocess, sys
 from collections import defaultdict
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent
 ROOT = SITE.parent
-sys.path.insert(0, str(ROOT / "tools"))
+sys.path[:0] = [str(ROOT / "tools" / folder) for folder in (".", "decomp-tools", "decomp-tools/annotated/commands")]
 import progress  # noqa: E402
+import settings  # noqa: E402
 from annotated.counting import (MATCHED, NAMED, STUB, UNKNOWN, fuzzy_scores, load, saga_bodies, sources,
                                 summary)  # noqa: E402
 
-REPO, METHOD, SYMBOL_FILE = progress.REPO, progress.METHOD, progress.SYMBOL_FILE
+REPO, METHOD, SYMBOL_FILE = settings.REPOSITORY, progress.METHOD, progress.SYMBOL_FILE
 
 
 # --- stubs: what each one waits on --------------------------------------------
@@ -538,11 +539,8 @@ def exe_map(units, variables):
 
 # --- data.json: everything the GitHub Pages site needs ------------------------
 def split_files():
-    """The files of manifest.py's LAYOUT_EXEMPT. Read, not imported: manifest
-    needs pefile, which the workflows that build the site do not install."""
-    tree = ast.parse((ROOT / "tools/manifest.py").read_text())
-    return sorted(next(ast.literal_eval(n.value) for n in tree.body
-                       if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", None) == "LAYOUT_EXEMPT"))
+    """The files of LAYOUT_EXEMPT."""
+    return sorted(settings.LAYOUT_EXEMPT)
 
 
 # a definition or a declaration: from the start of its line to its { or ;, with what a constructor initialises
@@ -787,6 +785,24 @@ def write_report(out, matching):
         separators=(",", ":")))
 
 
+def todo(by):
+    """todo.md: what is left now that every function matches."""
+    return "\n".join([
+        "# todo",
+        "",
+        f"Nothing left to match: all {by[MATCHED][0]:,} functions of the game code are byte-identical.",
+        "(`LEGOBatman.exe` as a whole is not yet built from source.) What is left:",
+        "",
+        f"- one definition per type ([#55](https://github.com/{REPO}/issues/55)) and one prototype per "
+        f"function ([#35](https://github.com/{REPO}/issues/35))",
+        "- real names for the functions, fields and globals still named by address",
+        f"- the file layout of `src/` ([#12](https://github.com/{REPO}/issues/12), "
+        f"[#375](https://github.com/{REPO}/issues/375))",
+        f"- a standalone exe of our own ([#468](https://github.com/{REPO}/issues/468))",
+        "",
+    ])
+
+
 def main(argv):
     options = {}
     for name in ("--contributors", "--authors"):
@@ -804,7 +820,7 @@ def main(argv):
     write_site(out, funcs, lib, names, state, saga_bodies(), total, by, history(funcs, lib), who,
                credits(funcs, lib, who[0], accounts), changes(who[0], accounts),
                json.loads((ROOT / "matching.json").read_text()))
-    progress.write_todo_list(out / "todo.md", funcs, state, names, by)
+    (out / "todo.md").write_text(todo(by))
     print(f"site: {out}/index.html, todo: {out}/todo.md")
 
 

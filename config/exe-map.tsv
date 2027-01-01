@@ -1,4 +1,4 @@
-# the whole exe, by address: its sections, then what each run of bytes holds (tools/decomp.py linkstat, make refresh)
+# the whole exe, by address: its sections, then what each run of bytes holds (tools/decomp-tools/decomp.py linkstat, make refresh)
 # section	name	addr	offset in the file	bytes in the file
 section	headers	400000	0	4096
 section	.text	401000	4096	4517888

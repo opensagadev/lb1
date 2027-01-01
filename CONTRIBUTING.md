@@ -46,7 +46,7 @@ Comment on the issue ([#55](https://github.com/opensagadev/lb1/issues/55), [#35]
 make match                     # every function; must end with 0 differ
 make match FUNC=0x5b2cc0       # one function
 make diff FUNC=0x5b2cc0        # side by side even when it matches
-tools/func.py row 0x5b2cc0       # everything known about one
+tools/decomp-tools/decomp.py func row 0x5b2cc0       # everything known about one
 ```
 
 - **matched** = a function with a row in `config/symbols.csv` that
@@ -107,24 +107,24 @@ that differ. Usual causes: operation order, a field's type (`int` against
 - Read the page of the shared [compiler notes](https://github.com/opensagadev/decomp-tools/blob/main/notes/README.md)
   (`tools/decomp-tools/notes/`) for your kind of diff before fighting the
   compiler: most diffs have been seen before. Add what you learn there.
-- `tools/func.py why 0x...` gives the score and names the source lines behind each
-  differing spot; `tools/func.py row 0x...` prints all there is to know before you
+- `tools/decomp-tools/decomp.py func why 0x...` gives the score and names the source lines behind each
+  differing spot; `tools/decomp-tools/decomp.py func row 0x...` prints all there is to know before you
   write. [`docs/agents.md`](docs/agents.md) has the rest of the fast tools.
-- `tools/decomp.py fingerprint 0x...` lists what your code does that the original does
+- `tools/decomp-tools/decomp.py fingerprint 0x...` lists what your code does that the original does
   not, whatever the registers: calls, branches, reads and writes, frame. Fix
   them in that order.
-- `tools/decomp.py permute 0x...` tries source variations; see its header.
+- `tools/decomp-tools/decomp.py permute 0x...` tries source variations; see its header.
 
 ## 4. send a PR
 
 - Commit through the hooks (`make hooks`). They format and re-check the files
-  you touched (the whole tree if a header changed) with `tools/match.py`
+  you touched (the whole tree if a header changed) with `make match`
   (bytes and what they refer to) and the hashes CI uses, so green here is
   green there. Don't use `--no-verify`.
 - Smaller PRs merge faster: one file or subsystem is ideal.
 - Title it `area: what changed` (`gameapi: one definition of GIZMO_s`); it
   becomes the commit subject.
-- A PR that changes only `src/` (not `src/lib/`), `config/symbols.csv`, `matching.json` and the numbers made from it in `README.md` and `docs/badges/` needs no review: Alfred merges it once `check`
+- A PR that changes only `src/` (not `src/lib/`), `config/symbols.csv`, `matching.json` and the numbers made from it in `README.md` and `docs/badges/` needs no review: Alfred merges it once `build`
   is green and the branch has all of `main`. One that touches anything else
   waits for the maintainer, `docs/functions/` included unless a maintainer wrote it. So
   does one whose code `make check` can't judge: it is red until the maintainer
@@ -160,21 +160,21 @@ What his comment can say, and what to do:
 | he says | meaning | you do |
 |---|---|---|
 | welcome | your first PR here | nothing |
-| "I will merge it" | nothing changed outside `src/`, `config/symbols.csv`, `matching.json` and its numbers in the README (or `docs/functions/`, by a maintainer) | nothing; it merges when `check` is green |
+| "I will merge it" | nothing changed outside `src/`, `config/symbols.csv`, `matching.json` and its numbers in the README (or `docs/functions/`, by a maintainer) | nothing; it merges when `build` is green |
 | "needs the maintainer's review: ..." | why it needs the maintainer; he requests the review | wait for review, or take out what is named |
-| "I merged `main` into your branch" / "have merged it into your branch" | `check` runs again | `git pull` before you push to it |
+| "I merged `main` into your branch" / "have merged it into your branch" | `build` runs again | `git pull` before you push to it |
 | "did not let me update your branch" | GitHub refused him that | `git fetch origin && git rebase origin/main`, `git push --force-with-lease` |
 | "did not let me merge this" | GitHub refused, for the reason he quotes | nothing, unless the reason names something of yours |
 | "holds CI for new contributors" | the maintainer has to allow your first CI run | wait |
 | "This is a draft" | no review is asked for yet | mark it ready when it is |
 | "Please change the title" | not `area: what changed`; the `pr` check stays red | `gh pr edit N --title "area: what changed"` |
 | "has merge conflicts" | conflict with main | `git fetch origin && git rebase origin/main`, fix, `git push --force-with-lease` |
-| "`check` passed" / "did not pass" | CI is done: a table of how each of its jobs ended, and the lines of those that failed | see below |
+| "`build` passed" / "did not pass" | CI is done: a table of how each of its jobs ended, and the lines of those that failed | see below |
 | "N commits behind `main`" | CI checks your branch merged with main, so rules newer than your branch apply | rebase, then `make check` shows the same locally |
 | "Matching report" | the functions and headline numbers your `matching.json` changes | check that it is what you meant |
 | "Merged into `main` as ..." / "on lb1.dev" | done; you are credited on [lb1.dev](https://lb1.dev/#credits) | nothing |
 
-The lines he quotes from a red `check` are `make check`'s own:
+The lines he quotes from a red `build` are `make check`'s own:
 
 - `DIFF  <addr> <name>: ...` a function of `config/symbols.csv` whose bytes or
   relocation targets disagree with the original. `make match FUNC=0x<addr>`
@@ -192,11 +192,11 @@ The lines he quotes from a red `check` are `make check`'s own:
 - `GAP  ...` a stretch of the game no matched function has any longer: a
   function was changed or removed. If you renamed or moved it, run
   `make symbols` and commit `config/symbols.csv`.
-- step `source`: a form that `config/oddscan-budget.json` counts is used more often
-  than it allows, or a float has more digits than it needs (`tools/decomp.py floatlit --fix`).
-- step `matching.json`: run `make proof` and commit the result.
-- job `format`: run `make fmt` and commit the result.
-- job `completeness`: the row of a function is gone, or `matching.json` calls something `different`; put it back. Or the README's numbers are not those of `matching.json`: run `make proof`.
+- `source`: the format differs (`make fmt`), a form that `config/oddscan-budget.json`
+  counts is used more often than it allows, or a float has more digits than it
+  needs (`tools/decomp-tools/decomp.py floatlit --fix`).
+- `matching.json`: it, the README's numbers or the badges are not what `src/` gives: run `make proof` and commit the result.
+- `link`: `src/` no longer links: a name is missing or defined twice. `make link` shows the same.
 
 The next run's result replaces this one's. He also runs the audit
 against the real exe (commit status `exe`, `docs/pipeline.md`).

@@ -1,9 +1,9 @@
 # Builds the progress site (site/build.py) on every push to main and publishes it to GitHub
 # Pages. Nothing generated is committed, so PRs never conflict on it and
 # nothing but humans' merges ever writes to main. No exe or compiler here:
-# it reads the sizes and stub-score caches in config/,
+# it reads config/sizes.tsv and matching.json,
 # which `make refresh` regenerates where the exe is (docs/pipeline.md).
-# A PR that changes the site, or the tools it is built with, only builds it. `check` does not depend on this.
+# A PR that changes the site, or the tools it is built with, only builds it. `build`, the required status, does not depend on this.
 # One-time setup: repo Settings > Pages > Source: GitHub Actions.
 name: progress
 
@@ -19,7 +19,7 @@ permissions:
   contents: read
 
 jobs:
-  build:
+  site: # not `build`: main requires a status of that name, which is build.yml's
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 20

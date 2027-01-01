@@ -6,7 +6,7 @@
 #  - after the site has deployed a push: amend his note on the PRs in it, to
 #    say their authors are credited on lb1.dev (credit). A first-time
 #    contributor's welcome and this are the same comment.
-#  - after `check` finished on a PR: amend his note with what failed and what
+#  - after `build` finished on a PR: amend his note with what failed and what
 #    to do about it, or take that back once it passes (checked). He reads the
 #    log's verdict lines and matching.json only; nothing of the PR's is run here. And merge the
 #    PR if it is green, has all of main and needs no review: src/ alone, or
@@ -24,7 +24,7 @@ on:
   push:
     branches: [main]
   workflow_run:
-    workflows: [progress, check, pr]
+    workflows: [progress, Build, pr]
     types: [completed]
 
 permissions: {}
@@ -35,7 +35,7 @@ jobs:
       vars.MERGE_APP_CLIENT_ID != '' && (github.event_name == 'push' ||
       (github.event.workflow_run.name == 'progress' && github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.event == 'push') ||
-      (github.event.workflow_run.name == 'check' && github.event.workflow_run.event == 'pull_request') ||
+      (github.event.workflow_run.name == 'Build' && github.event.workflow_run.event == 'pull_request') ||
       (github.event.workflow_run.name == 'pr' && github.event.workflow_run.event == 'pull_request_target'))
     runs-on: ubuntu-latest
     # one writer of his comments at a time, with pr.yml: he reads, then
@@ -73,7 +73,7 @@ jobs:
           SHA: ${{ github.event.workflow_run.head_sha }}
         run: python3 tools/alfred.py credit "$SHA"
       - name: checked
-        if: github.event.workflow_run.name == 'check' || github.event.workflow_run.name == 'pr'
+        if: github.event.workflow_run.name == 'Build' || github.event.workflow_run.name == 'pr'
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
           SHA: ${{ github.event.workflow_run.head_sha }}

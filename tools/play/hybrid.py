@@ -36,7 +36,8 @@ from collections import Counter, defaultdict
 from functools import partial
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / folder) for folder in (".", "decomp-tools")]
+import decomp  # noqa: E402,F401  (puts the shared tools on the path)
 import match  # noqa: E402
 import reloccheck  # noqa: E402
 import pefile  # noqa: E402
@@ -290,7 +291,6 @@ def load():
                 b.stubs.setdefault(addr, (tu, name))
 
     b.names = {int(a, 16): n for a, n, *_ in listed(SYMBOLS / "confirmed.txt")} | match.load_names()
-    b.scores = {int(f[0], 16): f[1] for f in listed(SYMBOLS / "fuzzy.tsv")}
     b.resolver = Resolver(tus, b.exe, b.matched, b.stubs)
 
     obj = match.BUILD / "hybrid_rt.obj"
@@ -306,7 +306,7 @@ def link_exe(b, skip=(), no_stubs=False, crash=False, replay=None, limit=0, quie
     limit: seconds an unattended run lasts, 0 if someone is playing. Returns
     (the session's log, the stubs linked in, the matched functions moved)."""
     exe, sizes, zero, nowhere = b.exe, b.sizes, b.zero, b.nowhere
-    matched, stubs, names, scores = b.matched, b.stubs, b.names, b.scores
+    matched, stubs, names = b.matched, b.stubs, b.names
     skip = set(skip) | {int(f[0], 16) for f in listed(SKIP)}
     if replay is not None and not Path(replay).is_file():
         match.die(f"no recording {replay}")
@@ -385,7 +385,7 @@ def link_exe(b, skip=(), no_stubs=False, crash=False, replay=None, limit=0, quie
                 print(f"hybrid: {addr:08x} {name}: stub does not link: {tu.dem.get(bad.name, bad.name)}")
             continue
         linked.add(addr)
-        text = label(addr, f" (stub, {scores[addr]}%)" if addr in scores else " (stub)")
+        text = label(addr, " (stub)")
         watched.append((addr, text, jmp(addr, placed[fs.section_idx] + fs.value), False))
         for i, at in placed.items():
             if tu.secs[i - 1].flags & EXEC:

@@ -1,4 +1,6 @@
-"""One copy of what several objects have a copy of: the part of tools/exe.py that joins what src/ keeps apart.
+"""One copy of what several objects have a copy of: what `make link` does before it links.
+
+objects() is the hook of LINK in tools/settings.py. It also adds the game's shaders and tools/nvidia.cpp.
 
 Where src/ splits a file of the original in two, a function often only matches when its file has the other file's
 static again: the variable, or a stand-in for the function. Alone every copy matches, but in an exe each file then
@@ -11,8 +13,11 @@ from collections import defaultdict
 
 from play import hybrid
 import match
+from annotated import shaders
+from annotated.matching import die
 from vc8.coff import DIR32, EXTERNAL, REL32, STATIC, parse
 
+NVIDIA = match.ROOT / "tools/nvidia.cpp"
 CODE, DATA, END = 0x401000, 0x933000, 0x2A16000
 
 
@@ -153,3 +158,12 @@ def join(built):
     (match.BUILD / "exe-joined.txt").write_text("".join(lines))
     done = {obj.unit: obj.written(folder) for obj in objects.values()}
     return [(unit, done.get(unit, path)) for unit, path in built]
+
+
+def objects(built):
+    """[(name, object file)] of everything that is linked, for [(unit, path)] of src/."""
+    support = match.BUILD / "nvidia.obj"
+    run = match.cl(NVIDIA, f"/FoZ:{support}")
+    if run.returncode:
+        die(f"link: {NVIDIA.name} does not compile:\n{run.stdout}")
+    return [*join(built), ("the shaders", shaders.build()), (f"tools/{NVIDIA.name}", support)]

@@ -12,7 +12,7 @@ explained in [`docs/functions/`](functions/README.md).
 - [confirmed] `batman/` is this game, `gameapi/` the framework of TT's LEGO games, `nu2api/` the engine.
 - [confirmed] Source files are laid out in link order. A `.cpp` is one
   contiguous run of the exe, so a function's neighbours tell you its file
-  (`make brief` says which; `tools/decomp.py linkmap` brackets it between two known
+  (`make brief` says which; `tools/decomp-tools/decomp.py linkmap` brackets it between two known
   files).
 - [confirmed] Static libraries matched from their own sources: libvorbis
   1.2.0, libogg 1.1.3. [likely] The VC8 CRT, dxerr9, NVIDIA PerfKit and

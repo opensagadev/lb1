@@ -5,7 +5,7 @@
     tools/alfred.py tidy         after a push to main: bring his note on every open
                                  PR up to date (conflicts, a red one now behind),
                                  and the branch of one that would merge itself
-    tools/alfred.py checked SHA  after `check` or `pr` finished on SHA: amend his note
+    tools/alfred.py checked SHA  after `build` or `pr` finished on SHA: amend his note
                                  on the PR whose head it is (what failed, what to do),
                                  and merge that PR if it may merge itself
     tools/alfred.py credit SHA   after the site deployed SHA: tell the authors of
@@ -23,7 +23,7 @@ it twice changes nothing. His own refresh PRs get none. Every word he says is in
 this file. Keep it plain, short and courteous, and exact about what to type,
 since most readers are agents.
 
-He merges a PR himself only if nobody need review it (needs_review) and `check`
+He merges a PR himself only if nobody need review it (needs_review) and `build`
 is green on a head that has all of main. Whatever he can't tell goes to the
 maintainer.
 
@@ -48,7 +48,7 @@ BRANCH = "alfred/refresh"
 DRY = False
 
 WELCOME = "Hello @{who}, and welcome. Thank you for your first contribution."
-AUTO = ("This changes nothing outside {roots}, so it needs no review. I will merge it once `check` is green "
+AUTO = ("This changes nothing outside {roots}, so it needs no review. I will merge it once `build` is green "
         "and the branch has all of `main`.")
 REVIEW = "This needs the maintainer's review: {why}. The maintainer merges it."
 # why not
@@ -57,40 +57,50 @@ LIBRARY = "it changes files in `src/lib/`, which is for the libraries' own sourc
 NOTES = "it changes `docs/functions/`, which instructs agents here, and is not from a maintainer"
 MANY = "it changes more files than GitHub lists"
 MODES = "{path} is not an ordinary file (mode 100644)"
+LOST = ("it makes functions or variables worse that are exact on `main` ({which}), or removes them. Put them back as `main` has "
+        "them, or the maintainer has to agree")
+MEASURED = ("it changes `program` or `executable_*` in `matching.json`, which only a refresh with the original changes: take them "
+            "from `main`")
+UNREADABLE = "its `matching.json` is not one that the tools write"
 CACHED = "one of its CI runs left a cache of its own, which a later run would trust (`gh cache list --ref {ref}`)"
 OBJECTED = "@{who} has requested changes"
 SILENCED = "its title would keep CI from running on `main`"
 ELSEWHERE = "it is not aimed at `main`"
 UNRELATED = "its branch shares no history with `main`"
 DRAFT = "This is a draft, so it will not be merged yet. Mark it ready for review when it is."
-APPROVAL = "GitHub holds CI for new contributors until the maintainer approves the run, so `check` is waiting."
-BEHIND = ("`check` is green, but `main` has {n} newer commit{s}, and a branch needs them all to merge. "
+APPROVAL = "GitHub holds CI for new contributors until the maintainer approves the run, so `build` is waiting."
+BEHIND = ("`build` is green, but `main` has {n} newer commit{s}, and a branch needs them all to merge. "
           "I will update yours.")
-UPDATING = ("`check` was green, but `main` had moved on, so I have merged it into your branch. `check` is running "
+UPDATING = ("`build` was green, but `main` had moved on, so I have merged it into your branch. `build` is running "
             "again. Run `git pull` before you push.")
 UPDATED = "I merged `main` into your branch ({sha}). Run `git pull` before you push."
-STUCK = ("`check` is green, but `main` has moved on and GitHub did not let me update your branch (\"{why}\"). "
+STUCK = ("`build` is green, but `main` has moved on and GitHub did not let me update your branch (\"{why}\"). "
          "Please update it: `git fetch origin && git rebase origin/main`, then `git push --force-with-lease`. "
-         "I will merge it once `check` is green again.")
-HELD = "`check` is green, but GitHub did not let me merge this (\"{why}\"). I will try again when something changes."
+         "I will merge it once `build` is green again.")
+HELD = "`build` is green, but GitHub did not let me merge this (\"{why}\"). I will try again when something changes."
 BAD_TITLE = ("Please change the title. It becomes the commit subject on `main` and must read `area: what changed`, "
              "for instance `gameapi: match Door_RegisterGizmo`: "
              "`gh pr edit {n} --title \"area: what changed\"`. The `pr` check stays red until then, and nothing merges.")
 CONFLICT = ("This has merge conflicts with `main`. Run `git fetch origin && git rebase origin/main`, resolve them, "
             "then `git push --force-with-lease`.")
-# the jobs of check.yml, by name, and what each looks at; and those of their
-# steps worth naming. Nothing else of the run's own wording is repeated: a PR's
+# the jobs of build.yml, by name, and what each looks at; and what failed in one, by the last error in its log
+# (tools/decomp-tools/.github/actions/check/action.yml). Nothing else of the run's own wording is repeated: a PR's
 # run uses the PR's copy of the workflow.
 JOBS = {
-    "changes": "what the PR touches",
-    "format": "`make fmt-check`",
-    "match": "`make check`",
-    "completeness": "every game function matched, and the README's numbers up to date",
+    "check (source)": "`make check-source`: the format, and no more odd forms than allowed",
+    "check (matches)": "`make check`, `matching.json` and the README's numbers, `make link`",
+    "check (tools)": "a new version of the shared tools still finds mistakes",
 }
-STEPS = ("format", "no cache of its own", "shared tools", "fetch the compiler", "source", "matches", "matching.json",
-         "shared tools find mistakes", "link", "progress")
-GREEN = "`check` passed on {sha}:"
-RED = "`check` did not pass on {sha}:"
+FAULTS = {
+    "make check-source failed": "source",
+    "make check failed": "matches",
+    "run tools/decomp-tools/decomp.py results and commit what it writes": "matching.json",
+    "make link failed": "link",
+    "this version of decomp-tools misses a mistake in this game": "selfcheck",
+    "make vc8 failed": "compiler",
+}
+GREEN = "`build` passed on {sha}:"
+RED = "`build` did not pass on {sha}:"
 RED_LINES = "From the log:\n\n```\n{lines}\n```"
 RED_MORE = "\n\n{n} more lines of this kind are not shown; `make check` lists them all."
 RED_KIND = {
@@ -110,17 +120,15 @@ RED_KIND = {
     "VTABLE": ("A `VTABLE` line names a slot holding another function than the original's. Check the order of the "
                "class's virtual functions, and which of them it overrides."),
 }
-RED_FORMAT = "The code is not formatted{files}. Run `make fmt` inside `nix develop` and commit what it changes."
+RED_FORMAT = "The code is not formatted in {files}. Run `make fmt` inside `nix develop` and commit what it changes."
 RED_STALE = ("`matching.json`, or the numbers made from it in `README.md` and `docs/badges/`, are not up to date. Run `make proof`, which needs no exe, and "
              "commit what it changes.")
-RED_LEFT = ("Every game function is matched on `main` and has to stay so. Put back the rows "
-            "of those named in `config/symbols.csv`, with the code `main` has for them.")
 RED_OTHER = ("For {jobs}, see the log linked above. If the failure does not come from your change, "
              "it needs the maintainer.")
-RED_BEHIND = ("Your branch is also {n} commit{s} behind `main`, and `check` runs on it merged with `main`, so newer "
+RED_BEHIND = ("Your branch is also {n} commit{s} behind `main`, and `build` runs on it merged with `main`, so newer "
               "rules apply. `git fetch origin && git rebase origin/main`, then `make check`, shows the same locally; "
               "`git push --force-with-lease` once it passes.")
-ALSO_PR = ("{which} also in #{n}, by @{who}. The second of the two to merge has to drop its copy, or `check` fails "
+ALSO_PR = ("{which} also in #{n}, by @{who}. The second of the two to merge has to drop its copy, or `build` fails "
            "with a `DUP`. Please agree on which that is.")
 MERGED = "Merged into `main` as {sha}. " + SITE + " updates within a few minutes."
 ON_SITE_FIRST = ("Your work is on `main` as {sha} and on " + SITE + ", where you are listed among "
@@ -142,7 +150,7 @@ EXE_BAD = "main does not match the original: {verdict}"
 AUDIT_TITLE = "The audit finds that main does not match the original"
 AUDIT_BODY = ("`main` at {sha} does not match the original executable. "
               "CI cannot see this: it compares against `config/retail-hashes.csv`, which is behind "
-              "or mistaken.\n\n```\n{log}\n```\n\nI ran `tools/match.py` and `make check`; the commit carries the status `exe`. I will close "
+              "or mistaken.\n\n```\n{log}\n```\n\nI ran `make match` and `make check`; the commit carries the status `exe`. I will close "
               "this when it matches again.")
 AUDIT_AGAIN = "Still failing at {sha}.\n\n```\n{log}\n```"
 AUDIT_FIXED = "Fixed as of {sha}: {verdict}. Closing."
@@ -150,21 +158,21 @@ REFRESH_TITLE = "tools: update {files} from the exe"
 REFRESH_BODY = ("The audit checked `main` at {sha} against the original ({verdict}). `make refresh` then changed:"
                 "\n\n```\n{stat}\n```\n\nThese files need the exe, so only this machine can write them "
                 "(docs/pipeline.md). Nothing here was written by hand. The maintainer's machine merges it once "
-                "`check` is green, unless `config/retail-hashes.csv` changed: then it waits for the maintainer. "
+                "`build` is green, unless `config/retail-hashes.csv` changed: then it waits for the maintainer. "
                 "The next audit replaces it.")
 REFRESH_STALE = "`main` already has this, so it is no longer needed. Closed."
 
 
-# what merges without review: src/, the addresses of what is in it and the list of both are judged by `check`, whoever
+# what merges without review: src/, the addresses of what is in it and the list of both are judged by `build`, whoever
 # wrote them.
 # Nothing judges docs/functions/, which agents take instructions from
 ROOTS = ("src/", "config/symbols.csv", "matching.json")
-# the numbers of matching.json, which `progress.py --complete` holds them to. The rest of README.md is not judged
+# the numbers of matching.json: `build` fails where they are not the ones that `results` writes. The rest of README.md is not judged
 README = "README.md"
 NUMBERS = (README, *(f"docs/badges/{name}.svg" for name in ("fuzzy", "exact", "executable", "functions")))
 IN_README = re.compile(r"(?<=<!-- progress -->).*?(?=<!-- /progress -->)", re.S)
 TRUSTED_ROOTS = (*ROOTS, "docs/functions/")
-# other people's source, which a download replaces before `check` looks at it
+# other people's source, which a download replaces before `build` looks at it
 LIBRARIES = "src/lib/"
 # the permissions that make someone trusted: the right to push here (GitHub says maintain as write)
 TRUSTED = ("admin", "write")
@@ -237,10 +245,10 @@ def against_base(pr):
 
 
 def check_run(pr):
-    """The newest run of check.yml on the PR's head commit, or None. Another PR
+    """The newest run of build.yml on the PR's head commit, or None. Another PR
     can have the same head commit: its run may have used a cache of its own."""
     head = pr["head"]
-    runs = api(f"actions/workflows/check.yml/runs?event=pull_request&head_sha={head['sha']}&per_page=100")
+    runs = api(f"actions/workflows/build.yml/runs?event=pull_request&head_sha={head['sha']}&per_page=100")
     where = lambda h: (h or {}).get("full_name")  # None: the fork is gone
     return next((r for r in runs["workflow_runs"] if where(head["repo"]) and
                  (r["head_branch"], where(r["head_repository"])) == (head["ref"], where(head["repo"]))), None)
@@ -256,7 +264,7 @@ def log_of(job):
 
 
 def judged(pr, run, against):
-    """(what to say of `check` on the PR's head, whether it failed), or None
+    """(what to say of `build` on the PR's head, whether it failed), or None
     while run has yet to finish: how each of its jobs ended, and of those that
     failed the lines of their logs that name a fault, what each kind wants done,
     and whether the branch is behind main. The logs are the PR author's text:
@@ -265,7 +273,7 @@ def judged(pr, run, against):
     if not run or run["status"] != "completed":
         return None
     jobs = {j["name"]: j for j in api(f"actions/runs/{run['id']}/jobs?per_page=100")["jobs"]}
-    if not jobs.keys() & JOBS.keys():  # it ran before check.yml had these jobs
+    if not jobs.keys() & JOBS.keys():  # it ran before build.yml had these jobs
         return None
     bad = run["conclusion"] != "success"
     rows, notes, unread, lines = ["| job | looks at | result |", "|---|---|---|"], [], [], []
@@ -275,26 +283,21 @@ def judged(pr, run, against):
         if ended == "skipped":
             rows.append(f"| {name} | {what} | " + ("not run |" if bad else "skipped: only docs changed |"))
             continue
-        step = next((s["name"] for s in job["steps"] if s["conclusion"] == "failure" and s["name"] in STEPS), None)
+        log = "" if ended == "success" else log_of(job["id"])
+        step = next((FAULTS[said] for said in reversed(re.findall(r"^\S+ ##\[error\](.*)$", log, re.M)) if said in FAULTS), None)
         result = {"success": "passed", "failure": "**failed**" + (f" at `{step}`" if step else "")}.get(
             ended, "**did not finish**")
         rows.append(f"| {name} | {what} | [{result}]({job['html_url']}) |")
         if ended == "success":
             continue
-        log = log_of(job["id"]) if step else ""
-        if step == "format":
-            files = sorted(set(re.findall(r"^\S+ (src/[\w./-]+):\d+:\d+: error: code should be clang-formatted", log, re.M)))
-            notes.append(RED_FORMAT.format(files=" in " + ", ".join(f"`{f}`" for f in files[:10]) if files else ""))
+        files = sorted(set(re.findall(r"^\S+ (src/[\w./-]+):\d+:\d+: error: code should be clang-formatted", log, re.M)))
+        if step == "source" and files:
+            notes.append(RED_FORMAT.format(files=", ".join(f"`{f}`" for f in files[:10])))
         elif step == "matches" and (new := re.findall(r"^\S+ ((?:DIFF|LINT|DUP|LAYOUT|GAP|VTABLE) +.*)$", log, re.M)):
             lines += [line for line in new if line not in lines]
         elif step == "source" and (new := re.findall(r"^\S+ ((?:oddscan|floatlit): .*)$", log, re.M)):
             lines += [line for line in new if line not in lines]
         elif step == "matching.json":
-            notes.append(RED_STALE)
-        elif step == "progress" and (left := re.search(
-                r"^\S+ (progress: \d+ game functions are not matched: 0x[0-9a-f]+(?:, 0x[0-9a-f]+)*(?: \.\.\.)?)$", log, re.M)):
-            notes.append(RED_LINES.format(lines=left[1]) + "\n\n" + RED_LEFT)
-        elif step == "progress" and re.search(r"^\S+ progress: not up to date with matching\.json: ", log, re.M):
             notes.append(RED_STALE)
         else:
             unread.append(f"`{name}`")
@@ -454,6 +457,38 @@ def code_span(text):
     return "`" + (text.strip().replace("|", "\\|") or "?") + "`"
 
 
+def lost(pr, against):
+    """Why matching.json keeps PR pr, which needs no review otherwise, from merging by itself, or None: `build` has proven
+    that the file says what src/ compiles to, and not that this is as good as `main`. The last rule is about what CI
+    can't measure without the original."""
+    old, new = (committed(sha) for sha in (against["merge_base_commit"]["sha"], pr["head"]["sha"]))
+    try:
+        exact = lambda kept, kind: {row["address"] for row in kept[kind] if row["status"] == "exact"}
+        others = lambda kept: {row["address"] for row in kept["data"] if row["status"] != "exact"}
+        measured = lambda kept: (kept["program"], {k: v for k, v in kept["progress"].items() if k.startswith("executable_")})
+        # a variable can become a part of another one, a function can't: its address has to stay
+        gone = sorted({*(exact(old, "functions") - exact(new, "functions")), *(exact(old, "data") & others(new))})
+        if not all(re.fullmatch(r"0x[0-9a-f]{8}", address) for address in gone):
+            return UNREADABLE
+        if gone:
+            return LOST.format(which=", ".join(f"`{address}`" for address in gone[:3]) + (f" and {len(gone) - 3} more" if gone[3:] else ""))
+        if new["progress"]["exact_match_bytes"] < old["progress"]["exact_match_bytes"]:
+            return LOST.format(which="by their bytes")
+        return MEASURED if measured(old) != measured(new) else None
+    except (AttributeError, KeyError, TypeError, ValueError):
+        return UNREADABLE
+
+
+@lru_cache(maxsize=4)
+def committed(sha):
+    """matching.json of a commit, or None."""
+    blob = matching_file(sha)
+    try:
+        return json.loads(base64.b64decode(api(f"git/blobs/{blob}")["content"])) if blob else None
+    except (ValueError, RecursionError):
+        return None
+
+
 def matching_file(sha):
     """The blob of matching.json at a commit, or None where there is none or it is too large to read."""
     try:
@@ -518,7 +553,7 @@ def roots_for(pr):
 
 
 def own_text(blob):
-    """README.md without the numbers that `tools/decomp.py results` writes into it."""
+    """README.md without the numbers that `decomp.py results` writes into it."""
     return IN_README.sub("", base64.b64decode(api(f"git/blobs/{blob}")["content"]).decode(errors="replace"), count=1)
 
 
@@ -557,6 +592,8 @@ def needs_review(pr, against):
     ref = f"refs/pull/{n}/merge"
     if api(f"actions/caches?ref={ref}")["total_count"]:
         return CACHED.format(ref=ref)
+    if why := lost(pr, against):
+        return why
     last = {}
     for r in pages(f"pulls/{n}/reviews"):
         if r["user"] and r["state"] in ("APPROVED", "CHANGES_REQUESTED", "DISMISSED") and trusted(r["user"]["login"]):
@@ -576,7 +613,7 @@ def brought_up_to_date(pr):
 def co_authors(pr):
     """The squash commit's message: who else wrote the PR's commits, and the
     models they name. Nothing more of their messages: a [skip ci] in one would
-    keep `check` from running on main."""
+    keep `build` from running on main."""
     lines = {}
     for c in pages(f"pulls/{pr['number']}/commits"):
         by, login = c["commit"]["author"], (c["author"] or {}).get("login")
@@ -616,7 +653,7 @@ def note(n, credited=False, act=False):
     """Compose Alfred's comment on PR n from what the PR is now, and write it
     if it differs from what is there. He stays silent on a pull request that
     needs nothing said: a returning contributor's that merges itself.
-    How `check` ended is in it, and a red one is read out on a draft as on any
+    How `build` ended is in it, and a red one is read out on a draft as on any
     other. act: merge the PR, or update its branch, if it is ready for that."""
     pr = settled(n)
     labels = {l["name"] for l in pr["labels"]}
@@ -723,7 +760,7 @@ def sh(*cmd, check=True):
 
 
 # each check of the audit, and the line it prints once it has judged src/
-JUDGES = ((["tools/match.py"], r"\d+/\d+ bytes matched, \d+ function\(s\) differ"),
+JUDGES = ((["tools/decomp-tools/decomp.py", "match"], r"\d+/\d+ bytes matched, \d+ function\(s\) differ"),
           (["make", "-s", "check"], r"\d+ functions match the hashes, \d+ differ"))
 
 
