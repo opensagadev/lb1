@@ -52,7 +52,7 @@ jobs:
           fi
           # Two thirds of the time of a run, and a PR that leaves the tools and this workflow alone can't break what it
           # tests. The push to main runs it anyway.
-          if [ "$EVENT" = pull_request ] && [ -n "$files" ] && ! grep -qvE '^(src/|config/|docs/|site/|brain/|matching\.json$|[^/]*\.md$|LICENSE$)' <<<"$files"; then
+          if [ "$EVENT" = pull_request ] && [ -n "$files" ] && ! grep -qvE '^(src/|config/(symbols|retail-hashes)\.csv$|docs/|site/|brain/|matching\.json$|[^/]*\.md$|LICENSE$)' <<<"$files"; then
             selfcheck=false
             echo "the tools did not change: not testing them"
           fi

@@ -18,7 +18,7 @@ import os, sys
 
 TOP = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 CACHE = os.path.join(TOP, "build", "mac")
-os.environ.setdefault("EXE", os.path.join(TOP, "orig", "LEGOBatman.exe"))
+os.environ.setdefault("EXE", os.path.join(TOP, "res", "orig", "LEGOBatman.exe"))
 MACBIN = os.path.join(os.path.dirname(os.environ["EXE"]), "donors", "mac", "LEGO Batman")
 if not os.path.isfile(MACBIN):
     sys.exit(f"mac.py: no Mac binary at {MACBIN!r} (the unstripped macOS 1.0.1 build, see tools/macnames.py)")

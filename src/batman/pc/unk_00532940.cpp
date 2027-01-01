@@ -122,7 +122,6 @@ struct nutime_s;
 void NuTimeGet(nutime_s *t);
 void NuTimeSub(nutime_s *t, nutime_s *a, nutime_s *b);
 f32 NuTimeSeconds(nutime_s *t);
-extern i32 g_unk0094b0cc;
 extern "C" void oaStartBenchmark();
 extern "C" void oaEndBenchmark();
 
@@ -133,7 +132,7 @@ void FUN_00532a10() {
 
 void FUN_00532a30() {
   oaEndBenchmark();
-  g_unk0094b0cc = 0;
+  g_PCSettings.benchmarking = 0;
 }
 
 f32 FUN_00532a40() {
@@ -387,7 +386,7 @@ extern "C" void oaAddBenchmark(const char *name);
 void FUN_00533290() { oaAddBenchmark("Test1"); }
 
 void FUN_005332a0(const char *name) {
-  g_unk0094b0cc = NuStrICmp(name, "Test1") == 0;
+  g_PCSettings.benchmarking = NuStrICmp(name, "Test1") == 0;
 }
 
 void FUN_005332c0() {
@@ -397,7 +396,7 @@ void FUN_005332c0() {
 
 void FUN_005332e0() {
   oaEndBenchmark();
-  g_unk0094b0cc = 0;
+  g_PCSettings.benchmarking = 0;
 }
 
 f32 FUN_005332f0() {
@@ -414,11 +413,10 @@ struct oaCommand {
   const char *name;
 };
 extern "C" int oaGetNextCommand(struct oaCommand *command);
-extern u8 g_unk0094b0c8;
 
 namespace OpenAutomate {
 void RunCommandLoop() {
-  if (g_unk0094b0c8) {
+  if (g_PCSettings.open_automate) {
     for (;;) {
       oaCommand command;
       switch (oaGetNextCommand(&command)) {
@@ -452,7 +450,7 @@ void RunCommandLoop() {
         return;
       }
       case 6:
-        g_unk0094b0cc = NuStrICmp(command.name, "Test1") == 0;
+        g_PCSettings.benchmarking = NuStrICmp(command.name, "Test1") == 0;
         return;
       }
     }
