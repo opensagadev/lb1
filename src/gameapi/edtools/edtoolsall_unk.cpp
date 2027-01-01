@@ -1858,12 +1858,20 @@ struct Unk007a4550 {
     i32 Unk_007a4560(const Unk007a4550 &other) const;
 };
 
+// The eight bytes after an entry's key, zero until the entry is built.
+struct Unk007a4590Value {
+    Unk007a4590Value() : unknown_04(0), unknown_08(0) {
+    }
+
+    u32 unknown_04;
+    u32 unknown_08;
+};
+
 // A 12-byte entry of a table sorted by its key.
 struct Unk007a4590Entry {
     Unk007a4590Entry();
     u32 key;
-    u32 unknown_04;
-    u32 unknown_08;
+    Unk007a4590Value value;
 };
 
 static i32 NewPrim = 0;
@@ -6554,7 +6562,7 @@ static void PCVertexElementFill(D3DVERTEXELEMENT9 *element, u16 stream, u16 offs
     element->UsageIndex = usage_index;
 }
 
-Unk007a4590Entry::Unk007a4590Entry() : unknown_04(0), unknown_08(0) {
+Unk007a4590Entry::Unk007a4590Entry() : value() {
 }
 
 Unk007a4590Entry g_unk02a131b0[0x100];
@@ -6860,14 +6868,14 @@ i32 FUN_007a4600(i32 a, i32 b) {
         PCVertexElementFill(&elements[element_count], 0xff, 0, D3DDECLTYPE_UNUSED, 0, 0, 0);
         record->key = descriptor;
         NudxFw_D3DBeginCriticalSection();
-        PCDeviceCreateVertexDeclaration(elements, (IDirect3DVertexDeclaration9 **)&record->unknown_04);
+        PCDeviceCreateVertexDeclaration(elements, (IDirect3DVertexDeclaration9 **)&record->value.unknown_04);
         NudxFw_D3DEndCriticalSection();
-        record->unknown_08 = offset;
+        record->value.unknown_08 = offset;
     }
     if (stride != NULL) {
-        *stride = record->unknown_08;
+        *stride = record->value.unknown_08;
     }
-    return record->unknown_04;
+    return record->value.unknown_04;
 }
 
 extern void (*APIObjPlaySfxByIdFn)(i32, nuvec_s *);

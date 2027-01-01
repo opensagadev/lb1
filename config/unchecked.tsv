@@ -1,5 +1,5 @@
-# kind	digest	file	name   what src/ compiles that nothing compares with the original; docs/manifest.md
-# regenerate: tools/manifest.py allow (never automatically: a new line is a maintainer's word for it)
+# kind	digest	file	name   what src/ compiles that nothing compares with the original; tools/decomp-tools/docs/manifest.md
+# regenerate: tools/decomp-tools/decomp.py manifest allow (never automatically: a new line is a maintainer's word for it)
 data	d02e0da119ca17ab4978cf84142b81e7	src/batman/aiactions_unk.cpp	_s_emptyString
 data	407922b60bf226899c1b7d1d13cb5f98	src/batman/cnuconsole_unk.cpp	_VuMtx_Identity
 data	0d50c423696a46a52532bab2d40a6786	src/batman/cnuconsole_unk.cpp	_VuVec_Down
@@ -116,43 +116,43 @@ eh	b9421ee89294a81a1b3aff8555cd65e1	src/gameapi/unk_0058b6b0.cpp	__ehfuncinfo$?F
 eh	bbaf9649276ea1471af8857c1284fec3	src/gameapi/unk_0058b6b0.cpp	__ehfuncinfo$?FUN_0058a860@@YIXPAI@Z
 eh	f323eca951c75362a701cea4b34fb13a	src/gameapi/unk_0058b6b0.cpp	__ehhandler$?FUN_00589900@@YIXPAI@Z
 eh	b13c093a172f39459782681cce5a5f3c	src/gameapi/unk_0058b6b0.cpp	__ehhandler$?FUN_0058a860@@YIXPAI@Z
-eh	633038b9585e72f3ce945c709e29bdfe	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$0
-eh	14b59c67187e2b8cd84db7c689f7665f	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$1
-eh	a2fe5c94789c1becc1e6abb3e30475c8	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$10
-eh	0a3a08d8277260a286dba8ed579f4947	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$11
-eh	05e454da92e0c59ca409b80470b45036	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$12
-eh	3d190e057cf090834b31e45caffc58a2	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$13
-eh	c26c5f70f204e4b3afc555aa1cd258b1	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$14
-eh	82985ef0d329d1da3fe772f2f88e5a99	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$15
-eh	ec5fca2ff755a8fb0d31590a58cf2cce	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$16
-eh	7c8c1883372815d35a7c196b3ba5b18d	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$17
-eh	a820911a181bdf4fc18f1219a6828a82	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$18
-eh	d0b08bcd970a366e67227785403fb6b4	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$19
-eh	d6950ae3d4be7a344e794c743d574213	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$2
-eh	2a8c32c5435cc59a3f65f1da2b6b696f	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$20
-eh	ff74d57ce6f77e18c65bed54fe0ff65d	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$21
-eh	0759aa98fadd55d681469a8ad67f65e5	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$22
-eh	9b82a553196d2f66d19b70f3b4eac0e6	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$3
-eh	1eb2d614a18e57e27bd05b2fb3ada4c0	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$4
-eh	0a9fe2294eb91b28116f5939447026ed	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$5
-eh	f80cf57930e37aa93ab94456b259b4b9	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$6
-eh	6808350692a5ad598e0b5846e7e8ddde	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$7
-eh	686adb8ea0fa1ebeb68983b96a3e95e2	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$8
-eh	4d94d8ad7040bb6f620b0fb212553947	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$9
-eh	9dd7e719b74ffce6a909f113a1df017b	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_0058a860@@YIXPAI@Z$0
-eh	cce5866886ed74fb8843c210f043366e	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_0058a860@@YIXPAI@Z$1
-eh	f71b2ff33bafa816446947db340e7d25	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_0058a860@@YIXPAI@Z$10
-eh	2b8c8cd8c1833838f0dfce18e1e9a86d	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_0058a860@@YIXPAI@Z$11
-eh	132222fd871c4d991b5726a02a421ad5	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_0058a860@@YIXPAI@Z$12
-eh	16575d1dddce2f9cc4af11f69ba51b52	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_0058a860@@YIXPAI@Z$13
-eh	28bcc4a53fb206f93ccde2544998a944	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_0058a860@@YIXPAI@Z$2
-eh	4578ef8679afd311fad3498871d1e08b	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_0058a860@@YIXPAI@Z$3
-eh	a4bd212deb866e4a45f16f37bfee60a3	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_0058a860@@YIXPAI@Z$4
-eh	db805198649dae79b959ebe195a278c3	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_0058a860@@YIXPAI@Z$5
-eh	34bd263a7de5a210adb34d3d24015b3a	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_0058a860@@YIXPAI@Z$6
-eh	b4e49d8368bbf4c0c36affe89a5b6e7e	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_0058a860@@YIXPAI@Z$7
-eh	143c0b705e9472209332ec4e61c958a6	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_0058a860@@YIXPAI@Z$8
-eh	8cb02c0197192971ca9bea29c1935552	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_0058a860@@YIXPAI@Z$9
+eh	7696d0019d78e3814411c819d06985e0	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$0
+eh	2e72981ba9f54bb4432e1c87548ee69b	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$1
+eh	9b0b12e9ea99897aa27f2772a46595d5	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$10
+eh	c33ba34ecf16888815c876f3688f7ee9	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$11
+eh	c58cb744378b36642582548ceec7d40f	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$12
+eh	15713d5e89dc4be2c8b11cde78aa1a37	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$13
+eh	40009a587d41d2a45a45902181ff384b	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$14
+eh	fdf3a5da82cf023f4019fc17292cd152	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$15
+eh	f11c97b5ae7231b4c54203e1090c898b	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$16
+eh	802a162bd18d0ae44559092b694256e7	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$17
+eh	0b63f0c91d91786d518dc54d1ba87c39	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$18
+eh	27906375ee589a2f7a59e95d485efb3c	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$19
+eh	b2f0d7bd257212f9119f284f5c92b3ef	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$2
+eh	764d4a7dfebffa2506a202cc4aba98ba	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$20
+eh	73acb547b16842b138116e4af31cd49b	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$21
+eh	9fcf6a6f3ea3ac083d599fc2f69301a3	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$22
+eh	e2c7a740d5877f0a933f4f895e5f89ac	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$3
+eh	4c5e18480f568db7c937a141ff3ec937	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$4
+eh	b0f177af7682c44d2d8cafc31f6f1d32	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$5
+eh	a9c3f78efca9047f1ada0ac8403659bd	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$6
+eh	0bfbbda7265b6afb4ffdc7e1ba05b8d2	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$7
+eh	34b73097f34dea1a281af642c25f77fb	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$8
+eh	18b4a10d8044bb78b6fb716cd102be30	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_00589900@@YIXPAI@Z$9
+eh	2fc9184b6013cd5e6fa1908fe362077d	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_0058a860@@YIXPAI@Z$0
+eh	38497796a0fc6576b3f343e71360d0e6	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_0058a860@@YIXPAI@Z$1
+eh	6948c7534546e829dbb95a7f69259b2d	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_0058a860@@YIXPAI@Z$10
+eh	e360a3ef6781d8396396132bbf791f64	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_0058a860@@YIXPAI@Z$11
+eh	40ba33d6b137f5c6a917c94d4b217fa0	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_0058a860@@YIXPAI@Z$12
+eh	c030206f3efffc7cefb094360f35ef09	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_0058a860@@YIXPAI@Z$13
+eh	7b24c68be8ac58819065a7d3fab07da4	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_0058a860@@YIXPAI@Z$2
+eh	35efc001773a43894495c11463ef9a92	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_0058a860@@YIXPAI@Z$3
+eh	f3510432e1135ccdff9bc48906890f62	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_0058a860@@YIXPAI@Z$4
+eh	8d453d4acac35d5355065ac7e1a841d9	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_0058a860@@YIXPAI@Z$5
+eh	8c92e041960059b338f73da15ca5c146	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_0058a860@@YIXPAI@Z$6
+eh	0f5ed63d3839c1074109c9a5bc41a4ea	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_0058a860@@YIXPAI@Z$7
+eh	4ff803a1d5684ee159208e2d38f6f577	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_0058a860@@YIXPAI@Z$8
+eh	2d36c53caf8b04bcde6145b7f262fdc8	src/gameapi/unk_0058b6b0.cpp	__unwindfunclet$?FUN_0058a860@@YIXPAI@Z$9
 eh	bdf2ee549a5948dcae28d23f8bc928ee	src/gameapi/unk_0058b6b0.cpp	__unwindtable$?FUN_00589900@@YIXPAI@Z
 eh	3a6ef73f3560ffe4fa2ba2ab2fdc548c	src/gameapi/unk_0058b6b0.cpp	__unwindtable$?FUN_0058a860@@YIXPAI@Z
 eh	d38a197fdace41d0e97b24e69c747b56	src/gameapi/unk_00591290.cpp	__ehfuncinfo$?Add@ParseNode@@QAEPAV1@PAVISerialise@@@Z
@@ -429,6 +429,7 @@ fn	f0154af0fe2919ae8f274e902e465860	src/gameapi/edtools/edtoolsall_unk.cpp	publi
 fn	8f044e53ae440fb86e5e88b7b13507f8	src/gameapi/edtools/edtoolsall_unk.cpp	public: __thiscall EdVuMtx::EdVuMtx(float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float)
 fn	ca94842c595f8cb25fdfa1e196a01398	src/gameapi/edtools/edtoolsall_unk.cpp	public: __thiscall EdVuVec::EdVuVec(float, float, float, float)
 fn	9a1e4da28a2eb6258e87675e0abb9679	src/gameapi/edtools/edtoolsall_unk.cpp	public: __thiscall SceneObject::SceneObject(int)
+fn	901a5a8073fb373e0b671a1ab28d7d40	src/gameapi/edtools/edtoolsall_unk.cpp	public: __thiscall Unk007a4590Value::Unk007a4590Value(void)
 fn	75364a5016cba26072932ccc08b70b36	src/gameapi/edtools/edtoolsall_unk.cpp	public: int __thiscall EdStack<int, 8>::PopChecked(void)
 fn	621ee199930c7dbec29e0a5d9c4d954b	src/gameapi/edtools/edtoolsall_unk.cpp	public: static void * __cdecl EdRegistry::operator new(unsigned int, void *)
 fn	0ed8d84d1e1800600253cde2e1ae5b81	src/gameapi/edtools/edtoolsall_unk.cpp	public: struct EdFileInputStream::Block & __thiscall EdStack<struct EdFileInputStream::Block, 8>::TopChecked(void)
@@ -439,7 +440,6 @@ fn	0e2e21bcf8ccc2e11634d0becf012d01	src/gameapi/edtools/edtoolsall_unk.cpp	publi
 fn	c1c40048dd694be426ce978a34e7d96c	src/gameapi/edtools/edtoolsall_unk.cpp	struct Unk007a4590Entry * __cdecl Unk007a4600Find(struct Unk007a4590Entry, unsigned char *)
 fn	715643a0c55c79bef1ef8cc3502293db	src/gameapi/edtools/edtoolsall_unk.cpp	struct VuVec __cdecl VuVecMake(float, float, float, float)
 fn	f97e6564238704a92d3190b323aefec7	src/gameapi/edtools/edtoolsall_unk.cpp	void __cdecl SceneDefunctObject(void *, struct EdClass *)
-fn	37d5c270e2455705135af04f663b3f6a	src/gameapi/edtools/edtoolsall_unk.cpp	void __cdecl `dynamic initializer for 'g_unk02a131b0''(void)
 fn	06c7b44575a55463d43ec39f8e37f60e	src/gameapi/gizflock_unk.cpp	_sqrtf
 fn	53b3da1fe24e26ba560767b1863772ea	src/gameapi/gizflock_unk.cpp	float __cdecl sqrt(float)
 fn	a0274f8be3e4f44ad1145384e1911cd9	src/gameapi/gizmo_unk.cpp	void __cdecl NuDebugMsgUnk005bba40(...)
