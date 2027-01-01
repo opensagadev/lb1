@@ -1823,12 +1823,12 @@ void CD3DCore::PreInitialize() {
     aspect2 = ratio;
 }
 
-extern void FUN_00532896();
+extern "C" i32 __cdecl NVPMShutdown(void); // NVIDIA PerfKit
 
 void CD3DCore::FUN_0052c140() {
     char *p = (char *)this;
     if (*(i32 *)(p + 0x5d4) == 0x10de) {
-        FUN_00532896();
+        NVPMShutdown();
     }
     if (*(void **)(p + 0x61c) != 0) {
         operator delete(*(void **)(p + 0x61c));

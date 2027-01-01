@@ -112,9 +112,14 @@ compiler emits for the game's own objects. `[likely]`
   (https://github.com/NVIDIA/nvapi), and `make vc8` fetches it. It has all
   the documented functions the game calls, but not these bytes, and not three
   undocumented ones (`0x53265c`, `0x532662`, `0x532668`, about SLI). `[confirmed]`
-- The second copy is of PerfKit's nvpmapi, a profiler; the game calls one
-  function of it (`0x532896`). `[confirmed]` `make link` has
-  `tools/exe/nvidia.cpp` in place of these four.
+- The second copy is `IGA_NVPerfSDK.obj` of `NVPerfSDK.lib` from NVIDIA PerfKit
+  5.2, a profiler: 286 B at `0x532820`, equal in every byte that is not an
+  address (#829 has the download). `[confirmed]` First
+  `__nvpmapiNoImplementation` (6 B), then `NVPMInit` (`0x532826`) and
+  `NVPMInitialize` (`0x53288a`), then the stubs. The game calls one of them,
+  `NVPMShutdown` (`0x532896`).
+- `make link` has `tools/exe/nvidia.cpp` in place of `NVPMShutdown` and the
+  three about SLI.
 - The OpenAutomate client glue is already decompiled in
   `src/batman/pc/openautomate_unk.cpp`.
 - Bink is only an import of `binkw32.dll`.
