@@ -1,14 +1,14 @@
 # LB1
 
 <!-- progress -->
-<img src="docs/badges/fuzzy.svg" alt="fuzzy match: 97.586%" width="194" height="28"> <img src="docs/badges/exact.svg" alt="exact match: 97.586%" width="194" height="28"> <img src="docs/badges/executable.svg" alt="whole exe match: 2.340%" width="218" height="28"> <img src="docs/badges/functions.svg" alt="functions matched: 15,985 / 15,989" width="294" height="28">
+<img src="docs/badges/fuzzy.svg" alt="fuzzy match: 92.682%" width="194" height="28"> <img src="docs/badges/exact.svg" alt="exact match: 92.682%" width="194" height="28"> <img src="docs/badges/executable.svg" alt="whole exe match: 2.355%" width="218" height="28"> <img src="docs/badges/functions.svg" alt="functions matched: 15,985 / 15,989" width="294" height="28">
 
 <details>
 <summary>What the numbers mean</summary>
 
 - **Fuzzy match**: the share of the original's code and data, by size, that lines up with ours. A function or variable that differs counts for the part that is the same, one that is not written for nothing.
-- **Exact match**: 4,594,574 of 4,708,219 bytes of code and data are in functions and variables that are the original's byte for byte, addresses included. One differing byte and the whole function or variable does not count. Code alone: 99.33%, data alone: 92.64%.
-- **Whole exe match**: 176,871 of 7,557,088 bytes of the linked program are the same as the original's at the same place in the file. Only the four fields that say when it was linked are left out: the two time stamps, the checksum and the identity of the PDB file. It stays low until the end: what is missing or has another size moves everything behind it to another place.
+- **Exact match**: 4,363,693 of 4,708,246 bytes of code and data are in functions and variables that are the original's byte for byte, addresses included. One differing byte and the whole function or variable does not count. Code alone: 99.33%, data alone: 73.91%.
+- **Whole exe match**: 177,999 of 7,557,088 bytes of the linked program are the same as the original's at the same place in the file. Only the four fields that say when it was linked are left out: the two time stamps, the checksum and the identity of the PDB file. It stays low until the end: what is missing or has another size moves everything behind it to another place.
 - **Functions**: 15,985 of 15,989 are exact, 4 are not written. 1,189 of them are from the libraries that the original is linked with, such as the C runtime; 1,187 of those are exact.
 - Not counted are the bytes that only align the next function or variable, and the tables that the linker makes.
 
@@ -95,8 +95,7 @@ code is judged by the same check.
 | `src/` | the decompiled source; `nu2api/`, `gameapi/` and `batman/` mirror TT's tree |
 | `config/` | the address of every function and variable, and the hashes and lists the tools work with |
 | `tools/` | matching, analysis and progress scripts |
-| `brain/` | what has been learned about the game and its functions |
-| `docs/` | setup, toolchain, pipeline and reverse-engineering notes |
+| `docs/` | setup, toolchain and pipeline, and what is known about the [game](docs/game.md), its [types](docs/types.md) and single [functions](docs/functions/README.md) |
 | `res/orig/` | where your own copy of the exe goes (ignored by git) |
 | `site/` | the source of [lb1.dev](https://lb1.dev) |
 

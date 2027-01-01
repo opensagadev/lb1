@@ -48,9 +48,9 @@ if ! command -v "$WINE" >/dev/null ||
   exec nix develop "$ROOT#play" --command "$0" "$@"
 fi
 
-EXE=${EXE:-$ROOT/orig/LEGOBatman.exe}
+EXE=${EXE:-$ROOT/res/orig/LEGOBatman.exe}
 PLAY=${PLAY:-$ROOT/play}
-[ "$(sha1sum <"$EXE" | cut -d' ' -f1)" = "$(cut -d' ' -f1 "$ROOT/orig/checksum.sha1")" ] ||
+[ "$(sha1sum <"$EXE" | cut -d' ' -f1)" = "$(cut -d' ' -f1 "$ROOT/config/checksum.sha1")" ] ||
   { echo "play: $EXE is not GOG's LEGOBatman.exe (res/README.md)" >&2; exit 1; }
 GAME_DIR=$(readlink -f "${GAME_DIR:-$ROOT/game}")
 export WINEPREFIX=${PLAY_PREFIX:-$PLAY/prefix}
