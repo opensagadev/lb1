@@ -222,7 +222,6 @@ void FUN_00647be0(GAMEMESSAGE_s *msg, NUVEC *pos, f32 scale);
 struct GAMEMESSAGE_s;
 extern f32 ICONX;
 extern f32 g_unk00851108;
-extern const f32 g_unk00851124;
 f32 FUN_004dbdd0(i32 index);
 struct GAMEMESSAGE_s *AddGameMsg(ADDGAMEMSG_s *m);
 

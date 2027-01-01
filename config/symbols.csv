@@ -17517,7 +17517,6 @@ address,symbol,size,ctype,unit
 0x0085111c,__real@3f7851ec,4,,
 0x00851120,?g_unk00851120@@3MB,4,,batman/gameai_unk.cpp
 0x00851120,__real@40000000,4,,
-0x00851124,?g_unk00851124@@3MB,4,,gameapi/cutscene_unk.cpp
 0x00851124,__real@3e99999a,4,,
 0x00851128,__real@3f266666,4,,
 0x0085112c,__real@bf266666,4,,
@@ -17554,7 +17553,6 @@ address,symbol,size,ctype,unit
 0x0085131c,??_C@_03KGBHANDF@?$FLT?$FN?$AA@,4,,
 0x00851320,??_C@_0L@IABFJIEI@?$FLTRIANGLE?$FN?$AA@,11,,
 0x00851330,??_C@_05LMIPEIGH@?$FLTAG?$FN?$AA@,6,,
-0x00851338,?g_unk00851338@@3NB,8,,batman/hub_unk.cpp
 0x00851338,__real@413e848000000000,8,,
 0x00851344,__real@4e6e6b28,4,,
 0x00851348,??_C@_06IAMELMP@Filled?$AA@,7,,
@@ -17572,7 +17570,6 @@ address,symbol,size,ctype,unit
 0x008513d0,__real@40f0000000000000,8,,
 0x008513e0,__real@4002000000000000,8,,
 0x008513f0,__real@4008000000000000,8,,
-0x008513fc,?g_unk008513fc@@3MB,4,,batman/hub_unk.cpp
 0x008513fc,__real@40800000,4,,
 0x00851400,__real@40400000,4,,
 0x00851408,__real@40e0000000000000,8,,
@@ -17600,7 +17597,6 @@ address,symbol,size,ctype,unit
 0x008514b0,__real@3ef0001000000000,8,,
 0x008514c0,__real@3ff4000000000000,8,,
 0x008514cc,__real@3dcccccd,4,,
-0x008514d0,?g_unk008514d0@@3MB,4,,gameapi/unk_00605610.cpp
 0x008514d0,__real@bf800000,4,,
 0x008514d8,__real@40c45f3340000000,8,,
 0x008514e8,__real@bf9f1c6ec0000000,8,,
@@ -17620,7 +17616,6 @@ address,symbol,size,ctype,unit
 0x00851590,__real@40e8000000000000,8,,
 0x008515a0,__real@401aaaaaa0000000,8,,
 0x008515ac,__real@42960000,4,,
-0x008515b0,?g_unk008515b0@@3MB,4,,gameapi/lighting_unk.cpp
 0x008515b0,__real@41a00000,4,,
 0x008515b8,__real@c0d0000000000000,8,,
 0x008515c8,__real@4100000000000000,8,,
@@ -20211,7 +20206,6 @@ address,symbol,size,ctype,unit
 0x0085ad0c,??_C@_06BEOGDCKE@frmtmr?$AA@,7,,
 0x0085ad14,??_C@_08CFLHBOEC@FreePlay?$AA@,9,,
 0x0085ad44,?g_unk0085ad44@@3HB,4,,batman/unk_004aed90.cpp
-0x0085ad50,?g_unk0085ad50@@3NB,8,,nu2api/nu3d/nu3dall_unk.cpp
 0x0085ad50,__real@3f80000000000000,8,,
 0x0085ad5c,??_C@_09BGDELMBA@?$CFs?3?5?$CFi?1?$CFi?$AA@,10,,
 0x0085ad68,??_C@_0N@NGBNPIKI@ShopComputer?$AA@,13,,
@@ -25754,9 +25748,7 @@ address,symbol,size,ctype,unit
 0x0086fa7c,??_C@_08JPMAAECC@POSITION?$AA@,9,,
 0x0086fa88,??_C@_07MGCPDNLD@DEFAULT?$AA@,8,,
 0x0086fa90,??_C@_09EEHFCLGL@_centroid?$AA@,10,,
-0x0086fa90,?g_str0086fa90@@3QBDB,10,,nu2api/nu3d/unk_00698500.cpp
 0x0086fa9c,??_C@_02PCIJFNDE@?$AN?6?$AA@,3,,libcmt.lib:crt0msg.obj
-0x0086fa9c,?g_str0086fa9c@@3QBDB,3,,nu2api/nu3d/unk_00698500.cpp
 0x0086faa0,??_C@_08GFELMMBG@?$CDdefine?5?$AA@,9,,
 0x0086faac,??_C@_06DFEEAPHD@?$DP?$DP?$DP?$DP?$DP?$DP?$AA@,7,,
 0x0086fab4,??_C@_02FCBDKCDG@?4w?$AA@,3,,

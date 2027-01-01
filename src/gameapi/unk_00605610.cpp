@@ -47,7 +47,6 @@ extern i16 g_unk00960a00;
 extern i16 g_unk009609fc;
 extern i16 g_unk00960a04;
 
-extern const f32 g_unk008514d0 = -1.0f;
 WHIPPERSTATE g_unk00961e74 = {-1,     -1,   0.0f, 0.0f,  0.0f,
                               -0.21f, 1.0f, 0.0f, -1.0f, 0.0f,
                               0.25f,  -1,   -1,   -1,    0};
@@ -539,7 +538,7 @@ static void Whipper_CheckSmash(GameObject_s *s) {
   WHIPPER_s *d = (WHIPPER_s *)s->context_object;
   if (d->obstacle == 0 && s->context_object != 0 && d->f74 <= 0.0f) {
     Whipper_Smash(d);
-    s->velocity.y = g_unk008514d0;
+    s->velocity.y = -1.0f;
     s->ground_flags = 0;
   }
 }

@@ -103,7 +103,6 @@ void LocatorFunction_Blaster(instnugcutscene_s *owner,
                              CUT_LOAD_LOCATOR *locator, f32 frame,
                              NUMTX *parent, i32 unused);
 
-extern const f32 g_unk00851124 = 0.3f;
 i32 g_unk00962954 = 1;
 DcoCutScene g_unk00962958 = {{0}, -1, -1, -1, 0};
 DcoCutScene *CutSceneSys = &g_unk00962958;
@@ -263,7 +262,7 @@ f32 CS_fade_factor(f32 a) {
   if (a <= 0.0f) {
     return 0.0f;
   }
-  if (a < g_unk00851124) {
+  if (a < 0.3f) {
     return g_unk00aca71c->unknown_1a0 / (f64)0.3f;
   }
   f32 t = (f32)(g_unk00962988 - (f64)0.3f);
