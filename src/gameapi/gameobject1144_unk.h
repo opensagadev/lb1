@@ -4,6 +4,7 @@
 #pragma once
 
 #include "../nu2api/nu2api_types.h"
+#include "../nu2api/numath/numtx.h"
 
 struct SUIT_s {            // size 0x50
     char *character;       // 0x00
@@ -37,4 +38,5 @@ struct SUIT_s {            // size 0x50
 struct SUITTABLE_s {
     SUIT_s *items;
     i32 count;
+    numtx_s glide_matrices[2][20]; // 0x8, per player, the locator matrices of the glider held
 };

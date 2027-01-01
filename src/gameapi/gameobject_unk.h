@@ -714,7 +714,7 @@ struct GameObject_s {
     f32 seek_scale133c;                   // 0x133c
     f32 turn_seek;                        // 0x1340
     struct Unk5d7ec0Node *streaks1344[2]; // 0x1344
-    char *p134c;                          // 0x134c
+    numtx_s *p134c;                       // 0x134c, into SUITTABLE_s::glide_matrices
     void *p1350;                          // 0x1350
     u8 pad1354[0x135c - 0x1354];
     f32 f135c; // 0x135c
