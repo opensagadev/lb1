@@ -12,7 +12,7 @@
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numusic/sfx_id.h"
 #include "bolt_unk.h"
-#include "emptystring_unk.h"
+#include <new>
 #include "gamepads_unk.h"
 #include "playeritem_unk.h"
 #include "playeritems_unk.h"

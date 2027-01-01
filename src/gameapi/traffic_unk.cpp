@@ -5,7 +5,7 @@
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/numem.h"
 #include "../nu2api/numath/nurand.h"
-#include "emptystring_unk.h"
+#include <new>
 #ifndef NULL
 #define NULL 0
 #endif

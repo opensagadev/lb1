@@ -22,7 +22,7 @@
 #include "cutscene/cutload_unk.h"
 #include "cutscene/cutscene_types.h"
 #include "cutsceneplayer_unk.h"
-#include "emptystring_unk.h"
+#include <new>
 #include "gameapi_types.h"
 #include "gameobject_unk.h"
 #include "gamepads_unk.h"

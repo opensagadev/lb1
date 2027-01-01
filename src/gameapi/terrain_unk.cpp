@@ -12,7 +12,7 @@
 #include "bolttype_unk.h"
 #include "cutscene/cutinfo_unk.h"
 #include "door_unk.h"
-#include "emptystring_unk.h"
+#include <new>
 #include "gameapi_types.h"
 #include "gamelib/terrain_init.h"
 #include "levelprogress_unk.h"

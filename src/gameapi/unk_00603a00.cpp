@@ -4,7 +4,7 @@
 #include "../nu2api/nu3d/nugscn_unk.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
-#include "emptystring_unk.h"
+#include <new>
 #include "gizmo_unk.h"
 // The rest of this TU is the Mac's GameAnimSet/GameAnimSys code (saga's
 // legoapi/characters/motion/gameanim.cpp has a later version of it; the

@@ -1,7 +1,7 @@
 // batman/unk_004916c0.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
-#include "../gameapi/emptystring_unk.h"
+#include <new>
 #include "../gameapi/gizmo_unk.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"

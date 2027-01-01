@@ -9,7 +9,7 @@
 #include "../nu2api/nufile/nufpar.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_api.h"
-#include "emptystring_unk.h"
+#include <new>
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);

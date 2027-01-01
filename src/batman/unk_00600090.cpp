@@ -1,7 +1,7 @@
 // batman/, file unknown: InteractiveDisplayManager (Mac: the tail of
 // InteractiveDisplay.cpp), 0x600090..0x600990.
 
-#include "../gameapi/emptystring_unk.h"
+#include <new>
 #include "../gameapi/gameobject_unk.h"
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nustring.h"

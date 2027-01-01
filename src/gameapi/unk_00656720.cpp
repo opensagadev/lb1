@@ -15,7 +15,7 @@
 #include "../nu2api/numath/nuvec.h"
 #include "cutscene/cutinfo_unk.h"
 #include "cutscene/cutload_unk.h"
-#include "emptystring_unk.h"
+#include <new>
 #include "lightningmanager_unk.h"
 #include "timer_unk.h"
 #include <stddef.h>

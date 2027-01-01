@@ -11,7 +11,7 @@
 #include "../nu2api/nusound/nusound_api.h"
 #include "addpart_unk.h"
 #include "anim_unk.h"
-#include "emptystring_unk.h"
+#include <new>
 #include "gameobject_unk.h"
 #include "gamepads_unk.h"
 #include "gizmoblowup_unk.h"

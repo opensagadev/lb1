@@ -19,7 +19,7 @@
 #include "../nu2api/numusic/sfx_id.h"
 #include "../nu2api/nusound/nusound_api.h"
 #include "../nu2api/nusound/nusound_types.h"
-#include "emptystring_unk.h"
+#include <new>
 #include "fadesys_unk.h"
 #include "gameapi_types.h"
 #include "gamecamera_unk.h"

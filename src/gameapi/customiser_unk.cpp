@@ -25,7 +25,7 @@
 #include "anim_unk.h"
 #include "apichar_unk.h"
 #include "charactermodel_unk.h"
-#include "emptystring_unk.h"
+#include <new>
 #include "gameapi_types.h"
 #include "gamecharacterdata_unk.h"
 #include "gameobject_unk.h"

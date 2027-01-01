@@ -14,7 +14,7 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numusic/sfx_id.h"
 #include "addpart_unk.h"
-#include "emptystring_unk.h"
+#include <new>
 #include "gamecamera_unk.h"
 #include "gamemsg_unk.h"
 #include "gameobject_unk.h"

@@ -342,6 +342,7 @@ fn	29cb1760003c84ffd86f6f9292c60f4b	src/batman/pcbatman.cpp	public: int __thisca
 fn	5f5c885a486254452c138b61b6bb030f	src/batman/pcbatman.cpp	public: int __thiscall Unk408900Settings::GetSfxVolume(void)
 fn	040d0ab46df703e92c1010ced0cd46c1	src/batman/pccontrol_unk.cpp	public: __thiscall PC_CONTROL_TEXT::PC_CONTROL_TEXT(void)
 fn	b7b58349dd3d3bbfed9940c87966efd3	src/batman/shop_unk.cpp	public: __thiscall ShopRepeatDelay::ShopRepeatDelay(void)
+fn	d01733a27f5fd4532a21607c8f933f08	src/batman/status_unk.cpp	public: __thiscall Unk_0084ba40::~Unk_0084ba40(void)
 fn	820e1267fdcaee78f00128a724b946bc	src/batman/unk_0040d270.cpp	float __cdecl Unk_Fabs_0040d7a0(float)
 fn	5901f52ad09eceed534b0b15dd5c4ba0	src/batman/unk_0041d1c0.cpp	float & __cdecl At<float>(void *, int)
 fn	de35d0decefa325972fe06ea9fee13c5	src/batman/unk_0041d1c0.cpp	int & __cdecl At<int>(void *, int)
@@ -445,6 +446,7 @@ fn	c3755548eb92bc4ba703879e06df6e67	src/gameapi/menu_unk.cpp	bool __cdecl MenuSh
 fn	c1941c38be1397d207ff5e1b3f1f1bcf	src/gameapi/menu_unk.cpp	char const * __cdecl MenuSettingsString(int)
 fn	75b809760c5a6a8b2de95d5097ea2add	src/gameapi/playeritems_unk.cpp	struct PLAYERITEMTYPE_s * __cdecl Unk_FindFromIxInline(int)
 fn	8fb97c8cb0276120a2fdb586aa291242	src/gameapi/ripples_unk.cpp	struct RIPPLE_NODE * __cdecl RippleTakeNode(struct RIPPLE_SET *)
+fn	73a34b0ef13f9b65c3324ae0b55a1dd2	src/gameapi/screen_unk.cpp	public: __thiscall Unk_0084c440::~Unk_0084c440(void)
 fn	ef3f20210385712cb746ffecfba2e6a2	src/gameapi/techno_unk.cpp	int __cdecl SteerToPoint_005adc50(char *)
 fn	28904a57e38a56e3ebe9656b404c18ac	src/gameapi/unk_0058b6b0.cpp	public: virtual __thiscall FogHelper::~FogHelper(void)
 fn	44426ca77c46a860934b0f4755bf974c	src/gameapi/unk_0058b6b0.cpp	public: virtual __thiscall RTLHelper::~RTLHelper(void)
@@ -479,6 +481,7 @@ fn	da3060ed0ee36003b385ad93f4678658	src/nu2api/nu3d/nu3d_pc_includes.cpp	public:
 fn	f0a2207a619aac18e97995966cbc17c0	src/nu2api/nu3d/nu3d_pc_includes.cpp	public: struct POST_VERTEX_SHADER_CACHE_ENTRY * __thiscall std::_Vector_iterator<struct POST_VERTEX_SHADER_CACHE_ENTRY, class std::allocator<struct POST_VERTEX_SHADER_CACHE_ENTRY>>::operator->(void) const
 fn	2faf6243cc6484737ee89c6e559ecc10	src/nu2api/nu3d/nu3d_pc_includes.cpp	public: struct Unk006f3fb0VecA __thiscall Unk006f3fb0VecA::operator*(float) const
 fn	44b107519fde3e0a8e3f5409d4da0e8c	src/nu2api/nu3d/nu3d_pc_includes.cpp	public: struct Unk006f3fb0VecA __thiscall Unk006f3fb0VecA::operator+(struct Unk006f3fb0VecA const &) const
+fn	787f54b8b84265265bfd6e6275e60eff	src/nu2api/nu3d/nu3d_pc_includes.cpp	public: virtual __thiscall NuPostFilter::~NuPostFilter(void)
 fn	614d0a583963d180c400d7512734ae2a	src/nu2api/nu3d/nu3d_pc_includes.cpp	public: virtual __thiscall NuProcessColourFilterGen::~NuProcessColourFilterGen(void)
 fn	6a6d942d20380807936d4f13a7eebe1a	src/nu2api/nu3d/nu3d_pc_includes.cpp	public: virtual __thiscall NuSSAOFilterGen::~NuSSAOFilterGen(void)
 fn	77b3d4ec825ff79c332a77f5c7156d87	src/nu2api/nu3d/nu3d_pc_includes.cpp	public: void * __thiscall POST_PIXEL_SHADER_CACHE_ENTRY::Get(void) const
@@ -530,9 +533,7 @@ fn	ebf3687b12e0ad4a2350fa07a1cb97fd	src/nu2api/nu3d/nu3dall_unk.cpp	public: stru
 fn	e47225efc8009911d49cbbf469af14cd	src/nu2api/nu3d/nu3dall_unk.cpp	public: struct ShadowVec4 __thiscall ShadowVec4::operator-(struct ShadowVec4 const &) const
 fn	6461bcc62da77df24ac44bb712a72769	src/nu2api/nu3d/nu3dall_unk.cpp	public: struct Vec4Copy00728780 & __thiscall Vec4Copy00728780::operator=(struct Vec4Copy00728780 const &)
 fn	de311ea30bff65ef786419cc7be564f2	src/nu2api/nu3d/nu3dall_unk.cpp	public: virtual __thiscall NuDeferredFilterGen::~NuDeferredFilterGen(void)
-fn	4ba802ca7ec88243b35924d3d8a61e46	src/nu2api/nu3d/nu3dall_unk.cpp	public: virtual __thiscall NuEdgeAAFilterGen::~NuEdgeAAFilterGen(void)
 fn	4892825322cf5ec57321f8c960350710	src/nu2api/nu3d/nu3dall_unk.cpp	public: virtual __thiscall NuMotionAccumFilterGen::~NuMotionAccumFilterGen(void)
-fn	787f54b8b84265265bfd6e6275e60eff	src/nu2api/nu3d/nu3dall_unk.cpp	public: virtual __thiscall NuPostFilter::~NuPostFilter(void)
 fn	0939fb8a19c5f551c2ae4c7903d68f2c	src/nu2api/nu3d/nu3dall_unk.cpp	public: virtual __thiscall NuSpeedBlurFilterGen::~NuSpeedBlurFilterGen(void)
 fn	be49b9a890e9a9076b4c300599eb9814	src/nu2api/nu3d/nu3dall_unk.cpp	public: void __thiscall ClipV4::Set(float)
 fn	42ac82006873121e0eb3761a43e96e26	src/nu2api/nu3d/nu3dall_unk.cpp	public: void __thiscall ClipV4::SumTo(struct ClipV4 *, struct ClipV4 const *) const
@@ -628,6 +629,7 @@ sec	27bb6245e094a04433da4fd54a86b077	src/batman/pc/nvapi_unk.cpp	CONST
 sec	172526724c5ddbf16ea0ff4f2dcb36f0	src/batman/pc/nvpmapi_unk.cpp	CONST
 sec	8c3b6106728b75d034ffca398ea9fe4e	src/batman/pc/windows.cpp	.CRT$XCU
 sec	b2c6f86f10f31cab00e1f6a50e71f538	src/batman/pcsettings_unk.cpp	.CRT$XCU
+sec	4f5fc2cde18ca3e3f3fa2e67eef9a9dc	src/batman/status_unk.cpp	.CRT$XCU
 sec	ef875ae17a76114d0a02b01aadec5679	src/batman/unk_004916c0.cpp	.CRT$XCU
 sec	146096b1175ed43ce567171b963cb54f	src/batman/unk_004b18d0.cpp	.CRT$XCU
 sec	0a5fbd73a29cf7ef2dab3288bed10fae	src/batman/unk_004db8b0.cpp	.CRT$XCU
@@ -638,7 +640,7 @@ sec	d0e59dc4a1cb2f2d81d57ed4087ab6b2	src/gameapi/customiser_settings_unk.cpp	.CR
 sec	1f37f97f4d4cb2bfa01d5b5f484be469	src/gameapi/cutscene_unk.cpp	.CRT$XCU
 sec	e3e7c9dd1dcbf7fa87369222c812a7b5	src/gameapi/edtools/edtoolsall_unk.cpp	.CRT$XCU
 sec	d401316178dc6ead798f81db3cbf10e1	src/gameapi/hubareainfo_unk.cpp	.CRT$XCU
-sec	b9dc587cb66b6f5427c33f2a322025e4	src/gameapi/screen_unk.cpp	.CRT$XCU
+sec	5e787bf82d8119e870f24cd46d094f91	src/gameapi/screen_unk.cpp	.CRT$XCU
 sec	0d64fd04707601d6ba6ed0ce0404e3cd	src/gameapi/unk_0058b6b0.cpp	.CRT$XCU
 sec	466edc9d9c18d5fa0f221089e0b99ba8	src/gameapi/unk_005d5570.cpp	.CRT$XCU
 sec	f78a9566f4824c55d8721cb199614670	src/gameapi/unk_0065e640.cpp	.CRT$XCU

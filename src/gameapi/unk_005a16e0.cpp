@@ -3,7 +3,7 @@
 #include "../batman/worldinfo_type_unk.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
-#include "emptystring_unk.h"
+#include <new>
 #include "gameobject_unk.h"
 
 #include "../batman/leveldata_unk.h"

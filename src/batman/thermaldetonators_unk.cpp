@@ -3,7 +3,7 @@
 #include "../gameapi/addpart_unk.h"
 #include "../gameapi/ai/aisys_unk.h"
 #include "../gameapi/cheats_unk.h"
-#include "../gameapi/emptystring_unk.h"
+#include <new>
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gameobject_unk.h"
 #include "../gameapi/gamepads_unk.h"

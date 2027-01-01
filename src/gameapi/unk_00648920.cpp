@@ -9,7 +9,7 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "area_unk.h"
 #include "edata_unk.h"
-#include "emptystring_unk.h"
+#include <new>
 #include "gameapi_types.h"
 #include "menu_unk.h"
 #include <string.h>

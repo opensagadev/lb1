@@ -4,7 +4,7 @@
 #include "unk_00415b90.h"
 #include "../gameapi/bolttype_unk.h"
 #include "../gameapi/cheats_unk.h"
-#include "../gameapi/emptystring_unk.h"
+#include <new>
 #include "../gameapi/gamecamera_unk.h"
 #include "../gameapi/gameobject_unk.h"
 #include "../gameapi/playeritem_unk.h"

@@ -6,7 +6,7 @@
 #include "../gameapi/cutscene/cutinfo_unk.h"
 #include "../gameapi/cutscene/cutload_unk.h"
 #include "../gameapi/edata_unk.h"
-#include "../gameapi/emptystring_unk.h"
+#include <new>
 #include "../gameapi/fadesys_unk.h"
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gameobject_unk.h"

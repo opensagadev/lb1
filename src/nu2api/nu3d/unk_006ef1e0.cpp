@@ -15,7 +15,7 @@
 #include "nulightstate_unk.h"
 #include "nurndrstat.h"
 #include "pc/cd3dcore_pc_unk.h"
-#include "pc/nupostfilter_pc_unk.h"
+#include "nupostfilter_gen_unk.h"
 #include "pc/pc_types.h"
 #include "pc/pcdevice_pc_unk.h"
 #include <math.h>

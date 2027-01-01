@@ -15,7 +15,7 @@
 #include "../nurndrlibscene.h"
 #include "../nurndrstat.h"
 #include "cd3dcore_pc_unk.h"
-#include "nupostfilter_pc_unk.h"
+#include "../nupostfilter_gen_unk.h"
 #include "pc_types.h"
 #include "pcdevice_pc_unk.h"
 #include <stdio.h>

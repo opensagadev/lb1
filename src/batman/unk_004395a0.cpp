@@ -7,7 +7,7 @@
 #include "../gameapi/customiser_settings_unk.h"
 #include "../gameapi/cutscene/cutinfo_unk.h"
 #include "../gameapi/edgizshadow_unk.h"
-#include "../gameapi/emptystring_unk.h"
+#include <new>
 #include "../gameapi/gameobject_unk.h"
 #include "../gameapi/gamepads_unk.h"
 #include "../gameapi/gizobstacle_unk.h"

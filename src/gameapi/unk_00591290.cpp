@@ -19,7 +19,7 @@ void Unk_00590bb0(void) {
 #include "../nu2api/numath/nuvecclass_unk.h"
 #include "basething_unk.h"
 #include "cslist_unk.h"
-#include "emptystring_unk.h"
+#include <new>
 #include "memorymanager_unk.h"
 #include "rtlhelper_unk.h"
 #include <string.h>

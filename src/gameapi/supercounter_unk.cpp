@@ -10,7 +10,7 @@
 #include "../nu2api/numath/nuinline_unk.h"
 #include "area_unk.h"
 #include "characterdata_unk.h"
-#include "emptystring_unk.h"
+#include <new>
 #include "gameapi_types.h"
 #include "gameobject_unk.h"
 #include "gizaimessage_unk.h"

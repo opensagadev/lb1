@@ -14511,8 +14511,7 @@ address,symbol,size,ctype,unit
 0x006ff080,??0NuCopyFilter@@QAE@XZ,13,,nu2api/nu3d/nu3dall_unk.cpp
 0x006ff090,??1NuCopyFilter@@UAE@XZ,7,,nu2api/nu3d/nu3dall_unk.cpp
 0x006ff0a0,?Unk_006ff0a0@@YIXPAVNuPostFilterGen@@@Z,7,,nu2api/nu3d/nu3dall_unk.cpp
-0x006ff0b0,??1NuEdgeAAFilterGen@@UAE@XZ,,,
-0x006ff0b0,?Unk_006ff0b0@@YIXPAVNuPostFilterGen@@@Z,7,,nu2api/nu3d/nu3dall_unk.cpp
+0x006ff0b0,??1NuEdgeAAFilterGen@@UAE@XZ,7,,nu2api/nu3d/nu3dall_unk.cpp
 0x006ff0c0,?Unk_006ff0c0@@YIXPAVNuPostFilterGen@@@Z,7,,nu2api/nu3d/nu3dall_unk.cpp
 0x006ff0d0,?Unk_006ff0d0@@YIXPAVNuPostFilterGen@@@Z,7,,nu2api/nu3d/nu3dall_unk.cpp
 0x006ff0e0,?FUN_006ff0e0@@YAXXZ,17,,nu2api/nu3d/nu3dall_unk.cpp
@@ -17864,6 +17863,11 @@ address,symbol,size,ctype,unit
 0x0084a6a8,gameapi/edtools/edtoolsall_unk.cpp:__ehhandler$?SaveState@LevelEditor@@QAEHHPATvariptr_u@@0@Z,,,
 0x0084a6d0,gameapi/edtools/edtoolsall_unk.cpp:__unwindfunclet$?SaveState@LevelEditor@@QAEHPATvariptr_u@@0@Z$0,35,,
 0x0084a6d8,gameapi/edtools/edtoolsall_unk.cpp:__ehhandler$?SaveState@LevelEditor@@QAEHPATvariptr_u@@0@Z,,,
+0x0084ba40,batman/status_unk.cpp:??__Eg_unk0084ba40@@YAXXZ,12,,
+0x0084ba50,batman/status_unk.cpp:??__Eg_flockBatmanSplineType@@YAXXZ,11,,
+0x0084ba60,batman/status_unk.cpp:??__Eg_climbBatmanSplineType@@YAXXZ,11,,
+0x0084ba70,batman/status_unk.cpp:??__Eg_pushObstacleBatmanSplineType@@YAXXZ,11,,
+0x0084ba80,batman/status_unk.cpp:??__Eg_penguinBombSplineType@@YAXXZ,11,,
 0x0084ba90,batman/unk_004916c0.cpp:??__Eg_unk009c7fe8@@YAXXZ,19,,
 0x0084bab0,batman/unk_004b18d0.cpp:??__Eg_unk009c9e7c@@YAXXZ,108,,
 0x0084bb40,batman/unk_004db8b0.cpp:??__Eg_unk009ca360@@YAXXZ,39,,
@@ -17910,6 +17914,7 @@ address,symbol,size,ctype,unit
 0x0084c3b0,nu2api/nu3d/unk_005941c0.cpp:??__Eg_unk00a93670@@YAXXZ,30,,
 0x0084c3d0,batman/unk_0059d660.cpp:??__Eg_unk0095dc80@@YAXXZ,69,,
 0x0084c420,gameapi/screen_unk.cpp:??__Emusic_man@@YAXXZ,22,,
+0x0084c440,gameapi/screen_unk.cpp:??__Eg_unk0084c440@@YAXXZ,12,,
 0x0084c450,gameapi/screen_unk.cpp:??__Eg_unk0095e8f0@@YAXXZ,12,,
 0x0084c460,gameapi/screen_unk.cpp:??__Eg_unk0095e8f8@@YAXXZ,12,,
 0x0084c470,gameapi/screen_unk.cpp:??__Eg_unk0095e900@@YAXXZ,12,,
@@ -17951,6 +17956,7 @@ address,symbol,size,ctype,unit
 0x0084ca00,gameapi/edtools/edtoolsall_unk.cpp:??__EtheSplineHelper@@YAXXZ,12,,
 0x0084ca10,gameapi/edtools/edtoolsall_unk.cpp:??__EtheKnotHelper@@YAXXZ,12,,
 0x0084ca20,gameapi/edtools/edtoolsall_unk.cpp:??__Eg_unk02a131b0@@YAXXZ,30,,
+0x0084ddf0,batman/status_unk.cpp:??__Fg_unk0084ba40@@YAXXZ,1,,
 0x0084de00,batman/unk_004db8b0.cpp:??__Fg_unk009ca360@@YAXXZ,10,,
 0x0084de10,batman/pc/d3dCore.cpp:??__Fg_d3dCoreGrab@@YAXXZ,10,,
 0x0084de20,batman/pc/windows.cpp:??__Fnu_keyboard_owner@@YAXXZ,10,,
@@ -17959,6 +17965,7 @@ address,symbol,size,ctype,unit
 0x0084de50,gameapi/unk_0058b6b0.cpp:??__FtheRTLHelper@@YAXXZ,11,,
 0x0084de60,gameapi/unk_0058b6b0.cpp:??__FtheFogHelper@@YAXXZ,11,,
 0x0084de70,gameapi/screen_unk.cpp:??__Fmusic_man@@YAXXZ,10,,
+0x0084de80,gameapi/screen_unk.cpp:??__Fg_unk0084c440@@YAXXZ,1,,
 0x0084de90,gameapi/screen_unk.cpp:??__Fg_unk0095e8f0@@YAXXZ,11,,
 0x0084dea0,gameapi/screen_unk.cpp:??__Fg_unk0095e8f8@@YAXXZ,11,,
 0x0084deb0,gameapi/screen_unk.cpp:??__Fg_unk0095e900@@YAXXZ,11,,
@@ -37743,9 +37750,9 @@ address,symbol,size,ctype,unit
 0x0092ec70,??_R3NuPostFilterGen@@8,16,,nu2api/nu3d/nu3d_pc_includes.cpp
 0x0092ec80,??_R2NuPostFilterGen@@8,5,,nu2api/nu3d/nu3d_pc_includes.cpp
 0x0092ec88,??_R1A@?0A@EA@NuPostFilterGen@@8,28,,nu2api/nu3d/nu3d_pc_includes.cpp
-0x0092ed34,??_R1A@?0A@EA@NuPostFilter@@8,28,,nu2api/nu3d/nu3dall_unk.cpp
-0x0092ed50,??_R3NuPostFilter@@8,16,,nu2api/nu3d/nu3dall_unk.cpp
-0x0092ed60,??_R2NuPostFilter@@8,9,,nu2api/nu3d/nu3dall_unk.cpp
+0x0092ed34,??_R1A@?0A@EA@NuPostFilter@@8,28,,nu2api/nu3d/nu3d_pc_includes.cpp
+0x0092ed50,??_R3NuPostFilter@@8,16,,nu2api/nu3d/nu3d_pc_includes.cpp
+0x0092ed60,??_R2NuPostFilter@@8,9,,nu2api/nu3d/nu3d_pc_includes.cpp
 0x0092ee8c,??_R4NuPostFilter@@6B@,20,,nu2api/nu3d/nu3dall_unk.cpp
 0x0092f260,??_R4type_info@@6B@,20,,libcmt.lib:typinfo.obj
 0x0092f274,??_R3type_info@@8,16,,libcmt.lib:typinfo.obj
@@ -42328,7 +42335,7 @@ address,symbol,size,ctype,unit
 0x009a11d4,?g_unk009a11d4@@3HA,4,,nu2api/nu3d/nu3d_pc_includes.cpp
 0x009a11d8,??_R0?AVNuProcessColourFilter@@@8,36,,nu2api/nu3d/nu3d_pc_includes.cpp
 0x009a11fc,??_R0?AVNuProcessColourFilterGen@@@8,39,,nu2api/nu3d/nu3d_pc_includes.cpp
-0x009a1224,??_R0?AVNuPostFilter@@@8,27,,nu2api/nu3d/nu3dall_unk.cpp
+0x009a1224,??_R0?AVNuPostFilter@@@8,27,,nu2api/nu3d/nu3d_pc_includes.cpp
 0x009a1240,??_R0?AVNuSSAOFilter@@@8,27,,nu2api/nu3d/nu3d_pc_includes.cpp
 0x009a125c,??_R0?AVNuSSAOFilterGen@@@8,30,,nu2api/nu3d/nu3d_pc_includes.cpp
 0x009a127c,?g_unk009a127c@@3MA,4,,nu2api/nu3d/nu3d_pc_includes.cpp
@@ -42731,7 +42738,10 @@ address,symbol,size,ctype,unit
 0x009c51c8,?script_spline_selected@@3PAUnugspline_s@@A,4,,batman/aiactions_unk.cpp
 0x009c51d0,batman/aiactions_unk.cpp:?prev_droid_ix@?7??Action_SetOpponent@@YAHPAUAISYS_s@@PAUAISCRIPTPROCESS_s@@PAUAIPACKET_s@@PAPADHHM@Z@4HA,4,,
 0x009c51d4,?g_unk009c51d4@@3IA,4,,batman/aiactions_unk.cpp
-0x009c51d8,?dat_009c51d8@@3PAHA,16,,batman/status_unk.cpp
+0x009c51d8,?g_pushObstacleBatmanSplineType@@3HA,4,,batman/status_unk.cpp
+0x009c51dc,?g_climbBatmanSplineType@@3HA,4,,batman/status_unk.cpp
+0x009c51e0,?g_flockBatmanSplineType@@3HA,4,,batman/status_unk.cpp
+0x009c51e4,?g_penguinBombSplineType@@3HA,4,,batman/status_unk.cpp
 0x009c51ec,?g_unk009c51ec@@3MA,4,,batman/unk_004782f0.cpp
 0x009c51f0,?g_unk009c51f0@@3MA,4,,batman/unk_004782f0.cpp
 0x009c51f4,?g_unk009c51f4@@3MA,4,,batman/unk_004782f0.cpp

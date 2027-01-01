@@ -3,7 +3,7 @@
 
 #include "../gameapi/area_unk.h"
 #include "../gameapi/door_unk.h"
-#include "../gameapi/emptystring_unk.h"
+#include <new>
 #include "../gameapi/fadesys_unk.h"
 #include "../gameapi/mission_unk.h"
 #include "../gameapi/streamstate_unk.h"

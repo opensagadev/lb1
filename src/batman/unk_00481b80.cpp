@@ -1,7 +1,7 @@
 // batman/unk_00481b80.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
-#include "../gameapi/emptystring_unk.h"
+#include <new>
 #include "../gameapi/gizbuildit_unk.h"
 #include "../gameapi/gizflow_unk.h"
 #include "../gameapi/gizforce_unk.h"

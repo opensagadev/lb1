@@ -8,7 +8,7 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "addpart_unk.h"
 #include "anim_unk.h"
-#include "emptystring_unk.h"
+#include <new>
 #include "gameapi_types.h"
 #include "gamecamera_unk.h"
 #include "gamemsg_unk.h"
