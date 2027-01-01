@@ -12,8 +12,10 @@ typedef union variptr_u VARIPTR;
 class EdStream;
 struct MemoryBuffer;
 
+struct MemBufferAllocator {};
+
 // Instances are never heap-deleted.
-class EdSubSystem : public CSListLink<EdSubSystem> {
+class EdSubSystem : public MemBufferAllocator, public CSListLink<EdSubSystem> {
   public:
     EdSubSystem() throw() {
     }

@@ -22,7 +22,6 @@ void Unk_00590bb0(void) {
 #include "emptystring_unk.h"
 #include "memorymanager_unk.h"
 #include "rtlhelper_unk.h"
-#include <new>
 #include <string.h>
 
 extern "C" int sprintf(char *dst, const char *fmt, ...);

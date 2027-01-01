@@ -1,11 +1,11 @@
 // gameapi/unk_005d77a0.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include <new>
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec_api.h"
-#include "emptystring_unk.h"
 #include "vtxtc1_unk.h"
 
 struct Unk5d83d0A {

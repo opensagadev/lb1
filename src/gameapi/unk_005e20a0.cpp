@@ -1,11 +1,11 @@
 // gameapi/unk_005e20a0.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include <new>
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "ai/aipathcnxhelper_unk.h"
 #include "ai/aisys_alloc.h"
-#include "emptystring_unk.h"
 #include <string.h>
 
 i32 g_unk00960664 = -1;

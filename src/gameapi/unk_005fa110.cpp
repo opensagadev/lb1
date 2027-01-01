@@ -9,6 +9,7 @@
 #include "../nu2api/nucore/numem.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/nufile/nufpar.h"
+#include <new>
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nurand.h"
 #include "../nu2api/numath/nutrig.h"
@@ -20,7 +21,6 @@
 #include "area_unk.h"
 #include "areaviews_unk.h"
 #include "bolt_unk.h"
-#include "emptystring_unk.h"
 #include "gameapi_types.h"
 #include "gamecharacterdata_unk.h"
 #include "gizaimessage_unk.h"
