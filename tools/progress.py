@@ -3,6 +3,7 @@
 
     tools/progress.py            print the summary. Reads tracked files only, so
                                  it prints the same with or without the exe
+    tools/progress.py --todo     only write build/todo.md (make todo)
     tools/progress.py --complete   CI: also fail unless every game function
                                  functions.tsv and sizes.tsv list is matched
     tools/progress.py --refresh  maintainer (make refresh): first re-measure
@@ -58,6 +59,9 @@ if not (HERE / "decomp-tools/annotated/counting.py").is_file():
     sys.exit("tools/decomp-tools is empty or old: run git submodule update --init tools/decomp-tools")
 
 import settings  # noqa: E402
+
+# wibo of make vc8, for a setup without nix
+os.environ["PATH"] += f"{os.pathsep}{os.environ.get('LB1_TOOLCHAIN', HERE.parent / 'build/tools')}/bin"
 
 ROOT = HERE.parent
 REPO = settings.REPOSITORY  # where the issues and the site live, also for forks
@@ -957,6 +961,8 @@ def write_todo_list(path, funcs, state, names, by):
 def main(argv):
     funcs, lib, names, state, total, by, pct = start(argv, lambda funcs, lib, by: [
         ("LEGOBatman.exe", *exe_progress(funcs, lib, by)["file"])])
+    if "--todo" in argv:
+        write_todo_list(ROOT / "build/todo.md", funcs, state, names, by)
     if "--write" in argv:
         i = argv.index("--write") + 1
         out = Path(argv[i]) if i < len(argv) and not argv[i].startswith("--") else ROOT / "build/site"

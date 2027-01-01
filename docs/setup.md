@@ -67,12 +67,11 @@ plugin with) and `LB1_TOOLCHAIN`, `VC8`, `WINSDK6`, `DXSDK`. Wine lives in a sep
 1. From your distro: git, make, python3, clang/llvm (clangd, clang-format,
    llvm-objdump, llvm-ar), lld (`lld-link`, for `make ghidra-import`),
    binutils.
-2. **wibo**: `wibo-i686` from
-   https://github.com/decompals/wibo/releases/tag/1.3.0 on `PATH` (any x86_64
-   Linux runs it).
-3. **Python**: `python3 -m venv .venv && . .venv/bin/activate && pip install -r tools/requirements.txt`.
-   Keep the venv active when you commit: the hooks run Python, and without
-   these modules they try `nix develop` instead.
+2. **`make setup`**: the git hooks, the compiler and the SDKs, wibo, and the
+   Python packages of `tools/requirements.txt` in `.venv/`.
+3. **`. .venv/bin/activate`**, in every new shell. Keep it active when you
+   commit: the hooks run Python, and without these modules they try
+   `nix develop` instead.
 4. **Ghidra 12.2** (https://github.com/NationalSecurityAgency/ghidra/releases)
    with JDK 25; `export GHIDRA_INSTALL_DIR=/path/to/ghidra_12.2_PUBLIC`. The
    Makefile uses `$GHIDRA_INSTALL_DIR/support/analyzeHeadless` and `ghidraRun`.
