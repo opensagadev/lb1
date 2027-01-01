@@ -30,8 +30,8 @@ The rest are closer or faster looks at the same question:
 - `WRONG`: a symbol that would need two addresses, or an external name or
   variable with two rows in `config/symbols.csv`;
 - `VTABLE`: a slot of one of our vtables naming another function than the exe's;
-- `GAP`: bytes in the game's ranges that are neither padding, the thunk table,
-  a matched function nor the nvapi assembly.
+- `GAP`: bytes in the game's ranges that are neither padding, the thunk table
+  nor a matched function.
 
 **What CI cannot see**, having no exe: nothing that `make match`
 fails on. What has no hash yet (a new or resized variable) fails instead of

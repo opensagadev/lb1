@@ -22,15 +22,13 @@ COMPILER = "vc8-sp1"
 COMPILERS = {"batman/pc/unk_00531fd0.cpp": "msvc8-rtm"}
 
 # what it was built with: names in tools/decomp-tools/vc8/toolchain.json. The ones we compile go into src/lib/
-LIBRARIES = ["libogg-1.1.3", "libvorbis-1.2.0", "dxsdk-aug2007", "nvapi", "d3dx9"]
+LIBRARIES = ["libogg-1.1.3", "libvorbis-1.2.0", "dxsdk-aug2007", "d3dx9"]
 
 # the address ranges of the game's own code. What lies outside is not counted
 CODE = [(0x00401000, 0x0073c8cb), (0x00795810, 0x007a4d18)]
 
-# addresses of library functions in CODE that have no name in config/functions.tsv, hand-written asm of NVIDIA: NvAPI_Initialize
-# of nvapi.lib and NVPMInit of PerfKit's NVPerfSDK.lib. Each fills a table of functions; the first one's (0x94d490) is that of
-# the `jmp [table]` thunks from 0x5324fa on. docs/mapping/exe-inventory.md has more
-LIBRARY_FUNCTIONS = (0x0053247a, 0x00532826)
+# addresses of library functions in CODE that src/ lacks
+LIBRARY_FUNCTIONS = ()
 
 # every function is written: code of the original that no function in src/ matches is an error
 COMPLETE = True
@@ -63,7 +61,9 @@ EXCEPTIONS = {"lib/libvorbis/lib": {"/GS": "/GS-"},
               **{f"{unit}.cpp": {"/O2": "/Od"}
                  for unit in ("batman/job_occlusion", "nu2api/nustream/nustreamprocessmanager_unk",
                               "nu2api/nustream/pc/nustreamprocessmanager_pc_unk", "nu2api/nustream/nustreamprocessjob_unk",
-                              "nu2api/nustream/nustreamprocessjob_api_unk")}}
+                              "nu2api/nustream/nustreamprocessjob_api_unk")},
+              # NVIDIA's libraries: their functions stand one behind the other, unaligned
+              **{f"batman/pc/{unit}_unk.cpp": {"/O2": "/O1"} for unit in ("nvapi", "nvpmapi")}}
 
 # windows, or console for a program that starts at main
 SUBSYSTEM = "windows"
@@ -83,13 +83,13 @@ IMPORTS = ["tools/imports/binkw32.def"]
 LINK = {
     "exe": "LEGOBatman.exe",  # make play starts it, whatever your original's file is called ($EXE)
     "complete": True,
-    "libraries": ["nvapi/x86/nvapi", "binkw32", "kernel32", "user32", "gdi32", "advapi32", "shell32", "ole32", "oleaut32", "uuid",
+    "libraries": ["binkw32", "kernel32", "user32", "gdi32", "advapi32", "shell32", "ole32", "oleaut32", "uuid",
                   "winmm", "ws2_32", "wbemuuid", "d3d9", "d3dx9", "dxerr9", "dsound", "dinput8", "xinput", "dxguid"],
     "flags": ["/section:.shr,RWS", "/base:0x400000", "/fixed", "/nodefaultlib:libc"],
     "resources": "src/resources/batman.rc",
     "extracted": {"batman.spa": ("RT_RCDATA", "SPAFILE", 0x809)},
     "language": 0x809,  # the computer that built the original was a British one
-    "before": "joined:objects",  # the shaders and tools/nvidia.cpp too, and one copy of what several objects have a copy of
+    "before": "joined:objects",  # the shaders too, and one copy of what several objects have a copy of
     "stand_in": True,
 }
 
@@ -107,10 +107,14 @@ HEADER = "nu2api/nucore/common.h"
 NAME_LISTS = {"config/pc-names.csv": {"strings": ("from the Mac build", True), "calls": ("from the Mac build", True),
                                       "order": ("from the Mac build", False), "gapfill": ("from the Mac build", False)}}
 
-# the game's own functions that were asm in its source: {address: the digest of its text}. Each entry pins one function, from
-# its first line to the closing brace, so asm can neither grow nor sit in an inexact function. Adding one needs the
-# maintainer; what it needs: docs/manifest.md, "Asm"
+# the functions that were asm in the source of the original, the game's own and two of NVIDIA's libraries: {address: the digest
+# of its text}. Each entry pins one function, from its first line to the closing brace, so asm can neither grow nor sit in an
+# inexact function. Adding one needs the maintainer; what it needs: docs/manifest.md, "Asm"
 ASM = {
+    0x0053247a:  # NvAPI_Initialize of NVIDIA's nvapi.lib: pushad and popad around it, `pop ebx` after a call
+        "c82c52383c2a7c0a3f389dc29ac6174534439ea6d132e20e99796b329dc4bec6",
+    0x00532826:  # NVPMInit of NVIDIA PerfKit: the same
+        "4177a1f1c3a9a9f5259b7e742697bbd9a5fc117af4d095bf934d4b8827916d98",
     0x005318a0:  # CpuDetectFeatures: pushfd/popfd, `shr edi, 0`, a flag stored twice
         "e0ed67ad969de29eb20b184373e4ed1f516a7e9b2a86ef4bbe63c3c02ad24b4f",
     0x006f2290:  # PCVecMtxTransformClipBlocks: SSE, saves esi/edi/ebx/ecx/edx inside the body
@@ -135,8 +139,9 @@ LAYOUT_EXEMPT = {
         "one empty function 0x6fce80 inside nu3dall_unk.cpp's run, whose callers did not see its body",
 }
 
-# names of #pragma that src/ may use besides the harmless ones: nuwin32_unk.cpp puts a variable in the shared section .shr
-PRAGMAS = {"data_seg"}
+# names of #pragma that src/ may use besides the harmless ones: nuwin32_unk.cpp puts a variable in the shared section .shr,
+# and the names that NVIDIA's libraries load are in CONST
+PRAGMAS = {"data_seg", "const_seg"}
 
 # suffixes of files in src/ that the compiler does not read
 OTHER_FILES = (".rc", ".manifest")

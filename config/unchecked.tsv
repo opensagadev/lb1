@@ -625,6 +625,8 @@ sec	98214ad4898f65687a04679fccf79455	src/batman/cnuconsole_unk.cpp	.CRT$XCU
 sec	de5fa76f0043082a31458abf58671db9	src/batman/job_occlusion.cpp	.CRT$XCU
 sec	47885016c24033023c8fa98e8bf1feb1	src/batman/pc/d3dCore.cpp	.CRT$XCU
 sec	9b5737296b68bd2a92652fe723398411	src/batman/pc/nusound.cpp	.CRT$XCU
+sec	27bb6245e094a04433da4fd54a86b077	src/batman/pc/nvapi_unk.cpp	CONST
+sec	172526724c5ddbf16ea0ff4f2dcb36f0	src/batman/pc/nvpmapi_unk.cpp	CONST
 sec	8c3b6106728b75d034ffca398ea9fe4e	src/batman/pc/windows.cpp	.CRT$XCU
 sec	b2c6f86f10f31cab00e1f6a50e71f538	src/batman/pcsettings_unk.cpp	.CRT$XCU
 sec	4f5fc2cde18ca3e3f3fa2e67eef9a9dc	src/batman/status_unk.cpp	.CRT$XCU

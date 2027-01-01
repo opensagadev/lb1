@@ -56,9 +56,8 @@ Where two files of `src/` each have a copy of one variable of the original,
 copies.
 
 - `LIBRARIES` in `tools/settings.py` names what the game was built with, and `vc8/toolchain.json` in
-  decomp-tools pins each by commit and sha256. `make vc8` puts NVIDIA's nvapi.lib (440 KB, MIT) into
-  `build/tools/nvapi/`, Microsoft's shader compiler (6 MB) into `build/tools/d3dx9/`, and the sources of Ogg and
-  Vorbis into `src/lib/`.
+  decomp-tools pins each by commit and sha256. `make vc8` puts Microsoft's shader compiler (6 MB) into
+  `build/tools/d3dx9/`, and the sources of Ogg and Vorbis into `src/lib/`.
 - The shaders are HLSL in `src/nu2api/nu3d/shaders/`. `tools/decomp-tools/decomp.py shaders`
   compiles them with the DLL that made the game's (`d3dx9_35.dll`, which hands
   `ps_1_x` to `d3dx9_31.dll`), run by wibo. Its
@@ -68,8 +67,6 @@ copies.
   `make check` only says how many it did not compare.
 - `tools/imports/binkw32.def` names what the game imports from `binkw32.dll`. The
   import library is made from it; the DLL is the player's own.
-- `tools/nvidia.cpp` stands in for four NVIDIA functions that no public
-  library has.
 
 ## flags
 

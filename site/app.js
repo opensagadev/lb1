@@ -614,7 +614,7 @@
     const lib = k(pal.l, "library code, outside the game code count");
     if (S.view === "addr") {
       $("#legend").innerHTML = k(RAMP[100], "code, matched") + (done ? "" : k(RAMP[0], "code, to do")) + k(pal.ours, "data from source") + k(pal.d, "data, not the same yet") +
-        k(pal.e, "Microsoft's and NVIDIA's libraries, not compared yet") + k(pal.k, "resources and what the linker makes") + k(pal.bg, "padding");
+        k(pal.e, "Microsoft's libraries, not compared yet") + k(pal.k, "resources and what the linker makes") + k(pal.bg, "padding");
       return;
     }
     $("#legend").innerHTML = done ? k(RAMP[100], "matched") + lib : S.mode === "match"

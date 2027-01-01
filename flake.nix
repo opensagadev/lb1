@@ -71,7 +71,7 @@
               libclang # tools/decomp-tools
             ]
           );
-          # Microsoft's compiler and SDKs, NVIDIA's nvapi, and the sources of Ogg and
+          # Microsoft's compiler and SDKs, and the sources of Ogg and
           # Vorbis in lib/: downloaded by make vc8's script, which checks every file. The pins
           # are in the name: else a changed pin would leave the old files in the
           # store in use, their outputHash being the same
@@ -98,7 +98,7 @@
             dontInstall = true;
             dontFixup = true;
             outputHashMode = "recursive";
-            outputHash = "sha256-TTjOyNgHG4IAMp0YMTCTjg1HjanuYXetbOMtAFmehrU=";
+            outputHash = "sha256-8ggjNeSSbyDnzA55XU3iYvk7Wr4gfv+jXVol6fYonoY=";
           };
         in
         {

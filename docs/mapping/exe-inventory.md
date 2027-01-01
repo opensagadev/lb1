@@ -22,8 +22,7 @@ limits:
 - The decompiled code is itself derived from TT's binary. `[confirmed]`
 - Code that no downloadable library provides byte for byte cannot be extracted
   (that would paste bytes into code). It has to come from the right library or
-  be decompiled; the hand-written NVIDIA asm can only come from a library.
-  `[open]`
+  be decompiled. `[open]`
 
 No legal conclusions are drawn here.
 
@@ -33,7 +32,7 @@ No legal conclusions are drawn here.
 | SDK libraries, code | 365,910 | `make vc8`, then the link | nothing |
 | SDK libraries, data | 366,136 | same | nothing |
 | unattributed code in the library ranges | 2,563 | 1,276 B: import thunks, from the link; 1,287 B: unknown (section 2) | nothing if a library turns up, else source |
-| NVIDIA code in the game ranges, and `CONST` | 1,543 | `make vc8`: NVIDIA's public `nvapi.lib`, a later one, so not these bytes; `tools/nvidia.cpp` for what it lacks | a source file for four functions |
+| NVIDIA code in the game ranges, and `CONST` | 1,543 | compiled from `src/batman/pc/nvapi_unk.cpp` and `nvpmapi_unk.cpp` | the source |
 | media resources: icons, GDF, two SPAFILE blobs | 1,516,358 (GOG) | `make link` takes them out of the user's exe | `src/resources/batman.rc` |
 | version and manifest resources | 1,386 (GOG) | compiled from source | `src/resources/batman.rc`, `batman.manifest` |
 | game data: strings, vtables, tables, shaders | 1,126,156 | see below | see below |
@@ -105,21 +104,15 @@ compiler emits for the game's own objects. `[likely]`
 
 - `CONST` (331 B) holds `nvapi.dll`, `nvapi_QueryInterface`, `nvpmapi.dll` and
   `NVPMQueryInterface`. `[confirmed]`
-- Two nvapi functions (`0x53247a`, `0x532826`, 240 B, plus 972 B of `jmp` stubs
-  after them) are hand-written asm that
-  fill a function table, in two copies. `[confirmed]` C cannot produce them.
-- The first copy is an old `nvapi.lib`. NVIDIA publishes a current one under MIT
-  (https://github.com/NVIDIA/nvapi), and `make vc8` fetches it. It has all
-  the documented functions the game calls, but not these bytes, and not three
-  undocumented ones (`0x53265c`, `0x532662`, `0x532668`, about SLI). `[confirmed]`
-- The second copy is `IGA_NVPerfSDK.obj` of `NVPerfSDK.lib` from NVIDIA PerfKit
-  5.2, a profiler: 286 B at `0x532820`, equal in every byte that is not an
-  address (#829 has the download). `[confirmed]` First
-  `__nvpmapiNoImplementation` (6 B), then `NVPMInit` (`0x532826`) and
-  `NVPMInitialize` (`0x53288a`), then the stubs. The game calls one of them,
-  `NVPMShutdown` (`0x532896`).
-- `make link` has `tools/nvidia.cpp` in place of `NVPMShutdown` and the
-  three about SLI.
+- Two blocks of code belong to them, both in `src/` and exact. `[confirmed]`
+  - `0x532474` to `0x53281e`: an old `nvapi.lib` (`src/batman/pc/nvapi_unk.cpp`). The
+    `nvapi.lib` that NVIDIA publishes (https://github.com/NVIDIA/nvapi) is a later one.
+  - `0x532820` to `0x53293e`: `IGA_NVPerfSDK.obj` of `NVPerfSDK.lib` from PerfKit 5.2, a
+    profiler (`src/batman/pc/nvpmapi_unk.cpp`, #829). The game calls only `NVPMShutdown`
+    (`0x532896`) of it, which returns -3, as nothing calls `NVPMInit`.
+- `NvAPI_Initialize` (`0x53247a`) and `NVPMInit` (`0x532826`) fill a table of functions.
+  They were asm and are asm in `src/`: VC8 writes no `pushad`/`popad` for C. The 164
+  functions behind them are C++, each a `jmp` through the table. `[confirmed]`
 - The OpenAutomate client glue is already decompiled in
   `src/batman/pc/openautomate_unk.cpp`.
 - Bink is only an import of `binkw32.dll`.
@@ -222,8 +215,7 @@ In order.
    Two signs of a wrong file boundary: a `static` function called from another
    of our files (12 pairs of files), and header helpers out of the fixed order
    above (18 files, each likely two originals).
-6. **Vendor code.** The old `nvapi.lib` and nvpmapi (1,212 B): the public
-   `nvapi.lib` links in their place, but has other bytes. 1,287 B are unknown.
+6. **Vendor code.** 1,287 B are unknown.
 7. ~~**Resources**: 34, 1,517,744 B.~~ `make link` makes the original's section,
    at another address. `[confirmed]`
 8. **Post-link stamp**: TimeDateStamp, PDB path and GUID, checksum.

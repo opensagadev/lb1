@@ -1712,15 +1712,15 @@ i32 CD3DCore::HaveVideoChangesPending() {
     return 1;
 }
 
-// nvapi (nvapi.lib), C linkage.
+// NVIDIA's nvapi.lib: nvapi_unk.cpp
 extern "C" i32 __cdecl NvAPI_Initialize(void);
 extern "C" i32 __cdecl NvAPI_GetErrorMessage(i32 status, char *desc);
 extern "C" i32 __cdecl NvAPI_GetDisplayDriverVersion(void *display, void *version);
 extern "C" i32 __cdecl NvAPI_EnumLogicalGPUs(void **gpus, u32 *count);
 extern "C" i32 __cdecl NvAPI_EnumPhysicalGPUs(void **gpus, u32 *count);
-i32 FUN_00532668(void *dev, u32 *a);
-i32 FUN_0053265c(void *dev, u32 *b);
-i32 FUN_00532662(void *dev, i32 v);
+extern "C" i32 __cdecl FUN_00532668(void *dev, u32 *a);
+extern "C" i32 __cdecl FUN_0053265c(void *dev, u32 *b);
+extern "C" i32 __cdecl FUN_00532662(void *dev, i32 v);
 
 struct Unk52bea0Info {
     u32 ver;
@@ -1823,7 +1823,7 @@ void CD3DCore::PreInitialize() {
     aspect2 = ratio;
 }
 
-extern "C" i32 __cdecl NVPMShutdown(void); // NVIDIA PerfKit
+extern "C" i32 __cdecl NVPMShutdown(void); // NVIDIA PerfKit: nvpmapi_unk.cpp
 
 void CD3DCore::FUN_0052c140() {
     char *p = (char *)this;
