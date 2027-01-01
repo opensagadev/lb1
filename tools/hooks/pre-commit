@@ -5,7 +5,7 @@
 # Nothing else generated is committed here: the files derived from the exe
 # (config/retail-hashes.csv, config/sizes.tsv, ...) would make every PR
 # touch tools/ and conflict with each other. The maintainer regenerates them
-# on main with `make refresh` (docs/pipeline.md). The map and todo list are
+# on main with `make refresh` (docs/pipeline.md). The site is
 # built by CI on push to main (.github/workflows/progress.yml).
 # Install once with `make hooks`. Emergency bypass: git commit --no-verify.
 set -euo pipefail

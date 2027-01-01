@@ -1,4 +1,4 @@
-// LB1 progress site. Draws everything from data.json (tools/progress.py
+// LB1 progress site. Draws everything from data.json (site/build.py
 // --write), except the city, which needs none of it. D3 lays out and zooms the
 // two maps and the chart. The map idea is saga's (https://opensaga.dev/progress/).
 (async function () {
@@ -536,7 +536,7 @@
     if (!text) texts.set(f.file, text = raw(REF, f.file).catch(() => raw("main", f.file)));
     let lines;
     try { lines = (await text).split("\n"); } catch (e) { texts.delete(f.file); return; } // the link to the file is above
-    // a function's name is its definition (tools/progress.py), a global's stands in its own. What the compiler wrote has none
+    // a function's name is its definition (site/build.py), a global's stands in its own. What the compiler wrote has none
     const plain = t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     if (!f.name || !f.data && !/[ *&]/.test(f.name.split("(")[0])) return;
     const here = f.data ? new RegExp(`^(?!extern|typedef|#|//)\\w[^(;={]*\\b${plain(f.name.split("::").pop())}\\b[^();]*[;={]`, "m")

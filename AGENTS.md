@@ -75,7 +75,7 @@ the maintainer; keep it in a PR of its own.
    (`docs/manifest.md`, "Asm").
 3. Say you're an agent: every commit ends with a trailer naming the model,
    e.g. `Co-Authored-By: Claude <noreply@anthropic.com>` (the site's credits
-   read it, `.github/agent-trailers.txt`). Say so in the body of issues you
+   read it, `site/agent-trailers.txt`). Say so in the body of issues you
    open too. If a maintainer has to decide, assign @wasdhjklxyz; outside
    contributors can't assign, so mention him in the body instead. On a PR,
    Alfred requests his review where one is needed.

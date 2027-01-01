@@ -85,10 +85,10 @@ JOBS = {
     "changes": "what the PR touches",
     "format": "`make fmt-check`",
     "match": "`make check`",
-    "completeness": "every game function matched, and the site builds",
+    "completeness": "every game function matched, and the README's numbers up to date",
 }
 STEPS = ("format", "no cache of its own", "shared tools", "fetch the compiler", "source", "matches", "matching.json",
-         "shared tools find mistakes", "link", "progress", "site")
+         "shared tools find mistakes", "link", "progress")
 GREEN = "`check` passed on {sha}:"
 RED = "`check` did not pass on {sha}:"
 RED_LINES = "From the log:\n\n```\n{lines}\n```"
@@ -111,7 +111,7 @@ RED_KIND = {
                "class's virtual functions, and which of them it overrides."),
 }
 RED_FORMAT = "The code is not formatted{files}. Run `make fmt` inside `nix develop` and commit what it changes."
-RED_STALE = ("`matching.json` no longer agrees with `config/symbols.csv`. Run `make proof`, which needs no exe, and "
+RED_STALE = ("`matching.json`, or the numbers made from it in `README.md` and `docs/badges/`, are not up to date. Run `make proof`, which needs no exe, and "
              "commit what it changes.")
 RED_LEFT = ("Every game function is matched on `main` and has to stay so. Put back the rows "
             "of those named in `config/symbols.csv`, with the code `main` has for them.")
@@ -159,6 +159,10 @@ REFRESH_STALE = "`main` already has this, so it is no longer needed. Closed."
 # wrote them.
 # Nothing judges docs/functions/, which agents take instructions from
 ROOTS = ("src/", "config/symbols.csv", "matching.json")
+# the numbers of matching.json, which `progress.py --complete` holds them to. The rest of README.md is not judged
+README = "README.md"
+NUMBERS = (README, *(f"docs/badges/{name}.svg" for name in ("fuzzy", "exact", "executable", "functions")))
+IN_README = re.compile(r"(?<=<!-- progress -->).*?(?=<!-- /progress -->)", re.S)
 TRUSTED_ROOTS = (*ROOTS, "docs/functions/")
 # other people's source, which a download replaces before `check` looks at it
 LIBRARIES = "src/lib/"
@@ -166,7 +170,7 @@ LIBRARIES = "src/lib/"
 TRUSTED = ("admin", "write")
 # what makes GitHub start no workflow for a commit
 SKIP = re.compile(r"\[(?:skip ci|ci skip|no ci|skip actions|actions skip)\]|skip-checks", re.I)
-# the lines of a PR's commit messages that the squash keeps (tools/progress.py models_of)
+# the lines of a PR's commit messages that the squash keeps (site/build.py models_of)
 TRAILER = re.compile(r"^(?:co-authored-by: [^<>\n]{1,100} <[^<>\s]{1,200}>|generated-by: [\w .,/()+-]{1,100})(?=\s*$)",
                      re.I | re.M)
 
@@ -290,6 +294,8 @@ def judged(pr, run, against):
         elif step == "progress" and (left := re.search(
                 r"^\S+ (progress: \d+ game functions are not matched: 0x[0-9a-f]+(?:, 0x[0-9a-f]+)*(?: \.\.\.)?)$", log, re.M)):
             notes.append(RED_LINES.format(lines=left[1]) + "\n\n" + RED_LEFT)
+        elif step == "progress" and re.search(r"^\S+ progress: not up to date with matching\.json: ", log, re.M):
+            notes.append(RED_STALE)
         else:
             unread.append(f"`{name}`")
     said = [(RED if bad else GREEN).format(sha=sha[:7]), "\n".join(rows)]
@@ -511,6 +517,11 @@ def roots_for(pr):
     return TRUSTED_ROOTS if trusted(pr["user"]["login"]) else ROOTS
 
 
+def own_text(blob):
+    """README.md without the numbers that `tools/decomp.py results` writes into it."""
+    return IN_README.sub("", base64.b64decode(api(f"git/blobs/{blob}")["content"]).decode(errors="replace"), count=1)
+
+
 def needs_review(pr, against):
     """Why PR pr may not merge without the maintainer, or None. against:
     against_base(pr). The head's tree is compared too, not only the list of
@@ -532,7 +543,10 @@ def needs_review(pr, against):
     paths = changes | {f["filename"] for f in files} | {f["previous_filename"] for f in files if "previous_filename" in f}
     shown = lambda p: "`" + re.sub(r"[^\w./+-]", "?", p)[:120] + "`"
     named_few = lambda ps: ", ".join(map(shown, ps[:3])) + (" and more" if ps[3:] else "")
-    if out := sorted(p for p in paths if not p.startswith(roots)):
+    judged_by_check = set(NUMBERS)
+    if README in paths and not (README in old and README in new and own_text(old[README][1]) == own_text(new[README][1])):
+        judged_by_check.remove(README)
+    if out := sorted(p for p in paths if not p.startswith(roots) and p not in judged_by_check):
         if all(p.startswith(TRUSTED_ROOTS) for p in out):
             return NOTES
         return BEYOND.format(roots=named(roots), paths=named_few(out))

@@ -46,8 +46,8 @@ merge.
 
 ## what is counted
 
-`make progress` prints the numbers https://lb1.dev shows, from
-`matching.json`: exact match, whole exe and functions. The game's functions
+`make progress` prints the numbers of `matching.json`, which the README
+and https://lb1.dev show too: exact match, whole exe and functions. The game's functions
 are every function Ghidra found in the game runs of
 `.text` (`GAME` in `tools/progress.py`) that isn't a named library function
 (`config/functions.tsv`), corrected where Ghidra has a size wrong or
@@ -92,17 +92,18 @@ Only the last row also changes in a PR.
 | `config/sizes.tsv` | exe, `config/symbols.csv`, the compile | `tools/progress.py --refresh` |
 | `config/fuzzy.tsv` | exe, the stubs in `src/` | `tools/progress.py --refresh` |
 | `config/link.tsv`, `exe-map.tsv` | exe, `src/`, the toolchain's libraries, `sizes.tsv` | `tools/decomp.py linkstat` |
-| `matching.json` | exe, `src/`, the toolchain's libraries, the exe that `make link` links | `tools/decomp.py results` |
+| `matching.json`, and from it the numbers in `README.md` and `docs/badges/` | exe, `src/`, the toolchain's libraries, the exe that `make link` links | `tools/decomp.py results` |
 
 `matching.json` has the same format as in every opensaga decomp: each function and variable, exact, different or unwritten,
 and three percentages. Fuzzy and exact match are over all code and data, the libraries' included, and whole exe match compares
 the linked exe with the original byte by byte. A PR that renames, moves or adds something brings `matching.json` up to date
 with `tools/decomp.py results`, which needs the compiler but no exe. CI runs it too and fails when the file is another one. The whole exe match only
 changes with a refresh, and so do the sizes of the original in `program`: CI refuses a PR that merges itself and changes them, unless it is the refresh's own. Alfred's comment on a PR lists what changed in the file.
-The site, the README's badges (`https://lb1.dev/badges/*.svg`) and `report.json` are made from it on each deploy.
+`results` also writes the numbers into `README.md` and its badges, `docs/badges/*.svg`; `tools/progress.py --complete` fails in CI when they are not
+those of `matching.json`. The site and `report.json` are made from it on each deploy.
 
 The hashes of functions never depend on `src/`, and CI fails when a hash that main
-has was altered, so a PR can't change what it is judged against. A PR that changes only `src/`, `config/symbols.csv` and `matching.json` merges itself when `check` is
+has was altered, so a PR can't change what it is judged against. A PR that changes only `src/`, `config/symbols.csv`, `matching.json` and its numbers in `README.md` and `docs/badges/` merges itself when `check` is
 green (`tools/alfred.py`; `docs/functions/` too, if a maintainer wrote it); one that
 touches anything else, `tools/`, `.github/` or the `Makefile` say, needs the
 maintainer (`.github/CODEOWNERS`). `src/` does reach the next refresh:
@@ -192,10 +193,10 @@ already has its `exe` status.
 - `build/sagapc-map.tsv` (`tools/decomp.py twinmap`), `build/sib.json`
   (`tools/decomp.py siblings`), `build/statics.jsonl` (`tools/decomp.py statics`) and
   `build/rows/`: what `tools/func.py` shows about a function (`docs/agents.md`).
-- The site, `todo.md`, `data.json`, `badges/`: CI builds them on every
-  push to main (`.github/workflows/progress.yml`). `make progress` builds the
-  same into `build/site/`, from tracked files only, so it shows what CI
-  will.
+- The site: everything about it is in `site/`, and nothing outside uses that
+  folder. CI builds it with `site/build.py` on every push to main
+  (`.github/workflows/progress.yml`). Run by hand, that writes the same into
+  `build/site/`, from tracked files only.
 
 ## when something big changes
 

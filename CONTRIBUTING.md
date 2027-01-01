@@ -124,7 +124,7 @@ that differ. Usual causes: operation order, a field's type (`int` against
 - Smaller PRs merge faster: one file or subsystem is ideal.
 - Title it `area: what changed` (`gameapi: one definition of GIZMO_s`); it
   becomes the commit subject.
-- A PR that changes only `src/` (not `src/lib/`), `config/symbols.csv` and `matching.json` needs no review: Alfred merges it once `check`
+- A PR that changes only `src/` (not `src/lib/`), `config/symbols.csv`, `matching.json` and the numbers made from it in `README.md` and `docs/badges/` needs no review: Alfred merges it once `check`
   is green and the branch has all of `main`. One that touches anything else
   waits for the maintainer, `docs/functions/` included unless a maintainer wrote it. So
   does one whose code `make check` can't judge: it is red until the maintainer
@@ -133,7 +133,7 @@ that differ. Usual causes: operation order, a field's type (`int` against
   how: `docs/manifest.md`). Red means something doesn't match; Alfred's
   comment on the PR says what and how to fix it (below).
 - Before a commit: `make proof`. It formats, brings `config/symbols.csv` and
-  `matching.json` up to date after a rename or a move, and runs the checks. It
+  `matching.json`, with the README's numbers, up to date after a rename or a move, and runs the checks. It
   needs the compiler, and compares with the exe if you have it. CI fails when
   `matching.json` is not up to date.
 - The other generated files (`config/*.tsv`, `*.csv`, `docs/mapping/linkmap.md`) aren't
@@ -160,7 +160,7 @@ What his comment can say, and what to do:
 | he says | meaning | you do |
 |---|---|---|
 | welcome | your first PR here | nothing |
-| "I will merge it" | nothing changed outside `src/`, `config/symbols.csv` and `matching.json` (or `docs/functions/`, by a maintainer) | nothing; it merges when `check` is green |
+| "I will merge it" | nothing changed outside `src/`, `config/symbols.csv`, `matching.json` and its numbers in the README (or `docs/functions/`, by a maintainer) | nothing; it merges when `check` is green |
 | "needs the maintainer's review: ..." | why it needs the maintainer; he requests the review | wait for review, or take out what is named |
 | "I merged `main` into your branch" / "have merged it into your branch" | `check` runs again | `git pull` before you push to it |
 | "did not let me update your branch" | GitHub refused him that | `git fetch origin && git rebase origin/main`, `git push --force-with-lease` |
@@ -196,7 +196,7 @@ The lines he quotes from a red `check` are `make check`'s own:
   than it allows, or a float has more digits than it needs (`tools/decomp.py floatlit --fix`).
 - step `matching.json`: run `make proof` and commit the result.
 - job `format`: run `make fmt` and commit the result.
-- job `completeness`: the row of a function is gone, or `matching.json` calls something `different`; put it back.
+- job `completeness`: the row of a function is gone, or `matching.json` calls something `different`; put it back. Or the README's numbers are not those of `matching.json`: run `make proof`.
 
 The next run's result replaces this one's. He also runs the audit
 against the real exe (commit status `exe`, `docs/pipeline.md`).
@@ -233,7 +233,7 @@ Open one PR.
 One hard rule, for transparency: a commit an AI helped write ends with a
 trailer naming it, e.g. `Co-Authored-By: Claude <noreply@anthropic.com>`.
 The site's credits read it
-(`.github/agent-trailers.txt`; add your tool's if it's missing).
+(`site/agent-trailers.txt`; add your tool's if it's missing).
 
 ## never commit
 
