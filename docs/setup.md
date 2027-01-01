@@ -18,8 +18,8 @@ and `play/`).
 | Ghidra extensions | ReVa 7.3.2, delinker 0.9.3, MachineLearning (bundled) | MCP for AI clients, `.obj` export, function finder |
 | binutils (`objdump`, `strings`) | any | quick looks at PE files |
 | objdiff | 3.8.3 | per-object diffing (optional) |
-| wine (WoW64 or multilib) + winetricks + a Vulkan driver | wine 11.0 | `make play`, `tools/playtest.py`, the resources of `make link` |
-| gamescope | 3.17 | `tools/playtest.py` only |
+| wine (WoW64 or multilib) + winetricks + a Vulkan driver | wine 11.0 | `make play`, `tools/play/playtest.py`, the resources of `make link` |
+| gamescope | 3.17 | `tools/play/playtest.py` only |
 
 The compiler (VC8 SP1) and the DirectX SDK (August 2007) are not packages
 anywhere: `make vc8`, which `make setup` runs too, fetches them and checks every
@@ -60,7 +60,7 @@ make ghidra                   # open the GUI (see "one-time ghidra GUI setup")
 The devshell also exports `ANALYZE_HEADLESS`/`GHIDRA_RUN` (nix wraps ghidra
 in exec shims), `GHIDRA_INSTALL_DIR`/`JAVAC` (what `make ghidra` builds its
 plugin with) and `LB1_TOOLCHAIN`, `VC8`, `WINSDK6`, `DXSDK`. Wine lives in a separate shell
-(`nix develop .#play`, with gamescope) that `tools/play.sh` enters by itself, so nobody else downloads it.
+(`nix develop .#play`, with gamescope) that `tools/play/play.sh` enters by itself, so nobody else downloads it.
 
 ## path B: manual
 
@@ -85,7 +85,7 @@ plugin with) and `LB1_TOOLCHAIN`, `VC8`, `WINSDK6`, `DXSDK`. Wine lives in a sep
 5. Then the commands in `CONTRIBUTING.md` section 1, minus `nix develop`, and
    `make ghidra-import`.
 6. For `make play`: wine with 32-bit support (a WoW64 build, or multilib),
-   winetricks, cabextract and a working Vulkan driver. `tools/playtest.py`
+   winetricks, cabextract and a working Vulkan driver. `tools/play/playtest.py`
    also needs gamescope.
 7. Optional: [objdiff](https://github.com/encounter/objdiff/releases).
 
@@ -114,7 +114,7 @@ clang is stricter than 2005 MSVC, so an occasional red squiggle in code that
 Links `src/` into `build/LEGOBatman.exe` (`make link`) and runs that under wine
 from `play/` (a test copy: data symlinked from `game/`, its own wine prefix,
 made on first use). Nothing from the game is in this repo; it
-only works with your own copy. `tools/play.sh run` plays the original exe.
+only works with your own copy. `tools/play/play.sh run` plays the original exe.
 
 With nix alone, in the checkout: `nix build` makes `result/bin/LEGOBatman.exe`
 and `nix run` plays it. They need your exe in the nix store, for the art in it;
@@ -155,9 +155,9 @@ Why each default exists:
 
 The installed game is never written; anything you put next to
 `play/game/LEGOBatman.exe` (e.g. a test DLL) stays in `play/`. All settings:
-`tools/play.sh help`.
+`tools/play/play.sh help`.
 
-For finding which function breaks the game, `tools/hybrid.py` puts `src/` into a
+For finding which function breaks the game, `tools/play/hybrid.py` puts `src/` into a
 copy of the original (`docs/toolchain.md`, "trying the game").
 
 ## the ghidra project

@@ -99,9 +99,9 @@ brief:
 	tools/decomp.py brief $(FUNC)
 
 # play src/: make link, run under wine from play/. Windowed WINDOW=1280x720 by default,
-# FULLSCREEN=1 [RES=1920x1080]; WINE=, D3DX9_DLL=, DXVK=0 to use your own (all settings: tools/play.sh help)
+# FULLSCREEN=1 [RES=1920x1080]; WINE=, D3DX9_DLL=, DXVK=0 to use your own (all settings: tools/play/play.sh help)
 play: link
-	GAME_EXE=build/LEGOBatman.exe tools/play.sh run
+	GAME_EXE=build/LEGOBatman.exe tools/play/play.sh run
 
 # fetch + verify the VC8 SP1 and RTM compilers and the August 2007 DirectX SDK into $(TOOLCHAIN)/
 vc8:

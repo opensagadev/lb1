@@ -155,7 +155,7 @@
             dontFixup = true;
           };
 
-          # settings: tools/play.sh help. GAME_DIR is the installed game, PLAY
+          # settings: tools/play/play.sh help. GAME_DIR is the installed game, PLAY
           # where the test copy and the wine prefix go
           play = pkgs.writeShellApplication {
             name = "lb1-play";
@@ -171,11 +171,11 @@
                 pkgs.lib.fileset.toSource {
                   root = ./.;
                   fileset = pkgs.lib.fileset.unions [
-                    ./tools/play.sh
+                    ./tools/play/play.sh
                     ./config/checksum.sha1
                   ];
                 }
-              }/tools/play.sh run "$@"
+              }/tools/play/play.sh run "$@"
             '';
           };
         in
@@ -204,14 +204,14 @@
           );
         in
         {
-          # tools/play.sh: wine is a big download, so it lives in its own shell
+          # tools/play/play.sh: wine is a big download, so it lives in its own shell
           play = pkgs.mkShell {
             name = "lb1-play";
             packages = with pkgs; [
               wineWow64Packages.stable # 32-bit games on 64-bit wine, no multilib
               winetricks
               cabextract # the game's own d3dx9_35 redist cab
-              gamescope # tools/playtest.py: the game without a window
+              gamescope # tools/play/playtest.py: the game without a window
             ];
           };
 

@@ -1,2 +1,0 @@
-# Functions tools/hybrid.py leaves to the original: each crashes or hangs the game
-# with ours in. One per line: address, reason.
