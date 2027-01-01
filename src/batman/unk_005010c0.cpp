@@ -64,7 +64,6 @@ struct nugscn_s;
 struct nuhspecial_s;
 i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *out, char *name, i32 flags);
 struct Cam007054d0 *NuDynamicLightAlloc(void);
-static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 static f32 NuFabs(f32 f);
 static f32 NuFsign(f32 f);
 static i16 NuASin(f32 sin);

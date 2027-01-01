@@ -368,6 +368,7 @@ fn	d35a999170ba595919b76278024e9b8e	src/batman/pcbatman.cpp	public: int __thisca
 fn	29cb1760003c84ffd86f6f9292c60f4b	src/batman/pcbatman.cpp	public: int __thiscall Unk408900Settings::GetMusicVolume(void)
 fn	5f5c885a486254452c138b61b6bb030f	src/batman/pcbatman.cpp	public: int __thiscall Unk408900Settings::GetSfxVolume(void)
 fn	040d0ab46df703e92c1010ced0cd46c1	src/batman/pccontrol_unk.cpp	public: __thiscall PC_CONTROL_TEXT::PC_CONTROL_TEXT(void)
+fn	010d5db8ead41ecea3ad73d9009cf142	src/batman/pcsettings_unk.cpp	void __cdecl `dynamic initializer for 'g_PCSettings''(void)
 fn	b7b58349dd3d3bbfed9940c87966efd3	src/batman/shop_unk.cpp	public: __thiscall ShopRepeatDelay::ShopRepeatDelay(void)
 fn	820e1267fdcaee78f00128a724b946bc	src/batman/unk_0040d270.cpp	float __cdecl Unk_Fabs_0040d7a0(float)
 fn	5901f52ad09eceed534b0b15dd5c4ba0	src/batman/unk_0041d1c0.cpp	float & __cdecl At<float>(void *, int)
@@ -398,12 +399,10 @@ fn	f5b2268792727a6de22b0707c7468f41	src/batman/unk_00514310.cpp	float __cdecl Un
 fn	deb7ce432cc89f2ce238f3484c68b0df	src/batman/unk_00514310.cpp	public: void __thiscall SHOPMENU_s::ResetScroll(void)
 fn	84d52718b7382da95ab054f0260bdc35	src/batman/unk_00514310.cpp	public: void __thiscall SHOPMENU_s::SetIcon(int, void *)
 fn	2ad231556e6eb6f49f86265c6f6db04a	src/batman/unk_00514310.cpp	unsigned char __cdecl Unk00515da0Byte(float)
-fn	746f9dcc0c0345eff28cfa7bafe13574	src/batman/unk_0051e8d0.cpp	public: __thiscall PCSettingsManager::PCSettingsManager(void)
 fn	f447e374c4cc7407f107061939c4778b	src/batman/unk_0051e8d0.cpp	public: void * __thiscall NuKeyboardOwner::GetFactory(void)
 fn	5893cbc6d3a963656515c4d68dab6a2e	src/batman/unk_0051e8d0.cpp	public: void __thiscall EndFrameView::EndFrame(void)
 fn	6a715859aa66804574496d4369abe4ba	src/batman/unk_0051e8d0.cpp	public: void __thiscall StageCfgRuntime::Stage(int, int, int)
 fn	30edf36a90cf174af6d156ec8c88072e	src/batman/unk_0051e8d0.cpp	void __cdecl PadAbs2(float, float, float &, float &)
-fn	010d5db8ead41ecea3ad73d9009cf142	src/batman/unk_0051e8d0.cpp	void __cdecl `dynamic initializer for 'g_PCSettings''(void)
 fn	d8ab13066e0fb3c669f182dab3f60ba1	src/batman/unk_0051e8d0.cpp	void __cdecl pcfull::ExportAxisBinding(struct pcfull::PC_INPUT_CONFIG *, int, int, int, struct pcfull::PC_INPUT_BINDING const *)
 fn	0fc362294a4fa16d4df172f4e3592cb2	src/batman/unk_0059d660.cpp	void __cdecl `dynamic initializer for 'g_unk0095dc80''(void)
 fn	a9921b5fa5fc4b441d83fbcac46f0dcf	src/batman/unk_005c3620.cpp	public: __thiscall VuMtx::VuMtx(float const *)
@@ -804,12 +803,12 @@ sec	de5fa76f0043082a31458abf58671db9	src/batman/job_occlusion.cpp	.CRT$XCU
 sec	47885016c24033023c8fa98e8bf1feb1	src/batman/pc/d3dCore.cpp	.CRT$XCU
 sec	9b5737296b68bd2a92652fe723398411	src/batman/pc/nusound.cpp	.CRT$XCU
 sec	8c3b6106728b75d034ffca398ea9fe4e	src/batman/pc/windows.cpp	.CRT$XCU
+sec	b2c6f86f10f31cab00e1f6a50e71f538	src/batman/pcsettings_unk.cpp	.CRT$XCU
 sec	ef875ae17a76114d0a02b01aadec5679	src/batman/unk_004916c0.cpp	.CRT$XCU
 sec	146096b1175ed43ce567171b963cb54f	src/batman/unk_004b18d0.cpp	.CRT$XCU
 sec	0a5fbd73a29cf7ef2dab3288bed10fae	src/batman/unk_004db8b0.cpp	.CRT$XCU
 sec	bdbf0d649b0ac846ac786e4b59868af5	src/batman/unk_004f6ca0.cpp	.CRT$XCU
 sec	46c1450ee4b698c6f9fdc8da3ebb2d82	src/batman/unk_004f9850.cpp	.CRT$XCU
-sec	b2c6f86f10f31cab00e1f6a50e71f538	src/batman/unk_0051e8d0.cpp	.CRT$XCU
 sec	66e9af03a45d24d72831e73585da3f33	src/batman/unk_0059d660.cpp	.CRT$XCU
 sec	d0e59dc4a1cb2f2d81d57ed4087ab6b2	src/gameapi/customiser_settings_unk.cpp	.CRT$XCU
 sec	1f37f97f4d4cb2bfa01d5b5f484be469	src/gameapi/cutscene_unk.cpp	.CRT$XCU
