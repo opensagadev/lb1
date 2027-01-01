@@ -133,6 +133,10 @@ one, in a PR that shows both of these:
 - source for it that isn't the disassembly typed over (`CpuDetectFeatures` is
   in saga-pc). Without that it doesn't merge: disassembly doesn't go in the repo
 
+The only exception to this: `NvAPI_Initialize` (`0x0053247a`) and `NVPMInit`
+(`0x00532826`). They are NVIDIA's, not the game's, were asm in its libraries, and
+have no source that can be used, so they are written from the disassembly.
+
 ## what it publishes
 
 - **in the clear:** addresses, lengths and names. Anyone with the game gets them
