@@ -163,7 +163,7 @@ jobs:
         if: needs.changes.outputs.selfcheck == 'true'
         run: nix develop .#ci --command tools/decomp.py selfcheck --keep
 
-      # With the stand-in for the original that the step before left, made of src/ alone: this exe has no art and no
+      # With the stand-in for the original that the step before left, made of src/ alone: this exe has no
       # resources, so it is not for playing. Its layout is not the original's either way.
       - name: link
         if: needs.changes.outputs.selfcheck == 'true'

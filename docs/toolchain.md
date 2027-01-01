@@ -44,12 +44,10 @@ make exe            # link src/ into build/LEGOBatman.exe (runs make vendor)
 
 `make exe` (`tools/exe.py`) links the objects of `make match` and the game's
 shaders with the libraries of the toolchain. Of
-`orig/` it takes only what can't be in this repository: the art and text of
-`tools/assets.py` (mouse pointer, system font, shader text), and the icon, the
-Games Explorer files and the Xbox LIVE data that `src/resources/batman.rc`
-names. The resource compiler needs wine; without it the exe has no resources. It does not aim at the
-original's layout. CI links too, with the stand-in that `tools/decomp.py
-selfcheck --keep` makes of `src/`: that exe has no art and no resources. It fails while `src/` lacks a symbol or
+`orig/` it takes only the icon, the Games Explorer files and the Xbox LIVE data that
+`src/resources/batman.rc` names. The resource compiler needs wine; without it the exe has no resources. It does not
+aim at the original's layout. CI links too, with the stand-in that `tools/decomp.py
+selfcheck --keep` makes of `src/`: that exe has no resources. It fails while `src/` lacks a symbol or
 defines one twice, and lists them all in `build/exe-link.txt`.
 `build/exe-dups.txt` has every symbol that several
 objects define: where inline functions or vtables of one name differ, the linker
