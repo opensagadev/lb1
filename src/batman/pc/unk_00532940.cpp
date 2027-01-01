@@ -22,6 +22,7 @@ i32 GetUnk0094d494() {
     return g_unk0094d494;
 }
 
+// Not the game's: __nvpmapiNoImplementation of NVIDIA PerfKit 5.2's NVPerfSDK.lib, which starts here
 int Unk00532820(void) {
     return -3;
 }

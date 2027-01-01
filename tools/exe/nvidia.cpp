@@ -40,6 +40,6 @@ int FUN_00532668(void *device, unsigned int *state) {
   return function != NULL ? function(device, state) : NVAPI_NO_IMPLEMENTATION;
 }
 
-// From the library of NVIDIA PerfKit (nvpmapi.dll), a profiler for developers.
-// Players do not have it, and then the original does nothing either.
-void FUN_00532896() {}
+// From the library of NVIDIA PerfKit 5.2 (nvpmapi.dll), a profiler for
+// developers. Players do not have it, and then the original only returns this.
+extern "C" int NVPMShutdown() { return -3; }
