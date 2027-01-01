@@ -310,7 +310,7 @@ struct NuSoundFormat {
     unsigned short align, bits, cb;
 };
 struct Unk535dd0If;
-extern "C" int __stdcall DirectSoundCreate(void *guid, NuDSound **ds, void *outer);
+extern "C" int __stdcall DirectSoundCreate8(void *guid, NuDSound **ds, void *outer);
 extern HWND g_hwnd;
 extern "C" const GUID IID_IDirectSound3DListener;
 
@@ -332,7 +332,7 @@ void Unk533e90Mgr::FUN_00533e90(int a, unsigned char b, unsigned char c) {
     b5 = b;
     b6 = c;
     int hr = 0;
-    hr = DirectSoundCreate(0, &ds, 0);
+    hr = DirectSoundCreate8(0, &ds, 0);
     if (hr >= 0) {
         ds->SetCooperativeLevel(g_hwnd, 2);
         capsSize = 0x60;
