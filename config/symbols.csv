@@ -38462,6 +38462,13 @@ address,symbol,size,ctype,unit
 0x0094d470,?CpuVendorNoCpuid@@3UCpuVendorWords@@A,12,,nu2api/nuwin32/d3dCalls_unk.cpp
 0x0094d480,?CpuVendorIntel@@3UCpuVendorWords@@A,12,,nu2api/nuwin32/d3dCalls_unk.cpp
 0x0094d494,?g_unk0094d494@@3HA,4,,batman/pc/unk_00532940.cpp
+0x0094d9c0,batman/pc/unk_00532940.cpp:_VuVec_X,16,,
+0x0094d9d0,batman/pc/unk_00532940.cpp:_VuVec_Y,16,,
+0x0094d9e0,batman/pc/unk_00532940.cpp:_VuVec_Z,16,,
+0x0094d9f0,batman/pc/unk_00532940.cpp:_VuVec_Up,16,,
+0x0094da00,batman/pc/unk_00532940.cpp:_VuVec_Down,16,,
+0x0094da10,batman/pc/unk_00532940.cpp:_VuVec_Zero,16,,
+0x0094da20,batman/pc/unk_00532940.cpp:_VuMtx_Identity,64,,
 0x0094da60,batman/pc/nusound.cpp:_OV_CALLBACKS_DEFAULT,16,,
 0x0094da70,batman/pc/nusound.cpp:_OV_CALLBACKS_NOCLOSE,16,,
 0x0094da80,batman/pc/nusound.cpp:_OV_CALLBACKS_STREAMONLY,16,,
