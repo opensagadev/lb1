@@ -118,7 +118,7 @@ that differ. Usual causes: operation order, a field's type (`int` against
 - Smaller PRs merge faster: one file or subsystem is ideal.
 - Title it `area: what changed` (`gameapi: one definition of GIZMO_s`); it
   becomes the commit subject.
-- A PR that changes only `src/` needs no review: Alfred merges it once `check`
+- A PR that changes only `src/`, `config/symbols.csv` and `matching.json` needs no review: Alfred merges it once `check`
   is green and the branch has all of `main`. One that touches anything else
   waits for the maintainer, `brain/` included unless a maintainer wrote it. So
   does one whose code `make check` can't judge: it is red until the maintainer
@@ -126,7 +126,10 @@ that differ. Usual causes: operation order, a field's type (`int` against
 - CI re-checks every match without the exe (`make check`, same thing locally;
   how: `docs/manifest.md`). Red means something doesn't match; Alfred's
   comment on the PR says what and how to fix it (below).
-- Generated files (`tools/symbols/*.tsv`, `*.csv`, `docs/linkmap.md`) aren't
+- Renamed, moved or added something? `make symbols`, then `tools/decomp.py results`:
+  it brings `matching.json` up to date and needs no exe. CI fails without it.
+  Leave what it does to `README.md` and `docs/badges/` out of the PR (`git checkout README.md docs/badges`): the refresh does those.
+- The other generated files (`tools/symbols/*.tsv`, `*.csv`, `docs/linkmap.md`) aren't
   updated in a source PR: the maintainer regenerates them on main with
   `make refresh`. What is derived from what: `docs/pipeline.md`.
 
@@ -179,8 +182,9 @@ The lines he quotes from a red `check` are `make check`'s own:
 - `GAP  ...` a stretch of the game no matched function has any longer: a
   function was changed or removed. If you renamed or moved it, run
   `make symbols` and commit `config/symbols.csv`.
+- step `matching.json`: run `tools/decomp.py results` and commit the result.
 - job `format`: run `make fmt` and commit the result.
-- job `completeness`: the row of a function is gone; put the function back.
+- job `completeness`: the row of a function is gone, or `matching.json` calls something `different`; put it back.
 
 The next run's result replaces this one's. He also runs the audit
 against the real exe (commit status `exe`, `docs/pipeline.md`).

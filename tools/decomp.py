@@ -3,7 +3,7 @@
 
     tools/decomp.py whyline 0x0041de50       # address or name of a function of config/symbols.csv
     tools/decomp.py symbols                  # bring config/symbols.csv up to date from src/; --check, --problems, --set
-    tools/decomp.py results                  # matching.json and the README's numbers (needs the exe; make refresh runs it)
+    tools/decomp.py results                  # matching.json and the README's numbers (after a rename, a move or something new; needs no exe)
     tools/decomp.py TOOL --help
 
 The tools are in the submodule tools/decomp-tools. Lb1 is all they have to know about this repository. The scripts

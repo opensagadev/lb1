@@ -5,8 +5,10 @@
 
 These are game data, like the .DAT files: pictures, a font, the source text of the game's shader builder. They can't be
 in this repository, so they come from orig/LEGOBatman.exe, each checked against its SHA-256. No code is taken.
+With the stand-in that CI links with (tools/decomp.py selfcheck), which has none of them, they are zeros.
 """
 import hashlib
+import os
 import struct
 import sys
 from pathlib import Path
@@ -33,9 +35,11 @@ def build():
     """The object file with every asset."""
     folder, obj = match.BUILD / "assets", match.BUILD / "exe-assets.obj"
     folder.mkdir(parents=True, exist_ok=True)
-    pe, source = match.open_exe(), folder / "assets.cpp"
-    out = []
-    for va, declaration, size, digest in ASSETS:
+    source, out = folder / "assets.cpp", []
+    if "DERIVED" in os.environ:
+        out = [f"{declaration}[{size}] = {{0}};\n" for _, declaration, size, _ in ASSETS]
+    pe = match.open_exe()
+    for va, declaration, size, digest in ASSETS if not out else ():
         data = pe.get_data(va - pe.OPTIONAL_HEADER.ImageBase, size)
         if (found := hashlib.sha256(data).hexdigest()) != digest:
             sys.exit(f"assets.py: {declaration} at {va:#010x} of {match.EXE} is {found}, not {digest}")

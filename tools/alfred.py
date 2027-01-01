@@ -88,7 +88,8 @@ JOBS = {
     "match": "`make check`",
     "completeness": "every game function matched, and the site builds",
 }
-STEPS = ("format", "no cache of its own", "shared tools", "fetch the compiler", "matches", "shared tools find mistakes", "progress", "site")
+STEPS = ("format", "no cache of its own", "shared tools", "fetch the compiler", "matches", "matching.json",
+         "shared tools find mistakes", "link", "progress", "site")
 GREEN = "`check` passed on {sha}, every part of it:"
 RED = "I am sorry to say `check` did not pass on {sha}:"
 RED_LINES = "What it had to say:\n\n```\n{lines}\n```"
@@ -112,6 +113,8 @@ RED_KIND = {
 }
 RED_FORMAT = ("The formatting is not as the house keeps it{files}. `make fmt` inside `nix develop` puts it "
               "right; commit what it changes.")
+RED_STALE = ("`matching.json` no longer agrees with `config/symbols.csv`. Pray run `tools/decomp.py results`, which needs no "
+             "exe, and commit what it changes.")
 RED_LEFT = ("Every game function is matched on `main` and has to stay so. Pray put back the rows "
             "of those named in `config/symbols.csv`, with the code `main` has for them.")
 RED_OTHER = ("Of {jobs} I cannot tell you more, I regret; the log linked above will. If nothing in it is of your "
@@ -150,9 +153,10 @@ REFRESH_BODY = ("The audit found `main` at {sha} in order against the original (
 REFRESH_STALE = "`main` has caught up with this, so it is no longer wanted. I have closed it."
 
 
-# what merges without review: src/ and the addresses of what is in it are judged by `check`, whoever wrote them.
+# what merges without review: src/, the addresses of what is in it and the list of both are judged by `check`, whoever
+# wrote them.
 # Nothing judges brain/, which agents take instructions from
-ROOTS = ("src/", "config/symbols.csv")
+ROOTS = ("src/", "config/symbols.csv", "matching.json")
 TRUSTED_ROOTS = (*ROOTS, "brain/")
 # the permissions that make someone trusted: the right to push here (GitHub says maintain as write)
 TRUSTED = ("admin", "write")
@@ -275,6 +279,8 @@ def judged(pr, run, against):
             notes.append(RED_FORMAT.format(files=" in " + ", ".join(f"`{f}`" for f in files[:10]) if files else ""))
         elif step == "matches" and (new := re.findall(r"^\S+ ((?:DIFF|LINT|DUP|LAYOUT|GAP|VTABLE) +.*)$", log, re.M)):
             lines += [line for line in new if line not in lines]
+        elif step == "matching.json":
+            notes.append(RED_STALE)
         elif step == "progress" and (left := re.search(
                 r"^\S+ (progress: \d+ game functions are not matched: 0x[0-9a-f]+(?:, 0x[0-9a-f]+)*(?: \.\.\.)?)$", log, re.M)):
             notes.append(RED_LINES.format(lines=left[1]) + "\n\n" + RED_LEFT)
@@ -397,7 +403,8 @@ def tree(sha):
 
 
 def named(roots):
-    return " and ".join(f"`{r}`" for r in roots)
+    *most, last = [f"`{r}`" for r in roots]
+    return ", ".join(most) + " and " + last
 
 
 @lru_cache

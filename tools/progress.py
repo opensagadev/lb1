@@ -108,6 +108,7 @@ def read_names():
 
 
 sys.modules.setdefault("progress", sys.modules[__name__])  # one copy for both, also as a command
+from annotated import results  # noqa: E402
 from annotated.counting import *  # noqa: E402,F403
 from annotated.counting import (MATCHED, NAMED, STUB, UNKNOWN, fuzzy_scores, saga_bodies, sources, start, unmatched,
                                 write_todo)  # noqa: E402
@@ -959,7 +960,7 @@ def main(argv):
                    credits(funcs, lib, who[0], accounts), changes(who[0], accounts))
         write_todo_list(out / "todo.md", funcs, state, names, by)
         print(f"site: {out}/index.html, todo: {out}/todo.md")
-    if "--complete" in argv and (left := unmatched(state)):
+    if "--complete" in argv and (left := sorted({*unmatched(state), *results.unfinished()})):
         sys.exit(f"progress: {len(left)} game functions are not matched: "
                  + ", ".join(f"{a:#010x}" for a in left[:10]) + (" ..." if left[10:] else ""))
 
