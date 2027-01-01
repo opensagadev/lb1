@@ -4,14 +4,18 @@
 
 #include "../../nucore/common.h"
 
+typedef struct tagRECT RECT;
+typedef void *HANDLE;
+typedef int BOOL;
+
 extern "C" {
-void PCDeviceClear(u32 count, const void *rectangles, u32 flags, u32 colour,
+void PCDeviceClear(u32 count, const RECT *rectangles, u32 flags, u32 colour,
                    f32 depth, u32 stencil);
 void PCDeviceCreateDepthSurface(u32 width, u32 height, i32 format,
-                                i32 multisample, u32 quality, i32 discard,
-                                void **surface, void *shared_handle);
+                                i32 multisample, u32 quality, BOOL discard,
+                                void **surface, HANDLE *shared_handle);
 void PCDeviceCreateIndexBuffer(u32 size, u32 usage, i32 format, i32 pool,
-                               void **resource, void *shared_handle);
+                               void **resource, HANDLE *shared_handle);
 void PCDeviceCreatePixelShader(const u32 *function, void **shader);
 void PCDeviceCreateTexture(u32 width, u32 height, u32 levels, u32 usage,
                            i32 format, i32 pool, void **texture);

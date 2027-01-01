@@ -2,6 +2,7 @@
 // copies (the functions after them are not matched yet).
 
 #include "../nucore/common.h"
+#include "../nucore/nufile.h"
 #include "../nucore/nuthread.h"
 #include "../numath/nuinline_unk.h"
 #include "../numath/nutrig_unk.h"
@@ -125,7 +126,6 @@ char *NuStrIStr(char *text, char *substring);
 i32 NuStrCpy(char *dst, const char *src);
 char *NuStrRChr(char *s, char c);
 i32 NuStrICmp(const char *a, const char *b);
-extern "C" i32 NuFileExtConvert(char *dest, char *path, i32 size);
 i32 NuFileExists(char *name);
 i32 NuVideoGetAspect(void);
 i32 NuVideoSetSwapMode(i32 mode);

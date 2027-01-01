@@ -272,7 +272,6 @@ void saveloadASCallEachFrame(void) {
 
 void Unk_0067b690(void) {}
 
-int sprintf(char *buf, const char *fmt, ...);
 extern char *g_unk0094c3ac;
 
 void SaveGame_SetSlotName(i32 slot) {

@@ -1976,7 +1976,7 @@ extern "C" int NuFileExtGetType(char *path, int path_len) {
   return -1;
 }
 
-extern "C" int NuFileExtConvert(char *dest, char *path) {
+extern "C" int NuFileExtConvert(char *dest, char *path, i32 size) {
   int path_len = NuStrCpy(dest, path);
   FILEEXTINFO *source = NuFileExtGetInfo(path, path_len);
   if (source != 0) {

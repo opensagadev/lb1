@@ -1,6 +1,7 @@
 #include "../../nu2api/nu3d/nu3d_types.h"
 #include "../../nu2api/nu3d/nuspecial.h"
 #include "../../nu2api/nucore/common.h"
+#include "../../nu2api/nucore/nufile.h"
 #include "../../nu2api/nucore/numem.h"
 #include "../../nu2api/nucore/nustring.h"
 #include "../../nu2api/nufile/nufpar.h"
@@ -3814,7 +3815,6 @@ void CutTriggerPull(Unk006ce750 *cs, const char *name) {
     }
   }
 }
-extern "C" int NuFileExtConvert(char *dest, char *path, int size);
 bool IsUnk0094b0bbSet(void);
 void NuStrSubstituteString(char *dst, char *src, char *search,
                            char *replacement);

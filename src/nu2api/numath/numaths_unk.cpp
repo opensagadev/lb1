@@ -8,6 +8,7 @@
 #include "numath_types.h"
 #include "nutrig.h"
 #include "nuvec4.h"
+#include "nuvec_api.h"
 
 f32 NuVecMag(nuvec_s *v) {
   f32 sqr = v->x * v->x + v->y * v->y + v->z * v->z;
@@ -335,8 +336,6 @@ i32 NuPtInPoly(NUVEC *pnt, NUVEC *t0, NUVEC *t1, NUVEC *t2, NUPLANE *plane) {
   }
   return NuPtInPolyYX(pnt, t0, t1, t2);
 }
-
-void NuVecCross(NUVEC *dst, const NUVEC *a, const NUVEC *b);
 
 f32 NuVecDot(NUVEC *a, NUVEC *b);
 

@@ -314,7 +314,6 @@ void Backdrop_initLists(BDSYS_s *sys) {
 
 NULISTLNK *NuListGetHead(NULISTHDR *list);
 NULISTLNK *NuListGetNext(NULISTHDR *list, NULISTLNK *node);
-NULISTLNK *NuListGetTail(NULISTHDR *list);
 extern "C" void NuListRemove(NULISTHDR *list, NULISTLNK *node);
 int NuSpecialDrawAt(nuhspecial_s *sp, numtx_s *mtx);
 extern "C" void NuSpecialGetBounds(nuhspecial_s *special, nuvec_s *min,

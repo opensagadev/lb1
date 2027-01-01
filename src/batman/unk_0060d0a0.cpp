@@ -17,6 +17,7 @@
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numusic/numusic_unk.h"
+#include "../nu2api/numusic/sfx_id.h"
 #include "credits_unk.h"
 #include "leveldata_unk.h"
 #include "nufpjmp_unk.h"
@@ -824,8 +825,6 @@ void LC_AL_camang_seek(NUFPAR *parser) {
 void LC_AL_shadowtype(NUFPAR *parser) {
   levelconfig_ldata->shadowtype = NuFParGetInt(parser);
 }
-
-i32 GetSfxId(const char *name);
 
 void LC_AL_music(NUFPAR *parser) {
   if (NuFParGetWord(parser) != 0) {
