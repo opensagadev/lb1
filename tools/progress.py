@@ -333,6 +333,7 @@ AREA_FILES = {
     ),
     "Engine core": (
         "batman/unk_0051e8d0",  # PC_INPUT_RUNTIME: keyboard, mouse and pad mappings
+        "batman/pcsettings_unk",
         "batman/unk_00524fd0",  # NuInitHardware, pcapi.cpp
         "batman/unk_00529c10",  # PcDestroyPlatform, d3dApiCalls.cpp
         "gameapi/unk_00591290",  # MemoryManager, ThingManager, NuStreamProcessManager
