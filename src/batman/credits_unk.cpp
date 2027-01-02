@@ -1599,7 +1599,7 @@ extern "C" void SmartTextExLimit(char *text, f32 x, f32 y, f32 z, f32 x_scale, f
 int TextTrueCharLength(void *src);
 i32 FUN_0073c960(f32 v);
 void Text3DEx(char *text, f32 x, f32 y, f32 z, f32 sx, f32 sy, f32 sz, u32 alignment, u32 red, u32 green, u32 blue, u8 alpha);
-void PlaySfx(char *name, nuvec_s *position);
+extern "C" void PlaySfx(char *name, nuvec_s *position);
 float NuFmod(float a, float b);
 extern char **TTab;
 
@@ -1755,9 +1755,9 @@ void FUN_00425ed0(i32 slot, CHARACTERMODEL_s *model, ANIMPACKET_s *packet, i32 a
 void FUN_0041e6f0(i32 *out, i32 *count, i32 a, i32 b, CHARACTERMODEL_s *set);
 void FUN_0042aaf0(GameObject_s *obj, i32 a2, i32 locator, numtx_s *a4, i32 a5, numtx_s *mtx, i32 a7, i32 a8);
 void NuMtxSetScale(numtx_s *m, nuvec_s *s);
-void NuMtxRotateX(numtx_s *m, i32 a);
+extern "C" void NuMtxRotateX(numtx_s *m, i32 a);
 void NuMtxRotateY(numtx_s *m, i32 a);
-void NuMtxRotateZ(numtx_s *m, i32 a);
+extern "C" void NuMtxRotateZ(numtx_s *m, i32 a);
 void NuMtxTranslate(numtx_s *m, nuvec_s *v);
 void NuVecScale(nuvec_s *out, nuvec_s *v, f32 s);
 i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *out, char *name);
@@ -4225,7 +4225,7 @@ void TextCrawl_Draw(f32 dt, i32 paragraphs, f32 alpha, char *text);
 void NeedScreenGrab(i32 needed);
 void FUN_005a57b0(void);
 void MusicClearAll(void);
-void FUN_0055acb0(void);
+extern "C" void FUN_0055acb0(void);
 
 // The loading screen: posts LoadAreaData to the background thread and draws
 // until it is done. saga-pc: LoadAreaCharacters (legogame/levels.cpp).

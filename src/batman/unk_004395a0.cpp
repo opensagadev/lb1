@@ -186,9 +186,9 @@ void NewBuzzFrames(nupad_s *pad, i32 frames, i32);
 
 extern GameObject_s *Player[8];
 extern f32 g_f50;
-i32 DebrisPreCheckCollisions(void *position, f32 radius);
-i32 DebrisCollisionCheck3(nuvec_s *position, f32 radius, f32 y_scale);
-i32 DebrisTorusCollisionCheck3(nuvec_s *position, f32 radius, f32 y_scale);
+extern "C" i32 DebrisPreCheckCollisions(void *position, f32 radius);
+extern "C" i32 DebrisCollisionCheck3(nuvec_s *position, f32 radius, f32 y_scale);
+extern "C" i32 DebrisTorusCollisionCheck3(nuvec_s *position, f32 radius, f32 y_scale);
 i32 CannotKill(GameObject_s *obj);
 i32 Player_HasInvincibility(GameObject_s *object);
 i32 ObjHitObj(GameObject_s *a, GameObject_s *target, i32 damage, i32 b, i32 c, i32 context);
@@ -227,9 +227,9 @@ WORLDINFO_s *WorldInfo_CurrentlyActive(void);
 struct CHARACTERMODEL_s;
 f32 AnimSpeedZ(CHARACTERMODEL_s *model, i32 anim);
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
-void AddVariableShotDebrisEffectTimed1(i32 effect, NUVEC *position, i32 count, f32 time, i16 z_rotation, i16 y_rotation,
-                                       NUMTX *particle_orientation);
-void AddVariableShotDebrisEffect(i32 effect, nuvec_s *pos, i32 a, i16 b, i16 c);
+extern "C" void AddVariableShotDebrisEffectTimed1(i32 effect, NUVEC *position, i32 count, f32 time, i16 z_rotation, i16 y_rotation,
+                                                  NUMTX *particle_orientation);
+extern "C" void AddVariableShotDebrisEffect(i32 effect, nuvec_s *pos, i32 a, i16 b, i16 c);
 
 void FUN_00439850(GameObject_s *obj) {
     WORLDINFO_s *world = WorldInfo_CurrentlyActive();
@@ -436,7 +436,7 @@ void FUN_00439fd0(void *view) {
 
 extern i32 g_unk00ac9588;
 extern "C" f32 NuFsqrt(f32 f);
-void PlaySfx(char *name, struct nuvec_s *position);
+extern "C" void PlaySfx(char *name, struct nuvec_s *position);
 void VecRotateAxis(nuvec_s *vector, u16 angle, nuvec_s *axis);
 struct RIPPLE_SET;
 void AddRipple(struct RIPPLE_SET *set, NUMTX *matrix, f32 size, f32 growth, f32 lifetime, f32 delay, RIPPLECOLOR start_color,

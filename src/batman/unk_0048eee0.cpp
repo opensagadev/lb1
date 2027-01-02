@@ -326,7 +326,7 @@ f32 NuGScnInstanceAnimEndFrame(nugscn_s *scene, nuinstanim_s *anim);
 void Hint_SetComplete(i32 id);
 void FindAnglesXY(nuvec_s *direction, u16 *x_rotation, u16 *y_rotation);
 u16 SeekRot(u16 current, u16 target, f32 rate);
-void PlaySfx(char *name, nuvec_s *position);
+extern "C" void PlaySfx(char *name, nuvec_s *position);
 
 struct HatFindPanel {
     char pad0[0x40];
@@ -803,7 +803,7 @@ static void GizPanels_AddLevelSfx(void *world_ptr, void *unused, i32 *sfx_ids, i
 
 void GizPanel_Reset(GIZPANEL_s *panel);
 
-void PlaySfxById(i32 sfx_id, nuvec_s *position);
+extern "C" void PlaySfxById(i32 sfx_id, nuvec_s *position);
 
 extern NUVEC nusound_special_positions[5];
 

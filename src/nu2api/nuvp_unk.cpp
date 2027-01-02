@@ -1337,7 +1337,7 @@ void FUN_0071b590(f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1, u32 colour) {
     NuPrimFlushCount2();
 }
 
-void NuRndrLine3dDbg(f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1, i32 colour) {
+extern "C" void NuRndrLine3dDbg(f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1, i32 colour) {
     FUN_006f5c90(14, 5, NULL, (struct DLMtx *)&numtx_identity.m00);
     NuPrim2DAddCLR(colour);
     ((PrimStream_s *)g_unk029dbd34)->vertex_ptr->x = x0;

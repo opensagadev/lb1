@@ -435,7 +435,7 @@ extern i32 VehicleArea;
 
 extern "C" void NuSpecialSetVisibility(nuhspecial_s *sp, i32 visible);
 int NuSpecialExistsFn(nuhspecial_s *sp);
-void AddFiniteShotDebrisEffect(i32 *handle, i32 effect, nuvec_s *position, i32 count);
+extern "C" void AddFiniteShotDebrisEffect(i32 *handle, i32 effect, nuvec_s *position, i32 count);
 
 void GizBlowup_Respawn(GIZMOBLOWUP_s *blowup) {
     if (blowup == NULL) {
@@ -842,9 +842,9 @@ void EvaluateBlowupAnimToMtx(GIZMOBLOWUP_s *blowup, GIZMOBLOWUPTYPE_s *type, f32
                              f32 end_frame);
 numtx_s *NuSpecialGetInstanceMtx(nuhspecial_s *special);
 i32 GizmoBlowupBlowup(GIZMOBLOWUP_s *blowup, i32 effects, i32 hit_type, i32 damage, GameObject_s *object, i32 hit_context);
-extern void AddVariableShotDebrisEffectTimed1(i32 effect, nuvec_s *position, i32 count, f32 time, i16 z_rotation, i16 y_rotation,
-                                              numtx_s *particle_orientation);
-i32 IsSfxLooping(i32 sfx);
+extern "C" void AddVariableShotDebrisEffectTimed1(i32 effect, nuvec_s *position, i32 count, f32 time, i16 z_rotation, i16 y_rotation,
+                                                  numtx_s *particle_orientation);
+extern "C" i32 IsSfxLooping(i32 sfx);
 void *GameAntinode_RegisterAntiNodeUsingData(void *sys, nuvec_s *pos, u16 rot, void *data, f32 f, i32 flag);
 void *GameAntinode_UpdateAntiNodeUsingData(void *opaque_system, struct antinode_s *node, NUVEC *position, u16 angle, void *opaque_data,
                                            f32 duration, i32 disabled);
@@ -1323,7 +1323,7 @@ u64 Cheats_CheckFlags(u64 flags);
 void MiniKitDetector(nuvec_s *position);
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
 extern "C" i32 NewShadowOnPlatform(void);
-extern void AddVariableShotDebrisEffect(i32 effect, nuvec_s *position, i32 count, i16 z_rotation, i16 y_rotation);
+extern "C" void AddVariableShotDebrisEffect(i32 effect, nuvec_s *position, i32 count, i16 z_rotation, i16 y_rotation);
 void FUN_005d4200(struct GAMEMESSAGE_s *v, nuvec_s *pos, f32 scale);
 
 nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp);
@@ -1663,7 +1663,7 @@ i32 Gizmo_FindNuSpecial(nugscn_s *scene, nuhspecial_s *special, char *name, i32 
 i32 PARTLookupTypePageOnly(char *name, i32 page);
 i32 PARTLookupType(char *name);
 extern "C" i32 LookupDebrisEffectPageOnly(char *name, char page);
-i32 LookupDebrisEffect(char *name);
+extern "C" i32 LookupDebrisEffect(char *name);
 void GameAntiNodeData_Read(void *data);
 i32 GizmoFileReadName(char *name);
 nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp);

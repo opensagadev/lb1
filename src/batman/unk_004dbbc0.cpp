@@ -1506,7 +1506,7 @@ extern "C" f32 NuFsqrt(f32 f);
 void CS_DrawSubtitle(void);
 void CS_DrawSubtitles(void);
 void FUN_00616840(void);
-void DebrisDraw(i32 unused, i32 pass);
+extern "C" void DebrisDraw(i32 unused, i32 pass);
 void GizmoSysPanelDraw(GIZMOSYS_s *gizmo_sys, void *world, f32 delta_time);
 void Hint_Draw(i32 viewport);
 void DrawMenu(i32 paused);

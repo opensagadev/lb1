@@ -41,7 +41,7 @@ struct WORLDINFO_s;
 struct GameObject_s;
 i32 ObjHitObj_Flags(GameObject_s *object);
 struct EXPLOSION *Detonate(nuvec_s *position, i32 flags, f32 radius);
-void AddFiniteShotDebrisEffect(i32 *handle, i32 effect, nuvec_s *position, i32 count);
+extern "C" void AddFiniteShotDebrisEffect(i32 *handle, i32 effect, nuvec_s *position, i32 count);
 i32 AddFiniteShotPART(i32 effect, nuvec_s *position, i32 count);
 void GameAudio_PlaySfxById(i32 sfx_id, nuvec_s *position, i32 flags, i32 b);
 void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
@@ -110,10 +110,10 @@ extern f32 FRAMETIME;
 extern i32 g_unk00962230;
 __int64 PlayerItems_GetField64(GameObject_s *p);
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
-void AddVariableShotDebrisEffectTimed5(i32 effect, nuvec_s *position, nuvec_s *momentum, nuvec_s *delta, i32 count, f32 duration,
-                                       numtx_s *emitter, numtx_s *particle, u16 priority, i8 flags);
-extern void AddVariableShotDebrisEffectTimed1(i32 effect, nuvec_s *pos, i32 count, f32 time, i16 a, i16 b, numtx_s *c);
-void AddVariableShotDebrisEffect(i32 effect, nuvec_s *position, i32 count, i16 z_rotation, i16 y_rotation);
+extern "C" void AddVariableShotDebrisEffectTimed5(i32 effect, nuvec_s *position, nuvec_s *momentum, nuvec_s *delta, i32 count, f32 duration,
+                                                  numtx_s *emitter, numtx_s *particle, u16 priority, i8 flags);
+extern "C" void AddVariableShotDebrisEffectTimed1(i32 effect, nuvec_s *pos, i32 count, f32 time, i16 a, i16 b, numtx_s *c);
+extern "C" void AddVariableShotDebrisEffect(i32 effect, nuvec_s *position, i32 count, i16 z_rotation, i16 y_rotation);
 
 struct GameObject_s;
 struct GIZMOBLOWUP_s;

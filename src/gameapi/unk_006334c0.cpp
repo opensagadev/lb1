@@ -141,7 +141,7 @@ struct PickupValue00633910 {
 };
 struct Unk0093d348;
 extern Unk0093d348 g_unk0093d348[];
-void PlaySfx(char *name, nuvec_s *position);
+extern "C" void PlaySfx(char *name, nuvec_s *position);
 i32 qrand(void);
 void MakePartVector(nuvec_s *out, nuvec_s *normal, f32 scale);
 // The trailing flag is pushed by this caller; the callees never read it.
@@ -888,7 +888,7 @@ i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *out, char *name);
 
 typedef void (*Pk6355f0Fn)(WORLDINFO_s *, GIZMOPICKUP_s *, i32, GameObject_s *, i32);
 extern i32 g_unk00ac9430;
-void PlaySfx(char *name, nuvec_s *pos);
+extern "C" void PlaySfx(char *name, nuvec_s *pos);
 struct GAMEPAD_s;
 i32 Techno_FindOperator(void *target, struct GAMEPAD_s **pad_, GameObject_s **operator_object);
 

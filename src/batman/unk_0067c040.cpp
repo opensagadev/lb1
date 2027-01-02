@@ -47,7 +47,7 @@ static f32 NuSinApprox(i32 angle);
 static f32 NuCosApprox(i32 angle);
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
-void NuWindInit(void) {
+extern "C" void NuWindInit(void) {
     i32 n = g_nuWindCount;
     i32 i;
     g_nuWindState2 = 0;
@@ -126,8 +126,8 @@ void NuWindFreeGrp(NUWINDGROUP_s *group) {
     }
 }
 
-NuWNewGrp *NuWindCreateMtx(NuWSrc *source, NuWMtx *matrices, i16 count, f32 value20, f32 value24, i32 flags, f32 near_distance,
-                           f32 far_distance) {
+extern "C" NuWNewGrp *NuWindCreateMtx(NuWSrc *source, NuWMtx *matrices, i16 count, f32 value20, f32 value24, i32 flags, f32 near_distance,
+                                      f32 far_distance) {
     NuWNewGrp *group = (NuWNewGrp *)NuWindAllocateGrp();
     NuWMtx *matrix = matrices;
     i32 index;
@@ -427,7 +427,7 @@ void NuWindDraw(void) {
     }
 }
 
-void NuWindSetup(u8 **mem, i32 unused, i32 arg, i32 count) {
+extern "C" void NuWindSetup(u8 **mem, i32 unused, i32 arg, i32 count) {
     g_nuWindCount = count;
     g_nuWindArg = arg;
     *mem = (u8 *)(((u32)*mem + 0xf) & ~0xf);

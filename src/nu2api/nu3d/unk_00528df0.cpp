@@ -117,7 +117,7 @@ void PCFMVReleaseVideoResources();
 void FUN_006e52d0(void);
 i32 ReturnZero_004091e0(void);
 void FUN_006eab20();
-void Unk_005609f0(void);
+extern "C" void Unk_005609f0(void);
 void NuTexUnk006e6d50();
 void NuGScnReleaseDynamicBuffers(void);
 void Unk_006e62f0(void);

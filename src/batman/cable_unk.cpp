@@ -565,7 +565,7 @@ f32 NuFmin(f32 a, f32 b);
 i32 NuRndrLine3d(struct RndrVtx3d_s *vertices, void *material, void *matrix);
 void NuLgtLaser(i32 type, f32 sizew, f32 sizel, f32 sizewab, nuvec_s *pos, nuvec_s *dir, i32 col, f32 endw, f32 len);
 void FUN_005ffa20(nuvec_s *a, nuvec_s *b, f32 amount, void *material, f32 t, f32 g, f32 spacing, f32 scale);
-void AddVariableShotDebrisEffectTimed1(i32 effect, nuvec_s *pos, i32 count, f32 time, i16 a, i16 b, numtx_s *c);
+extern "C" void AddVariableShotDebrisEffectTimed1(i32 effect, nuvec_s *pos, i32 count, f32 time, i16 a, i16 b, numtx_s *c);
 
 void FUN_00417720(void) {
     f32 fraction;

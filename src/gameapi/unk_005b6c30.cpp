@@ -805,7 +805,7 @@ extern nuvec_s v010;
 
 GameObject_s *GetNamedGameObject(AISYS_s *sys, char *name);
 void AddShoveObject(nuhspecial_s *special, i16 platform_id);
-i32 IsSfxLooping(i32 id);
+extern "C" i32 IsSfxLooping(i32 id);
 void GameAudio_PlaySfxById(i32 sfx_id, nuvec_s *position, i32 flags, i32);
 nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp);
 void GizmoBlowUpTypeBlowUp(WORLDINFO_s *world, i32 type_index, nuvec_s *pos);

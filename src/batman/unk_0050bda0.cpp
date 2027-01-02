@@ -295,7 +295,7 @@ struct GIZMOSYS_s;
 struct GIZMO_s;
 nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp);
 extern "C" void NuSpecialSetVisibility(nuhspecial_s *special, i32 visible);
-void PlaySfx(char *name, struct nuvec_s *position);
+extern "C" void PlaySfx(char *name, struct nuvec_s *position);
 void GizmoSetVisibility(GIZMOSYS_s *gizmo_sys, GIZMO_s *gizmo, i32 visible, i32 b);
 extern i16 g_unk009ce402;
 
@@ -1887,8 +1887,8 @@ void Flight_C_Reset(WORLDINFO *world) {
 }
 
 extern WORLDINFO_s *WORLD;
-void AddVariableShotDebrisEffectTimed1(i32 effect, NUVEC *position, i32 count, f32 time, i16 z_rotation, i16 y_rotation,
-                                       numtx_s *particle_orientation);
+extern "C" void AddVariableShotDebrisEffectTimed1(i32 effect, NUVEC *position, i32 count, f32 time, i16 z_rotation, i16 y_rotation,
+                                                  numtx_s *particle_orientation);
 
 void Flight_C_Update(WORLDINFO *world) {
     Flight_Update(world);

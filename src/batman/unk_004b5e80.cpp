@@ -44,7 +44,7 @@ extern "C++" i32 rtlDynamicSetRadii(i32 id, f32 inner, f32 outer);
 extern "C++" i32 rtlDynamicSetColours(i32 id, nuvec_s *colour, nuvec_s *secondary);
 extern "C++" i32 rtlDynamicSetPos(i32 id, nuvec_s *position);
 i32 qrand(void);
-extern void AddVariableShotDebrisEffectTimed1(i32 effect, nuvec_s *pos, i32 count, f32 time, i16 a, i16 b, numtx_s *c);
+extern "C" void AddVariableShotDebrisEffectTimed1(i32 effect, nuvec_s *pos, i32 count, f32 time, i16 a, i16 b, numtx_s *c);
 void NuLgtLaser(i32 type, f32 sizew, f32 sizel, f32 sizewab, nuvec_s *pos, nuvec_s *dir, i32 col, f32 endw, f32 len);
 extern "C" i32 NewRayCastScaleYMask(nuvec_s *position, nuvec_s *movement, f32 radius, f32 scale_y, i32 scan_flags, u32 terrain_mask);
 extern f32 FRAMETIME;

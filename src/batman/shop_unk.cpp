@@ -161,7 +161,7 @@ struct shopitem_s {
 
 struct GAMESAVE_s Game;
 
-void PlaySfx(char *name, nuvec_s *pos);
+extern "C" void PlaySfx(char *name, nuvec_s *pos);
 
 static f32 pickedbing;
 
@@ -177,7 +177,7 @@ void FUN_004e5970(SHOP_s *s, i32 b, f32 t) {
     s->move_direction = b;
 }
 
-void PlaySfx(char *name, nuvec_s *pos);
+extern "C" void PlaySfx(char *name, nuvec_s *pos);
 void GameCam_HitJudder(void);
 void NewRumbleAllPlayers(f32 strength, f32 duration, i32 frames, i32 flag);
 

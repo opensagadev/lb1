@@ -236,7 +236,7 @@ GIZMO_s *GizmoFindByData(GIZMOSYS_s *sys, i32 type, void *data);
 i32 GizmoGetOutput(GIZMOSYS_s *sys, GIZMO_s *gizmo, i32 a, i32 b);
 AIAREA_s *AISysFindArea(AISYS_s *sys, char *name);
 void Hint_SetComplete(i32 id);
-void PlaySfxById(i32 sfx_id, nuvec_s *position);
+extern "C" void PlaySfxById(i32 sfx_id, nuvec_s *position);
 f32 NuFmax(f32 a, f32 b);
 struct GameObject_s;
 void ConstantRumble(GameObject_s *obj, f32 a, f32 b);

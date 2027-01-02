@@ -278,7 +278,7 @@ NUANG NuAngSub(NUANG a, NUANG b) {
 }
 
 // from saga-pc nu2api/numath_includes.cpp
-i32 NuPower2(i32 value) {
+extern "C" i32 NuPower2(i32 value) {
     i32 power;
 
     if (value >= 128) {

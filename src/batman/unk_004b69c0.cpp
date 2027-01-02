@@ -319,7 +319,7 @@ void MenuDrawMissions(MENU *menu) {
 
 struct WORLDINFO_s;
 void CompleteLevel(WORLDINFO_s *world);
-void PlaySfx(char *name, nuvec_s *position);
+extern "C" void PlaySfx(char *name, nuvec_s *position);
 extern WORLDINFO_s *WORLD;
 extern i32 BonusWinFlag;
 

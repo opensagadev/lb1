@@ -40,7 +40,7 @@ struct GAMEAUDIO;
 extern struct TERRSURFACE_s SurfaceTypes[32];
 extern WORLDINFO_s *WORLD;
 extern GAMEAUDIO *GameAudio;
-void PlaySfxById(i32 sfx_id, nuvec_s *position);
+extern "C" void PlaySfxById(i32 sfx_id, nuvec_s *position);
 void GameAudio_PlaySfxById(i32 sfx_id, nuvec_s *position, i32 flags, i32);
 
 extern u16 id_CROCODILE;
@@ -50,7 +50,7 @@ u32 AnimFlags(CHARACTERMODEL_s *model, i32 animation);
 
 typedef struct nupad_s nupad_s;
 
-void PlaySfxById(i32 sfx_id, nuvec_s *position);
+extern "C" void PlaySfxById(i32 sfx_id, nuvec_s *position);
 
 extern nuvec_s nusound_special_positions[5];
 
@@ -76,13 +76,13 @@ i32 g_unk00a94904 = 0;
 GAMEAUDIO GameAudio_Default;
 extern GAMEAUDIO *GameAudio;
 
-void PlaySfxByIdAndSetVolume(i32 sfx_id, nuvec_s *position, f32 volume);
+extern "C" void PlaySfxByIdAndSetVolume(i32 sfx_id, nuvec_s *position, f32 volume);
 
 extern f32 sticky_attack_timeout[2];
 extern WORLDINFO_s *WORLD;
 extern LEVELDATA_s *TITLES_LDATA;
 
-void SetSfxGlobalF32(f32 volume);
+extern "C" void SetSfxGlobalF32(f32 volume);
 
 extern nuvec_s APIObjectZeroMomentumPC;
 
@@ -91,16 +91,16 @@ extern f32 FRAMETIME;
 
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
 
-void PlaySfx(char *name, nuvec_s *position);
+extern "C" void PlaySfx(char *name, nuvec_s *position);
 
 extern f32 g_unk0095dd9c;
 extern i32 g_unk0095f588;
 extern i32 g_unk00ac9580;
 f32 SeekLinearF(f32 current, f32 target, f32 step);
-void PlaySfxByIdAndSetVolumeAndPitch(i32 sfx_id, nuvec_s *position, f32 volume, f32 pitch);
+extern "C" void PlaySfxByIdAndSetVolumeAndPitch(i32 sfx_id, nuvec_s *position, f32 volume, f32 pitch);
 
 WORLDINFO_s *WorldInfo_CurrentlyActive(void);
-void PlaySfxByIdAndSetVolume(i32 sfx_id, nuvec_s *position, f32 volume);
+extern "C" void PlaySfxByIdAndSetVolume(i32 sfx_id, nuvec_s *position, f32 volume);
 
 __declspec(noinline) void GameCam_NewShake(GAMECAMERA_s *camera, float amount, float duration, float speed);
 __declspec(noinline) void NewBuzzFrames(nupad_s *pad, i32 frames, i32);
@@ -119,7 +119,7 @@ extern i32 VehicleArea;
 
 void GameCam_Judder(GAMECAMERA_s *camera, f32 amount, i32 axis, nuvec_s *source);
 
-void PlaySfx(char *name, nuvec_s *pos);
+extern "C" void PlaySfx(char *name, nuvec_s *pos);
 
 extern "C" void SfxBitsRestore(u16 *bits);
 i32 NuSound3SetReverb(i32 on);

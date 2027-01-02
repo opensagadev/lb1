@@ -273,7 +273,7 @@ struct Unk0048d210Obj {
 int NuSpecialDrawAt(nuhspecial_s *sp, numtx_s *mtx);
 
 extern WORLDINFO_s *WORLD;
-void AddVariableShotDebrisEffect(i32 effect, NUVEC *position, i32 count, i16 z_rotation, i16 y_rotation);
+extern "C" void AddVariableShotDebrisEffect(i32 effect, NUVEC *position, i32 count, i16 z_rotation, i16 y_rotation);
 
 extern f32 g_unk0096581c, g_unk00965820, g_unk00965830, g_unk0096582c;
 extern f32 DrawMiniKitTime;
@@ -358,7 +358,7 @@ void SetBonusWinner(i32 player);
 void ResetGameMessages(void);
 void FUN_00648820(i32 player_index, u32 *score, u32 previous_score);
 void PlayRepeatSfx(char *name, i32 sfx_id, f32 initial_delay, char play_count, f32 interval, nuvec_s *position);
-void PlaySfx(char *name, nuvec_s *position);
+extern "C" void PlaySfx(char *name, nuvec_s *position);
 i32 CoinsGoToMainTotal(void);
 extern i32 g_unk00ac9430;
 extern i32 g_unk00964318[];
@@ -469,7 +469,7 @@ extern CHEAT_s g_unk00935f10[71];
 void NewBuzz(nupad_s *pad, f32 duration, i32 mode);
 void NewBuzzFrames(nupad_s *pad, i32 frames, i32 flags);
 i32 Cheat_IsOn(CHEAT_s *cheat);
-void PlaySfx(char *name, nuvec_s *position);
+extern "C" void PlaySfx(char *name, nuvec_s *position);
 i32 CoinsGoToMainTotal(void);
 void ScoreMultiplier_IncrementMultiplier(GameObject_s *object, i32 amount, i32 max, f32 time);
 void GameMsg_DrawAdjustNewPos_CoinToTotal(struct GAMEMESSAGE_s *msg);

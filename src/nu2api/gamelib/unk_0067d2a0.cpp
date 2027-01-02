@@ -25,11 +25,11 @@ static f32 NuSinApprox(i32 angle);
 static f32 NuCosApprox(i32 angle);
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
-i32 DebAlloc(void);
-i32 LookupDebrisEffectPage(char *name, i32 page);
-void DebReAlloc(DEBRISKEY *key, i32 particle_count);
-void DebReAlloc2(DEBRISKEY *key);
-void FUN_006eea30(DEBRIS_INFO *effect);
+extern "C" i32 DebAlloc(void);
+extern "C" i32 LookupDebrisEffectPage(char *name, i32 page);
+extern "C" void DebReAlloc(DEBRISKEY *key, i32 particle_count);
+extern "C" void DebReAlloc2(DEBRISKEY *key);
+extern "C" void FUN_006eea30(DEBRIS_INFO *effect);
 extern "C" int qrand(void);
 void NuTimeBarSlotBegin(i32 bar, i32 slot, i32 value);
 i32 NuTimeBarSlotEnd(i32 bar, i32 slot);
@@ -183,7 +183,7 @@ void Unk_0067dc50(void) {
 void Unk_0067dc60(void) {
 }
 
-void Unk_0067dc70(i32 unused) {
+extern "C" void Unk_0067dc70(i32 unused) {
 }
 
 // name is a pairing hint (saga-pc-guess): verify

@@ -561,7 +561,7 @@ void NuFParClose(NUFPAR *parser);
 void *GameBufferAlloc(variptr_u *buf, variptr_u *buf_end, i32 size);
 i32 ActionFromName(const char *name);
 i32 PARTLookupType(char *name);
-i32 LookupDebrisEffect(char *name);
+extern "C" i32 LookupDebrisEffect(char *name);
 i32 LevelObject_FindIndexFromName(char *name);
 i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *out, char *name);
 extern nugscn_s *things_scene;

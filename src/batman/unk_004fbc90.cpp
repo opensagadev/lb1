@@ -242,8 +242,8 @@ extern f32 FRAMETIME;
 i32 NuAngAdd(i32 a, i32 b);
 void GetRotationAngles(nuvec_s *direction, u16 *x_rotation, u16 *y_rotation);
 u16 SeekRot(u16 current, u16 target, f32 rate);
-void AddVariableShotDebrisEffectTimed1(i32 effect, NUVEC *position, i32 count, f32 time, i16 z_rotation, i16 y_rotation,
-                                       NUMTX *particle_orientation);
+extern "C" void AddVariableShotDebrisEffectTimed1(i32 effect, NUVEC *position, i32 count, f32 time, i16 z_rotation, i16 y_rotation,
+                                                  NUMTX *particle_orientation);
 
 // The twin's object is the parameter itself (a local copy changes operand
 // order), but GameObject_s is the shared header's type: view it in place.
@@ -800,7 +800,7 @@ void NewBuzz(nupad_s *pad, float duration, i32);
 void NewBuzzFrames(nupad_s *pad, i32 frames, i32);
 i32 Cheat_IsOn(CHEAT_s *cheat);
 i32 qrand(void);
-void AddVariableShotDebrisEffect(i32 effect, NUVEC *position, i32 count, i16 z_rotation, i16 y_rotation);
+extern "C" void AddVariableShotDebrisEffect(i32 effect, NUVEC *position, i32 count, i16 z_rotation, i16 y_rotation);
 extern i32 g_unk00960c0c;
 struct GAMEMESSAGE_s *AddGameMessage(char *text, nuvec_s *position, float scale, nuvec_s *target_position, float target_scale,
                                      unsigned char red, unsigned char green, unsigned char blue, u32 flags, float duration);

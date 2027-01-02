@@ -81,7 +81,7 @@ extern f32 FRAMETIME;
 
 GIZMO *AddGizmo(GIZMOSYS_s *gizmo_sys, i32 type_id, char *name, void *object);
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
-void PlaySfx(char *name, nuvec_s *position);
+extern "C" void PlaySfx(char *name, nuvec_s *position);
 void AddLevelSfxFromName(char *sfx_name, i32 *sfx_ids, i32 *sfx_count, i32 max_sfx);
 extern "C" i32 EdFileReadInt(void);
 extern "C" char EdFileReadChar(void);
@@ -360,7 +360,7 @@ extern i16 g_unk00960a88;
 extern i16 g_unk009608d0;
 i32 NuSpecialDrawAt(nuhspecial_s *sp, numtx_s *mtx);
 void MtxCalcCheapFaceY(f32 *m, f32 *pos);
-void AddVariableShotDebrisEffect(i32 effect, nuvec_s *pos, i32 a, i16 b, i16 c);
+extern "C" void AddVariableShotDebrisEffect(i32 effect, nuvec_s *pos, i32 a, i16 b, i16 c);
 i32 NuRndrTriStrip3dClip(void *vertices, i32 count, void *matrix, void *material);
 
 i32 NuRndrLine3d(struct RndrVtx3d_s *vertices, void *material, void *matrix);

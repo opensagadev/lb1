@@ -61,7 +61,7 @@ extern "C" void TerrainSetCur(void *terrain);
 extern "C" i32 DeletePlatinst(i32 index);
 
 // from saga-pc nu2api/nuobject.c
-void NuFadeObjInit(void) {
+extern "C" void NuFadeObjInit(void) {
     i32 group;
     i32 i;
     i16 *platform;
@@ -174,7 +174,7 @@ struct FadeGrpFull {
 extern "C" nuvec_s ShadNorm;
 extern "C" f32 NewShadow(nuvec_s *position, f32 a, f32 height, i32 terrain_mask);
 
-f32 *FUN_0067b8f0(f32 *out, nuvec_s *pos) {
+extern "C" f32 *FUN_0067b8f0(f32 *out, nuvec_s *pos) {
     out[1] = NewShadow(pos, 0.0f, 5.0f, 0);
     out[0] = (f32)NuAtan2D(ShadNorm.z, ShadNorm.y);
     out[2] = -(f32)NuAtan2D(ShadNorm.x, NuFsqrt(ShadNorm.z * ShadNorm.z + ShadNorm.y * ShadNorm.y));
@@ -201,7 +201,8 @@ void FUN_0067b990(f32 *m) {
     m[14] = saved[2];
 }
 
-FadeGrpFull *NuFadeObjCreateMtx(FadeSource *source, numtx_s *matrices, i16 count, f32 near_distance, f32 far_distance, i32 flags) {
+extern "C" FadeGrpFull *NuFadeObjCreateMtx(FadeSource *source, numtx_s *matrices, i16 count, f32 near_distance, f32 far_distance,
+                                           i32 flags) {
     FadeGrpFull *group;
     numtx_s *matrix = matrices;
     i16 *platform;
@@ -385,7 +386,7 @@ void NuFadeObjDraw(void) {
 }
 
 // from saga-pc nu2api/nuobject.c
-void NuFadeObjSetup(variptr_u *buffer, variptr_u *buffer_end, i32 max_data, i32 max_groups) {
+extern "C" void NuFadeObjSetup(variptr_u *buffer, variptr_u *buffer_end, i32 max_data, i32 max_groups) {
     NuFadeMaxDataPC = max_data;
     NuFadeMaxGroupsPC = max_groups;
     buffer->addr = (buffer->addr + 15) & ~15;

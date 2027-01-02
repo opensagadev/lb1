@@ -430,7 +430,7 @@ void *FUN_005a7db0(TECHNO_s *obj);
 i32 KillGameObject(GameObject_s *obj, i32 a, i32 b);
 nuvec_s *FUN_00447740(char *ctx, char *obj);
 struct EXPLOSION *Detonate(nuvec_s *position, i32 flags, f32 radius);
-void AddVariableShotDebrisEffect(i32 effect, nuvec_s *pos, i32 a, i16 b, i16 c);
+extern "C" void AddVariableShotDebrisEffect(i32 effect, nuvec_s *pos, i32 a, i16 b, i16 c);
 u8 *Unk_005f40a0(GameObject_s *obj, u64 need, u64 excl, i32 c, i32 b);
 void FUN_0062c850(GameObject_s *obj, i32 item, i32 flag);
 struct Unk0062c490Target *FUN_0062c490(struct Unk0062c490Obj *o);
@@ -852,7 +852,7 @@ static void Unk5a78d0(GameObject_s *obj) {
 }
 struct ANIMPACKET_s;
 f32 *AnimPlaying(ANIMPACKET_s *packet, i32 animation, i32 target, i32 source);
-void PlaySfxById(i32 sfx_id, nuvec_s *position);
+extern "C" void PlaySfxById(i32 sfx_id, nuvec_s *position);
 
 i32 FUN_005a7950(GameObject_s *obj, i32 anim, f32 *out) {
     if (LEGOCONTEXT_TECHNO != -1 && obj->character_context == LEGOCONTEXT_TECHNO && obj->techno != 0 && anim != -1 &&

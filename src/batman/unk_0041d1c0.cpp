@@ -1653,8 +1653,8 @@ extern "C" void TerrainPlatGetMtx(i32 index, NUMTX **previous, NUMTX **current);
 extern "C" void PlatOnOff(i32 index, i32 enabled);
 extern "C" void TerrainSetPlatConnectTol(f32 tolerance);
 extern "C" void TerrainSetImpactData(void *impact_data, i32 *impact_count, i32 maximum_impacts);
-extern void AddVariableShotDebrisEffectTimed5(i32 effect_index, nuvec_s *position, nuvec_s *momentum, nuvec_s *position_delta, i32 count,
-                                              f32 duration, numtx_s *emitter_orientation, numtx_s *a, u16 b, i8 c);
+extern "C" void AddVariableShotDebrisEffectTimed5(i32 effect_index, nuvec_s *position, nuvec_s *momentum, nuvec_s *position_delta,
+                                                  i32 count, f32 duration, numtx_s *emitter_orientation, numtx_s *a, u16 b, i8 c);
 u32 Unk_GetByte16_005d4810(const u8 *p);
 i32 AvailableToPlayer(u32 character_flags, u32 ability_flags, u32 flags1144, i32 weapon, i32 (*fn)(GAMECHARACTERDATA_s *), i32 require_all);
 unsigned __int64 Cheats_CheckFlags(unsigned __int64 flags);
@@ -4906,7 +4906,7 @@ void FUN_005ade90(GameObject_s *object, nuvec_s *out);
 void FUN_00606d30(GameObject_s *p, nuvec_s *out_);
 void NuMtxPreRotateZ(numtx_s *m, i32 a);
 void FUN_004be180(GameObject_s *object, numtx_s *m);
-void FUN_00692890(nuvec_s *out, nuvec_s *v, numtx_s *m);
+extern "C" void FUN_00692890(nuvec_s *out, nuvec_s *v, numtx_s *m);
 i32 MatrixReflection(numtx_s *matrix, i32 axis, f32 plane, f32 override_plane, numtx_s *result);
 
 i32 DrawGameObjectsProcess(void) {

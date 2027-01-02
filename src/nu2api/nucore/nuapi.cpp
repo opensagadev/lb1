@@ -229,7 +229,7 @@ void NuUnk006d54d0(void) {
     }
 }
 
-void NuRegisterEndFrameCallBackFn(void (*callback)(void)) {
+extern "C" void NuRegisterEndFrameCallBackFn(void (*callback)(void)) {
     nuapi_endframe_callbackfn = callback;
 }
 

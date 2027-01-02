@@ -226,10 +226,10 @@ numtx_s *Rail_GetPoiMtx(RAILSYS_s *list, i32 index, i32 side) {
 }
 
 extern i32 g_unk00965644;
-void AddVariableShotDebrisEffectTimed1(i32 effect, NUVEC *position, i32 count, f32 time, i16 z_rotation, i16 y_rotation,
-                                       NUMTX *particle_orientation);
+extern "C" void AddVariableShotDebrisEffectTimed1(i32 effect, NUVEC *position, i32 count, f32 time, i16 z_rotation, i16 y_rotation,
+                                                  NUMTX *particle_orientation);
 void ConstantRumble(GameObject_s *obj, f32 a, f32 b);
-void PlaySfxById(i32 sfx_id, nuvec_s *position);
+extern "C" void PlaySfxById(i32 sfx_id, nuvec_s *position);
 
 void DrawRailSparks(RAILSYS_s *list, i32 index, GameObject_s *obj) {
     u32 mask = 0;

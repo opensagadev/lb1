@@ -1441,7 +1441,7 @@ extern f32 FRAMETIME;
 i32 GizSpinner_FillRingPoints(SPINNER_s *s, nuvec_s *p, nuvec_s *d);
 
 i32 qrand(void);
-void AddVariableShotDebrisEffect(i32 effect, nuvec_s *position, i32 count, i16 z_rotation, i16 y_rotation);
+extern "C" void AddVariableShotDebrisEffect(i32 effect, nuvec_s *position, i32 count, i16 z_rotation, i16 y_rotation);
 i32 NuSpecialGetVisibilityFn(nuhspecial_s *sp);
 i32 ObjHitObj(GameObject_s *a, GameObject_s *b, i32 c, i32 d, i32 e, i32 f);
 extern GameObject_s *player;

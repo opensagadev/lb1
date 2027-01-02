@@ -416,7 +416,7 @@ void EndChallenge(i32 mode, i32 b) {
 }
 
 void CompleteLevel(WORLDINFO_s *world);
-void PlaySfx(char *name, nuvec_s *position);
+extern "C" void PlaySfx(char *name, nuvec_s *position);
 
 // from saga legoapi/menus/screens/gamemenuall.cpp
 void MenuUpdateEndChallenge(menu_s *menu) {

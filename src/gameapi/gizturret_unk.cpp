@@ -559,7 +559,7 @@ i32 NuAngAdd(i32 a, i32 b);
 i32 qrand(void);
 u16 SeekRot(u16 current, u16 target, f32 rate);
 void FindAnglesXY(nuvec_s *direction, u16 *x_rotation, u16 *y_rotation);
-i32 IsSfxLooping(i32 id);
+extern "C" i32 IsSfxLooping(i32 id);
 void GameAudio_PlaySfxById(i32 sfx_id, nuvec_s *position, i32 flags, i32 a);
 
 extern u32 g_unk0095e72c;

@@ -2205,8 +2205,8 @@ void BuildDebrisVerts(DebrisPartHeader *header, DebrisChunk *chunk, DebrisMateri
                       f32 unused_a, f32 unused_b, f32 unused_c, f32 near_clip);
 
 // from saga-pc nu2api/nu3d_pc_includes.cpp (NuRndrParticleGroup)
-void FUN_006fb1b0(void *chunks, void *header_p, DdMaterial *material, f32 time, NUMTX *matrix, i32 particle_type, f32 a, f32 b, f32 c,
-                  f32 near_clip) {
+extern "C" void FUN_006fb1b0(void *chunks, void *header_p, DdMaterial *material, f32 time, NUMTX *matrix, i32 particle_type, f32 a, f32 b,
+                             f32 c, f32 near_clip) {
     DebrisPartHeader *header = (DebrisPartHeader *)header_p;
     ParticleChunk *chunk;
     ParticleChunk *data;
@@ -2722,7 +2722,7 @@ i32 FUN_006ee430(void) {
     return 1;
 }
 
-void Unk_SetGlobal_006ee510(i32 value) {
+extern "C" void Unk_SetGlobal_006ee510(i32 value) {
     (*(i32 *)&g_unk029dbd0c) = value;
 }
 
@@ -2747,7 +2747,7 @@ void NuDisplayListDrawDebris(void *arg) {
     }
 }
 
-debris_particle_chunk_s *CreateDmaParticleSet(void *memory, i32 *size) {
+extern "C" debris_particle_chunk_s *CreateDmaParticleSet(void *memory, i32 *size) {
     u8 *cursor = (u8 *)memory;
     u8 *start = cursor;
     debris_particle_chunk_s *chunk = (debris_particle_chunk_s *)cursor;
@@ -2779,12 +2779,12 @@ debris_particle_chunk_s *CreateDmaParticleSet(void *memory, i32 *size) {
     return (debris_particle_chunk_s *)start;
 }
 
-debris_particle_chunk_s *CreateDmaParticleSetGlass(void *memory, i32 *size) {
+extern "C" debris_particle_chunk_s *CreateDmaParticleSetGlass(void *memory, i32 *size) {
     return CreateDmaParticleSet(memory, size);
 }
 
 // from saga-pc nu2api/nu3d_pc_includes.cpp
-debris_part_header_s *CreateDmaPartEffectList(void *memory, i32 *size) {
+extern "C" debris_part_header_s *CreateDmaPartEffectList(void *memory, i32 *size) {
     u8 *cursor = (u8 *)(((u32)memory + 0xf) & ~0xf);
     u8 *start = cursor;
     debris_part_header_s *header = (debris_part_header_s *)cursor;
@@ -2794,7 +2794,7 @@ debris_part_header_s *CreateDmaPartEffectList(void *memory, i32 *size) {
 }
 
 // from saga-pc nu2api/nu3d_pc_includes.cpp
-void LinkDmaParticalSets(debris_particle_chunk_s **chunks, i32 count) {
+extern "C" void LinkDmaParticalSets(debris_particle_chunk_s **chunks, i32 count) {
     debris_particle_chunk_s *chunk = chunks[count - 1];
     i32 i;
     chunk->command = 0x52;
@@ -2934,7 +2934,7 @@ extern i32 EDPP_MAX_DMADEBTYPES;
 extern i32 freeDmaDebType;
 
 // from saga-pc nu2api/nu3d_pc_includes.cpp (GenericDebinfoDmaTypeUpdate)
-void FUN_006eea30(DEBRIS_INFO *effect) {
+extern "C" void FUN_006eea30(DEBRIS_INFO *effect) {
     if (effect->native_data == NULL) {
         if (freeDmaDebType >= EDPP_MAX_DMADEBTYPES) {
             Unk_006e40b0();

@@ -960,7 +960,7 @@ struct nupad_s;
 struct nupad_s;
 struct GameObject_s;
 void Hint_SetComplete(i32 id);
-void PlaySfx(char *name, nuvec_s *position);
+extern "C" void PlaySfx(char *name, nuvec_s *position);
 void PlayLandSfx(GameObject_s *object, i32 type, i32 unk);
 void NewBuzz(nupad_s *pad, float duration, i32);
 i32 RotDiff(u16 current, u16 target);

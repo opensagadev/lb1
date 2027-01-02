@@ -1650,7 +1650,7 @@ void NuPortalRoomClipTestAll(NUGSCN *scene, u8 *visible) {
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nu3d_includes.cpp
-i32 NuPortalClipTest(NUGSCN *scene, NUVEC *position, f32 radius, i16 room_id) {
+extern "C" i32 NuPortalClipTest(NUGSCN *scene, NUVEC *position, f32 radius, i16 room_id) {
     i32 i;
     if (scene->max_portals == 0) {
         return 1;

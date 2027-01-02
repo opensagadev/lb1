@@ -209,7 +209,7 @@ struct GameObject_s;
 i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, int damage, int a, int b, int c);
 void KillRumble(GameObject_s *object);
 void TakeHitRumble(GameObject_s *object);
-void AddFiniteShotDebrisEffect(i32 *handle, i32 effect, nuvec_s *position, i32 count);
+extern "C" void AddFiniteShotDebrisEffect(i32 *handle, i32 effect, nuvec_s *position, i32 count);
 
 extern i32 netclient;
 extern f32 FRAMETIME;

@@ -201,8 +201,8 @@ void NuCameraTransformScreenClip(nuvec_s *screen, nuvec_s *world, i32 count, num
 f32 SeekValF(f32 current, f32 target, f32 rate);
 i32 qrand(void);
 void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
-void AddFiniteShotDebrisEffect2(i32 *handle, i32 effect, nuvec_s *position, nuvec_s *emitter_momentum, nuvec_s *particle_momentum,
-                                i32 count);
+extern "C" void AddFiniteShotDebrisEffect2(i32 *handle, i32 effect, nuvec_s *position, nuvec_s *emitter_momentum,
+                                           nuvec_s *particle_momentum, i32 count);
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
 struct GAMEMESSAGE_s *AddGameMsg(ADDGAMEMSG *message);
 

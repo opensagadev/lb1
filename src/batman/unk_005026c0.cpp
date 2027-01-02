@@ -511,8 +511,9 @@ extern f32 FRAMETIME;
 extern WORLDINFO_s *WORLD;
 void NuMtxSetRotationX(numtx_s *m, i32 a);
 void NuMtxRotateY(numtx_s *m, i32 a);
-void AddVariableShotDebrisEffectTimed5(i32 effect_index, NUVEC *position, NUVEC *momentum, NUVEC *position_delta, i32 count, f32 duration,
-                                       NUMTX *emitter_orientation, NUMTX *particle_orientation, u16 render_priority, i8 timed_flags);
+extern "C" void AddVariableShotDebrisEffectTimed5(i32 effect_index, NUVEC *position, NUVEC *momentum, NUVEC *position_delta, i32 count,
+                                                  f32 duration, NUMTX *emitter_orientation, NUMTX *particle_orientation,
+                                                  u16 render_priority, i8 timed_flags);
 
 struct Unk503ad0Mtx {
     f32 m[12];
@@ -640,7 +641,7 @@ struct Unk504740Part {
 AILOCATOR_s *GetPlantLocator(char *name);
 void GameCam_HitJudder(void);
 void NewRumbleAllPlayers(f32 strength, f32 duration, i32 frames, i32 flags);
-void PlaySfx(char *name, nuvec_s *position);
+extern "C" void PlaySfx(char *name, nuvec_s *position);
 void GizmoBlowupAddDefaultExplosionDebris(nuvec_s *position);
 
 #define FACT_ACT(o) ((o) && ((o)->flags & 1) && ((o)->flags & 2))

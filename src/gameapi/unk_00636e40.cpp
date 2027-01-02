@@ -178,7 +178,7 @@ void Unk00637180::Update() {
 
 struct GameObject_s;
 void Player_ClearContext(struct GameObject_s *obj, i32 mode);
-void PlaySfxById(i32 sfx_id, nuvec_s *position);
+extern "C" void PlaySfxById(i32 sfx_id, nuvec_s *position);
 unsigned __int64 PlayerItems_GetAllCarriedItemFlags(GameObject_s *object);
 u8 *Unk_005f40a0(GameObject_s *obj, u64 need, u64 excl, i32 c, i32 b);
 

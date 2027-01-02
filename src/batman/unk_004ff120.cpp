@@ -178,12 +178,12 @@ static GIZOBSTACLE_s *Transform_FindFreezeObstacleTarget(GameObject_s *obj, WORL
     return found;
 }
 
-void AddVariableShotDebrisEffectTimed5(i32 effect, nuvec_s *position, nuvec_s *momentum, nuvec_s *delta, i32 count, f32 duration,
-                                       numtx_s *emitter, numtx_s *particle, u16 priority, i8 flags);
-void AddVariableShotDebrisEffectTimed1(i32 effect, NUVEC *position, i32 count, f32 time, i16 z_rotation, i16 y_rotation,
-                                       NUMTX *particle_orientation);
+extern "C" void AddVariableShotDebrisEffectTimed5(i32 effect, nuvec_s *position, nuvec_s *momentum, nuvec_s *delta, i32 count, f32 duration,
+                                                  numtx_s *emitter, numtx_s *particle, u16 priority, i8 flags);
+extern "C" void AddVariableShotDebrisEffectTimed1(i32 effect, NUVEC *position, i32 count, f32 time, i16 z_rotation, i16 y_rotation,
+                                                  NUMTX *particle_orientation);
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
-void PlaySfxById(i32 sfx_id, nuvec_s *position);
+extern "C" void PlaySfxById(i32 sfx_id, nuvec_s *position);
 struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
 extern f32 FRAMETIME;
@@ -286,8 +286,8 @@ void Unk_ResetGlowState(GameObject_s *o_) {
 
 float NuFloatRand(struct NURAND *rand);
 
-void AddVariableShotDebrisEffectTimed3(i32 effect, NUVEC *position, NUVEC *momentum, i32 count, f32 time, NUMTX *emitter_orientation,
-                                       NUMTX *particle_orientation);
+extern "C" void AddVariableShotDebrisEffectTimed3(i32 effect, NUVEC *position, NUVEC *momentum, i32 count, f32 time,
+                                                  NUMTX *emitter_orientation, NUMTX *particle_orientation);
 extern struct GAMEMESSAGE_s *AddGameMessage(char *text, nuvec_s *position, f32 scale, nuvec_s *target_position, f32 target_scale, u8 red,
                                             u8 green, u8 blue, u32 flags, f32 duration);
 struct nucamera_s;

@@ -580,7 +580,7 @@ void ResetTimer(TIMER_s *timer, f32 reset_time);
 f32 GameGetMusicVolume(OPTIONSSAVE_s *options);
 void legoSetMusicVolume(float v);
 void MusicClearAll(void);
-void FUN_0055acb0(void);
+extern "C" void FUN_0055acb0(void);
 void FinishLoop(i32 frames);
 struct Unk5a0880Obj;
 struct Unk5a0940Flag;
@@ -1692,7 +1692,7 @@ static void MenuDrawMiniKit(MENU *menu) {
 struct WORLDINFO_s;
 struct nuvec_s;
 void CompleteLevel(WORLDINFO_s *world);
-void PlaySfx(char *name, struct nuvec_s *position);
+extern "C" void PlaySfx(char *name, struct nuvec_s *position);
 
 extern i16 g_unk009cc9a4;
 extern i16 g_unk009cc9a8;

@@ -358,7 +358,7 @@ extern i32 g_unk0095e750; // skip buttons
 f32 SetMusicVolumeFromOptions0059f3a0(OPTIONSSAVE_s *options);
 void legoSetMusicVolume(float v);
 void MusicClearAll(void);
-void FUN_0055acb0(void);
+extern "C" void FUN_0055acb0(void);
 
 void Credits_DrawPanel(void) {
     FUN_00651ca0(g_unk00ad0a58, CreditsTime);

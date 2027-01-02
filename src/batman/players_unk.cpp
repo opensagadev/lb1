@@ -224,8 +224,8 @@ void KillParts(GameObject_s *go, i32 animation, i32 excluded, i32 mode, f32 vert
 
 extern f32 FRAMETIME;
 extern WORLDINFO_s *WORLD;
-void AddVariableShotDebrisEffectTimed1(i32 effect, NUVEC *position, i32 count, f32 time, i16 z_rotation, i16 y_rotation,
-                                       NUMTX *particle_orientation);
+extern "C" void AddVariableShotDebrisEffectTimed1(i32 effect, NUVEC *position, i32 count, f32 time, i16 z_rotation, i16 y_rotation,
+                                                  NUMTX *particle_orientation);
 
 static void FUN_0043d9d0(PART_s *part, f32 elapsed) {
     f32 t[3];
@@ -239,8 +239,8 @@ static void FUN_0043d9d0(PART_s *part, f32 elapsed) {
     AddVariableShotDebrisEffectTimed1(WORLD->debris_sys->entries[120].effect, (nuvec_s *)t, 10, FRAMETIME, 0, 0, 0);
 }
 
-void AddVariableShotDebrisEffectTimed3(i32 effect, NUVEC *position, NUVEC *momentum, i32 count, f32 time, NUMTX *emitter_orientation,
-                                       NUMTX *particle_orientation);
+extern "C" void AddVariableShotDebrisEffectTimed3(i32 effect, NUVEC *position, NUVEC *momentum, i32 count, f32 time,
+                                                  NUMTX *emitter_orientation, NUMTX *particle_orientation);
 
 static void FUN_0043da90(PART_s *part, f32 elapsed) {
     f32 v[3];
@@ -298,7 +298,7 @@ void FUN_00612930(GameObject_s *obj, i32 animation, i32 mode, f32 vertical_scale
 
 extern nuvec_s v010;
 extern nuvec_s v000;
-void PlaySfx(char *name, nuvec_s *position);
+extern "C" void PlaySfx(char *name, nuvec_s *position);
 
 // from saga-pc legogame/game_obj.cpp (KillParts_TIEFIGHTER)
 void KillParts_VEHICLE(AddPartParams *params, i32 part, i32 mode, GameObject_s *obj, i32 variant, u16 xrot, u16 yrot, nuvec_s *velocity) {
@@ -592,7 +592,7 @@ i32 FUN_0043eb20(u32 flags, GameObject_s *o, GameObject_s *t) {
 struct nupad_s;
 void NewRumble(nupad_s *pad, f32 strength, i32 frames);
 void NewBuzz(nupad_s *pad, f32 duration, i32 mode);
-void PlaySfx(char *name, nuvec_s *position);
+extern "C" void PlaySfx(char *name, nuvec_s *position);
 i32 GameAudio_GetPlrSfxBits(void *object);
 void AlertSurroundingCreatures(GameObject_s *object, nuvec_s *position, i32 a);
 void TakeHitRumble(GameObject_s *object);
@@ -1629,7 +1629,7 @@ void LightGameObject(LgoObj *object, void *lights);
 struct GAMEMESSAGE_s *AddGameMsg(ADDGAMEMSG *message);
 void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 void GameAudio_PlaySfxById(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
-void PlaySfx(char *name, nuvec_s *position);
+extern "C" void PlaySfx(char *name, nuvec_s *position);
 void GameCam_Blend(GAMECAMERA_s *camera, f32 duration, f32 curve, i32 mode);
 void RememberPlayerIDs(i32 a, i32 b, i32 c);
 i32 TagCode(GameObject_s *to, GameObject_s *from, i32 a, i32 b, i32 c);
@@ -2402,7 +2402,7 @@ void NewBuzzFrames(nupad_s *pad, i32 frames, i32);
 struct Vec3_004a3fc0;
 struct Obj_004a3fc0;
 void Obj_GetSlotPos_004a3fc0(GameObject_s *o, nuvec_s *out);
-void PlaySfx(char *name, struct nuvec_s *position);
+extern "C" void PlaySfx(char *name, struct nuvec_s *position);
 void TakeOverGameObject(struct GameObject_s *rider, struct GameObject_s *vehicle, i32 blend_camera, i32 immediate);
 
 void FUN_0043acd0(void) {
@@ -2709,10 +2709,10 @@ void DestroySnakeBody(GameObject_s *object);
 void Player_ClearContext(GameObject_s *object, i32 mode);
 void Player_ResetContexts(GameObject_s *object);
 i32 KillGameObject(GameObject_s *obj, i32 reason, i32 unused);
-void AddVariableShotDebrisEffect(i32 effect, nuvec_s *position, i32 count, i16 z_rotation, i16 y_rotation);
+extern "C" void AddVariableShotDebrisEffect(i32 effect, nuvec_s *position, i32 count, i16 z_rotation, i16 y_rotation);
 i32 AIScriptSetBaseScriptStateByName(AISCRIPTPROCESS_s *processor, char *name);
 i32 qrand(void);
-void DebFreeInstantly(i32 *handle);
+extern "C" void DebFreeInstantly(i32 *handle);
 
 #define object (obj)
 

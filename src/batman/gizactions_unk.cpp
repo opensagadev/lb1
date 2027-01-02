@@ -792,7 +792,7 @@ numtx_s *NuSpecialGetMtx(nuhspecial_s *sp);
 void MakeThrowVector(nuvec_s *out_, nuvec_s *from, nuvec_s *q_, nuvec_s *vel, f32 spd, f32 grav);
 void PartKill_ForceThrow(PART_s *part, i32 reason);
 void NewRumble(nupad_s *pad, f32 strength, i32 frames);
-void PlaySfx(char *name, nuvec_s *position);
+extern "C" void PlaySfx(char *name, nuvec_s *position);
 
 PART_s *GizForce_Throw(GameObject_s *object, GIZFORCE_s *force, f32 speed, f32 gravity, i32 unused) {
     nuhspecial_s *special = &force->anim_set->objects->special;
@@ -1375,15 +1375,15 @@ extern nuvec_s v010;
 i32 qrand(void);
 i32 NuCameraClipTestSphere(nuvec_s *v, f32 r, numtx_s *m);
 f32 GameAnimSet_GetCurrentFrame(GAMEANIMSET_s *set);
-i32 IsSfxLooping(i32 id);
+extern "C" i32 IsSfxLooping(i32 id);
 void AddShoveObject(nuhspecial_s *special, i16 platform_id);
 i32 ReleaseHearts(void);
 void AddPickups(i32 coins, i32 hearts, i32 torpedoes, i32 powerups, nuvec_s *position, nuvec_s *direction, f32 unused, i32 player_id,
                 f32 speed, f32 lifetime, GameObject_s *owner, i32 random_types, i32 panel);
 void NuSpecialGetRadius(nuhspecial_s *sp, nuvec_s *center, f32 *radius);
-void FUN_00692890(nuvec_s *out, nuvec_s *v, numtx_s *m);
-void AddVariableShotDebrisEffectTimed1(i32 effect, nuvec_s *position, i32 count, f32 time, i16 z_rotation, i16 y_rotation,
-                                       numtx_s *particle_orientation);
+extern "C" void FUN_00692890(nuvec_s *out, nuvec_s *v, numtx_s *m);
+extern "C" void AddVariableShotDebrisEffectTimed1(i32 effect, nuvec_s *position, i32 count, f32 time, i16 z_rotation, i16 y_rotation,
+                                                  numtx_s *particle_orientation);
 
 // from saga-pc legogame/gizforce.cpp
 static void GizForces_Update(void *world_pointer, void *system_pointer, f32 unused_time) {

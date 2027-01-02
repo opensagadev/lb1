@@ -605,7 +605,7 @@ struct Unk5e9340Obj {
 
 struct WORLDINFO_s;
 WORLDINFO_s *WorldInfo_CurrentlyActive(void);
-void AddFiniteShotDebrisEffect(i32 *handle, i32 effect, nuvec_s *position, i32 count);
+extern "C" void AddFiniteShotDebrisEffect(i32 *handle, i32 effect, nuvec_s *position, i32 count);
 i32 AddFiniteShotPART(i32 effect, nuvec_s *position, i32 count);
 
 struct Unk5e9570Data {
@@ -683,7 +683,7 @@ void BT_rand_angle(NUFPAR *parser) {
 
 i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *dest, char *name, i32 flags);
 i32 PARTLookupType(char *name);
-i32 LookupDebrisEffect(char *name);
+extern "C" i32 LookupDebrisEffect(char *name);
 extern nugscn_s *things_scene;
 extern nugscn_s *area_scene;
 extern nugscn_s *vehicle_scene;
@@ -1858,9 +1858,9 @@ extern "C" f32 NewRayCastGetTOFI(void);
 extern "C" void NewTerrHitInfo(u8 *info);
 extern "C" i32 ShadowInfo(void);
 extern "C" i32 NewShadowOnPlatform(void);
-extern void AddVariableShotDebrisEffectTimed5(i32 effect_index, nuvec_s *position, nuvec_s *momentum, nuvec_s *position_delta, i32 count,
-                                              f32 duration, numtx_s *emitter_orientation, numtx_s *particle_orientation,
-                                              u16 render_priority, i8 timed_flags);
+extern "C" void AddVariableShotDebrisEffectTimed5(i32 effect_index, nuvec_s *position, nuvec_s *momentum, nuvec_s *position_delta,
+                                                  i32 count, f32 duration, numtx_s *emitter_orientation, numtx_s *particle_orientation,
+                                                  u16 render_priority, i8 timed_flags);
 void FindAnglesZX(nuvec_s *normal, u16 *x_rotation, u16 *z_rotation);
 f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height, i32 terrain_mask);
 f32 FindReflectionNoPlatforms(nuvec_s *position);
@@ -1908,7 +1908,8 @@ extern nuvec_s APIObjectZeroMomentumPC;
 struct PLAYERITEMTYPE_s;
 PLAYERITEMTYPE_s *PlayerItemType_FindFromIx(i32 ix);
 i32 ObjHitObj_Flags(GameObject_s *object);
-void AddFiniteShotDebrisEffect2(i32 *handle, i32 effect, NUVEC *position, NUVEC *emitter_momentum, NUVEC *particle_momentum, i32 count);
+extern "C" void AddFiniteShotDebrisEffect2(i32 *handle, i32 effect, NUVEC *position, NUVEC *emitter_momentum, NUVEC *particle_momentum,
+                                           i32 count);
 
 i32 FUN_005eb130(BOLT *bolt, NUVEC *points, NUVEC *minimum, NUVEC *maximum, f32 radius, u8 *hit_flags) {
     GameObject_s *o = Obj;

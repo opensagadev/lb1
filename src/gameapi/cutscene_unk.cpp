@@ -1512,7 +1512,7 @@ void instNuGCutSceneStop(struct instnugcutscene_s *);
 
 extern f32 g_unk00ac983c;
 extern f32 g_unk00ac9890;
-void SetUnk00a27cd0(i32 v);
+extern "C" void SetUnk00a27cd0(i32 v);
 void PcSetFlag009d48f8(u8 v);
 
 struct WORLDINFO_s *WorldInfo_CurrentlyActive(void);
@@ -2951,8 +2951,8 @@ void FUN_0061e010(WORLDINFO_s *o) {
 }
 
 void Panel_Clear(void);
-void PauseGameAudio(i32 ignored);
-void SetLinkedCutSceneMusic(void *context, i32 state);
+extern "C" void PauseGameAudio(i32 ignored);
+extern "C" void SetLinkedCutSceneMusic(void *context, i32 state);
 void GameFog_Reset(void);
 void Unk_006cf090(struct instnugcutscene_s *p);
 void instNuGCutSceneStart(struct instnugcutscene_s *instance);
@@ -3129,13 +3129,13 @@ extern i32 SuperStory;
 struct DOOR_s;
 struct GameObject_s;
 void FUN_006d1e10(i32 a, i32 b, f32 f);
-void PlaySfxById(i32 sfx_id, nuvec_s *position);
-void DebFreeAllChunksInstantly(void);
+extern "C" void PlaySfxById(i32 sfx_id, nuvec_s *position);
+extern "C" void DebFreeAllChunksInstantly(void);
 i32 instNuGCutSceneIsFinished(void *cutscene);
 LEVELDATA *Area_FindNextPlayLevel(i32 levelIdx);
 void Unk_00719d40Set(i32 v);
 void NeedScreenGrab(i32 needed);
-void PauseGameCut(void);
+extern "C" void PauseGameCut(void);
 void NuSound3Update();
 DOOR_s *Door_FindByName(WORLDINFO_s *world, char *name);
 void FUN_006158c0(WORLDINFO_s *world, DOOR_s *door, GameObject_s *object, i32 mode);
