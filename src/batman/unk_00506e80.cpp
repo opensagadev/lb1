@@ -1224,7 +1224,7 @@ void RoofTops_B_Update(WORLDINFO_s *) {
 }
 
 // from saga legoapi/world/levels/episodeIV.cpp
-void DeathStarBattleDReset(WORLDINFO_s *) {
+void RoofBottoms_B_Init(WORLDINFO_s *) {
     memset(&trenchrun, 0, sizeof(trenchrun));
 }
 
@@ -1318,7 +1318,7 @@ void RoofBottoms_B_Update(void) {
     }
 }
 
-void Spinner2_Init(WORLDINFO_s *wi) {
+void Arctic_D_Reset(WORLDINFO_s *wi) {
     g_unk009c9180[0] = GizmoFindByName(wi->gizmo_sys, spinner_gizmotype_id, "spinner2");
     g_unk009cdc7c = 1;
 }

@@ -300,7 +300,7 @@ void GizmoSetVisibility(GIZMOSYS_s *gizmo_sys, GIZMO_s *gizmo, i32 visible, i32 
 extern i16 g_unk009ce402;
 
 // compare saga-pc legogame/episodeII.cpp KaminoDiscoUpdateVisuals
-static void SlumsB_Update(WORLDINFO_s *world_) {
+static void FUN_0050c940(WORLDINFO_s *world_) {
     WORLDINFO_s *world = world_;
     i32 i;
     for (i = 0; i < g_disco.count; i++) {
@@ -363,7 +363,7 @@ struct GIZBUILDIT_s;
 int IsByte71Two(struct GIZBUILDIT_s *p);
 extern "C" nuvec_s *NuSpecialGetPos(nuhspecial_s *sp);
 
-void FUN_0050cc30(WORLDINFO_s *world_) {
+void SlumsB_Update(WORLDINFO_s *world_) {
     i32 i;
     nuvec_s *pos = 0;
     i32 tile;
@@ -499,7 +499,7 @@ void FUN_0050cc30(WORLDINFO_s *world_) {
                 break;
         }
     }
-    SlumsB_Update(world_);
+    FUN_0050c940(world_);
 }
 
 extern i16 g_unk009ce3f8;

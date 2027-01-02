@@ -106,8 +106,8 @@ static void MenuDrawPauseRestart(MENU *menu);
 static void MenuDrawSelectLanguage(MENU *menu);
 static void MenuE3DrawConfirmReset(MENU *menu);
 void MenuEnterNewGame(MENU *menu);
-void MenuPlayBonusSfx(void);
-void MenuUpdateControlSetup(MENU *);
+void MenuEnterCtrlConfig2(void);
+void MenuUpdateCtrlConfig(MENU *);
 void MenuExitOptions(void);
 void MenuDrawCtrlConfig(void);
 void MenuExitCtrlConfig(void);
@@ -159,8 +159,8 @@ MENUFNINFO g_unk00940090[28] = {
     {20, 0, 0, (MENUFN)Credits_UpdateMenu, 0, -1, -1, 0, 0, 0},
     {21, 0, MenuDrawBonusWin, MenuUpdateBonusWin, 0, -1, -1, 0, 0, 0},
     {22, 0, MenuDrawBonusComplete, MenuUpdateBonusComplete, 0, -1, -1, 0, 0, 0},
-    {23, MenuEnterCtrlConfig, (MENUFN)MenuDrawCtrlConfig, MenuUpdateControlSetup, (MENUFN)MenuExitCtrlConfig, 0, 0, 0, 0, 0},
-    {24, (MENUFN)MenuPlayBonusSfx, (MENUFN)MenuDrawCtrlConfig, MenuUpdateCtrlConfig2, (MENUFN)MenuExitCtrlConfig, 0, 0, 0, 0, 0},
+    {23, MenuEnterCtrlConfig, (MENUFN)MenuDrawCtrlConfig, MenuUpdateCtrlConfig, (MENUFN)MenuExitCtrlConfig, 0, 0, 0, 0, 0},
+    {24, (MENUFN)MenuEnterCtrlConfig2, (MENUFN)MenuDrawCtrlConfig, MenuUpdateCtrlConfig2, (MENUFN)MenuExitCtrlConfig, 0, 0, 0, 0, 0},
     {25, 0, MenuE3DrawSelectLevel, MenuE3UpdateSelectLevel, 0, -1, -1, 0, 0, 0},
     {26, 0, MenuE3DrawSelectStory, MenuE3UpdateSelectStory, 0, -1, -1, 0, 0, 0},
     {27, 0, MenuE3DrawConfirmReset, MenuE3UpdateConfirmReset, 0, -1, -1, 0, 0, 0},
@@ -1070,9 +1070,8 @@ void MenuDrawCtrlConfig(void) {
     PcControlDraw();
 }
 
-// name is a pairing hint (saga-pc-guess): verify
 // from saga-pc legogame/menu.cpp
-void MenuUpdateControlSetup(MENU *) {
+void MenuUpdateCtrlConfig(MENU *) {
     i32 result = PcControlUpdate(Game_NuPad[0], Game_NuPad[1], FRAMETIME);
     if (DropInConfigurationPlayer >= 0) {
         if (result == 3) {
@@ -1113,7 +1112,7 @@ void FUN_004b3b50(MENU *) {
 
 void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 
-void MenuPlayBonusSfx(void) {
+void MenuEnterCtrlConfig2(void) {
     GameAudio_PlaySfx(0x43, 0, 0, 0);
     PcControlInit(1, -1, -1, 0);
 }

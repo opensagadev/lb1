@@ -170,7 +170,7 @@ f32 Condition_StuckTime(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *pa
 f32 Condition_TimeOffPath(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char *str, void *argument);
 f32 Condition_Timer(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char *str, void *argument);
 f32 Condition_YawToOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char *str, void *argument);
-f32 FUN_006a3df0(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_OpponentIsAThreat(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char *str, void *argument);
 i32 Action_BlockPath(AISYS_s *sys, AISCRIPTPROCESS_s *processor, AIPACKET_s *packet, char **params, i32 param_count, i32 first_time,
                      f32 elapsed);
 i32 Action_CanSeeBehind(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags, f32 time);
@@ -303,7 +303,7 @@ AICONDITIONENTRY ai_builtin_conditions[52] = {
     {"GoodyInTriggerArea", (void *)Condition_GoodyInTriggerArea, (void *)Condition_GoodyInTriggerAreaInit},
     {"OpponentInTriggerArea", (void *)Condition_OpponentInTriggerArea, (void *)Condition_OpponentInTriggerAreaInit},
     {"GotOpponent", (void *)Condition_GotOpponent, 0},
-    {"OpponentIsAThreat", (void *)FUN_006a3df0, 0},
+    {"OpponentIsAThreat", (void *)Condition_OpponentIsAThreat, 0},
     {"OpponentOnSamePath", (void *)Condition_OpponentOnSamePath, 0},
     {"OpponentRange", (void *)Condition_OpponentRange, 0},
     {"NearestOpponentRange", (void *)Condition_NearestOpponentRange, 0},
@@ -3117,7 +3117,7 @@ f32 Condition_GotOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *
     return 0.0f;
 }
 
-f32 FUN_006a3df0(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char *str, void *argument) {
+f32 Condition_OpponentIsAThreat(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char *str, void *argument) {
     if (packet != NULL && packet->opponent != NULL && packet->opponent_is_a_threat) {
         return 1.0f;
     }

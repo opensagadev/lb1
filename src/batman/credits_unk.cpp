@@ -167,7 +167,7 @@ void ChemicalWorks_A_Reset(WORLDINFO_s *world_);
 void ChemicalWorks_A_Update(WORLDINFO_s *world_);
 void ChemicalWorks_C_Reset(WORLDINFO_s *world);
 void ChemicalWorks_C_Update(WORLDINFO_s *world);
-void DeathStarBattleDReset(WORLDINFO_s *);
+void RoofBottoms_B_Init(WORLDINFO_s *);
 void EvilArctic_A_Init(WORLDINFO_s *world);
 void EvilArctic_C_Init(WORLDINFO_s *world);
 void EvilArctic_C_Update(WORLDINFO_s *world);
@@ -205,7 +205,7 @@ void EvilArctic_A_Destroy(void);
 void EvilArctic_A_Update(void);
 void EvilArctic_C_Destroy(void);
 void TheHarbourC_Update(void);
-void FUN_0050cc30(WORLDINFO_s *world_);
+void SlumsB_Update(WORLDINFO_s *world_);
 void SlumsB_Draw(void);
 void ChemicalWorks_B_Reset(i32 unused);
 void EvilSlums_A_Update();
@@ -248,7 +248,7 @@ void RooftopFlight_C_Update(WORLDINFO_s *world);
 void SlumsB_Init(WORLDINFO_s *world_);
 void SlumsB_Reset(WORLDINFO_s *world_);
 void SlumsD_Update(WORLDINFO_s *world_);
-void Spinner2_Init(WORLDINFO_s *wi);
+void Arctic_D_Reset(WORLDINFO_s *wi);
 void StreetsChase_C_Reset(WORLDINFO_s *world);
 void StreetsChase_D_Reset(WORLDINFO_s *world);
 void TheHarbourC_Reset(WORLDINFO_s *world);
@@ -537,7 +537,7 @@ LEVELFIXUP LevelFixupTable[70] = {
     {"Zoo_d", (LEVELDATA **)&g_unk009c9810, {NULL, (LEVELFIXUPFN)Zoo_D_Init, (LEVELFIXUPFN)Zoo_D_Reset, NULL, (LEVELFIXUPFN)Zoo_D_Update}},
     {"Arctic_d",
      (LEVELDATA **)&g_unk009c980c,
-     {NULL, NULL, (LEVELFIXUPFN)Spinner2_Init, NULL, (LEVELFIXUPFN)Arctic_D_Update, (LEVELFIXUPFN)Arctic_D_AlwaysUpdate}},
+     {NULL, NULL, (LEVELFIXUPFN)Arctic_D_Reset, NULL, (LEVELFIXUPFN)Arctic_D_Update, (LEVELFIXUPFN)Arctic_D_AlwaysUpdate}},
     {"ChemicalWorks_a",
      (LEVELDATA **)&g_unk009c9854,
      {NULL, NULL, (LEVELFIXUPFN)ChemicalWorks_A_Reset, NULL, (LEVELFIXUPFN)ChemicalWorks_A_Update}},
@@ -557,7 +557,7 @@ LEVELFIXUP LevelFixupTable[70] = {
      {NULL, (LEVELFIXUPFN)RooftopFlight_C_Init, (LEVELFIXUPFN)RooftopFlight_C_Reset, NULL, (LEVELFIXUPFN)RooftopFlight_C_Update}},
     {"Slums_b",
      (LEVELDATA **)&g_unk009c9874,
-     {NULL, (LEVELFIXUPFN)SlumsB_Init, (LEVELFIXUPFN)SlumsB_Reset, NULL, (LEVELFIXUPFN)FUN_0050cc30, NULL, (LEVELFIXUPFN)SlumsB_Draw}},
+     {NULL, (LEVELFIXUPFN)SlumsB_Init, (LEVELFIXUPFN)SlumsB_Reset, NULL, (LEVELFIXUPFN)SlumsB_Update, NULL, (LEVELFIXUPFN)SlumsB_Draw}},
     {"Slums_d", (LEVELDATA **)&g_unk009c9878, {NULL, NULL, NULL, NULL, (LEVELFIXUPFN)SlumsD_Update}},
     {"cathedral_a",
      (LEVELDATA **)&g_unk009c9868,
@@ -584,7 +584,7 @@ LEVELFIXUP LevelFixupTable[70] = {
       (LEVELFIXUPFN)RoofBottoms_A_LevelEnding}},
     {"RoofBottoms_B",
      (LEVELDATA **)&g_unk009c9828,
-     {NULL, (LEVELFIXUPFN)DeathStarBattleDReset, (LEVELFIXUPFN)RoofBottoms_B_Reset, NULL, (LEVELFIXUPFN)RoofBottoms_B_Update}},
+     {NULL, (LEVELFIXUPFN)RoofBottoms_B_Init, (LEVELFIXUPFN)RoofBottoms_B_Reset, NULL, (LEVELFIXUPFN)RoofBottoms_B_Update}},
     {"EvilHarbour_a",
      &g_unk009c9818,
      {NULL, NULL, (LEVELFIXUPFN)EvilHarbourA_Reset, NULL, (LEVELFIXUPFN)EvilHarbourA_Update, NULL, NULL, NULL, NULL,
@@ -3535,7 +3535,7 @@ extern "C" void FixUpLevels(struct level_fixup_s *fixup) {
                 DEATHSTARBATTLED_LDATA->init = DeathStarBattleDInit;
                 DEATHSTARBATTLED_LDATA->update = DeathStarBattleDUpdate;
                 DEATHSTARBATTLED_LDATA->draw = DeathStarBattleDDraw;
-                DEATHSTARBATTLED_LDATA->reset = DeathStarBattleDReset;
+                DEATHSTARBATTLED_LDATA->reset = RoofBottoms_B_Init;
             }
             level = Level_FindByName("hothbattle_a", NULL);
             HOTHBATTLEA_LDATA = level;
