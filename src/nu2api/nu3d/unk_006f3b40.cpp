@@ -423,7 +423,7 @@ extern "C" void NuVecScale(NUVEC *out, NUVEC *v, f32 s);
 extern "C" void NuVecAdd(NUVEC *out, NUVEC *a, NUVEC *b);
 extern "C" void NuVecMtxTransform(NUVEC *out, NUVEC *v, NUMTX *m);
 
-i32 NuMovieGrabRunThreads(i32 start, i32 end, i32 minsz, u32(__stdcall *)(void *));
+i32 NuMovieGrabRunThreads(i32 start, i32 end, i32 minsz, u32(__stdcall *fn)(void *));
 
 struct UnkIBuf;
 

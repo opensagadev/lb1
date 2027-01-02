@@ -20,8 +20,8 @@
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 extern "C" i32 NuFParGetWord(NUFPAR *parser);
 f32 NuFParGetFloatRDP(NUFPAR *parser);
-typedef void (*NUFPCOMFN)(NUFPAR *parser);
-NUFPCOMFN NuFParSetInterpreterErrorHandler(NUFPCOMFN handler);
+typedef void nufpcomfn(NUFPAR *parser);
+nufpcomfn *NuFParSetInterpreterErrorHandler(nufpcomfn *fn);
 i32 NuFParPushComCTX(NUFPAR *parser, void *commands);
 extern "C" void NuFParPopCom(NUFPAR *parser);
 i32 NuFParInterpretWordCTX(NUFPAR *parser, void *ctx);
@@ -1549,7 +1549,7 @@ void NuMusic::xAttenuation(NUFPAR *parser) {
 extern NUFPCOMJMP track_jmp_tab[];
 
 void NuMusic::ParseTrack(i32 track_class, NUFPAR *parser) {
-    NUFPCOMFN prev_handler = NULL;
+    nufpcomfn *prev_handler = NULL;
     if (track_count >= 0x800) {
         Unk00536230();
     }

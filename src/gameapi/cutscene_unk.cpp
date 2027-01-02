@@ -1713,15 +1713,7 @@ void CutScene_DrawGizmos(WORLDINFO_s *world) {
     }
 }
 
-typedef void (*GCutsceneCallback)(void *);
-typedef void (*GCutsceneItemCallback)(int index, instnugcutscene_s *cs, float t, void *user);
 void Unk_006c9020(i32 v);
-void GCutsceneSetCallback_ad7590(GCutsceneItemCallback fn);
-void GCutsceneSetCallback_ad7598(GCutsceneCallback fn);
-void GCutsceneSetCallback_ad759c(GCutsceneCallback fn);
-void GCutsceneSetCallback_ad75a4(GCutsceneCallback fn);
-void GCutsceneSetCallback_ad75a8(GCutsceneCallback fn);
-void GCutsceneSetCallback_ad75b4(GCutsceneCallback fn);
 void CutScene_Cb_0061bae0(int index, instnugcutscene_s *cs, float t, i32 paused);
 void CutScene_ResetCharacters(instnugcutscene_s *instance);
 void CutScene_EvalCharacter(instnugcutscene_s *owner, void *load, cut_load_character_instance_s *instance, CUT_LOAD_CHARACTER *character,

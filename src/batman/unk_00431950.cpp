@@ -1258,7 +1258,8 @@ extern i32 g_unk00960b30;
 extern u8 g_unk00940058[];
 extern u8 g_unk009c9e40[];
 
-extern "C" void SaveSystemInitialiseEx(i32 slots, i32 (*make_save_hash)(void), void *save, i32 save_size, i32 arg5, i32 arg6);
+typedef i32 (*SAVE_HASH_FN)(void);
+extern "C" void SaveSystemInitialiseEx(i32 slots, SAVE_HASH_FN make_save_hash, void *save, i32 save_size, i32 arg5, i32 arg6);
 extern "C" void *memset(void *dst, int c, unsigned int n);
 void Unk_004dbe60(void);
 void ResetSeeds(void);

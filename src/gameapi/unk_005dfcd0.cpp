@@ -1104,8 +1104,7 @@ struct Unk5e1ef0Node {
 };
 struct Unk5e22a0;
 typedef i32 (*Unk5e2200Cb)(AIPATHCNXHELPER_s *, Unk5e22a0 *, i32, u8, u8);
-struct AIPATHCNXHELPER_s *FUN_005e2200(AIPATHCNXHELPERSYS_s *t, struct Ai445Obj *p_, i32 id, u8 a, u8 b,
-                                       i32 (*)(struct AIPATHCNXHELPER_s *, struct Unk5e22a0 *, i32, u8, u8));
+struct AIPATHCNXHELPER_s *FUN_005e2200(AIPATHCNXHELPERSYS_s *t, struct Ai445Obj *p_, i32 id, u8 a, u8 b, Unk5e2200Cb cb);
 struct AIPATHCNXHELPER_s *AIPathCnxHelperSys_AddHelper(AIPATHCNXHELPERSYS_s *t, i32 id, u8 b, i32 c, u8 d);
 i32 Ledge_AttachPoint(GameObject_s *a, WORLDINFO_s *b, f32 *pos, f32 *dir, f32 *c, i32 *out, i32 *d, i32 *e, i32 f);
 

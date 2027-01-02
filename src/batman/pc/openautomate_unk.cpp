@@ -12,24 +12,7 @@
 #include <string.h>
 #include <windows.h>
 
-typedef int oaBool;
-typedef double oaFloat;
-typedef char oaChar;
-typedef int oaOptionDataType;
-typedef int oaSignalType;
-union oaValue;
-struct oaCommand;
-
-struct oaNamedOption {
-    int pad0[8];
-    int comparison_op; // 0x20, OA_COMP_OP_INVALID (-1) after init
-    int pad24[5];
-};
-
-struct oaMessage {
-    int w0;
-    int w4;
-};
+#include "openautomate_unk.h"
 
 // Table order as the Mac source lists the entry points; SendSignal last.
 struct oaiFunctionTable {
@@ -270,7 +253,7 @@ extern "C" int oaGetNextCommand(struct oaCommand *command) {
     if (type == 0) {
         Cleanup();
     }
-    *(int *)command = type;
+    command->type = type;
     return type;
 }
 

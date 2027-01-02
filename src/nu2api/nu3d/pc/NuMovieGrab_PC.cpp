@@ -665,7 +665,6 @@ struct Unk006e9c60Item {
 };
 
 extern PC_GEOMETRY_OUTPUT *g_nuInstSurfGeomUnk029f2ed8;
-i32 NuMovieGrabRunThreads(i32 start, i32 end, i32 minsz, u32(__stdcall *)(void *));
 
 static void PcVecScale(NUVEC &result, const NUVEC &v, f64 scale) {
     f32 s = (f32)scale;

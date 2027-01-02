@@ -3,6 +3,7 @@
 
 #include "../numath/nuinline_unk.h"
 #include "../numath/nutrig_unk.h"
+#include "pc/d3dxshader_unk.h"
 #include <d3d9.h>
 
 u8 g_unk0095d940[64] = {0,   2,   149, 63,  0, 67, 204, 63, 0,   0,  0, 0, 64, 227, 94, 191, 0, 2,  149, 63,  0,   64,  80, 191, 0,   108,
@@ -41,16 +42,6 @@ void Free_Bink_shaders(void) {
         g_unk00a9372c = 0;
     }
 }
-
-struct Unk595Buffer {
-    virtual long __stdcall QueryInterface(const void *iid, void **object);
-    virtual u32 __stdcall AddRef();
-    virtual u32 __stdcall Release();
-    virtual void *__stdcall GetBufferPointer();
-};
-
-extern "C" long __stdcall D3DXCompileShader(const char *source, u32 length, const void *defines, void *include, const char *function_name,
-                                            const char *profile, u32 flags, Unk595Buffer **shader, Unk595Buffer **errors, void **constants);
 
 static const char g_binkPixelShader[] = " sampler tex0   : register( s0 );       "
                                         "sampler tex1   : register( s1 );       "
@@ -111,7 +102,7 @@ static const char g_binkPixelShaderAlpha[] = " sampler tex0   : register( s0 ); 
                                              "}                                     ";
 
 i32 Create_Bink_shaders(IDirect3DDevice9 *device) {
-    Unk595Buffer *code = 0;
+    D3dxBuffer *code = 0;
     if (g_unk00a93730 == 0) {
         if (FAILED(device->CreateVertexDeclaration(g_unk0095d980, (IDirect3DVertexDeclaration9 **)&g_unk00a93730))) {
             return 0;

@@ -9,6 +9,7 @@
 #include "../../nu2api/nucore/nustring.h"
 #include "../../nu2api/numath/nuinline_unk.h"
 #include "../pcsettings_unk.h"
+#include "openautomate_unk.h"
 #include "../../nu2api/nu3d/pc/cd3dcore_pc_unk.h"
 
 struct NUTIME_ {
@@ -68,20 +69,6 @@ i32 Unk_005329a0::FUN_005329a0() {
     return 0;
 }
 
-struct Unk532a70Option {
-    u32 type;
-    const char *name;
-    const char *value;
-    u32 pad0c[7];
-    const char *dep_name;
-    u32 dep_a;
-    u32 dep_b;
-    u32 tail;
-};
-
-extern "C" void oaInitOption(Unk532a70Option *option);
-extern "C" void oaAddOption(const Unk532a70Option *option);
-
 struct Unk_005329c0_s {
     u8 unk_00[0x47c];
     u8 value; // 0x47c
@@ -135,8 +122,6 @@ struct nutime_s;
 void NuTimeGet(nutime_s *t);
 void NuTimeSub(nutime_s *t, nutime_s *a, nutime_s *b);
 f32 NuTimeSeconds(nutime_s *t);
-extern "C" void oaStartBenchmark();
-extern "C" void oaEndBenchmark();
 
 void FUN_00532a10() {
     NuTimeGet((nutime_s *)&g_unk009d5d0c);
@@ -157,17 +142,17 @@ f32 FUN_00532a40() {
 }
 
 void FUN_00532a70(void) {
-    Unk532a70Option opt;
+    oaNamedOption opt;
     oaInitOption(&opt);
     opt.name = "Resolution";
     opt.type = 4;
-    opt.value = "800x600";
+    opt.value.s = "800x600";
     oaAddOption(&opt);
-    opt.value = "1024x768";
+    opt.value.s = "1024x768";
     oaAddOption(&opt);
-    opt.value = "1280x1024";
+    opt.value.s = "1280x1024";
     oaAddOption(&opt);
-    opt.value = "1600x1200";
+    opt.value.s = "1600x1200";
     oaAddOption(&opt);
     oaInitOption(&opt);
     opt.name = "VSync";
@@ -191,15 +176,15 @@ void FUN_00532a70(void) {
     opt.dep_name = "EnhancedGraphics";
     opt.dep_a = 1;
     opt.dep_b = 0;
-    opt.value = "OFF";
+    opt.value.s = "OFF";
     oaAddOption(&opt);
-    opt.value = "2x";
+    opt.value.s = "2x";
     oaAddOption(&opt);
-    opt.value = "4x";
+    opt.value.s = "4x";
     oaAddOption(&opt);
-    opt.value = "8x";
+    opt.value.s = "8x";
     oaAddOption(&opt);
-    opt.value = "16x";
+    opt.value.s = "16x";
     oaAddOption(&opt);
     oaInitOption(&opt);
     opt.name = "EdgeAA";
@@ -222,14 +207,8 @@ void FUN_00532a70(void) {
     oaAddOption(&opt);
 }
 
-extern "C" void oaAddOptionValue(const char *name, i32 type, const void *value);
-
 void FUN_00532c90(void) {
-    union {
-        const char *s;
-        u32 v;
-        u32 pad[2];
-    } val;
+    oaValue val;
 
     if (g_PCSettings.screen_width == 800) {
         if (g_PCSettings.screen_height == 600) {
@@ -252,13 +231,13 @@ void FUN_00532c90(void) {
     val.s = "1024x768";
 add_resolution:
     oaAddOptionValue("Resolution", 4, &val);
-    val.v = g_PCSettings.vertical_sync != 0;
+    val.i = g_PCSettings.vertical_sync != 0;
     oaAddOptionValue("VSync", 5, &val);
-    val.v = g_PCSettings.widescreen != 0;
+    val.i = g_PCSettings.widescreen != 0;
     oaAddOptionValue("Widescreen", 5, &val);
-    val.v = g_PCSettings.texture_quality == 1;
+    val.i = g_PCSettings.texture_quality == 1;
     oaAddOptionValue("HiresTextures", 5, &val);
-    val.v = g_PCSettings.use_hires != 0;
+    val.i = g_PCSettings.use_hires != 0;
     oaAddOptionValue("EnhancedGraphics", 5, &val);
     if (g_PCSettings.fsaa == 0) {
         val.s = "OFF";
@@ -272,41 +251,24 @@ add_resolution:
         val.s = "16x";
     }
     oaAddOptionValue("FSAA", 4, &val);
-    val.v = (u8)((g_PCSettings.edge_aaenabled == 0 || g_PCSettings.f475 == 0) ? 0 : 1) != 0;
+    val.i = (u8)((g_PCSettings.edge_aaenabled == 0 || g_PCSettings.f475 == 0) ? 0 : 1) != 0;
     oaAddOptionValue("EdgeAA", 5, &val);
-    val.v = g_PCSettings.shadows_enabled != 0;
+    val.i = g_PCSettings.shadows_enabled != 0;
     oaAddOptionValue("Shadows", 5, &val);
-    val.v = (u8)((g_PCSettings.bloom_enabled == 0 || g_PCSettings.f456 == 0) ? 0 : 1) != 0;
+    val.i = (u8)((g_PCSettings.bloom_enabled == 0 || g_PCSettings.f456 == 0) ? 0 : 1) != 0;
     oaAddOptionValue("Bloom", 5, &val);
-    val.v = (u8)((g_PCSettings.dof_enabled == 0 || g_PCSettings.f459 == 0) ? 0 : 1) != 0;
+    val.i = (u8)((g_PCSettings.dof_enabled == 0 || g_PCSettings.f459 == 0) ? 0 : 1) != 0;
     oaAddOptionValue("DoF", 5, &val);
 }
 
-struct Unk532ec0Option {
-    u32 type;
-    const char *name;
-
-    union {
-        const char *s;
-        i32 i;
-    } value;
-};
-
-struct Unk532ec0Message {
-    i32 type;
-    const char *text;
-};
-
-extern "C" const Unk532ec0Option *oaGetNextOption();
-extern "C" void oaInitMessage(Unk532ec0Message *message);
-extern "C" i32 oaSendSignal(i32 signal, Unk532ec0Message *message);
+extern "C" oaBool oaSendSignal(oaSignalType signal, oaMessage *message);
 extern "C" void PcQuitToWindows(void);
 struct CD3DCoreGrab;
 extern CD3DCoreGrab g_d3dCoreGrab;
 
 namespace OpenAutomate {
     void SetOptions() {
-        const Unk532ec0Option *opt;
+        const oaNamedOption *opt;
         while ((opt = oaGetNextOption()) != 0) {
             if (NuStrICmp(opt->name, "Resolution") == 0) {
                 if (NuStrICmp(opt->value.s, "800x600") == 0) {
@@ -357,7 +319,7 @@ namespace OpenAutomate {
             }
         }
         if ((char)(*(CD3DCore *)&g_d3dCoreGrab).HaveVideoChangesPending()) {
-            Unk532ec0Message msg;
+            oaMessage msg;
             oaInitMessage(&msg);
             msg.type = 2;
             msg.text = "Rebuilding D3D device due to options changes!";
@@ -368,7 +330,7 @@ namespace OpenAutomate {
             return;
         }
         {
-            Unk532ec0Message msg;
+            oaMessage msg;
             oaInitMessage(&msg);
             msg.type = 2;
             msg.text = "Need to restart the game for some of the changes (probably "
@@ -379,9 +341,6 @@ namespace OpenAutomate {
         PcQuitToWindows();
     }
 } // namespace OpenAutomate
-
-extern "C" void oaDisplayFrame(double t);
-extern "C" void oaAddBenchmark(const char *name);
 
 void FUN_00533290() {
     oaAddBenchmark("Test1");
@@ -409,14 +368,6 @@ f32 FUN_005332f0() {
     return NuTimeSeconds((nutime_s *)&diff);
 }
 
-// The command loop's buffer.
-struct oaCommand {
-    i32 type;
-    const char *name;
-};
-
-extern "C" int oaGetNextCommand(struct oaCommand *command);
-
 namespace OpenAutomate {
     void RunCommandLoop() {
         if (g_PCSettings.open_automate) {
@@ -439,7 +390,7 @@ namespace OpenAutomate {
                         oaAddBenchmark("Test1");
                         break;
                     case 1: {
-                        Unk532ec0Message message;
+                        oaMessage message;
                         oaInitMessage(&message);
                         message.type = 1;
                         message.text = "The OA_CMD_RUN is only partially supported. You'll be able to run "

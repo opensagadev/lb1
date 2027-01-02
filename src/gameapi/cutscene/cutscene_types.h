@@ -10,3 +10,15 @@ struct CutDrawSystem {
 };
 
 extern u8 CutSceneCameraCTRL;
+
+struct instnugcutscene_s;
+
+typedef void (*GCutsceneCallback)(void *);
+typedef void (*GCutsceneItemCallback)(int index, instnugcutscene_s *cs, float t, void *user);
+
+void GCutsceneSetCallback_ad7590(GCutsceneItemCallback fn);
+void GCutsceneSetCallback_ad7598(GCutsceneCallback fn);
+void GCutsceneSetCallback_ad759c(GCutsceneCallback fn);
+void GCutsceneSetCallback_ad75a4(GCutsceneCallback fn);
+void GCutsceneSetCallback_ad75a8(GCutsceneCallback fn);
+void GCutsceneSetCallback_ad75b4(GCutsceneCallback fn);
