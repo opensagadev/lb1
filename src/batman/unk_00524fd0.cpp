@@ -87,7 +87,7 @@ void NuAnimInit(i32 max_joints, VARIPTR *buffer, VARIPTR end);
 int NuSoundInitV(int a, int b, int c, int key, ...);
 extern "C" void NuSoundUnk00535950(int value, int count);
 extern "C" void NuSound3Update();
-void FUN_006ef3a0(i32 mode);
+void NuPrimSetCoordinateSystem(i32 mode);
 i32 NuQFntSetCoordinateSystem(i32 mode);
 void NuPadInit(void);
 struct nupad_s;
@@ -701,7 +701,7 @@ extern "C" i32 NuInitHardware(VARIPTR *buffer, VARIPTR *end, ...) {
         NuSoundUnk00535950(sound_c, sound_d);
     }
     NuSound3Update();
-    FUN_006ef3a0(0);
+    NuPrimSetCoordinateSystem(0);
     NuQFntSetCoordinateSystem(1);
     NuPadInit();
     if (pad0 != NULL) {

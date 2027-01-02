@@ -310,7 +310,7 @@ void FUN_005f9060(Unk5f9060View *o, i32 flag) {
 
 extern f32 FRAMETIME;
 
-void FUN_005f90e0(nuvec_s *normal, nuvec_s *movement, nuvec_s *result, i32 mode) {
+void Surface_Deflect(nuvec_s *normal, nuvec_s *movement, nuvec_s *result, i32 mode) {
     f32 correction;
     correction = (-movement->x * normal->x) + (-movement->y * normal->y) + (-movement->z * normal->z);
     if (mode == 2) {
@@ -724,7 +724,7 @@ f32 FindReflectionNoPlatforms(nuvec_s *position);
 void GetSurfaceInfo(GameObject_s *game_object, i32 update_fields, f32 floor_height);
 extern f32 g_unk009c998c;
 
-i32 Unk_005f9ee0(void) {
+i32 Goop_UpdateHint(void) {
     return g_unk00ac9208 != 0;
 }
 

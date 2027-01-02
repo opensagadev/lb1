@@ -117,7 +117,7 @@ static void SecurityDoor_GetCurrentPosAndYRot(SECURITYDOOR_s *o, f32 *pos, i16 *
 
 void EvalAnim(nuhspecial_s *special, f32 frame, numtx_s *matrix, i32 flags);
 
-static void FUN_00629920(SECURITYDOOR *door, WORLDINFO_s *world, f32 frame_a, f32 frame_b) {
+static void SecurityDoor_SetMatrices(SECURITYDOOR *door, WORLDINFO_s *world, f32 frame_a, f32 frame_b) {
     nuvec_s pos;
     nuvec_s v = {0.0f, 0.0f, 0.0f};
     i16 rot;
@@ -311,7 +311,7 @@ extern "C" void PlatInstRotate(i32 index, i32 rotate);
 struct MINIANIMPACKET_s;
 void ResetMiniAnimPacket(MINIANIMPACKET_s *packet, i32 animation);
 
-static void FUN_00629f70(SECURITYDOOR_s *o) {
+static void SecurityDoor_Reset(SECURITYDOOR_s *o) {
     i32 i;
     i16 *pi;
     i32 n;
@@ -334,7 +334,7 @@ static void FUN_00629f70(SECURITYDOOR_s *o) {
     o->state = 0;
     o->flags = (o->flags & 0xffb3) | 3;
     o->frame = 1.0f;
-    FUN_00629920(o, WORLD, 1.0f, 1.0f);
+    SecurityDoor_SetMatrices(o, WORLD, 1.0f, 1.0f);
     pi = o->plats;
     n = 5;
     do {
@@ -442,7 +442,7 @@ void SecurityDoors_Reset(void *world_ptr, void *sys_ptr, void *progress_ptr) {
         SECURITYDOOR *door = sys->doors;
         if (door != NULL) {
             for (i32 i = 0; i < sys->count; i++, door++) {
-                FUN_00629f70(door);
+                SecurityDoor_Reset(door);
                 if (progress != NULL && i < 32) {
                     i32 word = i / 32;
                     u32 bit = 1 << (i & 31);
@@ -453,8 +453,8 @@ void SecurityDoors_Reset(void *world_ptr, void *sys_ptr, void *progress_ptr) {
                         door->frame = 1.0f;
                         door->state = 8;
                         door->visitor = 0;
-                        FUN_00629920(door, world, SecurityDoorTypes[door->type].hatch_end_frame,
-                                     SecurityDoorTypes[door->type].leaf_end_frame);
+                        SecurityDoor_SetMatrices(door, world, SecurityDoorTypes[door->type].hatch_end_frame,
+                                                 SecurityDoorTypes[door->type].leaf_end_frame);
                     }
                 }
                 SecurityDoor_PlatsOnOff(door, door->visible);
@@ -635,7 +635,7 @@ void SecurityDoors_LateUpdate(void *world_ptr, void *sys_ptr, f32 dt) {
                     door->state = 8;
                 }
             call_frames:
-                FUN_00629920(door, world, t, 1.0f);
+                SecurityDoor_SetMatrices(door, world, t, 1.0f);
                 break;
         }
         if ((door->flags & 0x4000) && door->guard_id >= 0) {
@@ -1161,7 +1161,7 @@ struct GameObject_s;
 extern GameObject_s *Player[8];
 extern i32 g_unk0095fe94;
 
-i32 FUN_0062bbd0(i16 *id) {
+i32 SecurityDoors_UpdateHint(i16 *id) {
     GameObject_s *o;
     if (Player[0] != NULL && (Player[0]->p54->game_character->flags13c & 0x2000000)) {
         o = Player[0];
@@ -1191,7 +1191,7 @@ void SecurityDoor_Activate(GIZMO *gizmo, i32 active) {
         if (door != NULL) {
             if (active != 0 && !door->active) {
                 i32 visible = door->visible;
-                FUN_00629f70(door);
+                SecurityDoor_Reset(door);
                 door->visible = visible;
                 SecurityDoor_PlatsOnOff(door, door->visible);
             }

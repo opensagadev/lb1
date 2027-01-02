@@ -680,7 +680,7 @@ void Technos_EarlyUpdate(WORLDINFO_s *world) {
 
 // ent in ecx and index in eax: custom convention, reproduces only as a static
 // function with a caller in this file.
-static void FUN_005a72f0(TECHNO_s *ent, i32 index, void *mtx) {
+static void Techno_MakeObjMtx(TECHNO_s *ent, i32 index, void *mtx) {
     i8 axis = ent->type->slots[index].turn_axis;
     if (axis != 0) {
         u16 turn;
@@ -723,7 +723,7 @@ void Technos_Draw(WORLDINFO_s *world) {
             if (i != 3 || (ent->flags8b & 0x10)) {
                 i16 id = ent->type->slots[i].id;
                 if (id != -1 && world->lev_objs[id].active) {
-                    FUN_005a72f0(ent, i, mtx);
+                    Techno_MakeObjMtx(ent, i, mtx);
                     NuSpecialDrawAt(&world->lev_objs[ent->type->slots[i].id].special, (numtx_s *)mtx);
                     if (i == 3 && (ent->flags8b & 1)) {
                         i32 id16 = ent->type->pulse_object;
@@ -1095,7 +1095,7 @@ void Technos_LateUpdate(WORLDINFO_s *world, void *unused, f32 dt) {
         }
         if (techno->fbc > 0.0f) {
             numtx_s mtx;
-            FUN_005a72f0(techno, 3, &mtx);
+            Techno_MakeObjMtx(techno, 3, &mtx);
             AddPulseGameMsg(&mtx.m30, techno->fbc);
         }
 

@@ -448,7 +448,7 @@ fn	fc99c7f8855d130659c198a74b9dea5f	src/gameapi/unk_005e5e60.cpp	int __cdecl Unk
 fn	2926b99d6e0f91661eceaabefcd97151	src/gameapi/unk_005fcc10.cpp	int __cdecl ZipUpFree(struct ZIPUP_s *)
 fn	ce28690cfce55eeca109cbb339752de9	src/gameapi/unk_00639300.cpp	void __cdecl FastWeaponInSfx(struct GameObject_s *)
 fn	993c3ed4be655e4bf44ea3d8998e07a8	src/gameapi/unk_00639300.cpp	void __cdecl FastWeaponOutSfx(struct GameObject_s *)
-fn	508cdc0e565fce309d7c1d0817691f71	src/gameapi/unk_0063fe80.cpp	int __cdecl Collection_IsUnlocked(struct CollectEntry_s *, int, int)
+fn	2cee3b5f72f6ff71f368dea197d73768	src/gameapi/unk_0063fe80.cpp	int __cdecl Collection_IsUnlocked(struct CollectEntry_s *, int, int)
 fn	95420f8bfcea5cf2dd7871569608c8fd	src/gameapi/unk_00642660.cpp	int __cdecl SuperCarry_Walk(struct GameObject_s *, unsigned short, float)
 fn	c772f9698c68c5d87203085dc73b74ac	src/gameapi/unk_00642660.cpp	struct Unk00ad0080 * __cdecl SCSlot_Alloc(void)
 fn	0e7502a20e3152d10382312d2def71fb	src/gameapi/unk_0065e640.cpp	void __cdecl Unk_0065e630(...)

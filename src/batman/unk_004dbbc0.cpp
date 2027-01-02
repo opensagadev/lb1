@@ -163,7 +163,7 @@ static i32 Unk_004dbdc0(void) {
     return ((i32)characterbuffer_end.addr) - ((i32)characterbuffer_base.addr);
 }
 
-f32 FUN_004dbdd0(i32 index) {
+f32 PowerUp_GetPanelY(i32 index) {
     if (index == -1) {
         return g_unk009427d8;
     }
@@ -608,7 +608,7 @@ struct nuhspecial_s;
 i32 DrawPanel3DObject(f32 x, f32 y, f32 z, f32 scale_x, f32 scale_y, f32 scale_z, u16 rotate_x, u16 rotate_y, u16 rotate_z,
                       nuhspecial_s *special, i32 rotate_order, f32 alpha);
 
-void FUN_004dda50(f32 x, f32 y, i32 count, i32 total, f32 scale_x, f32 scale_y, f32 alpha, u16 angle) {
+void DrawTrueHeroBar(f32 x, f32 y, i32 count, i32 total, f32 scale_x, f32 scale_y, f32 alpha, u16 angle) {
     f32 fraction = (f32)(g_unk00942864 * count) / (f32)total;
     const i32 filled = (i32)fraction;
     fraction = NuFmod(fraction, 1.0f);
@@ -794,7 +794,7 @@ i32 DrawHitPoints(GameObject_s *obj_, f32 x, f32 y, f32 scale, f32 scale_factor,
     return result;
 }
 
-void FUN_004de370(f32 y, i32 active0, i32 active1, f32 alpha, i32 *scores) {
+void DrawBonusScore(f32 y, i32 active0, i32 active1, f32 alpha, i32 *scores) {
     i32 in_arcade = Arcade != 0 && (WORLD->area == 0 || (WORLD->area->flags & 0x40) == 0);
     i32 goal = in_arcade ? HubArcadePointGoals[HubArcadeEntries[2].index] : 0;
     char text[32];
@@ -813,7 +813,7 @@ void FUN_004de370(f32 y, i32 active0, i32 active1, f32 alpha, i32 *scores) {
     }
 }
 
-i32 FUN_004de700(GameObject_s *obj) {
+i32 InDoubleScoreZone(GameObject_s *obj) {
     if (WORLD->current_level->flags & 0x800) {
         return 1;
     }
@@ -833,12 +833,12 @@ extern "C" void SmartTextEx(char *text, f32 x, f32 y, f32 z, f32 x_scale, f32 y_
 extern char **TTab;
 extern i16 g_unk009cc9d4;
 
-f32 FUN_004de7a0(void) {
+f32 DoubleScoreAlpha(void) {
     i32 angle = (i32)(NuFmod(GameTimer.time_elapsed_mod_seconds, 0.5f) * 2.0f * 65536.0);
     return (f32)(NuSinApprox(angle) * (f64)0.2f + 0.5);
 }
 
-void FUN_004de800(f32 a) {
+void DrawInDoubleScoreZone(f32 a) {
     i32 angle = (i32)(NuFmod(GameTimer.time_elapsed_mod_seconds, 0.5f) * 2.0f * 65536.0);
     f32 s = (f32)(NuSinApprox(angle) * (f64)0.2f + 0.5);
     i32 alpha = (i32)(s * 128.0 * a);
@@ -854,7 +854,7 @@ u32 Cheat_MultiplyScore(u32 score);
 void DrawMiniKitCount(f32 time, f32 scale, i32 amount, i32 total);
 i32 DrawPanel3DObjectNoAlpha(f32 x, f32 y, f32 z, f32 scale_x, f32 scale_y, f32 scale_z, u16 rotate_x, u16 rotate_y, u16 rotate_z,
                              nuhspecial_s *special, i32 rotate_order);
-void FUN_0061f8c0(i32 id, SUIT_s *name, f32 x, f32 y, f32 z, f32 scale, i32 special_index, f32 alpha_a, f32 alpha_b, i32 draw_icon,
+void DrawCharIcon(i32 id, SUIT_s *name, f32 x, f32 y, f32 z, f32 scale, i32 special_index, f32 alpha_a, f32 alpha_b, i32 draw_icon,
                   nuhspecial_s *special);
 i32 CanDrawCoins(u32 arg);
 char *GameObj_GetName(i32 model, GameObject_s *object, char *buffer, i32 use_file_name);
@@ -949,7 +949,7 @@ static void FUN_004de8f0(i32 paused) {
                 id = (i16)id_PENGUIN_UBOAT;
             }
             visible = object->f120c <= 0.0f || (object->f120c < 2.0f && NuFmod(object->f120c, 0.4f) < (f64)0.2f);
-            FUN_0061f8c0(id, object->p1144, x, status_y, 0.0f, MissionPlayerIconSize, frame_model, alpha, alpha, visible, NULL);
+            DrawCharIcon(id, object->p1144, x, status_y, 0.0f, MissionPlayerIconSize, frame_model, alpha, alpha, visible, NULL);
             if (player == 0) {
                 x = -(ICONX + HudNameOffsetX);
             } else {
@@ -1052,7 +1052,7 @@ static void FUN_004de8f0(i32 paused) {
             if (maximum > 0) {
                 status_y = (STATSPOSY - g_unk0094280c) * NuSinApprox((i32)(builduptime * 16384.0)) + g_unk0094280c;
                 y = status_y + PANEL_COINY;
-                FUN_004dda50(0.0f, y, g_unk00aaf854 != 0 ? maximum : g_unk00aaf86c, maximum, 1.0f, BuildUpScale, 1.0f, 0);
+                DrawTrueHeroBar(0.0f, y, g_unk00aaf854 != 0 ? maximum : g_unk00aaf86c, maximum, 1.0f, BuildUpScale, 1.0f, 0);
             }
             if (SuperStory == 0 && Mission_Active(NULL) == NULL && Arcade == 0 &&
                 ((WORLD->area->flags & 0x10) != 0 ||
@@ -1076,12 +1076,12 @@ static void FUN_004de8f0(i32 paused) {
             }
         }
         if (DoubleScoreTime > 0.0f) {
-            FUN_004de800(DoubleScoreTime);
+            DrawInDoubleScoreZone(DoubleScoreTime);
         }
     }
     if (BonusArea != 0 && WORLD->area != NULL && (WORLD->area->flags & 0x104) == 4) {
-        FUN_004de370(status_y, Player[0] != NULL && (Player[0]->b1fc & 0x80) != 0, Player[1] != NULL && (Player[1]->b1fc & 0x80) != 0, 1.0f,
-                     Arcade != 0 ? g_unk00ad0168 : g_unk00aaf878);
+        DrawBonusScore(status_y, Player[0] != NULL && (Player[0]->b1fc & 0x80) != 0, Player[1] != NULL && (Player[1]->b1fc & 0x80) != 0,
+                       1.0f, Arcade != 0 ? g_unk00ad0168 : g_unk00aaf878);
     }
     if (WORLD->area != NULL && (WORLD->area->flags & 0x40) != 0 && goldbricktime > 0.0f) {
         if (GOLDBRICKPOINTS > 0) {
@@ -1119,7 +1119,7 @@ extern f32 BOSSHEARTY;
 extern f32 BOSSHEARTSIZE;
 extern f32 g_unk0095f6c0;
 extern f32 g_unk0095f6c4;
-void FUN_0061f8c0(i32 id, SUIT_s *zero, f32 x, f32 y, f32 z, f32 scale, i32 a, f32 alpha0, f32 alpha1, i32 one, nuhspecial_s *special);
+void DrawCharIcon(i32 id, SUIT_s *zero, f32 x, f32 y, f32 z, f32 scale, i32 a, f32 alpha0, f32 alpha1, i32 one, nuhspecial_s *special);
 
 static i32 FUN_004dfc30(GameObject_s *obj, GameObject_s *other) {
     f32 alpha;
@@ -1127,10 +1127,10 @@ static i32 FUN_004dfc30(GameObject_s *obj, GameObject_s *other) {
         if (FadeSys.fade == 0.0f) {
             alpha = g_unk009cbae0 != 0 ? 1.0f : statstime;
             if (other != 0) {
-                FUN_0061f8c0(obj->character_id, 0, -g_unk0095f6c4 * 0.5, g_unk0095f6c0, 0.0f, g_unk0095f6c4, 0x86, alpha, alpha, 1, 0);
-                FUN_0061f8c0(other->character_id, 0, g_unk0095f6c4 * 0.5, g_unk0095f6c0, 0.0f, g_unk0095f6c4, 0x86, alpha, alpha, 1, 0);
+                DrawCharIcon(obj->character_id, 0, -g_unk0095f6c4 * 0.5, g_unk0095f6c0, 0.0f, g_unk0095f6c4, 0x86, alpha, alpha, 1, 0);
+                DrawCharIcon(other->character_id, 0, g_unk0095f6c4 * 0.5, g_unk0095f6c0, 0.0f, g_unk0095f6c4, 0x86, alpha, alpha, 1, 0);
             } else {
-                FUN_0061f8c0(obj->character_id, 0, 0.0f, g_unk0095f6c0, 0.0f, g_unk0095f6c4, 0x86, alpha, alpha, 1, 0);
+                DrawCharIcon(obj->character_id, 0, 0.0f, g_unk0095f6c0, 0.0f, g_unk0095f6c4, 0x86, alpha, alpha, 1, 0);
             }
             DrawHitPoints(obj, 0.0f, BOSSHEARTY, BOSSHEARTSIZE, 1.0f, 0, alpha, 1, (struct HEARTPOS_s *)&g_unk0095f6f8);
             return 1;
@@ -1153,7 +1153,7 @@ f32 SeekLinearF(f32 current, f32 target, f32 step);
 extern f32 FRAMETIME;
 extern f32 g_unk0095f6c0;
 extern f32 g_unk0095f6c4;
-void FUN_0061f8c0(i32 id, struct SUIT_s *name, f32 x, f32 y, f32 z, f32 scale, i32 special_index, f32 alpha_a, f32 alpha_b, i32 draw_icon,
+void DrawCharIcon(i32 id, struct SUIT_s *name, f32 x, f32 y, f32 z, f32 scale, i32 special_index, f32 alpha_a, f32 alpha_b, i32 draw_icon,
                   NUHSPECIAL *special);
 extern "C" void Text3D(char *text, f32 x, f32 y, f32 z, f32 x_scale, f32 y_scale, f32 z_scale, u32 alignment, u8 red, u8 green, u8 blue);
 
@@ -1195,7 +1195,7 @@ void FUN_004dfe30(i16 *targets, char *defeated, f32 *values, i32 count, f32 y_of
                 x = (f32)((f64)spacing * 0.5 + x);
             }
         }
-        FUN_0061f8c0(targets[i], 0, x, y, 0.0f, size, 0x86, values[i], values[i], 1, 0);
+        DrawCharIcon(targets[i], 0, x, y, 0.0f, size, 0x86, values[i], values[i], 1, 0);
         x += spacing;
     }
 }
@@ -1274,9 +1274,9 @@ void FUN_004e0060(i16 *targets, u8 *counts, i32 count, u8 reset, void *special) 
         alpha_target = (f32)meleeTarg_localCount[i] / (f32)meleeTarg_maxCount[i] * 2.0f;
         meleeTarg_alpha[i] = SeekLinearF(meleeTarg_alpha[i], alpha_target, 0.005f);
         if (special != 0) {
-            FUN_0061f8c0(targets[i], 0, x, y, 0.0f, icon_scale, 0x86, meleeTarg_alpha[i], meleeTarg_alpha[i], 1, (nuhspecial_s *)special);
+            DrawCharIcon(targets[i], 0, x, y, 0.0f, icon_scale, 0x86, meleeTarg_alpha[i], meleeTarg_alpha[i], 1, (nuhspecial_s *)special);
         } else {
-            FUN_0061f8c0(targets[i], 0, x, y, 0.0f, icon_scale, 0x86, meleeTarg_alpha[i], meleeTarg_alpha[i], 1, 0);
+            DrawCharIcon(targets[i], 0, x, y, 0.0f, icon_scale, 0x86, meleeTarg_alpha[i], meleeTarg_alpha[i], 1, 0);
         }
         x += step;
     }
@@ -1298,10 +1298,10 @@ void FUN_004e05c0(i16 *targets, u8 *dimmed, f32 *values, i32 count) {
     for (i = 0; i < count; ++i) {
         f32 y = (i & 1) != 0 ? offset + g_unk0094287c : g_unk0094287c - offset;
         if (values != 0) {
-            FUN_0061f8c0(targets[i], 0, x, y, 0.0f, size, 0x86, values[i], values[i], 1, 0);
+            DrawCharIcon(targets[i], 0, x, y, 0.0f, size, 0x86, values[i], values[i], 1, 0);
         } else {
             f32 alpha = dimmed[i] != 0 ? 0.25f : 1.0f;
-            FUN_0061f8c0(targets[i], 0, x, y, 0.0f, size, 0x86, alpha, alpha, 1, 0);
+            DrawCharIcon(targets[i], 0, x, y, 0.0f, size, 0x86, alpha, alpha, 1, 0);
         }
         x += spacing;
     }
@@ -1310,7 +1310,7 @@ void FUN_004e05c0(i16 *targets, u8 *dimmed, f32 *values, i32 count) {
 struct nuhspecial_s;
 i32 NuSpecialExistsFn(nuhspecial_s *special);
 
-void FUN_004e07b0(i16 *ids, nuvec_s *flags_, f32 *alphas, i32 count, void *normal, void *special) {
+void DrawMeleeTargetsSpecials(i16 *ids, nuvec_s *flags_, f32 *alphas, i32 count, void *normal, void *special) {
     nuvec_s *flags = flags_;
     i32 i = 0;
     i32 has_special = 0;
@@ -1336,17 +1336,17 @@ void FUN_004e07b0(i16 *ids, nuvec_s *flags_, f32 *alphas, i32 count, void *norma
         for (; i < count; i++) {
             if (alphas != 0) {
                 if (has_special != 0 && ((u8 *)flags)[i] != 0) {
-                    FUN_0061f8c0(ids[i], 0, x, y, 0.0f, icon_scale, 0x86, alphas[i], alphas[i], 1, (nuhspecial_s *)special);
+                    DrawCharIcon(ids[i], 0, x, y, 0.0f, icon_scale, 0x86, alphas[i], alphas[i], 1, (nuhspecial_s *)special);
                 } else {
-                    FUN_0061f8c0(ids[i], 0, x, y, 0.0f, icon_scale, 0x86, alphas[i], alphas[i], 1, (nuhspecial_s *)normal);
+                    DrawCharIcon(ids[i], 0, x, y, 0.0f, icon_scale, 0x86, alphas[i], alphas[i], 1, (nuhspecial_s *)normal);
                 }
             } else {
                 f32 a = ((u8 *)flags)[i] != 0 ? 0.25f : 1.0f;
-                FUN_0061f8c0(ids[i], 0, x, y, 0.0f, icon_scale, 0x86, a, a, 1, 0);
+                DrawCharIcon(ids[i], 0, x, y, 0.0f, icon_scale, 0x86, a, a, 1, 0);
                 if (has_special != 0 && ((u8 *)flags)[i] != 0) {
-                    FUN_0061f8c0(ids[i], 0, x, y, 0.0f, icon_scale, 0x86, a, a, 1, (nuhspecial_s *)special);
+                    DrawCharIcon(ids[i], 0, x, y, 0.0f, icon_scale, 0x86, a, a, 1, (nuhspecial_s *)special);
                 } else {
-                    FUN_0061f8c0(ids[i], 0, x, y, 0.0f, icon_scale, 0x86, a, a, 1, (nuhspecial_s *)normal);
+                    DrawCharIcon(ids[i], 0, x, y, 0.0f, icon_scale, 0x86, a, a, 1, (nuhspecial_s *)normal);
                 }
             }
             x += step;
@@ -1354,7 +1354,7 @@ void FUN_004e07b0(i16 *ids, nuvec_s *flags_, f32 *alphas, i32 count, void *norma
     }
 }
 
-void FUN_004e0af0(i32 value, i32 flag, i32 reset) {
+void DrawTimer(i32 value, i32 flag, i32 reset) {
     char buf[16];
     if (reset != 0) {
         g_unk00942890 = 1.0f;
@@ -1431,7 +1431,7 @@ void FUN_0063e110(f32 a);
 void NuRndrClear(i32 clear_flags, i32 background_colour, f32 alpha);
 extern "C" void DrawPauseFade(void);
 void DrawPanel(void);
-void FUN_006ef3a0(i32 mode);
+void NuPrimSetCoordinateSystem(i32 mode);
 void FUN_006f5af0(u32 primitive_type, u32 vertex_format, struct PrimMtl *material);
 void NuPrim2DAddXYZ(f32 x, f32 y, f32 z);
 void NuPrimFlushCount(void);
@@ -1505,7 +1505,7 @@ GameObject_s *Mission_FindTarget(MISSIONSYS *ms, u64 *mask);
 extern "C" f32 NuFsqrt(f32 f);
 void CS_DrawSubtitle(void);
 void CS_DrawSubtitles(void);
-void FUN_00616840(void);
+void Minicam_DrawPanel(void);
 extern "C" void DebrisDraw(i32 unused, i32 pass);
 void GizmoSysPanelDraw(GIZMOSYS_s *gizmo_sys, void *world, f32 delta_time);
 void Hint_Draw(i32 viewport);
@@ -1649,7 +1649,7 @@ void DrawPanel(void) {
                             distance = 10.0f;
                         }
                         alpha = (1.0 - distance / 10.0) * alpha;
-                        FUN_0061f8c0(MissionSys->missions[MissionSys->active_mission->index].find_character, 0, 0.0f, 0.055f - y, 0.0f,
+                        DrawCharIcon(MissionSys->missions[MissionSys->active_mission->index].find_character, 0, 0.0f, 0.055f - y, 0.0f,
                                      0.25f, 0x86, alpha, alpha, 1, 0);
                     }
                 }
@@ -1716,7 +1716,7 @@ void DrawPanel(void) {
         CS_DrawSubtitles();
         CS_DrawSubtitle();
     } else {
-        FUN_00616840();
+        Minicam_DrawPanel();
         if (WORLD->current_level->draw_panel != NULL || (WORLD->current_level->flags & 2) != 0) {
             for (player_index = 0; player_index < 8; ++player_index) {
                 if (Player[player_index] != NULL && (Player[player_index]->b1fc & 0x80) != 0 && g_unk009c9e2c != 0) {

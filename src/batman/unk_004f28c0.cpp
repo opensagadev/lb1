@@ -100,7 +100,7 @@ __declspec(noinline) static f32 FUN_004f2b60(f32 value) {
 
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
-void FUN_004f2bc0(WORLDINFO_s *world) {
+void Sonar_InitBats(WORLDINFO_s *world) {
     if (0) {
         // Something in this object calls these and the call is optimised out: the
         // original has a copy of each. Which function it is isn't known.

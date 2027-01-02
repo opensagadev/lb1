@@ -303,15 +303,15 @@ void ViewCamSetActive(void *cam, i32 flag) {
     }
 }
 
-void *GetUnk00935168() {
+void *ViewCamGetMode() {
     return g_unk00935168v.mode;
 }
 
-i32 GetUnk0093518c() {
+i32 ViewCamGetGamePad() {
     return (i32)g_unk00935168v.pad;
 }
 
-nuvec_s *GetUnk0093516cPtr() {
+nuvec_s *ViewCamGetTgt() {
     return &g_unk00935168v.target;
 }
 
@@ -468,7 +468,7 @@ void Unk_00419f80(void) {
 
 struct GameObject_s;
 
-i32 FUN_00419f90(GameObject_s *o_) {
+i32 GoingForwardsAlongNarrowSock(GameObject_s *o_) {
     GameObject_s *o = o_;
     if (o->in_narrow_socket != 0) {
         u16 a = o->sock_position.midpoint_rotation.y;
@@ -560,7 +560,7 @@ extern u8 set_cutscenecammtx;
 extern u8 CutSceneCameraCTRL;
 extern f32 cutscenecam_focalLength;
 
-i32 Unk_004963e0(void);
+i32 Hub_MiniKitCam(void);
 void CamResetFloats_005a1700(GAMECAMERA_s *cam);
 void CamPadSway_005a1750(GAMECAMERA_s *cam);
 void MakePlayPlanes(GAMECAMERA_s *camera);
@@ -666,7 +666,7 @@ void MoveGameCamera(GAMECAMERA_s *cam) {
         if (g_unk00935168v.pad != 0) {
             cam->mode = 5;
         }
-        if ((menu == 0xe || menu == 0xf) && Unk_004963e0() != 0) {
+        if ((menu == 0xe || menu == 0xf) && Hub_MiniKitCam() != 0) {
             cam->mode = 10;
         } else if (menu == 8 && WORLD->level_splines->mission_cam != 0) {
             cam->mode = 6;
@@ -1015,7 +1015,7 @@ void MoveGameCamera(GAMECAMERA_s *cam) {
                 FUN_00611cf0(&pos, &target);
                 break;
             case 10: {
-                nugspline_s *spline = (nugspline_s *)Unk_004963e0();
+                nugspline_s *spline = (nugspline_s *)Hub_MiniKitCam();
                 pos = spline->pts[0];
                 target = spline->pts[1];
                 if (g_unk009c8718 != 0) {

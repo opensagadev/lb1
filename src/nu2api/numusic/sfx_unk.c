@@ -2086,9 +2086,9 @@ void NuVecScale(NUVEC *out, NUVEC *v, f32 s);
 
 extern i32 debrisseed;
 
-void FUN_00692890(NUVEC *out, NUVEC *v, NUMTX *m);
+void NuVecMtxTransformVU0(NUVEC *out, NUVEC *v, NUMTX *m);
 
-void FUN_006eea30(DEBRIS_INFO *effect);
+void GenericDebinfoDmaTypeUpdate(DEBRIS_INFO *effect);
 
 // from saga-pc gameapi/gameliball.cpp
 DEBRISPARTICLE *GenDebIndex(DEBRISKEY *key, DEBRIS_INFO *effect, float time) {
@@ -2111,7 +2111,7 @@ DEBRISPARTICLE *GenDebIndex(DEBRISKEY *key, DEBRIS_INFO *effect, float time) {
     random_position.x = NuRandFloatSeeded((u32 *)&debrisseed) * 2.0f * effect->emitter_random_extent.x - effect->emitter_random_extent.x;
     random_position.y = NuRandFloatSeeded((u32 *)&debrisseed) * 2.0f * effect->emitter_random_extent.y - effect->emitter_random_extent.y;
     random_position.z = NuRandFloatSeeded((u32 *)&debrisseed) * 2.0f * effect->emitter_random_extent.z - effect->emitter_random_extent.z;
-    FUN_00692890(&random_position, &random_position, &key->emitter_orientation);
+    NuVecMtxTransformVU0(&random_position, &random_position, &key->emitter_orientation);
     particle->position.x = random_position.x + displacement.x;
     particle->position.y = random_position.y + displacement.y;
     particle->position.z = random_position.z + displacement.z;
@@ -2120,7 +2120,7 @@ DEBRISPARTICLE *GenDebIndex(DEBRISKEY *key, DEBRIS_INFO *effect, float time) {
     random_position.y =
         (NuRandFloatSeeded((u32 *)&debrisseed) * 2.0f * effect->rotor_speed_x - effect->rotor_speed_x) + effect->momentum_base;
     random_position.z = NuRandFloatSeeded((u32 *)&debrisseed) * 2.0f * effect->rotor_speed_y - effect->rotor_speed_y;
-    FUN_00692890(&random_position, &random_position, &key->emitter_orientation);
+    NuVecMtxTransformVU0(&random_position, &random_position, &key->emitter_orientation);
     particle->momentum.x = random_position.x;
     particle->momentum.y = random_position.y;
     particle->momentum.z = random_position.z;
@@ -2148,7 +2148,7 @@ DEBRISPARTICLE *GenDebIndex(DEBRISKEY *key, DEBRIS_INFO *effect, float time) {
     }
 
     if (effect->native_data == NULL) {
-        FUN_006eea30(effect);
+        GenericDebinfoDmaTypeUpdate(effect);
     }
     return particle;
 }
@@ -2186,7 +2186,7 @@ DEBRISPARTICLE *GenDebIndexRadial(DEBRISKEY *key, DEBRIS_INFO *effect, float tim
     vector.x = 0.0f;
     NuVecRotateZ(&vector, &vector, angle_z);
     NuVecRotateY(&vector, &vector, angle_y);
-    FUN_00692890(&vector, &vector, &key->emitter_orientation);
+    NuVecMtxTransformVU0(&vector, &vector, &key->emitter_orientation);
     particle->position.x = vector.x;
     particle->position.y = vector.y;
     particle->position.z = vector.z;
@@ -2196,7 +2196,7 @@ DEBRISPARTICLE *GenDebIndexRadial(DEBRISKEY *key, DEBRIS_INFO *effect, float tim
     vector.x = 0.0f;
     NuVecRotateZ(&vector, &vector, angle_z);
     NuVecRotateY(&vector, &vector, angle_y);
-    FUN_00692890(&vector, &vector, &key->emitter_orientation);
+    NuVecMtxTransformVU0(&vector, &vector, &key->emitter_orientation);
     particle->momentum.x = vector.x;
     particle->momentum.y = vector.y;
     particle->momentum.z = vector.z;
@@ -2220,7 +2220,7 @@ DEBRISPARTICLE *GenDebIndexRadial(DEBRISKEY *key, DEBRIS_INFO *effect, float tim
         copy->start_time += (f32)(trail + 1) * effect->trail_time;
     }
     if (effect->native_data == NULL) {
-        FUN_006eea30(effect);
+        GenericDebinfoDmaTypeUpdate(effect);
     }
     return particle;
 }
@@ -2254,7 +2254,7 @@ DEBRISPARTICLE *GenDebIndexRadialRotor(DEBRISKEY *key, DEBRIS_INFO *effect, floa
     vector.x = 0.0f;
     NuVecRotateZ(&vector, &vector, angle_z);
     NuVecRotateY(&vector, &vector, angle_y);
-    FUN_00692890(&vector, &vector, &key->emitter_orientation);
+    NuVecMtxTransformVU0(&vector, &vector, &key->emitter_orientation);
     particle->position.x = vector.x;
     particle->position.y = vector.y;
     particle->position.z = vector.z;
@@ -2264,7 +2264,7 @@ DEBRISPARTICLE *GenDebIndexRadialRotor(DEBRISKEY *key, DEBRIS_INFO *effect, floa
     vector.x = 0.0f;
     NuVecRotateZ(&vector, &vector, angle_z);
     NuVecRotateY(&vector, &vector, angle_y);
-    FUN_00692890(&vector, &vector, &key->emitter_orientation);
+    NuVecMtxTransformVU0(&vector, &vector, &key->emitter_orientation);
     particle->momentum.x = vector.x;
     particle->momentum.y = vector.y;
     particle->momentum.z = vector.z;
@@ -2288,7 +2288,7 @@ DEBRISPARTICLE *GenDebIndexRadialRotor(DEBRISKEY *key, DEBRIS_INFO *effect, floa
         copy->start_time += (f32)(trail + 1) * effect->trail_time;
     }
     if (effect->native_data == NULL) {
-        FUN_006eea30(effect);
+        GenericDebinfoDmaTypeUpdate(effect);
     }
     if (effect->rotor_speed_x == 0.0f) {
         key->emitter_rotation_x = 0;
@@ -2340,7 +2340,7 @@ DEBRISPARTICLE *GenDebIndexImprovedRadial(DEBRISKEY *key, DEBRIS_INFO *effect, f
     vector.y = 0.0f;
     NuVecRotateZ(&vector, &vector, angle_z);
     NuVecRotateY(&vector, &vector, angle_y);
-    FUN_00692890(&vector, &vector, &key->emitter_orientation);
+    NuVecMtxTransformVU0(&vector, &vector, &key->emitter_orientation);
     particle->position.x = vector.x;
     particle->position.y = vector.y;
     particle->position.z = vector.z;
@@ -2350,7 +2350,7 @@ DEBRISPARTICLE *GenDebIndexImprovedRadial(DEBRISKEY *key, DEBRIS_INFO *effect, f
     vector.y = 0.0f;
     NuVecRotateZ(&vector, &vector, angle_z);
     NuVecRotateY(&vector, &vector, angle_y);
-    FUN_00692890(&vector, &vector, &key->emitter_orientation);
+    NuVecMtxTransformVU0(&vector, &vector, &key->emitter_orientation);
     particle->momentum.x = vector.x;
     particle->momentum.y = vector.y;
     particle->momentum.z = vector.z;
@@ -2374,7 +2374,7 @@ DEBRISPARTICLE *GenDebIndexImprovedRadial(DEBRISKEY *key, DEBRIS_INFO *effect, f
         copy->start_time += (f32)(trail + 1) * effect->trail_time;
     }
     if (effect->native_data == NULL) {
-        FUN_006eea30(effect);
+        GenericDebinfoDmaTypeUpdate(effect);
     }
     return particle;
 }
@@ -2419,7 +2419,7 @@ DEBRISPARTICLE *GenDebIndexRadialStar(DEBRISKEY *key, DEBRIS_INFO *effect, float
     vector.x = 0.0f;
     NuVecRotateZ(&vector, &vector, angle_z);
     NuVecRotateY(&vector, &vector, angle_y);
-    FUN_00692890(&vector, &vector, &key->emitter_orientation);
+    NuVecMtxTransformVU0(&vector, &vector, &key->emitter_orientation);
     particle->position.x = vector.x;
     particle->position.y = vector.y;
     particle->position.z = vector.z;
@@ -2429,7 +2429,7 @@ DEBRISPARTICLE *GenDebIndexRadialStar(DEBRISKEY *key, DEBRIS_INFO *effect, float
     vector.x = 0.0f;
     NuVecRotateZ(&vector, &vector, angle_z);
     NuVecRotateY(&vector, &vector, angle_y);
-    FUN_00692890(&vector, &vector, &key->emitter_orientation);
+    NuVecMtxTransformVU0(&vector, &vector, &key->emitter_orientation);
     particle->momentum.x = vector.x;
     particle->momentum.y = vector.y;
     particle->momentum.z = vector.z;
@@ -2453,7 +2453,7 @@ DEBRISPARTICLE *GenDebIndexRadialStar(DEBRISKEY *key, DEBRIS_INFO *effect, float
         copy->start_time += (f32)(trail + 1) * effect->trail_time;
     }
     if (effect->native_data == NULL) {
-        FUN_006eea30(effect);
+        GenericDebinfoDmaTypeUpdate(effect);
     }
     return particle;
 }
@@ -3850,7 +3850,7 @@ void DebrisReScale(i32 effect_index, f32 scale) {
     }
     effect->jib_x_amplitude *= scale;
     effect->jib_y_amplitude *= scale;
-    FUN_006eea30(effect);
+    GenericDebinfoDmaTypeUpdate(effect);
 }
 
 typedef struct DebColView {
@@ -3871,7 +3871,7 @@ void DebrisReColour(i32 index, i32 r, i32 g, i32 b) {
                 e->col[i][1] = (u8)(e->col[i][1] * fg);
                 e->col[i][2] = (u8)(e->col[i][2] * fb);
             }
-            FUN_006eea30((DEBRIS_INFO *)e);
+            GenericDebinfoDmaTypeUpdate((DEBRIS_INFO *)e);
         }
     }
 }

@@ -510,7 +510,7 @@ i32 Game_100PercentComplete();
 COLLECTID *CollectIDUnlocked(i32);
 int FUN_004e5a30();
 
-int FUN_005d5130(Unk004e59a0Ent *s) {
+int ShopHint_AvailableToBuy(Unk004e59a0Ent *s) {
     char k = (char)s->b2;
     if (k == 1) {
         if (s->area != 0) {

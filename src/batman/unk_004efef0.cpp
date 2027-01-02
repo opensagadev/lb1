@@ -224,7 +224,7 @@ extern "C" void NewTerrPlatformsOff(void);
 extern "C" void NuVecRotateZ(nuvec_s *out, nuvec_s *in, i32 a);
 void FindAnglesZX(nuvec_s *normal, u16 *x_rotation, u16 *z_rotation);
 f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height, i32 terrain_mask);
-void FUN_0063e230(void *c, RTL_DATA *b, void *a);
+void ResetLights(void *c, RTL_DATA *b, void *a);
 extern "C" nuvec_s ShadNorm;
 extern "C" f32 ShadRoofY;
 extern nuvec_s v010;
@@ -289,7 +289,7 @@ static void FUN_004f0700(SIGNAL *s) {
     NuMtxRotateZ(&s->mtx, s->ang6c);
     NuMtxRotateX(&s->mtx, s->ang6a);
     NuMtxTranslate(&s->mtx, &s->position);
-    FUN_0063e230(&s->position, &s->rtl, WorldInfo_CurrentlyActive()->rtl_set);
+    ResetLights(&s->position, &s->rtl, WorldInfo_CurrentlyActive()->rtl_set);
     Signal_ResetAnim(s);
 }
 
@@ -318,7 +318,7 @@ static void Signals_Reset(WORLDINFO_s *w, i32 unused, char *data) {
 }
 
 extern GameObject_s *Player[8];
-SUIT_s *Unk_FindItemByIds(i32 id);
+SUIT_s *Suit_GetDefault(i32 id);
 
 i32 Singals_UpdateHint(i16 *type) {
     WORLDINFO_s *w = WorldInfo_CurrentlyActive();
@@ -338,10 +338,10 @@ i32 Singals_UpdateHint(i16 *type) {
             case 0x195:
                 for (j = 0; j < 8; j++) {
                     if (Player[j] != NULL && (Player[j]->flags1fc & 0x1000) != 0 && Player[j]->b257 == 0 &&
-                        (Player[j]->flags1fc & 0x80) != 0 && Player[j]->p1144 != Unk_FindItemByIds(Player[j]->character_id) &&
+                        (Player[j]->flags1fc & 0x80) != 0 && Player[j]->p1144 != Suit_GetDefault(Player[j]->character_id) &&
                         NuVecDistSqr(&item->position, &Player[j]->collision_position, NULL) < 2.25f && item->active && item->visible) {
                         u16 id = Player[j]->character_id;
-                        if ((u16)item->character_id == id && item->suit == Unk_FindItemByIds((i16)id)) {
+                        if ((u16)item->character_id == id && item->suit == Suit_GetDefault((i16)id)) {
                             return 1;
                         }
                     }
@@ -439,7 +439,7 @@ static void Signals_LateUpdate(WORLDINFO_s *world) {
                 if (s->cnt > 0) {
                     s->cnt = s->cnt - 1;
                 }
-                FUN_0063e230(&s->position, &s->rtl, world->rtl_set);
+                ResetLights(&s->position, &s->rtl, world->rtl_set);
                 if (s->character_id != -1) {
                     if (s->b74 == 'b') {
                         i16 m = apicharsys->playermodelids[id_BATMAN];

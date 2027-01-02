@@ -1940,7 +1940,7 @@ void FUN_00645ef0(WORLDINFO_s *world, GameObject_s *object) {
     }
 }
 
-i32 FUN_00646eb0(GameObject_s *obj) {
+i32 SuperCarry_UpdateHint(GameObject_s *obj) {
     if (obj->anim_packet[14] == 0) {
         i32 context = LEGOCONTEXT_SUPERCARRY;
         if (context != -1) {

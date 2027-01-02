@@ -450,7 +450,7 @@ void GameObjectOrigin(GameObject_s *object) {
 // GameObject_s with the fields only GameObjectRotation uses (saga names).
 
 void Unk631010(GameObject_s *obj, f32 *m, nuvec_s *out);
-f32 FUN_004b8940(GameObject_s *obj, f32 *out);
+f32 GetVehicleHoverHeight(GameObject_s *obj, f32 *out);
 void FUN_005adef0(GameObject_s *obj, f32 *out);
 void FindAnglesZX(nuvec_s *normal, u16 *x_rotation, u16 *z_rotation);
 i32 RotDiff(u16 current, u16 target);
@@ -634,7 +634,7 @@ void GameObjectRotation(GameObject_s *object, i32 mode) {
     alignment = 0;
     if (object->b15c2 == 2 &&
         (((object->p54->model_flags & 0x100) != 0 && !vehicle) || ((flags & 0x200000) != 0 && !vehicle) || surface_slide || sliding)) {
-        f32 hover = (object->p54->model_flags & 0x2000) != 0 ? FUN_004b8940(object, NULL) : game->hover_height;
+        f32 hover = (object->p54->model_flags & 0x2000) != 0 ? GetVehicleHoverHeight(object, NULL) : game->hover_height;
         if (hover > 0.0f) {
             if (object->f21c != 2000000.0f) {
                 f32 limit = 2.5 * hover;

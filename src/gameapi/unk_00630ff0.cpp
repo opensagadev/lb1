@@ -374,7 +374,7 @@ i32 GCData_GetSfxId(i32 index) {
 extern i32 g_unk0095f5ac;
 extern i32 g_unk0095f574;
 
-i32 FUN_00631c00(GameObject_s *o) {
+i32 Vehicle_IsTurning(GameObject_s *o) {
     if (o->character_context != -1) {
         if (o->character_context == g_unk0095f5ac) {
             return 1;

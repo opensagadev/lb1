@@ -165,7 +165,7 @@ struct nuhspecial_s;
 nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp);
 extern f32 NuSpecialGetOriginRadius(nuhspecial_s *sp);
 
-static nuvec_s *Unk_004fc480(void *obj, u8 type, f32 *radius) {
+static nuvec_s *GetTorpTargetPositionAndRadius(void *obj, u8 type, f32 *radius) {
     if (obj != NULL) {
         switch (type) {
             case 1:
@@ -344,7 +344,7 @@ void Torpedo_UpdateJobbies(struct GameObject_s *obj) {
     }
 }
 
-void *Unk_004fcca0(WORLDINFO_s *world, nuvec_s *pos, f32 radius, u8 *out_type, u64 mask, GameObject_s *self) {
+void *FindNearestTorpTarget(WORLDINFO_s *world, nuvec_s *pos, f32 radius, u8 *out_type, u64 mask, GameObject_s *self) {
     void *result;
     u8 type;
     f32 best;
@@ -437,7 +437,7 @@ void *Unk_004fcca0(WORLDINFO_s *world, nuvec_s *pos, f32 radius, u8 *out_type, u
 
 extern NUVEC v000;
 
-void FUN_006858a0(numtx_s *m, i32 angle, NUVEC *axis);
+void NuMtxSetRotationAxis(numtx_s *m, i32 angle, NUVEC *axis);
 
 float SeekLinearF(float current, float target, float step);
 void FindAnglesXY(nuvec_s *direction, u16 *x_rotation, u16 *y_rotation);
@@ -474,7 +474,7 @@ void HomeNearestTorpTarget(bolt_s *bolt, TORPEDOPACKET_s *packet) {
         target_type = packet->target_type;
         target = packet->target;
     } else {
-        target = Unk_004fcca0(WORLD, &bolt->position, range * range, &target_type, bolt->flags, bolt->owner);
+        target = FindNearestTorpTarget(WORLD, &bolt->position, range * range, &target_type, bolt->flags, bolt->owner);
     }
     if (target != NULL) {
         switch (target_type) {
@@ -515,7 +515,7 @@ void HomeNearestTorpTarget(bolt_s *bolt, TORPEDOPACKET_s *packet) {
             NuMtxSetIdentity((numtx_s *)matrix);
             angles[0] = target_x;
             angles[1] = target_y;
-            FUN_006921b0((numtx_s *)matrix, angles);
+            NuMtxSetRotationXYVU0((numtx_s *)matrix, angles);
             NuVecMtxRotate(&bolt->velocity, &bolt->velocity, (numtx_s *)matrix);
             NuVecNorm(&bolt->direction, &bolt->velocity);
             f64 lifetime = (f64)bolt->time + (f64)travel_time;
@@ -576,7 +576,7 @@ void Torpedo_Ricochet(bolt_s *bolt, TORPEDOPACKET_s *packet) {
         dot = NuVecDot(&packet->ricochet_position, &bolt->velocity);
         ratio = NuFdiv(dot, lengths);
         angle = NuACos(ratio);
-        FUN_006858a0((numtx_s *)matrix, 2 * (0x4000 - angle), &axis);
+        NuMtxSetRotationAxis((numtx_s *)matrix, 2 * (0x4000 - angle), &axis);
         NuVecMtxRotate(&bolt->velocity, &bolt->velocity, (numtx_s *)matrix);
         NuVecScale(&bolt->velocity, &bolt->velocity, 0.8f);
         bolt->speed = (f32)(bolt->speed * (f64)0.8f);
@@ -601,7 +601,7 @@ void TorpedoHitTarget(bolt_s *bolt, TORPEDOPACKET_s *packet) {
         return;
     }
     if (packet->target != NULL) {
-        target_position = Unk_004fc480(packet->target, packet->target_type, &radius);
+        target_position = GetTorpTargetPositionAndRadius(packet->target, packet->target_type, &radius);
         if (target_position != NULL) {
             NuVecSub(&delta, target_position, &bolt->position);
             if (NuVecMagSqr(&delta) < radius * radius) {
@@ -615,12 +615,12 @@ void TorpedoHitTarget(bolt_s *bolt, TORPEDOPACKET_s *packet) {
 
 void HomeNearestTorpTarget(bolt_s *bolt, TORPEDOPACKET_s *packet);
 void Bolt_End(struct bolt_s *bolt, i32 run_callback);
-i32 FUN_005eb130(bolt_s *bolt, nuvec_s *points, nuvec_s *minimum, nuvec_s *maximum, f32 radius, u8 *flags);
+i32 Bolt_HitGameObjects(bolt_s *bolt, nuvec_s *points, nuvec_s *minimum, nuvec_s *maximum, f32 radius, u8 *flags);
 
 void Unk_004fd9a0(void) {
 }
 
-void Unk_004fd9b0(bolt_s *bolt) {
+void Torpedo_InitBolt(bolt_s *bolt) {
     TORPEDOPACKET_s *packet;
 
     packet = bolt->owner != NULL && bolt->owner->torpedo != NULL ? bolt->owner->torpedo : (TORPEDOPACKET_s *)GetTurretTorpedoPacket();
@@ -644,7 +644,7 @@ void Torpedo_UpdateBolt(bolt_s *bolt) {
     HomeNearestTorpTarget(bolt, packet);
 
     if (packet->target != NULL) {
-        nuvec_s *target = Unk_004fc480(packet->target, packet->target_type, &radius);
+        nuvec_s *target = GetTorpTargetPositionAndRadius(packet->target, packet->target_type, &radius);
         if (target != NULL) {
             NUVEC diff;
             NuVecSub(&diff, target, &bolt->position);
@@ -661,7 +661,7 @@ void Torpedo_UpdateBolt(bolt_s *bolt) {
         offset.z = bolt->collision_radius * 2.0f;
         NuVecMtxRotate(&offset, &offset, &bolt->orientation);
         NuVecSub(&points, &bolt->position, &offset);
-        if (!FUN_005eb130(bolt, &points, &bolt->bounds_min, &bolt->bounds_max, bolt->collision_radius, 0)) {
+        if (!Bolt_HitGameObjects(bolt, &points, &bolt->bounds_min, &bolt->bounds_max, bolt->collision_radius, 0)) {
             Torpedo_Ricochet(bolt, packet);
         }
     }
@@ -687,7 +687,7 @@ void NewRumbleAllPlayers(float strength, float duration, i32 frames, i32);
 EXPLOSION *AddExplosion(nuvec_s *position, float radius, float strength, GameObject_s *object, i32 effect, i32 flags, i32 b);
 i32 qrand(void);
 
-void FUN_004fdc00(bolt_s *bolt) {
+void Torpedo_EndBolt(bolt_s *bolt) {
     TORPEDOPACKET_s *packet;
     if (bolt->owner == NULL || (packet = bolt->owner->torpedo) == NULL) {
         packet = (TORPEDOPACKET_s *)GetTurretTorpedoPacket();
@@ -712,7 +712,7 @@ extern u16 id_RIDDLERJET;
 bolt_s *Bolt_Add(struct BoltObj_s *owner, NUVEC *position, NUMTX *matrix, i32 type_id, u32 hit_flags);
 void Hint_SetComplete(i32 id);
 
-void FUN_004fdce0(GameObject_s *obj) {
+void Torpedo_Shoot(GameObject_s *obj) {
     nuvec_s pos;
     f32 m[16];
     bolt_s *bolt;
@@ -751,7 +751,7 @@ void FUN_004fdce0(GameObject_s *obj) {
     }
 }
 
-int Unk_004fdf00(numtx_s *mtx) {
+int PartDraw_Torp(numtx_s *mtx) {
     int r = PartDraw_Flickerer((PART_s *)mtx);
     if (r != 0) {
         if (WORLD->lev_objs[110].active != 0) {
@@ -821,7 +821,7 @@ static __forceinline i32 Unk_AnyPlayerTargeting(u16 model) {
     return 0;
 }
 
-i32 FUN_004fdfa0(i16 *id) {
+i32 TorpedoUpdate_Hint(i16 *id) {
     switch (*id) {
         case 0x1f2:
             if (VehicleArea != 0 && Unk_AnyPlayerTargeting(id_PENGUIN_UBOAT)) {
@@ -985,7 +985,7 @@ void TorpedoCode(GameObject_s *obj, i32 fire, f32 fire_cooldown) {
         target = obj->torpedo->target;
         target_type = obj->torpedo->target_type;
     } else {
-        target = Unk_004fcca0(WORLD, &obj->position, range, &target_type, type->flags, obj);
+        target = FindNearestTorpTarget(WORLD, &obj->position, range, &target_type, type->flags, obj);
     }
     if (target != NULL) {
         if (target == obj->torpedo->target) {

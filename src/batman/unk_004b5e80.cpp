@@ -53,7 +53,7 @@ struct WORLDINFO_s;
 
 // Force-lightning bolt between two points: dynamic light, laser, debris at
 // each end.
-void FUN_004b5f50(WORLDINFO_s *world, GameObject_s *obj_, nuvec_s *a, nuvec_s *b, f32 prob) {
+void MindControl_DrawLightning(WORLDINFO_s *world, GameObject_s *obj_, nuvec_s *a, nuvec_s *b, f32 prob) {
     GameObject_s *obj = obj_;
     nuvec_s delta;
     nuvec_s colour;
@@ -231,7 +231,7 @@ void FUN_004b6540(GameObject_s *obj_, i32 flag) {
                     *(i32 *)&own.z = *(i32 *)&obj->upper_position.z;
                 }
                 GetUnk4b5ed0Pos(target, &other);
-                FUN_004b5f50(world, obj, &own, &other, dist);
+                MindControl_DrawLightning(world, obj, &own, &other, dist);
             }
             return;
         }

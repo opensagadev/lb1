@@ -184,36 +184,36 @@ void EvilHarbourC_Reset(WORLDINFO_s *world);
 void EvilHarbourC_Update(WORLDINFO_s *world);
 void EvilSlums_A_Reset(WORLDINFO_s *);
 void EvilSlums_D_Reset(WORLDINFO_s *world);
-void FUN_00501100(World00501100 *world);
-void FUN_00501270(void);
-void FUN_00501370(void);
-void FUN_00503d50(void);
-void FUN_00504160(WORLDINFO_s *wi);
-void FUN_005042e0(WORLDINFO_s *wi);
-void FUN_00504300(void);
-void FUN_00505100(void);
-void FUN_005056d0(void);
-void FUN_00506af0(void);
-void FUN_00506c50(void);
+void TTBatIdent_Init(World00501100 *world);
+void TTBatIdent_Update(void);
+void TTBatIdent_End(void);
+void WayneVillainD_Update(void);
+void BotanicGardens_B_Update(WORLDINFO_s *wi);
+void BotanicGardens_C_Reset(WORLDINFO_s *wi);
+void BotanicGardens_D_Reset(void);
+void FortBloxVillain_A_Update(void);
+void BotanicVillain_E_Reset(void);
+void StreetsChase_C_Update(void);
+void StreetsChase_D_Update(void);
 void TheHarbourC_AlwaysUpdate(void);
-void FUN_00508e60(WORLDINFO_s *world);
-void FUN_00509160(void);
-void FUN_0050a6a0(void);
-void FUN_0050a8c0(void);
-void FUN_0050a920(void);
-void FUN_0050a9a0(void);
-void FUN_0050ab50(void);
-void FUN_0050aef0(void);
-void FUN_0050bcc0(void);
+void Zoo_D_Update(WORLDINFO_s *world);
+void RoofBottoms_A_Init(void);
+void RoofBottoms_B_Update(void);
+void Arctic_D_Update(void);
+void Arctic_D_AlwaysUpdate(void);
+void EvilArctic_A_Destroy(void);
+void EvilArctic_A_Update(void);
+void EvilArctic_C_Destroy(void);
+void TheHarbourC_Update(void);
 void FUN_0050cc30(WORLDINFO_s *world_);
-void FUN_0050d330(void);
-void FUN_0050dca0(i32 unused);
+void SlumsB_Draw(void);
+void ChemicalWorks_B_Reset(i32 unused);
 void EvilSlums_A_Update();
-void FUN_00510310(void);
-void FUN_005103a0(void);
-void FUN_00510930(void);
-void FUN_00510d90(WORLDINFO_s *wi);
-void FUN_00511870(WORLDINFO_s *world);
+void EvilSlums_A_DrawPanel(void);
+void EvilSlums_C_Init(void);
+void EvilSlums_D_DrawPanel(void);
+void EvilSlums_D_Update(WORLDINFO_s *wi);
+void fairgroundBad_a_Update(WORLDINFO_s *world);
 void Factory_A_Update(WORLDINFO_s *world);
 void Fairground_C_AlwaysUpdate(WORLDINFO_s *world);
 void Fairground_C_Reset(WORLDINFO_s *wi);
@@ -252,28 +252,28 @@ void Spinner2_Init(WORLDINFO_s *wi);
 void StreetsChase_C_Reset(WORLDINFO_s *world);
 void StreetsChase_D_Reset(WORLDINFO_s *world);
 void TheHarbourC_Reset(WORLDINFO_s *world);
-void Unk_005014a0(WORLDINFO_s *world);
+void ArkhamAsylum_B_Update(WORLDINFO_s *world);
 void Cathedral_B_Reset(void);
-void Unk_00502e70(void);
+void FortBloxHero_C_Init(void);
 void StreetsChase_A_Reset(WORLDINFO_s *world);
 void StreetsChase_A_DrawPanel(void);
 void StreetsChase_C_DrawPanel(void);
 void StreetsChase_D_DrawPanel(void);
-void Unk_00506ae0(void);
+void StreetsChase_A_Update(void);
 void TheHarbour_Update(void);
-void Unk_0050dcc0(void);
-void Unk_0050e990(void);
+void ChemicalWorks_B_Update(void);
+void RooftopFlight_A_Init(void);
 void RooftopFlight_B_Init(void);
 void RooftopFlight_C_Init(void);
-void Unk_00510300(void);
-void Unk_005104d0(void);
-void Unk_005104e0(void);
-void Unk_005104f0(void);
-void Unk_00510500(void);
-void Unk_00510530(void);
-void Unk_00510f40(void);
-void Unk_00511a10(void);
-void Unk_DestroyLight_00509140(void *);
+void EvilSlums_A_Init(void);
+void EvilSlums_C_Reset(void);
+void EvilSlums_C_Update(void);
+void EvilSlums_C_Draw(void);
+void EvilSlums_C_Destroy(void);
+void EvilSlums_D_Init(void);
+void EvilSlums_D_Draw(void);
+void fairgroundBad_a_Draw(void);
+void RoofBottoms_A_LevelEnding(void *);
 void WayneVillainD_Reset(WORLDINFO_s *wi);
 void WayneVillainE_Update(WORLDINFO_s *world);
 void Zoo_D_Init(WORLDINFO_s *wi);
@@ -504,25 +504,25 @@ LEVELFIXUP LevelFixupTable[70] = {
     {"Factory_C", (LEVELDATA **)&g_unk009c97dc},
     {"StreetsChase_A",
      &g_unk009c97e0,
-     {NULL, NULL, (LEVELFIXUPFN)StreetsChase_A_Reset, NULL, (LEVELFIXUPFN)Unk_00506ae0, NULL, NULL,
+     {NULL, NULL, (LEVELFIXUPFN)StreetsChase_A_Reset, NULL, (LEVELFIXUPFN)StreetsChase_A_Update, NULL, NULL,
       (LEVELFIXUPFN)StreetsChase_A_DrawPanel}},
     {"StreetsChase_C",
      &g_unk009c97e4,
-     {NULL, NULL, (LEVELFIXUPFN)StreetsChase_C_Reset, NULL, (LEVELFIXUPFN)FUN_00506af0, NULL, NULL,
+     {NULL, NULL, (LEVELFIXUPFN)StreetsChase_C_Reset, NULL, (LEVELFIXUPFN)StreetsChase_C_Update, NULL, NULL,
       (LEVELFIXUPFN)StreetsChase_C_DrawPanel}},
     {"StreetsChase_D",
      &g_unk009c97e8,
-     {NULL, NULL, (LEVELFIXUPFN)StreetsChase_D_Reset, NULL, (LEVELFIXUPFN)FUN_00506c50, NULL, NULL,
+     {NULL, NULL, (LEVELFIXUPFN)StreetsChase_D_Reset, NULL, (LEVELFIXUPFN)StreetsChase_D_Update, NULL, NULL,
       (LEVELFIXUPFN)StreetsChase_D_DrawPanel}},
-    {"botanicgardens_b", &g_unk009c97c4, {NULL, NULL, (LEVELFIXUPFN)BotanicGardens_B_Reset, NULL, (LEVELFIXUPFN)FUN_00504160}},
-    {"botanicgardens_c", &g_unk009c97c8, {NULL, NULL, (LEVELFIXUPFN)FUN_005042e0}},
-    {"botanicgardens_d", &g_unk009c97cc, {NULL, NULL, (LEVELFIXUPFN)FUN_00504300, NULL, (LEVELFIXUPFN)BotanicGardens_D_Update}},
+    {"botanicgardens_b", &g_unk009c97c4, {NULL, NULL, (LEVELFIXUPFN)BotanicGardens_B_Reset, NULL, (LEVELFIXUPFN)BotanicGardens_B_Update}},
+    {"botanicgardens_c", &g_unk009c97c8, {NULL, NULL, (LEVELFIXUPFN)BotanicGardens_C_Reset}},
+    {"botanicgardens_d", &g_unk009c97cc, {NULL, NULL, (LEVELFIXUPFN)BotanicGardens_D_Reset, NULL, (LEVELFIXUPFN)BotanicGardens_D_Update}},
     {"fortblox_b",
      &g_unk009c97d0,
      {NULL, (LEVELFIXUPFN)FortBloxHero_B_Init, (LEVELFIXUPFN)FortBloxHero_B_Reset, NULL, (LEVELFIXUPFN)FortBloxHero_B_Update}},
     {"fortblox_c",
      &g_unk009c97d4,
-     {NULL, (LEVELFIXUPFN)Unk_00502e70, (LEVELFIXUPFN)FortBloxHero_C_Reset, NULL, (LEVELFIXUPFN)FortBloxHero_C_Update}},
+     {NULL, (LEVELFIXUPFN)FortBloxHero_C_Init, (LEVELFIXUPFN)FortBloxHero_C_Reset, NULL, (LEVELFIXUPFN)FortBloxHero_C_Update}},
     {"rooftops_a", &g_unk009c97ec},
     {"rooftops_b", (LEVELDATA **)&g_unk009c97f0, {NULL, NULL, (LEVELFIXUPFN)RoofTops_B_Reset, NULL, (LEVELFIXUPFN)RoofTops_B_Update}},
     {"rooftops_c", (LEVELDATA **)&g_unk009c97f4},
@@ -530,25 +530,25 @@ LEVELFIXUP LevelFixupTable[70] = {
     {"TheHarbour_b", &g_unk009c97fc, {NULL, NULL, NULL, NULL, (LEVELFIXUPFN)TheHarbour_Update}},
     {"TheHarbour_c",
      &g_unk009c9800,
-     {NULL, NULL, (LEVELFIXUPFN)TheHarbourC_Reset, NULL, (LEVELFIXUPFN)FUN_0050bcc0, (LEVELFIXUPFN)TheHarbourC_AlwaysUpdate}},
+     {NULL, NULL, (LEVELFIXUPFN)TheHarbourC_Reset, NULL, (LEVELFIXUPFN)TheHarbourC_Update, (LEVELFIXUPFN)TheHarbourC_AlwaysUpdate}},
     {"TheHarbour_Outro", &g_unk009c9804},
     {"TheHarbour_status", &g_unk009c9808},
     {"sewers_d", (LEVELDATA **)&g_unk009c9814},
-    {"Zoo_d", (LEVELDATA **)&g_unk009c9810, {NULL, (LEVELFIXUPFN)Zoo_D_Init, (LEVELFIXUPFN)Zoo_D_Reset, NULL, (LEVELFIXUPFN)FUN_00508e60}},
+    {"Zoo_d", (LEVELDATA **)&g_unk009c9810, {NULL, (LEVELFIXUPFN)Zoo_D_Init, (LEVELFIXUPFN)Zoo_D_Reset, NULL, (LEVELFIXUPFN)Zoo_D_Update}},
     {"Arctic_d",
      (LEVELDATA **)&g_unk009c980c,
-     {NULL, NULL, (LEVELFIXUPFN)Spinner2_Init, NULL, (LEVELFIXUPFN)FUN_0050a8c0, (LEVELFIXUPFN)FUN_0050a920}},
+     {NULL, NULL, (LEVELFIXUPFN)Spinner2_Init, NULL, (LEVELFIXUPFN)Arctic_D_Update, (LEVELFIXUPFN)Arctic_D_AlwaysUpdate}},
     {"ChemicalWorks_a",
      (LEVELDATA **)&g_unk009c9854,
      {NULL, NULL, (LEVELFIXUPFN)ChemicalWorks_A_Reset, NULL, (LEVELFIXUPFN)ChemicalWorks_A_Update}},
-    {"ChemicalWorks_b", &g_unk009c9850, {NULL, NULL, (LEVELFIXUPFN)FUN_0050dca0, NULL, (LEVELFIXUPFN)Unk_0050dcc0}},
+    {"ChemicalWorks_b", &g_unk009c9850, {NULL, NULL, (LEVELFIXUPFN)ChemicalWorks_B_Reset, NULL, (LEVELFIXUPFN)ChemicalWorks_B_Update}},
     {"ChemicalWorks_c", &g_unk009c9858, {NULL, NULL, (LEVELFIXUPFN)ChemicalWorks_C_Reset, NULL, (LEVELFIXUPFN)ChemicalWorks_C_Update}},
     {"fairground_a", &g_unk009c9844},
     {"fairground_c", &g_unk009c9848, {NULL, NULL, (LEVELFIXUPFN)Fairground_C_Reset, NULL, NULL, (LEVELFIXUPFN)Fairground_C_AlwaysUpdate}},
     {"fairground_outro", &g_unk009c984c},
     {"RooftopFlight_A",
      (LEVELDATA **)&g_unk009c985c,
-     {NULL, (LEVELFIXUPFN)Unk_0050e990, (LEVELFIXUPFN)RooftopFlight_A_Reset, NULL, (LEVELFIXUPFN)RooftopFlight_A_Update}},
+     {NULL, (LEVELFIXUPFN)RooftopFlight_A_Init, (LEVELFIXUPFN)RooftopFlight_A_Reset, NULL, (LEVELFIXUPFN)RooftopFlight_A_Update}},
     {"RooftopFlight_B",
      (LEVELDATA **)&g_unk009c9860,
      {NULL, (LEVELFIXUPFN)RooftopFlight_B_Init, (LEVELFIXUPFN)RooftopFlight_B_Reset, NULL, (LEVELFIXUPFN)RooftopFlight_B_Update}},
@@ -557,7 +557,7 @@ LEVELFIXUP LevelFixupTable[70] = {
      {NULL, (LEVELFIXUPFN)RooftopFlight_C_Init, (LEVELFIXUPFN)RooftopFlight_C_Reset, NULL, (LEVELFIXUPFN)RooftopFlight_C_Update}},
     {"Slums_b",
      (LEVELDATA **)&g_unk009c9874,
-     {NULL, (LEVELFIXUPFN)SlumsB_Init, (LEVELFIXUPFN)SlumsB_Reset, NULL, (LEVELFIXUPFN)FUN_0050cc30, NULL, (LEVELFIXUPFN)FUN_0050d330}},
+     {NULL, (LEVELFIXUPFN)SlumsB_Init, (LEVELFIXUPFN)SlumsB_Reset, NULL, (LEVELFIXUPFN)FUN_0050cc30, NULL, (LEVELFIXUPFN)SlumsB_Draw}},
     {"Slums_d", (LEVELDATA **)&g_unk009c9878, {NULL, NULL, NULL, NULL, (LEVELFIXUPFN)SlumsD_Update}},
     {"cathedral_a",
      (LEVELDATA **)&g_unk009c9868,
@@ -568,23 +568,23 @@ LEVELFIXUP LevelFixupTable[70] = {
     {"botanicvillain_b",
      (LEVELDATA **)&g_unk009c9894,
      {NULL, NULL, (LEVELFIXUPFN)BotanicVillain_B_Reset, NULL, (LEVELFIXUPFN)BotanicVillain_B_Update}},
-    {"botanicvillain_e", &g_unk009c9898, {NULL, NULL, (LEVELFIXUPFN)FUN_005056d0}},
-    {"waynevillain_d", &g_unk009c989c, {NULL, NULL, (LEVELFIXUPFN)WayneVillainD_Reset, NULL, (LEVELFIXUPFN)FUN_00503d50}},
+    {"botanicvillain_e", &g_unk009c9898, {NULL, NULL, (LEVELFIXUPFN)BotanicVillain_E_Reset}},
+    {"waynevillain_d", &g_unk009c989c, {NULL, NULL, (LEVELFIXUPFN)WayneVillainD_Reset, NULL, (LEVELFIXUPFN)WayneVillainD_Update}},
     {"waynevillain_e", (LEVELDATA **)&g_unk009c98a0, {NULL, NULL, NULL, NULL, (LEVELFIXUPFN)WayneVillainE_Update}},
     {"fortbloxvillain_a",
      (LEVELDATA **)&g_unk009c988c,
-     {NULL, NULL, (LEVELFIXUPFN)FortBloxVillain_A_Reset, NULL, (LEVELFIXUPFN)FUN_00505100}},
+     {NULL, NULL, (LEVELFIXUPFN)FortBloxVillain_A_Reset, NULL, (LEVELFIXUPFN)FortBloxVillain_A_Update}},
     {"fortbloxvillain_d", (LEVELDATA **)&g_unk009c9890},
     {"evil_docks_c", &g_unk009c982c, {NULL, NULL, (LEVELFIXUPFN)EvilDocks_C_Reset, NULL, NULL, (LEVELFIXUPFN)EvilDocks_C_AlwaysUpdate}},
     {"Evil_Docks_Outro", &g_unk009c9830},
     {"Evil_docks_status", &g_unk009c9834},
     {"RoofBottoms_A",
      &g_unk009c9824,
-     {NULL, (LEVELFIXUPFN)FUN_00509160, (LEVELFIXUPFN)RoofBottoms_A_Reset, NULL, (LEVELFIXUPFN)RoofBottoms_A_Update, NULL, NULL, NULL,
-      (LEVELFIXUPFN)Unk_DestroyLight_00509140}},
+     {NULL, (LEVELFIXUPFN)RoofBottoms_A_Init, (LEVELFIXUPFN)RoofBottoms_A_Reset, NULL, (LEVELFIXUPFN)RoofBottoms_A_Update, NULL, NULL, NULL,
+      (LEVELFIXUPFN)RoofBottoms_A_LevelEnding}},
     {"RoofBottoms_B",
      (LEVELDATA **)&g_unk009c9828,
-     {NULL, (LEVELFIXUPFN)DeathStarBattleDReset, (LEVELFIXUPFN)RoofBottoms_B_Reset, NULL, (LEVELFIXUPFN)FUN_0050a6a0}},
+     {NULL, (LEVELFIXUPFN)DeathStarBattleDReset, (LEVELFIXUPFN)RoofBottoms_B_Reset, NULL, (LEVELFIXUPFN)RoofBottoms_B_Update}},
     {"EvilHarbour_a",
      &g_unk009c9818,
      {NULL, NULL, (LEVELFIXUPFN)EvilHarbourA_Reset, NULL, (LEVELFIXUPFN)EvilHarbourA_Update, NULL, NULL, NULL, NULL,
@@ -602,27 +602,30 @@ LEVELFIXUP LevelFixupTable[70] = {
     {"nastysewers_c", (LEVELDATA **)&g_unk009c9840, {NULL, (LEVELFIXUPFN)NastySewersC_Init}},
     {"evilarctic_a",
      (LEVELDATA **)&g_unk009c9880,
-     {NULL, (LEVELFIXUPFN)EvilArctic_A_Init, NULL, NULL, (LEVELFIXUPFN)FUN_0050ab50, NULL, NULL, NULL, (LEVELFIXUPFN)FUN_0050a9a0}},
+     {NULL, (LEVELFIXUPFN)EvilArctic_A_Init, NULL, NULL, (LEVELFIXUPFN)EvilArctic_A_Update, NULL, NULL, NULL,
+      (LEVELFIXUPFN)EvilArctic_A_Destroy}},
     {"evilarctic_b", &g_unk009c9884},
     {"evilarctic_c",
      &g_unk009c9888,
-     {NULL, (LEVELFIXUPFN)EvilArctic_C_Init, NULL, NULL, (LEVELFIXUPFN)EvilArctic_C_Update, NULL, NULL, NULL, (LEVELFIXUPFN)FUN_0050aef0}},
+     {NULL, (LEVELFIXUPFN)EvilArctic_C_Init, NULL, NULL, (LEVELFIXUPFN)EvilArctic_C_Update, NULL, NULL, NULL,
+      (LEVELFIXUPFN)EvilArctic_C_Destroy}},
     {"fairgroundbad_a",
      (LEVELDATA **)&g_unk009c98a4,
-     {NULL, (LEVELFIXUPFN)fairgroundBad_a_Init, NULL, NULL, (LEVELFIXUPFN)FUN_00511870, NULL, (LEVELFIXUPFN)Unk_00511a10}},
+     {NULL, (LEVELFIXUPFN)fairgroundBad_a_Init, NULL, NULL, (LEVELFIXUPFN)fairgroundBad_a_Update, NULL,
+      (LEVELFIXUPFN)fairgroundBad_a_Draw}},
     {"fairgroundbad_c", (LEVELDATA **)&g_unk009c98a8},
     {"EvilSlums_A",
      &g_unk009c98ac,
-     {NULL, (LEVELFIXUPFN)Unk_00510300, (LEVELFIXUPFN)EvilSlums_A_Reset, NULL, (LEVELFIXUPFN)EvilSlums_A_Update, NULL, NULL,
-      (LEVELFIXUPFN)FUN_00510310}},
+     {NULL, (LEVELFIXUPFN)EvilSlums_A_Init, (LEVELFIXUPFN)EvilSlums_A_Reset, NULL, (LEVELFIXUPFN)EvilSlums_A_Update, NULL, NULL,
+      (LEVELFIXUPFN)EvilSlums_A_DrawPanel}},
     {"EvilSlums_C",
      &g_unk009c98b0,
-     {NULL, (LEVELFIXUPFN)FUN_005103a0, (LEVELFIXUPFN)Unk_005104d0, NULL, (LEVELFIXUPFN)Unk_005104e0, NULL, (LEVELFIXUPFN)Unk_005104f0,
-      NULL, NULL, (LEVELFIXUPFN)Unk_00510500}},
+     {NULL, (LEVELFIXUPFN)EvilSlums_C_Init, (LEVELFIXUPFN)EvilSlums_C_Reset, NULL, (LEVELFIXUPFN)EvilSlums_C_Update, NULL,
+      (LEVELFIXUPFN)EvilSlums_C_Draw, NULL, NULL, (LEVELFIXUPFN)EvilSlums_C_Destroy}},
     {"EvilSlums_D",
      &g_unk009c98b4,
-     {NULL, (LEVELFIXUPFN)Unk_00510530, (LEVELFIXUPFN)EvilSlums_D_Reset, NULL, (LEVELFIXUPFN)FUN_00510d90, NULL, (LEVELFIXUPFN)Unk_00510f40,
-      (LEVELFIXUPFN)FUN_00510930}},
+     {NULL, (LEVELFIXUPFN)EvilSlums_D_Init, (LEVELFIXUPFN)EvilSlums_D_Reset, NULL, (LEVELFIXUPFN)EvilSlums_D_Update, NULL,
+      (LEVELFIXUPFN)EvilSlums_D_Draw, (LEVELFIXUPFN)EvilSlums_D_DrawPanel}},
     {"Flight_A",
      (LEVELDATA **)&g_unk009c98b8,
      {NULL, (LEVELFIXUPFN)Flight_A_Init, (LEVELFIXUPFN)Flight_A_Reset, NULL, (LEVELFIXUPFN)Flight_A_Update}},
@@ -633,8 +636,10 @@ LEVELFIXUP LevelFixupTable[70] = {
     {"EvilCathedral_C", &g_unk009c98c4},
     {"TTBatIdent",
      &g_unk009c98c8,
-     {NULL, (LEVELFIXUPFN)FUN_00501100, NULL, NULL, NULL, (LEVELFIXUPFN)FUN_00501270, NULL, NULL, (LEVELFIXUPFN)FUN_00501370}},
-    {"ArkhamAsylum_B", (LEVELDATA **)&g_unk009c98cc, {NULL, NULL, (LEVELFIXUPFN)ArkhamAsylum_B_Reset, NULL, (LEVELFIXUPFN)Unk_005014a0}},
+     {NULL, (LEVELFIXUPFN)TTBatIdent_Init, NULL, NULL, NULL, (LEVELFIXUPFN)TTBatIdent_Update, NULL, NULL, (LEVELFIXUPFN)TTBatIdent_End}},
+    {"ArkhamAsylum_B",
+     (LEVELDATA **)&g_unk009c98cc,
+     {NULL, NULL, (LEVELFIXUPFN)ArkhamAsylum_B_Reset, NULL, (LEVELFIXUPFN)ArkhamAsylum_B_Update}},
     {NULL}};
 AREAFIXUP g_unk0093f990[36] = {{"main_intro", &g_unk00ac9568},
                                {"batcave", (AREADATA **)&g_unk00ac9564},
@@ -1156,7 +1161,7 @@ static void Credits_Init_Game(WORLDINFO_s *world) {
 }
 
 extern const i32 g_unk0085ad44;
-void FUN_00434120(void);
+void NewGame(void);
 
 static void Titles_GetName(char *name, char *name2) {
     switch (Text_Language) {
@@ -1269,7 +1274,7 @@ static void Titles_Init(WORLDINFO_s *world) {
     i32 i;
 
     if (g_unk0085ad44 == 0) {
-        FUN_00434120();
+        NewGame();
     }
     Titles_GetName(names[0], names[1]);
     NuStrCpy(names[0], "titles1");
@@ -1755,7 +1760,7 @@ i32 FUN_0059b970(CHARACTERMODEL_s *model, void *character_data, ANIMPACKET_s *an
 void NuRndrRect2di(i32 x, i32 y, i32 w, i32 h, u32 colour, void *material);
 void FUN_00425ed0(i32 slot, CHARACTERMODEL_s *model, ANIMPACKET_s *packet, i32 anim, u16 angle, nuvec_s *pos, u32 layers, GameObject_s *obj,
                   nuhspecial_s *special, f32 extra_scale);
-void FUN_0041e6f0(i32 *out, i32 *count, i32 a, i32 b, CHARACTERMODEL_s *set);
+void BuildCharacterIdleList(i32 *out, i32 *count, i32 a, i32 b, CHARACTERMODEL_s *set);
 void FUN_0042aaf0(GameObject_s *obj, i32 a2, i32 locator, numtx_s *a4, i32 a5, numtx_s *mtx, i32 a7, i32 a8);
 void NuMtxSetScale(numtx_s *m, nuvec_s *s);
 extern "C" void NuMtxRotateX(numtx_s *m, i32 a);
@@ -1966,7 +1971,7 @@ static void LoadAreaData_DrawAreaVillain(AREADATA_s *area, i32 fading, f32 fade_
                         return;
                     }
                 } else if (g_unk0093ea64 == ClimbDefault || (ClimbDefault != -1 && ((i32 *)g_unk009c9968->animations)[ClimbDefault] == 0)) {
-                    FUN_0041e6f0(list, &count, g_unk0093ea64, 0, g_unk009c9968);
+                    BuildCharacterIdleList(list, &count, g_unk0093ea64, 0, g_unk009c9968);
                     if (count > 0) {
                         do {
                             g_unk0093ea64 = list[count > 1 ? qrand() / (0xffff / count + 1) : 0];
@@ -2032,7 +2037,7 @@ extern i32 g_unk00a93750;
 extern i32 g_unk00962fc4;
 extern i32 g_unk00aca83c;
 
-i32 FUN_005fa130(i32 area);
+i32 Area_AllowLevelStreaming(i32 area);
 i32 FUN_00611570();
 extern "C" void NuWin32SetDFS(i32 index);
 extern "C" i32 NuMtlSetCurrentRenderPlane(i32 render_plane);
@@ -2060,7 +2065,7 @@ static void LoadAreaData(bgprocinfo_s *) {
     i32 partial = 0;
 
     if (g_unk0093ea98 != 0) {
-        if ((ADataList[area].flags & 0x10000) == 0 && FUN_005fa130(area) != 0) {
+        if ((ADataList[area].flags & 0x10000) == 0 && Area_AllowLevelStreaming(area) != 0) {
             if ((ADataList[area].flags & 0x20000) != 0 && (ADataList[area].flags & 0x40) == 0) {
                 partial = 1;
             }
@@ -2180,12 +2185,12 @@ static void LoadAreaData(bgprocinfo_s *) {
             if (size <= used) {
                 size = used;
             }
-            if ((ADataList[area].flags & 0x40) != 0 && FUN_005fa130(area) == 0) {
+            if ((ADataList[area].flags & 0x40) != 0 && Area_AllowLevelStreaming(area) == 0) {
                 size = (i32)(WorldInfo[1].buffer_end.addr - CHARACTERBUFFERSIZE - characterbuffer_base.addr) / 2 + CHARACTERBUFFERSIZE;
             }
             i32 cap = characterbuffer_end.addr - characterbuffer_base.addr;
             if ((size > cap && reload != 0) || (size < cap && partial != 0)) {
-                SetupWorldBuffers(size, ((ADataList[area].flags & 8) == 0 && FUN_005fa130(area) != 0) ? 2 : 1);
+                SetupWorldBuffers(size, ((ADataList[area].flags & 8) == 0 && Area_AllowLevelStreaming(area) != 0) ? 2 : 1);
             }
         }
     } else {
@@ -4203,7 +4208,7 @@ void SetQFont2D();
 void LevelStreaming_DrawDebugText(int idx, float time);
 f32 SetMusicVolumeFromOptions0059f3a0(OPTIONSSAVE_s *options);
 void ClearSpecialSlots(void);
-i32 FUN_004f4680(u32 *p, i32 a);
+i32 LoadIcon_Load(u32 *p, i32 a);
 void FindSpecialSlots(void);
 void FUN_004f4720(f32 t, f32 p);
 void FUN_004f4e40(void);
@@ -4222,7 +4227,7 @@ void BackDrop_UpdateColours(i32 instant);
 void loadsaveCallEachFrame(void);
 void NuRndrGradClear(i32 clear_flags, i32 top_colour, i32 bottom_colour, f32 alpha);
 void BackDrop_Draw(f32 alpha, i32 flag);
-void FUN_0061f8c0(i32 id, SUIT_s *name, f32 x, f32 y, f32 z, f32 scale, i32 special_index, f32 alpha_a, f32 alpha_b, i32 draw_icon,
+void DrawCharIcon(i32 id, SUIT_s *name, f32 x, f32 y, f32 z, f32 scale, i32 special_index, f32 alpha_a, f32 alpha_b, i32 draw_icon,
                   NUHSPECIAL *special);
 void TextCrawl_Draw(f32 dt, i32 paragraphs, f32 alpha, char *text);
 void NeedScreenGrab(i32 needed);
@@ -4308,7 +4313,7 @@ void FUN_004ac000(void) {
     }
     g_unk009ca34c = 0;
     stream = 0;
-    if (FUN_005fa130(g_unk009619c4) == 0) {
+    if (Area_AllowLevelStreaming(g_unk009619c4) == 0) {
         stream = 1;
     } else if (!((g_unk0095f8a8 != -1 && g_unk0095f8a8 == g_unk00ac98c4) ||
                  (g_unk009619c4 != -1 && g_unk009619c4 == g_unk00ac934c && WORLD != 0 && WORLD->loaded != 0 &&
@@ -4433,7 +4438,7 @@ void FUN_004ac000(void) {
     g_unk009c915c = 0;
     g_unk009cc0d8 = 999.999f;
     if (CutScenePlayer_Active() != 0 && g_unk00ac934c != -1 && g_unk009619c4 != g_unk00ac934c &&
-        FUN_004f4680(&characterbuffer_ptr.addr, (i32)characterbuffer_end.addr) != 0) {
+        LoadIcon_Load(&characterbuffer_ptr.addr, (i32)characterbuffer_end.addr) != 0) {
         FindSpecialSlots();
         g_unk009cc0d8 = 0.0f;
     }
@@ -4618,10 +4623,10 @@ void FUN_004ac000(void) {
                                 }
                                 g_unk00aca844 = 1;
                                 if (i == 0) {
-                                    FUN_0061f8c0(PlayerID[0], 0, -x, 0.16624999f, 0.0f, icon_scale, 0x85, alpha, (bob + 0.85f) * alpha, 1,
+                                    DrawCharIcon(PlayerID[0], 0, -x, 0.16624999f, 0.0f, icon_scale, 0x85, alpha, (bob + 0.85f) * alpha, 1,
                                                  0);
                                 } else {
-                                    FUN_0061f8c0(PlayerID[1], 0, x, -0.16624999f, 0.0f, icon_scale, 0x84, alpha, (0.85f - bob) * alpha, 1,
+                                    DrawCharIcon(PlayerID[1], 0, x, -0.16624999f, 0.0f, icon_scale, 0x84, alpha, (0.85f - bob) * alpha, 1,
                                                  0);
                                 }
                             }
@@ -4786,7 +4791,7 @@ void InitPredefinedBlowupTypes(WORLDINFO_s *world);
 void GizFlock_ConfigureExtras(WORLDINFO_s *world, char const *config, u32 flags);
 void GizmoBlowupResetNameTable();
 void LoadGizmoSys(GIZMOSYS_s *gizmo_sys, void *world, char *config_file);
-void Unk_00495d30(WORLDINFO_s *w, variptr_u *buf, variptr_u *end);
+void Hub_LoadAndFixUpMiniKits(WORLDINFO_s *w, variptr_u *buf, variptr_u *end);
 void MiniKit_Load(MINIKIT *minikit, i32 id, variptr_u *buf, variptr_u *buf_end, i32 unused);
 void MiniKit_InitPieces(MINIKIT *minikit, i32 count, variptr_u *buf, variptr_u *buf_end);
 void CutScenes_LoadLevelCharacters(WORLDINFO_s *w, char *buffer, i32 *abort);
@@ -4833,7 +4838,7 @@ GIZFLOW *LoadGizFlow(void *world, GIZMOSYS_s *gizmo_sys, char *path, VARIPTR *bu
 int Unk_InitIdList(WORLDINFO_s *o);
 void LoadSpecialSfxFile(WORLDINFO *world);
 void WorldInfo_Dump(WORLDINFO *world);
-i32 FUN_005c9600(WORLDINFO *world, i32 level_index);
+i32 WorldInfo_Reset(WORLDINFO *world, i32 level_index);
 void FUN_006320e0(WORLDINFO_s *w);
 Sys004316f0 *Unk004316f0(WORLDINFO_s *o, variptr_u *buf, variptr_u *buf_end, u32 count);
 void *GameBufferAlloc(variptr_u *buf, variptr_u *buf_end, i32 size);
@@ -4951,7 +4956,7 @@ void WorldInfo_Load(WORLDINFO_s *world) {
         goto abort;
     }
     if ((world->current_level->flags & 0x3000000) == 0x3000000 && GAMEDEMO == 0) {
-        Unk_00495d30(world, &world->buffer_ptr, &world->buffer_end);
+        Hub_LoadAndFixUpMiniKits(world, &world->buffer_ptr, &world->buffer_end);
         if (g_unk00ab29d0.abort != 0) {
             goto abort;
         }
@@ -5126,7 +5131,7 @@ void WorldInfo_Load(WORLDINFO_s *world) {
     if (g_unk00ab29d0.abort != 0) {
     abort:
         WorldInfo_Dump(world);
-        FUN_005c9600(world, -1);
+        WorldInfo_Reset(world, -1);
         return;
     }
     void (*load)(void) = world->current_level->fns[0];

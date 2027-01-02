@@ -67,7 +67,7 @@ GIZMO *AddGizmo(GIZMOSYS_s *gizmo_sys, i32 type_id, char *name, void *object);
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 struct GAMEANIMSET_s;
 void GameAnimSet_SetVisibility(struct GAMEANIMSET_s *set, i32 visible);
-i32 GameAnimSet_ResetUnk00604700(struct GAMEANIMSET_s *set);
+i32 GameAnimSet_Reset(struct GAMEANIMSET_s *set);
 i32 GameAnimSet_Play(struct GAMEANIMSET_s *set, f32 speed, i32 evaluate_state);
 void GameAnimSet_EvalAnim(struct GAMEANIMSET_s *set);
 
@@ -341,7 +341,7 @@ static void GizBombGens_Update(void *world_ptr, void *system_ptr, f32 dt) {
                 };
                 if (generator->bomb->b257 != 0 || !(generator->bomb->flags1fc & 0x1000)) {
                     generator->bomb = NULL;
-                    GameAnimSet_ResetUnk00604700((GAMEANIMSET_s *)generator->anim_set);
+                    GameAnimSet_Reset((GAMEANIMSET_s *)generator->anim_set);
                     GameAnimSet_EvalAnim((GAMEANIMSET_s *)generator->anim_set);
                     GameAnimSet_SetVisibility((GAMEANIMSET_s *)generator->anim_set, 1);
                 }

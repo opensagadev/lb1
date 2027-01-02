@@ -307,7 +307,7 @@ class ShopComputer : public InteractiveDisplay {
     static void parse_specialobjectname(struct nufpar_s *fp);
     static void parse_villainmode(struct nufpar_s *fp);
     void LoadSettings(char *name);
-    i32 FUN_005151d0(i32 a, char *s, i32 f);
+    i32 RenderInfoText(i32 a, char *s, i32 f);
     void FUN_00516e50(i32 score, f32 x, f32 y, f32 scale, f32 spacing, f32 alpha);
     void Update(f32 dt);
     void FUN_00515510();
@@ -494,7 +494,7 @@ extern f32 g_unk00944df0[4];
 
 static const f32 kMenuTextScale = 0.05f;
 
-i32 ShopComputer::FUN_005151d0(i32 a, char *s, i32 f) {
+i32 ShopComputer::RenderInfoText(i32 a, char *s, i32 f) {
     f32 depth_f = menu ? menu->fade : 0.0f;
     f32 alpha_f = depth_f;
     depth_f = depth;
@@ -531,10 +531,10 @@ void ShopComputer::FUN_00515510() {
     i32 a = (i32)GetUnk009cbca8Ptr();
     char *s = (char *)GetUnk009cbc48Ptr();
     if (s && NuStrLen(s)) {
-        FUN_005151d0(a, s, 0);
+        RenderInfoText(a, s, 0);
         return;
     }
-    FUN_005151d0(a, 0, 1);
+    RenderInfoText(a, 0, 1);
 }
 
 extern f32 g_unk00944e3c;
@@ -977,9 +977,9 @@ void ShopComputer::FUN_00516e50(i32 score, f32 x, f32 y, f32 scale, f32 spacing,
         f32 ends[2][4];
         f32 *pp = &pos.x;
         pp[0] = pp[0] - k * spacing;
-        Unk005c4090(ends[0], pp);
+        TransformDisplayToWorld(ends[0], pp);
         pp[0] = spacing * 2.0f * k + pp[0];
-        Unk005c4090(ends[1], pp);
+        TransformDisplayToWorld(ends[1], pp);
         __declspec(align(16)) numtx_s m1, m2, m3;
         NuMtxCopyInline(&m1.m00, &this->m120.m[0]);
         Unk_00516660(&m2.m00);
@@ -1025,7 +1025,7 @@ void ShopComputer::FUN_00517250() {
         i32 sel = menu->selected;
         if (IsInteractiveMode() != 0 && menu == &menu_data[0]) {
             char *name = FUN_004e8a50(sel);
-            FUN_005151d0((i32)name, 0, 1);
+            RenderInfoText((i32)name, 0, 1);
         }
         i32 isMenu2 = (menu == &menu_data[2]);
         i32 isMenu0 = (menu == &menu_data[0]);
@@ -1164,7 +1164,7 @@ i32 GetUnk009cbd48(void);
 void ShopComputer::FUN_00517d00() {
     i32 a = (i32)GetUnk009cbca8Ptr();
     char *b = (char *)GetUnk009cbc48Ptr();
-    if (GetUnk009cbd48() < 0 || FUN_005151d0(a, b, 1) != 0) {
+    if (GetUnk009cbd48() < 0 || RenderInfoText(a, b, 1) != 0) {
         FUN_00517c90((void *)GetUnk009cbd48());
     }
 }
@@ -1186,7 +1186,7 @@ void ShopComputer::FUN_00517d50() {
         i32 a = (i32)GetUnk009cbca8Ptr();
         char *b = (char *)GetUnk009cbc48Ptr();
         i32 c = GetUnk009cbd48();
-        if (c < 0 || FUN_005151d0(a, b, 1) != 0) {
+        if (c < 0 || RenderInfoText(a, b, 1) != 0) {
             FUN_00517c90((void *)GetUnk009cbd48());
         }
     }

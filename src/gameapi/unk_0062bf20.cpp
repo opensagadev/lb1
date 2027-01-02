@@ -89,7 +89,7 @@ struct Unk0062bef0 {
     f32 f24;
 };
 
-void Unk0062bef0_Init(Unk0062bef0 *p) {
+void Glow_Reset(Unk0062bef0 *p) {
     p->f14 = 0.0f;
     p->f18 = 0.0f;
     p->c = 0;
@@ -840,7 +840,7 @@ void FUN_0062c8b0(GameObject_s *arg) {
         }
     }
     if (o->fb6c > 0.0f && cur == 0) {
-        Unk0062bef0_Init((Unk0062bef0 *)&arg->glow_position.x);
+        Glow_Reset((Unk0062bef0 *)&arg->glow_position.x);
     }
     if (!(o->f1fc & 0x80)) {
         return;

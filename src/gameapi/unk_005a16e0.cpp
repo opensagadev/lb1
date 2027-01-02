@@ -558,7 +558,7 @@ void GameCam_Blend(GAMECAMERA_s *camera, f32 duration, f32 curve, i32 mode) {
     camera->blend_end_target = camera->target;
 }
 
-u16 FUN_005a28d0(GAMECAMERA_s *camera) {
+u16 GameCam_GetAdjustedYRot(GAMECAMERA_s *camera) {
     if (camera == 0) {
         camera = GameCam;
     }

@@ -289,7 +289,7 @@ Sys004316f0 *Unk004316f0(WORLDINFO_s *o, variptr_u *buf, variptr_u *buf_end, u32
     return (Sys004316f0 *)o->f5300;
 }
 
-i32 Unk_PlayerHasPickupType(void) {
+i32 Freeze_UpdateHint(void) {
     WorldInfo_CurrentlyActive();
     i32 type = g_unk0095f578;
     if (type != -1) {

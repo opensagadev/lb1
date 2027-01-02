@@ -584,7 +584,7 @@ u32 FUN_0062f280(GameObject_s *obj) {
     return 0;
 }
 
-u32 FUN_0062f2b0(i32 idx, u32 mask) {
+u32 SpecialMove_GetFlags(i32 idx, u32 mask) {
     if (idx != -1) {
         if (mask != 0) {
             return SpecialMoves[idx].flags & mask;
@@ -924,7 +924,7 @@ i32 FUN_0062fc20(GameObject_s *object) {
     return 0;
 }
 
-void FUN_0062fcb0(GameObject_s *obj) {
+void SpecialMove_Cancel(GameObject_s *obj) {
     GameObject_s *other;
     if ((LEGOCONTEXT_SPECIALMOVE != -1 && obj->character_context == LEGOCONTEXT_SPECIALMOVE && obj->special_move != -1) ||
         (g_unk0095f52c != -1 && obj->character_context == g_unk0095f52c)) {
@@ -1084,7 +1084,7 @@ void FUN_0062ff90(GameObject_s *obj) {
     }
 }
 
-void FUN_00630290(GameObject_s *obj, f32 *out) {
+void SpecialMove_Victim_GetDrawOffset(GameObject_s *obj, f32 *out) {
     GameObject_s *other = obj->force_target;
     if (other != 0) {
         nuvec_s v;

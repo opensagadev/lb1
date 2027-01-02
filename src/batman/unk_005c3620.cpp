@@ -194,7 +194,7 @@ extern WORLDINFO_s *WORLD;
 
 unsigned int NuRandInt(void);
 
-void InteractiveDisplay::Unk005c4090(f32 *out, f32 *in) const {
+void InteractiveDisplay::TransformDisplayToWorld(f32 *out, f32 *in) const {
     f32 len = ve0.x * ve0.x + ve0.y * ve0.y + ve0.z * ve0.z;
     if (f9c != 0.0f && fa0 != 0.0f && len != 0.0f) {
         __declspec(align(16)) f32 v[4];
@@ -258,7 +258,7 @@ void InteractiveDisplay::Unk005c4530(f32 *screen, f32 x, f32 y, f32 z) const {
     in[1] = y;
     in[2] = z;
     in[3] = 1.0f;
-    Unk005c4090(out, in);
+    TransformDisplayToWorld(out, in);
     NuCameraTransformScreenClip((nuvec_s *)screen, (nuvec_s *)out, 1, 0);
 }
 
@@ -429,7 +429,7 @@ i32 FUN_005c4c40(f32 *pa, f32 *pb) {
     return 2;
 }
 
-void InteractiveDisplay::Unk005c5050(f32 *c, f32 r, f32 width, i32 segs, void *mtl, u32 colour) {
+void InteractiveDisplay::RenderOutlineCircle(f32 *c, f32 r, f32 width, i32 segs, void *mtl, u32 colour) {
     if (!(r <= 0.0f)) {
         i32 step = 0x10000 / segs;
         FUN_006f5c90(0xe, 5, (struct PrimMtl *)mtl, (struct DLMtx *)this->m160.m);
@@ -764,7 +764,7 @@ i32 InteractiveDisplay::RenderText(char *str, f32 *pos, f32 lh, i32 p5, u8 p6, u
     __declspec(align(16)) f32 out[4];
     __declspec(align(16)) f32 m[16];
     v.z = depth;
-    Unk005c4090(out, &v.x);
+    TransformDisplayToWorld(out, &v.x);
     NuMtxCopyInline(m, (f32 *)this + 0x48);
     m[12] = out[0];
     m[13] = out[1];

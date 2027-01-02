@@ -64,7 +64,7 @@ class InteractiveDisplay {
     void *GetCharacterIconMaterial(WORLDINFO_s *world, i32 character, i32 alt) const;
     void Unk005c5e30(i32 slot, f32 x, f32 y, f32 depth, f32 h, i32 frame, f32 alpha, f32 alpha2, i32 u0, i32 u1);
     i32 RenderText(char *str, f32 *pos, f32 lh, i32 p5, u8 p6, u8 p7, u8 p8, u8 p9, u8 wrap, i32 nodraw);
-    void Unk005c5050(f32 *c, f32 r, f32 width, i32 segs, void *mtl, u32 colour);
+    void RenderOutlineCircle(f32 *c, f32 r, f32 width, i32 segs, void *mtl, u32 colour);
     void RenderSolidCircle(IDVEC2_s *c, f32 r, i32 segs, void *mtl, u32 colour);
     void Unk005c5640(f32 *pts, i32 count, i32 p3, f32 width, f32 p5, void *mtl, u32 colour, i32 closed, i32 aspect, f32 *cap_a, f32 *cap_b);
     void Unk005c73e0(f32 *a, f32 *b, f32 f, i32 c, void *d, f32 *e, f32 *g);
@@ -82,7 +82,7 @@ class InteractiveDisplay {
     void Unk005c47c0(IDVEC2_s *pos, IDVEC2_s *size, u32 colour, numtl_s *mtl, f32 depth, i32 flag) const;
     void RenderRectangle(IDVEC2_s *pos, f32 w, f32 h, u32 *colour, numtl_s *mtl, f32 depth) const;
     void Unk005c3fb0(void *a, void *b);
-    void Unk005c4090(f32 *out, f32 *in) const;
+    void TransformDisplayToWorld(f32 *out, f32 *in) const;
     void Unk005c42f0(f32 *out, f32 x, f32 y, f32 z) const;
     void Unk005c4530(f32 *screen, f32 x, f32 y, f32 z) const;
     __declspec(noinline) void Unk005c4580(f32 x, f32 y, f32 z) const;

@@ -38,7 +38,7 @@ struct GIZBUILDIT_s;
 extern GIZAIMESSAGE_s *g_unk009c9264[8];
 extern i32 g_unk009cda00;
 extern i16 id_RGOON_VAN;
-void FUN_004e07b0(i16 *ids, nuvec_s *flags_, f32 *alphas, i32 count, void *normal, void *special);
+void DrawMeleeTargetsSpecials(i16 *ids, nuvec_s *flags_, f32 *alphas, i32 count, void *normal, void *special);
 
 extern GIZAIMESSAGESYS_s *gizaimessagesys;
 extern nuhspecial_s g_unk009cd908;
@@ -250,7 +250,7 @@ extern f32 g_unk009cd814[16];
 extern ZooDState g_unk009cda80;
 ZooDState g_unk009cda80 = {0};
 
-void FUN_00502c60(bolt_s *bolt) {
+void FBBolt_EndBolt(bolt_s *bolt) {
     if (g_unk009cd7b0 != NULL && g_unk009cd7b0 == bolt && g_unk009cd7ec != NULL && g_unk009c9264[0] != NULL &&
         g_unk009c9264[0]->value == 2.0f) {
         g_unk009cd7b4 = Bolt_Add(0, g_unk009cd7ec, (numtx_s *)g_unk009cd814, g_unk00960c50, 0x10);
@@ -277,7 +277,7 @@ void FUN_00502c60(bolt_s *bolt) {
     }
 }
 
-void Unk_00502e70(void) {
+void FortBloxHero_C_Init(void) {
 }
 
 GameObject_s *GetNamedGameObject(AISYS_s *sys, char *name);
@@ -292,11 +292,11 @@ void FindAnglesXY(nuvec_s *direction, u16 *x_rotation, u16 *y_rotation);
 float SeekLinearF(float current, float target, float step);
 extern "C" void NuVecSub(nuvec_s *out, nuvec_s *a, nuvec_s *b);
 extern "C" void NuVecScale(nuvec_s *out, nuvec_s *v, float s);
-void FUN_004b5f50(WORLDINFO_s *world, GameObject_s *obj_, nuvec_s *a, nuvec_s *b, f32 prob);
+void MindControl_DrawLightning(WORLDINFO_s *world, GameObject_s *obj_, nuvec_s *a, nuvec_s *b, f32 prob);
 void NuSpecialGetRadius(nuhspecial_s *sp, nuvec_s *center, f32 *radius);
 extern "C" f32 NuVecDist(nuvec_s *v0, nuvec_s *v1, nuvec_s *d);
 void GetUnk4b5ed0Pos(GameObject_s *obj, nuvec_s *out);
-void FUN_006921b0(numtx_s *m, i32 *a);
+void NuMtxSetRotationXYVU0(numtx_s *m, i32 *a);
 extern f32 FRAMETIME;
 
 struct Unk502e80Slot {
@@ -366,7 +366,7 @@ void FortBloxHero_C_Update(WORLDINFO_s *world) {
                     from = *(nuvec_s *)&g_unk009c8fd0[1]->locator_matrices[s].m30;
                 }
                 GetUnk4b5ed0Pos(g_unk009c8fd0[2], &to);
-                FUN_004b5f50(world, g_unk009c8fd0[1], &from, &to, dist);
+                MindControl_DrawLightning(world, g_unk009c8fd0[1], &from, &to, dist);
             } else {
                 g_unk009c8fd0[1]->s1644 += FRAMETIME * 65536.0;
             }
@@ -455,7 +455,7 @@ static void StreetsChase_DrawPanel(void) {
                 g_unk009cda00++;
             }
         }
-        ((void (*)(u16 *, NUVEC *, f32 *, i32, i32, i32))FUN_004e07b0)(b, (NUVEC *)c, a, g_unk009cda00, 0, 0);
+        ((void (*)(u16 *, NUVEC *, f32 *, i32, i32, i32))DrawMeleeTargetsSpecials)(b, (NUVEC *)c, a, g_unk009cda00, 0, 0);
     }
 }
 
@@ -577,7 +577,7 @@ void WayneVillainD_Reset(WORLDINFO_s *wi) {
     g_unk009c923c[7] = GizmoBlowUp_FindByName(wi, "Electrode71");
 }
 
-void FUN_00503d50(void) {
+void WayneVillainD_Update(void) {
     for (GameObject_s **pp = Player; (i32)pp < (i32)(Player + 2); pp++) {
         if (*pp != NULL && (*pp)->b257 == 0 && ((*pp)->flags1fc & 0x1000) && (u16)(*pp)->character_id == id_WALKERSUIT &&
             ((*pp)->p112c->buttons_held & g_unk0095e72c)) {
@@ -706,7 +706,7 @@ void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 void NewBuzzFrames(nupad_s *pad, i32 frames, i32 arg);
 
 extern WORLDINFO_s *WORLD;
-static void FUN_00509620(PART_s *part);
+static void PartKill_Chopper(PART_s *part);
 
 void PartKill_ThermalDetonator(PART_s *obj, i32 arg);
 void PlayerTakeHit(GameObject_s *obj, GameObject_s *att);
@@ -803,7 +803,7 @@ void Hint_SetComplete(i32 id);
 extern u16 id_CLOWNWALKER;
 f32 NuVecDistSqr(nuvec_s *a, nuvec_s *b, nuvec_s *d);
 extern nuvec_s v000;
-static void FUN_00508a10(PART_s *part);
+static void PartUpdate_ManBatBomb(PART_s *part);
 void MakeThrowVector(nuvec_s *out_, nuvec_s *from, nuvec_s *q_, nuvec_s *vel, f32 spd, f32 grav);
 AILOCATORSET_s *AIPathFindLocatorSet(AISYS_s *system, char *name);
 GameObject_s *GetNamedGameObject(AISYS_s *sys, char *name);
@@ -842,7 +842,7 @@ void InitSplinePosition(SPLINEPOS_s *position, nugspline_s *spline, f32 distance
 extern i16 id_PENGUIN;
 extern f32 g_unk00944714;
 
-void FUN_00507100(void);
+void Goop_Handle(void);
 i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage, i32 flags, i32 probe, i32 ignored);
 extern i32 g_unk009445e4;
 
@@ -862,7 +862,7 @@ struct ANIMPACKET_s;
 f32 *AnimPlaying(ANIMPACKET_s *packet, i32 animation, i32 target, i32 source);
 void GizObstacles_AddTrigger(nuvec_s *pos, i32 type);
 
-void FUN_00504160(WORLDINFO_s *wi) {
+void BotanicGardens_B_Update(WORLDINFO_s *wi) {
     for (i32 i = 0; i < HIGHGAMEOBJECT; i++) {
         if ((u16)Obj[i].character_id == (u16)id_POISONBATTRAP && Obj[i].character_context == 0x17) {
             Obj[i].process_when_deactivated = 1;
@@ -883,12 +883,12 @@ void FUN_00504160(WORLDINFO_s *wi) {
     }
 }
 
-void FUN_005042e0(WORLDINFO_s *wi) {
+void BotanicGardens_C_Reset(WORLDINFO_s *wi) {
     SurfaceMaskOff((int *)&g_unk009613b4);
     SurfaceMaskOn((u32 *)&g_unk00ac91f8);
 }
 
-void FUN_00504300(void) {
+void BotanicGardens_D_Reset(void) {
     g_unk009c9264[0] = CheckGizAIMessage(gizaimessagesys, "Phase", 0);
     (*(Unk00503f10View **)&g_unk009c9264[1]) = (Unk00503f10View *)CheckGizAIMessage(gizaimessagesys, "Stage", 0);
     for (i32 i = 0; i < 12; i++) {
@@ -908,7 +908,7 @@ void FUN_00504390(GameObject_s *obj, AILOCATOR_s *out) {
     }
 }
 
-GIZBUILDIT_s *FUN_005cab50(WORLDINFO_s *obj, const char *name);
+GIZBUILDIT_s *GizBuildIt_Find(WORLDINFO_s *obj, const char *name);
 
 void BotanicGardens_D_Update(WORLDINFO_s *world) {
     AILOCATOR_s *mouth1 = AIPathFindLocator(world->aisys, "PLANTMOUTH1");
@@ -916,9 +916,9 @@ void BotanicGardens_D_Update(WORLDINFO_s *world) {
     AILOCATOR_s *mouth3 = AIPathFindLocator(world->aisys, "PLANTMOUTH3");
 
     if (g_unk009c8fc0[0] == 0 || g_unk009c8fc0[1] == 0 || g_unk009c8fc0[2] == 0) {
-        g_unk009c8fc0[0] = FUN_005cab50(world, "BOMB_A");
-        g_unk009c8fc0[1] = FUN_005cab50(world, "BOMB_B");
-        g_unk009c8fc0[2] = FUN_005cab50(world, "BOMB_C");
+        g_unk009c8fc0[0] = GizBuildIt_Find(world, "BOMB_A");
+        g_unk009c8fc0[1] = GizBuildIt_Find(world, "BOMB_B");
+        g_unk009c8fc0[2] = GizBuildIt_Find(world, "BOMB_C");
         GizBuildit_SetVisibility(g_unk009c8fc0[0], 0);
         GizBuildit_SetVisibility(g_unk009c8fc0[1], 0);
         GizBuildit_SetVisibility(g_unk009c8fc0[2], 0);
@@ -1123,7 +1123,7 @@ void FortBloxVillain_A_Reset(WORLDINFO_s *world) {
     g_unk009c8fd0[1] = GetNamedGameObject(world->aisys, "swatvan_1");
 }
 
-void FUN_00505100(void) {
+void FortBloxVillain_A_Update(void) {
     if (g_unk009c8fd0[1] != NULL && (g_unk009c8fd0[1]->flags1fc & 0x1000) && g_unk009c8fd0[1]->b257 == 0) {
         AIANTINODE *node = AIAntinodeCreateSingleFrame(&g_unk009c8fd0[1]->collision_position, 0.35f);
         if (node != NULL) {
@@ -1138,7 +1138,7 @@ void FUN_00505100(void) {
     }
 }
 
-void FUN_005051d0(GameObject_s *self) {
+void FortBloxVillain_A_UpdateChopper(GameObject_s *self) {
     nuvec_s off;
     nuvec_s tgt;
     nuvec_s pos;
@@ -1201,7 +1201,7 @@ void FUN_005051d0(GameObject_s *self) {
                     NuVecAdd(&pos, &pos, &tmp);
                 }
             }
-            FUN_004b5f50(WORLD, op, &tgt, &pos, 0.0f);
+            MindControl_DrawLightning(WORLD, op, &tgt, &pos, 0.0f);
         }
     } else {
         for (GameObject_s **pp = Player; (i32)pp < (i32)(Player + 2); pp++) {
@@ -1230,7 +1230,7 @@ void FUN_005051d0(GameObject_s *self) {
     }
 }
 
-void FUN_005056d0(void) {
+void BotanicVillain_E_Reset(void) {
     for (i32 i = 0; i < HIGHGAMEOBJECT; i++) {
         if (Obj[i].character_id == (i16)(u16)id_POISONBATTRAP && Obj[i].character_context == 0x17) {
             Obj[i].flags1418 |= 8;
@@ -1293,7 +1293,7 @@ extern struct TERRSURFACE_s SurfaceTypes[32];
 extern const f32 g_unk0085e144[4];
 extern const f32 g_unk0085e154[4] = {0.0f, 50.0f, 50.0f, 0.0f};
 extern const f32 g_unk00851344;
-void FUN_00416380(CABLE_s *c);
+void DestroyCable(CABLE_s *c);
 i32 DeactivatePlayer(GameObject_s *obj, f32 time, GameObject_s *by);
 
 void FUN_004cc1e0(GameObject_s *obj, i32 flags, f32 f);
@@ -1316,7 +1316,7 @@ void BotanicVillain_B_Reset(WORLDINFO_s *wi) {
     g_unk009c923c[8] = GizmoBlowUp_FindByName(wi, "tree210");
 }
 
-static void FUN_00505b70() {
+static void StreetsChase_Update() {
     nuvec_s pos;
     numtx_s m;
     i32 i;
@@ -1356,7 +1356,7 @@ static void FUN_00505b70() {
             CABLE_s *cable = obj->cable157c;
             if (cable != NULL && cable->target != NULL && (u16)cable->target->character_id == (u16)id_TWO_FACE_TRUCK &&
                 cable->target->character_context != 0x17) {
-                FUN_00416380(cable);
+                DestroyCable(cable);
             }
             if (obj->cable157c != NULL && obj->f1254 > 0.5f) {
                 for (j = 0; j < g_unk009cd9ec; j++) {
@@ -1402,7 +1402,7 @@ static void FUN_00505b70() {
                         if (g_unk009cd858 != NULL) {
                             CABLE_s *cable = g_unk009cd858->cable157c;
                             if (cable != NULL) {
-                                FUN_00416380(cable);
+                                DestroyCable(cable);
                             }
                         }
                         if ((u16)g_unk009cd870[j].obj->character_id == (u16)id_RGOON_VAN && !(g_unk009cd870[j].obj->flags1414 & 0x1000)) {
@@ -1484,7 +1484,7 @@ static void FUN_00505b70() {
                 g_unk009cd8d4.z = g_unk0085e154[g_unk009cd990];
                 if (g_unk009cd8ec >= 0) {
                     g_unk009cd7a0->movement_facing_angle = 0xc000;
-                    FUN_00416380(g_unk009cd7a0->cable157c);
+                    DestroyCable(g_unk009cd7a0->cable157c);
                     KillGameObject(g_unk009cd870[g_unk009cd8ec].obj, 2, 0);
                     g_unk009cd870[g_unk009cd8ec].flag = 1;
                     g_unk009cd8ec = -1;
@@ -1563,11 +1563,11 @@ static void FUN_00505b70() {
 extern GameObject_s *player;
 extern GameObject_s *player2;
 
-void Unk_00506ae0(void) {
-    FUN_00505b70();
+void StreetsChase_A_Update(void) {
+    StreetsChase_Update();
 }
 
-void FUN_00506af0(void) {
+void StreetsChase_C_Update(void) {
     if (g_fa0[0] != NULL && g_unk009c9264[0] != NULL && g_unk009c9264[0]->value != 0.0f) {
         if (g_unk009c9264[0]->value == 1.0f && (u16)player->character_id == id_HARLEY4X4) {
             g_fa0[0]->flags &= 0xffffbfff;
@@ -1584,10 +1584,10 @@ void FUN_00506af0(void) {
             g_fa0[1]->flags &= 0xffffbfff;
         }
     };
-    FUN_00505b70();
+    StreetsChase_Update();
 }
 
-void FUN_00506c50(void) {
+void StreetsChase_D_Update(void) {
     AILOCATOR_s *out = (AILOCATOR_s *)g_unk009cd988;
     if (out != NULL && g_unk009cd98c != NULL) {
         g_unk009cd864 = *(nuvec_s *)&g_unk009cd98c->locator_matrices[1].m30;
@@ -1616,5 +1616,5 @@ void FUN_00506c50(void) {
     } else {
         g_unk009cd98c = FindGameObject(id_TWO_FACE_TRUCK, 1, 0, 0, 0);
     }
-    FUN_00505b70();
+    StreetsChase_Update();
 }

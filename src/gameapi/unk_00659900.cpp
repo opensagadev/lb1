@@ -428,7 +428,7 @@ void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 void GameCam_NewShake(GAMECAMERA_s *camera, f32 amount, f32 duration, f32 unk);
 struct GIZOBSTACLE_s;
 void GizObstacle_SetPushControlled(GIZOBSTACLE_s *obstacle, GameObject_s *pusher, f32 speed);
-i32 FUN_005b4680(SPINNER *spinner, i32 context);
+i32 GizSpinner_Push(SPINNER *spinner, i32 context);
 void GizSpinner_PushFail(GameObject_s *object, SPINNER *unused);
 i32 FUN_00609630(GameObject_s *src);
 void *FUN_0065f480(WORLDINFO_s *ctx, nuvec_s *pos, f32 *outDist, nuvec_s *outPt, i32 mode, void **outEntry);
@@ -775,7 +775,7 @@ void PushCode(GameObject_s *object, i32 allow_push) {
             object->flags1310 |= 0x8000;
             return;
         }
-        if (FUN_005b4680(object->spinner, (i8)object->b9dd) != 0) {
+        if (GizSpinner_Push(object->spinner, (i8)object->b9dd) != 0) {
             if (object->player_active) {
                 NewRumble((nupad_s *)object->p112c->bound_pad, qrand() * (f64)(1.0f / 65535.0f) * (f64)0.4f, 0);
             }

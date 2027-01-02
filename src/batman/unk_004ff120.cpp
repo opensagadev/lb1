@@ -80,7 +80,7 @@ extern nuvec_s v000;
 
 extern nuvec_s v001;
 
-static GIZMOBLOWUP_s *FUN_004ff450(GameObject_s *obj, WORLDINFO_s *world, f32 *range, f32 radius) {
+static GIZMOBLOWUP_s *Transform_FindFreezeBlowupTarget(GameObject_s *obj, WORLDINFO_s *world, f32 *range, f32 radius) {
     if (0) {
         // Something in this object calls these and the call is optimised out: the
         // original has a copy of each. Which function it is isn't known.
@@ -204,14 +204,14 @@ static __forceinline GameObject_s *PlayerOfType_004ffa50(u16 type) {
     return 0;
 }
 
-i32 Unk_004ffa50(u16 *action) {
+i32 Transform_UpdateHint(u16 *action) {
     WORLDINFO_s *world = WorldInfo_CurrentlyActive();
     f32 range = 4.0f;
 
     if (*action == 0x1b7) {
         GameObject_s *p = PlayerOfType_004ffa50((u16)id_MRFREEZE);
         if (p != 0 && (p->b1fc & 0x80) != 0) {
-            GIZMOBLOWUP_s *item = FUN_004ff450(p, world, &range, 2.0f);
+            GIZMOBLOWUP_s *item = Transform_FindFreezeBlowupTarget(p, world, &range, 2.0f);
             GIZOBSTACLE_s *freeze = Transform_FindFreezeObstacleTarget(p, world, &range, 2.0f);
             if ((item != 0 && (item->flags & 0x800000) != 0) || (freeze != 0 && (freeze->flags & 1) != 0)) {
                 return 1;
@@ -221,7 +221,7 @@ i32 Unk_004ffa50(u16 *action) {
     } else if (*action == 0x1b9) {
         GameObject_s *p = PlayerOfType_004ffa50(id_POISONIVY);
         if (p != 0 && (p->b1fc & 0x80) != 0) {
-            GIZMOBLOWUP_s *item = FUN_004ff450(p, world, &range, 2.0f);
+            GIZMOBLOWUP_s *item = Transform_FindFreezeBlowupTarget(p, world, &range, 2.0f);
             if (item != 0 && (item->flags & 0x800000) != 0) {
                 return 1;
             }
@@ -493,7 +493,7 @@ void FUN_00500590(WORLDINFO_s *world, GameObject_s *obj_, i32 flag, f32 radius) 
         }
     retarget:
         range = radius * radius;
-        item = FUN_004ff450(obj, world, &range, radius);
+        item = Transform_FindFreezeBlowupTarget(obj, world, &range, radius);
         obstacle = Transform_FindFreezeObstacleTarget(obj, world, &range, radius);
         if (obstacle != 0) {
             obj->context_variant_flags &= ~0x40;
@@ -542,7 +542,7 @@ void FUN_00500590(WORLDINFO_s *world, GameObject_s *obj_, i32 flag, f32 radius) 
     near_item = 0;
     near_obstacle = 0;
     range = radius * radius;
-    item = FUN_004ff450(obj, world, &range, radius);
+    item = Transform_FindFreezeBlowupTarget(obj, world, &range, radius);
     obstacle = Transform_FindFreezeObstacleTarget(obj, world, &range, radius);
     if (obstacle == 0) {
         if (item == 0) {

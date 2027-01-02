@@ -466,7 +466,7 @@ struct PCEffectTexView;
 void FUN_006f4d30(PartList_s *list, void *state);
 
 struct Unk_VtObj2;
-void FUN_005314d0(i32 a, i32 b, i32 c, i32 d, Unk_VtObj2 *o);
+void d3dVBLock(i32 a, i32 b, i32 c, i32 d, Unk_VtObj2 *o);
 
 Unk006f6630Entry g_unk00b1aa88[8] = {0};
 extern i32 g_unk029dbdb8;

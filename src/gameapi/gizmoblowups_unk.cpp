@@ -2700,7 +2700,7 @@ void NewBuzzFrames(nupad_s *pad, i32 frames, i32 unused);
 void NewRumble(nupad_s *pad, f32 strength, i32 unused);
 extern i32 g_unk0095fe30;
 
-i32 FUN_005de050(WORLDINFO_s *world, GameObject_s *obj) {
+i32 GizmoBlowupCheckProximity(WORLDINFO_s *world, GameObject_s *obj) {
     i32 a = 0;
     i32 d = 0;
     i32 b = 0;

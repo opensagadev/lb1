@@ -660,7 +660,7 @@ void NuMtxSetRotationZ(numtx_s *m, i32 a) {
     m->m33 = 1.0;
 }
 
-void FUN_006858a0(numtx_s *m, i32 angle, nuvec_s *axis) {
+void NuMtxSetRotationAxis(numtx_s *m, i32 angle, nuvec_s *axis) {
     i32 half = angle >> 1;
     f32 s = NuSinApprox(half);
     f32 w = NuCosApprox(half);

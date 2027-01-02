@@ -72,7 +72,7 @@ extern GameObject_s *Obj;
 i32 Player_HasInvincibility(GameObject_s *object);
 i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage, i32 flags, i32 probe, i32 ignored);
 
-void FUN_00507100(void) {
+void Goop_Handle(void) {
     GameObject_s *o = Obj;
     for (i32 i = 0; i < HIGHGAMEOBJECT; i++, o++) {
         if (o && (o->b1fc & 1) && o->b257 == 0 && (u8)o->surface == 10 && !(o->p54->game_character->flags13c & 0x4000000) &&
@@ -139,7 +139,7 @@ void TheHarbourC_AlwaysUpdate(void) {
 }
 
 void TheHarbour_Update(void) {
-    FUN_00507100();
+    Goop_Handle();
 }
 
 void EvilDocks_C_Reset(WORLDINFO_s *world) {
@@ -237,7 +237,7 @@ void EvilHarbourA_Update(WORLDINFO_s *world) {
         g_unk009cdbd8.area->position.x = pos->x;
         g_unk009cdbd8.area->position.z = pos->z;
     }
-    FUN_00507100();
+    Goop_Handle();
     if (g_unk009cdbd8.message->value == 1.0f) {
         g_unk009cdbd8.target = world->aisys->player_1;
     } else if (g_unk009cdbd8.message->value == 2.0f) {
@@ -292,7 +292,7 @@ void EvilHarbourB_Update(WORLDINFO_s *world) {
         g_unk009cdbb0.area->position.x = pos->x;
         g_unk009cdbb0.area->position.z = pos->z;
     }
-    FUN_00507100();
+    Goop_Handle();
     if (g_unk009cdb88.message->value == 1.0f) {
         g_unk009cdb88.target = world->aisys->player_1;
     } else if (g_unk009cdb88.message->value == 2.0f) {
@@ -438,7 +438,7 @@ extern u16 id_ROBINJETSKI;
 extern CHEAT_s g_unk00935f10[71];
 
 void EvilHarbourC_Update(WORLDINFO_s *world) {
-    FUN_00507100();
+    Goop_Handle();
     GAMEMESSAGE_s *message = 0;
     if (g_unk009c8fd0[0] != 0) {
         g_unk507d70_boss_state = g_unk009c8fd0[0]->current_hp;
@@ -765,7 +765,7 @@ void Zoo_D_Reset(WORLDINFO_s *world) {
     g_unk009cda80.f3c = 0;
 }
 
-static void FUN_00508a10(PART_s *part) {
+static void PartUpdate_ManBatBomb(PART_s *part) {
     Unk00508a10Part *view = (Unk00508a10Part *)part;
     f32 t = part->reflection_height - FRAMETIME;
     part->reflection_height = t;
@@ -785,7 +785,7 @@ static void FUN_00508a10(PART_s *part) {
     }
 }
 
-static void FUN_00508b40(i32 mode, GameObject_s *obj, nuvec_s *pos) {
+static void AddPart_ManBatBomb(i32 mode, GameObject_s *obj, nuvec_s *pos) {
     if (obj != 0 && pos != 0 && NuSpecialExistsFn(&g_unk009cda80.f18) != 0) {
         AddPartParams part = Default_ADDPART;
         numtx_s mtx;
@@ -814,7 +814,7 @@ static void FUN_00508b40(i32 mode, GameObject_s *obj, nuvec_s *pos) {
         part.recipient = 0;
         part.start_radius = part.start_radius * 0.75;
         part.flicker_flags = 1;
-        part.update_fn = FUN_00508a10;
+        part.update_fn = PartUpdate_ManBatBomb;
         part.stop_fn = PartStop_Flickerer;
         part.flags = 0x10000390;
         if (mode != 1) {
@@ -843,7 +843,7 @@ static void FUN_00508b40(i32 mode, GameObject_s *obj, nuvec_s *pos) {
 i32 qrand(void);
 extern f32 g_unk009446d0;
 
-void FUN_00508e60(WORLDINFO_s *world) {
+void Zoo_D_Update(WORLDINFO_s *world) {
     if (g_unk009cda80.f0c == 0 || g_unk009cda80.f10 == 0 || g_unk009cda80.f30 == 0) {
         return;
     }
@@ -881,7 +881,7 @@ void FUN_00508e60(WORLDINFO_s *world) {
                 i32 r = qrand() % n;
                 g_unk009cda80.used[g_unk009cda80.f3c] = g_unk009cda80.candidates[r];
                 g_unk009cda80.f00 = world->aisys->locators[g_unk009cda80.f10->locator_entries[g_unk009cda80.candidates[r]]].position;
-                FUN_00508b40(0, g_unk009cda80.f0c, &g_unk009cda80.f00);
+                AddPart_ManBatBomb(0, g_unk009cda80.f0c, &g_unk009cda80.f00);
                 g_unk009cda80.f3c++;
                 g_unk009cda80.f38 = 0.0f;
             }
@@ -891,7 +891,7 @@ void FUN_00508e60(WORLDINFO_s *world) {
         g_unk009cda80.f3c = 0;
         if (g_unk009cda80.f34 != 0 && g_unk009cda80.f34->value == 1.0f && g_unk009cda80.f14 != 0) {
             g_unk009cda80.f00 = g_unk009cda80.f14->mid_position;
-            FUN_00508b40(1, g_unk009cda80.f0c, &g_unk009cda80.f00);
+            AddPart_ManBatBomb(1, g_unk009cda80.f0c, &g_unk009cda80.f00);
             g_unk009cda80.f34->value = 0.0f;
         }
     }
@@ -908,13 +908,13 @@ Unk_00509130 *Unk_00509130::Clear6c(void) {
     return this;
 }
 
-void Unk_DestroyLight_00509140(void *) {
+void RoofBottoms_A_LevelEnding(void *) {
     if (g_unk009cdc88.light != NULL) {
         NuDynamicLight::destroy(g_unk009cdc88.light);
     }
 }
 
-void FUN_00509160(void) {
+void RoofBottoms_A_Init(void) {
     NUVEC v;
     memset(&g_unk009cdc88, 0, 0x70);
     g_unk009cdc88.f50 = kChopperSpeed;
@@ -958,7 +958,7 @@ void RoofBottoms_A_Reset(WORLDINFO_s *world) {
     g_unk009cdc88.drop = 0;
 }
 
-static void FUN_005093e0(PART_s *part) {
+static void PartStop_Chopper(PART_s *part) {
     part->flags148 &= ~0x10;
     if ((part->flags148 & 2) != 0) {
         part->position.y = part->glow_radius + part->impact_position.y;
@@ -1021,7 +1021,7 @@ static void FUN_00509410(Fun509410Part *p) {
     }
 }
 
-static void FUN_00509620(PART_s *part) {
+static void PartKill_Chopper(PART_s *part) {
     if (part->force_player_mask == 0) {
         PartKill_ThermalDetonator(part, 0);
         if (g_unk009cdc88.drop == 2) {
@@ -1036,7 +1036,7 @@ static void FUN_00509620(PART_s *part) {
     }
 }
 
-static void FUN_005096b0(i32 a, GameObject_s *obj, nuvec_s *pos) {
+static void AddPart_Chopper(i32 a, GameObject_s *obj, nuvec_s *pos) {
     if (obj != 0 && pos != 0) {
         nuhspecial_s *sp = &g_unk009cdc88.flare;
         if (a != 0) {
@@ -1068,8 +1068,8 @@ static void FUN_005096b0(i32 a, GameObject_s *obj, nuvec_s *pos) {
             part.recipient = 0;
             part.flicker_flags = 1;
             part.update_fn = (PART_ACTION)FUN_00509410;
-            part.stop_fn = FUN_005093e0;
-            part.kill_fn = (PART_KILL)FUN_00509620;
+            part.stop_fn = PartStop_Chopper;
+            part.kill_fn = (PART_KILL)PartKill_Chopper;
             if (a == 0) {
                 part.start_radius = part.start_radius * (f64)0.15f;
                 part.flags = 0x10120310;
@@ -1180,11 +1180,11 @@ void RoofBottoms_A_Update(WORLDINFO_s *world) {
                     }
                 }
             }
-            FUN_005096b0(0, g_unk009cdc88.chopper, &g_unk009cdc88.pos);
+            AddPart_Chopper(0, g_unk009cdc88.chopper, &g_unk009cdc88.pos);
             g_unk009cdc88.flare_msg->value = 0.0f;
         }
         if (g_unk009cdc88.bomb_msg != NULL && g_unk009cdc88.bomb_msg->value == 1.0f) {
-            FUN_005096b0(1, g_unk009cdc88.chopper, &g_unk009cdc88.pos);
+            AddPart_Chopper(1, g_unk009cdc88.chopper, &g_unk009cdc88.pos);
             g_unk009cdc88.bomb_msg->value = 0.0f;
         }
     }
@@ -1285,7 +1285,7 @@ static void FUN_0050a3e0(GameObject_s *obj, nuvec_s *pos) {
     }
 }
 
-void FUN_0050a6a0(void) {
+void RoofBottoms_B_Update(void) {
     if (trenchrun.copter != NULL) {
         i32 fell = 0;
         if (trenchrun.copter->position.x < -4.2f) {
@@ -1323,7 +1323,7 @@ void Spinner2_Init(WORLDINFO_s *wi) {
     g_unk009cdc7c = 1;
 }
 
-void FUN_0050a8c0(void) {
+void Arctic_D_Update(void) {
     if (g_unk009cdc7c != 0 && g_unk009c9180[0] != NULL) {
         Unk0050a8c0Obj *obj = *(Unk0050a8c0Obj **)g_unk009c9180[0];
         if (obj != NULL) {
@@ -1337,7 +1337,7 @@ void FUN_0050a8c0(void) {
     }
 }
 
-void FUN_0050a920(void) {
+void Arctic_D_AlwaysUpdate(void) {
     if (g_unk00aca71c != NULL) {
         g_credits_flags[0] = 0;
         g_credits_flags[1] = 0;
@@ -1355,7 +1355,7 @@ void FUN_0050a950(DETONATOR_s *obj_, f32 *out) {
     }
 }
 
-void FUN_0050a9a0(void) {
+void EvilArctic_A_Destroy(void) {
     if (g_unk009cdc78 != NULL) {
         NuDynamicLight::destroy((NuDynamicLight *)g_unk009cdc78);
         g_unk009cdc78 = NULL;
@@ -1392,7 +1392,7 @@ void EvilArctic_A_Init(WORLDINFO_s *world) {
     }
 }
 
-void FUN_0050ab50(void) {
+void EvilArctic_A_Update(void) {
     nuvec_s A;
     Unk0050b6a0V3 c;
     nuvec_s d;
@@ -1445,7 +1445,7 @@ void FUN_0050ab50(void) {
     }
 }
 
-void FUN_0050aef0(void) {
+void EvilArctic_C_Destroy(void) {
     if (g_unk009cdc00.f64 != NULL) {
         NuDynamicLight::destroy((NuDynamicLight *)g_unk009cdc00.f64);
     }
@@ -1718,8 +1718,8 @@ void FUN_0050bc50(Unk0050bc50Obj *p) {
     }
 }
 
-void FUN_0050bcc0(void) {
-    FUN_00507100();
+void TheHarbourC_Update(void) {
+    Goop_Handle();
     if (g_unk009445e4 < g_unk009c8fd0[0]->current_hp) {
         g_unk009c8fd0[0]->current_hp = (i8)g_unk009445e4;
     }

@@ -260,7 +260,7 @@ void CharacterMiniKits_Dump(WORLDINFO_s *o) {
     }
 }
 
-void FUN_005fcba0(i32 v);
+void Areas_OpenByMiniKit(i32 v);
 
 void CollectAllMiniKits(AREASAVE_s *save, u8 *count) {
     if (save != NULL) {
@@ -280,7 +280,7 @@ void CollectAllMiniKits(AREASAVE_s *save, u8 *count) {
             }
         }
         if (count != NULL) {
-            FUN_005fcba0(*count);
+            Areas_OpenByMiniKit(*count);
         }
     }
 }

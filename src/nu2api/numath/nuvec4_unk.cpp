@@ -182,7 +182,7 @@ void NuMtxPreScaleUVU0(NUMTX *matrix, f32 scale) {
     matrix->m22 *= scale;
 }
 
-void FUN_006921b0(NUMTX *m, i32 *a) {
+void NuMtxSetRotationXYVU0(NUMTX *m, i32 *a) {
     f32 cosx = NuCosApprox(a[0]);
     f32 sinx = NuSinApprox(a[0]);
     f32 cosy = NuCosApprox(a[1]);
@@ -365,7 +365,7 @@ void NuQuatLerp2(NUQUAT *out, NUQUAT *from, NUQUAT *to, f32 t) {
     }
 }
 
-extern "C" void FUN_00692890(NUVEC *out, NUVEC *v, NUMTX *m) {
+extern "C" void NuVecMtxTransformVU0(NUVEC *out, NUVEC *v, NUMTX *m) {
     f32 y = m->m01 * v->x + m->m11 * v->y + m->m21 * v->z + m->m31;
     f32 z = m->m02 * v->x + m->m12 * v->y + m->m22 * v->z + m->m32;
     out->x = m->m10 * v->y + v->x * m->m00 + m->m20 * v->z + m->m30;

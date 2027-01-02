@@ -315,7 +315,7 @@ extern i32 MiniCutCam;
 i32 GetMenuID();
 void PauseGame(i32 pad_index);
 
-void FUN_005a3140(i32 pad, WORLDINFO_s *plr) {
+void PadOutPause(i32 pad, WORLDINFO_s *plr) {
     if (Paused != 0) {
         return;
     }
@@ -535,7 +535,7 @@ void DoInput(WORLDINFO_s *world) {
         }
         if (input[index] == 0 || input[index] == 1) {
             if (player != 0 && (player->flags1fc & 0x80) && (MiniCutCam == 0 || MiniCutCam == 3)) {
-                FUN_005a3140(index, world);
+                PadOutPause(index, world);
             }
             continue;
         }

@@ -2251,7 +2251,7 @@ struct WaterVertex { // 0x24
 };
 struct Unk_VtObj2;
 struct Unk_VtObj;
-void FUN_005314d0(i32 a, i32 b, i32 c, i32 d, Unk_VtObj2 *o);
+void d3dVBLock(i32 a, i32 b, i32 c, i32 d, Unk_VtObj2 *o);
 i32 FUN_00531500(Unk_VtObj *o);
 void NudxFw_D3DBeginCriticalSection(void);
 void NudxFw_D3DEndCriticalSection(void);
@@ -2268,8 +2268,8 @@ void _NuWaterPrepareVertexData(i32 unused, WaterGeom *geom, WaterEffect *effect)
         PCDeviceCreateVertexBuffer(0x17700, 0x208, 0, 0, (void **)&g_nutex_029dbbe8);
     }
     NudxFw_D3DBeginCriticalSection();
-    FUN_005314d0(geom->surface->first_vertex * 0x24, geom->vertex_count * 0x24, (i32)&vertices, 0, (Unk_VtObj2 *)geom->vertex_buffer);
-    FUN_005314d0(0, 0, (i32)&indices, 0x2000, (Unk_VtObj2 *)g_nutex_029dbbe8);
+    d3dVBLock(geom->surface->first_vertex * 0x24, geom->vertex_count * 0x24, (i32)&vertices, 0, (Unk_VtObj2 *)geom->vertex_buffer);
+    d3dVBLock(0, 0, (i32)&indices, 0x2000, (Unk_VtObj2 *)g_nutex_029dbbe8);
     index = indices;
     vertex = vertices;
     for (i = 0; i < geom->vertex_count; ++i) {

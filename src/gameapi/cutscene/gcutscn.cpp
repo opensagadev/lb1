@@ -3676,7 +3676,7 @@ static void NuGCutSceneFixPtrs(cut_scene_load_s *scene, i32 relocation_delta, i3
     scene->bounds = scene->bounds ? (CUT_LOAD_BOUNDS *)((u32)scene->bounds + scene->string_delta) : 0;
 }
 
-void *FUN_006ce970(char *path, VARIPTR *buffer, VARIPTR *end, i32 no_stream_buffers) {
+void *NuGCutSceneLoad(char *path, VARIPTR *buffer, VARIPTR *end, i32 no_stream_buffers) {
     char filename[1024];
     i32 capacity = end->addr - buffer->addr;
     i32 size;
@@ -4187,7 +4187,7 @@ void instNuGCutSceneServiceLoad(void) {
     buffer_end.addr = buffer.addr + g_cutSceneLoadingInstance->scene->stream_buffer_size;
     Unk_006c8d10(path, buffer.void_ptr);
     Unk_006c8d20(path);
-    FUN_006ce970(path, &buffer, &buffer_end, 1);
+    NuGCutSceneLoad(path, &buffer, &buffer_end, 1);
     Unk_006c8d20(path);
     g_cutSceneLoadingInstance->flags_88 = g_cutSceneLoadingInstance->flags_88 | 0x8000000;
     if (g_cutSceneLoadingInstance->stream_index == 0 && (g_cutSceneLoadingInstance->scene->flags & 8) != 0) {
@@ -5071,7 +5071,7 @@ void FUN_006d1050(instnugcutscene_s *instance) {
     }
 }
 
-void FUN_006d11d0(instnugcutscene_s *inst) {
+void instNuGCutSceneEnd(instnugcutscene_s *inst) {
     cut_scene_load_s *scene = inst->scene;
     instNuGCutSceneEndButNotSystems(inst);
     inst->current_frame = scene->duration;
@@ -5136,7 +5136,7 @@ void FUN_006d12d0(instnugcutscene_s *inst) {
     }
 }
 
-static void FUN_006d13c0(instnugcutscene_s *inst, u16 flag) {
+static void instNuGCutSceneJumpToEndAndWait(instnugcutscene_s *inst, u16 flag) {
     u32 flags = (inst->flags_88 & 0xfffffffd) | ((flag & 1) << 1) | 0x1000 | 1;
     cut_scene_load_s *scene = inst->scene;
     inst->current_frame = scene->duration;
@@ -5164,12 +5164,12 @@ static void FUN_006d13c0(instnugcutscene_s *inst, u16 flag) {
 
 // name is a pairing hint (saga-pc-guess): verify
 void instNuGCutSceneJumpToEnd(instnugcutscene_s *inst) {
-    FUN_006d13c0(inst, 0);
+    instNuGCutSceneJumpToEndAndWait(inst, 0);
 }
 
 // name is a pairing hint (saga-pc-guess): verify
 void instNuGCutSceneJumpToEndFlagged(instnugcutscene_s *inst) {
-    FUN_006d13c0(inst, 1);
+    instNuGCutSceneJumpToEndAndWait(inst, 1);
 }
 
 extern "C" numtx_s *NuCameraGetMtx(void);
@@ -5294,7 +5294,7 @@ void FUN_006d14b0(instnugcutscene_s *instance, i32 paused, i32 skip, f32 elapsed
                                 instance->flags_88 |= CUT_INST_ENDED;
                                 instance->current_frame = end_frame;
                             } else {
-                                FUN_006d11d0(instance);
+                                instNuGCutSceneEnd(instance);
                                 instance->accumulated_duration = 0.0f;
                             }
                         } else if ((instance->flags_88 & CUT_INST_NEXT_STREAM_READY) == 0) {
@@ -5351,7 +5351,7 @@ void FUN_006d14b0(instnugcutscene_s *instance, i32 paused, i32 skip, f32 elapsed
                             if (overflow > scene->duration) {
                                 overflow = 0.0f;
                             }
-                            FUN_006d11d0(instance);
+                            instNuGCutSceneEnd(instance);
                             instNuGCutSceneStart(instance->chained_instance);
                             instance->chained_instance->current_frame += overflow;
                             instNuGCutSceneClipTest(instance->chained_instance);
@@ -5367,7 +5367,7 @@ void FUN_006d14b0(instnugcutscene_s *instance, i32 paused, i32 skip, f32 elapsed
                             instance->current_frame += overflow;
                             instance->flags_88 |= CUT_INST_ADVANCING;
                         } else {
-                            FUN_006d11d0(instance);
+                            instNuGCutSceneEnd(instance);
                         }
                     }
                 }
@@ -5451,7 +5451,7 @@ void FUN_006d1e10(i32 a, i32 b, f32 f) {
 void instNuGCutSceneDestroy(instnugcutscene_s *inst) {
     inst->scene = inst->saved_scene;
     if (inst->flags_88 & 2) {
-        FUN_006d11d0(inst);
+        instNuGCutSceneEnd(inst);
     }
     if (inst->character_instance != 0) {
         CutSceneDestroyCharactersPC(inst);

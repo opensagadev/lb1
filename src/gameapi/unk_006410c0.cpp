@@ -111,7 +111,7 @@ SUIT_s *Unk_FindItemByIdsMask(i32 id, u32 mask) {
     return 0;
 }
 
-SUIT_s *Unk_FindItemByIds(i32 id) {
+SUIT_s *Suit_GetDefault(i32 id) {
     SUITTABLE_s *t = g_itemTable;
     i32 i;
     i32 count = t->count;
@@ -256,7 +256,7 @@ extern i32 g_unk0095fe68;
 extern i32 g_unk0095fdbc;
 extern i16 id_PENGUIN;
 
-i32 FUN_00641530(i16 *id) {
+i32 Suits_UpdateHint(i16 *id) {
     i32 count;
     char *world = (char *)WorldInfo_CurrentlyActive();
     Unk641530Gizmo *gizmos = *(Unk641530Gizmo **)(world + 0x5230);

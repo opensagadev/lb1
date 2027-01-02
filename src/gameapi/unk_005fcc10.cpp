@@ -287,7 +287,7 @@ struct Unk5fd770Ent {
     char pad_f4[0x104 - 0xf4];
 };
 
-Unk5fd770Ent *FUN_005fd770(WORLDINFO_s *world, void *pos, f32 radius, f32 *out_dist, i32 *out_slot, GameObject_s *obj) {
+Unk5fd770Ent *ZipUp_FindNearest(WORLDINFO_s *world, void *pos, f32 radius, f32 *out_dist, i32 *out_slot, GameObject_s *obj) {
     Unk5fd770Ent *e = (Unk5fd770Ent *)world->zipups;
     f32 best;
     i32 i;
@@ -652,7 +652,7 @@ void FUN_005fd960(GameObject_s *object_, u32 special_pressed, u32 jump_pressed) 
             }
         }
     }
-    zipup = (ZIPUP *)FUN_005fd770(WORLD, &object->lower_position, object->collision_radius, NULL, &endpoint, object);
+    zipup = (ZIPUP *)ZipUp_FindNearest(WORLD, &object->lower_position, object->collision_radius, NULL, &endpoint, object);
     if (NetCharMatches(object, g_unk0095f55c)) {
         object->context_timer -= FRAMETIME;
         if (object->context_timer <= 0.0f) {

@@ -302,7 +302,7 @@ struct SwOther {
 
 i32 SuperWeirdo(GameObject_s *object);
 
-i32 Unk_ObjectWeirdTest(GameObject_s *obj, SwOther *other) {
+i32 GizPanel_CanUsePanel(GameObject_s *obj, SwOther *other) {
     if (other != 0 && obj != 0) {
         if (SuperWeirdo(obj) != 0) {
             return 1;
@@ -341,9 +341,9 @@ struct HatFindPanel {
     char pad90[0x94 - 0x90];
 };
 
-i32 Unk_ObjectWeirdTest(GameObject_s *obj, SwOther *other);
+i32 GizPanel_CanUsePanel(GameObject_s *obj, SwOther *other);
 
-HatFindPanel *FUN_0048f580(WORLDINFO_s *world, const char *name) {
+HatFindPanel *GizPanel_FindByName(WORLDINFO_s *world, const char *name) {
     if (world == NULL || world->gizpanel_sys == NULL) {
         return NULL;
     }
@@ -356,7 +356,7 @@ HatFindPanel *FUN_0048f580(WORLDINFO_s *world, const char *name) {
     return NULL;
 }
 
-HatFindPanel *FUN_0048f5f0(WORLDINFO_s *world, nuvec_s *pos, GameObject_s *obj, f32 *out_dist, i32 check) {
+HatFindPanel *GizPanel_FindNearest(WORLDINFO_s *world, nuvec_s *pos, GameObject_s *obj, f32 *out_dist, i32 check) {
     f32 best = 1e9f;
     HatFindPanel *result = NULL;
     if (world != NULL && world->gizpanel_sys != NULL) {
@@ -365,7 +365,7 @@ HatFindPanel *FUN_0048f5f0(WORLDINFO_s *world, nuvec_s *pos, GameObject_s *obj, 
             f32 d;
             if (obj != NULL) {
                 if ((p->flags & 8) && (p->flags & 4) && !(p->flags & 3) && p->f68 != 2000000.0 &&
-                    (!check || Unk_ObjectWeirdTest(obj, (SwOther *)p) != 0)) {
+                    (!check || GizPanel_CanUsePanel(obj, (SwOther *)p) != 0)) {
                     nuvec_s target;
                     Hat_GetAbsTargetPos((HATMACHINE *)p, &target, 0);
                     d = NuVecDistSqr(pos, &target, 0);
@@ -930,7 +930,7 @@ void GizPanel_MoveCode(WORLDINFO_s *world, GameObject_s *game_object, i32 use) {
         return;
     }
     f32 distance;
-    GIZPANEL *panel = (GIZPANEL *)FUN_0048f5f0(WORLD, &object->position, object, &distance, 1);
+    GIZPANEL *panel = (GIZPANEL *)GizPanel_FindNearest(WORLD, &object->position, object, &distance, 1);
     if (panel != 0) {
         f32 range = (object->radius + 0.25) * panel->target_scale;
         f32 range_sqr = range * range;
@@ -976,7 +976,7 @@ extern "C" nuvec_s ShadNorm;
 f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height, i32 terrain_mask);
 void FindAnglesZX(nuvec_s *normal, u16 *x_rotation, u16 *z_rotation);
 
-i32 FUN_004910e0(i16 *arg) {
+i32 GizPanel_UpdateHint(i16 *arg) {
     if (WORLD->area && (WORLD->area->flags & 0x40)) {
         return 0;
     }
@@ -984,7 +984,7 @@ i32 FUN_004910e0(i16 *arg) {
         GameObject_s *p = Player[i];
         if (p && (p->flags1fc & 0x80) && p->p54->game_character->hover_fall_mode == 0xb) {
             f32 dist;
-            HatFindPanel *panel = FUN_0048f5f0(WORLD, &p->position, p, &dist, 0);
+            HatFindPanel *panel = GizPanel_FindNearest(WORLD, &p->position, p, &dist, 0);
             if (panel && (panel->flags & 8) && !(panel->flags & 3)) {
                 f32 range = (Player[i]->radius + 1.0) * panel->f8c;
                 f32 temp3;

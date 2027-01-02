@@ -145,10 +145,10 @@ extern "C" void PlaySfx(char *name, nuvec_s *position);
 i32 qrand(void);
 void MakePartVector(nuvec_s *out, nuvec_s *normal, f32 scale);
 // The trailing flag is pushed by this caller; the callees never read it.
-void FUN_0048e9e0(i32 coins, nuvec_s *position, i32 player, f32 unused, void *owner, i32 random_types, i32 panel);
-void FUN_0048d480(void *a, void *b, void *c, f32 d, f32 e, i32 f);
-void FUN_0048d2c0(void *a, void *b, f32 c, f32 d, i32 e);
-void FUN_0048d870(void *a, void *b, f32 c, f32 d, i32 e);
+void AddCoinsToPanel(i32 coins, nuvec_s *position, i32 player, f32 unused, void *owner, i32 random_types, i32 panel);
+void AddHeartAsPart(void *a, void *b, void *c, f32 d, f32 e, i32 f);
+void AddTorpedoAsPart(void *a, void *b, f32 c, f32 d, i32 e);
+void PowerUp_AddPart(void *a, void *b, f32 c, f32 d, i32 e);
 struct WORLDINFO_s;
 WORLDINFO_s *WorldInfo_CurrentlyActive(void);
 extern i32 ChallengeMode;
@@ -238,7 +238,7 @@ void AddPickups(i32 coins, i32 hearts, i32 torpedoes, i32 powerups, nuvec_s *pos
         if (coins > 0) {
             DrawBuildUpTime = (f32)(g_unk009642c8 + 1.0);
         }
-        FUN_0048e9e0(coins, position, player_id, speed, owner, random_types, 1);
+        AddCoinsToPanel(coins, position, player_id, speed, owner, random_types, 1);
     } else if ((*(void (*(*))(u8 *counts, nuvec_s *direction, nuvec_s *position, f32 speed, f32 lifetime, f32 scale)) & g_unk00acc9b4)) {
         (*(void (*(*))(u8 *counts, nuvec_s *direction, nuvec_s *position, f32 speed, f32 lifetime, f32 scale)) &
          g_unk00acc9b4)(counts, direction, position, speed, lifetime, scale);
@@ -274,16 +274,16 @@ void AddPickups(i32 coins, i32 hearts, i32 torpedoes, i32 powerups, nuvec_s *pos
                 recipient = eligible[count == 1 ? 0 : qrand() / 32768];
             }
         }
-        FUN_0048d480(recipient, position, &velocity, scale, lifetime, 1);
+        AddHeartAsPart(recipient, position, &velocity, scale, lifetime, 1);
     }
     for (i32 j = 0; j < torpedoes; j++) {
         MakePartVector(&velocity, direction, speed);
-        FUN_0048d2c0(position, &velocity, scale, lifetime, 1);
+        AddTorpedoAsPart(position, &velocity, scale, lifetime, 1);
     }
     if (!FUN_006338a0(world)) {
         for (i32 k = 0; k < powerups; k++) {
             MakePartVector(&velocity, direction, speed);
-            FUN_0048d870(position, &velocity, scale, lifetime, 1);
+            PowerUp_AddPart(position, &velocity, scale, lifetime, 1);
         }
     }
 }
@@ -355,7 +355,7 @@ extern MISSIONSYS *MissionSys;
 i32 Missions_PickupsOff(MISSIONSYS_s *ms);
 
 // from saga-pc legoapi/gizmopickups.cpp (GizmoPickups_DrawList)
-static void FUN_00633ec0(GIZMOPICKUP_s *pickup, WORLDINFO_s *world, i32 count) {
+static void GizmoPickups_DrawList(GIZMOPICKUP_s *pickup, WORLDINFO_s *world, i32 count) {
     i32 index;
     i32 model_index;
     Unk633ec0Type *type;
@@ -462,8 +462,8 @@ void GizmoPickups_Draw(char *obj) {
         if (CUTSTOPGAME == 0 || (((WORLDINFO_s *)obj)->current_level->flags & 0xe0) == 0) {
             EnableShadowMapRendering(0);
             Unk_WorldInfo5220 *p = ((WORLDINFO_s *)obj)->p5220;
-            FUN_00633ec0(p->list, (WORLDINFO_s *)obj, p->count);
-            FUN_00633ec0(((WORLDINFO_s *)obj)->p5220->temp_list, (WORLDINFO_s *)obj, 0x40);
+            GizmoPickups_DrawList(p->list, (WORLDINFO_s *)obj, p->count);
+            GizmoPickups_DrawList(((WORLDINFO_s *)obj)->p5220->temp_list, (WORLDINFO_s *)obj, 0x40);
             ResetShadowMapRendering();
         }
     }
@@ -955,7 +955,7 @@ struct Unk00636050Obj {
 
 extern u32 g_unkab0880;
 extern i32 g_unk00acc9cc;
-i32 FUN_0048da20(WORLDINFO_s *world, i32 *o1, i32 *o2, i32 *o3, i32 *o4, i32 *o5, i32 *o6, i32 *o7);
+i32 TotalLevelCoinTally(WORLDINFO_s *world, i32 *o1, i32 *o2, i32 *o3, i32 *o4, i32 *o5, i32 *o6, i32 *o7);
 
 struct PlatEnt3c {
     char pad0[0x18];
@@ -1485,7 +1485,7 @@ void SetBonusCoinTarget(WORLDINFO_s *w) {
         return;
     }
     i32 t;
-    v = FUN_0048da20(w, &t, 0, 0, 0, 0, 0, 0);
+    v = TotalLevelCoinTally(w, &t, 0, 0, 0, 0, 0, 0);
     g_unkab0880 = v;
     if (g_unk00ac957c != 0 && w->area != 0 && (w->area->flags & 0x40000) != 0) {
         v = (u32)t;
@@ -1673,7 +1673,7 @@ void AddMiscPickups(nuvec_s *pos, i32 d, i32 type, i32 b, i32 e) {
     }
 }
 
-static void FUN_00636900(WORLDINFO_s *world, GIZMOPICKUP_s *pickup, i32 count, i32 play_nearby) {
+static void GizmoPickups_UpdateList(WORLDINFO_s *world, GIZMOPICKUP_s *pickup, i32 count, i32 play_nearby) {
     i32 detectors;
     i32 index;
     i32 eligible;
@@ -1795,8 +1795,8 @@ static void FUN_00636900(WORLDINFO_s *world, GIZMOPICKUP_s *pickup, i32 count, i
 
 void GizmoPickups_Update(WORLDINFO_s *o, void *unused, f32 dt) {
     if (o != 0) {
-        FUN_00636900(o, o->p5220->list, o->p5220->count, 1);
-        FUN_00636900(o, o->p5220->temp_list, 0x40, 0);
+        GizmoPickups_UpdateList(o, o->p5220->list, o->p5220->count, 1);
+        GizmoPickups_UpdateList(o, o->p5220->temp_list, 0x40, 0);
     }
 }
 

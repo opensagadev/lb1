@@ -264,7 +264,7 @@ extern "C" void TerrainPlatformNewUpdate(void);
 void UpdateSpecialSfx(WORLDINFO_s *world);
 void Teleports_ClearE8(WORLDINFO_s *world);
 void FUN_005f03f0(void);
-void FUN_0043acd0(void);
+void ManageGameObjects(void);
 void UpdateGameObjects(WORLDINFO_s *world);
 void UpdateRumble(RUMBLE_PACKET_RESOURCE *packet);
 void ResetShoveSystem(void);
@@ -561,7 +561,7 @@ static __declspec(noinline) void NuMainUpdateFrame(WORLDINFO_s *world, i32 *fram
         g_unk00ad00b8 = 0;
         g_unk00ac96b4 = 0;
         if (CUTSTOPGAME == 0) {
-            FUN_0043acd0();
+            ManageGameObjects();
             UpdateGameObjects(world);
         } else {
             for (i = 0; i < 8; ++i) {
@@ -886,7 +886,7 @@ void Text_SetLanguage(i32 language, i32 unused);
 void StartPerm(void);
 void FUN_004f84b0(void);
 void EndPerm(void);
-i32 FUN_006749d0(const char *name, void *buffer, void **end, f32 frameTime, i32 (*callback)(void), f32 volume, i32 flag);
+i32 Movie_Play(const char *name, void *buffer, void **end, f32 frameTime, i32 (*callback)(void), f32 volume, i32 flag);
 void Unk004091f0(void);
 void Areas_OpenAll(i32 flag);
 void Hub_MakeModelList(AREADATA_s *area);
@@ -906,7 +906,7 @@ void Mission_Clear(MISSIONSYS_s *ms);
 i32 FUN_0059f080(i32 force);
 void CharacterBitsClear();
 void FUN_004ac000(void);
-void FUN_00426ec0(void);
+void FixUpLayers(void);
 void FUN_005c9840(i32 unused);
 void ClearLevData(void);
 void WorldInfo_Activate(void);
@@ -915,7 +915,7 @@ extern "C" void DebrisGlassInit(void);
 void CableInitScale(void);
 void InitSnakes(WORLDINFO_s *world);
 WORLDINFO_s *WorldInfo_CurrentlyActive(void);
-void FUN_004785a0(WORLDINFO_s *obj);
+void Status_LoadSceneObjects(WORLDINFO_s *obj);
 int NuSound3SetReverb(int v);
 void FUN_004abda0(void);
 void GamePlayMusic(Unk5a0880Obj *o, i32 same, Unk5a0940Flag *f, i32 flag);
@@ -968,7 +968,7 @@ void MusicClearAll(void);
 extern "C" void SoundKillAll(void);
 void FUN_0064d290(WORLDINFO_s *world);
 void Unk_00650680(void);
-i32 FUN_0041e150(i32 count);
+i32 MakePlayerList(i32 count);
 void RememberPlayerIDs(i32 a, i32 b, i32 c);
 void FreeGameObjectLights();
 void FUN_004a9b20();
@@ -1026,7 +1026,7 @@ i32 Batte_main(i32 argc, char **argv) {
         saved_world = WORLD;
         WORLD = 0;
         g_unk00ab2988 = 0;
-        ((i32(*)(const char *, void *, void **, f32, i32 (*)(void), f32, i32))FUN_006749d0)(
+        ((i32(*)(const char *, void *, void **, f32, i32 (*)(void), f32, i32))Movie_Play)(
             g_unk00935e80->name, &characterbuffer_ptr.addr, &characterbuffer_end.void_ptr, g_unk00a94fe4, 0,
             (f32)(Game_->options.master_volume / 10.0), Game_->options.widescreen);
         FinishLoop(2);
@@ -1140,13 +1140,13 @@ i32 Batte_main(i32 argc, char **argv) {
         }
         memset(Player, 0, sizeof(Player));
         if (g_unk009676d4 != -1 && characterbuffer_ptr.addr == characterbuffer_base.addr) {
-            ((i32(*)(const char *, void *, void **, f32, i32 (*)(void), f32, i32))FUN_006749d0)(
+            ((i32(*)(const char *, void *, void **, f32, i32 (*)(void), f32, i32))Movie_Play)(
                 g_unk00935e80[g_unk009676d4].name, &characterbuffer_ptr.addr, &characterbuffer_end.void_ptr, g_unk00a94fe4, 0,
                 (f32)Game_->options.master_volume / 10.0, Game_->options.widescreen);
         }
         g_unk009676d4 = -1;
         FUN_004ac000();
-        FUN_00426ec0();
+        FixUpLayers();
         if (g_unk0095f8a8 == -1 || g_unk0095f8a8 != g_unk00ac98c4) {
             g_unk00ab29d0.target = g_unk00ac98c4;
             g_unk00ab29d0.abort = 0;
@@ -1163,7 +1163,7 @@ i32 Batte_main(i32 argc, char **argv) {
         InitSnakes(WORLD);
         active = WorldInfo_CurrentlyActive();
         if (active != 0 && active->area != 0 && active->current_level != 0 && (active->current_level->flags & 0x400) != 0) {
-            FUN_004785a0(active);
+            Status_LoadSceneObjects(active);
         }
         g_unk00acfbc8 = 1;
         music_man.SetFader(1.0f, 0.0f);
@@ -1402,17 +1402,17 @@ i32 Batte_main(i32 argc, char **argv) {
             }
         } else if (g_unk009619c4 != -1 && g_unk009619c4 == g_unk00ac934c) {
             if (g_unk009c9e34 != 0) {
-                FUN_0041e150(8);
+                MakePlayerList(8);
                 UsePlayerList = 2;
             } else {
-                FUN_0041e150(8);
+                MakePlayerList(8);
                 UsePlayerList = 1;
             }
         } else {
             if (g_unk00ab2988 > 0 || g_unk00aaf954 != 0) {
                 UsePlayerList = 2;
             }
-            FUN_0041e150(8);
+            MakePlayerList(8);
             Door_UseCutCam = 0;
         }
         g_unk00aaf954 = 0;

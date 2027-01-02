@@ -1312,7 +1312,7 @@ struct NearBoxEnt {
     char pade8[0xc];
 };
 
-NearBoxEnt *FUN_0060b860(WORLDINFO_s *world, nuvec_s *position, f32 range) {
+NearBoxEnt *NearestPushBlock(WORLDINFO_s *world, nuvec_s *position, f32 range) {
     if (world == NULL || position == NULL) {
         return NULL;
     }
@@ -1349,7 +1349,7 @@ extern WORLDINFO_s *WORLD;
 extern i16 g_unk00960930;
 extern GameObject_s *Player[8];
 
-i32 FUN_0060b9c0(void) {
+i32 PushBlocks_UpdateHint(void) {
     if (WORLD->area != NULL && (WORLD->area->flags & 0x40)) {
         return 0;
     }
@@ -1358,7 +1358,7 @@ i32 FUN_0060b9c0(void) {
     }
     for (i32 index = 0; index < 8; ++index) {
         if (Player[index] != NULL && (Player[index]->b1fc & 0x80) && Player[index]->p50->animations[g_unk00960930] != NULL &&
-            FUN_0060b860(WORLD, &Player[index]->collision_position, 2.0f) != NULL) {
+            NearestPushBlock(WORLD, &Player[index]->collision_position, 2.0f) != NULL) {
             return 1;
         }
     }

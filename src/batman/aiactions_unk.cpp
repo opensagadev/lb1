@@ -73,7 +73,7 @@ struct JumpLinkB;
 
 extern struct APICHARACTERMODELLIST_s *CurrentStoryCList;
 
-extern "C++" i32 Unk_0065c490(GameObject_s *obj);
+extern "C++" i32 Float_FullUnderWaterMovement(GameObject_s *obj);
 
 struct GameObject_s;
 
@@ -11349,7 +11349,7 @@ i32 RotDiff(u16 current, u16 target);
 extern f32 g_unk0093a140;
 extern f32 g_unk0093a140;
 
-i32 FUN_00469d80(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet) {
+i32 Action_HelpWithCarry(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet) {
     if (packet == NULL || packet->owner == NULL || packet->owner->obj == NULL) {
         return 0;
     }
@@ -11500,7 +11500,7 @@ struct Unk0046a3c0Panel {
 
 struct SwObj;
 struct SwOther;
-i32 Unk_ObjectWeirdTest(GameObject_s *obj, SwOther *other);
+i32 GizPanel_CanUsePanel(GameObject_s *obj, SwOther *other);
 extern i32 panel_gizmotype_id;
 
 i32 Action_UsePanel(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags, f32 time) {
@@ -11538,7 +11538,7 @@ i32 Action_UsePanel(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet
         return 1;
     }
     AIMoveInstruction(packet, &process->action_pos, 0.0f, &process->path_info, 1, 0.0f);
-    if (Unk_ObjectWeirdTest(object, (SwOther *)panel) == 0) {
+    if (GizPanel_CanUsePanel(object, (SwOther *)panel) == 0) {
         if (FreePlay != 0) {
             process->action_timer -= time;
             if (process->action_timer < 0.0f) {
@@ -12775,7 +12775,7 @@ static i32 Action_CreateRider(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET
     return 1;
 }
 
-void FUN_004bd190(GameObject_s *a, struct JumpLinkB *b, u16 i, i16 j);
+void Couple_Objects(GameObject_s *a, struct JumpLinkB *b, u16 i, i16 j);
 i32 NuAToI(const char *s);
 
 static i32 Action_CreateCoupled(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags, f32 time) {
@@ -12903,9 +12903,9 @@ static i32 Action_CreateCoupled(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACK
     }
     if (obj != 0 && trailer != 0 && join_locator != -1) {
         if (couple_point > -1) {
-            FUN_004bd190(obj, (struct JumpLinkB *)trailer, join_locator, couple_point);
+            Couple_Objects(obj, (struct JumpLinkB *)trailer, join_locator, couple_point);
         } else {
-            FUN_004bd190(obj, (struct JumpLinkB *)trailer, join_locator, -1);
+            Couple_Objects(obj, (struct JumpLinkB *)trailer, join_locator, -1);
         }
     }
 done:
@@ -14165,10 +14165,10 @@ i32 Action_BlowupSuperCarryItem(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACK
     return 1;
 }
 
-void Unk_00664bf0(GameObject_s *o, i32 a, i32 *p);
+void GrabThrow_Start(GameObject_s *o, i32 a, i32 *p);
 extern i16 g_unk00960b0c;
 
-i32 Unk00471d90(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags, f32 time) {
+i32 Action_ThrowBlowUp(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags, f32 time) {
     nuvec_s pos = v000;
     i32 have_pos = 0;
     GIZMOBLOWUP_s *blowup = 0;
@@ -14239,9 +14239,9 @@ i32 Unk00471d90(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, ch
         }
         process->action_timer = AnimDuration(obj->character_id, g_unk00960b0c, 0.0f, 0.0f, 1);
         if (have_pos) {
-            Unk_00664bf0(obj, (i32)blowup, (i32 *)&pos.x);
+            GrabThrow_Start(obj, (i32)blowup, (i32 *)&pos.x);
         } else {
-            Unk_00664bf0(obj, (i32)blowup, 0);
+            GrabThrow_Start(obj, (i32)blowup, 0);
         }
     }
     if (process->action_timer > 0.0f) {
@@ -14649,9 +14649,9 @@ static i32 Action_CoupleVehicles(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPAC
     }
     if (body != NULL && trailer != NULL && locator != -1) {
         if (couple_point > -1) {
-            FUN_004bd190(body, (struct JumpLinkB *)trailer, locator, couple_point);
+            Couple_Objects(body, (struct JumpLinkB *)trailer, locator, couple_point);
         } else {
-            FUN_004bd190(body, (struct JumpLinkB *)trailer, locator, -1);
+            Couple_Objects(body, (struct JumpLinkB *)trailer, locator, -1);
         }
         if (dont_rotate != 0) {
             trailer->flags1310 |= 0x10000000;
@@ -14874,7 +14874,7 @@ extern nuvec_s v010;
 i32 SuperCounter_AreaCheck(nuvec_s *pos, i32 id, SUPERCOUNTER *base, char *mask, i32 count);
 void AddPickups(i32 type, i32 a, i32 b, i32 c, nuvec_s *pos, nuvec_s *vel, f32 f, i32 d, f32 g, f32 h, GameObject_s *obj, i32 e, i32 k);
 
-char *Unk_FindEntryByName(AISYS_s *obj, const char *name, i32 *out_index) {
+char *AISysFindRouteByName(AISYS_s *obj, const char *name, i32 *out_index) {
     i32 i;
     for (i = 0; i < obj->path_sys->active_path->route_count; i++) {
         if (NuStrICmp(obj->path_sys->active_path->routes[i].name, name) == 0) {
@@ -14902,7 +14902,7 @@ static i32 Action_ChangeSpecialRoute(AISYS_s *sys, AISCRIPTPROCESS_s *process, A
             char *s = NuStrIStr(args[i], "route_name=");
             if (s != 0) {
                 s += NuStrLen("route_name=");
-                route = (SPECIALROUTE_s *)Unk_FindEntryByName(sys, s, &index);
+                route = (SPECIALROUTE_s *)AISysFindRouteByName(sys, s, &index);
             } else if (NuStrIStr(args[i], "clear_users") != 0) {
                 clear = 1;
             } else if (NuStrIStr(args[i], "restore_users") != 0) {
@@ -15377,11 +15377,11 @@ Unk00ad0080 *SuperCarry_FindCoopCarryByObj(struct GameObject_s *obj);
 struct CableTargetView;
 
 DOOR_s *Door_FindByName(WORLDINFO_s *wi, char *name);
-void FUN_006158c0(WORLDINFO_s *wi, DOOR_s *door, GameObject_s *a, i32 b);
+void Door_GoThrough(WORLDINFO_s *wi, DOOR_s *door, GameObject_s *a, i32 b);
 
 void ReleaseTakeOver(GameObject_s *obj, i32 a);
 
-i32 Unk00475500(i32 a, i32 b, AIPACKET_s *packet) {
+i32 Action_HelpWithCoupledTakeOver(i32 a, i32 b, AIPACKET_s *packet) {
     GameObject_s *obj;
     f32 radius;
     f32 limit;
@@ -15550,7 +15550,7 @@ static i32 Action_GoThroughDoor(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACK
     if (name != NULL) {
         DOOR_s *door = Door_FindByName(WORLD, name);
         if (door != NULL) {
-            FUN_006158c0(WORLD, door, 0, 1);
+            Door_GoThrough(WORLD, door, 0, 1);
         }
     }
     return 1;
@@ -15600,7 +15600,7 @@ i32 Hub_GetRandomCharType();
 u16 GetGenericGoon(i32 second, i32 random);
 AILOCATOR_s *LocalGetRandomLocator(AILOCATOR_s **locators, i32 count, f32 clip_radius, nuvec_s *position, f32 max_distance,
                                    i32 outside_camera, f32 max_delta_y, f32 min_delta_y);
-AIGROUP_s *FUN_006a71d0(AISYS_s *obj, i32 type, f32 a, f32 b, f32 c);
+AIGROUP_s *CreateAIGroup(AISYS_s *obj, i32 type, f32 a, f32 b, f32 c);
 void CreateCrateDebrisPart(GameObject_s *obj, f32 y_offset, f32 arg3);
 void PlayJumpSfx(GameObject_s *object, i32 type);
 
@@ -15948,7 +15948,7 @@ static i32 Action_CreateCreatures(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPA
                     GameObject_s *object;
                     PLAYERITEMTYPE_s *item;
                     if (member == 0 && members > 1) {
-                        group = FUN_006a71d0(sys, across, xspacing, zspacing, apicharsys->char_data[model].game_character->run_speed);
+                        group = CreateAIGroup(sys, across, xspacing, zspacing, apicharsys->char_data[model].game_character->run_speed);
                     }
                     item = NULL;
                     if (item_count != 0) {
@@ -16610,7 +16610,7 @@ AIACTIONENTRY_s g_unk0093ab98[273] = {
     {"PlayGizSpecial", (void *)Action_PlayGizSpecial, 1},
     {"SetObstacleToEnd", (void *)Action_SetObstacleToEnd, 1},
     {"HelpWithTriggers", (void *)Action_HelpWithTriggers, 0},
-    {"HelpWithCarry", (void *)FUN_00469d80, 0},
+    {"HelpWithCarry", (void *)Action_HelpWithCarry, 0},
     {"UseTriggerSet", (void *)Action_UseTriggerSet, 0},
     {"PullLever", (void *)Action_PullLever, 0},
     {"UsePanel", (void *)Action_UsePanel, 0},
@@ -16721,10 +16721,10 @@ AIACTIONENTRY_s g_unk0093ab98[273] = {
     {"EngageLocator", (void *)Action_EngageLocator, 0},
     {"FireSeed", (void *)Action_FireSeed, 0},
     {"StartSpecialMove", (void *)Action_StartSpecialMove, 0},
-    {"HelpWithCoupledTakeOver", (void *)Unk00475500, 0},
+    {"HelpWithCoupledTakeOver", (void *)Action_HelpWithCoupledTakeOver, 0},
     {"AlwaysDrawBossHitPoints", (void *)Action_AlwaysDrawBossHitPoints, 0},
     {"MakeTargetableByTorps", (void *)Action_MakeTargetableByTorps, 0},
-    {"ThrowBlowUp", (void *)Unk00471d90, 0},
+    {"ThrowBlowUp", (void *)Action_ThrowBlowUp, 0},
     {"ActivateDoor", (void *)Action_ActivateDoor, 0},
     {"UseFreezeGun", (void *)Action_UseFreezeGun, 0},
     {"GoThroughDoor", (void *)Action_GoThroughDoor, 0},

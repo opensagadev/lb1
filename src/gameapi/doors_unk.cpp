@@ -39,7 +39,7 @@ extern GameObject_s *Player[8];
 extern WORLDINFO_s *WORLD;
 extern i32 Paused;
 extern i32 pause_i_pad;
-void FUN_006158c0(WORLDINFO_s *world, DOOR_s *door, struct GameObject_s *object, i32 mode);
+void Door_GoThrough(WORLDINFO_s *world, DOOR_s *door, struct GameObject_s *object, i32 mode);
 void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 void MenuReset(void);
 void BackupMenu(void);
@@ -684,7 +684,7 @@ void MenuDrawGotoDoor(menu_s *menu) {
     }
 }
 
-void FUN_006158c0(WORLDINFO_s *world, DOOR_s *door, GameObject_s *object, i32 mode) {
+void Door_GoThrough(WORLDINFO_s *world, DOOR_s *door, GameObject_s *object, i32 mode) {
     HIDOORLEVEL_s *level;
     void *cutscene;
     i32 dest;
@@ -856,7 +856,7 @@ void Doors_Check(WORLDINFO_s *world, GameObject_s *object) {
         if ((((object->flags1fc >> 7) & 1) && allow) ||
             (!((object->flags1fc >> 7) & 1) && (door->flags & 0x20) != 0 && ((door->flags & 0x10) == 0 || two_players))) {
             if (g_unk00aca074 == NULL || !g_unk00aca074(world, door, object)) {
-                FUN_006158c0(world, door, object, 1);
+                Door_GoThrough(world, door, object, 1);
                 return;
             }
         }
@@ -879,14 +879,14 @@ void FUN_00616190(menu_s *menu) {
         DOOR_s *door = &WORLD->doors[menu->selected_row - menu->first_row];
         if (door->flags & 0x20) {
             if (Paused != 0 && pause_i_pad != -1 && Player[pause_i_pad] != NULL) {
-                FUN_006158c0(WORLD, door, Player[pause_i_pad], 1);
+                Door_GoThrough(WORLD, door, Player[pause_i_pad], 1);
                 MenuReset();
                 ResumeGame(0);
             } else {
                 GameAudio_PlaySfx(0x45, NULL, 0, 0);
             }
         } else {
-            FUN_006158c0(WORLD, door, NULL, 1);
+            Door_GoThrough(WORLD, door, NULL, 1);
         }
     } else if (menu->cancel_pressed != 0) {
         BackupMenu();

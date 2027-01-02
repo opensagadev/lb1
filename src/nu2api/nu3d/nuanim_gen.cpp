@@ -3540,7 +3540,7 @@ extern i32 PS2_VREZ_H;
 static __declspec(noinline) void NuPrim2DAddCLR(u32 c);
 
 struct PrimMtl;
-void FUN_006ef3a0(i32 mode);
+void NuPrimSetCoordinateSystem(i32 mode);
 void FUN_006f5c90(u32 primitive_type, u32 vertex_format, PrimMtl *material, struct DLMtx *world_matrix);
 void FUN_006f5af0(u32 primitive_type, u32 vertex_format, PrimMtl *material);
 

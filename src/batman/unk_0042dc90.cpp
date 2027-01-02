@@ -150,7 +150,7 @@ void Player_ResetContexts(GameObject_s *object);
 void GameObjectOrigin(GameObject_s *object);
 i32 AddGameDebris(struct APIDEBRISSYS_s *system, i32 type, nuvec_s *position);
 
-i32 FUN_0042e010(GameObject_s *object) {
+i32 FreePlay_DropInToPlayerPos(GameObject_s *object) {
     if (FreePlay != 0 && g_unk00935b74 >= 2 && (VehicleArea == 0 || g_unk00aaf938 == 0) && (Arcade != 0 || g_unk00935b78 != 0) &&
         object->p1158 == 0 && (((CInfoEntry *)CInfo)[object->character_context].flags & 0x8000) == 0 && object->character_context != 0x2b &&
         object->b254 == 0 && (object->tag_flags & 2) == 0) {
@@ -312,12 +312,12 @@ i32 PlayersDropInOut() {
                     continue;
                 }
                 if (object->flags1410 & 0x2000000) {
-                    if (FUN_0042e010(PLAYERS[index]) || PLAYERS[index]->camera_screen_position.z < 1.0f) {
+                    if (FreePlay_DropInToPlayerPos(PLAYERS[index]) || PLAYERS[index]->camera_screen_position.z < 1.0f) {
                         force_join = 1;
                     }
                     break;
                 }
-                if (g_unk00935b74 == 3 && FUN_0042e010(object)) {
+                if (g_unk00935b74 == 3 && FreePlay_DropInToPlayerPos(object)) {
                     force_join = 1;
                     break;
                 }

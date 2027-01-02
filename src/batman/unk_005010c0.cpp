@@ -90,7 +90,7 @@ void Unk_005010f0_s::Set(u8 v) {
     value = v;
 }
 
-void FUN_00501100(World00501100 *world) {
+void TTBatIdent_Init(World00501100 *world) {
     memset(g_unk009cd750, 0, sizeof(g_unk009cd750));
     NuSpecialFind((nugscn_s *)world->current_gscn, (nuhspecial_s *)g_unk009cd754, "Big_T", 0);
     if (NuSpecialExistsFn((nuhspecial_s *)g_unk009cd754)) {
@@ -126,7 +126,7 @@ void FUN_00501100(World00501100 *world) {
     }
 }
 
-void FUN_00501270(void) {
+void TTBatIdent_Update(void) {
     nuvec_s v = v001;
     if (NuSpecialExistsFn((nuhspecial_s *)g_unk009cd754)) {
         NuVecMtxRotate(&v, &v, NuSpecialGetMtx((nuhspecial_s *)g_unk009cd754));
@@ -140,7 +140,7 @@ void FUN_00501270(void) {
     }
 }
 
-void FUN_00501370(void) {
+void TTBatIdent_End(void) {
     if (g_unk009cd750[0] != 0) {
         NuDynamicLight::destroy((NuDynamicLight *)g_unk009cd750[0]);
         g_unk009cd750[0] = 0;
@@ -231,7 +231,7 @@ void ArkhamAsylum_B_Reset(WORLDINFO_s *world) {
     }
 }
 
-void Unk_005014a0(WORLDINFO_s *world) {
+void ArkhamAsylum_B_Update(WORLDINFO_s *world) {
     u8 a, b, c, d, e;
     u8 fa, fb, fc, fd, fe;
     GameObject_s **pp;

@@ -80,7 +80,7 @@ void *FUN_00664a80(WORLDINFO_s *world, GameObject_s *player) {
     return result;
 }
 
-void Unk_00664bf0(GameObject_s *o, i32 a, i32 *p) {
+void GrabThrow_Start(GameObject_s *o, i32 a, i32 *p) {
     f32 dur;
     f32 zero = 0.0f;
     o->character_context = g_unk0095f5a4;
@@ -280,7 +280,7 @@ extern u32 g_unk0095e730;
 struct WORLDINFO_s;
 WORLDINFO_s *WorldInfo_CurrentlyActive(void);
 void *FUN_00664a80(WORLDINFO_s *world, GameObject_s *player);
-void Unk_00664bf0(GameObject_s *o, i32 a, i32 *p);
+void GrabThrow_Start(GameObject_s *o, i32 a, i32 *p);
 void FUN_0062c850(GameObject_s *obj, int a, int b);
 void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 
@@ -300,7 +300,7 @@ void FUN_00665350(GameObject_s *o_) {
             void *p = FUN_00664a80(WorldInfo_CurrentlyActive(), o);
             if (p != 0) {
                 if (o->p112c->buttons_held & g_unk0095e730) {
-                    Unk_00664bf0(o, (i32)p, 0);
+                    GrabThrow_Start(o, (i32)p, 0);
                 } else {
                     FUN_0062c850(o, (i32)p, 0x26);
                 }

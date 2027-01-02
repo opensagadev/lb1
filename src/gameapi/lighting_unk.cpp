@@ -455,7 +455,7 @@ void FUN_0063e110(f32 intensity) {
     LightingSetSpecularLight(&g_unk00964854, NULL);
 }
 
-void FUN_0063e230(void *c, RTL_DATA *b, void *a) {
+void ResetLights(void *c, RTL_DATA *b, void *a) {
     rtlResetEx(b, 1);
     if (c != NULL) {
         ((void (*)(void *, void *, void *, i32, i32, f32, i32))rtlApplySetScale)(a, (void *)b, c, 0, -1, 1.0f, 0);

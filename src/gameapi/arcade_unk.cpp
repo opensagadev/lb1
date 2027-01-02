@@ -277,7 +277,7 @@ void Arcade_AIKilled(i32 p) {
     }
 }
 
-void FUN_00648820(i32 player_index, u32 *score, u32 previous_score) {
+void Arcade_CoinCollected(i32 player_index, u32 *score, u32 previous_score) {
     GameObject_s *object;
     COINPACKET_s *packet;
     i32 other;

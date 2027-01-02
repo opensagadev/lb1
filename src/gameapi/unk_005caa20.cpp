@@ -72,7 +72,7 @@ i32 GizmoBlowupGetTypeFromNameTableId(WORLDINFO_s *world, i32 id);
 
 extern GameObject_s *Player[8];
 
-GIZBUILDIT_s *FUN_005cab50(WORLDINFO_s *obj, const char *name) {
+GIZBUILDIT_s *GizBuildIt_Find(WORLDINFO_s *obj, const char *name) {
     GIZBUILDITSYS *t = obj->giz_buildit_sys;
     if (t != NULL) {
         GIZBUILDIT *p = t->buildits;
@@ -806,7 +806,7 @@ struct Unk5cc8e0Obj {
     u8 b16;
 };
 
-i32 FUN_005cc8e0(Unk5cc8e0Obj *obj) {
+i32 GizBuildIts_UpdateHint(Unk5cc8e0Obj *obj) {
     if (obj->b16 != 0) {
         return 0;
     }

@@ -1277,7 +1277,7 @@ void Text_SetLanguage_Game(i32 language);
 i32 NuLanguageGet(void);
 void Text_SetLanguage(i32 language, i32 unused);
 void SetGizActionDefsDefault(void);
-i32 FUN_005c9600(WORLDINFO_s *world, i32 index);
+i32 WorldInfo_Reset(WORLDINFO_s *world, i32 index);
 void UnlockCheat(i32 cheat);
 void InitPartTable(char **names);
 void GameAudio_Reset();
@@ -1359,8 +1359,8 @@ void InitGameBeforeConfig(void) {
     }
     g_unk00a94820 = &g_unk009cc6f8;
     SetGizActionDefsDefault();
-    FUN_005c9600(WorldInfo, -1);
-    FUN_005c9600(&WorldInfo[1], -1);
+    WorldInfo_Reset(WorldInfo, -1);
+    WorldInfo_Reset(&WorldInfo[1], -1);
     UnlockCheat(0x35);
     memset(&ZeroRTL, 0, 0x2ec);
     memset(GameCam, 0, 0x240);
@@ -1385,10 +1385,10 @@ void InitGameBeforeConfig(void) {
 }
 
 extern f32 g_unk009ca090;
-f32 FUN_004b9f70(void);
+f32 GetVehicleAreaRememberSpeed(void);
 
 static void Unk_004321c0(void) {
-    g_unk009ca090 = FUN_004b9f70();
+    g_unk009ca090 = GetVehicleAreaRememberSpeed();
 }
 
 struct Unk4321d0Obj {
@@ -1526,10 +1526,10 @@ void TightRope_Release(GameObject_s *obj);
 void Obj00490af0ClearFlag(GameObject_s *obj);
 void Unk_ResetGlowState(GameObject_s *obj);
 void ReleaseTakeOverIfFlagged(GameObject_s *obj);
-void FUN_004c6fa0(GameObject_s *obj, i32 arg);
+void ReleaseForce(GameObject_s *obj, i32 arg);
 
 static void GameObject_Release_00432420(GameObject_s *obj, i32 flag) {
-    FUN_004c6fa0(obj, 0);
+    ReleaseForce(obj, 0);
     ReleaseEat(obj);
     TightRope_Release(obj);
     Obj00490af0ClearFlag(obj);
@@ -1715,7 +1715,7 @@ static void FUN_00432860(Unk00432860Obj *obj) {
     }
 }
 
-SUIT_s *Unk_FindItemByIds(i32 id);
+SUIT_s *Suit_GetDefault(i32 id);
 SUIT_s *Unk_FindItemByIdReverse(i32 id, i32 useMask);
 void InitPlayerAI(GameObject_s *object_);
 
@@ -1797,10 +1797,10 @@ static void FUN_00432c60(GameObject_s *obj, i32 flag) {
         if (flag) {
             obj->p1144 = Unk_FindItemByIdReverse(obj->character_id, 1);
             if (obj->p1144 == 0) {
-                obj->p1144 = Unk_FindItemByIds(obj->character_id);
+                obj->p1144 = Suit_GetDefault(obj->character_id);
             }
         } else {
-            obj->p1144 = Unk_FindItemByIds(obj->character_id);
+            obj->p1144 = Suit_GetDefault(obj->character_id);
         }
     } else {
         obj->p1144 = (SUIT_s *)0;
@@ -2498,7 +2498,7 @@ static i32 Unk_004340d0(GameObject_s *obj) {
     return 0;
 }
 
-void FUN_00434120() {
+void NewGame() {
     u8 prev = 0;
     i32 i;
     TempOptions = *(Save4_00434120 *)&Game_->options.field_0;
@@ -2846,7 +2846,7 @@ extern LEVELDATA_s *NewLData;
 
 void MenuReset(void);
 void ResetPlayer(GameObject_s *object, i32 reset_moves, nuvec_s *position, i32 snap_to_surface);
-f32 FUN_004b9f70(void);
+f32 GetVehicleAreaRememberSpeed(void);
 void Jump_AvgPlayerValue();
 void SetPlayer();
 i32 GetRandomCoinType();
@@ -2854,7 +2854,7 @@ void GameFog_Reset(void);
 struct UnkShadowObj;
 void ConfigureComplexShadow(GameObject_s *object);
 
-void FUN_00434f60() {
+void InitGameMode() {
     i32 i;
     GameObject_s **players = (GameObject_s **)Player;
     if (WORLD->current_level->flags & 2) {
@@ -2865,7 +2865,7 @@ void FUN_00434f60() {
             ResetPlayer(players[i], 1, 0, 1);
         }
     }
-    f32 speed = FUN_004b9f70();
+    f32 speed = GetVehicleAreaRememberSpeed();
     if (speed > g_unk009ca090) {
         g_unk009ca090 = speed;
     }
@@ -3026,7 +3026,7 @@ void SuperCounters_FixUpGizmos(WORLDINFO_s *wp);
 void FUN_00409230(AITRIGGERSETSYS_s *p);
 void FUN_0040a6b0(WORLDINFO_s *a, AITRIGGERSET_s *objs);
 int NuSpecialExistsFn(nuhspecial_s *sp);
-void FUN_004f2bc0(WORLDINFO_s *world);
+void Sonar_InitBats(WORLDINFO_s *world);
 void CharPlatforms_Reset(Unk6390d0Sys *sys);
 void SetDefaultAudioOptions005a06e0(i32 a, OPTIONSSAVE_s *options);
 void FUN_00617080(i32 a0, f32 a1, f32 a2, f32 a3, f32 a4, i32 a5, i32 a6);
@@ -3064,7 +3064,7 @@ void CheckResetBits() {
         NuSound3Update();
     }
     if ((ResetBits & 0x40) == 0) {
-        FUN_00434f60();
+        InitGameMode();
     }
     if (g_unk00a27b4c == 0) {
         NuSound3Update();
@@ -3209,7 +3209,7 @@ void CheckResetBits() {
                 ResetPlayer(Player[i], 1, 0, 0);
             }
         }
-        g_unk009ca090 = FUN_004b9f70();
+        g_unk009ca090 = GetVehicleAreaRememberSpeed();
     }
     memset(g_unk009c91b0, 0, sizeof(g_unk009c91b0));
     for (i = 0; i < 88; ++i) {
@@ -3223,7 +3223,7 @@ void CheckResetBits() {
         reset_level(WORLD);
     }
     if (g_unk00935e34 != 0) {
-        FUN_004f2bc0(WORLD);
+        Sonar_InitBats(WORLD);
     }
     CharPlatforms_Reset((Unk6390d0Sys *)WORLD->char_platform_sys);
     SetDefaultAudioOptions005a06e0((i32)WORLD, &Game_->options);
@@ -3296,7 +3296,7 @@ struct Unk63a1d0Obj;
 i32 NewBlockAction(GameObject_s *obj);
 void NewRumble(struct nupad_s *pad, float strength, i32);
 void GameCam_Judder(GAMECAMERA_s *camera, f32 amount, i32 axis, nuvec_s *source);
-void FUN_004c3920(GameObject_s *p);
+void LightSabreDebris(GameObject_s *p);
 struct Unk004fc450Obj;
 i32 getMaxTorpedos(GameObject_s *obj);
 
@@ -3345,7 +3345,7 @@ void DeflectPart(PART_s *part, GameObject_s *object, f32 speed, f32 gravity, i32
         NewRumble((struct nupad_s *)object->p112c->bound_pad, 0.75f, 0);
         GameCam_Judder(GameCam, -0.2f, 0, 0);
         if (debris != -1) {
-            FUN_004c3920(object);
+            LightSabreDebris(object);
         }
     }
 }
@@ -3372,7 +3372,7 @@ void ObjHitShield(GameObject_s *attacker, GameObject_s *target, i32 damage, bolt
 i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage, i32 flags, i32 probe, i32 context);
 i32 SphereSphereOverlapScaleY(nuvec_s *position_a, float radius_a, float y_radius_a, nuvec_s *position_b, float radius_b, float y_radius_b);
 i32 NuAtan2D(f32 dx, f32 dy);
-void FUN_0048db00(GameObject_s *obj, nuvec_s *pos);
+void CollectHitPoint(GameObject_s *obj, nuvec_s *pos);
 void CollectPowerUp(GameObject_s *object, nuvec_s *position, u16 rotation, i32);
 void FUN_0048dd90(i32 id, GIZMOPICKUP_s *o);
 void GizmoPickup_CollectCoin(WORLDINFO_s *world, nuvec_s *position, i32 type_index, i32 model_variant, GameObject_s *object, i32 ignored);
@@ -3514,7 +3514,7 @@ void PartCollide(PART_s *part, i32 threeDimensional) {
                 continue;
             }
             if (part->type == 0xaa) {
-                ((void (*)(GameObject_s *, nuvec_s *, i32))FUN_0048db00)(object, &part->position, 1);
+                ((void (*)(GameObject_s *, nuvec_s *, i32))CollectHitPoint)(object, &part->position, 1);
                 KillPart(part, 2);
             } else if (part->type == 0xb2) {
                 ((void (*)(GameObject_s *, nuvec_s *, u16, i32))CollectPowerUp)(object, &part->position, part->rotation_y, 1);

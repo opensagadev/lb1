@@ -963,7 +963,7 @@ ParseNode *ParseNode::Find(TFixedString<32> key) {
 
 int NuFileOpen(char *path, int mode);
 void NuFileClose(int file);
-char NuFilePeekCharUnk006deb20(int file);
+char NuFilePeekChar(int file);
 f32 NuAToF(char *string);
 int NuAToI(const char *s);
 
@@ -1078,7 +1078,7 @@ i32 TreeParser::Load(char *path) {
         line = 1;
         column = 0;
         file_name = path;
-        while (NuFilePeekCharUnk006deb20(file) >= 0) {
+        while (NuFilePeekChar(file) >= 0) {
             GetNextWord(NULL);
             while (word.Length() > 0) {
                 if (word == "begin") {
@@ -1117,7 +1117,7 @@ void TreeParser::GetNextWord(FixedString *out) {
     bool done;
     i32 c;
     word = "";
-    if (file != 0 && NuFilePeekCharUnk006deb20(file) >= 0) {
+    if (file != 0 && NuFilePeekChar(file) >= 0) {
         done = false;
         // The read stands before the loop and at its end. The compiler folds the
         // two into one after it has chosen registers and placed the loop padding.
@@ -1144,7 +1144,7 @@ void TreeParser::GetNextWord(FixedString *out) {
                 line++;
                 column = 0;
             }
-            if (NuFilePeekCharUnk006deb20(file) < 0 || done) {
+            if (NuFilePeekChar(file) < 0 || done) {
                 break;
             }
             c = ReadChar();

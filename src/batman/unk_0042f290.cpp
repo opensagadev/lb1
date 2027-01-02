@@ -54,7 +54,7 @@ nuvec_s *FUN_0042f3a0(GameObject_s *o) {
 struct CHARCONTEXTINFO_s;
 extern CHARCONTEXTINFO_s *CInfo;
 
-i32 FUN_0042f410(GameObject_s *o) {
+i32 ZapTarget(GameObject_s *o) {
     if ((o->flags1fc & 1) && (o->flags1fc & 0x1000) && o->b257 == 0) {
         void **e = o->p50->animations;
         if (e[0x41] != 0) {
@@ -95,7 +95,7 @@ i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage, i32 b, i
 void GameCam_HitJudder(void);
 i32 qrand(void);
 void GetUnk4b5ed0Pos(GameObject_s *obj, nuvec_s *out);
-void FUN_004b5f50(WORLDINFO_s *world, GameObject_s *obj, nuvec_s *a, nuvec_s *b, f32 dist);
+void MindControl_DrawLightning(WORLDINFO_s *world, GameObject_s *obj, nuvec_s *a, nuvec_s *b, f32 dist);
 i32 ObjLandReady(GameObject_s *obj);
 i32 GameAudio_GetPlrSfxBits(void *object_ptr);
 void GameAudio_PlaySfxById(i32 sfx_id, nuvec_s *position, i32 flags, i32 b);
@@ -103,7 +103,7 @@ i32 FaceOpponent(GameObject_s *object, nuvec_s *position);
 void SetWeaponOut(GameObject_s *object);
 float NuFloatRand(struct NURAND *rand);
 
-void FUN_0042f4e0(GameObject_s *obj_, i32 unused, i32 pressed) {
+void ZapCode(GameObject_s *obj_, i32 unused, i32 pressed) {
     GameObject_s *obj = obj_;
     f32 temp;
     i32 event = 0;
@@ -195,7 +195,7 @@ void FUN_0042f4e0(GameObject_s *obj_, i32 unused, i32 pressed) {
                         NuVecAdd(&end, &end, &offset);
                     }
                     temp = NuVecDist(&origin, &end, 0);
-                    FUN_004b5f50(WORLD, obj, &origin, &end, temp);
+                    MindControl_DrawLightning(WORLD, obj, &origin, &end, temp);
                     if (event != 0) {
                         if (target != 0) {
                             AddGameDebris(WORLD->debris_sys, 0x88, &end);
@@ -259,7 +259,7 @@ void FUN_0042f4e0(GameObject_s *obj_, i32 unused, i32 pressed) {
             if (cand == obj) {
                 continue;
             }
-            if (FUN_0042f410(cand) == 0) {
+            if (ZapTarget(cand) == 0) {
                 if ((obj->flags1fc & 0x80) == 0 || (cand->flags1fc & 1) == 0 || (cand->flags1fc & 0x1000) == 0 || cand->b257 != 0 ||
                     (u8)cand->character_context == 0x17) {
                     continue;
@@ -519,7 +519,7 @@ void ElectricShock_MoveCode(GameObject_s *go, int unused, int pressed) {
             if ((cand->flags1410 & 0x4000000) != 0 || cand == obj) {
                 continue;
             }
-            i32 can = FUN_0042f410(cand);
+            i32 can = ZapTarget(cand);
             if (can == 0 && ((obj->flags1fc & 0x80) == 0 || (cand->flags1fc & 1) == 0 || (cand->flags1fc & 0x1000) == 0 ||
                              cand->b257 != can || cand->character_context == 0x17)) {
                 continue;

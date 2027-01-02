@@ -215,7 +215,7 @@ i32 FUN_004e5a30(void) {
     return 1;
 }
 
-i32 FUN_004e5ae0(WORLDINFO_s *a) {
+i32 Shop_ShowCoins(WORLDINFO_s *a) {
     SHOP_s *s = a->shop;
     if (s == 0) {
         return 0;
@@ -861,14 +861,14 @@ static i32 BuyShopItem(SHOP_s *shop, shopitem_s *items, i32 index, i32 charge) {
     return 1;
 }
 
-int FUN_005d5130(Unk004e59a0Ent *s);
+int ShopHint_AvailableToBuy(Unk004e59a0Ent *s);
 
 static __declspec(noinline) i32 FUN_004e83f0(shopitem_s *o) {
     Unk004e59a0Ent *e = (g_unk009cbd18 ? &g_unk009cbd18[o->item_id] : 0);
     if (e == 0) {
         return 1;
     }
-    return FUN_005d5130(e);
+    return ShopHint_AvailableToBuy(e);
 }
 
 void AddToCompletionPoints(u32 points);
@@ -3108,7 +3108,7 @@ static void FUN_004ec710(void);
 static void FUN_004ec310(void);
 void SetLevelLights(void *set, f32 scale);
 
-void FUN_004efba0(WORLDINFO_s *w) {
+void DrawShop3D(WORLDINFO_s *w) {
     SHOP_s *p = w->shop;
     if (p == 0) {
         return;

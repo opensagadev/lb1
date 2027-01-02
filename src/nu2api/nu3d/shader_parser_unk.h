@@ -1,7 +1,7 @@
 #pragma once
 // The shader lexer (nushaderparser.cpp): declarations and the digit test that
 // unk_00696150.cpp and unk_0069cab0.cpp share. ShaderLexicalSlice is still in
-// nu3d_types.h: without its declarations there Unk_00494f30 (hub_unk.cpp),
+// nu3d_types.h: without its declarations there Hub_UpdateFreePlaySelect (hub_unk.cpp),
 // which never uses them, gets other registers.
 
 #include "../nucore/common.h"

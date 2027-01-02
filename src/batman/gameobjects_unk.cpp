@@ -385,11 +385,11 @@ struct WORLDINFO_s;
 struct Unk006be0b0Proc;
 struct Ai446990Sys;
 struct Unk0062bef0;
-void Unk0062bef0_Init(Unk0062bef0 *p);
+void Glow_Reset(Unk0062bef0 *p);
 void FUN_00486120(GameObject_s *p);
 void FUN_0040f450(GameObject_s *o);
 void AICreatureResumeScript(GameObject_s *obj);
-void FUN_004c6fa0(GameObject_s *obj_, i32 arg);
+void ReleaseForce(GameObject_s *obj_, i32 arg);
 void ReleaseBuildIt(struct GameObject_s *player, i32 blend);
 void FUN_00659f80(GameObject_s *object);
 void Player_ResetContexts(struct GameObject_s *object);
@@ -456,8 +456,8 @@ i32 TagCode(GameObject_s *source_in, GameObject_s *destination_in, i32 takeover,
                 destination_hp = destination_rider->current_hp;
             }
         }
-        Unk0062bef0_Init((Unk0062bef0 *)&source->glow_position.x);
-        Unk0062bef0_Init((Unk0062bef0 *)&destination->glow_position.x);
+        Glow_Reset((Unk0062bef0 *)&source->glow_position.x);
+        Glow_Reset((Unk0062bef0 *)&destination->glow_position.x);
         destination->p112c = source_pad;
         source->p112c = destination_pad;
         source->f1238 = destination->f1238;
@@ -574,7 +574,7 @@ i32 TagCode(GameObject_s *source_in, GameObject_s *destination_in, i32 takeover,
             AICreatureResumeScript(source);
             source->ai_override_control = destination_ai;
             destination->ai_override_control = source_ai;
-            FUN_004c6fa0(source, 0);
+            ReleaseForce(source, 0);
             ReleaseBuildIt(source, 0);
             FUN_00659f80(source);
             Player_ResetContexts(source);
@@ -673,7 +673,7 @@ struct Obj_004a4040 {
 
 void GameObjectOrigin(GameObject_s *);
 
-static void FUN_004a4040(nuvec_s *v, Obj_004a4040 *o) {
+static void SetTakeOverPosition(nuvec_s *v, Obj_004a4040 *o) {
     if (o->p1158 != 0) {
         if (v != 0) {
             o->v5c = *v;
@@ -774,7 +774,7 @@ void ReleaseTakeOver(GameObject_s *obj, i32 a) {
         rider->p1158 = NULL;
         rider->character_context = -1;
         if (special == 0) {
-            FUN_004a4040(0, (Obj_004a4040 *)rider);
+            SetTakeOverPosition(0, (Obj_004a4040 *)rider);
             if ((u16)object->character_id == id_TREX) {
                 f32 saved = g_unk0096449c;
                 g_unk0096449c = 0.5f;
@@ -861,7 +861,7 @@ void NewBuzzFrames(struct nupad_s *pad, i32 frames, i32);
 void GameCam_Judder(GAMECAMERA_s *camera, f32 amount, i32 axis, NUVEC *source);
 
 i32 TakeOverStart_004a4750(GameObject_s *obj, GameObject_s *other, i32 blend, i32 unused) {
-    FUN_004c6fa0(obj, 0);
+    ReleaseForce(obj, 0);
     ReleaseBuildIt(obj, 0);
     FUN_00659f80(obj);
     Player_ResetContexts(obj);
@@ -964,9 +964,9 @@ extern "C" void PlaySfx(char *name, nuvec_s *position);
 void PlayLandSfx(GameObject_s *object, i32 type, i32 unk);
 void NewBuzz(nupad_s *pad, float duration, i32);
 i32 RotDiff(u16 current, u16 target);
-i32 FUN_00631c00(GameObject_s *o);
+i32 Vehicle_IsTurning(GameObject_s *o);
 i32 TagHasEntry(GameObject_s *obj);
-i32 Unk_0065c490(GameObject_s *obj);
+i32 Float_FullUnderWaterMovement(GameObject_s *obj);
 i32 ObjLandReady(GameObject_s *obj);
 i32 TurnOnCraneDirtyHack();
 i32 CraneDirtyHackCheck(GameObject_s *obj, GameObject_s *other);
@@ -1045,9 +1045,9 @@ void TakeOverCode(GameObject_s *object_, i32 tag_pressed) {
         }
         TakeOver_SetAction(object, object->p1158);
         GameObject_s *target = object->p1158;
-        if (FUN_00631c00(target) != 0 || !((g_unk00964498 != 0 && (target->p112c->buttons_pressed & g_unk0095e728)) ||
-                                           (g_unk00964498 == 0 && (target->p112c->buttons_pressed & g_unk0095e734)))) {
-            FUN_004a4040(0, (Obj_004a4040 *)object);
+        if (Vehicle_IsTurning(target) != 0 || !((g_unk00964498 != 0 && (target->p112c->buttons_pressed & g_unk0095e728)) ||
+                                                (g_unk00964498 == 0 && (target->p112c->buttons_pressed & g_unk0095e734)))) {
+            SetTakeOverPosition(0, (Obj_004a4040 *)object);
             object->takeover_timer = g_unk00964494;
             return;
         }
@@ -1078,7 +1078,7 @@ void TakeOverCode(GameObject_s *object_, i32 tag_pressed) {
         return;
     }
     i32 special;
-    if (Unk_0065c490(object) != 0 && object->f127c > 0.0f && ObjLandReady(object) != 0) {
+    if (Float_FullUnderWaterMovement(object) != 0 && object->f127c > 0.0f && ObjLandReady(object) != 0) {
         special = 1;
     } else {
         special = object->character_context == 0x4b;

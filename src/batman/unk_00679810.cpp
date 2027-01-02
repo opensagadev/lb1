@@ -159,7 +159,7 @@ class WorldMapBase : public InteractiveDisplay {
     VuVec GetDefaultCameraPosition() const;
     void ZoomFull(f32 duration);
     void UpdatePointer(f32 dt);
-    void Unk00679140(f32 dt);
+    void UpdateDisplayCamera(f32 dt);
     void ToggleInteractive(int a, int b);
     void Unk00678ff0(i32 id, f32 duration, f32 scale);
     virtual void InitializePerm(char *name, variptr_u *buf, variptr_u *end);
@@ -432,7 +432,7 @@ extern "C" nuvec_s *NuSpecialGetPos(nuhspecial_s *sp);
 
 static const f32 kNodeStartScale = 0.8f;
 
-void WorldMapBase::Unk00679140(f32 dt) {
+void WorldMapBase::UpdateDisplayCamera(f32 dt) {
     VuVec v;
     VuVec out;
     VuVec tmp;
@@ -442,7 +442,7 @@ void WorldMapBase::Unk00679140(f32 dt) {
     v.x = (f32)((v.x - 0.5) * u + 0.5);
     v.y = (f32)((v.y - 0.5) * u + 0.5);
     camera_pos = v;
-    Unk005c4090(&out.x, &v.x);
+    TransformDisplayToWorld(&out.x, &v.x);
     if (IsCameraTransitioning()) {
         f32 *pos = (f32 *)NuSpecialGetPos(&screen);
         tmp.x = pos[0];
@@ -851,7 +851,7 @@ void WorldMapBase::Update(f32 dt) {
     }
     UpdatePointer(dt);
     UpdateLocationNodesScale(dt, 0);
-    Unk00679140(dt);
+    UpdateDisplayCamera(dt);
     UpdateFade(dt);
 }
 
@@ -898,7 +898,7 @@ void WorldMapBase::ToggleInteractive(int a, int b) {
     fade_duration = kToggleFadeTime;
     fade_target = -0.0f;
     fade_from = alpha;
-    Unk00679140(0.0f);
+    UpdateDisplayCamera(0.0f);
 }
 
 struct AREADATA_s;

@@ -214,7 +214,7 @@ void GameAnimSet_EvaluateState(GAMEANIMSET *set) {
     }
 }
 
-void GameAnimSet_RemoveFromSystemListUnk00603d80(GAMEANIMSET *set) {
+void GameAnimSet_RemoveFromSystemList(GAMEANIMSET *set) {
     if (set != NULL && set->system != NULL) {
         if (set->flags & 4) {
             NuListRemove(&set->system->active, &set->links);
@@ -583,7 +583,7 @@ i32 GameAnimSet_IsAnimationReset(GAMEANIMSET *set) {
     return 1;
 }
 
-i32 GameAnimSet_ResetUnk00604700(GAMEANIMSET *set) {
+i32 GameAnimSet_Reset(GAMEANIMSET *set) {
     GAMEANIMOBJ *obj;
 
     if (set != NULL) {
@@ -594,7 +594,7 @@ i32 GameAnimSet_ResetUnk00604700(GAMEANIMSET *set) {
                 obj->instance_anim->ltime = obj->start_frame;
                 obj->instance_anim->tfactor = 1.0f;
             }
-            GameAnimSet_RemoveFromSystemListUnk00603d80(set);
+            GameAnimSet_RemoveFromSystemList(set);
         }
         set->fc = 0.0f;
     }
@@ -1078,7 +1078,7 @@ void GameAnimSys_Update(GAMEANIMSYS *system) {
             if (was_playing) {
                 GameAnimSet_SetStoppedThisFrame(set);
             } else {
-                GameAnimSet_RemoveFromSystemListUnk00603d80(set);
+                GameAnimSet_RemoveFromSystemList(set);
             }
         }
         set = next_set;
@@ -1100,7 +1100,7 @@ void GameAnimSys_ReStoreProgress(GAMEANIMSYS *system, i32 index) {
                 GameAnimSet_AddToSystemList(system->sets[i]);
             }
         } else if (system->sets[i]->flags & 4) {
-            GameAnimSet_RemoveFromSystemListUnk00603d80(system->sets[i]);
+            GameAnimSet_RemoveFromSystemList(system->sets[i]);
         }
     }
 }

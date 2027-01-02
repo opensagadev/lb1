@@ -1447,7 +1447,7 @@ void FUN_00586780(void) {
 }
 
 i32 NuSpecialDrawAt(nuhspecial_s *, NUMTX *);
-extern "C" void FUN_00692890(NUVEC *out, NUVEC *v, NUMTX *m);
+extern "C" void NuVecMtxTransformVU0(NUVEC *out, NUVEC *v, NUMTX *m);
 extern "C" void PlaySfxById(i32 sfx_id, NUVEC *position);
 extern "C" void SetSfxBitOnByIndex(i32 index);
 extern "C" f32 CameraEmitterDistance(NUVEC *pos);
@@ -1749,7 +1749,7 @@ void AddVariableShotPARTEffect(i32 effect_index, NUVEC *position, f32 rate, f32 
             part_position.x = NuRandFloatSeeded(&partseed) * 2.0f * type->position_random.x - type->position_random.x;
             part_position.y = NuRandFloatSeeded(&partseed) * 2.0f * type->position_random.y - type->position_random.y;
             part_position.z = NuRandFloatSeeded(&partseed) * 2.0f * type->position_random.z - type->position_random.z;
-            FUN_00692890(&part_position, &part_position, orientation);
+            NuVecMtxTransformVU0(&part_position, &part_position, orientation);
             NuVecAdd(&part_position, &part_position, position);
             params.position = &part_position;
             velocity.x = velocity.z = 0.0f;
@@ -1757,7 +1757,7 @@ void AddVariableShotPARTEffect(i32 effect_index, NUVEC *position, f32 rate, f32 
             velocity.x += NuRandFloatSeeded(&partseed) * 2.0f * type->velocity_random.x - type->velocity_random.x;
             velocity.y += NuRandFloatSeeded(&partseed) * 2.0f * type->velocity_random.y - type->velocity_random.y;
             velocity.z += NuRandFloatSeeded(&partseed) * 2.0f * type->velocity_random.z - type->velocity_random.z;
-            FUN_00692890(&velocity, &velocity, orientation);
+            NuVecMtxTransformVU0(&velocity, &velocity, orientation);
             params.gravity = type->gravity;
             params.velocity = &velocity;
             params.bounce = type->bounce;

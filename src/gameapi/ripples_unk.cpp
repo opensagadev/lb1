@@ -48,7 +48,7 @@ struct RIPPLE_NODE {
     RIPPLE_NODE *previous; // 0x7c
 };
 
-void Unk_006570e0(void);
+void LMC_SetAutomate(void);
 void ParseHiddenSpecial(struct nufpar_s *parser);
 void LMC_AddCutSceneStrike(NUFPAR *parser);
 
@@ -65,7 +65,7 @@ NUFPCOMJMP RippleEffect_ConfigKeywords[] = {
 };
 i32 g_unk00966214 = 1;
 NUFPCOMJMP Lightning_ConfigKeywords[] = {
-    {"set_automate", (void (*)(NUFPAR *))Unk_006570e0},
+    {"set_automate", (void (*)(NUFPAR *))LMC_SetAutomate},
     {"add_special", (void (*)(NUFPAR *))ParseHiddenSpecial},
     {"add_cutscene_strike", LMC_AddCutSceneStrike},
     {0, 0},

@@ -968,12 +968,12 @@ extern i32 g_unk029dbd40;
 extern i32 g_unk029f09d4;
 extern u32 g_unk029f0880;
 void NuRndrRoundDownTo24(void);
-void FUN_006ef3a0(i32 mode);
+void NuPrimSetCoordinateSystem(i32 mode);
 
 void FUN_0071a920(u32 *p, i32 b) {
     ((void (*)(u32 *, i32))NuRndrRoundDownTo24)(p, b);
     g_unk029dbd40++;
-    FUN_006ef3a0(0);
+    NuPrimSetCoordinateSystem(0);
     g_unk029f09d4 = 0;
     g_unk029f0880 = (*p + 15) & ~15;
     *p = ((*p + 15) & ~15) + 0xc00;
@@ -2351,7 +2351,7 @@ extern "C" void NuRndrCurve(CurveV4 *pts, i32 count, i32 sub, f32 width, f32 h, 
         maxd = 1000000.0f;
     }
     g_unk029dbd40++;
-    FUN_006ef3a0(1);
+    NuPrimSetCoordinateSystem(1);
     width = width / (f32)(PS2_VREZ_W >> 1);
     CurveV4 *out = 0;
     FUN_006f5af0(12, 7, (struct PrimMtl *)material);
@@ -2444,7 +2444,7 @@ extern "C" void NuRndrCurve(CurveV4 *pts, i32 count, i32 sub, f32 width, f32 h, 
     }
     NuPrimFlushCount();
     g_unk029dbd40--;
-    FUN_006ef3a0(g_unk00b0aab8[g_unk029dbd40]);
+    NuPrimSetCoordinateSystem(g_unk00b0aab8[g_unk029dbd40]);
 }
 
 struct Unk71f090 {

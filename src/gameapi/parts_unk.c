@@ -418,7 +418,7 @@ void DebrisDraw(i32 unused, i32 pass) {
                 if (freeDmaDebType == EDPP_MAX_DMADEBTYPES) {
                     DebrisFreeOldestDmaDebTypeTable();
                 }
-                FUN_006eea30((DEBRIS_INFO *)effect);
+                GenericDebinfoDmaTypeUpdate((DEBRIS_INFO *)effect);
             }
             if (effect->native_data != NULL) {
                 visible = 1;

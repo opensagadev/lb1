@@ -2453,7 +2453,7 @@ u16 NuFileReadWChar(int file) {
     return value;
 }
 
-char NuFilePeekCharUnk006deb20(int file) {
+char NuFilePeekChar(int file) {
     char c = 0;
 
     if (NuFileRead(file, &c, 1) <= 0) {

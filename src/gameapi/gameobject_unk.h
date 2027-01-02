@@ -1035,7 +1035,7 @@ struct GameObject_s {
     u8 pad1620[0x1624 - 0x1620];
     void *gizforce_target_object;              // 0x1624
     struct AITRIGGERSET_s *active_trigger_set; // 0x1628, Action_UseTriggerSet
-    i16 idle_anim;                             // 0x162c, the animations FUN_00423780 sets
+    i16 idle_anim;                             // 0x162c, the animations UpdateGameObjectDefaultActions sets
     i16 s162e;                                 // 0x162e
     i16 walk_anim;                             // 0x1630
     i16 run_anim;                              // 0x1632

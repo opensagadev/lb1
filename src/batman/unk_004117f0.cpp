@@ -90,7 +90,7 @@ struct Unk5e22a0;
 typedef i32 (*Unk5e2200Cb)(AIPATHCNXHELPER_s *, Unk5e22a0 *, i32, u8, u8);
 static i32 FUN_00411890(GameObject_s *o);
 i32 TryToTeleportToNextNode(GameObject_s *object, AIPATHNODE_s *node, i32 tightrope, i32 (*callback)(GameObject_s *));
-struct AIPATHCNXHELPER_s *FUN_005e2200(AIPATHCNXHELPERSYS_s *t, struct Ai445Obj *p_, i32 id, u8 a, u8 b, Unk5e2200Cb cb);
+struct AIPATHCNXHELPER_s *AIPathCnxHelperSys_Find(AIPATHCNXHELPERSYS_s *t, struct Ai445Obj *p_, i32 id, u8 a, u8 b, Unk5e2200Cb cb);
 i32 FUN_005e22a0(struct Ai445Obj *p_, u8 v);
 i32 NuVecInsideAIPathNode(nuvec_s *pos, AIPATHNODE_s *cyl);
 i32 StartBigJump(GameObject_s *, nuvec_s *, i32, f32, f32, i32, i32);
@@ -130,8 +130,8 @@ static i32 FUN_00411890(GameObject_s *go) {
                     }
                 }
                 if (o->path_helper == 0) {
-                    o->path_helper = FUN_005e2200(((AIPATHCNXHELPERSYS_s *)WORLD->ai_path_cnx_helper_sys), (struct Ai445Obj *)o,
-                                                  (*(i32 *)&o->path_info.connection), o->path_direction, 2, 0);
+                    o->path_helper = AIPathCnxHelperSys_Find(((AIPATHCNXHELPERSYS_s *)WORLD->ai_path_cnx_helper_sys), (struct Ai445Obj *)o,
+                                                             (*(i32 *)&o->path_info.connection), o->path_direction, 2, 0);
                 }
                 if (o->path_helper != 0) {
                     GameObjectSetCanUse(go, (void *)o->path_helper->targets[o->path_direction == 0], 6, 0, 1.0f);
@@ -166,8 +166,8 @@ static i32 FUN_00411890(GameObject_s *go) {
                     }
                 }
                 if (o->path_helper == 0) {
-                    o->path_helper = FUN_005e2200(((AIPATHCNXHELPERSYS_s *)WORLD->ai_path_cnx_helper_sys), (struct Ai445Obj *)o,
-                                                  (*(i32 *)&o->path_info.connection), o->path_direction, 2, 0);
+                    o->path_helper = AIPathCnxHelperSys_Find(((AIPATHCNXHELPERSYS_s *)WORLD->ai_path_cnx_helper_sys), (struct Ai445Obj *)o,
+                                                             (*(i32 *)&o->path_info.connection), o->path_direction, 2, 0);
                 }
                 if (o->path_helper != 0) {
                     GameObjectSetCanUse(go, (void *)o->path_helper->targets[o->path_direction == 0], 6, 0, 1.0f);
@@ -218,8 +218,8 @@ static i32 FUN_00411d90(void *system, AIPACKET_s *packet, void **object) {
             }
         }
         if (go->path_helper == 0) {
-            go->path_helper = FUN_005e2200(((AIPATHCNXHELPERSYS_s *)WORLD->ai_path_cnx_helper_sys), (struct Ai445Obj *)go,
-                                           (*(i32 *)&go->path_info.connection), go->path_direction, 2, 0);
+            go->path_helper = AIPathCnxHelperSys_Find(((AIPATHCNXHELPERSYS_s *)WORLD->ai_path_cnx_helper_sys), (struct Ai445Obj *)go,
+                                                      (*(i32 *)&go->path_info.connection), go->path_direction, 2, 0);
         }
         if (go->path_helper != 0) {
             GameObjectSetCanUse(go, (void *)go->path_helper->targets[packet->path_info.direction == 0], 6, 0, 1.0f);
@@ -284,7 +284,7 @@ static i32 FUN_00411d90(void *system, AIPACKET_s *packet, void **object) {
     return 1;
 }
 
-int FUN_005e59f0(GameObject_s *o);
+int ObjInTube(GameObject_s *o);
 int NuSpecialCompare(nuhspecial_s *a, nuhspecial_s *b);
 extern f32 ai_moveradius;
 extern f32 jump_stuck_time;
@@ -711,8 +711,8 @@ static i32 FUN_00413470(AIPACKET_s *packet, void *p2, void *p3) {
             }
         }
         if (go->path_helper == 0) {
-            go->path_helper = FUN_005e2200(((AIPATHCNXHELPERSYS_s *)WORLD->ai_path_cnx_helper_sys), (struct Ai445Obj *)go,
-                                           (*(i32 *)&go->path_info.connection), go->path_direction, 2, 0);
+            go->path_helper = AIPathCnxHelperSys_Find(((AIPATHCNXHELPERSYS_s *)WORLD->ai_path_cnx_helper_sys), (struct Ai445Obj *)go,
+                                                      (*(i32 *)&go->path_info.connection), go->path_direction, 2, 0);
         }
         if (go->path_helper != 0) {
             void *other = (void *)go->path_helper->targets[packet->path_info.direction == 0];
@@ -1042,12 +1042,12 @@ static i32 FUN_004143a0(AIPACKET_s *packet, GameObject_s *object) {
         }
         switch (packet->path_update_flag) {
             case 0:
-                if (FUN_005e59f0(owner) == 0) {
+                if (ObjInTube(owner) == 0) {
                     break;
                 }
                 packet->path_update_flag = 1;
             case 1:
-                if (FUN_005e59f0(owner) != 0 &&
+                if (ObjInTube(owner) != 0 &&
                     !(owner->collision_min.y > (*(f32 *)((char *)((char *)owner->context_object) + (0x38))) && owner->velocity.y > 0.0f)) {
                     break;
                 }

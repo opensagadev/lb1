@@ -104,7 +104,7 @@ typedef struct SpEff {
     f32 trail_time;
 } SpEff;
 
-void FUN_006eea30(DEBRIS_INFO *);
+void GenericDebinfoDmaTypeUpdate(DEBRIS_INFO *);
 
 void NuVecSub(NUVEC *out, NUVEC *a, NUVEC *b);
 
@@ -196,8 +196,8 @@ SpPart *GenDebIndexSpheroid(SpKey *key, SpEff *effect, float time) {
     scale.m00 = effect->ex;
     scale.m11 = effect->ey;
     scale.m22 = effect->ez;
-    FUN_00692890(&vector, &vector, &scale);
-    FUN_00692890(&vector, &vector, &key->emitter);
+    NuVecMtxTransformVU0(&vector, &vector, &scale);
+    NuVecMtxTransformVU0(&vector, &vector, &key->emitter);
     particle->position.x = vector.x;
     particle->position.y = vector.y;
     particle->position.z = vector.z;
@@ -207,7 +207,7 @@ SpPart *GenDebIndexSpheroid(SpKey *key, SpEff *effect, float time) {
     vector.y = (random + random) * effect->rsx - effect->rsx + effect->mbase;
     random = NuRandFloatSeeded((unsigned int *)&debrisseed);
     vector.z = (random + random) * effect->rsy - effect->rsy;
-    FUN_00692890(&vector, &vector, &key->emitter);
+    NuVecMtxTransformVU0(&vector, &vector, &key->emitter);
     particle->momentum.x = vector.x;
     particle->momentum.y = vector.y;
     particle->momentum.z = vector.z;
@@ -236,7 +236,7 @@ SpPart *GenDebIndexSpheroid(SpKey *key, SpEff *effect, float time) {
     }
 
     if (effect->native_data == 0) {
-        FUN_006eea30((DEBRIS_INFO *)effect);
+        GenericDebinfoDmaTypeUpdate((DEBRIS_INFO *)effect);
     }
     return particle;
 }
@@ -262,7 +262,7 @@ DEBRISPARTICLE *GenDebIndexBounceY(DEBRISKEY *key, DEBRIS_INFO *effect, float ti
     vector.x = NuRandFloatSeeded((unsigned int *)&debrisseed) * 2.0f * effect->emitter_random_extent.x - effect->emitter_random_extent.x;
     vector.y = NuRandFloatSeeded((unsigned int *)&debrisseed) * 2.0f * effect->emitter_random_extent.y - effect->emitter_random_extent.y;
     vector.z = NuRandFloatSeeded((unsigned int *)&debrisseed) * 2.0f * effect->emitter_random_extent.z - effect->emitter_random_extent.z;
-    FUN_00692890(&vector, &vector, &key->emitter_orientation);
+    NuVecMtxTransformVU0(&vector, &vector, &key->emitter_orientation);
     particle->position.x = vector.x;
     particle->position.y = vector.y;
     particle->position.z = vector.z;
@@ -270,7 +270,7 @@ DEBRISPARTICLE *GenDebIndexBounceY(DEBRISKEY *key, DEBRIS_INFO *effect, float ti
     vector.y =
         (NuRandFloatSeeded((unsigned int *)&debrisseed) * 2.0f * effect->rotor_speed_x - effect->rotor_speed_x) + effect->momentum_base;
     vector.z = NuRandFloatSeeded((unsigned int *)&debrisseed) * 2.0f * effect->rotor_speed_y - effect->rotor_speed_y;
-    FUN_00692890(&vector, &vector, &key->emitter_orientation);
+    NuVecMtxTransformVU0(&vector, &vector, &key->emitter_orientation);
     particle->momentum.x = vector.x;
     particle->momentum.y = vector.y;
     particle->momentum.z = vector.z;
@@ -307,7 +307,7 @@ DEBRISPARTICLE *GenDebIndexBounceY(DEBRISKEY *key, DEBRIS_INFO *effect, float ti
     particle->momentum.y += key->momentum.y;
     particle->momentum.z += key->momentum.z;
     if (effect->native_data == NULL) {
-        FUN_006eea30((DEBRIS_INFO *)effect);
+        GenericDebinfoDmaTypeUpdate((DEBRIS_INFO *)effect);
     }
     return particle;
 }
@@ -342,7 +342,7 @@ DEBRISPARTICLE *GenDebIndexBounceXZ(DEBRISKEY *key, DEBRIS_INFO *effect, float t
     vector.x = NuRandFloatSeeded((unsigned int *)&debrisseed) * 2.0f * effect->emitter_random_extent.x - effect->emitter_random_extent.x;
     vector.y = NuRandFloatSeeded((unsigned int *)&debrisseed) * 2.0f * effect->emitter_random_extent.y - effect->emitter_random_extent.y;
     vector.z = NuRandFloatSeeded((unsigned int *)&debrisseed) * 2.0f * effect->emitter_random_extent.z - effect->emitter_random_extent.z;
-    FUN_00692890(&vector, &vector, &key->emitter_orientation);
+    NuVecMtxTransformVU0(&vector, &vector, &key->emitter_orientation);
     particle->position.x = vector.x;
     particle->position.y = vector.y;
     particle->position.z = vector.z;
@@ -350,7 +350,7 @@ DEBRISPARTICLE *GenDebIndexBounceXZ(DEBRISKEY *key, DEBRIS_INFO *effect, float t
     vector.y =
         (NuRandFloatSeeded((unsigned int *)&debrisseed) * 2.0f * effect->rotor_speed_x - effect->rotor_speed_x) + effect->momentum_base;
     vector.z = NuRandFloatSeeded((unsigned int *)&debrisseed) * 2.0f * effect->rotor_speed_y - effect->rotor_speed_y;
-    FUN_00692890(&vector, &vector, &key->emitter_orientation);
+    NuVecMtxTransformVU0(&vector, &vector, &key->emitter_orientation);
     particle->momentum.x = vector.x;
     particle->momentum.y = vector.y;
     particle->momentum.z = vector.z;
@@ -400,7 +400,7 @@ DEBRISPARTICLE *GenDebIndexBounceXZ(DEBRISKEY *key, DEBRIS_INFO *effect, float t
     particle->momentum.y += key->momentum.y;
     particle->momentum.z += key->momentum.z;
     if (effect->native_data == NULL) {
-        FUN_006eea30((DEBRIS_INFO *)effect);
+        GenericDebinfoDmaTypeUpdate((DEBRIS_INFO *)effect);
     }
     return particle;
 }

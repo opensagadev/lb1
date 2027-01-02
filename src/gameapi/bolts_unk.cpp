@@ -1867,7 +1867,7 @@ void FindAnglesZX(nuvec_s *normal, u16 *x_rotation, u16 *z_rotation);
 f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height, i32 terrain_mask);
 f32 FindReflectionNoPlatforms(nuvec_s *position);
 i32 Bolt_HitGameObject(BOLT *bolt, struct BoltObj_s *object, NUVEC *points, NUVEC *minimum, NUVEC *maximum, f32 radius, u8 *hit_flags);
-i32 FUN_005eb130(BOLT *bolt, NUVEC *points, NUVEC *minimum, NUVEC *maximum, f32 radius, u8 *hit_flags);
+i32 Bolt_HitGameObjects(BOLT *bolt, NUVEC *points, NUVEC *minimum, NUVEC *maximum, f32 radius, u8 *hit_flags);
 
 void Bolt_HitGameObjectRC(NETMESSAGE &message);
 
@@ -1913,7 +1913,7 @@ i32 ObjHitObj_Flags(GameObject_s *object);
 extern "C" void AddFiniteShotDebrisEffect2(i32 *handle, i32 effect, NUVEC *position, NUVEC *emitter_momentum, NUVEC *particle_momentum,
                                            i32 count);
 
-i32 FUN_005eb130(BOLT *bolt, NUVEC *points, NUVEC *minimum, NUVEC *maximum, f32 radius, u8 *hit_flags) {
+i32 Bolt_HitGameObjects(BOLT *bolt, NUVEC *points, NUVEC *minimum, NUVEC *maximum, f32 radius, u8 *hit_flags) {
     GameObject_s *o = Obj;
     GameObject_s *p;
     i32 i = 0;
@@ -2165,7 +2165,7 @@ void Bolt_Init(BOLT *bolt, NETMESSAGE &message) {
                 }
             }
             if ((bolt->flags & 0x10000) == 0 &&
-                !FUN_005eb130(bolt, points, &bolt->bounds_min, &bolt->bounds_max, bolt->collision_radius, NULL)) {
+                !Bolt_HitGameObjects(bolt, points, &bolt->bounds_min, &bolt->bounds_max, bolt->collision_radius, NULL)) {
                 if (!(((bolt->flags & 0x13) != 0 ||
                        (bolt->owner != NULL && ((bolt->owner->flags1410 & 1) != 0 || bolt->owner->use_action == 5))) &&
                       ((bolt->hit_platform != -1 && Bolt_HitPlatformPrivate(bolt, NULL)) ||
@@ -2306,7 +2306,7 @@ void Bolts_Update(BTWorld_s *world) {
             }
             Bolt_End(bolt, 1);
             if ((bolt->flags & 0x10000) != 0 ||
-                FUN_005eb130(bolt, points, &bolt->bounds_min, &bolt->bounds_max, bolt->collision_radius, NULL) != 0) {
+                Bolt_HitGameObjects(bolt, points, &bolt->bounds_min, &bolt->bounds_max, bolt->collision_radius, NULL) != 0) {
                 continue;
             }
             i32 hit = 0;

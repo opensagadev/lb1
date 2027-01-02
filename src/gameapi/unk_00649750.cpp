@@ -269,7 +269,7 @@ void FUN_00649e10(void *a, u32 *cursor, i32 *c) {
 
 extern GameObject_s *Player[8];
 
-i32 FUN_00649e90(void) {
+i32 Tightrope_UpdateHint(void) {
     WORLDINFO_s *world = WorldInfo_CurrentlyActive();
     TIGHTROPE *rope = world->tightropes;
     if (rope == 0) {
