@@ -15,7 +15,7 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 static void NuPrim2DAddCLR(u32 c);
 static void NuPrim2DAddUVInline(f32 u, f32 v);
 
-extern "C" void NuHeapDestroy(void *heap);
+extern "C" void NuHeapDestroy(struct NUHEAP_s *heap);
 extern "C" void *NuHeapAllocAligned(void *heap, u32 size, u32 alignment);
 extern "C" void NuHeapFree(void *heap, void *ptr);
 
@@ -38,7 +38,7 @@ bool NuFmvBuffer::Init(Unk595110Varip *buf, char *end, i32 unused) {
 }
 
 void NuFmvBuffer::Unlock() {
-    NuHeapDestroy(heap);
+    NuHeapDestroy((struct NUHEAP_s *)heap);
 }
 
 void *NuFmvBuffer::Alloc(i32 size, i32 align) {

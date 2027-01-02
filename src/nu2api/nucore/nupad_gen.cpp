@@ -120,9 +120,9 @@ void NuPadInitPS(NuPad *pad);
 extern "C" int NuPad_Interface_GetMaxDevices(void);
 int GetUnk009cf8d0(void);
 
-extern "C" unsigned char NuPadReadOutputs(int port, unsigned char *lx, unsigned char *ly, unsigned char *rx, unsigned char *ry,
-                                          unsigned char *l1, unsigned char *l2, unsigned char *r1, unsigned char *r2, unsigned int *buttons,
-                                          unsigned char *analog_pad, int *analog_button_flags);
+extern "C" int NuPadReadOutputs(int port, unsigned char *lx, unsigned char *ly, unsigned char *rx, unsigned char *ry, unsigned char *l1,
+                                unsigned char *l2, unsigned char *r1, unsigned char *r2, unsigned int *buttons, unsigned char *analog_pad,
+                                int *analog_button_flags);
 
 extern "C" int NuPadGetDeadzoneByPortPS(int port);
 

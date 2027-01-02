@@ -14,13 +14,14 @@ struct UnkRenderTexWrap;
 struct PCEffectTexView;
 struct Unk006f4a50Tex;
 struct Unk006f48f0Arg;
+struct PcEffectTextureInfo;
 
 extern "C" nueffecttex_s *NuEffectTexCreate2D(i32 width, i32 height, i32 levels, i32 format, i32 usage);
 void NuEffectTexDestroy(nueffecttex_s *tex);
 i32 NuEffectTexGetLevels(nueffecttex_s *tex);
 i32 PCGraphicsEffectTextureWidth(GRAPHICS_RENDER_TEXTURE *texture);
 i32 PCGraphicsEffectTextureHeight(GRAPHICS_RENDER_TEXTURE *texture);
-extern "C" void PCGraphicsEffectTextureDimensions(void *info, void *tex, i32 *a, i32 *b);
+extern "C" void PCGraphicsEffectTextureDimensions(PcEffectTextureInfo *info, u16 shift, i32 *width, i32 *height);
 void PCGraphicsEffectTextureSetLowNibbles(nueffecttex_s *tex, u32 low,
                                           u32 high);                        // NuEffectTexSetLODs
 void PCGraphicsEffectTextureSetSamplerExtra(nueffecttex_s *tex, i32 value); // NuEffectTexSetBorderColour

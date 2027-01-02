@@ -2754,7 +2754,7 @@ void FUN_007000a0(void *info, void *src, UnkGraphicsRenderTexture *tex0, i32 nib
                   UnkGraphicsRenderTexture *tex1) {
     Unk006fe510Shaders *shaders = (Unk006fe510Shaders *)shaders_;
     i32 w, h;
-    PCGraphicsEffectTextureDimensions(info, src, &w, &h);
+    PCGraphicsEffectTextureDimensions((PcEffectTextureInfo *)info, (u16)(u32)src, &w, &h);
     FUN_006f4a50((struct Unk006f4a50Tex *)info, 0, (u32)src);
     Nu3dSetShaders(shaders);
     PCGraphicsEffectTextureSetFilterFields((nueffecttex_s *)tex0, 2, 2, 1);
@@ -2850,8 +2850,8 @@ void Unk00700290(nueffecttex_s *source, i32 source_lod, nueffecttex_s *textures,
             i32 height;
             i32 output_width;
             i32 output_height;
-            PCGraphicsEffectTextureDimensions(input, (void *)input_lod, &width, &height);
-            PCGraphicsEffectTextureDimensions(output, (void *)output_lod, &output_width, &output_height);
+            PCGraphicsEffectTextureDimensions((PcEffectTextureInfo *)input, input_lod, &width, &height);
+            PCGraphicsEffectTextureDimensions((PcEffectTextureInfo *)output, output_lod, &output_width, &output_height);
             f32 dx = radius / (f32)width;
             f32 dy = radius / (f32)height;
             __declspec(align(16)) UnkPostBlurVec4 horizontal[7];
@@ -2944,8 +2944,8 @@ extern "C" void PostBlur7x7Direct(UnkPostBlurTex *source, i32 source_lod, UnkPos
             i32 height;
             i32 output_width;
             i32 output_height;
-            PCGraphicsEffectTextureDimensions(input, (void *)input_lod, &width, &height);
-            PCGraphicsEffectTextureDimensions(output, (void *)output_lod, &output_width, &output_height);
+            PCGraphicsEffectTextureDimensions((PcEffectTextureInfo *)input, input_lod, &width, &height);
+            PCGraphicsEffectTextureDimensions((PcEffectTextureInfo *)output, output_lod, &output_width, &output_height);
             f32 dx = radius / (f32)width;
             f32 dy = radius / (f32)height;
             __declspec(align(16)) UnkPostBlurVec4 horizontal[7];
@@ -3088,8 +3088,8 @@ extern "C" void PostBlurGaussianChain(GraphicsRenderTexture *source, i32 source_
             i32 output_width;
             i32 output_height;
             __declspec(align(16)) NUVEC4 taps[13];
-            PCGraphicsEffectTextureDimensions(input, (void *)input_lod, &width, &height);
-            PCGraphicsEffectTextureDimensions(output, (void *)output_lod, &output_width, &output_height);
+            PCGraphicsEffectTextureDimensions((PcEffectTextureInfo *)input, input_lod, &width, &height);
+            PCGraphicsEffectTextureDimensions((PcEffectTextureInfo *)output, output_lod, &output_width, &output_height);
             PostGaussianKernel(width, height, taps, 1.0f);
             f32 bias[4] = {1.0f, 1.0f, g_unk02a0fc60 / (f32)width, g_unk02a0fc60 / (f32)height};
             FUN_006f4a50((Unk006f4a50Tex *)output, 0, output_lod);

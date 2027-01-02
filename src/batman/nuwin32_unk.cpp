@@ -22,7 +22,7 @@
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 // Swaps the current dat (0x00b02884), returning the old one.
-extern "C" void *NuDatSet(void *value);
+extern "C" struct nudathdr_s *NuDatSet(struct nudathdr_s *header);
 
 extern i32 StartupDatCount;
 typedef struct nudathdr_s NUDATHDR; // saga-pc nu2api/nufile/nufile.h

@@ -9365,7 +9365,8 @@ i32 Unk_ClimbVelocity_005e4760(GameObject_s *o);
 i32 FUN_005e4060(struct GameObject_s *o, u16 input);
 void Techno_SetUnk15c2(GameObject_s *t);
 i32 FUN_005adc50(GameObject_s *self);
-extern "C" void Hat_GetAbsTargetPos(Unk4d1100Attached *machine, nuvec_s *position, i32 a);
+struct HATMACHINE;
+extern "C" void Hat_GetAbsTargetPos(HATMACHINE *machine, nuvec_s *position, i32 unk_arg);
 i32 FUN_005a7ca0(GameObject_s *obj);
 i32 Unk_0040c410(GameObject_s *obj);
 i32 SteerTowardsTarget(GameObject_s *o);
@@ -9930,7 +9931,7 @@ void FUN_004d1100(GameObject_s *object) {
         }
     } else if (object->character_context == 0xb) {
         if ((object->flags1f8 & 0x40000) == 0) {
-            Hat_GetAbsTargetPos(((Unk4d1100Attached *)object->context_object), &target, 1);
+            Hat_GetAbsTargetPos(((HATMACHINE *)object->context_object), &target, 1);
             turn_rate = object->f988 * 10.0f + 5.0f;
             object->target_velocity.x = (target.x - object->position.x) * turn_rate;
             object->target_velocity.z = (target.z - object->position.z) * turn_rate;

@@ -284,7 +284,8 @@ struct HATMACHINE {         // size 0xa0
 };
 
 // from saga-pc legogame/hatmachine.cpp
-extern "C" void Hat_GetAbsTargetPos(HATMACHINE *machine, NUVEC *position) {
+// Callers pass a third argument that the body does not read.
+extern "C" void Hat_GetAbsTargetPos(HATMACHINE *machine, NUVEC *position, i32 unk_arg) {
     if (machine != NULL && position != NULL) {
         NUVEC offset = machine->target_offset;
         NuVecRotateY(&offset, &offset, machine->yaw);
@@ -366,7 +367,7 @@ HatFindPanel *FUN_0048f5f0(WORLDINFO_s *world, nuvec_s *pos, GameObject_s *obj, 
                 if ((p->flags & 8) && (p->flags & 4) && !(p->flags & 3) && p->f68 != 2000000.0 &&
                     (!check || Unk_ObjectWeirdTest(obj, (SwOther *)p) != 0)) {
                     nuvec_s target;
-                    ((void (*)(HATMACHINE *, nuvec_s *, i32))Hat_GetAbsTargetPos)((HATMACHINE *)p, &target, 0);
+                    Hat_GetAbsTargetPos((HATMACHINE *)p, &target, 0);
                     d = NuVecDistSqr(pos, &target, 0);
                 } else {
                     continue;
@@ -580,7 +581,7 @@ static void GizPanels_Draw(void *world_pointer, void *unused, f32 unused_time) {
         if (!panel->hide_target && panel->b62_3 && panel->target_offset.y != 2000000.0 && info->target != -1 &&
             world->lev_objs[info->target].active) {
             nuvec_s target_position;
-            ((void (*)(HATMACHINE *, nuvec_s *, i32))Hat_GetAbsTargetPos)((HATMACHINE *)panel, &target_position, 0);
+            Hat_GetAbsTargetPos((HATMACHINE *)panel, &target_position, 0);
             NuMtxSetRotationY(&base_matrix, target_spin);
             if (panel->target_roll != 0) {
                 NuMtxRotateZ(&base_matrix, panel->target_roll);
@@ -1056,7 +1057,7 @@ static void GizPanels_Reset(void *world_ptr, void *unused, void *data) {
 void FUN_004914b0(PANEL_MOVEMENT *panel, NUVEC *position) {
     if (position != NULL && panel != NULL) {
         if (panel->model_variant == 0) {
-            ((void (*)(PANEL_MOVEMENT *, NUVEC *, i32))Hat_GetAbsTargetPos)(panel, position, 0);
+            Hat_GetAbsTargetPos((HATMACHINE *)panel, position, 0);
             return;
         }
         *position = panel->floor_position;

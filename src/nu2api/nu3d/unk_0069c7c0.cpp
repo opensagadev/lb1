@@ -31,7 +31,7 @@ struct numtl_s;
 #include "shader_compiler_unk.h"
 
 extern "C" struct NUDATHDR *NuDatGet(void);
-extern "C" void *NuDatSet(void *header);
+extern "C" struct nudathdr_s *NuDatSet(struct nudathdr_s *header);
 int NuFileOpen(char *path, int mode);
 __int64 NuFileOpenSize(int id);
 int NuFileRead(int file, void *buf, int size);
@@ -66,7 +66,7 @@ ShaderParserNode *ShaderBuilderGen::ParseFile(const char *filename, ShaderCompil
         sprintf(path, "%s\\%s", directory, filename);
         file = NuFileOpen(path, 0);
     } while (file == 0);
-    NuDatSet(dat);
+    NuDatSet((struct nudathdr_s *)dat);
     if (file == 0) {
         Unk_0069a920(path, include_directories);
     }
