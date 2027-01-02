@@ -1,25 +1,25 @@
 # how far src/ is from linking into the whole original file (tools/decomp-tools/decomp.py linkstat, make refresh)
 # bytes	section	area	size	done  (done: bytes our objects produce at the original's address)
 bytes	headers	headers	4096	0
-bytes	.text	game	3097095	0
+bytes	.text	game	3098307	0
 bytes	.text	libraries	1061835	1601
 bytes	.text	thunks	6546	0
-bytes	.text	padding	352412	0
+bytes	.text	padding	351200	0
 bytes	.rdata	strings	416322	92684
 bytes	.rdata	functions	264409	9889
 bytes	.rdata	eh	3183	2932
 bytes	.rdata	debug	376	12
 bytes	.rdata	other	244060	25142
 bytes	.rdata	padding	1442	0
-bytes	.data	strings	8937	7261
-bytes	.data	functions	17043	15181
+bytes	.data	strings	8937	7269
+bytes	.data	functions	17043	15838
 bytes	.data	eh	34	0
-bytes	.data	other	539234	433800
+bytes	.data	other	539234	434463
 bytes	.idata	all	8318	0
 bytes	.idata	padding	3970	0
 bytes	.shr	all	260	4
 bytes	.shr	padding	3836	0
-bytes	CONST	all	331	0
+bytes	CONST	all	331	62
 bytes	CONST	padding	3765	0
 bytes	.rsrc	RT_RCDATA	883746	0
 bytes	.rsrc	DATA	587076	0
@@ -32,9 +32,8 @@ bytes	.bss	all	33916048	33383746
 # sym	kind	status	count  (symbols our objects refer to)
 sym	data	library	141
 sym	data	missing	127
-sym	data	ours	5877
+sym	data	ours	5882
 sym	data	spelled	28
 sym	function	library	107
-sym	function	missing	9
-sym	function	ours	7505
+sym	function	ours	7516
 sym	function	spelled	242
