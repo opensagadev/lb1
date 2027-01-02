@@ -5,13 +5,10 @@
 #include "../nucore/nuapi_unk.h"
 #include "../nucore/numem.h"
 #include "../nucore/nustring.h"
-#include "../numath/nuinline_unk.h"
-#include "../numath/nutrig_unk.h"
 #include "../numath/nuvec4.h"
 #include "nu3d_types.h"
 #include "pc/pc_types.h"
 #include "shader_builder_unk.h"
-#include "shader_parser_unk.h"
 #include "shader_nodes_unk.h"
 #include "shader_param_unk.h"
 #include "shader_uniform_unk.h"
@@ -450,7 +447,9 @@ u32 Unk_00696130(void) {
     return (((u32)g_d3dCoreGrab.caps.texture_filter_caps) & 0x4000000) != 0 ? 3 : 2;
 }
 
-static f32 NuSinApprox(i32 angle);
+// The header statics are between the functions above and below.
+#include "../numath/nuinline_unk.h"
+#include "../numath/nutrig_unk.h"
 
 // Takes lo in eax and hi in edx.
 static i32 Unk_00696210(i32 value, i32 lo, i32 hi) {
@@ -1339,7 +1338,7 @@ ShaderLexicalClassesHolder::ShaderLexicalClassesHolder() {
     ShaderLexicalClassesInit();
 }
 
-bool __stdcall Unk_IsClassDigit(char c);
+#include "shader_parser_unk.h"
 
 void ShaderCompilerBufferAllocator::AppendChar(char value) {
     if (length + 1 > capacity) {

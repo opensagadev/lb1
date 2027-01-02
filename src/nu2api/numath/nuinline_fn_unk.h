@@ -286,6 +286,8 @@ static void NuMtxSetTransInline(f32 *m, f32 *v) {
     m[15] = 1.0f;
 }
 
-#ifndef NU3D_INLINES // nu3d has members of its own before these
+// nu3d has members of its own before these, and a file with NUINLINE_PRIM_LATER
+// has functions of its own before them: both include them further down.
+#if !defined(NU3D_INLINES) && !defined(NUINLINE_PRIM_LATER)
 #include "nuinline_prim_unk.h"
 #endif

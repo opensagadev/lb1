@@ -1,10 +1,43 @@
 // batman/unk_005c3620.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+// The prim inlines come after the functions up to Unk_005c3dd0.
+#define NUINLINE_PRIM_LATER
 #include "../gameapi/characterdata_unk.h"
 #include <new>
 #include "../nu2api/nu3d/numtl.h"
 #include "../nu2api/nucore/nustring.h"
+#include "../nu2api/numath/nuinline_fn_unk.h"
+#include "../nu2api/numath/numtx_inline_unk.h"
+
+// Two 16-byte float types with their copy assignment out of line, before the
+// VuVec members of the headers below.
+struct Unk005c3d00Vec4 {
+    f32 x, y, z, w;
+    Unk005c3d00Vec4 &operator=(const Unk005c3d00Vec4 &v);
+};
+
+Unk005c3d00Vec4 &Unk005c3d00Vec4::operator=(const Unk005c3d00Vec4 &v) {
+    x = v.x;
+    y = v.y;
+    z = v.z;
+    w = v.w;
+    return *this;
+}
+
+struct Unk005c3d20Vec4 {
+    f32 x, y, z, w;
+    Unk005c3d20Vec4 &operator=(const Unk005c3d20Vec4 &v);
+};
+
+Unk005c3d20Vec4 &Unk005c3d20Vec4::operator=(const Unk005c3d20Vec4 &v) {
+    x = v.x;
+    y = v.y;
+    z = v.z;
+    w = v.w;
+    return *this;
+}
+
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nurand.h"
@@ -73,35 +106,11 @@ VUFNT *InteractiveDisplayQFont3DZ = 0;
 // a * b with an affine result (column 3 = 0, 0, 0, 1), through a 16-byte
 // aligned temporary.
 
-// Two 16-byte float types with their copy assignment out of line.
-struct Unk005c3d00Vec4 {
-    f32 x, y, z, w;
-    Unk005c3d00Vec4 &operator=(const Unk005c3d00Vec4 &v);
-};
-
-Unk005c3d00Vec4 &Unk005c3d00Vec4::operator=(const Unk005c3d00Vec4 &v) {
-    x = v.x;
-    y = v.y;
-    z = v.z;
-    w = v.w;
-    return *this;
-}
-
-struct Unk005c3d20Vec4 {
-    f32 x, y, z, w;
-    Unk005c3d20Vec4 &operator=(const Unk005c3d20Vec4 &v);
-};
-
-Unk005c3d20Vec4 &Unk005c3d20Vec4::operator=(const Unk005c3d20Vec4 &v) {
-    x = v.x;
-    y = v.y;
-    z = v.z;
-    w = v.w;
-    return *this;
-}
-
 void Unk_005c3dd0(void) {
 }
+
+static __declspec(noinline) void NuPrim2DAddCLR(u32 c);
+#include "../nu2api/numath/nuinline_prim_unk.h"
 
 extern "C" void *NuSpecialGetMtl(nuhspecial_s *special, int index);
 
@@ -117,9 +126,6 @@ struct __declspec(align(16)) IDVEC2_s {
 #include "interactivedisplay_unk.h"
 
 i32 NuSpecialExistsFn(nuhspecial_s *sp);
-static __declspec(noinline) void NuPrim2DAddCLR(u32 c);
-static void NuPrim2DAddUVInline(f32 u, f32 v);
-static void NuPrim2DAddXYZInline(f32 x, f32 y, f32 z);
 
 i32 InteractiveDisplay::Unk005c3eb0(WORLDINFO_s *world) {
     nuhspecial_s *sp = &screen;
