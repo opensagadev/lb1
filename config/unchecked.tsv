@@ -600,6 +600,7 @@ pp	a3d0e6fcca0b66c8e16a352ffb81262c	src/batman/unk_004e26d0.cpp	ifndef NULL
 pp	105e6897f6f37bc3e7c4cab022c450c2	src/gameapi/bolts_unk.cpp	if 0
 pp	95a8972b40f4434c46c0c754232e03d6	src/gameapi/bolts_unk.cpp	if 0
 pp	932cf66e22e4a98209a00c68f1df8809	src/gameapi/gizmo_sys_unk.cpp	if 0
+pp	a8b8561cb38bbb848c4b729b6fba5cc4	src/gameapi/memorymanager_unk.h	ifndef MEMORYMANAGER_FREEPOOL_LATER
 pp	6748a62dba6e03f949cd9d1be80e048f	src/gameapi/unk_0058b6b0.cpp	ifndef MIN
 pp	1160deb40581c2b962ef5d1e0676ef36	src/gameapi/unk_00591290.cpp	if 0
 pp	2fad48107120d09804633351beeee496	src/nu2api/nu3d/pc/cd3dcore_pc_unk.h	else

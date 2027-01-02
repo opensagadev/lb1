@@ -49,25 +49,7 @@ class MemoryManager {
     char *_AllocMem(u32 size, i32 align, i32 clear);
     char *_AllocPool(u32 size, i32 clear, const char *name, i32 line);
 
-    void FreePool(void *memory, u32 size, bool to_free_list) {
-        if (memory == NULL) {
-            return;
-        }
-        i32 rounded = (((i32)size - 1 > 0 ? (i32)size - 1 : 0) / 32 + 1) * 32;
-        i32 index = (rounded - 1 > 0 ? rounded - 1 : 0) / 32;
-        RemoveAlloc(memory, rounded);
-        if (index < POOLS && !to_free_list) {
-            ((PoolBlock *)memory)->next = pools[index];
-            pools[index] = (PoolBlock *)memory;
-            pool_blocks++;
-            pool_counts[index]++;
-            return;
-        }
-        i32 freed = AddToFreeList(memory, rounded);
-        if (freed > largest_free) {
-            largest_free = freed;
-        }
-    }
+    void FreePool(void *memory, u32 size, bool to_free_list);
 
     i32 pool_blocks;         // 0x000
     i32 largest_free;        // 0x004
@@ -86,3 +68,7 @@ class MemoryManager {
     dbgHeader *verified;     // 0x488
     dbgHeader *checked;      // 0x48c
 };
+
+#ifndef MEMORYMANAGER_FREEPOOL_LATER // unk_0058b6b0.cpp includes it further down
+#include "memorymanager_freepool_unk.h"
+#endif
