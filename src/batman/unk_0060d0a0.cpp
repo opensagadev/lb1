@@ -969,6 +969,248 @@ void LevelSplines_InitForLevel(WORLDINFO_s *world) {
     }
 }
 
+#include "../nu2api/nu3d/nuhspecial.h"
+
+struct LEVELOBJECT;
+struct SC_LEVELSAVE;
+extern i32 LEVOBJREF_FIRSTOBJ;
+extern i32 LEVOBJREF_LASTOBJ;
+extern i32 LEVOBJREF_FIRSTREFOBJ;
+extern i32 LEVOBJREF_LASTREFOBJ;
+
+LEVELOBJECT *ObjTabList = 0;
+i32 LEVELOBJECTCOUNT = 0;
+static i32 LEVELOBJECTMAX = 0;
+i32 EXTRALEVELOBJECTCOUNT = 0;
+char *ExtraLevelObject_NameTable = 0;
+i32 ExtraLevelObject_NameTableSize = 0;
+i32 ExtraLevelObject_NameTableIndex = 0;
+i32 g_unk00ac98f8 = 0;
+SC_LEVELSAVE *g_unk00ac98fc = 0;
+i32 g_unk00ac9900 = 0;
+i32 dat_00ac9904 = 0;
+i32 g_unk00ac9908 = 0;
+
+extern i32 CHARCOUNT;
+extern nugscn_s *area_scene;
+extern nugscn_s *big_icon_scene;
+extern nugscn_s *g_unk00a948b4;
+extern nugscn_s *vehicle_scene;
+extern nugscn_s *things_scene;
+
+nugscn_s *IconScene_FindById(i32 id);
+int NuSpecialFind(nugscn_s *scene, nuhspecial_s *out, char *name, i32 flags);
+extern "C" void NuSpecialSetVisibility(nuhspecial_s *sp, i32 visible);
+
+// LEVELOBJECTMAX is a file static (Mac: local bss); as an extern its store
+// was scheduled the same wherever it stood.
+void LevelObjects_InitForGame(LEVELOBJECT *tab, VARIPTR *buf, VARIPTR *buf_end, i32 max, i32 name_table_size) {
+    LEVOBJREF_FIRSTOBJ = -1;
+    LEVOBJREF_LASTOBJ = -1;
+    LEVOBJREF_FIRSTREFOBJ = -1;
+    LEVOBJREF_LASTREFOBJ = -1;
+    LEVELOBJECTMAX = max;
+    ObjTabList = tab;
+    LEVELOBJECTCOUNT = 0;
+
+    for (; tab->kind != 0xff; ++tab, ++LEVELOBJECTCOUNT) {
+        if (tab->reflection == 1) {
+            LEVOBJREF_LASTOBJ = LEVELOBJECTCOUNT;
+            if (LEVOBJREF_FIRSTOBJ == -1) {
+                LEVOBJREF_FIRSTOBJ = LEVELOBJECTCOUNT;
+            }
+        }
+        if (tab->reflection == 2) {
+            LEVOBJREF_LASTREFOBJ = LEVELOBJECTCOUNT;
+            if (LEVOBJREF_FIRSTREFOBJ == -1) {
+                LEVOBJREF_FIRSTREFOBJ = LEVELOBJECTCOUNT;
+            }
+        }
+    }
+
+    const i32 object_range = LEVOBJREF_LASTOBJ - LEVOBJREF_FIRSTOBJ;
+    const i32 reflection_range = LEVOBJREF_LASTREFOBJ - LEVOBJREF_FIRSTREFOBJ;
+    if (reflection_range < object_range) {
+        LEVOBJREF_LASTOBJ = LEVOBJREF_FIRSTOBJ + reflection_range;
+    } else if (reflection_range > object_range) {
+        LEVOBJREF_LASTREFOBJ = LEVOBJREF_FIRSTREFOBJ + object_range;
+    }
+
+    if (name_table_size > 0) {
+        u8 *table = buf->u8_ptr;
+        ExtraLevelObject_NameTable = (char *)table;
+        table += name_table_size;
+        buf->u8_ptr = table;
+        if (table < buf_end->u8_ptr) {
+            ExtraLevelObject_NameTableSize = name_table_size;
+            return;
+        }
+        ExtraLevelObject_NameTableSize = name_table_size;
+        Unk_0060cfe0(name_table_size);
+    }
+}
+
+i32 LevelObject_AddExtra(char *name, i32 kind) {
+    if (LEVELOBJECTCOUNT >= LEVELOBJECTMAX) {
+        return 0;
+    }
+    if (ExtraLevelObject_NameTable == 0) {
+        return 0;
+    }
+    i32 nameLen = NuStrLen(name);
+    i32 index = ExtraLevelObject_NameTableIndex;
+    if (index + nameLen + 1 >= ExtraLevelObject_NameTableSize) {
+        return 0;
+    }
+    ObjTabList[LEVELOBJECTCOUNT].kind = (u8)kind;
+    char *nameDest = ExtraLevelObject_NameTable + index;
+    ObjTabList[LEVELOBJECTCOUNT].name = nameDest;
+    LEVELOBJECTCOUNT++;
+    EXTRALEVELOBJECTCOUNT++;
+    NuStrCpy(nameDest, name);
+    ExtraLevelObject_NameTableIndex += nameLen + 1;
+    return 1;
+}
+
+// from saga legoapi/items/objects/objectsall.cpp
+void LevelObjects_InitForLevel(WORLDINFO_s *world) {
+    world->buffer_ptr.addr = (world->buffer_ptr.addr + 3) & ~3;
+    world->lev_objs = (LEVEL_OBJECT_RUNTIME_s *)world->buffer_ptr.addr;
+    u32 size = LEVELOBJECTCOUNT * sizeof(LEVEL_OBJECT_RUNTIME_s);
+    world->buffer_ptr.addr += size;
+    memset(world->lev_objs, 0, size);
+
+    if ((Unk426270Sc *)ObjTabList == 0) {
+        return;
+    }
+
+    for (i32 i = 0; i < LEVELOBJECTCOUNT; i++) {
+        if (ObjTabList[i].name != 0) {
+            nugscn_s *scene;
+            i32 overridden = 0;
+            i32 found = 0;
+            i32 id;
+            switch ((i8)ObjTabList[i].kind) {
+                case 1:
+                    scene = world->current_gscn;
+                    break;
+                case 2:
+                    scene = area_scene != 0 ? area_scene : world->current_gscn;
+                    break;
+                case 3:
+                    for (id = 0; !found && id < CHARCOUNT; ++id) {
+                        scene = IconScene_FindById(id);
+                        if (scene != 0 && NuSpecialFind(scene, &world->lev_objs[i].special, ObjTabList[i].name, 1) != 0) {
+                            found = 1;
+                        }
+                    }
+                    if (found) {
+                        goto resolved;
+                    }
+                    scene = big_icon_scene != 0 ? big_icon_scene : (nugscn_s *)world->icons_scene;
+                    break;
+                case 4:
+                    scene = g_unk00a948b4;
+                    break;
+                case 5:
+                    scene = vehicle_scene;
+                    break;
+                default:
+                    if (area_scene != 0 && world->area != 0 && (world->area->flags & 0x400) != 0) {
+                        scene = area_scene;
+                        overridden = 1;
+                    } else {
+                        scene = things_scene;
+                    }
+                    break;
+            }
+
+            if (scene != 0) {
+                if (NuSpecialFind(scene, &world->lev_objs[i].special, ObjTabList[i].name, 1) == 0 && overridden) {
+                    NuSpecialFind(things_scene, &world->lev_objs[i].special, ObjTabList[i].name, 1);
+                }
+            resolved:
+                world->lev_objs[i].active = (u8)NuSpecialExistsFn(&world->lev_objs[i].special);
+                if (world->lev_objs[i].active != 0) {
+                    NuSpecialSetVisibility(&world->lev_objs[i].special, 0);
+                }
+            }
+        }
+    }
+}
+
+i32 LevelObject_FindIndexFromName(char *name) {
+    if (ObjTabList == 0) {
+        return -1;
+    }
+    for (i32 i = 0; i < LEVELOBJECTCOUNT; i++) {
+        if (NuStrICmp(ObjTabList[i].name, name) == 0) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+void LevObj_FixUpPlatIDs(WORLDINFO_s *scene) {
+    i32 i;
+    if (ObjTabList != 0) {
+        for (i = 0; i < LEVELOBJECTCOUNT; i++) {
+            scene->lev_objs[i].platform_id = (i16)0xffff;
+            if (scene->terrain != 0 && NuSpecialExistsFn(&scene->lev_objs[i].special) != 0 && ObjTabList[i].kind == 1) {
+                scene->lev_objs[i].platform_id = FindPlatInst(NuSpecialGetInstanceix(&scene->lev_objs[i].special));
+            }
+        }
+    }
+}
+
+void *LevObj_FindByPlatID(WORLDINFO_s *world, i32 platform_id) {
+    LEVEL_OBJECT_RUNTIME_s *object = world->lev_objs;
+    i32 i;
+    for (i = 0; i < LEVELOBJECTCOUNT; ++i, ++object) {
+        if (object->platform_id == platform_id) {
+            return object;
+        }
+    }
+    return NULL;
+}
+
+// from saga-pc legoapi/levels.cpp
+char *LevelObject_FindNameFromIndex(i32 index) {
+    char *name = "";
+    if (ObjTabList == NULL || index < 0 || index >= LEVELOBJECTCOUNT) {
+        return name;
+    }
+    name = ObjTabList[index].name;
+    return name;
+}
+
+// from saga-pc legoapi/levels.cpp
+i32 LevelObject_GetReflection(i32 index) {
+    if (index != -1 && index >= LEVOBJREF_FIRSTOBJ && index <= LEVOBJREF_LASTOBJ) {
+        return LEVOBJREF_FIRSTREFOBJ - LEVOBJREF_FIRSTOBJ + index;
+    }
+    return index;
+}
+
+// from saga-pc legoapi/levels.cpp
+i32 LevelObject_FindIndexFromName_RefOnly(char *name) {
+    i32 end;
+    i32 i;
+    if (ObjTabList == NULL) {
+        return -1;
+    }
+    if (LEVOBJREF_FIRSTOBJ == -1) {
+        return -1;
+    }
+    end = LEVOBJREF_LASTOBJ - LEVOBJREF_FIRSTOBJ + 1;
+    for (i = LEVOBJREF_FIRSTOBJ; i < end; ++i) {
+        if (NuStrICmp(ObjTabList[i].name, name) == 0) {
+            return i;
+        }
+    }
+    return -1;
+}
+
 f32 g_unk00962450 = -0.745f;
 f32 g_unk00962454 = 0.5f;
 f32 g_unk00962458 = 1.0f;
@@ -1402,246 +1644,4 @@ void Unk_0060f890(void) {
 }
 
 void Unk_0060f8a0(char *unused) {
-}
-
-#include "../nu2api/nu3d/nuhspecial.h"
-
-struct LEVELOBJECT;
-struct SC_LEVELSAVE;
-extern i32 LEVOBJREF_FIRSTOBJ;
-extern i32 LEVOBJREF_LASTOBJ;
-extern i32 LEVOBJREF_FIRSTREFOBJ;
-extern i32 LEVOBJREF_LASTREFOBJ;
-
-LEVELOBJECT *ObjTabList = 0;
-i32 LEVELOBJECTCOUNT = 0;
-static i32 LEVELOBJECTMAX = 0;
-i32 EXTRALEVELOBJECTCOUNT = 0;
-char *ExtraLevelObject_NameTable = 0;
-i32 ExtraLevelObject_NameTableSize = 0;
-i32 ExtraLevelObject_NameTableIndex = 0;
-i32 g_unk00ac98f8 = 0;
-SC_LEVELSAVE *g_unk00ac98fc = 0;
-i32 g_unk00ac9900 = 0;
-i32 dat_00ac9904 = 0;
-i32 g_unk00ac9908 = 0;
-
-extern i32 CHARCOUNT;
-extern nugscn_s *area_scene;
-extern nugscn_s *big_icon_scene;
-extern nugscn_s *g_unk00a948b4;
-extern nugscn_s *vehicle_scene;
-extern nugscn_s *things_scene;
-
-nugscn_s *IconScene_FindById(i32 id);
-int NuSpecialFind(nugscn_s *scene, nuhspecial_s *out, char *name, i32 flags);
-extern "C" void NuSpecialSetVisibility(nuhspecial_s *sp, i32 visible);
-
-// LEVELOBJECTMAX is a file static (Mac: local bss); as an extern its store
-// was scheduled the same wherever it stood.
-void LevelObjects_InitForGame(LEVELOBJECT *tab, VARIPTR *buf, VARIPTR *buf_end, i32 max, i32 name_table_size) {
-    LEVOBJREF_FIRSTOBJ = -1;
-    LEVOBJREF_LASTOBJ = -1;
-    LEVOBJREF_FIRSTREFOBJ = -1;
-    LEVOBJREF_LASTREFOBJ = -1;
-    LEVELOBJECTMAX = max;
-    ObjTabList = tab;
-    LEVELOBJECTCOUNT = 0;
-
-    for (; tab->kind != 0xff; ++tab, ++LEVELOBJECTCOUNT) {
-        if (tab->reflection == 1) {
-            LEVOBJREF_LASTOBJ = LEVELOBJECTCOUNT;
-            if (LEVOBJREF_FIRSTOBJ == -1) {
-                LEVOBJREF_FIRSTOBJ = LEVELOBJECTCOUNT;
-            }
-        }
-        if (tab->reflection == 2) {
-            LEVOBJREF_LASTREFOBJ = LEVELOBJECTCOUNT;
-            if (LEVOBJREF_FIRSTREFOBJ == -1) {
-                LEVOBJREF_FIRSTREFOBJ = LEVELOBJECTCOUNT;
-            }
-        }
-    }
-
-    const i32 object_range = LEVOBJREF_LASTOBJ - LEVOBJREF_FIRSTOBJ;
-    const i32 reflection_range = LEVOBJREF_LASTREFOBJ - LEVOBJREF_FIRSTREFOBJ;
-    if (reflection_range < object_range) {
-        LEVOBJREF_LASTOBJ = LEVOBJREF_FIRSTOBJ + reflection_range;
-    } else if (reflection_range > object_range) {
-        LEVOBJREF_LASTREFOBJ = LEVOBJREF_FIRSTREFOBJ + object_range;
-    }
-
-    if (name_table_size > 0) {
-        u8 *table = buf->u8_ptr;
-        ExtraLevelObject_NameTable = (char *)table;
-        table += name_table_size;
-        buf->u8_ptr = table;
-        if (table < buf_end->u8_ptr) {
-            ExtraLevelObject_NameTableSize = name_table_size;
-            return;
-        }
-        ExtraLevelObject_NameTableSize = name_table_size;
-        Unk_0060cfe0(name_table_size);
-    }
-}
-
-i32 LevelObject_AddExtra(char *name, i32 kind) {
-    if (LEVELOBJECTCOUNT >= LEVELOBJECTMAX) {
-        return 0;
-    }
-    if (ExtraLevelObject_NameTable == 0) {
-        return 0;
-    }
-    i32 nameLen = NuStrLen(name);
-    i32 index = ExtraLevelObject_NameTableIndex;
-    if (index + nameLen + 1 >= ExtraLevelObject_NameTableSize) {
-        return 0;
-    }
-    ObjTabList[LEVELOBJECTCOUNT].kind = (u8)kind;
-    char *nameDest = ExtraLevelObject_NameTable + index;
-    ObjTabList[LEVELOBJECTCOUNT].name = nameDest;
-    LEVELOBJECTCOUNT++;
-    EXTRALEVELOBJECTCOUNT++;
-    NuStrCpy(nameDest, name);
-    ExtraLevelObject_NameTableIndex += nameLen + 1;
-    return 1;
-}
-
-// from saga legoapi/items/objects/objectsall.cpp
-void LevelObjects_InitForLevel(WORLDINFO_s *world) {
-    world->buffer_ptr.addr = (world->buffer_ptr.addr + 3) & ~3;
-    world->lev_objs = (LEVEL_OBJECT_RUNTIME_s *)world->buffer_ptr.addr;
-    u32 size = LEVELOBJECTCOUNT * sizeof(LEVEL_OBJECT_RUNTIME_s);
-    world->buffer_ptr.addr += size;
-    memset(world->lev_objs, 0, size);
-
-    if ((Unk426270Sc *)ObjTabList == 0) {
-        return;
-    }
-
-    for (i32 i = 0; i < LEVELOBJECTCOUNT; i++) {
-        if (ObjTabList[i].name != 0) {
-            nugscn_s *scene;
-            i32 overridden = 0;
-            i32 found = 0;
-            i32 id;
-            switch ((i8)ObjTabList[i].kind) {
-                case 1:
-                    scene = world->current_gscn;
-                    break;
-                case 2:
-                    scene = area_scene != 0 ? area_scene : world->current_gscn;
-                    break;
-                case 3:
-                    for (id = 0; !found && id < CHARCOUNT; ++id) {
-                        scene = IconScene_FindById(id);
-                        if (scene != 0 && NuSpecialFind(scene, &world->lev_objs[i].special, ObjTabList[i].name, 1) != 0) {
-                            found = 1;
-                        }
-                    }
-                    if (found) {
-                        goto resolved;
-                    }
-                    scene = big_icon_scene != 0 ? big_icon_scene : (nugscn_s *)world->icons_scene;
-                    break;
-                case 4:
-                    scene = g_unk00a948b4;
-                    break;
-                case 5:
-                    scene = vehicle_scene;
-                    break;
-                default:
-                    if (area_scene != 0 && world->area != 0 && (world->area->flags & 0x400) != 0) {
-                        scene = area_scene;
-                        overridden = 1;
-                    } else {
-                        scene = things_scene;
-                    }
-                    break;
-            }
-
-            if (scene != 0) {
-                if (NuSpecialFind(scene, &world->lev_objs[i].special, ObjTabList[i].name, 1) == 0 && overridden) {
-                    NuSpecialFind(things_scene, &world->lev_objs[i].special, ObjTabList[i].name, 1);
-                }
-            resolved:
-                world->lev_objs[i].active = (u8)NuSpecialExistsFn(&world->lev_objs[i].special);
-                if (world->lev_objs[i].active != 0) {
-                    NuSpecialSetVisibility(&world->lev_objs[i].special, 0);
-                }
-            }
-        }
-    }
-}
-
-i32 LevelObject_FindIndexFromName(char *name) {
-    if (ObjTabList == 0) {
-        return -1;
-    }
-    for (i32 i = 0; i < LEVELOBJECTCOUNT; i++) {
-        if (NuStrICmp(ObjTabList[i].name, name) == 0) {
-            return i;
-        }
-    }
-    return -1;
-}
-
-void LevObj_FixUpPlatIDs(WORLDINFO_s *scene) {
-    i32 i;
-    if (ObjTabList != 0) {
-        for (i = 0; i < LEVELOBJECTCOUNT; i++) {
-            scene->lev_objs[i].platform_id = (i16)0xffff;
-            if (scene->terrain != 0 && NuSpecialExistsFn(&scene->lev_objs[i].special) != 0 && ObjTabList[i].kind == 1) {
-                scene->lev_objs[i].platform_id = FindPlatInst(NuSpecialGetInstanceix(&scene->lev_objs[i].special));
-            }
-        }
-    }
-}
-
-void *LevObj_FindByPlatID(WORLDINFO_s *world, i32 platform_id) {
-    LEVEL_OBJECT_RUNTIME_s *object = world->lev_objs;
-    i32 i;
-    for (i = 0; i < LEVELOBJECTCOUNT; ++i, ++object) {
-        if (object->platform_id == platform_id) {
-            return object;
-        }
-    }
-    return NULL;
-}
-
-// from saga-pc legoapi/levels.cpp
-char *LevelObject_FindNameFromIndex(i32 index) {
-    char *name = "";
-    if (ObjTabList == NULL || index < 0 || index >= LEVELOBJECTCOUNT) {
-        return name;
-    }
-    name = ObjTabList[index].name;
-    return name;
-}
-
-// from saga-pc legoapi/levels.cpp
-i32 LevelObject_GetReflection(i32 index) {
-    if (index != -1 && index >= LEVOBJREF_FIRSTOBJ && index <= LEVOBJREF_LASTOBJ) {
-        return LEVOBJREF_FIRSTREFOBJ - LEVOBJREF_FIRSTOBJ + index;
-    }
-    return index;
-}
-
-// from saga-pc legoapi/levels.cpp
-i32 LevelObject_FindIndexFromName_RefOnly(char *name) {
-    i32 end;
-    i32 i;
-    if (ObjTabList == NULL) {
-        return -1;
-    }
-    if (LEVOBJREF_FIRSTOBJ == -1) {
-        return -1;
-    }
-    end = LEVOBJREF_LASTOBJ - LEVOBJREF_FIRSTOBJ + 1;
-    for (i = LEVOBJREF_FIRSTOBJ; i < end; ++i) {
-        if (NuStrICmp(ObjTabList[i].name, name) == 0) {
-            return i;
-        }
-    }
-    return -1;
 }

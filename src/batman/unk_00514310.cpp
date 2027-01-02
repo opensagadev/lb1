@@ -610,31 +610,6 @@ extern const f32 g_unk0085f6ac = 3.5f;
 f32 g_unk00944de0[4] = {1.0f, 1.0f, 0.0f, 1.0f}; // unreferenced
 static const f32 kMessageScale = 0.075f;
 
-void ShopComputer::FUN_00515da0() {
-    ShopComputer *base = this;
-    numtl_s *icon = (numtl_s *)GetCharacterIconMaterial(WORLD, id_TWOFACE, 0);
-    if (icon != 0) {
-        i32 id = icon->shader.tids[0];
-        if (id != base->mtls[0]->tex_id) {
-            base->mtls[0]->tex_id = (i16)id;
-            *(Unk00515da0Col *)&base->mtls[0]->diffuse_r = g_unk0085f688;
-            base->mtls[0]->opacity = icon->opacity;
-            NuMtlUpdate(base->mtls[0]);
-        }
-    }
-    u8 bg = Unk00515da0Byte(0.0f);
-    RenderBackground(bg, bg, bg, 0);
-    static VuVec vs(kScreenCentre, 0.75f, depth, 1.0f);
-    depth += 0.05f;
-    RenderText(base->message, &vs.x, kMessageScale, 0, 0x80, 0x80, 0x80, 0x80, 0, 0);
-    static VuVec vq(0.5f, 0.45f, 0.0f, 1.0f);
-    i32 col = InteractiveDisplay::MakeColour32(0, 0xff, 0, 0x80, base->mtl518, 1);
-    RenderSquare(vq, 0.5f, col, base->mtl518, depth);
-    depth += 0.05f;
-    col = InteractiveDisplay::MakeColour32(0xff, 0xff, 0xff, 0x80, base->mtls[0], 1);
-    RenderSquare(vq, 0.5f, col, base->mtls[0], depth);
-}
-
 static const f32 kPointerRadius = 0.02f;
 static const f32 kIconsLeft = 0.275f;
 
@@ -664,6 +639,31 @@ void ShopComputer::FUN_00515830() {
     f32 al = g_unk00944e40[2];
     RenderSolidCircle((IDVEC2_s *)&v50, kPointerRadius, 0x10, mtl384,
                       InteractiveDisplay::MakeColour32(g_unk00944e40[3], g_unk00944e40[1], g_unk00944e40[0], (u8)(al * f380), mtl384, 0));
+}
+
+void ShopComputer::FUN_00515da0() {
+    ShopComputer *base = this;
+    numtl_s *icon = (numtl_s *)GetCharacterIconMaterial(WORLD, id_TWOFACE, 0);
+    if (icon != 0) {
+        i32 id = icon->shader.tids[0];
+        if (id != base->mtls[0]->tex_id) {
+            base->mtls[0]->tex_id = (i16)id;
+            *(Unk00515da0Col *)&base->mtls[0]->diffuse_r = g_unk0085f688;
+            base->mtls[0]->opacity = icon->opacity;
+            NuMtlUpdate(base->mtls[0]);
+        }
+    }
+    u8 bg = Unk00515da0Byte(0.0f);
+    RenderBackground(bg, bg, bg, 0);
+    static VuVec vs(kScreenCentre, 0.75f, depth, 1.0f);
+    depth += 0.05f;
+    RenderText(base->message, &vs.x, kMessageScale, 0, 0x80, 0x80, 0x80, 0x80, 0, 0);
+    static VuVec vq(0.5f, 0.45f, 0.0f, 1.0f);
+    i32 col = InteractiveDisplay::MakeColour32(0, 0xff, 0, 0x80, base->mtl518, 1);
+    RenderSquare(vq, 0.5f, col, base->mtl518, depth);
+    depth += 0.05f;
+    col = InteractiveDisplay::MakeColour32(0xff, 0xff, 0xff, 0x80, base->mtls[0], 1);
+    RenderSquare(vq, 0.5f, col, base->mtls[0], depth);
 }
 
 static __forceinline f32 Unk00516070Sin(f64 t) {

@@ -43819,10 +43819,10 @@ address,symbol,size,ctype,unit
 0x009ce618,?g_unk009ce618@@3PAVShopComputer@@A,4,,batman/unk_00514310.cpp
 0x009ce620,batman/unk_00514310.cpp:?hi@?1??FUN_00515830@ShopComputer@@QAEXXZ@4UVuVec@@A,16,,
 0x009ce640,batman/unk_00514310.cpp:?lo@?1??FUN_00515830@ShopComputer@@QAEXXZ@4UVuVec@@A,16,,
-0x009ce654,batman/unk_00514310.cpp:?$S2@?1??FUN_00515830@ShopComputer@@QAEXXZ@4IA,4,,
+0x009ce654,batman/unk_00514310.cpp:?$S1@?1??FUN_00515830@ShopComputer@@QAEXXZ@4IA,4,,
 0x009ce660,batman/unk_00514310.cpp:?vq@?7??FUN_00515da0@ShopComputer@@QAEXXZ@4UVuVec@@A,16,,
 0x009ce680,batman/unk_00514310.cpp:?vs@?7??FUN_00515da0@ShopComputer@@QAEXXZ@4UVuVec@@A,16,,
-0x009ce694,batman/unk_00514310.cpp:?$S1@?7??FUN_00515da0@ShopComputer@@QAEXXZ@4IA,4,,
+0x009ce694,batman/unk_00514310.cpp:?$S2@?7??FUN_00515da0@ShopComputer@@QAEXXZ@4IA,4,,
 0x009ce698,?g_unk009ce698@@3HA,4,,batman/unk_00514310.cpp
 0x009ce69c,?g_unk009ce69c@@3PADA,40,,batman/worldmap_unk.cpp
 0x009ce6c4,batman/worldmap_unk.cpp:?width@?1??FUN_0051a1a0@WMGrid@@QAEXABUVuVec@@HM@Z@4MA,4,,
