@@ -801,7 +801,7 @@ extern i32 MenuSuppressLeftHeld;
 extern i32 MenuSuppressRightHeld;
 
 struct nuvec_s;
-void PlaySfxById(i32 sfx_id, nuvec_s *position);
+extern "C" void PlaySfxById(i32 sfx_id, nuvec_s *position);
 
 i32 FUN_006bfac0(u32 primary_held, u32 primary_pressed, u32 alternate_held, u32 alternate_pressed, f32 elapsed, u32 confirm_mask,
                  u32 cancel_mask, u32 start_mask, u32 select_mask) {

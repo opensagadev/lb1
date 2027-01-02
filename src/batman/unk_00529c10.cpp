@@ -51,7 +51,7 @@ void PCFMVRestoreVideoResources();
 void FUN_006ef460(void);
 void MovieReleaseTextureAndFinish();
 void FUN_006ee320(void);
-void Unk_00560a00(void);
+extern "C" void Unk_00560a00(void);
 i32 ReturnZero_004091d0(void);
 void NuTexUnk006e6300();
 void NuGScnRestoreDynamicBuffers(void);

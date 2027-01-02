@@ -1750,7 +1750,7 @@ i32 NuRndrBeginScene(i32) {
     return FUN_007139e0();
 }
 
-i32 FUN_00713a70(i32, i32, i32) {
+extern "C" i32 FUN_00713a70(i32, i32, i32) {
     return FUN_007139e0();
 }
 
@@ -1770,7 +1770,7 @@ void NuRndrSetDebrisRange(NUVEC *base, NUVEC *range) {
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nu3d_includes.cpp
-void NuRndrSetDebBox(NUVEC *range) {
+extern "C" void NuRndrSetDebBox(NUVEC *range) {
     NUVEC size;
     NUVEC corners[8];
     NUVEC minimum;

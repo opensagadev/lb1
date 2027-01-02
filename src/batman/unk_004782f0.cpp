@@ -455,7 +455,7 @@ extern f32 g_unk00965b4c;
 void NextStatusStage(STATUSPACKET_s *obj);
 char *SetDrawGoldBrick(struct STATUSPACKET_s *packet, i32 unused);
 void NewStatusRumbleBuzz(i32 pad, f32 duration, f32 delay, i32 mode);
-void PlaySfx(char *name, nuvec_s *pos);
+extern "C" void PlaySfx(char *name, nuvec_s *pos);
 void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 void AddFancyMessage(char *text, float x, float y, float scale, float duration, i32 message_id, i32 colour_type);
 

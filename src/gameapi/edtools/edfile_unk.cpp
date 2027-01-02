@@ -45,7 +45,7 @@ void SetUnk00a94798(i32 value) {
     g_unk00a94798 = value;
 }
 
-i32 edmainQueryLocVec(void) {
+extern "C" i32 edmainQueryLocVec(void) {
     return g_unk00a94798;
 }
 

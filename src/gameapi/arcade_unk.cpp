@@ -249,7 +249,7 @@ void Arcade_PlayerKilled(i32 player_index, i32 extra) {
 extern HubArcadeMode HubArcadeModes[7];
 
 extern i32 g_unk00ac9448[2];
-void PlaySfx(char *name, nuvec_s *position);
+extern "C" void PlaySfx(char *name, nuvec_s *position);
 
 void Arcade_AIKilled(i32 p) {
     if ((p == 0 || p == 1) && (HubArcadeModes[HubArcadeEntries[1].index].flags & 2)) {

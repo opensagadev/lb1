@@ -495,7 +495,7 @@ void PartStop_Grabber(PART_s *part) {
 
 struct APIDEBRISSYS_s;
 struct GameObject_s;
-void PlaySfx(char *name, nuvec_s *pos);
+extern "C" void PlaySfx(char *name, nuvec_s *pos);
 extern GAMECAMERA_s *GameCam;
 void GameCam_Judder(GAMECAMERA_s *camera, f32 amount, i32 axis, nuvec_s *source);
 i32 AddGameDebris(APIDEBRISSYS_s *system, i32 type, nuvec_s *position);
@@ -635,7 +635,7 @@ void ResetAnimPacket(ANIMPACKET_s *packet, i32 animation);
 i32 NuSpecialGetInstanceix(nuhspecial_s *handle);
 extern "C" i32 FindPlatInst(i32 instance);
 
-void PlaySfxById(i32 sfx_id, nuvec_s *position);
+extern "C" void PlaySfxById(i32 sfx_id, nuvec_s *position);
 
 #define GRABBERGRABPOS005FE000(g)                                                                                                          \
     ((g)->model != NULL && ((g)->flags & 1) != 0 && (g)->model->points_of_interest[0] != NULL ? (nuvec_s *)&(g)->grab_matrix.m30           \
@@ -862,7 +862,7 @@ void Grabber_Reset(struct WORLDINFO_s *world) {
     }
 }
 
-void PlaySfx(char *name, nuvec_s *pos);
+extern "C" void PlaySfx(char *name, nuvec_s *pos);
 extern f32 FRAMETIME;
 void PartStop_Grabber(PART_s *part);
 void PartKill_Grabber(PART_s *part_in, i32 unused);
@@ -969,8 +969,8 @@ GameObject_s *FindNearestGameObject(nuvec_s *position, GameObject_s *exclude, u3
 char *FUN_005de870(WORLDINFO_s *world, nuvec_s *position, f32 range, i32 require);
 struct GAMEANIMSET_s;
 i32 GameAnimSet_IsAnimationReset(GAMEANIMSET_s *set);
-void AddVariableShotDebrisEffectTimed1(i32 effect, nuvec_s *position, i32 count, f32 time, i16 z_rotation, i16 y_rotation,
-                                       numtx_s *particle_orientation);
+extern "C" void AddVariableShotDebrisEffectTimed1(i32 effect, nuvec_s *position, i32 count, f32 time, i16 z_rotation, i16 y_rotation,
+                                                  numtx_s *particle_orientation);
 struct AIANTINODE;
 struct nuvec_s;
 AIANTINODE *AIAntinodeCreateSingleFrame(nuvec_s *position, f32 radius);

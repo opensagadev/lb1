@@ -12,10 +12,10 @@ void NuVecNeg(NUVEC *out, NUVEC *v);
 void NuVecAdd(NUVEC *out, NUVEC *a, NUVEC *b);
 void NuVecSub(NUVEC *out, NUVEC *a, NUVEC *b);
 void NuVecScale(NUVEC *out, NUVEC *v, float s);
-void NuVecAddScale(NUVEC *v, NUVEC *v0, NUVEC *v1, f32 k);
 #ifdef __cplusplus
 extern "C" {
 #endif
+    void NuVecAddScale(NUVEC *v, NUVEC *v0, NUVEC *v1, f32 k);
     void NuVecCross(NUVEC *out, const NUVEC *left, const NUVEC *right);
 #ifdef __cplusplus
 }

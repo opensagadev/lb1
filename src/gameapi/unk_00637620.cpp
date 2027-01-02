@@ -446,8 +446,8 @@ void FUN_00638070(GameObject_s *s, GameObject_s *p) {
     }
 }
 
-void AddVariableShotDebrisEffectTimed1(i32 effect, NUVEC *position, i32 count, f32 time, i16 z_rotation, i16 y_rotation,
-                                       NUMTX *particle_orientation);
+extern "C" void AddVariableShotDebrisEffectTimed1(i32 effect, NUVEC *position, i32 count, f32 time, i16 z_rotation, i16 y_rotation,
+                                                  NUMTX *particle_orientation);
 extern f32 FRAMETIME;
 
 // from saga-pc legoapi/tagging.cpp Tag_UpdateTransfers

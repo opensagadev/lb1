@@ -63,7 +63,7 @@ i32 Grass_Available = 0;
 
 i32 NuFileExists(char *name);
 struct nugscn_s;
-i32 edanimLoadPage(char *path, struct nugscn_s *scene, void *terrain);
+extern "C" i32 edanimLoadPage(char *path, struct nugscn_s *scene, void *terrain);
 
 void Unk_005c8100(void) {
 }
@@ -93,7 +93,7 @@ i32 WorldInfo_OtherLevel(WORLDINFO_s *world) {
 }
 
 extern "C" void SetUnk00a27d00(void *value);
-void Unk_00560b90(void);
+extern "C" void Unk_00560b90(void);
 extern "C" void SetUnk00a27d08(void *value);
 
 void WorldInfo_Register(WORLDINFO_s *world) {
@@ -500,7 +500,7 @@ void LoadTerrainFile(WORLDINFO_s *world) {
     }
 }
 
-i32 edgraLoadPage(char *path, nugscn_s *scene, void *terrain, variptr_u *buffer, void **buffer_end);
+extern "C" i32 edgraLoadPage(char *path, nugscn_s *scene, void *terrain, variptr_u *buffer, void **buffer_end);
 
 void LoadGrassFile(WORLDINFO_s *world) {
     char path[256];
@@ -530,20 +530,20 @@ i32 CustomiserEntryLoaded(WORLDINFO_s *o);
 void FUN_00612bf0(WORLDINFO_s *owner);
 void NuQFntDestroy(struct vufnt_s *fontp);
 void FUN_00665ee0(WORLDINFO_s *o);
-void ClearLinkedCutSceneMusic(void *context);
+extern "C" void ClearLinkedCutSceneMusic(void *context);
 void CharacterMiniKits_Dump(WORLDINFO_s *o);
 void FUN_00648010(WORLDINFO_s *o);
 void CharScenes_LevelDump(WORLDINFO_s *world);
 void CutScenes_Destroy(cutsys_s *system);
 void NuGScnRemove(nugscn_s *obj);
-void edppStopPage(i8 page);
-void edppClearPage(i8 page);
+extern "C" void edppStopPage(i8 page);
+extern "C" void edppClearPage(i8 page);
 void edpartStopPage(char page);
 void FUN_00585e00(char page);
-void edgraStopPage(i8 page);
-void edgraClearPage(i8 page);
+extern "C" void edgraStopPage(i8 page);
+extern "C" void edgraClearPage(i8 page);
 extern "C" void edanimStopPage(i32 page);
-void FUN_0057fa30(i32 page);
+extern "C" void FUN_0057fa30(i32 page);
 void FUN_0061e010(WORLDINFO_s *o);
 void FUN_00732990(int *obj, int idx);
 void FUN_006565e0(WORLDINFO_s *owner);
@@ -553,12 +553,12 @@ void GizmoPickups_SetAreaGlobals(WORLDINFO_s *world);
 extern "C" void SfxBitsCopyGlobalToGlobal(void);
 void SetLevelSfxBits(WORLDINFO_s *a);
 void NuSound3Update();
-void FUN_005818b0(i32 page);
+extern "C" void FUN_005818b0(i32 page);
 void edpartStartPage(char page);
 extern "C" void noterraininit(void);
 extern "C" void TerrainSetCur(void *terrain);
 extern "C" void TerrSetPlatScanDist(f32 dist);
-void edgraStartPage(i8 page);
+extern "C" void edgraStartPage(i8 page);
 extern "C" void TerrainPlatformOldUpdate(void);
 extern "C" void TerrainPlatformNewUpdate(void);
 extern "C" void TerrainSetWallDeflectYScale(f32 scale);

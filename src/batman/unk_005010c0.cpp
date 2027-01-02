@@ -148,8 +148,8 @@ void FUN_00501370(void) {
 }
 
 struct nuvec_s;
-void AddVariableShotDebrisEffectTimed5(i32 effect, nuvec_s *position, nuvec_s *momentum, nuvec_s *delta, i32 count, f32 duration,
-                                       numtx_s *emitter, numtx_s *particle, u16 priority, i8 flags);
+extern "C" void AddVariableShotDebrisEffectTimed5(i32 effect, nuvec_s *position, nuvec_s *momentum, nuvec_s *delta, i32 count, f32 duration,
+                                                  numtx_s *emitter, numtx_s *particle, u16 priority, i8 flags);
 
 struct Unk005014a0Ent {
     char pad0[0x17];

@@ -1266,7 +1266,7 @@ struct TIMER_s;
 void ResetTimer(TIMER_s *timer, f32 reset_time);
 void SetAnimBlendMode(i32 mode);
 void SetAPIObjPlaySfxByIdFn(void (*play_sfx)(i32, nuvec_s *));
-void PlaySfxById(i32 sfx_id, nuvec_s *position);
+extern "C" void PlaySfxById(i32 sfx_id, nuvec_s *position);
 void SetUnk009a5ea4(i32 v);
 i32 NuVideoGetAspect(void);
 struct OPTIONSSAVE_s;
@@ -2324,8 +2324,8 @@ void FUN_00433970(Unk433b50Obj *obj, NUVEC *position) {
 extern char **TTab;
 extern i32 g_unk00aca7f0;
 extern i16 g_unk009cc6f8;
-void AddVariableShotDebrisEffectTimed1(i32 effect, NUVEC *position, i32 count, f32 time, i16 z_rotation, i16 y_rotation,
-                                       NUMTX *particle_orientation);
+extern "C" void AddVariableShotDebrisEffectTimed1(i32 effect, NUVEC *position, i32 count, f32 time, i16 z_rotation, i16 y_rotation,
+                                                  NUMTX *particle_orientation);
 
 void FUN_00433b50(Unk433b50Obj *obj, NUVEC *position) {
     if (obj != 0 && (obj->flags & 0x100) && !(obj->f1bc <= 0.0f) && position != 0) {

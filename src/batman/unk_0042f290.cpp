@@ -358,8 +358,8 @@ extern "C" void NuRndrEndReflectionRender(void);
 struct GAMECAMERA_s;
 extern i16 id_PENGUIN_BOMB;
 void GameCam_NewShake(GAMECAMERA_s *camera, f32 amount, f32 duration, f32 speed);
-void AddVariableShotDebrisEffectTimed1(i32 effect, NUVEC *position, i32 count, f32 time, i16 z_rotation, i16 y_rotation,
-                                       NUMTX *particle_orientation);
+extern "C" void AddVariableShotDebrisEffectTimed1(i32 effect, NUVEC *position, i32 count, f32 time, i16 z_rotation, i16 y_rotation,
+                                                  NUMTX *particle_orientation);
 WORLDINFO_s *WorldInfo_CurrentlyActive(void);
 i32 KillGameObject(GameObject_s *obj, i32 a, i32 b);
 void KillParts(GameObject_s *go, i32 animation, i32 excluded, i32 mode, f32 vertical_scale, i32 use_reset_velocity, u16 *angle, f32 amp);

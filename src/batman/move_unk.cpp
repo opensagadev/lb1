@@ -2155,7 +2155,7 @@ void CurrentStart(GameObject_s *o_, i32 a, i32 b) {
 struct Unk5e59f0Obj;
 int FUN_005e59f0(GameObject_s *o);
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
-void AddVariableShotDebrisEffect(i32 effect, nuvec_s *position, i32 count, i16 z_rotation, i16 y_rotation);
+extern "C" void AddVariableShotDebrisEffect(i32 effect, nuvec_s *position, i32 count, i16 z_rotation, i16 y_rotation);
 void NuMtxGetEulerXYZ(numtx_s *matrix, i32 *x, i32 *y, i32 *z);
 i32 FUN_005de050(WORLDINFO_s *w, GameObject_s *o);
 void NewRumble(struct nupad_s *pad, f32 strength, i32 frames);
@@ -3133,7 +3133,7 @@ void FUN_0043d5b0(GameObject_s *p);
 i32 Techno_FindOperator(void *target, GAMEPAD_s **pad, GameObject_s **operator_object);
 f32 AnimDuration(i32 character_id, i32 animation, f32 start_frame, f32 end_frame, i32 subtract_blend_out);
 i32 AddGameDebris(APIDEBRISSYS_s *system, i32 type, nuvec_s *position);
-void PlaySfx(char *name, struct nuvec_s *position);
+extern "C" void PlaySfx(char *name, struct nuvec_s *position);
 void GameCam_HitJudder(void);
 i32 qrand(void);
 extern i32 g_unk00ac9580;
@@ -6926,7 +6926,7 @@ struct MoveGlowTarget {
 extern f32 ForceGlowTime;
 extern f32 ForceGlowHoldDuration;
 void NuSpecialGetRadius(nuhspecial_s *sp, nuvec_s *center, f32 *radius);
-void FUN_00692890(nuvec_s *out, nuvec_s *v, DrawMtx *m);
+extern "C" void FUN_00692890(nuvec_s *out, nuvec_s *v, DrawMtx *m);
 struct Unk0062bef0;
 void Unk0062bef0_Init(Unk0062bef0 *p);
 MoveGlowTarget *FUN_0062bf30(GameObject_s *object);
@@ -7081,7 +7081,7 @@ nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp);
 static void ForceThrowCode(GameObject_s *object, i32 pressed);
 
 extern u32 g_unk0095e734;
-void PlaySfx(char *name, nuvec_s *position);
+extern "C" void PlaySfx(char *name, nuvec_s *position);
 struct GAMEMESSAGE_s;
 i32 FindGameMsgs(i32 type, i32 unused, i32 clear, i32 player, GAMEMESSAGE_s *a, GAMEMESSAGE_s **b);
 f32 AnimDuration(i32 character_id, i32 animation, f32 start_frame, f32 end_frame, i32 a);
@@ -7967,7 +7967,7 @@ extern f32 FRAMETIME;
 extern u32 g_unk0095e730;
 
 extern i32 g_unk00962240;
-void PlaySfxAndSetVolume(char *name, nuvec_s *pos, f32 volume);
+extern "C" void PlaySfxAndSetVolume(char *name, nuvec_s *pos, f32 volume);
 void NuSpecialGetRadius(nuhspecial_s *sp, nuvec_s *center, f32 *radius);
 PART_s *FindPart(nuvec_s *position, i32 player, void *owner);
 
@@ -8157,7 +8157,7 @@ static void SmartBombCode(GameObject_s *object) {
     }
 }
 
-void PlaySfxByIdAndSetVolume(i32 sfx_id, nuvec_s *position, f32 volume);
+extern "C" void PlaySfxByIdAndSetVolume(i32 sfx_id, nuvec_s *position, f32 volume);
 
 static void AnimationWeaponEffect(GameObject_s *object) {
     if (!(object->weapon_scale > 0.0f)) {
@@ -8173,7 +8173,7 @@ static void AnimationWeaponEffect(GameObject_s *object) {
 }
 
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
-void AddVariableShotDebrisEffect(i32 effect, nuvec_s *pos, i32 a, short b, short c);
+extern "C" void AddVariableShotDebrisEffect(i32 effect, nuvec_s *pos, i32 a, short b, short c);
 int ObjHitObj(GameObject_s *a, GameObject_s *b, i32 c, i32 d, i32 e, i32 f);
 
 static void FUN_004cd9a0(GameObject_s *obj) {
@@ -8333,8 +8333,8 @@ void SpecialMove_PickAnim_0062f040(GameObject_s *obj);
 u32 ActionInfoFlags(i32 action);
 DETONATOR_s *Detonator_FindOldest(GameObject_s *owner, f32 range);
 void UpdateMiniAnimPacket(CHARACTERMODEL_s *model_, MINIANIMPACKET_s *mini_packet, f32 frame_step, f32 movement_speed, f32 blend_step);
-void AddVariableShotDebrisEffectTimed1(i32 effect, nuvec_s *position, i32 count, f32 time, i16 z_rotation, i16 y_rotation,
-                                       struct numtx_s *particle_orientation);
+extern "C" void AddVariableShotDebrisEffectTimed1(i32 effect, nuvec_s *position, i32 count, f32 time, i16 z_rotation, i16 y_rotation,
+                                                  struct numtx_s *particle_orientation);
 void FUN_0041e930(GameObject_s *obj);
 i32 Unk005cfd50(GameObject_s *obj);
 i32 Unk_0065c490(GameObject_s *obj);
@@ -8436,8 +8436,8 @@ void Animate_CHARACTER(GameObject_s *obj) {
 
 extern GameObject_s *player;
 void GetRotationAngles(nuvec_s *direction, u16 *x_rotation, u16 *y_rotation);
-void AddVariableShotDebrisEffectTimed1(i32 effect, nuvec_s *position, i32 count, f32 time, i16 z_rotation, i16 y_rotation,
-                                       struct numtx_s *particle_orientation);
+extern "C" void AddVariableShotDebrisEffectTimed1(i32 effect, nuvec_s *position, i32 count, f32 time, i16 z_rotation, i16 y_rotation,
+                                                  struct numtx_s *particle_orientation);
 void SeekVec(nuvec_s *result, nuvec_s *current, nuvec_s *target, f32 rate);
 void NewRumble(nupad_s *pad, float strength, i32 a);
 
@@ -8501,8 +8501,9 @@ void TractorBeamCode(GameObject_s *object) {
 static f32 InverseLerpFactor(f32 a, f32 b, f32 c);
 i32 RotDiff(u16 current, u16 target);
 extern "C" f32 NuFsqrt(f32 f);
-void AddVariableShotDebrisEffectTimed5(i32 effect_index, nuvec_s *position, nuvec_s *momentum, nuvec_s *position_delta, i32 count,
-                                       f32 duration, numtx_s *emitter_orientation, numtx_s *particle_orientation, u16 a, i8 b);
+extern "C" void AddVariableShotDebrisEffectTimed5(i32 effect_index, nuvec_s *position, nuvec_s *momentum, nuvec_s *position_delta,
+                                                  i32 count, f32 duration, numtx_s *emitter_orientation, numtx_s *particle_orientation,
+                                                  u16 a, i8 b);
 f32 *AnimPlaying(struct ANIMPACKET_s *packet, i32 animation, i32 target, i32 source);
 void GameAudio_PlaySfxAndSetVolume(i32 sfx, nuvec_s *position, f32 volume);
 void FUN_0050db90(GameObject_s *obj, struct Unk0050db90Out *out);
@@ -9327,7 +9328,7 @@ WORLDINFO_s *WorldInfo_CurrentlyActive(void);
 i32 Techno_FindOperator(void *target, GAMEPAD_s **pad, GameObject_s **operator_object);
 i32 MovingBackwards(GameObject_s *object);
 i32 GameAudio_GetSfxId(i32 sfx);
-void PlaySfxById(i32 sfx_id, nuvec_s *position);
+extern "C" void PlaySfxById(i32 sfx_id, nuvec_s *position);
 extern "C" f32 NuFsqrt(f32 f);
 u16 GamePad_InputAngle(GameObject_s *object, GAMEPAD_s *pad);
 i32 RotDiff(u16 current, u16 target);
@@ -10950,7 +10951,7 @@ void PartRandomizeSeedsUnk(PART_s *p);
 void FUN_004c6fa0(GameObject_s *obj_, i32 arg);
 Part8380 *FUN_005f7d60(void *owner, nuvec_s *position, f32 radius, u32 flags, f32 range);
 void GameCam_Blend(GAMECAMERA_s *camera, f32 duration, f32 curve, i32 mode);
-void PlaySfx(char *name, nuvec_s *position);
+extern "C" void PlaySfx(char *name, nuvec_s *position);
 
 // from saga-pc legogame/move.cpp
 static void ForceDeflectCode(GameObject_s *object, i32 pressed, i32 held) {
@@ -11089,21 +11090,21 @@ void FUN_004fa390(GameObject_s *object);
 void FUN_004fa900(GameObject_s *object, i32 mode, f32 spread, i32 idx);
 nuvec_s *FUN_0042f3a0(GameObject_s *o);
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
-void AddVariableShotDebrisEffect(i32 effect, nuvec_s *position, i32 count, i16 z_rotation, i16 y_rotation);
-void AddVariableShotDebrisEffectTimed1(i32 effect, nuvec_s *position, i32 count, f32 time, i16 z_rotation, i16 y_rotation,
-                                       NUMTX *particle_orientation);
-void AddVariableShotDebrisEffectTimed5(i32 effect_index, nuvec_s *position, nuvec_s *momentum, nuvec_s *position_delta, i32 count,
-                                       f32 duration, NUMTX *emitter_orientation, NUMTX *particle_orientation, u16 render_priority,
-                                       i8 timed_flags);
+extern "C" void AddVariableShotDebrisEffect(i32 effect, nuvec_s *position, i32 count, i16 z_rotation, i16 y_rotation);
+extern "C" void AddVariableShotDebrisEffectTimed1(i32 effect, nuvec_s *position, i32 count, f32 time, i16 z_rotation, i16 y_rotation,
+                                                  NUMTX *particle_orientation);
+extern "C" void AddVariableShotDebrisEffectTimed5(i32 effect_index, nuvec_s *position, nuvec_s *momentum, nuvec_s *position_delta,
+                                                  i32 count, f32 duration, NUMTX *emitter_orientation, NUMTX *particle_orientation,
+                                                  u16 render_priority, i8 timed_flags);
 extern "C" i32 NewRayCastScaleYMask(nuvec_s *position, nuvec_s *movement, f32 radius, f32 scale_y, i32 scan_flags, u32 terrain_mask);
 extern "C" f32 NewRayCastGetTOFI(void);
 u32 ObjBlocking(GameObject_s *object);
 i32 GameAudio_GetSfxId(i32 sfx);
 void FUN_005a02e0(i32 sfx_id, GameObject_s *obj, nuvec_s *position, i32 unused);
 i32 GetMenuID();
-void AddDebrisEffect(i32 *handle, i32 effect_index, f32 x, f32 y, f32 z);
-void DebrisPosOrientationMtx(i32 handle, NUMTX *source);
-void DebFreeInstantly(i32 *handle);
+extern "C" void AddDebrisEffect(i32 *handle, i32 effect_index, f32 x, f32 y, f32 z);
+extern "C" void DebrisPosOrientationMtx(i32 handle, NUMTX *source);
+extern "C" void DebFreeInstantly(i32 *handle);
 void FUN_0048b7b0(WORLDINFO_s *world, nuvec_s *pos);
 void Unk631010(GameObject_s *obj, f32 *m, nuvec_s *out);
 i32 RotDiff(u16 current, u16 target);
@@ -11509,7 +11510,7 @@ void FUN_004317e0(GameObject_s *o, f32 dt);
 void FUN_00675b30(GameObject_s *o, i32 a, i32 b, i32 c);
 void EngineNoiseCode(GameObject_s *obj, i32 flag, i32 amount);
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
-void AddVariableShotDebrisEffect(i32 effect, nuvec_s *position, i32 count, i16 z_rotation, i16 y_rotation);
+extern "C" void AddVariableShotDebrisEffect(i32 effect, nuvec_s *position, i32 count, i16 z_rotation, i16 y_rotation);
 i32 GCData_GetSfxId(i32 index);
 void GameAudio_PlaySfxById(i32 sfx_id, nuvec_s *position, i32 flags, i32);
 i32 RotDiff(u16 current, u16 target);
@@ -11534,7 +11535,7 @@ EXPLOSION *AddExplosion(nuvec_s *position, float radius, float strength, GameObj
 void NewRumbleAllPlayers(float strength, float duration, i32 frames, i32);
 void GameCam_Judder(GAMECAMERA_s *camera, f32 amount, i32 axis, NUVEC *source);
 void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
-void PlaySfxAndSetVolume(char *name, nuvec_s *position, f32 volume);
+extern "C" void PlaySfxAndSetVolume(char *name, nuvec_s *position, f32 volume);
 extern f32 AreaPickupScale;
 
 int ObjHitObj(GameObject_s *a, GameObject_s *b, i32 c, i32 d, i32 e, i32 f);
@@ -11927,7 +11928,7 @@ void HairMovement(GameObject_s *o);
 f32 SeekLinearF(f32 current, f32 target, f32 step);
 void ConstantRumble(GameObject_s *object, f32 strength, f32 duration);
 i32 Cheat_PowerUpActive(i32 index);
-void PlaySfxAndSetVolume(char *name, nuvec_s *position, f32 volume);
+extern "C" void PlaySfxAndSetVolume(char *name, nuvec_s *position, f32 volume);
 void ComboRotateCode(GameObject_s *o, i32 action_held);
 extern i32 Arcade;
 void GameCam_HitJudder(void);

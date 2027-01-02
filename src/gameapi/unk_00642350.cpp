@@ -25,7 +25,7 @@ extern f32 FRAMETIME;
 i32 NuFileExists(char *name);
 
 struct nugscn_s;
-i32 edppLoadPage(char *path, i8 a, nugscn_s *scene);
+extern "C" i32 edppLoadPage(char *path, i8 a, nugscn_s *scene);
 APIDEBRISSYS_s *InitGameDebris(variptr_u *cursor, variptr_u end, i32 count, i32 flags, char **names, i32 page);
 
 void Particles_Load(WORLDINFO_s *world, char **debris_name, i32 count, i32 flags) {
@@ -46,9 +46,9 @@ void NewBuzzFrames(nupad_s *pad, i32 frames, i32 flags);
 void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 void PlayGruntSfx(GameObject_s *object);
 
-void edppClearPage(i8);
+extern "C" void edppClearPage(i8);
 
-void edppStopPage(i8);
+extern "C" void edppStopPage(i8);
 
 // from saga-pc legoapi/particles.cpp
 void Particles_LoadAreaPage(char *path) {
@@ -68,12 +68,12 @@ void Particles_DumpAreaPage() {
 }
 
 extern "C" i32 LookupDebrisEffectPageOnly(char *name, char page);
-extern void DebrisStatusAlwaysOn(i32 *handle);
-extern void DebrisStatusAlwaysOff(i32 *handle);
+extern "C" void DebrisStatusAlwaysOn(i32 *handle);
+extern "C" void DebrisStatusAlwaysOff(i32 *handle);
 struct WORLDINFO_s *WorldInfo_CurrentlyActive(void);
 
-void FUN_005818b0(i32 v);
-void SetUnk00a27cd0(i32 v);
+extern "C" void FUN_005818b0(i32 v);
+extern "C" void SetUnk00a27cd0(i32 v);
 extern "C" void edanimStartPage(i32 page);
 
 void FUN_00642490(WORLDINFO_s *w) {
@@ -90,8 +90,8 @@ void FUN_00642490(WORLDINFO_s *w) {
 }
 
 extern "C" void edanimStopPage(i32 page);
-void edppStopPage(i8 page);
-void DebFreeAllCreatedEffects(void);
+extern "C" void edppStopPage(i8 page);
+extern "C" void DebFreeAllCreatedEffects(void);
 
 void FUN_006424e0(WORLDINFO_s *w) {
     if (w->page_anim != -1) {
@@ -123,8 +123,8 @@ void Particles_SetDebrisAlwaysOn(char *name, i32 on) {
     }
 }
 
-void AddVariableShotDebrisEffectTimed1(i32 effect, NUVEC *position, i32 count, f32 time, i16 z_rotation, i16 y_rotation,
-                                       NUMTX *particle_orientation);
+extern "C" void AddVariableShotDebrisEffectTimed1(i32 effect, NUVEC *position, i32 count, f32 time, i16 z_rotation, i16 y_rotation,
+                                                  NUMTX *particle_orientation);
 
 void FUN_006425b0(WORLDINFO_s *o, i32 i) {
     if (o->current_level->flags & 0x4000) {

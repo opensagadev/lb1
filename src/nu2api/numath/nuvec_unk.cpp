@@ -324,7 +324,7 @@ void NuVecScale(nuvec_s *out, nuvec_s *v, float s) {
     out->z = s * v->z;
 }
 
-void NuVecAddScale(nuvec_s *v, nuvec_s *v0, nuvec_s *v1, f32 k) {
+extern "C" void NuVecAddScale(nuvec_s *v, nuvec_s *v0, nuvec_s *v1, f32 k) {
     v->x = v0->x + v1->x * k;
     v->y = v0->y + v1->y * k;
     v->z = v0->z + v1->z * k;
@@ -788,7 +788,7 @@ void NuMtxPreScale(numtx_s *m, nuvec_s *s) {
     m->m22 *= s->z;
 }
 
-void NuMtxPreScaleX(numtx_s *m, f32 ScaleX) {
+extern "C" void NuMtxPreScaleX(numtx_s *m, f32 ScaleX) {
     m->m00 = m->m00 * ScaleX;
     m->m01 = m->m01 * ScaleX;
     m->m02 = m->m02 * ScaleX;
@@ -801,7 +801,7 @@ void NuMtxPreSkewYX(numtx_s *Mtx, f32 SkewVal) {
 }
 
 // saga body; the first row written as -(m02 * sin) + m01 * cos (x87 order).
-void NuMtxRotateX(numtx_s *m, i32 a) {
+extern "C" void NuMtxRotateX(numtx_s *m, i32 a) {
     f32 cosx = NuCosApprox(a);
     f32 sinx = NuSinApprox(a);
     f32 m01 = m->m01;
@@ -897,7 +897,7 @@ void NuMtxPreRotateY180(numtx_s *m) {
 }
 
 // saga body; the first row written as -(m01 * sin) + m00 * cos (x87 order).
-void NuMtxRotateZ(numtx_s *m, i32 a) {
+extern "C" void NuMtxRotateZ(numtx_s *m, i32 a) {
     f32 cosx = NuCosApprox(a);
     f32 sinx = NuSinApprox(a);
     f32 m00 = m->m00;
@@ -1031,7 +1031,7 @@ void NuMtxMul(numtx_s *m, numtx_s *m0, numtx_s *m1) {
 }
 
 // from saga-pc nu2api/numath_includes.cpp
-void NuMtxMulR(numtx_s *m, numtx_s *m0, numtx_s *m1) {
+extern "C" void NuMtxMulR(numtx_s *m, numtx_s *m0, numtx_s *m1) {
     numtx_s gm;
 
     if ((m == m0) || (m == m1)) {
@@ -2917,7 +2917,7 @@ float NuRandFloat(void) {
     return *(float *)&bits - 1.0f;
 }
 
-unsigned int NuRandIntSeeded(unsigned int *seed) {
+extern "C" unsigned int NuRandIntSeeded(unsigned int *seed) {
     *seed = *seed * 0x19660d + 0x3c6ef35f;
     return *seed;
 }

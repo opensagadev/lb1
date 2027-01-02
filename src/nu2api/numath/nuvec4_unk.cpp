@@ -61,7 +61,7 @@ void NuMtxMulArrayVU0(NUMTX *out, NUMTX *left, NUMTX *right, i32 count) {
     }
 }
 
-void NuMtxMulR(NUMTX *m, NUMTX *m0, NUMTX *m1);
+extern "C" void NuMtxMulR(NUMTX *m, NUMTX *m0, NUMTX *m1);
 
 void NuMtxMulRVU0(NUMTX *m, NUMTX *m0, NUMTX *m1) {
     NuMtxMulR(m, m0, m1);
@@ -365,7 +365,7 @@ void NuQuatLerp2(NUQUAT *out, NUQUAT *from, NUQUAT *to, f32 t) {
     }
 }
 
-void FUN_00692890(NUVEC *out, NUVEC *v, NUMTX *m) {
+extern "C" void FUN_00692890(NUVEC *out, NUVEC *v, NUMTX *m) {
     f32 y = m->m01 * v->x + m->m11 * v->y + m->m21 * v->z + m->m31;
     f32 z = m->m02 * v->x + m->m12 * v->y + m->m22 * v->z + m->m32;
     out->x = m->m10 * v->y + v->x * m->m00 + m->m20 * v->z + m->m30;

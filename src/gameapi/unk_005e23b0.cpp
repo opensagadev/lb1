@@ -319,8 +319,8 @@ void SeekRotToFacing(GameObject_s *o) {
 
 extern f32 FRAMETIME;
 extern i32 g_unk00965648;
-void AddVariableShotDebrisEffectTimed1(i32 effect, NUVEC *position, i32 count, f32 time, i16 z_rotation, i16 y_rotation,
-                                       NUMTX *particle_orientation);
+extern "C" void AddVariableShotDebrisEffectTimed1(i32 effect, NUVEC *position, i32 count, f32 time, i16 z_rotation, i16 y_rotation,
+                                                  NUMTX *particle_orientation);
 
 struct Unk5e2dc0P138 {
     char pad0[8];

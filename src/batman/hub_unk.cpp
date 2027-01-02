@@ -1048,7 +1048,7 @@ void Arcade_Kill(i32 player_index, i32 killed_player) {
 }
 
 // from saga-pc legogame/hub.cpp
-void PlaySfx(char *name, struct nuvec_s *position);
+extern "C" void PlaySfx(char *name, struct nuvec_s *position);
 struct LEVELDATA_s;
 extern LEVELDATA_s *NewLData;
 
@@ -3143,7 +3143,7 @@ extern u32 g_unk0095e77c;
 extern f32 LevTime[16];
 extern i32 g_unk00aca6dc;
 i32 TriggerAutoSave(void);
-void PlaySfx(char *name, struct nuvec_s *position);
+extern "C" void PlaySfx(char *name, struct nuvec_s *position);
 void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 
 COLLECTION_s *VehicleArea_GetCollection(AREADATA_s *area);
@@ -4313,7 +4313,7 @@ extern i32 COMPLETIONPOINTS;
 
 void FUN_00613080(WORLDINFO_s *o);
 
-extern void PlaySfxAndSetPitch(char *name, nuvec_s *position, f32 pitch);
+extern "C" void PlaySfxAndSetPitch(char *name, nuvec_s *position, f32 pitch);
 
 i32 HubAreaInfo_IsAreaOpen(WORLDINFO_s *world, HUBAREAINFO *info);
 

@@ -1571,7 +1571,7 @@ void CutSceneLocatorSysReset(INSTNUGCUTSCENE *instance) {
     }
 }
 
-i32 LookupDebrisEffectPage(char *name, i32 page);
+extern "C" i32 LookupDebrisEffectPage(char *name, i32 page);
 extern "C" i32 LookupDebrisEffectPageOnly(char *name, char page);
 char *NuStrRChr(char *s, char c);
 
@@ -1610,7 +1610,7 @@ void CutSceneLocatorFixUp(CUT_SCENE_LOAD *scene, i32 page) {
     }
 }
 
-void DebFreeInstantly(i32 *p);
+extern "C" void DebFreeInstantly(i32 *p);
 
 static void CutSceneEndLocatorsPC(CUT_LOAD_LOCATOR_INSTANCE_SYSTEM *instance, CUT_LOAD_LOCATOR_SYSTEM *system) {
     u32 i;
@@ -1749,16 +1749,18 @@ typedef struct CutDebrisType { // only the fields used here
 typedef struct debris_info_s DEBRIS_INFO;
 extern debris_info_s **debtab;
 extern f32 g_debrisSetterF32;
-void AddScaledFiniteShotDebrisEffect(i32 *key, i32 effect, NUVEC *position, NUVEC *orientation, NUVEC *momentum, i32 count, f32 scale);
-void DebrisEmitterOrientationMtx(i32 handle, NUMTX *source);
-void AddDebrisEffect(i32 *key, i32 effect, f32 x, f32 y, f32 z);
-void FUN_0057dd50(i32 handle, f32 value);
-void DebrisEmitterPos(i32 handle, f32 x, f32 y, f32 z);
-void DebrisOrientationMtx(i32 handle, NUMTX *source);
-void DebrisPosOrientationMtx(i32 handle, NUMTX *source);
+extern "C" void AddScaledFiniteShotDebrisEffect(i32 *key, i32 effect, NUVEC *position, NUVEC *orientation, NUVEC *momentum, i32 count,
+                                                f32 scale);
+extern "C" void DebrisEmitterOrientationMtx(i32 handle, NUMTX *source);
+extern "C" void AddDebrisEffect(i32 *key, i32 effect, f32 x, f32 y, f32 z);
+extern "C" void FUN_0057dd50(i32 handle, f32 value);
+extern "C" void DebrisEmitterPos(i32 handle, f32 x, f32 y, f32 z);
+extern "C" void DebrisOrientationMtx(i32 handle, NUMTX *source);
+extern "C" void DebrisPosOrientationMtx(i32 handle, NUMTX *source);
 void NuRndrAxisArrowsMtx(void *matrix, f32 length, void *material);
-void DebFreeInstantly(i32 *handle);
-i32 AddScaledVariableShotDebrisEffect2(i32 effect, NUVEC *position, i32 count, f32 time, NUMTX *emitter, NUMTX *particle, f32 scale);
+extern "C" void DebFreeInstantly(i32 *handle);
+extern "C" i32 AddScaledVariableShotDebrisEffect2(i32 effect, NUVEC *position, i32 count, f32 time, NUMTX *emitter, NUMTX *particle,
+                                                  f32 scale);
 
 static void CutSceneLocatorDebrisUpdate(CUT_LOAD_LOCATOR *locator, CUT_LOAD_LOCATOR_SYSTEM *system, CUT_LOAD_LOCATOR_INSTANCE *instance,
                                         f32 frame, NUMTX *parent) {

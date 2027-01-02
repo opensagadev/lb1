@@ -106,7 +106,7 @@ static void NuMtxSetTransInline(f32 *m, f32 *v);
 
 struct nuvec_s;
 
-void PlaySfx(char *name, nuvec_s *position);
+extern "C" void PlaySfx(char *name, nuvec_s *position);
 extern "C" void Hub_ClearStats(void);
 void Text_FillInExtendedSaveInfo();
 extern i32 TriggerAutoSave(void);

@@ -138,7 +138,7 @@ struct NURAND_s;
 
 extern "C" void srand(unsigned int seed);
 void NuRandSeed(unsigned int seed);
-void DebrisSetSeed(i32 seed);
+extern "C" void DebrisSetSeed(i32 seed);
 void NuRandSetSeed(NURAND *rand, int seed);
 void NuPartSetSeed(u32 seed);
 

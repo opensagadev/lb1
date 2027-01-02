@@ -23,20 +23,20 @@ void NuMtxScaleU(NUMTX *m, f32 s);
 void NuMtxPreScaleU(NUMTX *m, f32 s);
 NUVEC NuMtxGetScale(NUMTX *m);
 void NuMtxPreScale(NUMTX *m, NUVEC *s);
-void NuMtxRotateX(NUMTX *m, i32 a);
 void NuMtxPreRotateX(NUMTX *m, i32 a);
 void NuMtxRotateY(NUMTX *m, i32 a);
 void NuMtxPreRotateY(NUMTX *m, i32 a);
-void NuMtxRotateZ(NUMTX *m, i32 a);
 void NuMtxPreRotateZ(NUMTX *m, i32 a);
 void NuMtxTranspose(NUMTX *m, NUMTX *m0);
 void NuMtxInv(NUMTX *m, NUMTX *m0);
 void NuMtxInvR(NUMTX *m, NUMTX *m0);
 void NuMtxMul(NUMTX *m, NUMTX *m0, NUMTX *m1);
-void NuMtxMulR(NUMTX *m, NUMTX *m0, NUMTX *m1);
 #ifdef __cplusplus
 extern "C" {
 #endif
+    void NuMtxRotateX(NUMTX *m, i32 a);
+    void NuMtxRotateZ(NUMTX *m, i32 a);
+    void NuMtxMulR(NUMTX *m, NUMTX *m0, NUMTX *m1);
     void NuMtxInvRSS(NUMTX *inverse, NUMTX *matrix);
 #ifdef __cplusplus
 }

@@ -814,7 +814,7 @@ extern i32 debinf_count;
 typedef struct debris_info_s DEBRIS_INFO;
 extern debris_info_s **debtab;
 
-i32 LookupDebrisEffectPage(char *name, i32 page);
+extern "C" i32 LookupDebrisEffectPage(char *name, i32 page);
 extern "C" i32 LookupDebrisEffectPageOnly(char *name, char page);
 
 APIDEBRISSYS_s *InitGameDebris(variptr_u *cursor, variptr_u end, i32 count, i32 flags, char **names, i32 page) {
@@ -854,7 +854,7 @@ APIDEBRISSYS_s *InitGameDebris(variptr_u *cursor, variptr_u end, i32 count, i32 
     return 0;
 }
 
-void AddFiniteShotDebrisEffect(i32 *handle, i32 effect, nuvec_s *position, i32 count);
+extern "C" void AddFiniteShotDebrisEffect(i32 *handle, i32 effect, nuvec_s *position, i32 count);
 
 i32 AddGameDebris(APIDEBRISSYS_s *system, i32 type, nuvec_s *position) {
     if (type >= 0 && type < system->capacity && system->entries[type].effect != -1) {
@@ -865,8 +865,8 @@ i32 AddGameDebris(APIDEBRISSYS_s *system, i32 type, nuvec_s *position) {
     return 0;
 }
 
-void AddFiniteShotDebrisEffect2(i32 *handle, i32 effect, nuvec_s *position, nuvec_s *emitter_momentum, nuvec_s *particle_momentum,
-                                i32 count);
+extern "C" void AddFiniteShotDebrisEffect2(i32 *handle, i32 effect, nuvec_s *position, nuvec_s *emitter_momentum,
+                                           nuvec_s *particle_momentum, i32 count);
 
 i32 AddGameDebrisMomentum(APIDEBRISSYS_s *system, i32 type, nuvec_s *position, nuvec_s *emitter_momentum, nuvec_s *particle_momentum) {
     if (type >= 0 && type < system->capacity && system->entries[type].effect != -1) {
@@ -887,7 +887,7 @@ i32 AddGameDebrisXYZ(APIDEBRISSYS_s *system, i32 type, f32 x, f32 y, f32 z) {
     return 0;
 }
 
-void AddVariableShotDebrisEffect(i32 effect, nuvec_s *position, i32 count, i16 z_rotation, i16 y_rotation);
+extern "C" void AddVariableShotDebrisEffect(i32 effect, nuvec_s *position, i32 count, i16 z_rotation, i16 y_rotation);
 
 i32 AddGameDebrisRot(APIDEBRISSYS_s *system, i32 type, nuvec_s *position, i32 count, u16 z_rotation, u16 y_rotation) {
     if (type >= 0 && type < system->capacity && system->entries[type].effect != -1 && count > 0) {
@@ -897,7 +897,8 @@ i32 AddGameDebrisRot(APIDEBRISSYS_s *system, i32 type, nuvec_s *position, i32 co
     return 0;
 }
 
-void AddVariableShotDebrisEffectMtx3(i32 effect, nuvec_s *position, nuvec_s *momentum, i32 count, numtx_s *orientation, numtx_s *matrix);
+extern "C" void AddVariableShotDebrisEffectMtx3(i32 effect, nuvec_s *position, nuvec_s *momentum, i32 count, numtx_s *orientation,
+                                                numtx_s *matrix);
 
 extern nuvec_s APIObjectZeroMomentumPC;
 

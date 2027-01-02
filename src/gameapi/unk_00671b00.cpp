@@ -996,7 +996,7 @@ struct Cls00674110 {
     void Fn(i32 i, i32 d);
 };
 
-void PlaySfx(char *name, nuvec_s *position);
+extern "C" void PlaySfx(char *name, nuvec_s *position);
 struct nupad_s;
 void NewBuzzFrames(nupad_s *pad, i32 frames, i32 a);
 void FUN_00611820(i32 x, i32 y);

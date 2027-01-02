@@ -170,8 +170,9 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 static void NuMtxCopyInline(f32 *dst, f32 *src);
 
-void AddScaledFiniteShotDebrisEffect(i32 *key, i32 effect, NUVEC *position, NUVEC *orientation, NUVEC *momentum, i32 count, f32 scale);
-void DebFreeInstantly(i32 *key);
+extern "C" void AddScaledFiniteShotDebrisEffect(i32 *key, i32 effect, NUVEC *position, NUVEC *orientation, NUVEC *momentum, i32 count,
+                                                f32 scale);
+extern "C" void DebFreeInstantly(i32 *key);
 extern "C" void rtlDynamicFree(i32 handle);
 
 extern "C" i32 NewRayCast(NUVEC *position, NUVEC *movement, f32 radius, i32 scan_flags);
@@ -365,7 +366,7 @@ void InitParts(i32 count, PartVariPtr *buffer, PartVariPtr end) {
     g_unk00a35278 = 0;
 }
 
-u32 NuRandIntSeeded(u32 *seed);
+extern "C" u32 NuRandIntSeeded(u32 *seed);
 f32 NuRandFloatSeeded(u32 *seed);
 
 void PartRandomizeSeedsUnk(PART_s *p) {
@@ -740,7 +741,7 @@ i32 edpartLookupObjectInScene(char *name, NUGSCN *scene) {
 
 extern "C" i32 LookupDebrisEffectPageOnly(char *name, char page);
 
-i32 LookupDebrisEffect(char *);
+extern "C" i32 LookupDebrisEffect(char *);
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc gameapi/objectsall.cpp
@@ -775,7 +776,7 @@ extern "C" void EdFileSetMedia(i32 media);
 extern "C" i32 EdFileOpen(char *filepath, i32 mode);
 extern "C" void EdFileSetReadWrongEndianess(i32 value);
 extern "C" i32 EdFileClose(void);
-i32 FindSfxByName(const char *name, i32 n);
+extern "C" i32 FindSfxByName(const char *name, i32 n);
 
 #define EDPART_LOOKUP_DEBRIS(name)                                                                                                         \
     (edpart_load_particle_page == -1 ? LookupDebrisEffect(name) : LookupDebrisEffectPageOnly(name, (i8)edpart_load_particle_page))
@@ -1220,9 +1221,9 @@ struct AddPartLightData {
     NUVEC ambient;              // 0xf8
 };
 
-i32 CreateScaledEffect(i32 effect, f32 scale);
-void AddDebrisEffect(i32 *key, i32 effect, f32 x, f32 y, f32 z);
-void FUN_0057dd50(i32 handle, f32 value);
+extern "C" i32 CreateScaledEffect(i32 effect, f32 scale);
+extern "C" void AddDebrisEffect(i32 *key, i32 effect, f32 x, f32 y, f32 z);
+extern "C" void FUN_0057dd50(i32 handle, f32 value);
 i32 rtlDynamicAllocTemplate(struct RTL_SET *set, i32 user_id);
 
 extern "C" struct numtx_s vumtx_identity;
@@ -1446,10 +1447,10 @@ void FUN_00586780(void) {
 }
 
 i32 NuSpecialDrawAt(nuhspecial_s *, NUMTX *);
-void FUN_00692890(NUVEC *out, NUVEC *v, NUMTX *m);
-void PlaySfxById(i32 sfx_id, NUVEC *position);
+extern "C" void FUN_00692890(NUVEC *out, NUVEC *v, NUMTX *m);
+extern "C" void PlaySfxById(i32 sfx_id, NUVEC *position);
 extern "C" void SetSfxBitOnByIndex(i32 index);
-f32 CameraEmitterDistance(NUVEC *pos);
+extern "C" f32 CameraEmitterDistance(NUVEC *pos);
 extern NUMTX numtx_identity;
 extern char g_credits_flags[0x80]; // debris_object_switches
 
@@ -1833,12 +1834,12 @@ void AddVariableShotPARTEffect(i32 effect_index, NUVEC *position, f32 rate, f32 
 
 // UpdateParts callees (declared locally; callees proven by address in the
 // FUNCTION annotations of their own files).
-void DebrisStatusAlwaysOff(i32 *handle);
-void DebrisEmitterPos(i32 handle, f32 x, f32 y, f32 z);
-void DebrisOrientationMtx(i32 handle, NUMTX *source);
+extern "C" void DebrisStatusAlwaysOff(i32 *handle);
+extern "C" void DebrisEmitterPos(i32 handle, f32 x, f32 y, f32 z);
+extern "C" void DebrisOrientationMtx(i32 handle, NUMTX *source);
 extern "C" void FullReflect(NUVEC *normal, NUVEC *movement, NUVEC *result);
-i32 AddScaledVariableShotDebrisEffect1(i32 effect, NUVEC *position, i32 count, f32 time, i16 z_rotation, i16 y_rotation, NUMTX *orientation,
-                                       f32 scale);
+extern "C" i32 AddScaledVariableShotDebrisEffect1(i32 effect, NUVEC *position, i32 count, f32 time, i16 z_rotation, i16 y_rotation,
+                                                  NUMTX *orientation, f32 scale);
 i32 rtlDynamicSetPos(i32 id, NUVEC *position);
 void NuMtxLookAtY(NUMTX *m, NUVEC *v);
 

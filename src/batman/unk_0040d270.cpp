@@ -583,7 +583,7 @@ void Unk_0040e990(void) {
 extern WORLDINFO_s *WORLD;
 extern i16 id_BATMAN;
 extern i16 id_BATGIRL;
-void AddVariableShotDebrisEffect(i32 effect, NUVEC *position, i32 count, i16 z_rotation, i16 y_rotation);
+extern "C" void AddVariableShotDebrisEffect(i32 effect, NUVEC *position, i32 count, i16 z_rotation, i16 y_rotation);
 
 static void FUN_0040eb00(GameObject_s *plr, i32 arg) {
     u16 c = plr->character_id;
@@ -1167,8 +1167,9 @@ extern "C" void NewRayCastGetImpactNormal(NUVEC *normal);
 i32 FUN_0040eb80(BATARANG_s *batarang, nuvec_s *normal);
 void Unk_0040eee0(BATARANG_s *o);
 void FUN_005d79f0(NUVEC *points, f32 duration, u32 colour, struct Unk5d7ec0Node **handle, i32 mode, void *owner);
-void AddVariableShotDebrisEffectTimed5(i32 effect_index, NUVEC *position, NUVEC *momentum, NUVEC *position_delta, i32 count, f32 duration,
-                                       NUMTX *emitter_orientation, NUMTX *particle_orientation, u16 render_priority, i8 timed_flags);
+extern "C" void AddVariableShotDebrisEffectTimed5(i32 effect_index, NUVEC *position, NUVEC *momentum, NUVEC *position_delta, i32 count,
+                                                  f32 duration, NUMTX *emitter_orientation, NUMTX *particle_orientation,
+                                                  u16 render_priority, i8 timed_flags);
 
 // Moves a hovering craft toward the point FUN_0040e510 picks for it: steers
 // its velocity, banks and spins it, draws the trail and debris sprays.
