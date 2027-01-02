@@ -1050,7 +1050,7 @@ struct Unk_VtObj2 {
     struct Unk_Vt2 *vt;
 };
 
-void FUN_005314d0(i32 a, i32 b, i32 c, i32 d, Unk_VtObj2 *o) {
+void d3dVBLock(i32 a, i32 b, i32 c, i32 d, Unk_VtObj2 *o) {
     PCDeviceLastResult = o->vt->fn(o, a, b, c, d);
 }
 

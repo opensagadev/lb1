@@ -1163,7 +1163,7 @@ void CD3DCore::FUN_0052b3d0(char flag) {
 }
 
 struct Unk_VtObj2;
-void FUN_005314d0(i32 a, i32 b, i32 c, i32 d, Unk_VtObj2 *o);
+void d3dVBLock(i32 a, i32 b, i32 c, i32 d, Unk_VtObj2 *o);
 struct Unk_VtObj;
 i32 FUN_00531500(Unk_VtObj *o);
 
@@ -1186,7 +1186,7 @@ void CD3DCore::FUN_0052b450(f32 *mtx, f32 fov, f32 width, f32 depth, f32 farDept
         w = half * width;
         r = farDepth / depth;
         lock = 0;
-        FUN_005314d0(0, 0, (i32)&lock, 0x2000, *(Unk_VtObj2 **)((u8 *)this + 0x6b8));
+        d3dVBLock(0, 0, (i32)&lock, 0x2000, *(Unk_VtObj2 **)((u8 *)this + 0x6b8));
         v = lock;
         ((NUVEC4 *)v)[0].SetXYZW(-w, -half, depth, 1.0f);
         ((NUVEC4 *)v)[1].SetXYZW(-w, half, depth, 1.0f);
@@ -1712,7 +1712,7 @@ extern i32 PS2_VCNTR_Y;
 struct Unk_VtObj;
 struct Unk_VtObj2;
 struct nueffecttex_s;
-void FUN_005314d0(i32 a, i32 b, i32 c, i32 d, Unk_VtObj2 *o);
+void d3dVBLock(i32 a, i32 b, i32 c, i32 d, Unk_VtObj2 *o);
 i32 FUN_00531500(Unk_VtObj *o);
 void FUN_00531510(i32 a, i32 b, i32 c, i32 d, Unk_VtObj2 *o);
 i32 FUN_00531540(Unk_VtObj *o);
@@ -1839,7 +1839,7 @@ void CD3DCore::FUN_0052c210() {
     PCDeviceCreateVertexBuffer(0x48, 8, 0, 0, (void **)(p + 0x690));
     {
         void *ptr = 0;
-        FUN_005314d0(0, 0x48, (i32)&ptr, 0, *(Unk_VtObj2 **)(p + 0x690));
+        d3dVBLock(0, 0x48, (i32)&ptr, 0, *(Unk_VtObj2 **)(p + 0x690));
         NuMemCpy(ptr, v, 0x48);
         FUN_00531500(*(Unk_VtObj **)(p + 0x690));
     }
@@ -1850,7 +1850,7 @@ void CD3DCore::FUN_0052c210() {
         f32 half_y = half_x;
         PCDeviceCreateVertexBuffer(0x360, 8, 0, 0, (void **)(p + 0x694));
         u8 *ptr = 0;
-        FUN_005314d0(0, 0, (i32)&ptr, 0, *(Unk_VtObj2 **)(p + 0x694));
+        d3dVBLock(0, 0, (i32)&ptr, 0, *(Unk_VtObj2 **)(p + 0x694));
         for (u32 offset = 0; offset != 0x360; offset += 0x48) {
             f32 sx = -0.5f / half_x;
             f32 sy = 1.0f / half_y;
@@ -1890,7 +1890,7 @@ void CD3DCore::FUN_0052c210() {
         PCDeviceCreateVertexBuffer(*(u32 *)(p + 0x6c4) * 24, 8, 0, 0, (void **)(p + 0x698));
         PCDeviceCreateIndexBuffer(*(u32 *)(p + 0x6c8) * 6, 8, 0x65, 0, (void **)(p + 0x69c), 0);
         f32 *ptr = 0;
-        FUN_005314d0(0, *(u32 *)(p + 0x6c4) * 24, (i32)&ptr, 0, *(Unk_VtObj2 **)(p + 0x698));
+        d3dVBLock(0, *(u32 *)(p + 0x6c4) * 24, (i32)&ptr, 0, *(Unk_VtObj2 **)(p + 0x698));
         {
             f32 *vtx = ptr;
             for (u32 y = 0; y != *(u32 *)(p + 0x6bc) + 1; y++) {
@@ -1938,7 +1938,7 @@ void CD3DCore::FUN_0052c210() {
         PCDeviceCreateVertexBuffer(0x108, 8, 0, 0, (void **)(p + 0x6a0));
         PCDeviceCreateIndexBuffer(*(u32 *)(p + 0x6d0) * 6, 8, 0x65, 0, (void **)(p + 0x6a4), 0);
         f32 *ptr = 0;
-        FUN_005314d0(0, *(u32 *)(p + 0x6cc) * 12, (i32)&ptr, 0, *(Unk_VtObj2 **)(p + 0x6a0));
+        d3dVBLock(0, *(u32 *)(p + 0x6cc) * 12, (i32)&ptr, 0, *(Unk_VtObj2 **)(p + 0x6a0));
         {
             Unk52c210Vec3 *vtx = (Unk52c210Vec3 *)ptr;
             for (i = 0; i < 20; i++) {
@@ -1978,7 +1978,7 @@ void CD3DCore::FUN_0052c210() {
         PCDeviceCreateVertexBuffer(0x60, 8, 0, 0, (void **)(p + 0x6a8));
         PCDeviceCreateIndexBuffer(*(u32 *)(p + 0x6d8) * 6, 8, 0x65, 0, (void **)(p + 0x6ac), 0);
         f32 *ptr = 0;
-        FUN_005314d0(0, *(u32 *)(p + 0x6d4) * 12, (i32)&ptr, 0, *(Unk_VtObj2 **)(p + 0x6a8));
+        d3dVBLock(0, *(u32 *)(p + 0x6d4) * 12, (i32)&ptr, 0, *(Unk_VtObj2 **)(p + 0x6a8));
         {
             Unk52c210Vec4 *src = g_unk0094d200;
             Unk52c210Vec3 *vtx = (Unk52c210Vec3 *)ptr;
@@ -1999,7 +1999,7 @@ void CD3DCore::FUN_0052c210() {
         PCDeviceCreateVertexBuffer(0x6300, 8, 0, 0, (void **)(p + 0x6b0));
         PCDeviceCreateIndexBuffer(0x3174, 8, 0x65, 0, (void **)r6b4, 0);
         f32 *ptr = 0;
-        FUN_005314d0(0, 0, (i32)&ptr, 0, *(Unk_VtObj2 **)(p + 0x6b0));
+        d3dVBLock(0, 0, (i32)&ptr, 0, *(Unk_VtObj2 **)(p + 0x6b0));
         const f64 radius = 1.0;
         {
             Unk52c210Vec3 *vtx = (Unk52c210Vec3 *)ptr;

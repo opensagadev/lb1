@@ -13,84 +13,84 @@ struct HINT_s;
 struct Unk40c450Obj;
 struct Unk5cc8e0Obj;
 i32 PlayerToggle_UpdateHint(HINT_s *hint);
-i32 FUN_005aae60(void);
-i32 FUN_00649e90(void);
+i32 Grapples_UpdateHint(void);
+i32 Tightrope_UpdateHint(void);
 i32 Singals_UpdateHint(i16 *type);
-i32 FUN_00641530(i16 *id);
+i32 Suits_UpdateHint(i16 *id);
 i32 Tag_UpdateHint(HINT_s *hint);
 i32 Batarang_UpdateHint(void *hint);
 i32 Fire_UpdateHint(HINT_s *hint);
-i32 FUN_004910e0(i16 *arg);
-i32 FUN_0062bbd0(i16 *id);
-i32 FUN_005d0a40(void);
-i32 Unk_004ffa50(u16 *action);
-i32 FUN_005cc8e0(Unk5cc8e0Obj *obj);
-i32 FUN_0060b9c0(void);
-i32 FUN_00646eb0(GameObject_s *obj);
+i32 GizPanel_UpdateHint(i16 *arg);
+i32 SecurityDoors_UpdateHint(i16 *id);
+i32 DoubleJump_UpdateHint(void);
+i32 Transform_UpdateHint(u16 *action);
+i32 GizBuildIts_UpdateHint(Unk5cc8e0Obj *obj);
+i32 PushBlocks_UpdateHint(void);
+i32 SuperCarry_UpdateHint(GameObject_s *obj);
 i32 Levers_UpdateHint(void *hint);
-i32 FUN_0040c450(Unk40c450Obj *o);
-i32 Unk_005f9ee0(void);
-i32 Unk5b9880(void);
-i32 Unk_PlayerHasPickupType(void);
-i32 FUN_00510f50(void);
-i32 FUN_00418980(i16 *ability);
-i32 FUN_004fdfa0(i16 *id);
+i32 Attracto_UpdateHint(Unk40c450Obj *o);
+i32 Goop_UpdateHint(void);
+i32 PushObstacles_UpdateHint(void);
+i32 Freeze_UpdateHint(void);
+i32 StompyRobot_UpdateHint(void);
+i32 CableUpdate_Hint(i16 *ability);
+i32 TorpedoUpdate_Hint(i16 *id);
 
 HINT g_unk0093bde8[59] = {
     {{400, 0, -1, 0, 7.5f}, 15.0f, {(i32(*)(HINT *))PlayerToggle_UpdateHint}, 0, {0, 0, 0}, 0.0f},
-    {{401, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))FUN_005aae60}, 0, {0, 0, 0}, 0.0f},
-    {{402, 0, -1, 0, 5.0f}, 10.0f, {(i32(*)(HINT *))FUN_00649e90}, 0, {0, 0, 0}, 0.0f},
+    {{401, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))Grapples_UpdateHint}, 0, {0, 0, 0}, 0.0f},
+    {{402, 0, -1, 0, 5.0f}, 10.0f, {(i32(*)(HINT *))Tightrope_UpdateHint}, 0, {0, 0, 0}, 0.0f},
     {{403, 1, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))Singals_UpdateHint}, 0, {0, 0, 0}, 0.0f},
     {{404, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))Singals_UpdateHint}, 0, {0, 0, 0}, 0.0f},
     {{405, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))Singals_UpdateHint}, 0, {0, 0, 0}, 0.0f},
-    {{406, 0, -1, 0, 10.0f}, 10.0f, {(i32(*)(HINT *))FUN_00641530}, 0, {0, 0, 0}, 0.0f},
-    {{407, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))FUN_00641530}, 0, {0, 0, 0}, 0.0f},
+    {{406, 0, -1, 0, 10.0f}, 10.0f, {(i32(*)(HINT *))Suits_UpdateHint}, 0, {0, 0, 0}, 0.0f},
+    {{407, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))Suits_UpdateHint}, 0, {0, 0, 0}, 0.0f},
     {{408, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))Tag_UpdateHint}, 0, {0, 0, 0}, 0.0f},
     {{410, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))Tag_UpdateHint}, 0, {0, 0, 0}, 0.0f},
     {{411, 0, -1, 0, 7.5f}, 30.0f, {(i32(*)(HINT *))Batarang_UpdateHint}, 0, {0, 0, 0}, 0.0f},
     {{434, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))Fire_UpdateHint}, 0, {0, 0, 0}, 0.0f},
-    {{435, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))FUN_004910e0}, 0, {0, 0, 0}, 0.0f},
-    {{436, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))FUN_0062bbd0}, 0, {0, 0, 0}, 0.0f},
-    {{437, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))FUN_005d0a40}, 0, {0, 0, 0}, 0.0f},
+    {{435, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))GizPanel_UpdateHint}, 0, {0, 0, 0}, 0.0f},
+    {{436, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))SecurityDoors_UpdateHint}, 0, {0, 0, 0}, 0.0f},
+    {{437, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))DoubleJump_UpdateHint}, 0, {0, 0, 0}, 0.0f},
     {{438, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))Fire_UpdateHint}, 0, {0, 0, 0}, 0.0f},
-    {{439, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))Unk_004ffa50}, 0, {0, 0, 0}, 0.0f},
-    {{420, 1, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))FUN_005cc8e0}, 0, {0, 0, 0}, 0.0f},
+    {{439, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))Transform_UpdateHint}, 0, {0, 0, 0}, 0.0f},
+    {{420, 1, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))GizBuildIts_UpdateHint}, 0, {0, 0, 0}, 0.0f},
     {{421, 1, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))Tag_UpdateHint}, 0, {0, 0, 0}, 0.0f},
     {{422, 1, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))Tag_UpdateHint}, 0, {0, 0, 0}, 0.0f},
-    {{424, 1, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))FUN_0060b9c0}, 0, {0, 0, 0}, 0.0f},
-    {{425, 1, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))FUN_00646eb0}, 0, {0, 0, 0}, 0.0f},
+    {{424, 1, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))PushBlocks_UpdateHint}, 0, {0, 0, 0}, 0.0f},
+    {{425, 1, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))SuperCarry_UpdateHint}, 0, {0, 0, 0}, 0.0f},
     {{426, 1, -1, 0, 10.0f}, 10.0f, {(i32(*)(HINT *))Levers_UpdateHint}, 0, {0, 0, 0}, 0.0f},
-    {{409, 1, -1, 0, 10.0f}, 10.0f, {(i32(*)(HINT *))FUN_00641530}, 0, {0, 0, 0}, 0.0f},
-    {{427, 1, -1, 0, 10.0f}, 10.0f, {(i32(*)(HINT *))FUN_00641530}, 0, {0, 0, 0}, 0.0f},
-    {{428, 1, -1, 0, 10.0f}, 10.0f, {(i32(*)(HINT *))FUN_00641530}, 0, {0, 0, 0}, 0.0f},
-    {{429, 1, -1, 0, 10.0f}, 10.0f, {(i32(*)(HINT *))FUN_00641530}, 0, {0, 0, 0}, 0.0f},
-    {{430, 1, -1, 0, 10.0f}, 10.0f, {(i32(*)(HINT *))FUN_00641530}, 0, {0, 0, 0}, 0.0f},
-    {{431, 1, -1, 0, 10.0f}, 10.0f, {(i32(*)(HINT *))FUN_00641530}, 0, {0, 0, 0}, 0.0f},
-    {{432, 1, -1, 0, 10.0f}, 10.0f, {(i32(*)(HINT *))FUN_00641530}, 0, {0, 0, 0}, 0.0f},
-    {{419, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))FUN_0040c450}, 0, {0, 0, 0}, 0.0f},
-    {{433, 0, -1, 0, 6.0f}, 5.0f, {(i32(*)(HINT *))Unk_005f9ee0}, 0, {0, 0, 0}, 0.0f},
+    {{409, 1, -1, 0, 10.0f}, 10.0f, {(i32(*)(HINT *))Suits_UpdateHint}, 0, {0, 0, 0}, 0.0f},
+    {{427, 1, -1, 0, 10.0f}, 10.0f, {(i32(*)(HINT *))Suits_UpdateHint}, 0, {0, 0, 0}, 0.0f},
+    {{428, 1, -1, 0, 10.0f}, 10.0f, {(i32(*)(HINT *))Suits_UpdateHint}, 0, {0, 0, 0}, 0.0f},
+    {{429, 1, -1, 0, 10.0f}, 10.0f, {(i32(*)(HINT *))Suits_UpdateHint}, 0, {0, 0, 0}, 0.0f},
+    {{430, 1, -1, 0, 10.0f}, 10.0f, {(i32(*)(HINT *))Suits_UpdateHint}, 0, {0, 0, 0}, 0.0f},
+    {{431, 1, -1, 0, 10.0f}, 10.0f, {(i32(*)(HINT *))Suits_UpdateHint}, 0, {0, 0, 0}, 0.0f},
+    {{432, 1, -1, 0, 10.0f}, 10.0f, {(i32(*)(HINT *))Suits_UpdateHint}, 0, {0, 0, 0}, 0.0f},
+    {{419, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))Attracto_UpdateHint}, 0, {0, 0, 0}, 0.0f},
+    {{433, 0, -1, 0, 6.0f}, 5.0f, {(i32(*)(HINT *))Goop_UpdateHint}, 0, {0, 0, 0}, 0.0f},
     {{440, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))Fire_UpdateHint}, 0, {0, 0, 0}, 0.0f},
-    {{441, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))Unk_004ffa50}, 0, {0, 0, 0}, 0.0f},
-    {{443, 0, -1, 0, 10.0f}, 10.0f, {(i32(*)(HINT *))FUN_00641530}, 0, {0, 0, 0}, 0.0f},
-    {{444, 0, -1, 0, 10.0f}, 10.0f, {(i32(*)(HINT *))FUN_00641530}, 0, {0, 0, 0}, 0.0f},
-    {{447, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))Unk5b9880}, 0, {0, 0, 0}, 0.0f},
+    {{441, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))Transform_UpdateHint}, 0, {0, 0, 0}, 0.0f},
+    {{443, 0, -1, 0, 10.0f}, 10.0f, {(i32(*)(HINT *))Suits_UpdateHint}, 0, {0, 0, 0}, 0.0f},
+    {{444, 0, -1, 0, 10.0f}, 10.0f, {(i32(*)(HINT *))Suits_UpdateHint}, 0, {0, 0, 0}, 0.0f},
+    {{447, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))PushObstacles_UpdateHint}, 0, {0, 0, 0}, 0.0f},
     {{446, 0, -1, 0, 7.5f}, 10.0f, {0}, 0, {0, 0, 0}, 0.0f},
-    {{445, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))Unk_PlayerHasPickupType}, 0, {0, 0, 0}, 0.0f},
+    {{445, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))Freeze_UpdateHint}, 0, {0, 0, 0}, 0.0f},
     {{412, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))Fire_UpdateHint}, 0, {0, 0, 0}, 0.0f},
     {{413, 0, -1, 0, 7.5f}, 10.0f, {0}, 0, {0, 0, 0}, 0.0f},
     {{448, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))Fire_UpdateHint}, 0, {0, 0, 0}, 0.0f},
     {{449, 1, -1, 0, 7.5f}, 10.0f, {0}, 0, {0, 0, 0}, 0.0f},
-    {{487, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))FUN_00510f50}, 0, {0, 0, 0}, 0.0f},
+    {{487, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))StompyRobot_UpdateHint}, 0, {0, 0, 0}, 0.0f},
     {{488, 0, -1, 0, 7.5f}, 10.0f, {0}, 0, {0, 0, 0}, 0.0f},
-    {{489, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))FUN_00418980}, 0, {0, 0, 0}, 0.0f},
-    {{490, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))FUN_00418980}, 0, {0, 0, 0}, 0.0f},
-    {{492, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))FUN_00418980}, 0, {0, 0, 0}, 0.0f},
-    {{493, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))FUN_004fdfa0}, 0, {0, 0, 0}, 0.0f},
-    {{494, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))FUN_004fdfa0}, 0, {0, 0, 0}, 0.0f},
-    {{495, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))FUN_00418980}, 0, {0, 0, 0}, 0.0f},
-    {{496, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))FUN_004fdfa0}, 0, {0, 0, 0}, 0.0f},
+    {{489, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))CableUpdate_Hint}, 0, {0, 0, 0}, 0.0f},
+    {{490, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))CableUpdate_Hint}, 0, {0, 0, 0}, 0.0f},
+    {{492, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))CableUpdate_Hint}, 0, {0, 0, 0}, 0.0f},
+    {{493, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))TorpedoUpdate_Hint}, 0, {0, 0, 0}, 0.0f},
+    {{494, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))TorpedoUpdate_Hint}, 0, {0, 0, 0}, 0.0f},
+    {{495, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))CableUpdate_Hint}, 0, {0, 0, 0}, 0.0f},
+    {{496, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))TorpedoUpdate_Hint}, 0, {0, 0, 0}, 0.0f},
     {{497, 0, -1, 0, 7.5f}, 10.0f, {0}, 0, {0, 0, 0}, 0.0f},
-    {{498, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))FUN_004fdfa0}, 0, {0, 0, 0}, 0.0f},
+    {{498, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))TorpedoUpdate_Hint}, 0, {0, 0, 0}, 0.0f},
     {{499, 0, -1, 0, 7.5f}, 10.0f, {0}, 0, {0, 0, 0}, 0.0f},
     {{380, 0, -1, 0, 7.5f}, 10.0f, {0}, 0, {0, 0, 0}, 0.0f},
     {{381, 0, -1, 0, 7.5f}, 10.0f, {0}, 0, {0, 0, 0}, 0.0f},

@@ -406,7 +406,7 @@ f32 NuInfiniteLineToPointDistSqrEx(NUVEC *start, NUVEC *end, NUVEC *point, NUVEC
     return distance;
 }
 
-f32 FUN_00691510(NUVEC *start, NUVEC *end, NUVEC *point) {
+f32 NuInfiniteLineToPointDistSqr(NUVEC *start, NUVEC *end, NUVEC *point) {
     return NuInfiniteLineToPointDistSqrEx(start, end, point, NULL);
 }
 

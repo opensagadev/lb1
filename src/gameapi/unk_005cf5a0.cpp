@@ -645,7 +645,7 @@ i32 FUN_005d08f0(struct GameObject_s *object) {
 
 extern GameObject_s *Player[8];
 
-i32 FUN_005d0a40(void) {
+i32 DoubleJump_UpdateHint(void) {
     GameObject_s *obj = ((Player[0]) && (Player[0]->p54->game_character->flags13c & (0x400000)))   ? Player[0]
                         : ((Player[1]) && (Player[1]->p54->game_character->flags13c & (0x400000))) ? Player[1]
                                                                                                    : 0;
@@ -774,7 +774,7 @@ u16 GamePad_InputAngle(GameObject_s *object, GAMEPAD_s *pad);
 void StartQuickShoot(GameObject_s *o, i32 action);
 void UpdateLastSafePosition(GameObject_s *object);
 void GameCam_Blend(GAMECAMERA_s *camera, f32 duration, f32 curve, i32 mode);
-void FUN_005a02e0(i32 sfx_id, GameObject_s *obj, nuvec_s *position, i32 unused);
+void PlaySabreSfx(i32 sfx_id, GameObject_s *obj, nuvec_s *position, i32 unused);
 u8 Unk5a6500_TestBits(TECHNO_s *obj, u8 mask);
 void FUN_005a6730(TECHNO_s *t, GameObject_s *o);
 void Hint_SetComplete(i32 id);
@@ -783,7 +783,7 @@ i32 Unk_00607110(GameObject_s *obj, i32 flag);
 void FastWeaponOut(GameObject_s *object, i32 force_sound);
 void FastWeaponIn(GameObject_s *object, i32 force_sound);
 void FUN_0063a570(GameObject_s *o, u8 v);
-void FUN_0063a5f0(GameObject_s *obj);
+void StartHold(GameObject_s *obj);
 void FUN_00659f80(GameObject_s *object);
 void FUN_00439bf0(GameObject_s *obj, nuvec_s *pos, i32 flag);
 extern u32 g_unk0095e730;
@@ -934,7 +934,7 @@ void JumpCode(GameObject_s *object, i32 jump_pressed, i32 jump_held, u32 animati
                 FUN_0063a570(object, 1);
             }
             if ((object->character_context == g_unk0095f514 || object->character_context == g_unk0095f518) && action_held != 0) {
-                FUN_0063a5f0(object);
+                StartHold(object);
                 return;
             }
             object->character_context = -1;
@@ -1219,7 +1219,7 @@ void JumpCode(GameObject_s *object, i32 jump_pressed, i32 jump_held, u32 animati
              object->action_movement_state == 1 || object->action_movement_state == 2) &&
             g_unk009609bc != -1 && object->p50->animations[g_unk009609bc] != 0) {
             if (FUN_005d0280(object, g_unk0095fbdc) != 0) {
-                FUN_005a02e0(0, object, 0, 0);
+                PlaySabreSfx(0, object, 0, 0);
                 if (object->action_movement_state == 1 || object->action_movement_state == 2) {
                     ResetAnimPacket((ANIMPACKET_s *)&object->anim_time, -1);
                     if (object->action_movement_state == 2 && (object->context_variant_flags & 0x2000) == 0) {

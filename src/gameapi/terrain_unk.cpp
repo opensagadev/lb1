@@ -215,7 +215,7 @@ extern AreaLevelLoad LevelLoad[];
 extern LEVELDATA *LDataList;
 
 // from saga-pc legoapi/worldinfo.cpp LevelStreaming_Update
-i32 FUN_005c83f0(WORLDINFO_s *world) {
+i32 LevelStreaming_FindDestination(WORLDINFO_s *world) {
     i32 other_level = -1;
     CUTINFO_s *cut;
     nuvec_s position;
@@ -294,14 +294,14 @@ void LevelStreaming_DrawDebugText(int idx, float time) {
 extern LEVELDATA *NewLData;
 extern i32 g_unk00aca6d8;
 extern TIMER g_unk00a94ff0;
-extern i32 FUN_005fa130(i32 area);
+extern i32 Area_AllowLevelStreaming(i32 area);
 
 void LevelStreaming_DrawDebugDestination(WORLDINFO_s *world) {
     char buf[256];
     i32 idx;
     if (g_unk009c9c28 != 0 && NewLData == 0 && world->area != NULL && (world->area->flags & 8) == 0) {
-        if (FUN_005fa130(world->area->index) != 0 && ((world->current_level->flags & 0x1000000) == 0 || g_unk00aca6d8 == 0)) {
-            idx = FUN_005c83f0(world);
+        if (Area_AllowLevelStreaming(world->area->index) != 0 && ((world->current_level->flags & 0x1000000) == 0 || g_unk00aca6d8 == 0)) {
+            idx = LevelStreaming_FindDestination(world);
             if (idx != -1) {
                 NuSPrintf(buf, "''%s''", LDataList[idx].dir + 0x40);
                 Text3D(buf, (f32)NuSinApprox((u16)(i32)(NuFmod(g_unk00a94ff0.time_elapsed, 0.479f) / (f64)0.479f * 65536.0)) * (f64)0.035f,
@@ -841,7 +841,7 @@ void WorldInfo_Activate(void) {
 }
 
 // from saga-pc legoapi/worldinfo.cpp WorldInfo_Reset
-i32 FUN_005c9600(WORLDINFO_s *world, i32 level_index) {
+i32 WorldInfo_Reset(WORLDINFO_s *world, i32 level_index) {
     if (world->loaded != 0 && world->level_idx == level_index && LDataList[level_index].area_index != -1 && g_unk009c9e34 == 0) {
         return 0;
     }
@@ -898,8 +898,8 @@ extern int g_unk00ac934c;
 
 void WorldInfo_ClearAllIfScreenFaded(void) {
     if ((int)LastLData == (int)TITLES_LDATA || g_unk009c9e34 != 0 || g_unk009619c4 != g_unk00ac934c || g_unk0093ff40 == 0) {
-        FUN_005c9600(WorldInfo, -1);
-        FUN_005c9600(&WorldInfo[1], -1);
+        WorldInfo_Reset(WorldInfo, -1);
+        WorldInfo_Reset(&WorldInfo[1], -1);
         g_unk0095f8a8 = -1;
     }
 }
@@ -914,14 +914,14 @@ void FUN_005c9840(i32 unused) {
     PCDeviceSetDefaultRenderStates();
     NudxFw_D3DEndCriticalSection();
     i32 a = g_unk009619c4;
-    if (a == -1 || (!(ADataList[a].flags & 8) && FUN_005fa130(a) != 0)) {
+    if (a == -1 || (!(ADataList[a].flags & 8) && Area_AllowLevelStreaming(a) != 0)) {
         if (LWORLD == WORLD) {
             LWORLD = (LWORLD == WorldInfo) ? &WorldInfo[1] : &WorldInfo[0];
         }
     } else {
         LWORLD = &WorldInfo[0];
     }
-    if (FUN_005c9600(LWORLD, g_unk00ab29d0.target) != 0) {
+    if (WorldInfo_Reset(LWORLD, g_unk00ab29d0.target) != 0) {
         g_unk00ab29d0.current = g_unk00ab29d0.target;
         WorldInfo_Load(LWORLD);
     }
@@ -949,7 +949,7 @@ void FUN_005c9900(WORLDINFO_s *w) {
     if ((area->flags & 8) != 0) {
         return;
     }
-    if (FUN_005fa130(area->index) == 0) {
+    if (Area_AllowLevelStreaming(area->index) == 0) {
         return;
     }
     if (NewLData != 0) {
@@ -963,7 +963,7 @@ void FUN_005c9900(WORLDINFO_s *w) {
     }
     g_unk0095f89c = -1;
     if (g_unk00ab29e4 == 0) {
-        g_unk0095f89c = FUN_005c83f0(w);
+        g_unk0095f89c = LevelStreaming_FindDestination(w);
     }
     if (g_unk00ab29d0.current == -1 && bgGetProcActive() == 0 && g_unk0095f89c != -1 && g_unk0095f89c != WorldInfo_OtherLevel(w) &&
         LDataList[g_unk0095f89c].area_index == w->area_index) {

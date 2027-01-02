@@ -1186,7 +1186,7 @@ extern i32 g_unk029dbd38;
 extern i32 g_unk029dbd40;
 extern i32 g_unk00b0aab8[];
 
-void FUN_006ef3a0(i32 cs);
+void NuPrimSetCoordinateSystem(i32 cs);
 void FUN_006f5af0(u32 primitive_type, u32 vertex_format, struct PrimMtl *material);
 void FUN_006f5c90(u32 primitive_type, u32 vertex_format, struct PrimMtl *material, struct DLMtx *world_matrix);
 void NuPrim2DAddXYZ(f32 x, f32 y, f32 z);
@@ -1244,7 +1244,7 @@ void OccluderSet::RenderOccluders(bool depth_only) const {
     u32 colour;
     if (queries_prepared) {
         g_unk029dbd40++;
-        FUN_006ef3a0(1);
+        NuPrimSetCoordinateSystem(1);
         FUN_006f5af0(12, 5, (struct PrimMtl *)material);
         for (u32 i = 0; i != count; ++i) {
             if (indices[i] == 0xffffffffu) {
@@ -1270,7 +1270,7 @@ void OccluderSet::RenderOccluders(bool depth_only) const {
         }
         NuPrimFlushCount();
         g_unk029dbd40--;
-        FUN_006ef3a0(g_unk00b0aab8[g_unk029dbd40]);
+        NuPrimSetCoordinateSystem(g_unk00b0aab8[g_unk029dbd40]);
     } else {
         FUN_006f5c90(12, 5, (struct PrimMtl *)material, 0);
         for (u32 i = 0; i != count; ++i) {

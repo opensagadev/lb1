@@ -49,7 +49,7 @@ void SockParCamDistToTargetXZ(NUFPAR *parser, void *);
 void SockParCamPullBackYRef(NUFPAR *, void *);
 void SockParCamDistToTarget(NUFPAR *parser, void *);
 void SockParCamDistRatio(NUFPAR *parser, void *);
-void FUN_00680780(NUFPAR *parser, void *);
+void SockParIgnore(NUFPAR *parser, void *);
 void SockParYLimits(NUFPAR *, void *);
 void SockParTurnOff(NUFPAR *, void *);
 i32 SockParseName(NUFPAR *parser, void *);
@@ -65,17 +65,17 @@ void SockParMisc1(NUFPAR *, void *);
 void SockParMisc2(NUFPAR *, void *);
 void SockParObj(NUFPAR *parser, void *);
 void SockParBlend(NUFPAR *parser, void *);
-void Unk_006809e0(NUFPAR *parser, void *);
-void Unk_00680a00(NUFPAR *parser, void *);
-void Unk_00680a20(NUFPAR *parser, void *);
+void SockCamATSTLIFT(NUFPAR *parser, void *);
+void SockCamATSTDIST(NUFPAR *parser, void *);
+void SockCamATSTCAMRANGE(NUFPAR *parser, void *);
 void Unk_00680a40(NUFPAR *parser, void *);
 void Unk_00680a60(NUFPAR *parser, void *);
-void Unk_00680a80(NUFPAR *parser, void *);
+void SockCamCAMERARAYTILTDIST(NUFPAR *parser, void *);
 void SockCamATSTTILT(NUFPAR *parser, void *);
 void SockCamATSTTILTRATE(NUFPAR *parser, void *);
-void Unk_00680ae0(NUFPAR *parser, void *);
-void Unk_00680b00(NUFPAR *, void *);
-void Unk_00680b10(NUFPAR *parser, void *);
+void SockManCam_MAX_Y(NUFPAR *parser, void *);
+void SockTerrainCamInActive(NUFPAR *, void *);
+void SockMaxPOICamBackoffDist(NUFPAR *parser, void *);
 i32 SockParCamCutPlayerReset(NUFPAR *parser, void *);
 void SockGameCallback(NUFPAR *parser, void *);
 
@@ -129,7 +129,7 @@ NUFPCOMJMP SockSys_ConfigKeywords[] = {
     {"cam_pullback_yref", (void (*)(NUFPAR *))SockParCamPullBackYRef},
     {"cam_dist_to_target", (void (*)(NUFPAR *))SockParCamDistToTarget},
     {"cam_dist_ratio", (void (*)(NUFPAR *))SockParCamDistRatio},
-    {"ignore_socks", (void (*)(NUFPAR *))FUN_00680780},
+    {"ignore_socks", (void (*)(NUFPAR *))SockParIgnore},
     {"y_limits", (void (*)(NUFPAR *))SockParYLimits},
     {"turn_off", (void (*)(NUFPAR *))SockParTurnOff},
     {"name", (void (*)(NUFPAR *))SockParseName},
@@ -145,17 +145,17 @@ NUFPCOMJMP SockSys_ConfigKeywords[] = {
     {"set_misc_2", (void (*)(NUFPAR *))SockParMisc2},
     {"obj", (void (*)(NUFPAR *))SockParObj},
     {"blend", (void (*)(NUFPAR *))SockParBlend},
-    {"CamCharCloseLift", (void (*)(NUFPAR *))Unk_006809e0},
-    {"CamMinDist", (void (*)(NUFPAR *))Unk_00680a00},
-    {"CamRangeOfEffect", (void (*)(NUFPAR *))Unk_00680a20},
+    {"CamCharCloseLift", (void (*)(NUFPAR *))SockCamATSTLIFT},
+    {"CamMinDist", (void (*)(NUFPAR *))SockCamATSTDIST},
+    {"CamRangeOfEffect", (void (*)(NUFPAR *))SockCamATSTCAMRANGE},
     {"CamTiltAngChange", (void (*)(NUFPAR *))Unk_00680a40},
     {"CamTiltAngRate", (void (*)(NUFPAR *))Unk_00680a60},
-    {"CamTiltDist", (void (*)(NUFPAR *))Unk_00680a80},
+    {"CamTiltDist", (void (*)(NUFPAR *))SockCamCAMERARAYTILTDIST},
     {"CamTiltHeight", (void (*)(NUFPAR *))SockCamATSTTILT},
     {"ManCam_MAX_X", (void (*)(NUFPAR *))SockCamATSTTILTRATE},
-    {"ManCam_MAX_Y", (void (*)(NUFPAR *))Unk_00680ae0},
-    {"TerrainCamInActive", (void (*)(NUFPAR *))Unk_00680b00},
-    {"MaxPoiCamBackoffDist", (void (*)(NUFPAR *))Unk_00680b10},
+    {"ManCam_MAX_Y", (void (*)(NUFPAR *))SockManCam_MAX_Y},
+    {"TerrainCamInActive", (void (*)(NUFPAR *))SockTerrainCamInActive},
+    {"MaxPoiCamBackoffDist", (void (*)(NUFPAR *))SockMaxPOICamBackoffDist},
     {"CamCutPlayerReset", (void (*)(NUFPAR *))SockParCamCutPlayerReset},
     {"GAME", (void (*)(NUFPAR *))SockGameCallback},
     {0, 0},
@@ -1288,7 +1288,7 @@ void SockParMisc2(NUFPAR *, void *) {
     sockpar_sock->flags |= 0x1000;
 }
 
-void FUN_00680780(NUFPAR *parser, void *) {
+void SockParIgnore(NUFPAR *parser, void *) {
     while (NuFParGetWord(parser) != 0) {
         int n = NuAToI(parser->word_buf);
         *(u32 *)((u8 *)sockpar_sock + 0xdc + (n / 32) * 4) |= 1 << (n & 31);
@@ -1355,15 +1355,15 @@ void SockParBlend(NUFPAR *parser, void *) {
     sockpar_sock->blend_entries[sockpar_sock->blend_count++].value = (u8)value;
 }
 
-void Unk_006809e0(NUFPAR *parser, void *) {
+void SockCamATSTLIFT(NUFPAR *parser, void *) {
     sockpar_sock->f108 = NuFParGetFloat(parser);
 }
 
-void Unk_00680a00(NUFPAR *parser, void *) {
+void SockCamATSTDIST(NUFPAR *parser, void *) {
     sockpar_sock->f10c = NuFParGetFloat(parser);
 }
 
-void Unk_00680a20(NUFPAR *parser, void *) {
+void SockCamATSTCAMRANGE(NUFPAR *parser, void *) {
     sockpar_sock->f110 = NuFParGetFloat(parser);
 }
 
@@ -1375,7 +1375,7 @@ void Unk_00680a60(NUFPAR *parser, void *) {
     sockpar_sock->f118 = NuFParGetFloat(parser);
 }
 
-void Unk_00680a80(NUFPAR *parser, void *) {
+void SockCamCAMERARAYTILTDIST(NUFPAR *parser, void *) {
     sockpar_sock->f11c = NuFParGetFloat(parser);
 }
 
@@ -1399,15 +1399,15 @@ void SockCamATSTTILTRATE(NUFPAR *parser, void *) {
     sockpar_sock->camera_tilt_angle_rate = NuFParGetFloat(parser);
 }
 
-void Unk_00680ae0(NUFPAR *parser, void *) {
+void SockManCam_MAX_Y(NUFPAR *parser, void *) {
     sockpar_sock->f128 = NuFParGetFloat(parser);
 }
 
-void Unk_00680b00(NUFPAR *, void *) {
+void SockTerrainCamInActive(NUFPAR *, void *) {
     sockpar_sock->f12c = 1;
 }
 
-void Unk_00680b10(NUFPAR *parser, void *) {
+void SockMaxPOICamBackoffDist(NUFPAR *parser, void *) {
     sockpar_sock->f130 = NuFParGetFloat(parser);
 }
 

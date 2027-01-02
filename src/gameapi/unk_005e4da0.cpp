@@ -524,7 +524,7 @@ i32 FUN_005e5490(Unk005e5490A *a, Unk005e5490B *b, f32 *out, i32 force) {
     return 1;
 }
 
-i32 FUN_005e5540(GameObject_s *player, TUBE *tube, f32 *out, i32 force) {
+i32 Tube_InCylinder(GameObject_s *player, TUBE *tube, f32 *out, i32 force) {
     if (tube == 0 || player == 0) {
         return 0;
     }
@@ -586,7 +586,7 @@ TUBE *FUN_005e5760(WORLDINFO_s *world, GameObject_s *object, i32 ignore_height) 
 
     if (tube != NULL) {
         for (index = 0; index < world->tube_count; ++index, ++tube) {
-            if (tube->visible && tube->active && !tube->b2 && FUN_005e5540(object, tube, NULL, ignore_height) != 0) {
+            if (tube->visible && tube->active && !tube->b2 && Tube_InCylinder(object, tube, NULL, ignore_height) != 0) {
                 return tube;
             }
         }
@@ -609,7 +609,7 @@ void FUN_005e5820(GameObject_s *obj_, WORLDINFO_s *world) {
         return;
     }
     if (g_unk0095f478 != -1 && obj->character_context == g_unk0095f478 && obj->tube != 0) {
-        if (FUN_005e5540(obj, obj->tube, 0, 0) == 0) {
+        if (Tube_InCylinder(obj, obj->tube, 0, 0) == 0) {
             obj->tube = 0;
         }
         return;
@@ -618,7 +618,7 @@ void FUN_005e5820(GameObject_s *obj_, WORLDINFO_s *world) {
         return;
     }
     if (obj->character_context == g_unk0095f474) {
-        if (FUN_005e5540(obj, obj->tube, 0, 0) == 0) {
+        if (Tube_InCylinder(obj, obj->tube, 0, 0) == 0) {
             obj->character_context = -1;
         }
         return;
@@ -629,7 +629,7 @@ void FUN_005e5820(GameObject_s *obj_, WORLDINFO_s *world) {
     TUBE *t = world->tubes;
     if (t != 0) {
         for (i = 0; i < world->tube_count; i++, t++) {
-            if (t->visible && t->active && !t->b2 && (FUN_005e5540(obj, t, 0, 0) != 0 || (obj->i9c0 == 5 && obj->p9c4 != 0))) {
+            if (t->visible && t->active && !t->b2 && (Tube_InCylinder(obj, t, 0, 0) != 0 || (obj->i9c0 == 5 && obj->p9c4 != 0))) {
                 g_unk00ac64fc = 0;
                 if (!t->b5 && g_unk0095f478 != -1 && obj->character_context == g_unk0095f478) {
                     obj->tube = t;
@@ -652,7 +652,7 @@ void FUN_005e5820(GameObject_s *obj_, WORLDINFO_s *world) {
     }
 }
 
-int FUN_005e59f0(GameObject_s *o) {
+int ObjInTube(GameObject_s *o) {
     if (g_unk0095f474 != -1 && o->character_context == g_unk0095f474 && o->context_object != 0 &&
         (((Unk5e59f0Link *)o->context_object)->flags & 0x10) == 0) {
         return 1;
@@ -697,7 +697,7 @@ void Tubes_Update(void *world_ptr, void *unused, f32 dt) {
                     (GCDataList[object->character_id].flags144 & 0x100000)) {
                     continue;
                 }
-                if (FUN_005e5540(object, tube, &distance, 0) == 0) {
+                if (Tube_InCylinder(object, tube, &distance, 0) == 0) {
                     continue;
                 }
                 nuvec_s *object_pos = &object->collision_position;

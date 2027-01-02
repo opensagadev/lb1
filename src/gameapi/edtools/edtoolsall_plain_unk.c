@@ -227,7 +227,7 @@ typedef struct EdgraSample {
 
 extern f32 NuFsqrt(f32 f);
 f32 NuRandFloatSeeded(u32 *seed);
-f32 *FUN_0067b8f0(f32 *out, struct nuvec_s *pos);
+f32 *NuFadeObjGetAngleTerrainValues(f32 *out, struct nuvec_s *pos);
 
 // from saga-pc gameapi/gameliball.cpp (edgraCalculatePage)
 void edgraCalculatePage(i8 page, i32 calculate_vectors) {
@@ -397,7 +397,7 @@ void edgraCalculatePage(i8 page, i32 calculate_vectors) {
             if (GrassClumps[clump_index].kind == 3) {
                 if (terrain_enabled && calculate_vectors) {
                     f32 tmp[3];
-                    NUVEC terrain = *(NUVEC *)FUN_0067b8f0(tmp, &position);
+                    NUVEC terrain = *(NUVEC *)NuFadeObjGetAngleTerrainValues(tmp, &position);
                     GrassClumps[clump_index].vector_buffer[element] = terrain;
                 }
                 NuMtxSetIdentity(matrix);
@@ -419,7 +419,7 @@ void edgraCalculatePage(i8 page, i32 calculate_vectors) {
             } else {
                 if (terrain_enabled && calculate_vectors) {
                     f32 tmp[3];
-                    NUVEC terrain = *(NUVEC *)FUN_0067b8f0(tmp, &position);
+                    NUVEC terrain = *(NUVEC *)NuFadeObjGetAngleTerrainValues(tmp, &position);
                     GrassClumps[clump_index].vector_buffer[element] = terrain;
                 }
                 NuMtxSetIdentity(matrix);

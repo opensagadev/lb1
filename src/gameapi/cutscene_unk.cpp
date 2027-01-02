@@ -1109,7 +1109,7 @@ NUFPAR *NuFParCreateMem(char *name, char *buffer, i32 size);
 extern f32 g_unk00a94fe4;
 extern nugscn_s *area_scene;
 i32 InStory(void);
-void *FUN_006ce970(char *path, VARIPTR *buf, VARIPTR *buf_end, i32 zero);
+void *NuGCutSceneLoad(char *path, VARIPTR *buf, VARIPTR *buf_end, i32 zero);
 void NuGCutSceneFixUp(void *asset, void *gscene, void *extra, i32 mode);
 void NuGCutSceneFixUpExtra(void *asset, nugscn_s *gscene);
 struct instnugcutscene_s *FUN_006ceec0(void *scene, i32 a, i32 b, char *name, VARIPTR *buf, i32 c, i32 d);
@@ -1149,7 +1149,7 @@ static CUTSYS *CutScenesLoadListed(struct nugscn_s *gscn1, struct nugscn_s *gscn
         if ((cut->flags & 0x10800) != 0 || InStory() != 0 || (LDataList[level].flags & 0xe0) != 0) {
             NuStrCpy(config_path, path);
             NuStrCat(config_path, ".cu2");
-            cut->scene = FUN_006ce970(config_path, buf, buf_end, 0);
+            cut->scene = NuGCutSceneLoad(config_path, buf, buf_end, 0);
             if (cut->scene != NULL) {
                 NuStrCpy(cut->name, (char *)g_unk00aca7f4[i].name);
                 if (cut->skip_level == -1) {
@@ -1251,12 +1251,12 @@ CUTSYS *CutScenes_Load(char *config, struct nugscn_s *gscn1, struct nugscn_s *gs
             NuStrCpy(full_path, "cut\\");
             NuStrCat(full_path, name);
             NuStrCat(full_path, ".cu2");
-            cut->scene = FUN_006ce970(full_path, buf, buf_end, 0);
+            cut->scene = NuGCutSceneLoad(full_path, buf, buf_end, 0);
             if (cut->scene == NULL) {
                 NuStrCpy(full_path, "cut\\");
                 NuStrCat(full_path, name);
                 NuStrCat(full_path, ".cut");
-                cut->scene = FUN_006ce970(full_path, buf, buf_end, 0);
+                cut->scene = NuGCutSceneLoad(full_path, buf, buf_end, 0);
             }
             if (cut->scene != NULL) {
                 i32 separator = NuStrLen(name) - 1;
@@ -1550,15 +1550,15 @@ static void SetStopCutFlags(CUTINFO *cut) {
     PcSetFlag009d48f8(1);
 }
 
-void FUN_006d11d0(struct instnugcutscene_s *inst);
+void instNuGCutSceneEnd(struct instnugcutscene_s *inst);
 
 void FUN_0061b4f0(CUTINFO_s *h) {
     if (h != NULL) {
-        FUN_006d11d0(h->instance);
+        instNuGCutSceneEnd(h->instance);
     }
 }
 
-void FUN_0061b510(CUTINFO_s *h) {
+void CutScene_Stop(CUTINFO_s *h) {
     if (h != NULL) {
         instNuGCutSceneStop(h->instance);
     }
@@ -1606,7 +1606,7 @@ extern f32 FRAMETIME;
 
 extern AREADATA_s *g_unkaca56c;
 extern LEVELDATA_s *CREDITS_LDATA;
-i32 FUN_00648e10(u8 mask, i32 *total);
+i32 Episodes_Completed(u8 mask, i32 *total);
 
 extern LEVELDATA_s *TITLES_LDATA;
 extern LEVELDATA *NewLData;
@@ -1661,7 +1661,7 @@ void CutScene_ResetCharacters(instnugcutscene_s *instance) {
 static char *CutScene_NewLDataAfterEnding(WORLDINFO_s *obj) {
     AREADATA_s *p = obj->area;
     i32 total;
-    if (p != g_unkaca56c && (p->flags & 0x4000) && g_unkaca56c != NULL && FUN_00648e10(1, &total) == total) {
+    if (p != g_unkaca56c && (p->flags & 0x4000) && g_unkaca56c != NULL && Episodes_Completed(1, &total) == total) {
         return LDataList[g_unkaca56c->levels[0]].dir;
     }
     return (char *)CREDITS_LDATA;
@@ -3095,7 +3095,7 @@ void FUN_0061e470() {
     }
     if (CutInstEndCount > 0) {
         for (i32 i = 0; i < CutInstEndCount; i++) {
-            FUN_006d11d0((instnugcutscene_s *)g_unk00aca76c[i]);
+            instNuGCutSceneEnd((instnugcutscene_s *)g_unk00aca76c[i]);
             if (i == g_unk00aca72c) {
                 CUTSTOPGAME = 0;
                 g_unk00aca71c = NULL;
@@ -3130,7 +3130,7 @@ void NeedScreenGrab(i32 needed);
 extern "C" void PauseGameCut(void);
 extern "C" void NuSound3Update();
 DOOR_s *Door_FindByName(WORLDINFO_s *world, char *name);
-void FUN_006158c0(WORLDINFO_s *world, DOOR_s *door, GameObject_s *object, i32 mode);
+void Door_GoThrough(WORLDINFO_s *world, DOOR_s *door, GameObject_s *object, i32 mode);
 void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 
 // The name is ours: saga-pc has no such function.
@@ -3280,7 +3280,7 @@ held:
                     cut->unknown_1a0 = g_unk00962988;
                 }
             } else {
-                FUN_006d11d0(cut->instance);
+                instNuGCutSceneEnd(cut->instance);
                 g_unk00aca78c = 1;
                 cut->unknown_1a0 = 0.0f;
                 if (g_unk00962984 != 0) {
@@ -3424,7 +3424,7 @@ held:
         } else if (cut->door_name[0] != 0) {
             DOOR_s *door = Door_FindByName(world, cut->door_name);
             if (door != NULL) {
-                FUN_006158c0(world, door, NULL, 1);
+                Door_GoThrough(world, door, NULL, 1);
             }
         } else if ((cut->flags & 0x100) != 0) {
             FADETYPE type;

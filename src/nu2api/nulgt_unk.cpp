@@ -3364,7 +3364,7 @@ void FUN_00722880(i32 paused) {
             vertices[0].z = vertices[5].z;
             vertices[2].z = vertices[5].z;
             ++g_unk029dbd40;
-            FUN_006ef3a0(0);
+            NuPrimSetCoordinateSystem(0);
             FUN_006f5af0(13, 7, (struct PrimMtl *)(*(i32 *)g_arr029ed7f0));
             for (k = 0; k < 4; ++k) {
                 NuPrim2DAddCLR((alphas[1 - (k & 1)] << 24) | ((blues[1 - (k & 1)] & 0xff) << 16) | ((greens[1 - (k & 1)] & 0xff) << 8) |
@@ -3376,7 +3376,7 @@ void FUN_00722880(i32 paused) {
             }
             NuPrimFlushCount();
             i32 restore = g_unk00b0aab8[--g_unk029dbd40];
-            FUN_006ef3a0(restore);
+            NuPrimSetCoordinateSystem(restore);
             vertices[1].x = vertices[0].x;
             vertices[1].y = vertices[0].y;
             vertices[1].z = vertices[0].z;
@@ -3592,7 +3592,7 @@ void FUN_00723360(i32 paused) {
                 vertices[0].z = vertices[5].z;
                 vertices[2].z = vertices[5].z;
                 ++g_unk029dbd40;
-                FUN_006ef3a0(0);
+                NuPrimSetCoordinateSystem(0);
                 FUN_006f5af0(13, 7, (struct PrimMtl *)(*(i32 *)g_arr029ed7f0));
                 for (k = 0; k < 4; ++k) {
                     NuPrim2DAddCLRInline(e->color);
@@ -3604,7 +3604,7 @@ void FUN_00723360(i32 paused) {
                 }
                 NuPrimFlushCount();
                 i32 restore = g_unk00b0aab8[--g_unk029dbd40];
-                FUN_006ef3a0(restore);
+                NuPrimSetCoordinateSystem(restore);
                 vertices[1].x = vertices[0].x;
                 vertices[1].y = vertices[0].y;
                 vertices[3].x = vertices[2].x;
@@ -3787,7 +3787,7 @@ void FUN_007340a0(i32 rows, i32 cols, Mtl7340a0 *material, i32 use_pixel_offsets
     camera.mtx.m33 = 1.0f;
 
     g_unk029dbd40++;
-    FUN_006ef3a0(1);
+    NuPrimSetCoordinateSystem(1);
     for (row = 0; row < rows - 1; ++row) {
         const i32 strip_row = row > 0;
         FUN_006f5af0(13, 7, (PrimMtl *)material);
@@ -3880,7 +3880,7 @@ void FUN_007340a0(i32 rows, i32 cols, Mtl7340a0 *material, i32 use_pixel_offsets
         x1 += step_x;
     }
     i32 restore_mode = g_unk00b0aab8[--g_unk029dbd40];
-    FUN_006ef3a0(restore_mode);
+    NuPrimSetCoordinateSystem(restore_mode);
     RenderPostViewportPrefix = saved_prefix;
 }
 
@@ -3888,7 +3888,7 @@ extern "C" void RenderPostClearScreen(void) {
     i32 restore_mode;
     Unk029dbd34 *vertex;
     ++g_unk029dbd40;
-    FUN_006ef3a0(1);
+    NuPrimSetCoordinateSystem(1);
     FUN_006f5af0(13, 7, NULL);
     NuPrim2DAddCLR(0x80000000);
     vertex = *g_unk029dbd34;
@@ -3913,7 +3913,7 @@ extern "C" void RenderPostClearScreen(void) {
     NuPrimFlushCount();
     restore_mode = g_unk00b0aab8[g_unk029dbd40 - 1];
     --g_unk029dbd40;
-    FUN_006ef3a0(restore_mode);
+    NuPrimSetCoordinateSystem(restore_mode);
 }
 
 #include "nu3d/nucamera.h"
@@ -3991,7 +3991,7 @@ void DrawAlphaGrid(i32 rows, i32 cols, NU_POST_BLOOM_PARAMETERS *parameters) {
     camera.mtx.m32 = 0.0f;
     camera.mtx.m33 = 1.0f;
     ++g_unk029dbd40;
-    FUN_006ef3a0(1);
+    NuPrimSetCoordinateSystem(1);
     for (row = 0; row < rows - 1; ++row) {
         FUN_006f5af0(14, 5, NULL);
         for (col = 0; col < cols; ++col) {
@@ -4307,7 +4307,7 @@ void DrawAlphaGrid(i32 rows, i32 cols, NU_POST_BLOOM_PARAMETERS *parameters) {
         x1 += step_x;
     }
     --g_unk029dbd40;
-    FUN_006ef3a0(g_unk00b0aab8[g_unk029dbd40]);
+    NuPrimSetCoordinateSystem(g_unk00b0aab8[g_unk029dbd40]);
 }
 
 extern u32 g_unk029f3638;

@@ -279,7 +279,7 @@ void BackupMenu(void);
 extern CHEAT_s g_unk00935f10[71];
 extern i32 MenuSFX;
 
-void Unk_005cee90(CHEATMENU_s *menu) {
+void MenuUpdateExtras(CHEATMENU_s *menu) {
     if (menu->confirm != 0) {
         // The index of the selected cheat among those the menu lists.
         i32 i;

@@ -1013,7 +1013,7 @@ struct Unk5aae60Plr {
     u8 b257;
 };
 
-i32 FUN_005aae60(void) {
+i32 Grapples_UpdateHint(void) {
     WORLDINFO_s *world = WorldInfo_CurrentlyActive();
     if (world->grapple_count == 0) {
         return 0;

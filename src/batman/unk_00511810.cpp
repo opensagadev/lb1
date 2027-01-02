@@ -35,7 +35,7 @@ f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height, i32 te
 // Called here with a sixth argument the definition does not take.
 void AISysGetPathPos2(AISYS_s *system, nuvec_s *position, struct AIPATHINFO_s *info, nuvec_s *path_position, AIPATH_s *path, i32 a);
 
-void FUN_00511870(WORLDINFO_s *world) {
+void fairgroundBad_a_Update(WORLDINFO_s *world) {
     if (0) {
         // Something in this object calls these and the call is optimised out: the
         // original has a copy of each. Which function it is isn't known.
@@ -73,7 +73,7 @@ void FUN_00511870(WORLDINFO_s *world) {
                      &g_unk009ce568->position, NULL, 0xff);
 }
 
-void Unk_00511a10(void) {
+void fairgroundBad_a_Draw(void) {
 }
 
 static f32 NuFabs(f32 f);

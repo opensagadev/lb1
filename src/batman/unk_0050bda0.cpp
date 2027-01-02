@@ -95,7 +95,7 @@ i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *out, char *name, i32 flags);
 struct nuhspecial_s;
 i32 NuSpecialExistsFn(nuhspecial_s *sp);
 AIAREA_s *AISysFindArea(AISYS_s *sys, char *name);
-struct GIZBUILDIT_s *FUN_005cab50(WORLDINFO_s *obj, const char *name);
+struct GIZBUILDIT_s *GizBuildIt_Find(WORLDINFO_s *obj, const char *name);
 struct GIZMO_s;
 struct GIZMOSYS_s;
 GIZMO_s *GizmoFindByName(GIZMOSYS_s *sys, i32 type, char *name);
@@ -181,9 +181,9 @@ void SlumsB_Init(WORLDINFO_s *world_) {
     NuSpecialFind(world->current_gscn, (nuhspecial_s *)&g_9cddc8, "discolight2", 1);
     NuSpecialFind(world->current_gscn, (nuhspecial_s *)&g_9ce3e0, "discorm_wall_on", 1);
     NuSpecialFind(world->current_gscn, (nuhspecial_s *)&g_9cdf40, "discorm_wall_off", 1);
-    g_unk009c8fc0[0] = FUN_005cab50(world, "build_discoball");
-    g_unk009c8fc0[1] = FUN_005cab50(world, "build_column1");
-    g_unk009c8fc0[2] = FUN_005cab50(world, "build_column2");
+    g_unk009c8fc0[0] = GizBuildIt_Find(world, "build_discoball");
+    g_unk009c8fc0[1] = GizBuildIt_Find(world, "build_column1");
+    g_unk009c8fc0[2] = GizBuildIt_Find(world, "build_column2");
     i32 i;
     for (i = 0; i < 3; i++) {
         sprintf(buf, "disco_on_spin%d", i + 3);
@@ -510,7 +510,7 @@ extern i16 g_unk009ce400;
 
 i32 NuSpecialDrawAt(nuhspecial_s *sp, numtx_s *mtx);
 
-void FUN_0050d330(void) {
+void SlumsB_Draw(void) {
     // The five 16-entry special tables are contiguous from dot_off.
     Unk0050d330Sp(*sp)[16] = (Unk0050d330Sp(*)[16])g_disco.dot_off[0].d;
     for (i32 i = 0; i < g_disco.count; i++) {
@@ -681,7 +681,7 @@ struct Unk0050db90Out {
 
 extern f32 FRAMETIME;
 
-void FUN_0050db90(GameObject_s *obj, Unk0050db90Out *out) {
+void ChemicalWorks_A_GetHoverGunkerAnimRatio(GameObject_s *obj, Unk0050db90Out *out) {
     f32 t = 0.0f;
     if ((*(GameObject_s **)g_unk009c8fd0) == 0 || obj == (*(GameObject_s **)g_unk009c8fd0)) {
         f32 x = FRAMETIME * 30.0;
@@ -729,15 +729,15 @@ extern u32 g_unk00ac91f4;
 void SurfaceMaskOn(u32 *surface_mask);
 void SurfaceMaskOff(int *p);
 
-void FUN_0050dca0(i32 unused) {
+void ChemicalWorks_B_Reset(i32 unused) {
     SurfaceMaskOff((int *)&g_unk009613b4);
     SurfaceMaskOn(&g_unk00ac91f4);
 }
 
-void Unk_0050dcc0(void) {
+void ChemicalWorks_B_Update(void) {
 }
 
-void FUN_0050dcd0(Unk0050dcd0Obj *obj) {
+void PartImpact_ChemWorks_Bomb(Unk0050dcd0Obj *obj) {
     f32 grav = NuVecMagSqr(&g_unk009c49e4);
     f32 t = obj->f22c + 1.0;
     obj->f22c = t;
@@ -770,7 +770,7 @@ struct PART_s;
 
 extern nuhspecial_s LevHSpecial[88];
 extern f32 FRAMETIME;
-void FUN_0050dcd0(Unk0050dcd0Obj *obj);
+void PartImpact_ChemWorks_Bomb(Unk0050dcd0Obj *obj);
 void PartKill_ThermalDetonator(PART_s *obj_, i32 arg);
 void NuSpecialGetRadius(nuhspecial_s *sp, nuvec_s *center, f32 *radius);
 
@@ -788,7 +788,7 @@ static void FUN_0050de30(void *obj) {
         part.stop_fn = 0;
         part.kill_fn = PartKill_ThermalDetonator;
         part.flags = 0x8800212;
-        part.impact_fn = (PART_ACTION)FUN_0050dcd0;
+        part.impact_fn = (PART_ACTION)PartImpact_ChemWorks_Bomb;
         part.collision_fn = PartCollide_3D;
         part.time_step = FRAMETIME;
         part.fade_time = 6.0f;
@@ -850,7 +850,7 @@ struct Unk0050e0d0Obstacle {
 };
 typedef struct GAMEANIMSET_s GAMEANIMSET;
 void GetUnk4b5ed0Pos(GameObject_s *obj, nuvec_s *out);
-void FUN_004b5f50(WORLDINFO_s *world, GameObject_s *obj_, nuvec_s *a, nuvec_s *b, f32 prob);
+void MindControl_DrawLightning(WORLDINFO_s *world, GameObject_s *obj_, nuvec_s *a, nuvec_s *b, f32 prob);
 f32 SeekLinearF(f32 current, f32 target, f32 step);
 f32 SeekValF(f32 current, f32 target, f32 rate);
 void EvalAnim(nuhspecial_s *special, f32 frame, numtx_s *matrix, i32 include_instance_translation);
@@ -919,7 +919,7 @@ void ChemicalWorks_C_Update(WORLDINFO_s *world) {
                 }
                 nuvec_s target;
                 GetUnk4b5ed0Pos(Player[found], &target);
-                FUN_004b5f50(world, hatter, &pos, &target, dist);
+                MindControl_DrawLightning(world, hatter, &pos, &target, dist);
             } else {
                 hatter->s1644 += FRAMETIME * 65536.0;
             }
@@ -1000,7 +1000,7 @@ sliders_done:
     }
 }
 
-void Unk_0050e990(void) {
+void RooftopFlight_A_Init(void) {
 }
 
 void RooftopFlight_A_Reset(WORLDINFO_s *world_) {
@@ -1324,7 +1324,7 @@ extern f32 g_unk0094482c;
 extern f32 g_unk00944830;
 
 extern GIZAIMESSAGE_s *g_unk009c9264[8];
-void FUN_004e07b0(i16 *ids, nuvec_s *flags_, f32 *alphas, i32 count, void *normal, void *special);
+void DrawMeleeTargetsSpecials(i16 *ids, nuvec_s *flags_, f32 *alphas, i32 count, void *normal, void *special);
 
 extern GIZAIMESSAGESYS_s *gizaimessagesys;
 extern GIZAIMESSAGE_s *g_unk009c9264[8];
@@ -1416,16 +1416,16 @@ void EvilSlums_A_Reset(WORLDINFO_s *) {
     g_unk009cdf50 = &v000;
 }
 
-void Unk_00510300(void) {
+void EvilSlums_A_Init(void) {
 }
 
-void FUN_00510310(void) {
+void EvilSlums_A_DrawPanel(void) {
     if (g_unk009cdf58 != NULL && g_unk009cdf58->f28 > 0.0f && g_unk009cdf5c != NULL && g_unk009cdf5c->value == 0.0f) {
         Text3D((char *)g_unk009cdf4c, 0.0f, 0.65f, 0.0f, 0.5f, 0.5f, 0.5f, 0, 255, 255, 255);
     }
 }
 
-void FUN_005103a0(void) {
+void EvilSlums_C_Init(void) {
     g_unk009cdfb8 = 0;
     g_unk009cdfb8 = (Unk5103a0Obj *)NuDynamicLightAlloc();
     g_unk009cdfb8->b5 = 1;
@@ -1448,24 +1448,24 @@ void FUN_005103a0(void) {
     g_unk009cdfb8->f34 = g_unk0094472c;
 }
 
-void Unk_005104d0(void) {
+void EvilSlums_C_Reset(void) {
 }
 
-void Unk_005104e0(void) {
+void EvilSlums_C_Update(void) {
     g_unk009cdfb8->pad4 = 1;
 }
 
-void Unk_005104f0(void) {
+void EvilSlums_C_Draw(void) {
 }
 
-void Unk_00510500(void) {
+void EvilSlums_C_Destroy(void) {
     if (g_unk009cdfb8 != 0) {
         NuDynamicLight::destroy((NuDynamicLight *)g_unk009cdfb8);
     }
     g_unk009cdfb8 = 0;
 }
 
-void Unk_00510530(void) {
+void EvilSlums_D_Init(void) {
 }
 
 void EvilSlums_D_Reset(WORLDINFO_s *world) {
@@ -1507,7 +1507,7 @@ void EvilSlums_D_Reset(WORLDINFO_s *world) {
     NuSpecialFind(g_unk009cdf78, LevHSpecial, "ICON_POLICETRUCK", 0);
 }
 
-void FUN_00510930(void) {
+void EvilSlums_D_DrawPanel(void) {
     u8 flags[3];
     i16 vols[3];
     vols[0] = -1;
@@ -1526,7 +1526,8 @@ void FUN_00510930(void) {
         if (((Unk510930Obj *)g_unk009cdde8.p8) != NULL && ((Unk510930Obj *)g_unk009cdde8.p8)->flags) {
             flags[2] = ((Unk510930Obj *)g_unk009cdde8.p8)->flags;
         }
-        ((void (*)(u16 *, NUVEC *, f32 *, i32, i32, i32))FUN_004e07b0)((u16 *)vols, (NUVEC *)flags, NULL, 3, (i32)((char *)LevHSpecial), 0);
+        ((void (*)(u16 *, NUVEC *, f32 *, i32, i32, i32))DrawMeleeTargetsSpecials)((u16 *)vols, (NUVEC *)flags, NULL, 3,
+                                                                                   (i32)((char *)LevHSpecial), 0);
     }
 }
 
@@ -1538,7 +1539,7 @@ i32 FUN_00510a30(Unk00510a30Obj *p) {
     return 0;
 }
 
-void FUN_00510a90(Unk510a90S *s, WORLDINFO_s *wi) {
+void CheckTruck(Unk510a90S *s, WORLDINFO_s *wi) {
     nuvec_s *v30;
     if (s == 0) {
         return;
@@ -1607,7 +1608,7 @@ void FUN_00510a90(Unk510a90S *s, WORLDINFO_s *wi) {
     }
 }
 
-void FUN_00510d90(WORLDINFO_s *wi) {
+void EvilSlums_D_Update(WORLDINFO_s *wi) {
     if (g_unk009c9264[0] != NULL && g_unk009c9264[0]->value == 0.0f) {
         GizmoBlowup_SetVisibility((GIZMOBLOWUP_s *)g_unk009cdd8c.p8, 0);
         GizmoBlowup_SetVisibility((GIZMOBLOWUP_s *)g_unk009cdfbc.p8, 0);
@@ -1633,15 +1634,15 @@ void FUN_00510d90(WORLDINFO_s *wi) {
         Hint_SetComplete(0x1e7);
         g_unk009c9264[2]->value = 2.0f;
     }
-    FUN_00510a90(&g_unk009cdd8c, wi);
-    FUN_00510a90(&g_unk009cdfbc, wi);
-    FUN_00510a90(&g_unk009cdde8, wi);
+    CheckTruck(&g_unk009cdd8c, wi);
+    CheckTruck(&g_unk009cdfbc, wi);
+    CheckTruck(&g_unk009cdde8, wi);
 }
 
-void Unk_00510f40(void) {
+void EvilSlums_D_Draw(void) {
 }
 
-i32 FUN_00510f50(void) {
+i32 StompyRobot_UpdateHint(void) {
     WORLDINFO_s *wi = WorldInfo_CurrentlyActive();
     for (i32 i = 0; i < 8; i++) {
         GameObject_s *obj = ((GameObject_s **)Player)[i];

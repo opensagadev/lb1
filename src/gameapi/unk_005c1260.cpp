@@ -662,8 +662,8 @@ struct Unk005c2230Block {
 
 WORLDINFO_s *WorldInfo_CurrentlyActive(void);
 i32 Customiser_GetSlotState_006102d0(i32 i);
-i32 FUN_00631c00(GameObject_s *o);
-i32 GetUnk0093518c(void);
+i32 Vehicle_IsTurning(GameObject_s *o);
+i32 ViewCamGetGamePad(void);
 void Hint_SetComplete(i32 id);
 struct COLLECTID;
 i32 InCollectList_Index(i32 id, COLLECTID *list, i32 count);
@@ -709,12 +709,12 @@ void Player_ToggleCharacter(GameObject_s *object, i32 direction, i32 sound) {
     FULLDEBUGTOGGLE = 0;
     if ((world->area != NULL && (world->area->flags & 0x40) && Customiser_GetSlotState_006102d0(0) != 2 &&
          Customiser_GetSlotState_006102d0(1) != 2) ||
-        FadeSys.fade != 0.0f || (CInfo[object->character_context].flags & 0x100) != 0 || FUN_00631c00(object) != 0 ||
+        FadeSys.fade != 0.0f || (CInfo[object->character_context].flags & 0x100) != 0 || Vehicle_IsTurning(object) != 0 ||
         object->p1158 != NULL || (object->p54->game_character->flags148 & 0x20000000) != 0 || FreePlay == 0) {
         return;
     }
     if ((MiniCutCam != 0 && (object->flags1fc & 0x80) && !(object->flags1fc & 0x100)) || object->b257 != 0 ||
-        (i32)object->p112c == GetUnk0093518c()) {
+        (i32)object->p112c == ViewCamGetGamePad()) {
         object->f1234 = TOGGLEHOLDTIME;
         return;
     }

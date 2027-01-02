@@ -243,7 +243,7 @@ void Obj_GetSlotPos_004a3fc0(GameObject_s *o, nuvec_s *out);
 extern "C" void PlaySfx(char *name, struct nuvec_s *position);
 void TakeOverGameObject(struct GameObject_s *rider, struct GameObject_s *vehicle, i32 blend_camera, i32 immediate);
 
-void FUN_0043acd0(void) {
+void ManageGameObjects(void) {
     i32 i;
     i32 j;
     GameObject_s *object = Obj;
@@ -524,7 +524,7 @@ extern nuvec_s v000;
 void LoseHitPoints(GameObject_s *obj, i32 count);
 void LoseHat(GameObject_s *object);
 void GameCam_Blend(GAMECAMERA_s *camera, f32 duration, f32 curve, i32 mode);
-void FUN_004c6fa0(GameObject_s *obj_, i32 arg);
+void ReleaseForce(GameObject_s *obj_, i32 arg);
 extern i32 VehicleArea;
 
 // KillGameObject's own types: LB1 offsets only.
@@ -811,7 +811,7 @@ i32 KillGameObject(GameObject_s *obj, i32 reason, i32 unused) {
                 continue;
             }
             if (candidate->character_context == 0x1b && candidate->force_target == object) {
-                FUN_004c6fa0(candidate, 0);
+                ReleaseForce(candidate, 0);
             }
             if (candidate->force_target == object) {
                 candidate->force_target = NULL;
@@ -1258,7 +1258,7 @@ void FindPlayerAndSetWeapon(i32 id, i32 weapon) {
     }
 }
 
-u32 FUN_004269a0(u32 bits, GameObject_s *obj);
+u32 AdjustLayerBits(u32 bits, GameObject_s *obj);
 
 // from saga-pc legogame/game_obj.cpp
 void GameObjectToCameraCode(GameObject_s *object) {
@@ -1292,7 +1292,7 @@ void GameObjectToCameraCode(GameObject_s *object) {
                 object->b1590 = 1;
             }
             object->u1584 = (object->u1588 | object->u1584) & ~object->u158c;
-            object->u1584 = FUN_004269a0(object->u1584, object);
+            object->u1584 = AdjustLayerBits(object->u1584, object);
         }
     }
 }
@@ -1309,12 +1309,12 @@ void SetKillPartMom(NUVEC *momentum) {
 struct APIDEBRISSYS_s;
 i32 AddGameDebris(APIDEBRISSYS_s *system, i32 type, nuvec_s *position);
 
-static void FUN_0043d8c0(PART_s *part, i32 mode) {
+static void TiePart_Kill(PART_s *part, i32 mode) {
     nuvec_s *position = &part->position;
     AddGameDebris(WORLD->debris_sys, 0x78, position);
 }
 
-static void FUN_0043d8f0(PART_s *part, i32 mode) {
+static void VehiclePart_KillExplode(PART_s *part, i32 mode) {
     nuvec_s *position = &part->position;
     AddGameDebris(WORLD->debris_sys, 0x78, position);
     AddGameDebris(WORLD->debris_sys, 0x79, position);
@@ -1322,13 +1322,13 @@ static void FUN_0043d8f0(PART_s *part, i32 mode) {
 }
 
 // from saga-pc legogame/game_obj.cpp (TiePart_KillExplode)
-static void FUN_0043d950(PART_s *part, i32 mode) {
+static void VehiclePart_EletricExplode(PART_s *part, i32 mode) {
     nuvec_s *position = &part->position;
     AddGameDebris(WORLD->debris_sys, 0x71, position);
     AddGameDebris(WORLD->debris_sys, 0x72, position);
 }
 
-static void FUN_0043d9a0(PART_s *part) {
+static void TiePart_Impact(PART_s *part) {
     nuvec_s *position = &part->position;
     AddGameDebris(WORLD->debris_sys, 0x78, position);
 }
@@ -1340,7 +1340,7 @@ extern WORLDINFO_s *WORLD;
 extern "C" void AddVariableShotDebrisEffectTimed1(i32 effect, NUVEC *position, i32 count, f32 time, i16 z_rotation, i16 y_rotation,
                                                   NUMTX *particle_orientation);
 
-static void FUN_0043d9d0(PART_s *part, f32 elapsed) {
+static void SetTieFighterPosAndRotZ(PART_s *part, f32 elapsed) {
     f32 t[3];
     t[0] = part->velocity.x * elapsed + part->position.x;
     t[1] = part->velocity.y * elapsed + part->position.y;
@@ -1355,12 +1355,12 @@ static void FUN_0043d9d0(PART_s *part, f32 elapsed) {
 extern "C" void AddVariableShotDebrisEffectTimed3(i32 effect, NUVEC *position, NUVEC *momentum, i32 count, f32 time,
                                                   NUMTX *emitter_orientation, NUMTX *particle_orientation);
 
-static void FUN_0043da90(PART_s *part, f32 elapsed) {
+static void TieSpinZPart_Move(PART_s *part, f32 elapsed) {
     f32 v[3];
     part->spin_rate = g_unk00939e68;
     part->rotation_z = (u16)((f32)g_unk00939e68 * FRAMETIME);
     NuMtxPreTranslate(&part->transform, (nuvec_s *)g_unk00939f50);
-    FUN_0043d9d0(part, elapsed);
+    SetTieFighterPosAndRotZ(part, elapsed);
     v[0] = part->velocity.x * g_unk00939f4c;
     v[1] = part->velocity.y * g_unk00939f4c;
     v[2] = part->velocity.z * g_unk00939f4c;
@@ -1368,10 +1368,10 @@ static void FUN_0043da90(PART_s *part, f32 elapsed) {
 }
 
 // from saga-pc legogame/game_obj.cpp (TiePart_Move)
-static void FUN_0043db90(PART_s *part, f32 elapsed) {
+static void TiePart_Move(PART_s *part, f32 elapsed) {
     part->spin_rate = -32768;
     part->rotation_z = (u16)(i32)(-32768.0 * FRAMETIME);
-    FUN_0043d9d0(part, elapsed);
+    SetTieFighterPosAndRotZ(part, elapsed);
 }
 
 struct KnMiniPiece {
@@ -1432,9 +1432,9 @@ void KillParts_VEHICLE(AddPartParams *params, i32 part, i32 mode, GameObject_s *
         default:
             params->bounce = 0.5f;
             params->flags = 0x191;
-            params->kill_fn = FUN_0043d8c0;
+            params->kill_fn = TiePart_Kill;
             params->draw_fn = PartDraw_Flickerer;
-            params->impact_fn = FUN_0043d9a0;
+            params->impact_fn = TiePart_Impact;
             params->velocity = velocity;
             break;
         case 0: {
@@ -1446,28 +1446,28 @@ void KillParts_VEHICLE(AddPartParams *params, i32 part, i32 mode, GameObject_s *
             if (part == 5) {
                 NuVecRotateX(&spin, &spin, -yrot);
                 NuVecRotateY(&spin, &spin, -xrot);
-                params->move_fn = FUN_0043db90;
+                params->move_fn = TiePart_Move;
             } else {
                 NuVecRotateX(&spin, &spin, yrot);
                 NuVecRotateY(&spin, &spin, xrot);
-                params->move_fn = FUN_0043da90;
+                params->move_fn = TieSpinZPart_Move;
             }
             params->fade_time = 2.0f;
-            params->kill_fn = FUN_0043d8c0;
-            params->impact_fn = FUN_0043d9a0;
+            params->kill_fn = TiePart_Kill;
+            params->impact_fn = TiePart_Impact;
             params->velocity = &spin;
             PlaySfx("Tie_Spins", &obj->collision_position);
             break;
         }
         case 2:
             params->flags = 0x11;
-            params->kill_fn = FUN_0043d8f0;
+            params->kill_fn = VehiclePart_KillExplode;
             params->fade_time = FRAMETIME;
             params->velocity = &v000;
             break;
         case 3:
             params->flags = 0x11;
-            params->kill_fn = FUN_0043d950;
+            params->kill_fn = VehiclePart_EletricExplode;
             params->fade_time = FRAMETIME;
             params->velocity = &v010;
             break;
@@ -1501,7 +1501,7 @@ void KillParts(GameObject_s *go, i32 animation, i32 excluded, i32 mode, f32 vert
     } else {
         obj->b1590 = 4;
         layers = obj->p54->game_character->layer_mask_dead;
-        layers = FUN_004269a0(layers, obj);
+        layers = AdjustLayerBits(layers, obj);
     }
     if (animation != -1) {
         layers = 1u << animation;
@@ -1593,7 +1593,7 @@ void KillParts(GameObject_s *go, i32 animation, i32 excluded, i32 mode, f32 vert
             layers = obj->u1584;
         } else {
             layers = obj->p54->game_character->layer_mask_dead;
-            layers = FUN_004269a0(layers, obj);
+            layers = AdjustLayerBits(layers, obj);
         }
         if (animation != -1) {
             layers = 1u << animation;
@@ -1811,7 +1811,7 @@ void SetFlicker(GameObject_s *object, f32 duration);
 void NewBuzzFrames(nupad_s *pad, i32 frames, i32 flags);
 void PlayHurtSfx(GameObject_s *object);
 i32 Unk_005d7730(GameObject_s *owner);
-i32 GetUnk0093518c(void);
+i32 ViewCamGetGamePad(void);
 PLAYERITEM_s *PlayerItems_CurrentItem(GameObject_s *obj);
 extern u32 AnimFlags(CHARACTERMODEL_s *model, i32 animation);
 extern void ResetAnimPacket(ANIMPACKET_s *packet, i32 animation);
@@ -2071,7 +2071,7 @@ i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage, i32 flag
             damage = 0;
         } else if (MiniCutCam && (target->flags1fc & 0x80)) {
             damage = 0;
-        } else if ((i32)target->p112c == GetUnk0093518c()) {
+        } else if ((i32)target->p112c == ViewCamGetGamePad()) {
             damage = 0;
         } else if ((target->flags1580 & 0x10) && !target->p1158) {
             damage = 0;
@@ -2149,7 +2149,7 @@ i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage, i32 flag
                 GizBuildIt_SetToStart((GIZBUILDIT_s *)target->techno, 1, 1);
             }
             Player_ClearContext(target, 0);
-            FUN_004c6fa0(target, 1);
+            ReleaseForce(target, 1);
             if (!g_unk009c4a00) {
                 LoseHat(target);
             }
@@ -2701,7 +2701,7 @@ TECHNO_s *Technos_FindControllingTechno(GameObject_s *object);
 void SetFlicker(GameObject_s *object, f32 duration);
 void MovePlayer_NETWORK(GameObject_s *object);
 void MovePlayer(GameObject_s *object);
-void FUN_0041f150(GameObject_s *object);
+void MovePlayerSpline(GameObject_s *object);
 void PowerupTimerTick(GameObject_s *object);
 void Jump_AvgPlayerValue(void);
 void TerrainPlayer(GameObject_s *object);
@@ -2718,9 +2718,9 @@ u32 Techno_GetFlag25(GameObject_s *t);
 void AddSurfaceRipples(GameObject_s *object);
 void FUN_00439850(GameObject_s *object);
 void NuCameraTransformScreenClip(NUVEC *screen, NUVEC *world, i32 count, NUMTX *matrix);
-void FUN_0041eb50(GameObject_s *object);
+void KeepOnScreen(GameObject_s *object);
 void Doors_Check(WORLDINFO_s *world, GameObject_s *object);
-i32 FUN_004de700(GameObject_s *object);
+i32 InDoubleScoreZone(GameObject_s *object);
 void UpdateCoinPacket(COINPACKET_s *packet, i32 active, i32 player_index);
 void ResetCoinPacket(COINPACKET_s *packet);
 void UpdateRumble(RUMBLE_PACKET_RESOURCE *rumble);
@@ -2905,7 +2905,7 @@ void UpdateGameObjects(WORLDINFO_s *world) {
                 if (object->move_callback != 0) {
                     object->move_callback(object);
                 } else if (object->movement_spline != 0) {
-                    FUN_0041f150(object);
+                    MovePlayerSpline(object);
                 } else {
                     MovePlayer(object);
                 }
@@ -3006,7 +3006,7 @@ void UpdateGameObjects(WORLDINFO_s *world) {
                 if (object->move_callback != 0) {
                     object->move_callback(object);
                 } else if (object->movement_spline != 0) {
-                    FUN_0041f150(object);
+                    MovePlayerSpline(object);
                 } else {
                     MovePlayer(object);
                 }
@@ -3167,7 +3167,7 @@ void UpdateGameObjects(WORLDINFO_s *world) {
         } else {
             plr_lastpos = object->position;
         }
-        FUN_0041eb50(object);
+        KeepOnScreen(object);
         Doors_Check(world, object);
         {
             object->f152c = object->b257 == 1 ? 1.0f - object->f153c / object->death_delay : 1.0f;
@@ -3178,7 +3178,7 @@ void UpdateGameObjects(WORLDINFO_s *world) {
             ScaleGameObject(object);
             GameObjectDimensions(object);
         }
-        if (object->player_active && FadeSys.fade == 0.0f && FUN_004de700(object)) {
+        if (object->player_active && FadeSys.fade == 0.0f && InDoubleScoreZone(object)) {
             g_unk009cba68 |= 1 << object->b24c;
         }
         UpdateCoinPacket(object->coin_packet, object->player_active, object->b24c);

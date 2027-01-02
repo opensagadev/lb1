@@ -255,7 +255,7 @@ struct Rec6 {
     char pad5;
 };
 
-extern i32 FUN_00648e10(u8 mask, i32 *total);
+extern i32 Episodes_Completed(u8 mask, i32 *total);
 extern i32 AllMiniKitsDone(char *p, u32 mask);
 extern i32 Game_100PercentComplete(void);
 extern AREASAVE_s *Game_AreaSave;
@@ -294,27 +294,27 @@ static __forceinline i32 Collection_IsUnlocked(CollectEntry_s *list, i32 idx, i3
             return g_unk00aaf9b0[a].b4 & 1;
         }
         case 3:
-            if (FUN_00648e10(0, &total) != total) {
+            if (Episodes_Completed(0, &total) != total) {
                 return 0;
             }
             return 1;
         case 4:
-            if (FUN_00648e10(1, &total) != total) {
+            if (Episodes_Completed(1, &total) != total) {
                 return 0;
             }
             return 1;
         case 5:
-            if (FUN_00648e10(1, 0) <= 0) {
+            if (Episodes_Completed(1, 0) <= 0) {
                 return 0;
             }
             return 1;
         case 6:
-            if (FUN_00648e10(2, &total) != total) {
+            if (Episodes_Completed(2, &total) != total) {
                 return 0;
             }
             return 1;
         case 7:
-            if (FUN_00648e10(2, 0) <= 0) {
+            if (Episodes_Completed(2, 0) <= 0) {
                 return 0;
             }
             return 1;
@@ -464,7 +464,7 @@ struct APICHARACTERMODELLIST_s;
 struct SUIT_s;
 i32 InModelList(APICHARACTERMODELLIST_s *list, i32 id, i32 *out_index);
 float NuFmod(float a, float b);
-void FUN_0061f8c0(i32 id, SUIT_s *name, f32 x, f32 y, f32 z, f32 scale, i32 special_index, f32 alpha_a, f32 alpha_b, i32 draw_icon,
+void DrawCharIcon(i32 id, SUIT_s *name, f32 x, f32 y, f32 z, f32 scale, i32 special_index, f32 alpha_a, f32 alpha_b, i32 draw_icon,
                   nuhspecial_s *special);
 
 // from saga-pc legoapi/collection.cpp Collection_Draw
@@ -580,7 +580,7 @@ void Collection_Draw(COLLECTION_s *collection, f32 x, f32 y, f32 scale, APICHARA
                             opacity = (f32)(opacity * .6660000085830688);
                         }
                         if ((item->flags & 1) == 0 || !(NuFmod(g_unk00a94ff0.time_elapsed_mod_seconds, .25f) < 0.125f)) {
-                            FUN_0061f8c0(id, 0, px, py, .002f, size, frame, opacity, opacity, 1, 0);
+                            DrawCharIcon(id, 0, px, py, .002f, size, frame, opacity, opacity, 1, 0);
                         }
                     }
                 }

@@ -38,7 +38,7 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 extern i32 g_unk0095f574;
 
-i32 Unk_0065c490(GameObject_s *obj) {
+i32 Float_FullUnderWaterMovement(GameObject_s *obj) {
     SUIT_s *p = obj->p1144;
     if (p != 0 && (p->b14 & 0x10) != 0) {
         return 1;
@@ -96,7 +96,7 @@ void Obj0065c540::Tick() {
     }
 }
 
-f32 Unk_0065c580(struct GameObject_s *object) {
+f32 Float_GetHeightRatio(struct GameObject_s *object) {
     GameObject_s *obj = object;
     CHARACTERDATA *a = obj->p54;
     if ((a->model_flags & 0x2000) == 0 && (a->game_character->flags148 & 0x10000000) == 0) {
@@ -123,7 +123,7 @@ i32 Obj0065c5b0::Check() {
     f32 y = f1528 * fa8 + f60;
     f32 d = f220 - x;
     if (d > 0.0f) {
-        f32 s = Unk_0065c580((GameObject_s *)this);
+        f32 s = Float_GetHeightRatio((GameObject_s *)this);
         y = (y - x) * s;
         y = y + (f64)0.0125f;
         return y < d;
@@ -338,7 +338,7 @@ void Player_ClearContext(GameObject_s *object, i32 mode);
 void FastWeaponIn(GameObject_s *object, i32 force_sound);
 nuvec_s *FUN_0063a720(GameObject_s *attacker, GameObject_s *target, f32 unused, f32 gap);
 void FUN_00439bf0(GameObject_s *obj, nuvec_s *pos, i32 flag);
-void FUN_004c6fa0(GameObject_s *obj_, i32 arg);
+void ReleaseForce(GameObject_s *obj_, i32 arg);
 
 struct Opp0065cc30 {
     u32 a, b, c, d;
@@ -504,7 +504,8 @@ void FUN_0065cc30(GameObject_s *o) {
                     }
                 } else {
                     if ((o->context_phase == 0 && (o->p112c->buttons_pressed & g_unk0095e730) != 0 &&
-                         (o->p54->game_character->flags148 & 0x40000000) != 0 && Unk_0065c490(o) == 0 && g_unk00ad0db8 != 0) ||
+                         (o->p54->game_character->flags148 & 0x40000000) != 0 && Float_FullUnderWaterMovement(o) == 0 &&
+                         g_unk00ad0db8 != 0) ||
                         ((o->p112c->buttons_pressed & g_unk0095e728) != 0 && (o->p54->game_character->b144 & 0x10) != 0)) {
                         if (((o->p54->model_flags & 0x40002010) == 0 && (o->p54->game_character->flags13c & 0x800) == 0) ||
                             (o->p54->game_character->b144 & 0x10) != 0) {
@@ -540,7 +541,7 @@ void FUN_0065cc30(GameObject_s *o) {
         !(g_unk0095f494 != -1 && who == g_unk0095f494 && o->collision_max.y - 0.025 >= o->water_height) &&
         !(g_unk0095f4c4 != -1 && who == g_unk0095f4c4)) {
         o->f127c += FRAMETIME;
-        if (Unk_0065c490(o) != 0 && (g_unk0095f578 == -1 || (who != g_unk0095f578 && (o->flags1418 & 0x4000) == 0)) &&
+        if (Float_FullUnderWaterMovement(o) != 0 && (g_unk0095f578 == -1 || (who != g_unk0095f578 && (o->flags1418 & 0x4000) == 0)) &&
             (o->p54->game_character->b144 & 0x10) == 0) {
             if ((o->flags1310 & 0x2000000) == 0) {
                 FUN_0065c8d0(o);
@@ -565,7 +566,7 @@ void FUN_0065cc30(GameObject_s *o) {
         o->context_phase = 0;
         FUN_0065c6f0((Obj65c6f0 *)o);
         FastWeaponIn(o, 0);
-        FUN_004c6fa0(o, 0);
+        ReleaseForce(o, 0);
         if (GameTimer.time_elapsed >= 0.1f) {
             FUN_0065c8d0(o);
             if (g_unk00ac9588 != 0) {
@@ -576,7 +577,7 @@ void FUN_0065cc30(GameObject_s *o) {
         return;
     }
     o->f127c = 0.0f;
-    if ((o->flags1310 & 0x2000000) != 0 && Unk_0065c490(o) != 0 && (g_unk0095f4c4 == -1 || who != g_unk0095f4c4)) {
+    if ((o->flags1310 & 0x2000000) != 0 && Float_FullUnderWaterMovement(o) != 0 && (g_unk0095f4c4 == -1 || who != g_unk0095f4c4)) {
         FUN_005cf740(o, 0, 0x62);
         if (g_unk00ad0dbc > 0.0f) {
             o->velocity.y = g_unk00ad0dbc;

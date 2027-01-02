@@ -233,8 +233,8 @@ void FUN_0065dc20(Unk65dc20Box *b) {
 
 struct AIANTINODE;
 AIANTINODE *AIAntinodeCreateSingleFrame(NUVEC *position, f32 radius);
-void *GetUnk00935168();
-nuvec_s *GetUnk0093516cPtr(void);
+void *ViewCamGetMode();
+nuvec_s *ViewCamGetTgt(void);
 
 extern i32 HIGHGAMEOBJECT;
 struct GameObject_s;
@@ -276,8 +276,8 @@ void GameAntinode_Update(void *opaque_system) {
             }
         }
     }
-    if (GetUnk00935168() != NULL) {
-        NUVEC *target = GetUnk0093516cPtr();
+    if (ViewCamGetMode() != NULL) {
+        NUVEC *target = ViewCamGetTgt();
         GameAntinode_FindGridPosition((WORLDINFO_s *)system->world, target, .1f, .1f, &min_x, &min_z, &max_x, &max_z);
         for (x = 0; x < max_x - min_x + 1; ++x) {
             for (z = 0; z < max_z - min_z + 1; ++z) {

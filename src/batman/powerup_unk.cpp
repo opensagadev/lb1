@@ -61,11 +61,11 @@ struct Unk0093d5a4 {
     i8 type_e;
 };
 
-static void FUN_0048bd00(void *world, GIZMOPICKUP_s *pickup, i32 type, GameObject_s *object, i32 flags);
-static void FUN_0048bf10(void *unused, GIZMOPICKUP_s *obj);
-static void FUN_0048bf40(void *unused, GIZMOPICKUP_s *obj);
-static void FUN_0048e440(void *world, GIZMOPICKUP_s *pickup, int type, void *object, int flags);
-static void FUN_0048e4a0(void *world, GIZMOPICKUP_s *pickup, int type, void *object, int flags);
+static void Pup_CollectCharKit(void *world, GIZMOPICKUP_s *pickup, i32 type, GameObject_s *object, i32 flags);
+static void Pup_UpdateBlueCoin(void *unused, GIZMOPICKUP_s *obj);
+static void Pup_UpdatePurpleCoin(void *unused, GIZMOPICKUP_s *obj);
+static void Pup_CollectMinikit(void *world, GIZMOPICKUP_s *pickup, int type, void *object, int flags);
+static void Pup_CollectRedBrick(void *world, GIZMOPICKUP_s *pickup, int type, void *object, int flags);
 void Pup_CollectCoin(void *world, GIZMOPICKUP_s *pickup, int type, void *object, int flags);
 static void Pup_CollectHeart(void *world, GIZMOPICKUP_s *pickup, int type, void *object, int flags);
 static void Pup_CollectPowerUp(void *world, GIZMOPICKUP_s *pickup, i32 type, GameObject_s *object, i32 flags);
@@ -75,15 +75,51 @@ f32 g_unk0093d344 = 5.0f;
 Unk0093d348 g_unk0093d348[10] = {
     {"Silver Coin", 0, 0, 's', 4, 0x40, 0, 150, 10, 0.045f, 0.045f, 10.0f, 0.0f, 0, (void *)Pup_CollectCoin, -1, -1, -1, 0, 0.0f},
     {"Gold Coin", 0, 0, 'g', 4, 0x40, 0, 158, 100, 0.045f, 0.045f, 10.0f, 0.0f, 0, (void *)Pup_CollectCoin, -1, -1, -1, 0, 0.0f},
-    {"Blue Coin",          "PickupCoinB",           0, 'b', 4,  0x40, 0,   166, 1000, 0.045f, 0.045f, 6.0f, 0.0f,
-     (void *)FUN_0048bf10, (void *)Pup_CollectCoin, 4, -1,  -1, 0,    0.0f},
-    {"Purple Coin",        "PickupCoinB",           0, 'p', 4,  0x40, 0,   184, 10000, 0.045f, 0.045f, 6.0f, 0.0f,
-     (void *)FUN_0048bf40, (void *)Pup_CollectCoin, 4, -1,  -1, 0,    0.0f},
-    {"Minikit", "MK-Appear", 0, 'm', 0, 0x45, 0, 173, 0, 0.125f, 0.15f, 2.0f, 0.05f, 0, (void *)FUN_0048e440, 13, 174, 175, 0, 0.0f},
+    {"Blue Coin",
+     "PickupCoinB",
+     0,
+     'b',
+     4,
+     0x40,
+     0,
+     166,
+     1000,
+     0.045f,
+     0.045f,
+     6.0f,
+     0.0f,
+     (void *)Pup_UpdateBlueCoin,
+     (void *)Pup_CollectCoin,
+     4,
+     -1,
+     -1,
+     0,
+     0.0f},
+    {"Purple Coin",
+     "PickupCoinB",
+     0,
+     'p',
+     4,
+     0x40,
+     0,
+     184,
+     10000,
+     0.045f,
+     0.045f,
+     6.0f,
+     0.0f,
+     (void *)Pup_UpdatePurpleCoin,
+     (void *)Pup_CollectCoin,
+     4,
+     -1,
+     -1,
+     0,
+     0.0f},
+    {"Minikit", "MK-Appear", 0, 'm', 0, 0x45, 0, 173, 0, 0.125f, 0.15f, 2.0f, 0.05f, 0, (void *)Pup_CollectMinikit, 13, 174, 175, 0, 0.0f},
     {"Heart", 0, 0, 'h', 0, 0x82, 0, 170, 0, 0.1f, 0.08f, 4.0f, 0.0f, 0, (void *)Pup_CollectHeart, -1, -1, -1, 0, 0.0f},
-    {"Red Brick", "MK-Appear", 0, 'r', 0, 0x49, 0, 180, 0, 0.12f, 0.06f, 2.0f, 0.1f, 0, (void *)FUN_0048e4a0, 9, -1, -1, 0, 0.0f},
-    {"Charkit", "MK-Appear", "MK-Pickup",          'c', 0,  0x21, 0, 177, 0, 0.125f, 0.15f, 2.0f,
-     0.05f,     0,           (void *)FUN_0048bd00, 13,  -1, -1,   0, 0.0f},
+    {"Red Brick", "MK-Appear", 0, 'r', 0, 0x49, 0, 180, 0, 0.12f, 0.06f, 2.0f, 0.1f, 0, (void *)Pup_CollectRedBrick, 9, -1, -1, 0, 0.0f},
+    {"Charkit", "MK-Appear", "MK-Pickup", 'c', 0,   0x21, 0, 177, 0, 0.125f, 0.15f, 2.0f, 0.05f, 0, (void *)Pup_CollectCharKit,
+     13,        -1,          -1,          0,   0.0f},
     {"Torpedo", 0, 0, 't', 0, 0x2, 0, 108, 0, 0.1f, 0.1f, 5.0f, 0.0f, 0, 0, -1, -1, -1, 0, 0.0f},
     {"Power Up",
      "MK-Appear",
@@ -128,7 +164,7 @@ i32 AddGameDebris(APIDEBRISSYS_s *system, i32 type, nuvec_s *position);
 extern f32 FRAMETIME;
 extern i32 VehicleArea;
 
-void FUN_0048b7b0(WORLDINFO_s *world, nuvec_s *pos) {
+void PowerUp_Particles(WORLDINFO_s *world, nuvec_s *pos) {
     if (VehicleArea == 0) {
         if (ParticlesPerSecond(10.0f, FRAMETIME) > 0) {
             AddGameDebris(world->debris_sys, g_unk0095fa2c[qrand() / (0xffff / g_unk0095fa28 + 1)], pos);
@@ -147,12 +183,12 @@ void FUN_00647be0(GAMEMESSAGE_s *msg, NUVEC *pos, f32 scale);
 struct GAMEMESSAGE_s;
 extern f32 ICONX;
 extern f32 g_unk00851108;
-f32 FUN_004dbdd0(i32 index);
+f32 PowerUp_GetPanelY(i32 index);
 struct GAMEMESSAGE_s *AddGameMsg(ADDGAMEMSG_s *m);
 
 // from saga-pc legogame/gizmopickup.cpp
 static void Pup_UpdatePowerUp(char *world, char *pickup) {
-    FUN_0048b7b0((WORLDINFO_s *)world, (nuvec_s *)(pickup + 8));
+    PowerUp_Particles((WORLDINFO_s *)world, (nuvec_s *)(pickup + 8));
     PlaySfx("Grv_GuardWeaponLp", (nuvec_s *)(pickup + 8));
 }
 
@@ -160,7 +196,7 @@ static void Pup_UpdatePowerUp(char *world, char *pickup) {
 static void PowerUp_UpdateMsg(GAMEMESSAGE_s *message) {
     message->rotation_y = (u16)(i32)(message->rotation_y + 16384.0 * FRAMETIME);
     if (message->player_index == 0 || message->player_index == 1) {
-        message->target_position.y = FUN_004dbdd0(message->player_index) + STATSPOSY;
+        message->target_position.y = PowerUp_GetPanelY(message->player_index) + STATSPOSY;
     }
 }
 
@@ -168,7 +204,7 @@ static void PowerUp_PanelFlash(i32 flag) {
     nuvec_s v;
     ADDGAMEMSG msg;
     v.x = flag ? ICONX : -ICONX;
-    v.y = FUN_004dbdd0(flag) + STATSPOSY;
+    v.y = PowerUp_GetPanelY(flag) + STATSPOSY;
     WORLDINFO_s *w = WORLD;
     msg = AddGameMsg_Default;
     v.z = 1.0f;
@@ -194,7 +230,7 @@ static void PowerUp_EndMsg(void *message) {
 
 extern i32 ONEPLAYERPOWERUPS;
 extern f32 g_unk009427d4;
-u16 FUN_005a28d0(GAMECAMERA_s *camera);
+u16 GameCam_GetAdjustedYRot(GAMECAMERA_s *camera);
 i32 RotDiff(u16 current, u16 target);
 struct nupad_s;
 void NewRumble(nupad_s *pad, f32 strength, i32 frames);
@@ -211,9 +247,9 @@ void CollectPowerUp(GameObject_s *object, nuvec_s *position, u16 rotation, i32 f
         return;
     }
     if (ONEPLAYERPOWERUPS != 0) {
-        panel_rotation = (u16)(rotation - RotDiff(0, FUN_005a28d0(0)));
+        panel_rotation = (u16)(rotation - RotDiff(0, GameCam_GetAdjustedYRot(0)));
         target.x = object->b24c != 0 ? ICONX : -ICONX;
-        target.y = FUN_004dbdd0(object->b24c) + STATSPOSY;
+        target.y = PowerUp_GetPanelY(object->b24c) + STATSPOSY;
         target.z = 1.0f;
         if (object->powerup_time > 0.0f) {
             PowerUp_PanelFlash(object->b24c);
@@ -282,7 +318,7 @@ void MiniKit_Tick(Unk00647b30Obj *o);
 void MiniKit_End(GAMEMESSAGE_s *message);
 
 // from saga-pc legogame/gizmopickup.cpp (_Pup_CollectCharKit)
-static void FUN_0048bd00(void *world, GIZMOPICKUP_s *pickup, i32 type, GameObject_s *object, i32 flags) {
+static void Pup_CollectCharKit(void *world, GIZMOPICKUP_s *pickup, i32 type, GameObject_s *object, i32 flags) {
     NewBuzz(*(nupad_s **)object->p112c, 0.2f, 0);
     AddGameDebris(WORLD->debris_sys, 0xc, &pickup->position);
     if (WORLD->lev_objs[177].active != 0) {
@@ -315,7 +351,7 @@ static void FUN_0048bd00(void *world, GIZMOPICKUP_s *pickup, i32 type, GameObjec
     }
 }
 
-static void FUN_0048be60(i32 index, nuvec_s *position) {
+static void CoinTrailDebris(i32 index, nuvec_s *position) {
     i32 effect = WORLD->debris_sys->entries[index].effect;
     i32 count;
     if (effect == -1) {
@@ -327,17 +363,17 @@ static void FUN_0048be60(i32 index, nuvec_s *position) {
     }
 }
 
-static void FUN_0048bf10(void *unused, GIZMOPICKUP_s *obj) {
+static void Pup_UpdateBlueCoin(void *unused, GIZMOPICKUP_s *obj) {
     u16 f = obj->state;
     if ((f & 0x10) && (f & 0x20)) {
-        FUN_0048be60(0x16, &obj->position);
+        CoinTrailDebris(0x16, &obj->position);
     }
 }
 
-static void FUN_0048bf40(void *unused, GIZMOPICKUP_s *obj) {
+static void Pup_UpdatePurpleCoin(void *unused, GIZMOPICKUP_s *obj) {
     u16 f = obj->state;
     if ((f & 0x10) && (f & 0x20)) {
-        FUN_0048be60(0x17, &obj->position);
+        CoinTrailDebris(0x17, &obj->position);
     }
 }
 
@@ -356,7 +392,7 @@ menu_s *NewMenuBatte(i32 menu_id, i32 menu_y, i32 unused);
 void IncreaseScore(u32 *total, unsigned __int64 amount, i32 apply_multiplier);
 void SetBonusWinner(i32 player);
 void ResetGameMessages(void);
-void FUN_00648820(i32 player_index, u32 *score, u32 previous_score);
+void Arcade_CoinCollected(i32 player_index, u32 *score, u32 previous_score);
 void PlayRepeatSfx(char *name, i32 sfx_id, f32 initial_delay, char play_count, f32 interval, nuvec_s *position);
 extern "C" void PlaySfx(char *name, nuvec_s *position);
 i32 CoinsGoToMainTotal(void);
@@ -428,7 +464,7 @@ void EndScoreMessage(GAMEMESSAGE_s *message) {
                 BuildUpScale = 1.5f;
             }
             if (Arcade != 0) {
-                FUN_00648820(message->player_index, &player->coin_packet->coins, old_coins);
+                Arcade_CoinCollected(message->player_index, &player->coin_packet->coins, old_coins);
             } else if (BonusArea != 0 && BonusWinner == -1 && player->coin_packet->coins >= 1000000u) {
                 player->coin_packet->coins = 1000000;
                 SetBonusWinner(message->player_index);
@@ -612,7 +648,7 @@ void GizmoPickup_CollectCoin(WORLDINFO_s *world, nuvec_s *position, i32 type_ind
 }
 
 // from saga-pc legogame/gizmopickup.cpp (EndRedBrickMessage)
-static void FUN_0048c8e0(void *message) {
+static void EndRedBrickMessage(void *message) {
     if (g_unk00ac9420 != 0) {
         g_unk00ac9420 = 2;
     }
@@ -641,7 +677,7 @@ static void FUN_0048c970(nuvec_s *pos) {
         msg.position = pos;
         msg.target_position = &v;
         msg.tick_fn = (void (*)(GAMEMESSAGE_s *))MiniKit_Tick;
-        msg.end_fn = (void (*)(GAMEMESSAGE_s *))FUN_0048c8e0;
+        msg.end_fn = (void (*)(GAMEMESSAGE_s *))EndRedBrickMessage;
         msg.allow_temp = 1;
         msg.flags = 0x2112d;
         AddGameMsg(&msg);
@@ -669,7 +705,7 @@ extern const f64 g_unk00851bb8;
 extern i32 GAMEDEMO;
 
 // from saga-pc legogame/gizmopickup.cpp
-void FUN_0048cae0(nuvec_s *position, char *name, u16 rotation) {
+void CollectMinikit(nuvec_s *position, char *name, u16 rotation) {
     ADDGAMEMSG msg;
     nuvec_s target;
     i32 area_id;
@@ -751,18 +787,18 @@ static void PartImpact_Coin(PART_s *part) {
 
 static void FUN_0048cf20(PART_s *part) {
     if (part->flags148 & 0x200) {
-        FUN_0048be60(0x16, &part->position);
+        CoinTrailDebris(0x16, &part->position);
     }
 }
 
 static void FUN_0048cf50(PART_s *part) {
     if (part->flags148 & 0x200) {
-        FUN_0048be60(0x17, &part->position);
+        CoinTrailDebris(0x17, &part->position);
     }
 }
 
 // from saga-pc legogame/gizmopickup.cpp (PartMove_VehiclePickup)
-static void FUN_0048cf80(PART_s *part, f32 timestep) {
+static void PartMove_VehiclePickup(PART_s *part, f32 timestep) {
     f32 gain;
     if (part->initial_time == 0.0f) {
         gain = 0.0f;
@@ -786,7 +822,7 @@ static void FUN_0048cf80(PART_s *part, f32 timestep) {
     part->position.z += part->velocity.z * gain * FRAMETIME;
 }
 
-static void FUN_0048d120(PART_s *o) {
+static void PartMove_VehicleHeart(PART_s *o) {
     GameObject_s *t = o->recipient;
     f32 s = 1.0f - o->time_remaining / g_unk0093d5b4;
     nuvec_s a = o->previous_position;
@@ -795,7 +831,7 @@ static void FUN_0048d120(PART_s *o) {
     o->transform.m32 = a.z + (t->collision_position.z - a.z) * s;
 }
 
-static i32 FUN_0048d210(Unk0048d210Obj *o) {
+static i32 PartDraw_VehicleHeart(Unk0048d210Obj *o) {
     nuvec_s v;
     v.x = (1.0f - o->f100 / g_unk0093d5b4) * g_unk0093d5bc;
     if (v.x > 0.0f) {
@@ -812,9 +848,9 @@ static i32 FUN_0048d210(Unk0048d210Obj *o) {
 
 extern f32 AreaPickupGravity;
 struct PART_s;
-int Unk_004fdf00(numtx_s *mtx);
+int PartDraw_Torp(numtx_s *mtx);
 
-void FUN_0048d2c0(void *a, void *b, f32 c, f32 d, i32 unused) {
+void AddTorpedoAsPart(void *a, void *b, f32 c, f32 d, i32 unused) {
     AddPartParams p;
     WORLDINFO_s *w = WorldInfo_CurrentlyActive();
     p = Default_ADDPART;
@@ -835,11 +871,11 @@ void FUN_0048d2c0(void *a, void *b, f32 c, f32 d, i32 unused) {
     if (VehicleArea == 0) {
         p.collision_fn = PartCollide_3D;
     }
-    p.draw_fn = (PART_DRAW)Unk_004fdf00;
+    p.draw_fn = (PART_DRAW)PartDraw_Torp;
     p.update_fn = 0;
     p.flags = 0x256;
     if (p.gravity == 0.0f) {
-        p.move_fn = FUN_0048cf80;
+        p.move_fn = PartMove_VehiclePickup;
     }
     p.time_step = FRAMETIME;
     p.model_scale = c;
@@ -862,7 +898,7 @@ void AddOffsetToVec80(PART_s *obj);
 void PartUpdate_Heart(struct Unk00636050Obj *o);
 i32 FUN_006338a0(WORLDINFO_s *o);
 
-void FUN_0048d480(void *a, void *b, void *c, f32 d, f32 e, i32 unused) {
+void AddHeartAsPart(void *a, void *b, void *c, f32 d, f32 e, i32 unused) {
     AddPartParams p;
     WORLDINFO_s *w = WorldInfo_CurrentlyActive();
     if (a == 0) {
@@ -886,15 +922,15 @@ void FUN_0048d480(void *a, void *b, void *c, f32 d, f32 e, i32 unused) {
     p.flags = 0x256;
     if (FUN_006338a0(w) != 0 && (VehicleArea != 0 || !(w->area->flags & 0x100))) {
         p.flags |= 0x400;
-        p.move_fn = (PART_MOVE)FUN_0048d120;
+        p.move_fn = (PART_MOVE)PartMove_VehicleHeart;
         p.recipient = (GameObject_s *)a;
         p.fade_time = g_unk0093d5b4;
-        p.draw_fn = (PART_DRAW)FUN_0048d210;
+        p.draw_fn = (PART_DRAW)PartDraw_VehicleHeart;
     } else {
         p.stop_fn = PartStop_Flickerer;
         p.draw_fn = PartDraw_Flickerer;
         if (p.gravity == 0.0f) {
-            p.move_fn = FUN_0048cf80;
+            p.move_fn = PartMove_VehiclePickup;
         }
     }
     p.time_step = FRAMETIME;
@@ -933,16 +969,16 @@ struct Unk0048d720Obj {
     u16 f13e;
 };
 
-static void FUN_0048d720(Unk0048d720Obj *o) {
+static void PowerUp_UpdatePart(Unk0048d720Obj *o) {
     nuvec_s pos = o->pos;
     o->f13e = (u16)(i32)(NuFmod(GameTimer.time_elapsed, 4.0f) * 0.25 * 65536.0);
     NuMtxSetRotationY((numtx_s *)o, o->f13e);
     NuMtxTranslate((numtx_s *)o, &pos);
-    FUN_0048b7b0(WorldInfo_CurrentlyActive(), &pos);
+    PowerUp_Particles(WorldInfo_CurrentlyActive(), &pos);
     PlaySfx("Grv_GuardWeaponLp", &pos);
 }
 
-static i32 FUN_0048d800(numtx_s *m) {
+static i32 PowerUp_DrawPart(numtx_s *m) {
     i32 r = PartDraw_Flickerer((PART_s *)m);
     if (r != 0) {
         if (WORLD->lev_objs[179].active != 0) {
@@ -957,11 +993,11 @@ u32 GizmoPickups_TotalScore(WORLDINFO_s *world);
 u32 GizmoBlowups_TotalScore(WORLDINFO_s *world);
 u32 GizBuildIts_TotalScore(WORLDINFO_s *world);
 u32 GizForce_TotalScore(WORLDINFO_s *world);
-i32 FUN_005b9a80(WORLDINFO_s *obj);
+i32 GizObstacles_TotalScore(WORLDINFO_s *obj);
 i32 GizTurrets_TotalScore(WORLDINFO_s *owner);
 i32 GameAI_TotalScore(void);
 
-void FUN_0048d870(void *a, void *b, f32 c, f32 d, i32 unused) {
+void PowerUp_AddPart(void *a, void *b, f32 c, f32 d, i32 unused) {
     AddPartParams p;
     WORLDINFO_s *w = WorldInfo_CurrentlyActive();
     p = Default_ADDPART;
@@ -977,13 +1013,13 @@ void FUN_0048d870(void *a, void *b, f32 c, f32 d, i32 unused) {
     if (VehicleArea == 0) {
         p.collision_fn = PartCollide_3D;
     }
-    p.update_fn = (PART_ACTION)FUN_0048d720;
+    p.update_fn = (PART_ACTION)PowerUp_UpdatePart;
     p.impact_fn = PowerUp_ImpactPart;
     p.flags = 0x256;
     p.stop_fn = PartStop_Flickerer;
-    p.draw_fn = (PART_DRAW)FUN_0048d800;
+    p.draw_fn = (PART_DRAW)PowerUp_DrawPart;
     if (p.gravity == 0.0f) {
-        p.move_fn = FUN_0048cf80;
+        p.move_fn = PartMove_VehiclePickup;
     }
     p.time_step = FRAMETIME;
     p.model_scale = c;
@@ -993,7 +1029,7 @@ void FUN_0048d870(void *a, void *b, f32 c, f32 d, i32 unused) {
     }
 }
 
-i32 FUN_0048da20(WORLDINFO_s *world, i32 *o1, i32 *o2, i32 *o3, i32 *o4, i32 *o5, i32 *o6, i32 *o7) {
+i32 TotalLevelCoinTally(WORLDINFO_s *world, i32 *o1, i32 *o2, i32 *o3, i32 *o4, i32 *o5, i32 *o6, i32 *o7) {
     i32 total = GizmoPickups_TotalScore(world);
     if (o1) {
         *o1 = total;
@@ -1013,7 +1049,7 @@ i32 FUN_0048da20(WORLDINFO_s *world, i32 *o1, i32 *o2, i32 *o3, i32 *o4, i32 *o5
     if (o4) {
         *o4 = v;
     }
-    v = FUN_005b9a80(world);
+    v = GizObstacles_TotalScore(world);
     total += v;
     if (o5) {
         *o5 = v;
@@ -1035,7 +1071,7 @@ i32 FUN_0048da20(WORLDINFO_s *world, i32 *o1, i32 *o2, i32 *o3, i32 *o4, i32 *o5
 i32 AddGameDebrisMom(APIDEBRISSYS_s *system, i32 type, nuvec_s *position, i32 a, nuvec_s *b);
 void NewBuzz(nupad_s *pad, f32 duration, i32);
 
-void FUN_0048db00(GameObject_s *obj, nuvec_s *pos) {
+void CollectHitPoint(GameObject_s *obj, nuvec_s *pos) {
     nuvec_s tmp;
     if ((obj->current_hp > 0 && obj->current_hp < obj->hitpoints) || (obj->current_hp > 0 && obj->current_hp < obj->hitpoints)) {
         obj->current_hp++;
@@ -1263,22 +1299,22 @@ void Pup_CollectCoin(void *world, GIZMOPICKUP_s *pickup, int type, void *object,
     GizmoPickup_CollectCoin((WORLDINFO_s *)world, &pickup->position, type, pickup->model_variant, (GameObject_s *)object, flags);
 }
 
-static void FUN_0048e440(void *world, GIZMOPICKUP_s *pickup, int type, void *object, int flags) {
-    ((void (*)(nuvec_s *, char *, u16, i32))FUN_0048cae0)(&pickup->position, (char *)pickup, pickup->rotation, flags);
+static void Pup_CollectMinikit(void *world, GIZMOPICKUP_s *pickup, int type, void *object, int flags) {
+    ((void (*)(nuvec_s *, char *, u16, i32))CollectMinikit)(&pickup->position, (char *)pickup, pickup->rotation, flags);
     if (object != 0) {
         NewBuzz(((GameObject_s *)object)->p112c->pad, 0.2f, 0);
     }
 }
 
 // from saga-pc legogame/gizmopickup.cpp (Pup_CollectRedBrick)
-static void FUN_0048e4a0(void *world, GIZMOPICKUP_s *pickup, int type, void *object, int flags) {
+static void Pup_CollectRedBrick(void *world, GIZMOPICKUP_s *pickup, int type, void *object, int flags) {
     FUN_0048c970(&pickup->position);
     NewBuzz(((GameObject_s *)object)->p112c->pad, 0.2f, 0);
 }
 
 // from saga-pc legogame/gizmopickup.cpp
 static void Pup_CollectHeart(void *world, GIZMOPICKUP_s *pickup, int type, void *object, int flags) {
-    ((void (*)(GameObject_s *, nuvec_s *, i32))FUN_0048db00)((GameObject_s *)object, &pickup->position, flags);
+    ((void (*)(GameObject_s *, nuvec_s *, i32))CollectHitPoint)((GameObject_s *)object, &pickup->position, flags);
 }
 
 void MakePartVector(nuvec_s *out, nuvec_s *a, f32 f);
@@ -1385,7 +1421,7 @@ void FUN_0048e780(i32 type_id, void *position, nuvec_s *velocity, f32 lifetime, 
     if (part != 0) {
         part->time_remaining = 30.0f;
         if (params.gravity == 0.0f) {
-            part->move_callback = (void *)FUN_0048cf80;
+            part->move_callback = (void *)PartMove_VehiclePickup;
             part->initial_time = (f32)(qrand() * (f64)(1.0f / 65535.0f) + 4.0);
         }
     }
@@ -1397,7 +1433,7 @@ MISSIONDATA_s *Mission_Active(MISSIONSYS_s *ms);
 extern f32 g_unk00acc9a0[];
 
 // from saga-pc legogame/gizmopickup.cpp
-void FUN_0048e9e0(i32 coins, nuvec_s *position, i32 player, f32 unused, void *owner, i32 random_types, i32 panel) {
+void AddCoinsToPanel(i32 coins, nuvec_s *position, i32 player, f32 unused, void *owner, i32 random_types, i32 panel) {
     WORLDINFO_s *world = WorldInfo_CurrentlyActive();
     i32 remainder;
     i32 remaining;

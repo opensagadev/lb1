@@ -711,7 +711,7 @@ extern i16 g_unk00960a54;
 
 // Resets a flock: places the creatures (on the spline, at the centre or at
 // random), relaxes overlaps, drops them onto the floor and clears state.
-void FUN_00666a00(GIZFLOCK *f) {
+void GizFlock_ResetFlock(GIZFLOCK *f) {
     f32 rx, ry, rz;
     nuvec_s v;
     nuvec_s sum;
@@ -857,7 +857,7 @@ void GizFlock_Reset(void *world, void *data, void *progress_ptr) {
         }
     }
     for (i = 0; i < sys->count; i++) {
-        FUN_00666a00(&sys->flocks[i]);
+        GizFlock_ResetFlock(&sys->flocks[i]);
     }
     sys->dyn_count = 0;
     for (i = 0; i < sys->point_count; i++) {
@@ -873,7 +873,7 @@ void GizFlock_Activate(GIZMO *gizmo, i32 active) {
         GIZFLOCK *f = (GIZFLOCK *)gizmo->object;
         if (active) {
             if (!f->active) {
-                FUN_00666a00(f);
+                GizFlock_ResetFlock(f);
             }
         } else {
             f->active = 0;
@@ -2147,7 +2147,7 @@ static __declspec(noinline) void FUN_0066acf0(numtx_s *m, nuvec_s *pos, f32 angl
 
 // Animates one flock's creature models (char special) or draws its creature
 // specials (extra special); the flock arrives in esi.
-static void FUN_0066ad30(GIZFLOCK *f) {
+static void GizFlock_DrawBoids(GIZFLOCK *f) {
     if (0) {
         // Something in this object calls these and the call is optimised out: the
         // original has a copy of each. Which function it is isn't known.
@@ -2420,12 +2420,12 @@ void GizFlock_Draw(void *unused, u8 *sys) {
     i32 i, j;
     for (i = 0; i < ((sGizFlockSys *)sys)->count; i++) {
         if (((sGizFlockSys *)sys)->flocks[i].visible) {
-            FUN_0066ad30(&((sGizFlockSys *)sys)->flocks[i]);
+            GizFlock_DrawBoids(&((sGizFlockSys *)sys)->flocks[i]);
         }
     }
     for (j = 0; j < ((sGizFlockSys *)sys)->dyn_count; j++) {
         if (((sGizFlockSys *)sys)->dyn_flocks[j].visible) {
-            FUN_0066ad30(&((sGizFlockSys *)sys)->dyn_flocks[j]);
+            GizFlock_DrawBoids(&((sGizFlockSys *)sys)->dyn_flocks[j]);
         }
     }
 }

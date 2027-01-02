@@ -174,7 +174,7 @@ struct FadeGrpFull {
 extern "C" nuvec_s ShadNorm;
 extern "C" f32 NewShadow(nuvec_s *position, f32 a, f32 height, i32 terrain_mask);
 
-extern "C" f32 *FUN_0067b8f0(f32 *out, nuvec_s *pos) {
+extern "C" f32 *NuFadeObjGetAngleTerrainValues(f32 *out, nuvec_s *pos) {
     out[1] = NewShadow(pos, 0.0f, 5.0f, 0);
     out[0] = (f32)NuAtan2D(ShadNorm.z, ShadNorm.y);
     out[2] = -(f32)NuAtan2D(ShadNorm.x, NuFsqrt(ShadNorm.z * ShadNorm.z + ShadNorm.y * ShadNorm.y));

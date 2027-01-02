@@ -939,7 +939,7 @@ void FUN_005a01e0(GameObject_s *obj) {
     }
 }
 
-void FUN_005a02e0(i32 sfx_id, GameObject_s *obj, nuvec_s *position, i32 unused) {
+void PlaySabreSfx(i32 sfx_id, GameObject_s *obj, nuvec_s *position, i32 unused) {
     u8 player = (u8)obj->b24c;
     u32 mask = 0;
     if (player == 0xff) {

@@ -353,7 +353,7 @@ void Minicam_AddCommand(i32 type, f32 duration, i32 argument, void *target, NUVE
 }
 
 // Draws the active minicam subtitles (saga-pc CutScene_DrawSubtitles shape).
-void FUN_00616840(void) {
+void Minicam_DrawPanel(void) {
     for (i32 i = 0; i < MiniCam.subtitle_count; ++i) {
         MINICAM_SUBTITLE_s *sub = &MiniCam.subtitles[i];
         if (sub->id != -1 && MiniCam.elapsed_time >= sub->start && MiniCam.elapsed_time <= sub->end) {

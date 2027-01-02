@@ -1343,7 +1343,7 @@ i32 PlayerItems_DontPickUpItemType(GameObject_s *obj, PLAYERITEMTYPE_s *type) {
 
 extern i32 g_unk0095f584;
 
-void FUN_005f11b0(GameObject_s *obj) {
+void PlayerItems_EvalHeldItemFlags(GameObject_s *obj) {
     NULISTHDR *list = &obj->items;
     obj->held_item_flags = 0;
     for (nulistlnk_s *node = NuListGetHead(list); node != 0; node = NuListGetNext(list, node)) {
@@ -1414,7 +1414,7 @@ void FUN_005f1350(nulistlnk_s *o) {
     }
 }
 
-void FUN_005f13a0(GameObject_s *obj) {
+void PlayerItems_EvalFlags(GameObject_s *obj) {
     GameObject_s *o = obj;
     if (o != 0) {
         o->carried_item_flags = 0;
@@ -1434,7 +1434,7 @@ void FUN_005f13a0(GameObject_s *obj) {
                 o->sb52 |= (u16)v;
             }
         }
-        FUN_005f11b0(o);
+        PlayerItems_EvalHeldItemFlags(o);
     }
 }
 
@@ -2184,7 +2184,7 @@ struct Unk5f36f0Mtx {
 
 extern u32 g_unk009613b4;
 
-PART_s *FUN_005f2d40(i32 a, void *b, nuvec_s *c, PLAYERITEMTYPE_s *d, BLOWUPREF_s *e, i32 f, i32 g, void *h, f32 i);
+PART_s *PlayerItem_CreateItemPart(i32 a, void *b, nuvec_s *c, PLAYERITEMTYPE_s *d, BLOWUPREF_s *e, i32 f, i32 g, void *h, f32 i);
 extern i32 g_unk00962234;
 void FUN_005f0620(PART_s *);
 void FUN_005f0690(PART_s *);
@@ -2197,7 +2197,7 @@ struct PART_s;
 i32 ObjHitObj_Flags(GameObject_s *object);
 void NuSpecialGetRadius(nuhspecial_s *sp, nuvec_s *center, f32 *radius);
 
-PART_s *FUN_005f2d40(i32 a, void *b, nuvec_s *c, PLAYERITEMTYPE_s *d, BLOWUPREF_s *e, i32 f, i32 g, void *h, f32 i) {
+PART_s *PlayerItem_CreateItemPart(i32 a, void *b, nuvec_s *c, PLAYERITEMTYPE_s *d, BLOWUPREF_s *e, i32 f, i32 g, void *h, f32 i) {
     AddPartParams p = Default_ADDPART;
     PLAYERITEMTYPE_s *type = d;
     Unk5f2d40Tgt *tgt = (Unk5f2d40Tgt *)g;
@@ -2356,7 +2356,7 @@ void FUN_005f3130(GameObject_s *obj, PLAYERITEM_s *item) {
             s.kind = 3;
             s.p = o->plug_target;
         }
-        PART_s *r = FUN_005f2d40((i32)obj, &m, &u, it->type, &it->id, 2, (i32)&s, h, *f);
+        PART_s *r = PlayerItem_CreateItemPart((i32)obj, &m, &u, it->type, &it->id, 2, (i32)&s, h, *f);
         if (r != 0) {
             if (it->b25 & 1) {
                 r->b21a |= 0x80;
@@ -2373,12 +2373,12 @@ void FUN_005f3130(GameObject_s *obj, PLAYERITEM_s *item) {
 void FUN_005f33f0(GameObject_s *obj, u8 *p, u8 v) {
     if (obj != 0 && p != 0) {
         p[0x26] = v;
-        FUN_005f11b0(obj);
+        PlayerItems_EvalHeldItemFlags(obj);
     }
 }
 
 void PlayerItem_ReleaseBlowup(nuvec_s *pos, u32 flag);
-void FUN_005f13a0(GameObject_s *obj);
+void PlayerItems_EvalFlags(GameObject_s *obj);
 extern "C" void NuListRemove(NULISTHDR *list, NULISTLNK *node);
 extern "C" void NuListAppend(NULISTHDR *list, NULISTLNK *node);
 
@@ -2399,7 +2399,7 @@ void PlayerItems_RemoveItem(GameObject_s *obj, PLAYERITEM_s *item, i32 drop) {
         NuListRemove(&obj->items, &item->link);
         memset(item, 0, sizeof(*item));
         NuListAppend(&obj->free_items, &item->link);
-        FUN_005f13a0(obj);
+        PlayerItems_EvalFlags(obj);
     }
 }
 
@@ -2420,7 +2420,7 @@ PART_s *FUN_005f34f0(GameObject_s *src, GIZMOBLOWUP_s *dst) {
                 from = &src->collision_position;
             }
             if (FUN_005f1490(&dst->position, from, &vec)) {
-                PART_s *r = FUN_005f2d40(0, dst, &vec, type, &id, 1, 0, src, type->lifetime);
+                PART_s *r = PlayerItem_CreateItemPart(0, dst, &vec, type, &id, 1, 0, src, type->lifetime);
                 if (r) {
                     Unk_005f0e90(src, type);
                     r->item_timer = 0.5f;
@@ -2542,7 +2542,7 @@ int PlayerItems_DropItem(GameObject_s *obj, PLAYERITEM_s *item, int drop, nuvec_
     } else if (drop != 0) {
         mode = 1;
     }
-    return (i32)FUN_005f2d40(0, &m, &u, type, &id, mode, 0, 0, f);
+    return (i32)PlayerItem_CreateItemPart(0, &m, &u, type, &id, mode, 0, 0, f);
 }
 
 void PlayerItems_DropItems(GameObject_s *obj, unsigned __int64 need, unsigned __int64 exclude, i32 all, i32 drop) {
@@ -2602,7 +2602,7 @@ static i32 FUN_005f3ae0(GameObject_s *obj, PLAYERITEM_s *item, i32 a) {
             PLAYERITEMPLACE_s *slot;
             if (obj != 0) {
                 item->state = 0;
-                FUN_005f11b0(obj);
+                PlayerItems_EvalHeldItemFlags(obj);
             }
             slot = &item->type->putaway[idx];
             item->place = slot;
@@ -2611,7 +2611,7 @@ static i32 FUN_005f3ae0(GameObject_s *obj, PLAYERITEM_s *item, i32 a) {
     } else {
         if (obj != 0) {
             item->state = 0;
-            FUN_005f11b0(obj);
+            PlayerItems_EvalHeldItemFlags(obj);
         }
         item->place = 0;
     }
@@ -2640,7 +2640,7 @@ void FUN_005f3bc0(GameObject_s *obj) {
     } else if (t == 5) {
         if (obj->context_object != NULL) {
             ((u8 *)obj->context_object)[0x26] = 2;
-            FUN_005f11b0(obj);
+            PlayerItems_EvalHeldItemFlags(obj);
             obj->character_context = -1;
             ResetAnimPacket((ANIMPACKET_s *)&obj->anim_time, -1);
         }
@@ -2869,7 +2869,7 @@ PLAYERITEM_s *PlayerItems_AddItem(GameObject_s *obj, PLAYERITEMTYPE_s *type, GIZ
             if (it->place != 0) {
                 it->scale = it->place->scale;
             }
-            FUN_005f13a0(obj);
+            PlayerItems_EvalFlags(obj);
             if ((it->type->flags & 0x8000) != 0 && it->type->terrain_id != -1) {
                 if (o->sb54 != -1) {
                     DeletePlatinst(o->sb54);
@@ -3131,7 +3131,7 @@ void FUN_005f4b20(WORLDINFO_s *world) {
     for (i32 j = 0; j < 8; j++) {
         GameObject_s *p = Player[j];
         if (p != 0 && (p->flags1fc & 1)) {
-            FUN_005f13a0(p);
+            PlayerItems_EvalFlags(p);
             if (p->flags1fc & 0x1000) {
                 NULISTHDR *list = &p->items;
                 NULISTLNK *node = NuListGetHead(list);
@@ -3257,7 +3257,7 @@ void FUN_005f4dd0(GameObject_s *obj) {
                     }
                     if (FUN_005f3ae0(obj, n, 1) == 0) {
                         n->state = 2;
-                        FUN_005f11b0(o);
+                        PlayerItems_EvalHeldItemFlags(o);
                     }
                     break;
                 case 2:
@@ -3286,7 +3286,7 @@ void FUN_005f4dd0(GameObject_s *obj) {
                         break;
                     }
                     n->state = 2;
-                    FUN_005f11b0(o);
+                    PlayerItems_EvalHeldItemFlags(o);
                     n->place = &n->type->hold;
                     n->hold_timer = n->type->hold_time;
                     break;
@@ -3306,7 +3306,7 @@ void FUN_005f4dd0(GameObject_s *obj) {
                 }
             }
         }
-        FUN_005f11b0(o);
+        PlayerItems_EvalHeldItemFlags(o);
         ob->ub48_lo = 0;
         ob->ub48_hi = 0;
     }

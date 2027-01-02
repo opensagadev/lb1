@@ -227,7 +227,7 @@ int Episode_CountOpenAreas(EDATA_s *list, int *num_done) {
     return 0;
 }
 
-i32 FUN_00648e10(u8 mask, i32 *total) {
+i32 Episodes_Completed(u8 mask, i32 *total) {
     i32 done = 0;
     i32 dummy;
     if (total == 0) {

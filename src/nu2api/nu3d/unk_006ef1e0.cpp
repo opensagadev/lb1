@@ -158,7 +158,7 @@ extern i32 g_unk029d0040;
 extern i32 g_unk029dbd40;
 extern i32 g_unk00b0aab8[16];
 
-void FUN_006ef3a0(i32 mode) {
+void NuPrimSetCoordinateSystem(i32 mode) {
     g_unk00b0aab8[g_unk029dbd40] = mode;
     switch (mode) {
         case 0:
@@ -1125,7 +1125,7 @@ struct SkinWeights {
     f32 weights[1]; // 0x08
 };
 struct Unk_VtObj2;
-void FUN_005314d0(i32 a, i32 b, i32 c, i32 d, Unk_VtObj2 *o);
+void d3dVBLock(i32 a, i32 b, i32 c, i32 d, Unk_VtObj2 *o);
 struct Unk_VtObj;
 i32 FUN_00531500(Unk_VtObj *o);
 extern "C" void NuMemCpy(void *destination, const void *source, u32 count);
@@ -1184,8 +1184,8 @@ void *FUN_006f1890(SkinCursor *buffer, NUMTX *skin, SkinWeights *weights, SkinGe
         *copy = *geometry;
         locked = 0;
         NudxFw_D3DBeginCriticalSection();
-        FUN_005314d0(geometry->base_vertex * geometry->vertex_stride, geometry->vertex_count * geometry->vertex_stride, (i32)&locked, 0x10,
-                     (Unk_VtObj2 *)geometry->vertex_buffer);
+        d3dVBLock(geometry->base_vertex * geometry->vertex_stride, geometry->vertex_count * geometry->vertex_stride, (i32)&locked, 0x10,
+                  (Unk_VtObj2 *)geometry->vertex_buffer);
         NudxFw_D3DEndCriticalSection();
         copy->dynamic_vertices = (u8 *)((buffer->addr + 31) & ~31u);
         buffer->addr = (buffer->addr + 31) & ~31u;

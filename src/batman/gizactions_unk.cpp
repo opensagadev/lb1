@@ -1381,7 +1381,7 @@ i32 ReleaseHearts(void);
 void AddPickups(i32 coins, i32 hearts, i32 torpedoes, i32 powerups, nuvec_s *position, nuvec_s *direction, f32 unused, i32 player_id,
                 f32 speed, f32 lifetime, GameObject_s *owner, i32 random_types, i32 panel);
 void NuSpecialGetRadius(nuhspecial_s *sp, nuvec_s *center, f32 *radius);
-extern "C" void FUN_00692890(nuvec_s *out, nuvec_s *v, numtx_s *m);
+extern "C" void NuVecMtxTransformVU0(nuvec_s *out, nuvec_s *v, numtx_s *m);
 extern "C" void AddVariableShotDebrisEffectTimed1(i32 effect, nuvec_s *position, i32 count, f32 time, i16 z_rotation, i16 y_rotation,
                                                   numtx_s *particle_orientation);
 
@@ -1641,7 +1641,7 @@ static void GizForces_Update(void *world_pointer, void *system_pointer, f32 unus
                     NuSpecialGetRadius(&object->special, &centre, &radius);
                     radius = (f64)force->f70 * (f64)1.2f * radius;
                     numtx_s *mtx = NuSpecialGetDrawMtx(&object->special);
-                    FUN_00692890(&centre, &centre, mtx);
+                    NuVecMtxTransformVU0(&centre, &centre, mtx);
                     particle_offset.x = 0.0f;
                     if (radius == 0.0f) {
                         particle_offset.y = 0.0f;

@@ -163,7 +163,7 @@ extern i32 g_unk0095f49c;
 extern "C" f32 NuFsqrt(f32 f);
 
 i32 Player_HasDoubleWeaponDamage(GameObject_s *object);
-void FUN_005a02e0(i32 sfx_id, GameObject_s *obj, nuvec_s *position, i32 unused);
+void PlaySabreSfx(i32 sfx_id, GameObject_s *obj, nuvec_s *position, i32 unused);
 extern i32 (*g_unk00acd090)(char *);
 
 i32 CollectMatching(Unk5e75d0Obj *obj, Unk5e75d0Ent *ents, i32 n, u32 mask, i16 *out, i32 max);
@@ -660,7 +660,7 @@ void FUN_0063a570(GameObject_s *o, u8 v) {
     }
 }
 
-void FUN_0063a5f0(GameObject_s *obj) {
+void StartHold(GameObject_s *obj) {
     if (g_unk00acd090 != NULL) {
         if (g_unk00acd090((char *)obj) == 2) {
             obj->f1270 = 0.0f;
@@ -669,7 +669,7 @@ void FUN_0063a5f0(GameObject_s *obj) {
             u8 c = (u8)g_unk0095f480;
             obj->context_timer = 0.3f;
             obj->character_context = c;
-            FUN_005a02e0(0, obj, NULL, 1);
+            PlaySabreSfx(0, obj, NULL, 1);
         } else {
             *(u8 *)&obj->character_context = 0xff;
         }

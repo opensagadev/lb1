@@ -555,9 +555,9 @@ void WorldMap::RenderLocations() {
         u32 col2 = InteractiveDisplay::MakeColour32(g_unk00944f61, g_unk00944f61, g_unk00944f61, s24, mtl974, 0);
 
         f32 r = (f32)(b->f4 * 0.35f);
-        Unk005c5050(&loc->pos.x, r, kRingWidth, 0x40, mtl974, col2);
+        RenderOutlineCircle(&loc->pos.x, r, kRingWidth, 0x40, mtl974, col2);
         f32 r2 = (f32)(b->f4 * 0.35f);
-        Unk005c5050(&loc->pos.x, (f32)(r2 - kRingWidth), kRingWidth, 0x40, mtl974, col2);
+        RenderOutlineCircle(&loc->pos.x, (f32)(r2 - kRingWidth), kRingWidth, 0x40, mtl974, col2);
         f32 d1 = (f32)(depth + 0.05f);
         depth = d1;
         u8 hi;
@@ -697,10 +697,10 @@ void WorldMap::RenderTrueHeroInfo(f32 dt) {
     WorldMapLocation *loc = GetLocation((const AREADATA_s *)area);
     if ((i32)loc != i9b4) {
         if (loc != 0) {
-            Unk005c4090(&pos.x, &loc->pos.x);
+            TransformDisplayToWorld(&pos.x, &loc->pos.x);
             GameAudio_PlaySfx(0xbf, (nuvec_s *)&pos, 0, 0);
         } else if (loc9b0 != 0) {
-            Unk005c4090(&pos.x, &loc9b0->pos.x);
+            TransformDisplayToWorld(&pos.x, &loc9b0->pos.x);
             GameAudio_PlaySfx(0xc0, (nuvec_s *)&pos, 0, 0);
         }
         i9b4 = (i32)loc;
@@ -940,7 +940,7 @@ void WorldMap::Update(f32 dt) {
             }
             if (IsInteractiveMode() != 0 && beacons[j].f4 == 0.0f) {
                 VuVec pos;
-                Unk005c4090(&pos.x, &beacons[j].location->pos.x);
+                TransformDisplayToWorld(&pos.x, &beacons[j].location->pos.x);
                 GameAudio_PlaySfx(0xc1, (nuvec_s *)&pos, 0, 0);
             }
         }

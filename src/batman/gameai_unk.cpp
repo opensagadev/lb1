@@ -93,7 +93,7 @@ extern i32 complexsockposition_forcesock;
 extern i32 g_unk009c4a58;
 extern u8 aicreature_sets_alive[16];
 
-extern "C++" GameObject_s *FUN_0042d1c0(u32 idx, void *arg);
+extern "C++" GameObject_s *AddCreature(u32 idx, void *arg);
 void InitPlayerAI(GameObject_s *object_);
 extern "C++" void FUN_005f5290(GameObject_s *obj, i32 current);
 extern "C++" void InitSurfaceInfo(GameObject_s *obj);
@@ -105,7 +105,7 @@ extern "C++" i32 rtlDynamicSetType(i32 id, i32 type);
 extern "C++" i32 rtlDynamicEnable(i32 id, i32 enabled);
 extern "C++" void AISysCharacterSetPath(AIPACKET_s *packet, AIPATH_s *path);
 void AISysGetCharacterPathPos(AISYS_s *system, GameObject_s *obj, AIPACKET_s *packet, i32 checks, i32 ground);
-extern "C++" void FUN_0063e230(void *c, RTL_DATA *b, void *a);
+extern "C++" void ResetLights(void *c, RTL_DATA *b, void *a);
 extern "C++" void NuVecSinCosScale(f32 *out, f32 scale, i32 angle);
 extern "C++" void ResetRumble(struct RUMBLE_PACKET_RESOURCE *packet);
 extern "C++" void AISysCharacterSetPathCnx(AIPACKET_s *packet, NUVEC *position, AIPATHCNX_s *connection, i32 direction);
@@ -123,13 +123,13 @@ extern "C++" struct PLAYERITEM_s *PlayerItems_AddItem(GameObject_s *obj, struct 
 
 extern struct APICHARACTERMODELLIST_s *CurrentStoryCList;
 
-extern "C++" i32 Unk_0065c490(GameObject_s *obj);
+extern "C++" i32 Float_FullUnderWaterMovement(GameObject_s *obj);
 static f32 NuSinApprox(i32 angle);
 static f32 NuCosApprox(i32 angle);
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 static i32 FUN_00443cb0(GameObject_s *obj) {
-    if (obj != NULL && obj->f127c > 0.0f && Unk_0065c490(obj) != 0) {
+    if (obj != NULL && obj->f127c > 0.0f && Float_FullUnderWaterMovement(obj) != 0) {
         return 1;
     }
     return 0;
@@ -753,7 +753,7 @@ struct Ai445Obj {
 void GameObjectSetCanUse(GameObject_s *object, void *target, u8 action, u8 action2, f32 parameter);
 struct Unk5e22a0;
 typedef i32 (*Unk5e2200Cb)(AIPATHCNXHELPER_s *, Unk5e22a0 *, i32, u8, u8);
-extern "C++" AIPATHCNXHELPER_s *FUN_005e2200(AIPATHCNXHELPERSYS_s *t, Ai445Obj *p, i32 id, u8 a, u8 b, Unk5e2200Cb cb);
+extern "C++" AIPATHCNXHELPER_s *AIPathCnxHelperSys_Find(AIPATHCNXHELPERSYS_s *t, Ai445Obj *p, i32 id, u8 a, u8 b, Unk5e2200Cb cb);
 extern "C++" i32 FUN_005e22a0(Ai445Obj *p, u8 v);
 
 // Local views of APIOBJECT and its AI packet for the 2D creature separation
@@ -971,7 +971,7 @@ static i32 FUN_00445f00(Ai445Obj *o) {
         }
     }
     if (o->p15d0 == 0) {
-        o->p15d0 = FUN_005e2200((AIPATHCNXHELPERSYS_s *)WORLD->ai_path_cnx_helper_sys, o, o->f3ec, o->f3f0, 2, 0);
+        o->p15d0 = AIPathCnxHelperSys_Find((AIPATHCNXHELPERSYS_s *)WORLD->ai_path_cnx_helper_sys, o, o->f3ec, o->f3f0, 2, 0);
     }
     i32 c;
     if ((o->p15d0 != NULL) ? o->p15d0->mode : 0) {
@@ -1976,7 +1976,7 @@ static i32 Action_PlayGizSpecial(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPAC
 static i32 Action_SetObstacleToEnd(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags,
                                    f32 time);
 i32 Action_HelpWithTriggers(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags, f32 time);
-i32 FUN_00469d80(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet);
+i32 Action_HelpWithCarry(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet);
 i32 Action_UseTriggerSet(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags, f32 time);
 i32 Action_PullLever(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags, f32 time);
 i32 Action_UsePanel(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags, f32 time);
@@ -2139,11 +2139,11 @@ static i32 Action_EngageLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACK
 static i32 Action_FireSeed(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags, f32 time);
 static i32 Action_StartSpecialMove(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags,
                                    f32 time);
-i32 Unk00475500(i32 a, i32 b, AIPACKET_s *packet);
+i32 Action_HelpWithCoupledTakeOver(i32 a, i32 b, AIPACKET_s *packet);
 static i32 Action_AlwaysDrawBossHitPoints(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags,
                                           f32 time);
 i32 Action_MakeTargetableByTorps(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags, f32 time);
-i32 Unk00471d90(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags, f32 time);
+i32 Action_ThrowBlowUp(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags, f32 time);
 i32 Action_ActivateDoor(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags, f32 time);
 i32 Action_UseFreezeGun(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags, f32 time);
 static i32 Action_GoThroughDoor(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags, f32 time);
@@ -2570,7 +2570,7 @@ struct cutsys_s;
 struct GIZDIG_s;
 struct AIPATHCNX_s *AIPAthFindPathCnx(AISYS_s *system, AIPATH_s *path, char *from_name, char *to_name, i32 *direction);
 void *CutScene_FindInst(cutsys_s *system, char *name);
-struct GIZBUILDIT_s *FUN_005cab50(WORLDINFO_s *obj, const char *name);
+struct GIZBUILDIT_s *GizBuildIt_Find(WORLDINFO_s *obj, const char *name);
 GIZDIG_s *GizDigs_FindDig(WORLDINFO_s *world, char *name);
 struct FLOWBOX *FlowBoxFindByName(struct GIZFLOW *system, char *name);
 int NuSpecialExistsFn(nuhspecial_s *sp);
@@ -2604,7 +2604,7 @@ AI_CONTROL_SLOT *AIPathCnxControllerCreate(AI_CONTROL_SYSTEM *system, AISYS_s *a
                     target = CutScene_FindInst((cutsys_s *)WORLD->cutscene_sys, target_name);
                     break;
                 case 2:
-                    target = FUN_005cab50(WORLD, target_name);
+                    target = GizBuildIt_Find(WORLD, target_name);
                     break;
                 case 11:
                     target = GizDigs_FindDig(WORLD, target_name);
@@ -3091,7 +3091,7 @@ GameObject_s *AddDynamicCreature(i32 model, NUVEC *position, i32 angle, char *sc
     if (Arcade_GetMode(NULL) == 0 || (u32)model > 0x147 || apicharsys->playermodelids[model] == -1) {
         return NULL;
     }
-    obj = FUN_0042d1c0(model, NULL);
+    obj = AddCreature(model, NULL);
     object = obj;
     if (object != NULL) {
         object->flags1f8 |= 0x400;
@@ -3178,7 +3178,7 @@ GameObject_s *AddDynamicCreature(i32 model, NUVEC *position, i32 angle, char *sc
         GetTopBot(obj);
         GameObjectDimensions(obj);
         ResetRumble(&object->p112c->rumble);
-        FUN_0063e230(&object->position, (RTL_DATA *)&object->lighting_packet, WORLD->rtl_set);
+        ResetLights(&object->position, (RTL_DATA *)&object->lighting_packet, WORLD->rtl_set);
         object->sock_position.sock_index = -1;
         object->sock_position.segment = -1;
         if (WORLD->sock_sys != NULL) {
@@ -3561,7 +3561,7 @@ void FUN_00409a20(AITRIGGERSETSYS_s *sys);
 void FUN_006a7410(AISYS_s *system, APIOBJECT_s *player_1, APIOBJECT_s *player_2);
 void FUN_006a8c80(AISYS_s *system, i32 object_count, APIOBJECT_s **objects, i32 *immovable, f32 delta_time);
 void AISysFindRoute(AIPACKET_s *packet);
-void FUN_006bc210(AISYS_s *system, APIOBJECT_s *object, AIPACKET_s *packet, i32 ground, f32 elapsed);
+void AISysUpdateCharacterPathPos(AISYS_s *system, APIOBJECT_s *object, AIPACKET_s *packet, i32 ground, f32 elapsed);
 void AISysProcessCharacter(AISYS_s *system, APIOBJECT_s *object, AIPACKET_s *packet, i32 ground, f32 elapsed, i32 use_three_dimensions,
                            i32 process_ai);
 extern CHARCONTEXTINFO *CInfo;
@@ -3818,7 +3818,8 @@ void GameAIProcess(void) {
             ((object->character_context == 0x17 && (object->flags1418 & 8) == 0) ||
              (g_unk0095f578 != -1 && (object->character_context == g_unk0095f578 || (object->flags1418 & 0x4000) != 0)))) {
             if ((object->flags1414 & 0x40) != 0) {
-                FUN_006bc210(WORLD->aisys, (APIOBJECT_s *)object, (AIPACKET_s *)&object->u290, ground_checks, object->ai_elapsed_time);
+                AISysUpdateCharacterPathPos(WORLD->aisys, (APIOBJECT_s *)object, (AIPACKET_s *)&object->u290, ground_checks,
+                                            object->ai_elapsed_time);
             }
             continue;
         }
@@ -3864,7 +3865,8 @@ void GameAIProcess(void) {
                 object->ai_opponent = NULL;
             }
             if ((object->flags1414 & 0x40) != 0) {
-                FUN_006bc210(WORLD->aisys, (APIOBJECT_s *)object, (AIPACKET_s *)&object->u290, ground_checks, object->ai_elapsed_time);
+                AISysUpdateCharacterPathPos(WORLD->aisys, (APIOBJECT_s *)object, (AIPACKET_s *)&object->u290, ground_checks,
+                                            object->ai_elapsed_time);
             }
             continue;
         }
@@ -3913,7 +3915,7 @@ void GameAIProcess(void) {
             if (object->b24c != -1 && object->jump_variant_state != 0 && (object->capabilities & g_unk00aaf814) == 0) {
                 object->jump_variant_state = 0;
             }
-            if (object->character_context == 0x4b && Unk_0065c490(object) != 0) {
+            if (object->character_context == 0x4b && Float_FullUnderWaterMovement(object) != 0) {
                 object->p112c->buttons_held |= g_unk0095e730;
             }
             connection = object->path_connection;
@@ -4049,7 +4051,7 @@ void GameAIProcess(void) {
             object->flags1410 &= ~0x40;
         } else {
             defend = 0;
-            if (FreePlay != 0 && (object->flags1f8 & 0x400) == 0 && object->f127c > 0.0f && Unk_0065c490(object) != 0) {
+            if (FreePlay != 0 && (object->flags1f8 & 0x400) == 0 && object->f127c > 0.0f && Float_FullUnderWaterMovement(object) != 0) {
                 object->p112c->buttons_pressed |= g_unk0095e73c;
             }
             object->flags1fc &= ~0x200;

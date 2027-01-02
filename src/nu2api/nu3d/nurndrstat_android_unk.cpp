@@ -856,7 +856,7 @@ void Unk_006f50a0(Unk006f50a0Item *item) {
                 PCDeviceSetIndices(item->indices);
             } else if (flags != 0 && item->source != 0) {
                 void *data;
-                FUN_005314d0(0, 0, (i32)&data, 0x2000, (Unk_VtObj2 *)item->dynamic);
+                d3dVBLock(0, 0, (i32)&data, 0x2000, (Unk_VtObj2 *)item->dynamic);
                 NuMemCpy(data, item->source, item->stride * item->count);
                 FUN_00531500(item->dynamic);
                 PCDeviceSetStreamSource(0, item->dynamic, 0, item->stride);
@@ -2103,7 +2103,7 @@ extern void NudxFw_D3DEndCriticalSection(void);
 struct Unk_VtObj2;
 extern Unk_VtObj2 *NuDebrisVertexBuffers[260];
 
-void FUN_005314d0(i32 a, i32 b, i32 c, i32 d, Unk_VtObj2 *o);
+void d3dVBLock(i32 a, i32 b, i32 c, i32 d, Unk_VtObj2 *o);
 static i32 NuDebrisCurrentBufferIndex = 0;
 static i32 NuDebrisUseSystemMemory = 0;
 static i32 NuDebrisCurrentVertexCount = 0;
@@ -2252,7 +2252,7 @@ extern "C" void FUN_006fb1b0(void *chunks, void *header_p, DdMaterial *material,
         NuDebrisCurrentPacket->vertex_count = 0;
         if (NuDebrisVertexData == NULL) {
             NudxFw_D3DBeginCriticalSection();
-            FUN_005314d0(0, NuDebrisVertexBufferSize, (i32)&NuDebrisVertexData, 0x2000, NuDebrisVertexBuffers[NuDebrisUseSystemMemory]);
+            d3dVBLock(0, NuDebrisVertexBufferSize, (i32)&NuDebrisVertexData, 0x2000, NuDebrisVertexBuffers[NuDebrisUseSystemMemory]);
             NudxFw_D3DEndCriticalSection();
         }
         AddParticleGroupToDisplayList((PartPacket_s *)NuDebrisCurrentPacket);
@@ -2298,7 +2298,7 @@ extern unsigned int NuDebrisMaxVertexCount;
 
 extern i32 NuDebrisFrameVertexCount;
 
-i32 FUN_006ee430(void);
+i32 NuDebrisRendererNextBuffer(void);
 
 void BuildDebrisVerts(DebrisPartHeader *header, DebrisChunk *chunk, DebrisMaterial *material, f32 time, NUMTX *matrix, i32 particle_type,
                       f32 unused_a, f32 unused_b, f32 unused_c, f32 near_clip) {
@@ -2358,7 +2358,7 @@ void BuildDebrisVerts(DebrisPartHeader *header, DebrisChunk *chunk, DebrisMateri
                 NuDebrisCurrentPacket->vertex_count += (i32)emitted;
                 NuDebrisFrameVertexCount += emitted;
                 emitted = 0;
-                if (FUN_006ee430() == 0) {
+                if (NuDebrisRendererNextBuffer() == 0) {
                     return;
                 }
                 ((VARIPTR *)(*(Unk006f16a0Cursor **)&NuDisplayListStreamCursor))->addr =
@@ -2434,7 +2434,7 @@ void BuildDebrisVerts(DebrisPartHeader *header, DebrisChunk *chunk, DebrisMateri
 extern unsigned int NuDebrisIdealDynamicVBSize;
 extern unsigned int NuDebrisSystemBuffers[8];
 
-void FUN_006ee320(void);
+void debris_InitializeD3D(void);
 
 void NuInitDebrisRenderer(unsigned int *buffer, unsigned int buffer_end) {
     unsigned int size;
@@ -2448,7 +2448,7 @@ void NuInitDebrisRenderer(unsigned int *buffer, unsigned int buffer_end) {
         *buffer += size;
         p++;
     } while (p != NuDebrisSystemBuffers + 8);
-    FUN_006ee320();
+    debris_InitializeD3D();
 }
 
 struct PartScene_s {
@@ -2516,7 +2516,7 @@ void FUN_006f5af0(u32 primitive_type, u32 vertex_format, PrimMtl *material) {
     if (g_unk029d0040 == 0) {
         g_unk029dbd54 = 0;
         NudxFw_D3DBeginCriticalSection();
-        FUN_005314d0(0, 0, (i32)&g_unk029d0040, 0x2000, (Unk_VtObj2 *)g_unk029d006c);
+        d3dVBLock(0, 0, (i32)&g_unk029d0040, 0x2000, (Unk_VtObj2 *)g_unk029d006c);
         NudxFw_D3DEndCriticalSection();
         g_unk029dbd34 = (Unk029dbd34 **)&g_unk029d0040;
     }
@@ -2590,7 +2590,7 @@ void FUN_006f5c90(u32 primitive_type, u32 vertex_format, PrimMtl *material, DLMt
     if (g_unk029d0040 == 0) {
         g_unk029dbd54 = 0;
         NudxFw_D3DBeginCriticalSection();
-        FUN_005314d0(0, 0, (i32)&g_unk029d0040, 0x2000, (Unk_VtObj2 *)g_unk029d006c);
+        d3dVBLock(0, 0, (i32)&g_unk029d0040, 0x2000, (Unk_VtObj2 *)g_unk029d006c);
         NudxFw_D3DEndCriticalSection();
         g_unk029dbd34 = (Unk029dbd34 **)&g_unk029d0040;
     }
@@ -2645,7 +2645,7 @@ void FUN_006f5c90(u32 primitive_type, u32 vertex_format, PrimMtl *material, DLMt
     list->items += 0x10;
 }
 
-void FUN_006ee320(void) {
+void debris_InitializeD3D(void) {
     NuDebrisUseSystemMemory = 0;
     NuDebrisCurrentBufferIndex = 0;
     NuDebrisCurrentVertexCount = 0;
@@ -2654,8 +2654,8 @@ void FUN_006ee320(void) {
     for (void **p = ((void **)NuDebrisVertexBuffers); p != ((void **)NuDebrisVertexBuffers) + 4; p++) {
         PCDeviceCreateVertexBuffer(NuDebrisVertexBufferSize, 0x208, 0, 0, p);
     }
-    FUN_005314d0(0, NuDebrisVertexBufferSize, (i32)(i32 *)&NuDebrisVertexData, 0x2000,
-                 (Unk_VtObj2 *)(((void **)NuDebrisVertexBuffers)[NuDebrisUseSystemMemory]));
+    d3dVBLock(0, NuDebrisVertexBufferSize, (i32)(i32 *)&NuDebrisVertexData, 0x2000,
+              (Unk_VtObj2 *)(((void **)NuDebrisVertexBuffers)[NuDebrisUseSystemMemory]));
     NudxFw_D3DEndCriticalSection();
 }
 
@@ -2684,7 +2684,7 @@ void Unk_ResetRndrState(void) {
     NuDebrisFrameVertexCount = 0;
 }
 
-i32 FUN_006ee430(void) {
+i32 NuDebrisRendererNextBuffer(void) {
     i32 flag = NuDebrisCurrentBufferIndex;
     u32 idx;
     if (flag == 0 && (*(i32 *)&NuDebrisVertexData) != 0) {
@@ -2717,8 +2717,8 @@ i32 FUN_006ee430(void) {
         return 1;
     }
     NudxFw_D3DBeginCriticalSection();
-    FUN_005314d0(0, NuDebrisVertexBufferSize, (i32)(i32 *)&NuDebrisVertexData, 0x2000,
-                 (Unk_VtObj2 *)(((void **)NuDebrisVertexBuffers)[NuDebrisUseSystemMemory]));
+    d3dVBLock(0, NuDebrisVertexBufferSize, (i32)(i32 *)&NuDebrisVertexData, 0x2000,
+              (Unk_VtObj2 *)(((void **)NuDebrisVertexBuffers)[NuDebrisUseSystemMemory]));
     NudxFw_D3DEndCriticalSection();
     return 1;
 }
@@ -2935,7 +2935,7 @@ extern "C" i32 EDPP_MAX_DMADEBTYPES;
 extern "C" i32 freeDmaDebType;
 
 // from saga-pc nu2api/nu3d_pc_includes.cpp (GenericDebinfoDmaTypeUpdate)
-extern "C" void FUN_006eea30(DEBRIS_INFO *effect) {
+extern "C" void GenericDebinfoDmaTypeUpdate(DEBRIS_INFO *effect) {
     if (effect->native_data == NULL) {
         if (freeDmaDebType >= EDPP_MAX_DMADEBTYPES) {
             Unk_006e40b0();
@@ -3076,7 +3076,7 @@ void Unk_006ef160(void) {
     if (g_unk029d0040 == 0) {
         g_unk029dbd54 = 0;
         NudxFw_D3DBeginCriticalSection();
-        FUN_005314d0(0, 0, (i32)&g_unk029d0040, 0x2000, (Unk_VtObj2 *)g_unk029d006c);
+        d3dVBLock(0, 0, (i32)&g_unk029d0040, 0x2000, (Unk_VtObj2 *)g_unk029d006c);
         NudxFw_D3DEndCriticalSection();
         (*(i32 **)&g_unk029dbd34) = &g_unk029d0040;
     }

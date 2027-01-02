@@ -340,7 +340,7 @@ void LightningManager::Render() {
     }
 }
 
-void Unk_006570e0(void) {
+void LMC_SetAutomate(void) {
     WorldInfo_CurrentlyLoading()->lightning->flags |= 0x10;
 }
 

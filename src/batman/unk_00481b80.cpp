@@ -715,7 +715,7 @@ static void GizActions_GoToNewLevel(GIZFLOW *unused0, FLOWBOX *unused1, char **p
 
 struct DOOR_s;
 DOOR_s *Door_FindByName(WORLDINFO_s *world, char *name);
-void FUN_006158c0(WORLDINFO_s *world, DOOR_s *door, GameObject_s *object, i32 mode);
+void Door_GoThrough(WORLDINFO_s *world, DOOR_s *door, GameObject_s *object, i32 mode);
 
 static void GizActions_GoThroughDoor(GIZFLOW *unused0, FLOWBOX *unused1, char **params, int param_count) {
     i32 param_index;
@@ -731,7 +731,7 @@ static void GizActions_GoThroughDoor(GIZFLOW *unused0, FLOWBOX *unused1, char **
     if (door_name != NULL) {
         DOOR_s *door = Door_FindByName(WORLD, door_name);
         if (door != NULL) {
-            FUN_006158c0(WORLD, door, NULL, 1);
+            Door_GoThrough(WORLD, door, NULL, 1);
         }
     }
 }
@@ -975,7 +975,7 @@ static void GizActions_GetNextSignalSuit(void *flow, void *box, char **params, i
 
 struct HUBEPISODEINFO_s;
 HUBEPISODEINFO_s *HubEpisodeInfo_FindFromEpisodeIndex(i32 index);
-void Unk_004988f0(HUBEPISODEINFO_s *obj);
+void Hub_ActivateAreaSelect(HUBEPISODEINFO_s *obj);
 
 static void GizActions_ActivateEpisodeLevelSelect(GIZFLOW *flow, FLOWBOX *box, char **params, i32 count) {
     i32 episode = -1;
@@ -986,7 +986,7 @@ static void GizActions_ActivateEpisodeLevelSelect(GIZFLOW *flow, FLOWBOX *box, c
             episode = NuAToI(value);
         }
     }
-    Unk_004988f0(HubEpisodeInfo_FindFromEpisodeIndex(episode));
+    Hub_ActivateAreaSelect(HubEpisodeInfo_FindFromEpisodeIndex(episode));
 }
 
 enum HubSwitchMode {};
@@ -1021,7 +1021,7 @@ static void GizActions_PlayCutscene(GIZFLOW *flow, FLOWBOX *box, char **params, 
 typedef struct cutsys_s CUTSYS;
 struct CUTINFO_s;
 CUTINFO_s *CutScene_Find(CUTSYS *system, char *name);
-void FUN_0061b510(CUTINFO_s *h);
+void CutScene_Stop(CUTINFO_s *h);
 
 static void GizActions_StopCutscene(GIZFLOW *flow, FLOWBOX *box, char **params, i32 count) {
     char *name = 0;
@@ -1034,7 +1034,7 @@ static void GizActions_StopCutscene(GIZFLOW *flow, FLOWBOX *box, char **params, 
     if (name != 0) {
         CUTINFO_s *cutscene = CutScene_Find((CUTSYS *)WORLD->cutscene_sys, name);
         if (cutscene != 0) {
-            FUN_0061b510(cutscene);
+            CutScene_Stop(cutscene);
         }
     }
 }

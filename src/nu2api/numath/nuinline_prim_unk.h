@@ -19,7 +19,7 @@ extern i32 g_unk029dbd38; // 2D prim vertex count
 extern i32 g_unk029dbd40; // coordinate-system stack depth
 extern i32 g_unk00b0aab8[];
 
-void FUN_006ef3a0(i32 cs); // Mac: NuPrimSetCoordinateSystem at this spot
+void NuPrimSetCoordinateSystem(i32 cs); // Mac: NuPrimSetCoordinateSystem at this spot
 
 static void NuPrim2DAddCLR(u32 c) {
     if (g_unk029dbc13) {
@@ -49,11 +49,11 @@ static void NuPrim2DAddXYZInline(f32 x, f32 y, f32 z) {
 // 15 bytes, cs in eax: push a coordinate system. Name unproven.
 static void NuPrimPushCoordSystemInline(i32 cs) {
     g_unk029dbd40++;
-    FUN_006ef3a0(cs);
+    NuPrimSetCoordinateSystem(cs);
 }
 
 // 28 bytes: pop back to the previous coordinate system. Name unproven.
 static void NuPrimPopCoordSystemInline(void) {
     g_unk029dbd40--;
-    FUN_006ef3a0(g_unk00b0aab8[g_unk029dbd40]);
+    NuPrimSetCoordinateSystem(g_unk00b0aab8[g_unk029dbd40]);
 }

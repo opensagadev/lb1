@@ -29,7 +29,7 @@ extern "C" i32 DebAlloc(void);
 extern "C" i32 LookupDebrisEffectPage(char *name, i32 page);
 extern "C" void DebReAlloc(DEBRISKEY *key, i32 particle_count);
 extern "C" void DebReAlloc2(DEBRISKEY *key);
-extern "C" void FUN_006eea30(DEBRIS_INFO *effect);
+extern "C" void GenericDebinfoDmaTypeUpdate(DEBRIS_INFO *effect);
 extern "C" int qrand(void);
 extern "C" void NuTimeBarSlotBegin(i32 bar, i32 slot, i32 value);
 extern "C" i32 NuTimeBarSlotEnd(i32 bar, i32 slot);
@@ -60,7 +60,7 @@ void NuRainProcess(i32 paused) {
             if (debkeydata[NuRainKey].effect_index != -1) {
                 DebReAlloc(&debkeydata[NuRainKey], 0x280);
                 debkeydata[NuRainKey].particle_cursor = 0;
-                FUN_006eea30(debtab[debkeydata[NuRainKey].effect_index]);
+                GenericDebinfoDmaTypeUpdate(debtab[debkeydata[NuRainKey].effect_index]);
             }
             if (NuRainKey == -1) {
                 goto done;

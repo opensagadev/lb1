@@ -105,47 +105,47 @@ struct Unk4785a0Ent {
     u8 pad1c[0x2c - 0x1c];
 };
 
-void FUN_0047be50(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current);
-void FUN_0047bae0(STATUS_STAGE_s *stage, void *packet, f32 elapsed);
-void FUN_0047bad0(i32 unused, STATUSPACKET_s *packet);
-void FUN_0047ea60(STATUS_STAGE_s *stage, i32 unused, i32 draw);
-void FUN_0047e7a0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed);
-void FUN_0047e790(i32 unused, i32 a);
-void FUN_0047f9b0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 draw);
-void FUN_0047f770(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 dt);
-void FUN_0047f700(STATUS_STAGE_s *stage, STATUSPACKET_s *packet);
-void FUN_0047c860(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current);
-void FUN_0047c410(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 dt);
-void FUN_0047c3c0(i32 unused, STATUSPACKET_s *obj);
+void RedBrick_Draw(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current);
+void RedBrick_Update(STATUS_STAGE_s *stage, void *packet, f32 elapsed);
+void RedBrick_Skip(i32 unused, STATUSPACKET_s *packet);
+void CollectSuits_Draw(STATUS_STAGE_s *stage, i32 unused, i32 draw);
+void CollectSuits_Update(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed);
+void CollectSuits_Skip(i32 unused, i32 a);
+void CollectVillains_Draw(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 draw);
+void CollectVillains_Update(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 dt);
+void CollectVillains_Skip(STATUS_STAGE_s *stage, STATUSPACKET_s *packet);
+void Coins_Draw(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current);
+void Coins_Update(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 dt);
+void Coins_Skip(i32 unused, STATUSPACKET_s *obj);
 void TrueHero_Draw(STATUS_STAGE_s *stage, void *pkt, i32 current);
 void TrueHero_Update(STATUS_STAGE_s *stage, void *pkt, f32 dt);
-void FUN_00478f30(i32 unused, STATUSPACKET_s *packet);
-void FUN_0047ae20(STATUS_STAGE_s *ctx, STATUSPACKET_s *player, f32 x);
+void TrueHero_Skip(i32 unused, STATUSPACKET_s *packet);
+void MiniKit_Draw(STATUS_STAGE_s *ctx, STATUSPACKET_s *player, f32 x);
 void MiniKit_Update(STATUS_STAGE_s *stage, void *pkt, f32 dt);
-void FUN_0047a600(STATUS_STAGE_s *stage, STATUSPACKET_s *packet);
-void FUN_0047b790(STATUS_STAGE_s *stage, void *packet, i32 current);
-void FUN_0047b660(STATUS_STAGE_s *stage, void *packet, f32 elapsed);
-void FUN_0047b640(i32 unused, STATUSPACKET_s *packet);
-void FUN_0047d990(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current);
-void FUN_0047d2a0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed);
-void FUN_0047d280(i32 unused, STATUSPACKET_s *packet);
-void FUN_00480420(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current);
-void FUN_0047ffe0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed);
-void FUN_0047ff80(STATUS_STAGE_s *stage, STATUSPACKET_s *packet);
-void FUN_00480f10(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current);
-void FUN_00480dc0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed);
-void Unk_00480db0(void *stage, STATUSPACKET_s *packet);
+void MiniKit_Skip(STATUS_STAGE_s *stage, STATUSPACKET_s *packet);
+void AllMiniKits_Draw(STATUS_STAGE_s *stage, void *packet, i32 current);
+void AllMiniKits_Update(STATUS_STAGE_s *stage, void *packet, f32 elapsed);
+void AllMiniKits_Skip(i32 unused, STATUSPACKET_s *packet);
+void GoldBrick_Draw(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current);
+void GoldBrick_Update(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed);
+void GoldBrick_Skip(i32 unused, STATUSPACKET_s *packet);
+void LevelComplete_Draw(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current);
+void LevelComplete_Update(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed);
+void LevelComplete_Skip(STATUS_STAGE_s *stage, STATUSPACKET_s *packet);
+void BonusComplete_Draw(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current);
+void BonusComplete_Update(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed);
+void BonusComplete_Skip(void *stage, STATUSPACKET_s *packet);
 void BonusWin_Draw(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current);
 void BonusWin_Update(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed);
-void Unk_004812f0(void);
-void FUN_004811a0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current);
+void BonusWin_Skip(void);
+void BonusTime_Draw(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current);
 void BonusTime_Update(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 dt);
-void Unk_00481060(void);
-void FUN_0047e300(STATUS_STAGE_s *ctx, STATUSPACKET_s *player, i32 active);
-void FUN_0047e030(STATUS_STAGE_s *ctx, STATUSPACKET_s *packet, f32 elapsed);
-void FUN_00481860(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed);
-void FUN_004818e0(STATUS_STAGE_s *s, STATUSPACKET_s *p, f32 dt);
-void FUN_00481a70(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed);
+void BonusTime_Skip(void);
+void Prompt_Draw(STATUS_STAGE_s *ctx, STATUSPACKET_s *player, i32 active);
+void Prompt_Update(STATUS_STAGE_s *ctx, STATUSPACKET_s *packet, f32 elapsed);
+void Exit_Update(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed);
+void Save_Update(STATUS_STAGE_s *s, STATUSPACKET_s *p, f32 dt);
+void Fade_Update(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed);
 extern i32 g_unk00964318[];
 extern i32 g_unk0096431c;
 struct nugscn_s;
@@ -185,28 +185,28 @@ static f32 g_unk0093c7a4 = 0.7f;
 static f32 g_unk0093c7a8 = 1.0f;
 f32 g_unk0093c7ac = 0.7f;
 Unk4785a0Ent g_unk0093c7b0[23] = {
-    {(void *)FUN_00480420, (void *)FUN_0047ffe0, (void *)FUN_0047ff80, 13, 3, "status_01"},
-    {(void *)FUN_0047be50, (void *)FUN_0047bae0, (void *)FUN_0047bad0, 18, 4, "status_02"},
-    {(void *)FUN_0047ea60, (void *)FUN_0047e7a0, (void *)FUN_0047e790, 5, 5, "status_03"},
-    {(void *)FUN_0047f9b0, (void *)FUN_0047f770, (void *)FUN_0047f700, 35, 6, "status_04"},
-    {(void *)FUN_0047c860, (void *)FUN_0047c410, (void *)FUN_0047c3c0, 3, 7, "status_05"},
-    {(void *)TrueHero_Draw, (void *)TrueHero_Update, (void *)FUN_00478f30, 1, 8, "status_06"},
-    {(void *)TrueHero_Draw, (void *)TrueHero_Update, (void *)FUN_00478f30, 2, 3, "status_07"},
-    {(void *)FUN_0047ae20, (void *)MiniKit_Update, (void *)FUN_0047a600, 4, 4, "status_08"},
-    {(void *)FUN_0047b790, (void *)FUN_0047b660, (void *)FUN_0047b640, 17, 5, "status_09"},
-    {(void *)FUN_0047d990, (void *)FUN_0047d2a0, (void *)FUN_0047d280, 19, 6, "status_01"},
-    {(void *)FUN_00480420, (void *)FUN_0047ffe0, (void *)FUN_0047ff80, 8, 7, "status_02"},
-    {(void *)FUN_00480420, (void *)FUN_0047ffe0, (void *)FUN_0047ff80, 14, 8, "status_03"},
-    {(void *)FUN_00480420, (void *)FUN_0047ffe0, (void *)FUN_0047ff80, 23, 3, "status_04"},
-    {(void *)FUN_00480420, (void *)FUN_0047ffe0, (void *)FUN_0047ff80, 26, 4, "status_05"},
-    {(void *)FUN_00480f10, (void *)FUN_00480dc0, (void *)Unk_00480db0, 22, 5, "status_06"},
-    {(void *)BonusWin_Draw, (void *)BonusWin_Update, (void *)Unk_004812f0, 20, 6, "status_04"},
-    {(void *)FUN_004811a0, (void *)BonusTime_Update, (void *)Unk_00481060, 21, 65535, 0},
-    {(void *)FUN_0047e300, (void *)FUN_0047e030, 0, 9, 6, "status_07"},
-    {(void *)FUN_0047e300, (void *)FUN_0047e030, 0, 9, 6, "status_07"},
-    {0, (void *)FUN_00481860, 0, 10, 65535, 0},
-    {0, (void *)FUN_004818e0, 0, 11, 65535, 0},
-    {0, (void *)FUN_00481a70, 0, 12, 65535, 0},
+    {(void *)LevelComplete_Draw, (void *)LevelComplete_Update, (void *)LevelComplete_Skip, 13, 3, "status_01"},
+    {(void *)RedBrick_Draw, (void *)RedBrick_Update, (void *)RedBrick_Skip, 18, 4, "status_02"},
+    {(void *)CollectSuits_Draw, (void *)CollectSuits_Update, (void *)CollectSuits_Skip, 5, 5, "status_03"},
+    {(void *)CollectVillains_Draw, (void *)CollectVillains_Update, (void *)CollectVillains_Skip, 35, 6, "status_04"},
+    {(void *)Coins_Draw, (void *)Coins_Update, (void *)Coins_Skip, 3, 7, "status_05"},
+    {(void *)TrueHero_Draw, (void *)TrueHero_Update, (void *)TrueHero_Skip, 1, 8, "status_06"},
+    {(void *)TrueHero_Draw, (void *)TrueHero_Update, (void *)TrueHero_Skip, 2, 3, "status_07"},
+    {(void *)MiniKit_Draw, (void *)MiniKit_Update, (void *)MiniKit_Skip, 4, 4, "status_08"},
+    {(void *)AllMiniKits_Draw, (void *)AllMiniKits_Update, (void *)AllMiniKits_Skip, 17, 5, "status_09"},
+    {(void *)GoldBrick_Draw, (void *)GoldBrick_Update, (void *)GoldBrick_Skip, 19, 6, "status_01"},
+    {(void *)LevelComplete_Draw, (void *)LevelComplete_Update, (void *)LevelComplete_Skip, 8, 7, "status_02"},
+    {(void *)LevelComplete_Draw, (void *)LevelComplete_Update, (void *)LevelComplete_Skip, 14, 8, "status_03"},
+    {(void *)LevelComplete_Draw, (void *)LevelComplete_Update, (void *)LevelComplete_Skip, 23, 3, "status_04"},
+    {(void *)LevelComplete_Draw, (void *)LevelComplete_Update, (void *)LevelComplete_Skip, 26, 4, "status_05"},
+    {(void *)BonusComplete_Draw, (void *)BonusComplete_Update, (void *)BonusComplete_Skip, 22, 5, "status_06"},
+    {(void *)BonusWin_Draw, (void *)BonusWin_Update, (void *)BonusWin_Skip, 20, 6, "status_04"},
+    {(void *)BonusTime_Draw, (void *)BonusTime_Update, (void *)BonusTime_Skip, 21, 65535, 0},
+    {(void *)Prompt_Draw, (void *)Prompt_Update, 0, 9, 6, "status_07"},
+    {(void *)Prompt_Draw, (void *)Prompt_Update, 0, 9, 6, "status_07"},
+    {0, (void *)Exit_Update, 0, 10, 65535, 0},
+    {0, (void *)Save_Update, 0, 11, 65535, 0},
+    {0, (void *)Fade_Update, 0, 12, 65535, 0},
     {0, 0, 0, -1, 65535, 0},
 };
 f32 g_unk0093cc50 = 1.0f;
@@ -233,7 +233,7 @@ static const f32 kPercentStartX = -3.0f;
 static const f32 kPercentX = 0.5f;
 static const f32 kRewardFadeTime = 0.75f;
 
-void FUN_004785a0(WORLDINFO_s *obj) {
+void Status_LoadSceneObjects(WORLDINFO_s *obj) {
     i32 count = 0;
     if (obj != 0) {
         if (obj->u53c0 == 0) {
@@ -441,12 +441,12 @@ extern f32 CoinTotalScale;
 extern i16 g_unk009cc904;
 extern char **TTab;
 
-void FUN_0064f4d0(STATUSPACKET_s *packet, i32 selected, f32 alpha);
-void FUN_0064e870(f32 x, f32 y, f32 z, f32 scale, f32 collected_scale, i32 max_pieces, STATUSPACKET_s *packet, f32 phase);
-void FUN_00650760(f32 a, f32 b, f32 c, f32 d, f32 e, i32 index, STATUSPACKET_s *player, f32 f, i32 g);
+void Status_DrawPromptMenu(STATUSPACKET_s *packet, i32 selected, f32 alpha);
+void DrawStatusMiniKit(f32 x, f32 y, f32 z, f32 scale, f32 collected_scale, i32 max_pieces, STATUSPACKET_s *packet, f32 phase);
+void DrawStatusSuperKit(f32 a, f32 b, f32 c, f32 d, f32 e, i32 index, STATUSPACKET_s *player, f32 f, i32 g);
 void CoinTotal_Draw(i32 total, f32 y, f32 scale, i32 remember, f32 phase, i32 red, i32 green, i32 blue);
 void DrawPlayerIconPrompts(i32 a, i32 b, f32 c, i32 d, i32 e, i32 f, i32 g, i32 h, i32 i, f32 j, i32 k, i32 l, i32 m, i32 n);
-void FUN_0064c5a0(void *text, u16 angle, f32 x, f32 y, f32 scale, u32 colour, i32 mode);
+void DrawStatusTextA(void *text, u16 angle, f32 x, f32 y, f32 scale, u32 colour, i32 mode);
 
 extern f32 g_unk00ad0278;
 extern i32 g_unk00ad05ac;
@@ -459,7 +459,7 @@ extern "C" void PlaySfx(char *name, nuvec_s *pos);
 void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 void AddFancyMessage(char *text, float x, float y, float scale, float duration, i32 message_id, i32 colour_type);
 
-void FUN_00478f30(i32 unused, STATUSPACKET_s *packet) {
+void TrueHero_Skip(i32 unused, STATUSPACKET_s *packet) {
     NextStatusStage(packet);
 }
 
@@ -648,7 +648,7 @@ extern i16 g_unk009cc908;
 extern i16 g_unk009cc90c;
 
 WORLDINFO_s *WorldInfo_CurrentlyActive(void);
-void FUN_004dda50(f32 x, f32 y, i32 w, i32 h, f32 a, f32 b, f32 c, u16 d);
+void DrawTrueHeroBar(f32 x, f32 y, i32 w, i32 h, f32 a, f32 b, f32 c, u16 d);
 extern "C" int sprintf(char *buf, const char *fmt, ...);
 
 static __inline f32 StatusFadeRatio(STATUS_STAGE_s *stage, f32 length) {
@@ -854,19 +854,19 @@ void TrueHero_Draw(STATUS_STAGE_s *stage, void *pkt, i32 current) {
         NuStrCpy(text, (char *)TTab[g_unk009cc6f0]);
     }
     colour = PANEL_COLOUR((u8)(title_alpha * 255.0));
-    FUN_0064c5a0(text, title_angle, title_scale * g_unk009c5204, g_unk00965b50 * title_scale, title_scale, colour, 0);
+    DrawStatusTextA(text, title_angle, title_scale * g_unk009c5204, g_unk00965b50 * title_scale, title_scale, colour, 0);
     NuStrCpy(text, (char *)TTab[(raw->flag_bits & 0x40) ? g_unk009cc8dc : g_unk009cc8d8]);
-    FUN_0064c5a0(text, mode_angle, mode_scale * g_unk009c5204, -g_unk00965b50 * mode_scale, mode_scale,
-                 PANEL_COLOUR((u8)(title_alpha * 255.0)), 0);
+    DrawStatusTextA(text, mode_angle, mode_scale * g_unk009c5204, -g_unk00965b50 * mode_scale, mode_scale,
+                    PANEL_COLOUR((u8)(title_alpha * 255.0)), 0);
     if (stage->state == 6) {
-        FUN_0064c5a0("100%%", 0, 0.0f, -0.2f, scale_in, PANEL_COLOUR((u8)((1.0f - full_fade) * 64.0)), 0);
-        FUN_0064c5a0("100%%", 0, 0.0f, -0.2f, scale_out, PANEL_COLOUR((u8)((1.0f - full_fade) * 64.0)), 0);
+        DrawStatusTextA("100%%", 0, 0.0f, -0.2f, scale_in, PANEL_COLOUR((u8)((1.0f - full_fade) * 64.0)), 0);
+        DrawStatusTextA("100%%", 0, 0.0f, -0.2f, scale_out, PANEL_COLOUR((u8)((1.0f - full_fade) * 64.0)), 0);
     } else if (stage->state == 7) {
         sprintf(text, "%i%%", (i32)raw->true_hero_percent);
-        FUN_0064c5a0(text, percent_angle, 0.0f, -0.2f, percent_scale, PANEL_COLOUR((u8)(percent_alpha * 255.0)), 0);
+        DrawStatusTextA(text, percent_angle, 0.0f, -0.2f, percent_scale, PANEL_COLOUR((u8)(percent_alpha * 255.0)), 0);
     } else if (stage->state < 6) {
         sprintf(text, "%i%%", (i32)raw->true_hero_percent);
-        FUN_0064c5a0(text, percent_angle, 0.0f, -0.2f, percent_scale, PANEL_COLOUR((u8)(title_alpha * 255.0)), 0);
+        DrawStatusTextA(text, percent_angle, 0.0f, -0.2f, percent_scale, PANEL_COLOUR((u8)(title_alpha * 255.0)), 0);
     } else if (stage->state == 9) {
         percent_alpha = stage->timer;
         if (stage->timer >= 0.0f && stage->timer < 1.0f && stage->duration < 2.0f) {
@@ -880,14 +880,14 @@ void TrueHero_Draw(STATUS_STAGE_s *stage, void *pkt, i32 current) {
         }
         if (stage->duration < 5.0f) {
             f32 t = (f32)(percent_alpha * 0.333f);
-            FUN_00650760(0.0f, 0.0f, kPanelZ, t, t, raw->minikit_current + raw->fa4, raw, extra, g_unk00ad02b4);
-            FUN_0064c5a0(TTab[(raw->area->flags & 0x4000) ? (i32)g_unk009cc908 : (i32)g_unk009cc90c], (u16)(percent_alpha * 196608.0), 0.0f,
-                         -g_unk00965b50, percent_alpha, PANEL_COLOUR(-1), 0);
+            DrawStatusSuperKit(0.0f, 0.0f, kPanelZ, t, t, raw->minikit_current + raw->fa4, raw, extra, g_unk00ad02b4);
+            DrawStatusTextA(TTab[(raw->area->flags & 0x4000) ? (i32)g_unk009cc908 : (i32)g_unk009cc90c], (u16)(percent_alpha * 196608.0),
+                            0.0f, -g_unk00965b50, percent_alpha, PANEL_COLOUR(-1), 0);
         }
     }
     if (stage->state != 9) {
-        FUN_004dda50(0.0f, percent_scale * -0.0, (i32)raw->true_hero_percent, 100, 1.0f, (f32)(percent_scale * 1.5), bar_alpha,
-                     percent_angle);
+        DrawTrueHeroBar(0.0f, percent_scale * -0.0, (i32)raw->true_hero_percent, 100, 1.0f, (f32)(percent_scale * 1.5), bar_alpha,
+                        percent_angle);
     }
 }
 
@@ -896,10 +896,10 @@ extern i32 g_unk00ad025c;
 struct GAMEMESSAGE_s;
 int FindGameMsgs(int type, int unused, int clear, int player, GAMEMESSAGE_s *exclude, GAMEMESSAGE_s **out);
 void AddGameMsgCount(nuvec_s *position, i32 count, i32 total, unsigned char red, unsigned char green, unsigned char blue, float field_0xd4);
-int FUN_0064e7e0(int unused, f32 *p);
-void FUN_0064eee0(i32 count, i32 id);
+int UpdateNewMiniKits(int unused, f32 *p);
+void AddStatusMiniKitParts(i32 count, i32 id);
 
-void FUN_0047a600(STATUS_STAGE_s *stage, STATUSPACKET_s *packet) {
+void MiniKit_Skip(STATUS_STAGE_s *stage, STATUSPACKET_s *packet) {
     g_unk00ad0274 = packet->minikit_count;
     if (packet->flag_bits & 0x10) {
         if ((stage->state != 5 || !(stage->timer >= stage->duration)) && stage->state != -1) {
@@ -983,7 +983,7 @@ void MiniKit_Update(STATUS_STAGE_s *stage, void *pkt, f32 dt) {
                     NewStatusRumbleBuzz(-1, 0.0f, 0.1f, 0);
                     GameAudio_PlaySfx(0x39, 0, 0, 0);
                 }
-                if (FUN_0064e7e0((int)pkt, (f32 *)stage) == 1) {
+                if (UpdateNewMiniKits((int)pkt, (f32 *)stage) == 1) {
                     char text[8];
                     NuSPrintf(text, "%i/%i", g_unk00ad0274, raw->minikit_max);
                     AddFancyMessage(text, 0.0f, -g_unk00965b50, g_unk00965b50, 0.5f, 0, 0);
@@ -1028,9 +1028,9 @@ void MiniKit_Update(STATUS_STAGE_s *stage, void *pkt, f32 dt) {
             if (stage->duration <= stage->timer) {
                 if (previous < stage->duration) {
                     if (AllMiniKitsDone((char *)Game_AreaSave, raw->area->flags & 0xc000)) {
-                        FUN_0064eee0(0x14, 3);
+                        AddStatusMiniKitParts(0x14, 3);
                     } else {
-                        FUN_0064eee0(0xa, 2);
+                        AddStatusMiniKitParts(0xa, 2);
                     }
                     NewStatusRumbleBuzz(-1, 1.0f, 0.1f, 0);
                     GameAudio_PlaySfx(0x83, 0, 0, 0);
@@ -1049,7 +1049,7 @@ void MiniKit_Update(STATUS_STAGE_s *stage, void *pkt, f32 dt) {
     }
 }
 
-void FUN_0047ae20(STATUS_STAGE_s *ctx, STATUSPACKET_s *player, f32 x) {
+void MiniKit_Draw(STATUS_STAGE_s *ctx, STATUSPACKET_s *player, f32 x) {
     f32 b = 1.0f;
     f32 a = 1.0f;
     f32 c = 0.0f;
@@ -1181,26 +1181,26 @@ void FUN_0047ae20(STATUS_STAGE_s *ctx, STATUSPACKET_s *player, f32 x) {
     }
     if (ctx->state < 5 || ctx->timer < ctx->duration) {
         u32 colour = ((u32)(u8)(i32)(b * 255.0) << 24) | ((u32)(u8)g_unk00ad0a08 << 16) | ((u32)(u8)g_unk00965b5c << 8) | (u8)g_unk00965b58;
-        FUN_0064c5a0(TTab[g_unk009cc904], g_unk009c51fc, 0.0f, c * g_unk00965b50, c, colour, 0);
+        DrawStatusTextA(TTab[g_unk009cc904], g_unk009c51fc, 0.0f, c * g_unk00965b50, c, colour, 0);
     }
     if (idx == 0) {
         u32 colour = ((u32)(u8)(i32)(a * 255.0) << 24) | ((u32)(u8)g_unk00ad0a08 << 16) | ((u32)(u8)g_unk00965b5c << 8) | (u8)g_unk00965b58;
-        FUN_0064c5a0("?", idx, 0.0f, 0.0f, (f32)(c * (f64)1.2f), colour, idx);
+        DrawStatusTextA("?", idx, 0.0f, 0.0f, (f32)(c * (f64)1.2f), colour, idx);
         return;
     }
     if (ctx->state < 5 || ctx->timer < ctx->duration) {
-        FUN_0064e870(0.0f, 0.0f, 1.1f, kMiniKitSize, (f32)(g_unk0093c7a8 * (f64)kMiniKitSize), idx, player, d);
+        DrawStatusMiniKit(0.0f, 0.0f, 1.1f, kMiniKitSize, (f32)(g_unk0093c7a8 * (f64)kMiniKitSize), idx, player, d);
     }
 }
 
 i32 AddToCollection(i32 id);
 
-void FUN_0047b640(i32 unused, STATUSPACKET_s *packet) {
+void AllMiniKits_Skip(i32 unused, STATUSPACKET_s *packet) {
     AddToCollection(-1);
     NextStatusStage(packet);
 }
 
-void FUN_0047b660(STATUS_STAGE_s *stage, void *packet, f32 elapsed) {
+void AllMiniKits_Update(STATUS_STAGE_s *stage, void *packet, f32 elapsed) {
     switch (stage->state) {
         case 0:
             stage->state = 1;
@@ -1226,12 +1226,12 @@ void FUN_0047b660(STATUS_STAGE_s *stage, void *packet, f32 elapsed) {
 struct SUIT_s;
 #include "../nu2api/nu3d/nuhspecial.h"
 extern i16 g_unk009cc764;
-void FUN_0061f8c0(i32 id, SUIT_s *name, f32 x, f32 y, f32 z, f32 scale, i32 special_index, f32 alpha_a, f32 alpha_b, i32 draw_icon,
+void DrawCharIcon(i32 id, SUIT_s *name, f32 x, f32 y, f32 z, f32 scale, i32 special_index, f32 alpha_a, f32 alpha_b, i32 draw_icon,
                   NUHSPECIAL *special);
 extern "C" void SmartTextEx(char *text, f32 x, f32 y, f32 z, f32 x_scale, f32 y_scale, f32 z_scale, u32 alignment, u8 red, u8 green,
                             u8 blue, f32 max_width, i32 max_lines, void *message_box, i32 suppress_draw, i32 alpha);
 
-void FUN_0047b790(STATUS_STAGE_s *stage, void *packet, i32 current) {
+void AllMiniKits_Draw(STATUS_STAGE_s *stage, void *packet, i32 current) {
     f32 icon_alpha = 0.0f;
     f32 title_alpha;
     i32 sliding;
@@ -1258,23 +1258,23 @@ void FUN_0047b790(STATUS_STAGE_s *stage, void *packet, i32 current) {
         }
     }
     if (icon_alpha > 0.0f) {
-        FUN_0061f8c0(-1, NULL, 0.0f, (sliding ? (1.0f - NuSinApprox((i32)(icon_alpha * 16384.0f))) * -0.5f : 0.0f) + 0.225f, 0.0f, 0.4f,
+        DrawCharIcon(-1, NULL, 0.0f, (sliding ? (1.0f - NuSinApprox((i32)(icon_alpha * 16384.0f))) * -0.5f : 0.0f) + 0.225f, 0.0f, 0.4f,
                      0x86, icon_alpha, icon_alpha, 1, NULL);
         SmartTextEx((char *)TTab[CDataList[-1].name_id], 0.0f, -0.1f, 1.0f, 0.5f, 0.5f, 0.5f, 0, (u8)g_unk00965b58, (u8)g_unk00965b5c,
                     (u8)g_unk00ad0a08, 1.7f, 1, NULL, 0, (i32)(icon_alpha * 128.0f));
     }
     if (title_alpha > 0.0f) {
-        FUN_0064c5a0(
+        DrawStatusTextA(
             TTab[g_unk009cc764], g_unk009c51fc, 0.0f, 0.225f, g_unk0093c7ac,
             ((u32)(title_alpha * 255.0) << 24) | ((u32)(u8)g_unk00ad0a08 << 16) | ((u32)(u8)g_unk00965b5c << 8) | (u8)g_unk00965b58, 0);
     }
 }
 
-void FUN_0047bad0(i32 unused, STATUSPACKET_s *packet) {
+void RedBrick_Skip(i32 unused, STATUSPACKET_s *packet) {
     NextStatusStage(packet);
 }
 
-void FUN_0047bae0(STATUS_STAGE_s *stage, void *packet, f32 elapsed) {
+void RedBrick_Update(STATUS_STAGE_s *stage, void *packet, f32 elapsed) {
     if (stage->state >= 0) {
         stage->timer = elapsed + stage->timer;
     }
@@ -1360,7 +1360,7 @@ float NuFmod(float a, float b);
 i32 DrawPanel3DObjectNoAlpha(f32 x, f32 y, f32 z, f32 scale_x, f32 scale_y, f32 scale_z, u16 rotate_x, u16 rotate_y, u16 rotate_z,
                              nuhspecial_s *special, i32 rotate_order);
 
-void FUN_0047be50(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current) {
+void RedBrick_Draw(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current) {
     if (current == 0 || stage->state <= 0) {
         return;
     }
@@ -1432,20 +1432,20 @@ void FUN_0047be50(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current) {
             brick_scale = title_alpha;
             break;
     }
-    FUN_0064c5a0(
+    DrawStatusTextA(
         TTab[*CheatSystem->cheats[packet->area->cheat].cheat->text_id], cheat_angle, 0.0f, cheat_scale * g_unk00965b50, cheat_scale,
         ((u32)(cheat_alpha * 255.0) << 24) | ((u32)(u8)g_unk00ad0a08 << 16) | ((u32)(u8)g_unk00965b5c << 8) | (u8)g_unk00965b58, 0);
     u16 rotation = (u16)(NuFmod(g_unk00a94ff0.time_elapsed, 4.0f) * 0.25 * 65536.0);
     DrawPanel3DObjectNoAlpha(0.0f, 0.0f, kPanelZ, brick_scale, brick_scale, brick_scale, (u16)(NuSinApprox(rotation * 2) * 1820.0),
                              rotation, 0, (nuhspecial_s *)((Unk47c860Panel *)WORLD->lev_objs + 180), 2);
-    FUN_0064c5a0(TTab[g_unk009cc76c], title_angle, 0.0f, title_scale * -g_unk00965b50, title_scale,
-                 ((u32)(title_alpha * 255.0) << 24) | ((u32)(u8)g_unk00ad0a08 << 16) | ((u32)(u8)g_unk00965b5c << 8) | (u8)g_unk00965b58,
-                 0);
+    DrawStatusTextA(TTab[g_unk009cc76c], title_angle, 0.0f, title_scale * -g_unk00965b50, title_scale,
+                    ((u32)(title_alpha * 255.0) << 24) | ((u32)(u8)g_unk00ad0a08 << 16) | ((u32)(u8)g_unk00965b5c << 8) | (u8)g_unk00965b58,
+                    0);
 }
 
 void NextStatusStage(struct STATUSPACKET_s *packet);
 
-void FUN_0047c3c0(i32 unused, STATUSPACKET_s *obj) {
+void Coins_Skip(i32 unused, STATUSPACKET_s *obj) {
     IncreaseScore(obj->score, obj->coins_remaining[0] + obj->coins_remaining[1], 0);
     obj->coins_remaining[0] = 0;
     obj->coins_remaining[1] = 0;
@@ -1454,7 +1454,7 @@ void FUN_0047c3c0(i32 unused, STATUSPACKET_s *obj) {
 
 extern i32 g_unk00ad0270;
 
-void FUN_0047c410(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 dt) {
+void Coins_Update(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 dt) {
     switch (stage->state) {
         case 0:
             stage->timer = 0.0f;
@@ -1568,7 +1568,7 @@ i32 DrawPanel3DObject(f32 x, f32 y, f32 z, f32 scale_x, f32 scale_y, f32 scale_z
 void Text3DEx(char *text, f32 x, f32 y, f32 z, f32 sx, f32 sy, f32 sz, u32 alignment, u32 red, u32 green, u32 blue, u8 alpha);
 void Text_MakeScore(u32 score, char *text);
 
-void FUN_0047c860(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current) {
+void Coins_Draw(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current) {
     f32 players_scale = 0.0f;
     f32 total_scale = 0.0f;
     f32 total_ratio = 0.0f;
@@ -1657,8 +1657,8 @@ void FUN_0047c860(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current) {
                               &WORLD->lev_objs[object_index].special, 0, alpha);
         }
         Text_MakeScore(packet->coins_remaining[player], text);
-        FUN_0064c5a0(text, 0, (player != 0 ? 0.12f : -0.12f) + text_x, players_y, HudScoreScale + (f64)0.13f,
-                     PACK_COLOUR((u8)(alpha * 255.0), (u8)g_unk00ad0a08, (u8)g_unk00965b5c, (u8)g_unk00965b58), player != 0 ? 8 : 2);
+        DrawStatusTextA(text, 0, (player != 0 ? 0.12f : -0.12f) + text_x, players_y, HudScoreScale + (f64)0.13f,
+                        PACK_COLOUR((u8)(alpha * 255.0), (u8)g_unk00ad0a08, (u8)g_unk00965b5c, (u8)g_unk00965b58), player != 0 ? 8 : 2);
     }
     if (stage->state == 3) {
         char total[32];
@@ -1695,11 +1695,11 @@ void FUN_0047c860(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current) {
     } else if (title_alpha > 1.0f) {
         title_alpha = 1.0f;
     }
-    FUN_0064c5a0(TTab[g_unk009cc910], title_angle, 0.0f, total_scale * g_unk00965b50, total_scale,
-                 PACK_COLOUR((u32)(title_alpha * 255.0), (u8)g_unk00ad0a08, (u8)g_unk00965b5c, (u8)g_unk00965b58), 0);
+    DrawStatusTextA(TTab[g_unk009cc910], title_angle, 0.0f, total_scale * g_unk00965b50, total_scale,
+                    PACK_COLOUR((u32)(title_alpha * 255.0), (u8)g_unk00ad0a08, (u8)g_unk00965b5c, (u8)g_unk00965b58), 0);
 }
 
-void FUN_0047d280(i32 unused, STATUSPACKET_s *packet) {
+void GoldBrick_Skip(i32 unused, STATUSPACKET_s *packet) {
     if (Game_->gold_bricks <= 0x3c) {
         NextStatusStage(packet);
     }
@@ -1709,7 +1709,7 @@ void Text_MakeScore(u32 score, char *text);
 struct GAMEMESSAGE_s *AddGameMessage(char *text, nuvec_s *position, float scale, nuvec_s *target_position, float target_scale,
                                      unsigned char red, unsigned char green, unsigned char blue, u32 flags, float duration);
 
-void FUN_0047d2a0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
+void GoldBrick_Update(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
     f32 previous = stage->timer;
     char text[256];
     nuvec_s position;
@@ -1823,9 +1823,9 @@ void FUN_0047d2a0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
 extern i16 g_unk009cc7a4;
 extern i16 g_unk009cc7a8;
 extern i32 GOLDBRICKPOINTS;
-void FUN_0064c900(i32 current, i32 total, f32 x, f32 y, u16 angle, f32 scale, u32 colour, f32 animation, f32 animation_duration);
+void DrawStatusTextFraction(i32 current, i32 total, f32 x, f32 y, u16 angle, f32 scale, u32 colour, f32 animation, f32 animation_duration);
 
-void FUN_0047d990(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current) {
+void GoldBrick_Draw(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current) {
     if (current == 0 || stage->state <= 0) {
         return;
     }
@@ -1908,21 +1908,21 @@ void FUN_0047d990(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current) {
     }
     i32 displayed = packet->displayed_gold_bricks;
     if (displayed > 1) {
-        FUN_0064c5a0(TTab[g_unk009cc7a8], title_angle, 0.0f, title_scale * g_unk00965b50, title_scale,
-                     ((u32)(title_alpha * 255.0) << 24) | 0xc8ff, 0);
+        DrawStatusTextA(TTab[g_unk009cc7a8], title_angle, 0.0f, title_scale * g_unk00965b50, title_scale,
+                        ((u32)(title_alpha * 255.0) << 24) | 0xc8ff, 0);
     } else {
-        FUN_0064c5a0(TTab[g_unk009cc7a4], title_angle, 0.0f, title_scale * g_unk00965b50, title_scale,
-                     ((u32)(title_alpha * 255.0) << 24) | 0xc8ff, 0);
+        DrawStatusTextA(TTab[g_unk009cc7a4], title_angle, 0.0f, title_scale * g_unk00965b50, title_scale,
+                        ((u32)(title_alpha * 255.0) << 24) | 0xc8ff, 0);
     }
     u16 rotation = (u16)(NuFmod(g_unk00a94ff0.time_elapsed, 4.0f) * 0.25 * 65536.0);
     DrawPanel3DObjectNoAlpha(0.0f, 0.0f, 1.0f, brick_scale, brick_scale, brick_scale, (u16)(NuSinApprox(rotation * 2) * 1820.0), rotation,
                              0, (nuhspecial_s *)((Unk47c860Panel *)WORLD->lev_objs + 181), 2);
     if (stage->state == 6 && stage->timer < 1.0f) {
-        FUN_0064c900(displayed, GOLDBRICKPOINTS, 0.0f, -g_unk00965b50 * count_scale, count_angle, count_scale, 0xbf00c8ff, stage->timer,
-                     1.0f);
+        DrawStatusTextFraction(displayed, GOLDBRICKPOINTS, 0.0f, -g_unk00965b50 * count_scale, count_angle, count_scale, 0xbf00c8ff,
+                               stage->timer, 1.0f);
     } else {
-        FUN_0064c900(displayed, GOLDBRICKPOINTS, 0.0f, -g_unk00965b50 * count_scale, count_angle, count_scale,
-                     ((u32)(count_alpha * 255.0) << 24) | 0xc8ff, 0.0f, 0.0f);
+        DrawStatusTextFraction(displayed, GOLDBRICKPOINTS, 0.0f, -g_unk00965b50 * count_scale, count_angle, count_scale,
+                               ((u32)(count_alpha * 255.0) << 24) | 0xc8ff, 0.0f, 0.0f);
     }
     if (Game_->gold_bricks > 0x3c) {
         static const f32 phase = 1.0f;
@@ -1937,7 +1937,7 @@ extern u32 g_unk0095e744;
 extern u32 g_unk0095e778;
 extern i32 g_unk00ad0884;
 
-void FUN_0047e030(STATUS_STAGE_s *ctx, STATUSPACKET_s *packet, f32 elapsed) {
+void Prompt_Update(STATUS_STAGE_s *ctx, STATUSPACKET_s *packet, f32 elapsed) {
     i32 selected = 0;
     i32 moved_up = 0;
     i32 moved_down = 0;
@@ -1987,7 +1987,7 @@ void FUN_0047e030(STATUS_STAGE_s *ctx, STATUSPACKET_s *packet, f32 elapsed) {
     }
 }
 
-void FUN_0047e300(STATUS_STAGE_s *ctx, STATUSPACKET_s *player, i32 active) {
+void Prompt_Draw(STATUS_STAGE_s *ctx, STATUSPACKET_s *player, i32 active) {
     f32 x;
     f32 y;
     if (active == 0) {
@@ -1999,11 +1999,11 @@ void FUN_0047e300(STATUS_STAGE_s *ctx, STATUSPACKET_s *player, i32 active) {
         case 0:
             if (ctx->timer < 0.5f) {
                 x = NuSinApprox((i32)(ctx->timer * 2.0f * 16384.0));
-                FUN_0064f4d0(player, 0, x);
+                Status_DrawPromptMenu(player, 0, x);
             } else {
                 static const f32 full_scale = 1.0f;
                 x = full_scale;
-                FUN_0064f4d0(player, 1, x);
+                Status_DrawPromptMenu(player, 1, x);
                 DrawPlayerIconPrompts(player->player_active[0], g_unk009cc8bc, 1.0f, -1, -1, -1, -1, player->player_active[1],
                                       g_unk009cc8bc, 1.0f, -1, -1, -1, -1);
             }
@@ -2012,8 +2012,8 @@ void FUN_0047e300(STATUS_STAGE_s *ctx, STATUSPACKET_s *player, i32 active) {
                 g_unk00ad0280 = 0.0f;
                 y = (f32)(y * (f64)kMiniKitEndSize);
                 g_unk00ad0274 = Game_->areas[player->area->index].minikit_count;
-                FUN_0064e870(kMiniKitX, kMiniKitY, 1.1f, y, y, Game_->areas[player->area->index].minikit_count, player, 0.0f);
-                FUN_00650760(kTrueHeroX, -0.65f, 1.1f, y, y, Game_->true_hero_count[g_unk00ad02b4], player, 0.0f, g_unk00ad02b4);
+                DrawStatusMiniKit(kMiniKitX, kMiniKitY, 1.1f, y, y, Game_->areas[player->area->index].minikit_count, player, 0.0f);
+                DrawStatusSuperKit(kTrueHeroX, -0.65f, 1.1f, y, y, Game_->true_hero_count[g_unk00ad02b4], player, 0.0f, g_unk00ad02b4);
                 CoinTotal_Draw(*player->score, (STATSPOSY - g_unk0094280c) + g_unk0094280c, 1.0f, 1, x, g_unk00965b58, g_unk00965b5c,
                                g_unk00ad0a08);
             }
@@ -2021,13 +2021,13 @@ void FUN_0047e300(STATUS_STAGE_s *ctx, STATUSPACKET_s *player, i32 active) {
         case 1:
         case 2:
             x = 1.0f - NuSinApprox((i32)(ctx->timer / ctx->duration * 16384.0));
-            FUN_0064f4d0(player, 0, x);
+            Status_DrawPromptMenu(player, 0, x);
             y = NuSinApprox((i32)(x * 16384.0));
             if (x > 0.0f ? 1 : 0) {
                 y = (f32)(y * (f64)kMiniKitEndSize);
                 g_unk00ad0274 = Game_->areas[player->area->index].minikit_count;
-                FUN_0064e870(kMiniKitX, kMiniKitY, 1.1f, y, y, Game_->areas[player->area->index].minikit_count, player, 0.0f);
-                FUN_00650760(kTrueHeroX, -0.65f, 1.1f, y, y, Game_->true_hero_count[g_unk00ad02b4], player, 0.0f, g_unk00ad02b4);
+                DrawStatusMiniKit(kMiniKitX, kMiniKitY, 1.1f, y, y, Game_->areas[player->area->index].minikit_count, player, 0.0f);
+                DrawStatusSuperKit(kTrueHeroX, -0.65f, 1.1f, y, y, Game_->true_hero_count[g_unk00ad02b4], player, 0.0f, g_unk00ad02b4);
                 CoinTotal_Draw(*player->score, (STATSPOSY - g_unk0094280c) + g_unk0094280c, 1.0f, 1, x, g_unk00965b58, g_unk00965b5c,
                                g_unk00ad0a08);
             }
@@ -2041,15 +2041,15 @@ char *SetDrawGoldBrick(struct STATUSPACKET_s *packet, i32 unused);
 void NextStatusStage(struct STATUSPACKET_s *packet);
 void NewStatusRumbleBuzz(i32 pad, f32 duration, f32 delay, i32 mode);
 
-void FUN_006503e0(i32 choice);
+void FinishStatusPacket(i32 choice);
 
-void FUN_0047e790(i32 unused, i32 a) {
+void CollectSuits_Skip(i32 unused, i32 a) {
     NextStatusStage((struct STATUSPACKET_s *)a);
 }
 
 struct SUIT_s;
 struct nuhspecial_s;
-void FUN_0061f8c0(i32 id, SUIT_s *name, f32 x, f32 y, f32 z, f32 scale, i32 special_index, f32 alpha_a, f32 alpha_b, i32 draw_icon,
+void DrawCharIcon(i32 id, SUIT_s *name, f32 x, f32 y, f32 z, f32 scale, i32 special_index, f32 alpha_a, f32 alpha_b, i32 draw_icon,
                   nuhspecial_s *special);
 #define FUN_0073c960(e) ((i32)(e))
 extern "C" void SmartTextEx(char *text, f32 x, f32 y, f32 z, f32 x_scale, f32 y_scale, f32 z_scale, u32 alignment, u8 red, u8 green,
@@ -2062,7 +2062,7 @@ extern i16 id_ROBIN;
 
 extern u32 g_itemMask;
 
-void FUN_0047e7a0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
+void CollectSuits_Update(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
     f32 previous = stage->timer;
     if (stage->state >= 0) {
         stage->timer = elapsed + stage->timer;
@@ -2131,7 +2131,7 @@ void FUN_0047e7a0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
     }
 }
 
-void FUN_0047ea60(STATUS_STAGE_s *stage, i32 unused, i32 draw) {
+void CollectSuits_Draw(STATUS_STAGE_s *stage, i32 unused, i32 draw) {
     f32 x;
     f32 y;
     f32 alpha;
@@ -2166,12 +2166,12 @@ void FUN_0047ea60(STATUS_STAGE_s *stage, i32 unused, i32 draw) {
                     turn = i / 10.0;
                     x = NuSinApprox((i32)(turn * 65536.0)) * radius;
                     y = NuSinApprox(0x4000 - (i32)(turn * -65536.0)) * radius;
-                    FUN_0061f8c0(id, found ? &g_itemTable->items[i] : 0, x, y, 0.0f, alpha * 0.2f, 0x86, alpha, alpha, 1, 0);
+                    DrawCharIcon(id, found ? &g_itemTable->items[i] : 0, x, y, 0.0f, alpha * 0.2f, 0x86, alpha, alpha, 1, 0);
                 } else {
                     turn = i / 10.0;
                     x = NuSinApprox((i32)(turn * 65536.0)) * g_unk0093cd60;
                     y = NuSinApprox(0x4000 - (i32)(turn * -65536.0)) * g_unk0093cd60;
-                    FUN_0061f8c0(id, found ? &g_itemTable->items[i] : 0, x, y, 0.0f, 0.2f, 0x86, 1.0f, 1.0f, 1, 0);
+                    DrawCharIcon(id, found ? &g_itemTable->items[i] : 0, x, y, 0.0f, 0.2f, 0x86, 1.0f, 1.0f, 1, 0);
                 }
             }
             break;
@@ -2193,7 +2193,7 @@ void FUN_0047ea60(STATUS_STAGE_s *stage, i32 unused, i32 draw) {
                 x = NuSinApprox((i32)(turn * 65536.0)) * radius;
                 y = NuSinApprox(0x4000 - (i32)(turn * -65536.0)) * radius;
                 if (i != g_unk009c5210 || stage->timer < 2.5f) {
-                    FUN_0061f8c0(id, found ? &g_itemTable->items[i] : 0, x, y, 0.0f, 0.2f, 0x86, 1.0f, 1.0f, 1, 0);
+                    DrawCharIcon(id, found ? &g_itemTable->items[i] : 0, x, y, 0.0f, 0.2f, 0x86, 1.0f, 1.0f, 1, 0);
                 }
             }
             i32 id;
@@ -2207,18 +2207,18 @@ void FUN_0047ea60(STATUS_STAGE_s *stage, i32 unused, i32 draw) {
                 f32 scale;
                 scale = alpha = stage->timer;
                 alpha = NuCosApprox((i32)(alpha * 16384.0 + 32768.0)) + 1.0;
-                FUN_0061f8c0(id, item, 0.0f, 0.0f, 0.0f, scale * 0.2f, 0x86, alpha, alpha, 1, 0);
+                DrawCharIcon(id, item, 0.0f, 0.0f, 0.0f, scale * 0.2f, 0x86, alpha, alpha, 1, 0);
                 SmartTextEx(TTab[*g_itemTable->items[g_unk009c5210].p10], 0.0f, kItemNameY, kPanelZ, 0.5f, 0.5f, 0.5f, 0, g_unk00965b58,
                             g_unk00965b5c, g_unk00ad0a08, 1.7f, 1, 0, 0, (u16)(alpha * 128.0));
             } else if (stage->timer < 2.0f) {
-                FUN_0061f8c0(id, item, 0.0f, 0.0f, 0.0f, 0.2f, 0x86, 1.0f, 1.0f, 1, 0);
+                DrawCharIcon(id, item, 0.0f, 0.0f, 0.0f, 0.2f, 0x86, 1.0f, 1.0f, 1, 0);
                 SmartTextEx(TTab[*g_itemTable->items[g_unk009c5210].p10], 0.0f, kItemNameY, kPanelZ, 0.5f, 0.5f, 0.5f, 0, g_unk00965b58,
                             g_unk00965b5c, g_unk00ad0a08, 1.7f, 1, 0, 0, 0x80);
             } else if (stage->timer < 2.5f) {
                 f32 time = stage->timer - 2.0;
                 f32 slide = time * 2.0;
                 radius = (NuCosApprox((i32)(slide * 16384.0 + 32768.0)) + 1.0) * g_unk0093cd60;
-                FUN_0061f8c0(id, item, NuSinApprox((i32)((g_unk009c5210 / 10.0) * 65536.0)) * radius,
+                DrawCharIcon(id, item, NuSinApprox((i32)((g_unk009c5210 / 10.0) * 65536.0)) * radius,
                              NuSinApprox(0x4000 - (i32)((g_unk009c5210 / 10.0) * -65536.0)) * radius, 0.0f, 0.2f, 0x86, 1.0f, 1.0f, 1, 0);
                 time = time / 0.375;
                 if (time < 0.0f) {
@@ -2244,7 +2244,7 @@ void FUN_0047ea60(STATUS_STAGE_s *stage, i32 unused, i32 draw) {
                     PlaySfx("Char_Icon_App", 0);
                     g_unk009c5214 = 1;
                 }
-                FUN_0061f8c0(id, &g_itemTable->items[g_unk009c5210], x, y, 0.0f, scale, 0x86, 1.0f, 1.0f, 1, 0);
+                DrawCharIcon(id, &g_itemTable->items[g_unk009c5210], x, y, 0.0f, scale, 0x86, 1.0f, 1.0f, 1, 0);
             }
             break;
         }
@@ -2265,7 +2265,7 @@ void FUN_0047ea60(STATUS_STAGE_s *stage, i32 unused, i32 draw) {
                 turn = i / 10.0;
                 x = NuSinApprox((i32)(turn * 65536.0)) * g_unk0093cd60;
                 y = NuSinApprox(0x4000 - (i32)(turn * -65536.0)) * g_unk0093cd60;
-                FUN_0061f8c0(id, found ? &g_itemTable->items[i] : 0, x, y, 0.0f, 0.2f, 0x86, alpha, alpha, 1, 0);
+                DrawCharIcon(id, found ? &g_itemTable->items[i] : 0, x, y, 0.0f, 0.2f, 0x86, alpha, alpha, 1, 0);
             }
             break;
     }
@@ -2274,7 +2274,7 @@ void FUN_0047ea60(STATUS_STAGE_s *stage, i32 unused, i32 draw) {
 extern i16 g_unk00ad0260[];
 i32 AddToCollection(i32 id);
 
-void FUN_0047f700(STATUS_STAGE_s *stage, STATUSPACKET_s *packet) {
+void CollectVillains_Skip(STATUS_STAGE_s *stage, STATUSPACKET_s *packet) {
     if (stage->state <= 0) {
         stage->state = 1;
     }
@@ -2285,7 +2285,7 @@ void FUN_0047f700(STATUS_STAGE_s *stage, STATUSPACKET_s *packet) {
     NextStatusStage(packet);
 }
 
-void FUN_0047f770(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 dt) {
+void CollectVillains_Update(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 dt) {
     switch (stage->state) {
         case -1:
             break;
@@ -2348,7 +2348,7 @@ extern f32 MissionPlayerIconSize;
 struct OPTIONSSAVE_s;
 extern OPTIONSSAVE_s *Game_OptionsSave;
 
-void FUN_0047f9b0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 draw) {
+void CollectVillains_Draw(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 draw) {
     COLLECTION_s *collection = (packet->flag_bits & 0x80) ? VehicleArea_GetCollection(packet->area) : &g_unk009c48b8;
     if (!draw) {
         return;
@@ -2421,7 +2421,7 @@ void FUN_0047f9b0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 draw) {
                     size = size + (target - size) * t;
                 }
             }
-            FUN_0061f8c0(id, 0, x, y, 0.0f, size, 0x86, alpha, alpha, 1, 0);
+            DrawCharIcon(id, 0, x, y, 0.0f, size, 0x86, alpha, alpha, 1, 0);
             Text_SelectFont(WORLD);
             SmartTextEx(TTab[(u32)CDataList[id].name_id], 0.0f, kCharacterNameY, 1.0f, 0.5f, 0.5f, 0.5f, 0, g_unk00965b58, g_unk00965b5c,
                         g_unk00ad0a08, 1.7f, 1, 0, 0, FUN_0073c960(fade * 128.0));
@@ -2431,7 +2431,7 @@ void FUN_0047f9b0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 draw) {
     }
 }
 
-void FUN_0047ff80(STATUS_STAGE_s *stage, STATUSPACKET_s *packet) {
+void LevelComplete_Skip(STATUS_STAGE_s *stage, STATUSPACKET_s *packet) {
     if (stage->type == 0x1a && packet->mission_state == 2) {
         *packet->score = packet->reward_score;
     }
@@ -2441,7 +2441,7 @@ void FUN_0047ff80(STATUS_STAGE_s *stage, STATUSPACKET_s *packet) {
     NextStatusStage(packet);
 }
 
-void FUN_0047ffe0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
+void LevelComplete_Update(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
     switch (stage->state) {
         case 0:
             stage->state = 1;
@@ -2520,7 +2520,7 @@ extern i16 g_unk009cc6f4;
 extern i16 g_unk009cc70c;
 
 extern AREADATA *ADataList;
-void FUN_0064c5a0(void *text, u16 angle, f32 x, f32 y, f32 scale, u32 colour, i32 mode);
+void DrawStatusTextA(void *text, u16 angle, f32 x, f32 y, f32 scale, u32 colour, i32 mode);
 void IncreaseScore(u32 *total, unsigned __int64 amount, i32 apply_multiplier);
 void CoinTotal_Draw(i32 total, f32 y, f32 scale, i32 remember_positions, f32 icon_phase, i32 red, i32 green, i32 blue);
 void Text_MakeTime(float time, i32 show_hours, i32 show_minutes, i32 show_centiseconds, char *text);
@@ -2528,7 +2528,7 @@ extern "C" void Text3D(char *text, f32 x, f32 y, f32 z, f32 x_scale, f32 y_scale
 
 #define STATUS_RGBA(r, g, b, a) (((((((b) & 0xff) | ((a) << 8)) << 8) | ((g) & 0xff)) << 8) | ((r) & 0xff))
 
-void FUN_00480420(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current) {
+void LevelComplete_Draw(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current) {
     char text[256];
     if (current == 0) {
         return;
@@ -2579,15 +2579,15 @@ void FUN_00480420(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current) {
             i32 a1 = alpha1 * 255.0;
             i32 a2 = alpha2 * 255.0;
             if (stage->type == 0xd) {
-                FUN_0064c5a0(TTab[g_unk009cc74c], angle1, 0.0f, scale1 * g_unk00965b50, scale1,
-                             STATUS_RGBA(g_unk00965b58, g_unk00965b5c, g_unk00ad0a08, a1), 0);
-                FUN_0064c5a0(TTab[g_unk009cc750], angle2, 0.0f, -g_unk00965b50 * scale2, scale2,
-                             STATUS_RGBA(g_unk00965b58, g_unk00965b5c, g_unk00ad0a08, a2), 0);
+                DrawStatusTextA(TTab[g_unk009cc74c], angle1, 0.0f, scale1 * g_unk00965b50, scale1,
+                                STATUS_RGBA(g_unk00965b58, g_unk00965b5c, g_unk00ad0a08, a1), 0);
+                DrawStatusTextA(TTab[g_unk009cc750], angle2, 0.0f, -g_unk00965b50 * scale2, scale2,
+                                STATUS_RGBA(g_unk00965b58, g_unk00965b5c, g_unk00ad0a08, a2), 0);
             } else if (stage->type == 8) {
-                FUN_0064c5a0(TTab[g_unk009cca78], angle1, 0.0f, scale1 * g_unk00965b50, scale1,
-                             STATUS_RGBA(g_unk00965b58, g_unk00965b5c, g_unk00ad0a08, a1), 0);
-                FUN_0064c5a0(TTab[g_unk009cca7c], angle2, 0.0f, -g_unk00965b50 * scale2, scale2,
-                             STATUS_RGBA(g_unk00965b58, g_unk00965b5c, g_unk00ad0a08, a2), 0);
+                DrawStatusTextA(TTab[g_unk009cca78], angle1, 0.0f, scale1 * g_unk00965b50, scale1,
+                                STATUS_RGBA(g_unk00965b58, g_unk00965b5c, g_unk00ad0a08, a1), 0);
+                DrawStatusTextA(TTab[g_unk009cca7c], angle2, 0.0f, -g_unk00965b50 * scale2, scale2,
+                                STATUS_RGBA(g_unk00965b58, g_unk00965b5c, g_unk00ad0a08, a2), 0);
             } else if (stage->type == 0x17) {
                 i32 red;
                 i32 green;
@@ -2599,7 +2599,7 @@ void FUN_00480420(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current) {
                     green = g_unk00965b5c;
                     blue = g_unk00ad0a08;
                 }
-                FUN_0064c5a0(TTab[g_unk009cc898], angle2, 0.0f, scale2 * g_unk00965b50, scale2, STATUS_RGBA(red, green, blue, a2), 0);
+                DrawStatusTextA(TTab[g_unk009cc898], angle2, 0.0f, scale2 * g_unk00965b50, scale2, STATUS_RGBA(red, green, blue, a2), 0);
             } else if (stage->type == 0x1a) {
                 i32 red;
                 i32 green;
@@ -2614,7 +2614,7 @@ void FUN_00480420(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current) {
                     blue = g_unk00ad0a08;
                     id = g_unk009cc70c;
                 }
-                FUN_0064c5a0(TTab[id], angle2, 0.0f, 0.0f, g_unk0093cc50, STATUS_RGBA(red, green, blue, a2), 0);
+                DrawStatusTextA(TTab[id], angle2, 0.0f, 0.0f, g_unk0093cc50, STATUS_RGBA(red, green, blue, a2), 0);
             }
         }
     }
@@ -2668,11 +2668,11 @@ void FUN_00480420(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current) {
     }
 }
 
-void Unk_00480db0(void *stage, STATUSPACKET_s *packet) {
+void BonusComplete_Skip(void *stage, STATUSPACKET_s *packet) {
     NextStatusStage(packet);
 }
 
-void FUN_00480dc0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
+void BonusComplete_Update(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
     switch (stage->state) {
         case 0:
             stage->timer = 0.0f;
@@ -2695,7 +2695,7 @@ void FUN_00480dc0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
     }
 }
 
-void FUN_00480f10(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current) {
+void BonusComplete_Draw(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current) {
     if (current == 0) {
         return;
     }
@@ -2716,7 +2716,7 @@ void FUN_00480f10(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current) {
     }
 }
 
-void Unk_00481060(void) {
+void BonusTime_Skip(void) {
 }
 
 void BonusTime_Update(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 dt) {
@@ -2757,9 +2757,9 @@ void Text_FillInExtendedSaveInfo(void);
 struct menu_s;
 extern menu_s *NewMenuBatte(i32 a, i32 b, i32 c);
 
-void FUN_0064fa30(STATUSPACKET_s *packet, f32 position, i32 alpha);
+void DrawBonusTime(STATUSPACKET_s *packet, f32 position, i32 alpha);
 
-void FUN_004811a0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current) {
+void BonusTime_Draw(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current) {
     f32 alpha;
     if (current != 0) {
         if (stage->state > 0) {
@@ -2778,7 +2778,7 @@ void FUN_004811a0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current) {
                 i32 opacity = (i32)((f64)alpha * 128.0);
                 i32 angle = (i32)((f64)time * -32768.0);
                 f32 position = 1.0 - ((f64)NuSinApprox(0x4000 - angle) + 1.0) * 0.5;
-                FUN_0064fa30(packet, position, opacity);
+                DrawBonusTime(packet, position, opacity);
             }
         }
     } else if (stage->shown != 0) {
@@ -2786,17 +2786,17 @@ void FUN_004811a0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current) {
                     ? 0.0f
                     : ((packet->stage == 0) ? 0.0f : 1.0f);
         i32 opacity = (i32)((f64)alpha * 128.0);
-        FUN_0064fa30(packet, 1.0f, opacity);
+        DrawBonusTime(packet, 1.0f, opacity);
     }
 }
 
-void Unk_004812f0(void) {
+void BonusWin_Skip(void) {
 }
 
 struct GAMEMESSAGE_s;
 
 struct GAMEMESSAGE_s *AddGameMsg(ADDGAMEMSG *message);
-void FUN_004de370(f32 y, i32 active0, i32 active1, f32 alpha, i32 *scores);
+void DrawBonusScore(f32 y, i32 active0, i32 active1, f32 alpha, i32 *scores);
 extern "C" int sprintf(char *buf, const char *fmt, ...);
 
 extern ADDGAMEMSG AddGameMsg_Default;
@@ -2868,17 +2868,17 @@ void BonusWin_Draw(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current) {
             SmartTextEx(TTab[g_unk009cc788], winner_x, STATSPOSY, 1.0f, 0.7f, 0.7f, 0.7f, second != 0 ? 8 : 2, 0, 255, 0, 0.35f, 1, 0, 0,
                         opacity);
         }
-        FUN_004de370(STATSPOSY, g_unk00ad08a8.player_active[0], g_unk00ad08a8.player_active[1], g_unk00ad02a4, g_unk00aaf878);
+        DrawBonusScore(STATSPOSY, g_unk00ad08a8.player_active[0], g_unk00ad08a8.player_active[1], g_unk00ad02a4, g_unk00aaf878);
     } else if (stage->shown != 0) {
         f32 alpha =
             (packet->stage->type == 12 || packet->stage->type == 11 || packet->stage->type == 10 || packet->stage == 0) ? 0.0f : 1.0f;
         if (packet->stage->type != 0x19) {
-            FUN_004de370(STATSPOSY, g_unk00ad08a8.player_active[0], g_unk00ad08a8.player_active[1], alpha, g_unk00aaf878);
+            DrawBonusScore(STATSPOSY, g_unk00ad08a8.player_active[0], g_unk00ad08a8.player_active[1], alpha, g_unk00aaf878);
         }
     }
 }
 
-void FUN_00481860(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
+void Exit_Update(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
     if (stage->state >= 0) {
         stage->timer = (f64)elapsed + (f64)stage->timer;
     }
@@ -2887,12 +2887,12 @@ void FUN_00481860(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
         if (packet->current < packet->stage_count - 1) {
             stage->duration = 0.1f;
         } else {
-            FUN_006503e0(packet->choice);
+            FinishStatusPacket(packet->choice);
         }
     }
 }
 
-void FUN_004818e0(STATUS_STAGE_s *s, STATUSPACKET_s *p, f32 dt) {
+void Save_Update(STATUS_STAGE_s *s, STATUSPACKET_s *p, f32 dt) {
     f32 x;
     switch (s->state) {
         case 0:
@@ -2938,7 +2938,7 @@ void FUN_004818e0(STATUS_STAGE_s *s, STATUSPACKET_s *p, f32 dt) {
 
 #include "../gameapi/fadesys_unk.h"
 
-void FUN_00481a70(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
+void Fade_Update(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
     switch (stage->state) {
         case 0:
             stage->state = 1;
@@ -2950,7 +2950,7 @@ void FUN_00481a70(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
             now += elapsed;
             stage->timer = now;
             if (stage->timer >= stage->duration) {
-                FUN_006503e0(packet->choice);
+                FinishStatusPacket(packet->choice);
                 FadeSys.fade = 1.0f;
             }
             break;

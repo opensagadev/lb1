@@ -276,6 +276,6 @@ struct WORLDINFO_s {
     struct LightningManager *lightning;          // 0x53b4
     i32 fogless_special_count;                   // 0x53b8, drawn without fog
     nuhspecial_s *fogless_specials;              // 0x53bc
-    nuhspecial_s *u53c0;                         // 0x53c0, FUN_004785a0
+    nuhspecial_s *u53c0;                         // 0x53c0, Status_LoadSceneObjects
     struct GAMESAVE_s *saved_game;               // 0x53c4, WorldInfo[] stride is 0x53c8
 };

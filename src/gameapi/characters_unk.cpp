@@ -224,7 +224,7 @@ void Unk_0061f0f0(i32 idx) {
     }
 }
 
-i32 Unk_0061f120(i32 idx) {
+i32 CharBit_Test(i32 idx) {
     if (idx >= 0 && idx < CHARCOUNT) {
         if ((g_unk00aca840[idx / 32] & idx) & 0x1f) {
             return 1;
@@ -489,7 +489,7 @@ extern nugscn_s *things_scene;
 extern i32 g_unk009621b4;
 extern i32 g_unk009621b8;
 
-void FUN_0061f8c0(i32 id, SUIT_s *name, f32 x, f32 y, f32 z, f32 scale, i32 special_index, f32 alpha_a, f32 alpha_b, i32 draw_icon,
+void DrawCharIcon(i32 id, SUIT_s *name, f32 x, f32 y, f32 z, f32 scale, i32 special_index, f32 alpha_a, f32 alpha_b, i32 draw_icon,
                   NUHSPECIAL *special) {
     NUHSPECIAL local;
     char path[96];

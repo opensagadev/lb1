@@ -283,7 +283,7 @@ extern "C" i32 NuSpecialGetVisibilityFn(nuhspecial_s *sp);
 extern "C" nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp);
 f32 NuSpecialGetAnimEndFrame(nuhspecial_s *special);
 void EvalAnim(nuhspecial_s *special, f32 frame, numtx_s *matrix, i32 flag);
-i32 FUN_005de050(WORLDINFO_s *a, GameObject_s *b);
+i32 GizmoBlowupCheckProximity(WORLDINFO_s *a, GameObject_s *b);
 
 i32 MovePlayer_Rails(GameObject_s *object) {
     i32 idx = -1;
@@ -424,7 +424,7 @@ i32 MovePlayer_Rails(GameObject_s *object) {
                     NuSpecialGetVisibilityFn(&sys->creatures[idx].special);
                 }
             }
-            FUN_005de050(WORLD, object);
+            GizmoBlowupCheckProximity(WORLD, object);
             return 1;
         }
     }

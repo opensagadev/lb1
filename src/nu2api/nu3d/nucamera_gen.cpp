@@ -300,7 +300,7 @@ void FUN_00737dd0(i32 texture, f32 clear_x, f32 clear_y, f32 clear_width, f32 cl
     NuMtlUpdateInline((NUMTL *)g_unk029f2f98);
     FUN_007139e0();
     g_unk029dbd40++;
-    FUN_006ef3a0(coordinate_mode);
+    NuPrimSetCoordinateSystem(coordinate_mode);
     FUN_006f5af0(13, 7, g_unk029f2f94);
     NuPrim2DColourUV(0.0f, 0.0f);
     NuPrim2DAddXYZ(clear_x, clear_y, 0.0f);
@@ -313,9 +313,9 @@ void FUN_00737dd0(i32 texture, f32 clear_x, f32 clear_y, f32 clear_width, f32 cl
     NuPrim2DColourUV(0.0f, 0.0f);
     NuPrim2DAddXYZ(clear_right, clear_bottom, 0.0f);
     NuPrimFlushCount();
-    FUN_006ef3a0(g_unk00b0aab8[--g_unk029dbd40]);
+    NuPrimSetCoordinateSystem(g_unk00b0aab8[--g_unk029dbd40]);
     g_unk029dbd40++;
-    FUN_006ef3a0(coordinate_mode);
+    NuPrimSetCoordinateSystem(coordinate_mode);
     FUN_006f5af0(13, 7, g_unk029f2f98);
     NuPrim2DColourUV(0.0f, 0.0f);
     NuPrim2DAddXYZ(mask_x, mask_y, 1.0f);
@@ -328,7 +328,7 @@ void FUN_00737dd0(i32 texture, f32 clear_x, f32 clear_y, f32 clear_width, f32 cl
     NuPrim2DColourUV(1.0f, 1.0f);
     NuPrim2DAddXYZ(mask_right, mask_bottom, 1.0f);
     NuPrimFlushCount();
-    FUN_006ef3a0(g_unk00b0aab8[--g_unk029dbd40]);
+    NuPrimSetCoordinateSystem(g_unk00b0aab8[--g_unk029dbd40]);
     NuRndrEndScene();
 }
 

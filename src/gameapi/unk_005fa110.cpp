@@ -74,7 +74,7 @@ void Unk_005fa100(char *path);
 struct AREADATA_s;
 i32 InStory(void);
 
-i32 FUN_005fa130(i32 area) {
+i32 Area_AllowLevelStreaming(i32 area) {
     if (area > -1) {
         if (g_unk00ac9598 != 0 && !InStory()) {
             return 0;
@@ -1266,7 +1266,7 @@ void Unk005fcb80(menu_s *menu) {
     DrawGoToArea(menu, 1);
 }
 
-void FUN_005fcba0(i32 v) {
+void Areas_OpenByMiniKit(i32 v) {
     AREASAVE_s *save = Game_AreaSave;
     if (save != NULL) {
         for (i32 i = 0; i < AREACOUNT; i++) {

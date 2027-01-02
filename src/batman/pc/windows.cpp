@@ -572,7 +572,7 @@ extern "C" void NuMtlUpdate(numtl_s *mtl);
 extern "C" f32 PcInputMouseX(void);
 extern "C" f32 PcInputMouseY(void);
 f32 PcInputAspectRatio(void);
-void FUN_006ef3a0(i32 cs);
+void NuPrimSetCoordinateSystem(i32 cs);
 void NuRndrRectUV2dNoScale(f32 x, f32 y, f32 z, f32 w, f32 h, f32 u0, f32 v0, f32 u1, f32 v1, u32 col, void *mtl);
 extern f32 NuTimeBarSlotWidth;
 extern i32 g_unk029dbd40;
@@ -975,9 +975,9 @@ extern "C" void PCRenderMouseCursor(f32 size) {
     size = (f32)(size * (f64)0.025f);
     width = size / PcInputAspectRatio();
     ++g_unk029dbd40;
-    FUN_006ef3a0(2);
+    NuPrimSetCoordinateSystem(2);
     NuRndrRectUV2dNoScale(x, y, 0.0f, width, size, 0.0f, 0.0f, 1.0f, 1.0f, -1, g_mouseCursorMtl);
-    FUN_006ef3a0(g_unk00b0aab8[--g_unk029dbd40]);
+    NuPrimSetCoordinateSystem(g_unk00b0aab8[--g_unk029dbd40]);
 }
 
 // from saga-pc nu2api/pc_window.cpp

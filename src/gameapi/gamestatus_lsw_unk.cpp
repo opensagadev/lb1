@@ -158,7 +158,7 @@ extern vufnt_s *QFont3DZ;
 struct OPTIONSSAVE_s;
 extern OPTIONSSAVE_s *Game_OptionsSave;
 
-void FUN_0064c5a0(void *text, u16 angle, f32 x, f32 y, f32 scale, u32 colour, i32 mode) {
+void DrawStatusTextA(void *text, u16 angle, f32 x, f32 y, f32 scale, u32 colour, i32 mode) {
     u16 encoded[512];
     NUVEC off = {0.0f, 0.0f, 800.0f};
     NUVEC pos = {g_unk00965b6c * x, g_unk00965b70 * y, 0.0f};
@@ -202,7 +202,7 @@ void FUN_0064c5a0(void *text, u16 angle, f32 x, f32 y, f32 scale, u32 colour, i3
     NuQFntSetCoordinateSystem(3);
 }
 
-void FUN_0064c900(i32 current, i32 total, f32 x, f32 y, u16 angle, f32 scale, u32 colour, f32 animation, f32 animation_duration) {
+void DrawStatusTextFraction(i32 current, i32 total, f32 x, f32 y, u16 angle, f32 scale, u32 colour, f32 animation, f32 animation_duration) {
     char text[16];
     u16 encoded[64];
     NUMTX matrix;
@@ -470,7 +470,7 @@ i32 FUN_00648d50(EDATA_s *o, u32 mask, u32 value);
 int AllMiniKitsDone(char *p, u32 mask);
 i32 AddToCollection(i32 id);
 void FUN_00647f50(i32 idx);
-void FUN_005fcba0(i32 v);
+void Areas_OpenByMiniKit(i32 v);
 void IncreaseScore(u32 *total, unsigned __int64 amount, i32 apply_multiplier);
 void AddToCompletionPoints(u32 points);
 void RememberPlayerIDs(i32 a, i32 b, i32 c);
@@ -998,7 +998,7 @@ void FUN_0064d290(WORLDINFO_s *world) {
                 if (g_unk00ad015c != 0) {
                     Game_AreaSave[area].minikit_order = *g_unk00ad015c;
                     ++*g_unk00ad015c;
-                    FUN_005fcba0(*g_unk00ad015c);
+                    Areas_OpenByMiniKit(*g_unk00ad015c);
                 }
                 AddToCompletionPoints(g_unk00aaf8e8);
                 if (g_unk00aaf914 != 0 && g_unk00a94840 != 0) {
@@ -1048,7 +1048,7 @@ extern f32 MissionPlayerIconSize;
 extern f32 ICONX;
 extern i32 g_unk00966724;
 extern i32 g_unk00966728;
-void FUN_0061f8c0(i32 id, struct SUIT_s *name, f32 x, f32 y, f32 z, f32 scale, i32 special_index, f32 alpha_a, f32 alpha_b, i32 draw_icon,
+void DrawCharIcon(i32 id, struct SUIT_s *name, f32 x, f32 y, f32 z, f32 scale, i32 special_index, f32 alpha_a, f32 alpha_b, i32 draw_icon,
                   NUHSPECIAL *special);
 
 void FUN_0064e6f0(STATUSPACKET_s *o, f32 a, f32 b) {
@@ -1068,7 +1068,7 @@ void FUN_0064e6f0(STATUSPACKET_s *o, f32 a, f32 b) {
         } else {
             k = 0.25f;
         }
-        FUN_0061f8c0(o->player_models[i], 0, x, a, 0.0f, MissionPlayerIconSize, c, k * b, k * b, 1, 0);
+        DrawCharIcon(o->player_models[i], 0, x, a, 0.0f, MissionPlayerIconSize, c, k * b, k * b, 1, 0);
     }
 }
 
@@ -1080,7 +1080,7 @@ f32 FUN_0064e7a0(f32 blend) {
     return position;
 }
 
-int FUN_0064e7e0(int unused, f32 *p) {
+int UpdateNewMiniKits(int unused, f32 *p) {
     if (p[9] > p[10]) {
         p[9] = 0.0f;
         g_unk00ad0274 += 1;
@@ -1103,7 +1103,7 @@ extern f32 PANEL3DMULY;
 extern i32 g_unk00966730;
 i32 DrawPanel3DObjectMtxNoAlpha(nuhspecial_s *special, numtx_s *matrix);
 
-void FUN_0064e870(f32 x, f32 y, f32 z, f32 scale, f32 collected_scale, i32 max_pieces, STATUSPACKET_s *packet, f32 phase) {
+void DrawStatusMiniKit(f32 x, f32 y, f32 z, f32 scale, f32 collected_scale, i32 max_pieces, STATUSPACKET_s *packet, f32 phase) {
     if (WORLD->minikit.gscn == 0 || WORLD->minikit.pieces == 0) {
         return;
     }
@@ -1231,7 +1231,7 @@ void FUN_0064ee70(void *message) {
     AddGameDebris(WORLD->debris_sys, g_unk00965618, (nuvec_s *)((char *)message + 0x7c));
 }
 
-void FUN_0064eee0(i32 count, i32 id) {
+void AddStatusMiniKitParts(i32 count, i32 id) {
     i32 icon;
     f32 delay = 0.0f;
     NUVEC target = {0.0f, STATSPOSY, 1.0f};
@@ -1367,7 +1367,7 @@ extern u8 MENUFLASH1B;
 extern char **TTab;
 extern "C" void SmartTextEx(char *text, f32 x, f32 y, f32 z, f32 x_scale, f32 y_scale, f32 z_scale, u32 alignment, u8 red, u8 green,
                             u8 blue, f32 max_width, i32 max_lines, void *message_box, i32 suppress_draw, i32 alpha);
-void FUN_00499f20(i32 unused, i32 *a, i32 *b);
+void Hub_ExitText(i32 unused, i32 *a, i32 *b);
 void Hint_SetHintFromId(i32 hint_id, i32 force, i32 allow_completed);
 void Hint_Draw(i32 viewport);
 i32 Text_SelectFont(WORLDINFO_s *t);
@@ -1393,10 +1393,10 @@ i32 FUN_0064f450(STATUSPACKET_s *o) {
     return 0;
 }
 
-void FUN_0064f4d0(STATUSPACKET_s *packet, i32 selected, f32 alpha) {
+void Status_DrawPromptMenu(STATUSPACKET_s *packet, i32 selected, f32 alpha) {
     i32 locked = 0;
     i32 prompt;
-    FUN_00499f20((i32)packet->area, &prompt, 0);
+    Hub_ExitText((i32)packet->area, &prompt, 0);
     i32 label_a = g_unk00a94854 ? *g_unk00a94854 : -1;
     i32 label_b = g_unk00a94830 ? *g_unk00a94830 : -1;
     i32 label_c = g_unk00a94824 ? *g_unk00a94824 : -1;
@@ -1509,7 +1509,7 @@ void Text_MakeTime(f32 time, i32 show_hours, i32 show_minutes, i32 show_seconds,
 extern "C" void NuStrCat(char *dst, const char *src);
 extern "C" int NuStrCpy(char *dst, const char *src);
 
-void FUN_0064fa30(STATUSPACKET_s *packet, f32 position, i32 alpha) {
+void DrawBonusTime(STATUSPACKET_s *packet, f32 position, i32 alpha) {
     f32 y = g_unk00965b84 * position;
     char time[256];
     char previous[256];
@@ -1744,7 +1744,7 @@ void InitChallenge(i32 area);
 void InitMission(MISSIONSYS *system, i32 index);
 void NuSound3StopRumble(void);
 
-void FUN_006503e0(i32 choice) {
+void FinishStatusPacket(i32 choice) {
     RememberPlayerIDs(1, g_unk00ad08a8.player_models[0], g_unk00ad08a8.player_models[1]);
     if (g_unk00ad08a8.callback_08 != 0 &&
         ((i32(*)(void *, void *, i32))g_unk00ad08a8.callback_08)(((StatusWorld64 *)WORLD), &g_unk00ad08a8, choice)) {
@@ -1836,7 +1836,7 @@ void FUN_006506f0(AREADATA_s *o) {
     }
 }
 
-void FUN_00650760(f32 x, f32 y, f32 z, f32 scale, f32 collected_scale, i32 max_pieces, STATUSPACKET_s *packet, f32 phase, i32 area) {
+void DrawStatusSuperKit(f32 x, f32 y, f32 z, f32 scale, f32 collected_scale, i32 max_pieces, STATUSPACKET_s *packet, f32 phase, i32 area) {
     if (WORLD->status_minikits[area].gscn == 0 || WORLD->status_minikits[area].pieces == 0) {
         return;
     }
@@ -1935,7 +1935,7 @@ extern f32 STATSPOSY;
 extern f32 g_unk0094280c;
 extern i32 Text_Language;
 f32 SeekLinearF(f32 current, f32 target, f32 step);
-void FUN_006503e0(i32 a);
+void FinishStatusPacket(i32 a);
 void Unk_UpdateAllRumble();
 
 void UpdateStatusScreen(void) {
@@ -2012,7 +2012,7 @@ void UpdateStatusScreen(void) {
     }
     if (g_unk00ad08a8.status_flags == 0) {
         if (GameTimer.time_elapsed >= 15.0) {
-            FUN_006503e0(0);
+            FinishStatusPacket(0);
         }
         if (g_unk00ad08a8.status_flags == 0) {
             return;

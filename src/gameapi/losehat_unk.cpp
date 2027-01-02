@@ -22,7 +22,7 @@ static f32 NuSinApprox(i32 angle);
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 // Hat drop at a locator matrix; name unknown.
-void Unk0065c080(void *mtx, nuvec_s *vel, GameObject_s *object, i32 b);
+void AddHatAsPart(void *mtx, nuvec_s *vel, GameObject_s *object, i32 b);
 
 extern i32 g_unk0095f5a0;
 extern f32 FRAMETIME;
@@ -176,7 +176,7 @@ i32 FUN_0065bea0(PART_s *p) {
     return r;
 }
 
-void Unk0065c080(void *mtx, nuvec_s *vel, GameObject_s *object, i32 b) {
+void AddHatAsPart(void *mtx, nuvec_s *vel, GameObject_s *object, i32 b) {
     GameObject_s *o = object;
     nuvec_s dir;
     if (mtx == 0 || o == 0 || o->hat == 0) {
@@ -246,13 +246,13 @@ void LoseHat(GameObject_s *object) {
     }
     i32 locator = object->p54->game_character->hat_locator;
     if (locator != -1 && object->p50->points_of_interest[locator] != 0) {
-        Unk0065c080(&object->locator_matrices[locator], 0, object, 1);
+        AddHatAsPart(&object->locator_matrices[locator], 0, object, 1);
         object->hat = 0;
         return;
     }
     locator = object->p54->game_character->helmet_locator;
     if (locator != -1 && object->p50->points_of_interest[locator] != 0) {
-        Unk0065c080(&object->locator_matrices[locator], 0, object, 1);
+        AddHatAsPart(&object->locator_matrices[locator], 0, object, 1);
     }
     object->hat = 0;
 }

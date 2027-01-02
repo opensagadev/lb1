@@ -222,7 +222,7 @@ void Hub_DrawImportantBrick(i32 object, f32 x, f32 y, f32 alpha, i32 count, i32 
 void Text3DEx(char *text, f32 x, f32 y, f32 z, f32 sx, f32 sy, f32 sz, u32 alignment, u32 red, u32 green, u32 blue, u8 alpha);
 extern "C" void SmartTextEx(char *text, f32 x, f32 y, f32 z, f32 x_scale, f32 y_scale, f32 z_scale, u32 alignment, u8 red, u8 green,
                             u8 blue, f32 max_width, i32 max_lines, void *message_box, i32 suppress_draw, i32 alpha);
-void FUN_0061f8c0(i32 id, SUIT_s *name, f32 x, f32 y, f32 z, f32 scale, i32 special_index, f32 alpha_a, f32 alpha_b, i32 draw_icon,
+void DrawCharIcon(i32 id, SUIT_s *name, f32 x, f32 y, f32 z, f32 scale, i32 special_index, f32 alpha_a, f32 alpha_b, i32 draw_icon,
                   nuhspecial_s *special);
 void DrawPlayerIconPrompts(i32 active0, i32 select0, f32 alpha0, i32 other0, i32 back0, i32 alternate0, i32 selecting0, i32 active1,
                            i32 select1, f32 alpha1, i32 other1, i32 back1, i32 alternate1, i32 selecting1);
@@ -272,7 +272,7 @@ void MenuDrawMissions(MENU *menu) {
                 opacity *= 1.0f - (absolute_x - 0.5f) * 2.0f;
             }
             if (opacity > 0.0f) {
-                FUN_0061f8c0(MissionSys->missions[i].find_character, 0, MissionIconX[i], MissionIconY, 0.0f,
+                DrawCharIcon(MissionSys->missions[i].find_character, 0, MissionIconX[i], MissionIconY, 0.0f,
                              MissionIconBaseSize + MissionIconScale[i] * (MissionIconSelectedSize - MissionIconBaseSize),
                              Game_->missions.completed[i] != 0 ? 0x87 : 0x86, opacity,
                              (i == MissionMenuSelection && menu_flash ? 0.7f : 1.0f) * opacity, 1, 0);
@@ -280,10 +280,10 @@ void MenuDrawMissions(MENU *menu) {
         }
     }
     size = MissionActivePlayer[0] ? 1.0f : MissionDropInAlpha;
-    FUN_0061f8c0(HubFreePlayModel[0], Player[0] ? Player[0]->p1144 : 0, -ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, 0x85, size, size, 1,
+    DrawCharIcon(HubFreePlayModel[0], Player[0] ? Player[0]->p1144 : 0, -ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, 0x85, size, size, 1,
                  0);
     size = MissionActivePlayer[1] ? 1.0f : MissionDropInAlpha;
-    FUN_0061f8c0(HubFreePlayModel[1], Player[1] ? Player[1]->p1144 : 0, ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, 0x84, size, size, 1,
+    DrawCharIcon(HubFreePlayModel[1], Player[1] ? Player[1]->p1144 : 0, ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, 0x84, size, size, 1,
                  0);
     if (MissionActivePlayer[0] != 0 && MissionActivePlayer[1] != 0) {
         const i16 select = g_unk009cc8bc;

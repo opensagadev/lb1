@@ -674,7 +674,7 @@ struct Unk40c450Obj {
 
 extern GameObject_s *Player[8];
 
-i32 FUN_0040c450(Unk40c450Obj *o) {
+i32 Attracto_UpdateHint(Unk40c450Obj *o) {
     WORLDINFO_s *w = WorldInfo_CurrentlyActive();
     if (o->id == 0x1a3 && w->attracto_count != 0) {
         ATTRACTO_s *e = w->attractos;

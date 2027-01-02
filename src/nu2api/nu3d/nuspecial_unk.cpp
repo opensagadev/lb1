@@ -1875,7 +1875,7 @@ void NuQFntPrintCharW(VUFNT *font, u16 *text, u32 flags) {
         }
 
         g_unk029dbd40++;
-        FUN_006ef3a0(0);
+        NuPrimSetCoordinateSystem(0);
         is_3d = flags & 4;
         if (is_3d) {
             FUN_006f5c90(12, 7, (PrimMtl *)font->material, (struct DLMtx *)&font->platform_data->matrix);
@@ -1960,7 +1960,7 @@ void NuQFntPrintCharW(VUFNT *font, u16 *text, u32 flags) {
             NuPrimFlushCount();
         }
         g_unk029dbd40--;
-        FUN_006ef3a0(g_unk00b0aab8[g_unk029dbd40]);
+        NuPrimSetCoordinateSystem(g_unk00b0aab8[g_unk029dbd40]);
     }
 }
 

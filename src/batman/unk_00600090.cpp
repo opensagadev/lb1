@@ -28,7 +28,7 @@ extern i32 Paused;
 
 i32 NuRndrBeginScene(i32 flags);
 extern "C" void NuRndrEndScene();
-void FUN_006ef3a0(i32 cs); // Mac: NuPrimSetCoordinateSystem at this spot
+void NuPrimSetCoordinateSystem(i32 cs); // Mac: NuPrimSetCoordinateSystem at this spot
 
 extern i32 g_unk029dbd40; // coordinate-system stack depth
 extern i32 g_unk00b0aab8[];
@@ -224,7 +224,7 @@ void InteractiveDisplayManager::Render(i32 scene) {
         NuRndrBeginScene(1);
     }
     g_unk029dbd40++;
-    FUN_006ef3a0(1);
+    NuPrimSetCoordinateSystem(1);
     for (i32 i = 0; i < m_oSingleton.count; i++) {
         if (m_oSingleton.displays[i] != 0 && ((Paused == 0 && m_oSingleton.i60 == 0) || m_oSingleton.displays[i]->RenderWhenPaused()) &&
             m_oSingleton.displays[i]->IsVisible()) {
@@ -232,7 +232,7 @@ void InteractiveDisplayManager::Render(i32 scene) {
         }
     }
     g_unk029dbd40--;
-    FUN_006ef3a0(g_unk00b0aab8[g_unk029dbd40]);
+    NuPrimSetCoordinateSystem(g_unk00b0aab8[g_unk029dbd40]);
     if (scene) {
         NuRndrEndScene();
     }

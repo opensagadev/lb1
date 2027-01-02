@@ -50,7 +50,7 @@ void Unk_006ea5e0(void);
 void PCFMVRestoreVideoResources();
 void FUN_006ef460(void);
 void MovieReleaseTextureAndFinish();
-void FUN_006ee320(void);
+void debris_InitializeD3D(void);
 extern "C" void CreateDebrisRT(void);
 i32 ReturnZero_004091d0(void);
 void NuTexRestoreObjects();
@@ -72,7 +72,7 @@ void FUN_00529c70(int mode) {
     PCFMVRestoreVideoResources();
     FUN_006ef460();
     MovieReleaseTextureAndFinish();
-    FUN_006ee320();
+    debris_InitializeD3D();
     CreateDebrisRT();
     ReturnZero_004091d0();
     NuTexRestoreObjects();

@@ -7,11 +7,11 @@
 #include "nuinline_scalar_unk.h"
 
 struct numtx_s;
-void FUN_006921b0(numtx_s *m, i32 *a);
+void NuMtxSetRotationXYVU0(numtx_s *m, i32 *a);
 
 static void NuMtxSetRotationXY_unk(numtx_s *m, i32 x, i32 y) {
     i32 a[3];
     a[0] = x;
     a[1] = y;
-    FUN_006921b0(m, a);
+    NuMtxSetRotationXYVU0(m, a);
 }

@@ -34,25 +34,25 @@ typedef struct OBSTACLETRIGGER_s {
     nuvec_s *pos; // 0x04
 } OBSTACLETRIGGER;
 
-void FUN_005b9c60(GIZOBSTACLE *obstacle);
+void GizObstacleUpdate_AutoStart(GIZOBSTACLE *obstacle);
 void GizObstacleUpdate_NoTrigger(GIZOBSTACLE *obstacle);
 void GizObstacleUpdate_Proximity(GIZOBSTACLE *obstacle);
-void Unk_005b8330(void);
-void Unk_005b8340(void);
+void GizObstacleUpdate_TechnoOnly(void);
+void GizObstacleUpdate_PushOnly(void);
 
 i32 obstacle_gizmotype_id = -1;
 // Name lists left over from an obstacle editor; nothing reads them.
 char *ObstaclePlayTypeNames_unk[] = {"Play Once", "Open/Close", "Looping", "Play Once Then Reset", "Open/Close(Instant Reverse)", NULL};
 char *ObstacleTriggerTypeNames_unk[] = {
     "AutoStart", "Proximity", "ProximityGround", "No Trigger", "Techno Only", "In Box", "In Box and on ground", "Push Only", NULL};
-void (*GizObstacleUpdateFns[8])(GIZOBSTACLE *obstacle) = {FUN_005b9c60,
+void (*GizObstacleUpdateFns[8])(GIZOBSTACLE *obstacle) = {GizObstacleUpdate_AutoStart,
                                                           GizObstacleUpdate_Proximity,
                                                           GizObstacleUpdate_Proximity,
                                                           GizObstacleUpdate_NoTrigger,
-                                                          (void (*)(GIZOBSTACLE *))Unk_005b8330,
+                                                          (void (*)(GIZOBSTACLE *))GizObstacleUpdate_TechnoOnly,
                                                           GizObstacleUpdate_Proximity,
                                                           GizObstacleUpdate_Proximity,
-                                                          (void (*)(GIZOBSTACLE *))Unk_005b8340};
+                                                          (void (*)(GIZOBSTACLE *))GizObstacleUpdate_PushOnly};
 u8 g_unk00aaf648 = 0;
 OBSTACLETRIGGER GizObstacle_Triggers[16] = {0};
 i32 GizObstacle_TriggerCount = 0;
@@ -791,10 +791,10 @@ void GizObstacleUpdate_NoTrigger(GIZOBSTACLE *obstacle) {
 
 void GameCam_NewShake(GAMECAMERA_s *camera, f32 amount, f32 duration, f32 unk);
 
-void Unk_005b8330(void) {
+void GizObstacleUpdate_TechnoOnly(void) {
 }
 
-void Unk_005b8340(void) {
+void GizObstacleUpdate_PushOnly(void) {
 }
 
 void GizObstacle_ShakeUnk005b8350(void) {
@@ -1485,7 +1485,7 @@ extern WORLDINFO_s *WORLD;
 extern i16 g_unk0096093c;
 extern i32 g_unk00ac958c;
 
-i32 Unk5b9880(void) {
+i32 PushObstacles_UpdateHint(void) {
     f32 d = 0.0f;
     f32 limit = 9999.0f;
     GameObject_s *p = Obj;
@@ -1527,7 +1527,7 @@ i32 FUN_005b99a0(void) {
     return 0;
 }
 
-i32 FUN_005b9a80(WORLDINFO_s *obj) {
+i32 GizObstacles_TotalScore(WORLDINFO_s *obj) {
     i32 total = 0;
     GIZOBSTACLESYS_s *list = obj->giz_obstacle_sys;
     if (list != 0) {
@@ -1604,7 +1604,7 @@ i32 GizmoObstacle_ActivateRev(GIZMO *gizmo, i32 value, i32 query) {
     return 1;
 }
 
-void FUN_005b9c60(GIZOBSTACLE *obstacle) {
+void GizObstacleUpdate_AutoStart(GIZOBSTACLE *obstacle) {
     if (obstacle->flags90 & 0x800) {
         obstacle->flags |= 0x4000;
         GizObstacleUpdate_Proximity(obstacle);

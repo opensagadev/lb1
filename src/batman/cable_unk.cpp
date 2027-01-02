@@ -128,7 +128,7 @@ CABLE_s *CreateCable2(GameObject_s *source, GameObject_s *target, i32 sfx, u8 fl
     return 0;
 }
 
-void FUN_00416380(CABLE_s *c) {
+void DestroyCable(CABLE_s *c) {
     if (c == 0) {
         return;
     }
@@ -286,7 +286,7 @@ void UpdateCables(void) {
                 }
             }
             if (grounded) {
-                FUN_00416380((CABLE_s *)cable);
+                DestroyCable((CABLE_s *)cable);
             }
         } else if (cable->reeling_in) {
             f32 along = 0.0f;
@@ -308,7 +308,7 @@ void UpdateCables(void) {
                 }
             }
             if (cable->total_length < 0.0f) {
-                FUN_00416380((CABLE_s *)cable);
+                DestroyCable((CABLE_s *)cable);
             }
         } else {
             release = 0;
@@ -841,7 +841,7 @@ extern u16 id_BATCOPTER;
 extern u32 g_unk009c51d4;
 extern i32 VehicleArea;
 
-i32 FUN_00418980(i16 *ability) {
+i32 CableUpdate_Hint(i16 *ability) {
     switch (*ability) {
         case 0x1e9:
             if (VehicleArea != 0) {

@@ -173,7 +173,7 @@ struct MovieVB {
 struct Unk_VtObj;
 i32 FUN_00531500(Unk_VtObj *o);
 struct Unk_VtObj2;
-void FUN_005314d0(i32 a, i32 b, i32 c, i32 d, Unk_VtObj2 *o);
+void d3dVBLock(i32 a, i32 b, i32 c, i32 d, Unk_VtObj2 *o);
 
 struct GeomStripEntry { // size 0x78
     u8 pad0[0x18];
@@ -209,7 +209,7 @@ i32 FUN_006e9080(GeomStrip *g, i32 count) {
     i32 nverts = segments * 2 + 2;
     PCDeviceCreateVertexBuffer(nverts * 0x10, 0, 0, 0, &g->vertices);
     GeomStripVtx *verts = 0;
-    FUN_005314d0(0, 0, (i32)&verts, 0, (Unk_VtObj2 *)g->vertices);
+    d3dVBLock(0, 0, (i32)&verts, 0, (Unk_VtObj2 *)g->vertices);
     for (i32 i = 0; i < nverts; i++) {
         verts[i].u = (f32)(i - 1) / (f32)(nverts - 3);
         if (verts[i].u < 0.0f) {
@@ -288,10 +288,10 @@ struct Unk_VtObj;
 i32 FUN_00531500(Unk_VtObj *o);
 
 struct Unk_VtObj2;
-void FUN_005314d0(i32 a, i32 b, i32 c, i32 d, Unk_VtObj2 *o);
+void d3dVBLock(i32 a, i32 b, i32 c, i32 d, Unk_VtObj2 *o);
 
 i32 FUN_006e9220(char *p, i32 arg) {
-    FUN_005314d0(0, 0, arg, 0x2000, *(Unk_VtObj2 **)(p + 0x18));
+    d3dVBLock(0, 0, arg, 0x2000, *(Unk_VtObj2 **)(p + 0x18));
     return 1;
 }
 

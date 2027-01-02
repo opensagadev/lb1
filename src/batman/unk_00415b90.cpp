@@ -46,16 +46,16 @@ struct EXPLOSION;
 struct GameObject_s;
 struct GameObject_s;
 void AlertSurroundingCreatures(GameObject_s *object, nuvec_s *pos, int flag);
-u16 FUN_004cb3a0(GameObject_s *object, nuvec_s *direction, BoltTypeKw_s *bolt);
-static i32 FUN_00415c60(GameObject_s *object, i32 kind);
-static void FUN_00415c20(char *part);
-static void FUN_00415ef0(u8 *part);
-void FUN_004fdc00(bolt_s *bolt);
-void FUN_00502c60(bolt_s *bolt);
+u16 GetShootDirection_Batman(GameObject_s *object, nuvec_s *direction, BoltTypeKw_s *bolt);
+static i32 Bolt_AlternateFire_BATMAN(GameObject_s *object, i32 kind);
+static void Rocket_EndBolt(char *part);
+static void Bazooka_EndBolt(u8 *part);
+void Torpedo_EndBolt(bolt_s *bolt);
+void FBBolt_EndBolt(bolt_s *bolt);
 void Torpedo_InitRicochet(bolt_s *bolt, NUVEC *position);
 f32 Torpedo_Scale(bolt_s *bolt);
 void Torpedo_UpdateBolt(bolt_s *bolt);
-void Unk_004fd9b0(bolt_s *bolt);
+void Torpedo_InitBolt(bolt_s *bolt);
 extern i32 g_unk00960c04;
 extern i32 g_unk00960c08;
 extern i32 g_unk00960c0c;
@@ -85,59 +85,59 @@ GizForceBoltSys g_unk00934c04 = {0,
                                  AlertSurroundingCreatures,
                                  0,
                                  0,
-                                 (i32(*)(GameObject_s *, nuvec_s *, BoltTypeKw_s *))FUN_004cb3a0,
+                                 (i32(*)(GameObject_s *, nuvec_s *, BoltTypeKw_s *))GetShootDirection_Batman,
                                  0,
-                                 (i32(*)(GameObject_s *, i32))FUN_00415c60};
+                                 (i32(*)(GameObject_s *, i32))Bolt_AlternateFire_BATMAN};
 BTFixUp_s g_unk00934c28[23] = {
     {"red", &g_unk00960c04, {0, 0, 0, 0, 0}},
-    {"bazooka", &g_unk00960c08, {0, 0, (void (*)(struct bolt_s *))FUN_00415ef0, 0, 0}},
+    {"bazooka", &g_unk00960c08, {0, 0, (void (*)(struct bolt_s *))Bazooka_EndBolt, 0, 0}},
     {"photontorpedo_s",
      &g_unk00960c0c,
-     {Unk_004fd9b0, Torpedo_UpdateBolt, FUN_004fdc00, (void (*)(struct bolt_s *))Torpedo_InitRicochet,
+     {Torpedo_InitBolt, Torpedo_UpdateBolt, Torpedo_EndBolt, (void (*)(struct bolt_s *))Torpedo_InitRicochet,
       (void (*)(struct bolt_s *))Torpedo_Scale}},
     {"photontorpedo",
      &g_unk00960c10,
-     {Unk_004fd9b0, Torpedo_UpdateBolt, FUN_004fdc00, (void (*)(struct bolt_s *))Torpedo_InitRicochet,
+     {Torpedo_InitBolt, Torpedo_UpdateBolt, Torpedo_EndBolt, (void (*)(struct bolt_s *))Torpedo_InitRicochet,
       (void (*)(struct bolt_s *))Torpedo_Scale}},
     {"boulder", &g_unk00960c14, {0, 0, 0, 0, 0}},
     {"minikitred", &FireBoltCreatureMinikit, {0, 0, 0, 0, 0}},
     {"spaceship", &g_unk00960c1c, {0, 0, 0, 0, 0}},
     {"bullet", &FireBoltCreatureDefault, {0, 0, 0, 0, 0}},
     {"villaintracer", &FireBoltCreatureLarge, {0, 0, 0, 0, 0}},
-    {"rocket", &g_unk00960c28, {0, 0, (void (*)(struct bolt_s *))FUN_00415c20, 0, 0}},
+    {"rocket", &g_unk00960c28, {0, 0, (void (*)(struct bolt_s *))Rocket_EndBolt, 0, 0}},
     {"herotracer", &FireBoltCreatureSmall, {0, 0, 0, 0, 0}},
     {"freeze", &g_unk00960c30, {0, 0, 0, 0, 0}},
     {"torpedo_turret",
      &g_unk00960c34,
-     {Unk_004fd9b0, Torpedo_UpdateBolt, FUN_004fdc00, (void (*)(struct bolt_s *))Torpedo_InitRicochet,
+     {Torpedo_InitBolt, Torpedo_UpdateBolt, Torpedo_EndBolt, (void (*)(struct bolt_s *))Torpedo_InitRicochet,
       (void (*)(struct bolt_s *))Torpedo_Scale}},
     {"batmantorpedo",
      &g_unk00960c38,
-     {Unk_004fd9b0, Torpedo_UpdateBolt, FUN_004fdc00, (void (*)(struct bolt_s *))Torpedo_InitRicochet,
+     {Torpedo_InitBolt, Torpedo_UpdateBolt, Torpedo_EndBolt, (void (*)(struct bolt_s *))Torpedo_InitRicochet,
       (void (*)(struct bolt_s *))Torpedo_Scale}},
     {"robintorpedo",
      &g_unk00960c3c,
-     {Unk_004fd9b0, Torpedo_UpdateBolt, FUN_004fdc00, (void (*)(struct bolt_s *))Torpedo_InitRicochet,
+     {Torpedo_InitBolt, Torpedo_UpdateBolt, Torpedo_EndBolt, (void (*)(struct bolt_s *))Torpedo_InitRicochet,
       (void (*)(struct bolt_s *))Torpedo_Scale}},
     {"penguintorpedo",
      &g_unk00960c40,
-     {Unk_004fd9b0, Torpedo_UpdateBolt, FUN_004fdc00, (void (*)(struct bolt_s *))Torpedo_InitRicochet,
+     {Torpedo_InitBolt, Torpedo_UpdateBolt, Torpedo_EndBolt, (void (*)(struct bolt_s *))Torpedo_InitRicochet,
       (void (*)(struct bolt_s *))Torpedo_Scale}},
     {"scarecrowtorp",
      &g_unk00960c44,
-     {Unk_004fd9b0, Torpedo_UpdateBolt, FUN_004fdc00, (void (*)(struct bolt_s *))Torpedo_InitRicochet,
+     {Torpedo_InitBolt, Torpedo_UpdateBolt, Torpedo_EndBolt, (void (*)(struct bolt_s *))Torpedo_InitRicochet,
       (void (*)(struct bolt_s *))Torpedo_Scale}},
     {"flight_turret", &g_unk00960c48, {0, 0, 0, 0, 0}},
     {"evil_turret", &g_unk00960c4c, {0, 0, 0, 0, 0}},
     {"policeboss_torp",
      (i32 *)&g_unk00960c54,
-     {Unk_004fd9b0, Torpedo_UpdateBolt, FUN_004fdc00, (void (*)(struct bolt_s *))Torpedo_InitRicochet,
+     {Torpedo_InitBolt, Torpedo_UpdateBolt, Torpedo_EndBolt, (void (*)(struct bolt_s *))Torpedo_InitRicochet,
       (void (*)(struct bolt_s *))Torpedo_Scale}},
     {"policeboss_fast",
      (i32 *)&g_unk00960c58,
-     {Unk_004fd9b0, Torpedo_UpdateBolt, FUN_004fdc00, (void (*)(struct bolt_s *))Torpedo_InitRicochet,
+     {Torpedo_InitBolt, Torpedo_UpdateBolt, Torpedo_EndBolt, (void (*)(struct bolt_s *))Torpedo_InitRicochet,
       (void (*)(struct bolt_s *))Torpedo_Scale}},
-    {"FBLaserbolt", &g_unk00960c50, {0, 0, FUN_00502c60, 0, 0}},
+    {"FBLaserbolt", &g_unk00960c50, {0, 0, FBBolt_EndBolt, 0, 0}},
     {0, 0, {0, 0, 0, 0, 0}},
 };
 struct WORLDINFO_s;
@@ -164,7 +164,7 @@ struct Unk415c20Set {
     i32 effect; // 0x17c
 };
 
-static void FUN_00415c20(char *part) {
+static void Rocket_EndBolt(char *part) {
     AddVariableShotDebrisEffect((*(Unk415c20Set **)((char *)WORLD->debris_sys + 0x8))->effect, (nuvec_s *)((NUVEC *)(part + 0x88)), 2, 0,
                                 0);
 }
@@ -173,7 +173,7 @@ extern u16 id_SCARECROWPLANE;
 extern u16 id_BATTANK;
 extern u16 id_POLICECHOPPERBOSS;
 
-static i32 FUN_00415c60(GameObject_s *object, i32 kind) {
+static i32 Bolt_AlternateFire_BATMAN(GameObject_s *object, i32 kind) {
     u16 id = (u16)object->character_id;
     if (id == id_SCARECROWPLANE) {
         if ((object->gun_side == 0 && (kind == 0 || kind == 2)) || (object->gun_side == 1 && (kind == 1 || kind == 3))) {
@@ -191,7 +191,7 @@ static i32 FUN_00415c60(GameObject_s *object, i32 kind) {
     return 1;
 }
 
-// Keeps FUN_00415c60 alive and static until its address-taking user is in this
+// Keeps Bolt_AlternateFire_BATMAN alive and static until its address-taking user is in this
 // file.
 
 EXPLOSION *Detonate(nuvec_s *position, i32 flags, f32 radius) {
@@ -221,7 +221,7 @@ EXPLOSION *Detonate(nuvec_s *position, i32 flags, f32 radius) {
 f32 Unk_00415f80(f32 x);
 f32 Unk_00415fb0(f32 x);
 
-static void FUN_00415ef0(u8 *part) {
+static void Bazooka_EndBolt(u8 *part) {
     if (0) {
         // Called somewhere in this object and optimised out; where isn't known.
         Unk_00415f80(0);

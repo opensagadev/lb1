@@ -257,8 +257,8 @@ i32 Action_SetState(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet
 i32 Action_SetViewDistance(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags, f32 time);
 i32 Action_ShadowTerrain(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags, f32 time);
 void AISysCheckAntinode_Circle(APIOBJECT_s *object, AIANTINODE *antinode, NUVEC *difference, f32 radius);
-void FUN_006a7c20(APIOBJECT_s *object, AIANTINODE *antinode, NUVEC *difference, f32 radius);
-void FUN_006a8050(APIOBJECT_s *object, AIANTINODE *antinode, NUVEC *difference, f32 radius);
+void AISysCheckAntinode_Ellipse(APIOBJECT_s *object, AIANTINODE *antinode, NUVEC *difference, f32 radius);
+void AISysCheckAntinode_Rectangle(APIOBJECT_s *object, AIANTINODE *antinode, NUVEC *difference, f32 radius);
 
 i32 g_unk00ad99dcb4 = 1;
 NUFPCOMJMP g_unk0099ccb8[5] = {
@@ -401,7 +401,7 @@ f32 ai_moveradius = 0.1f;
 char *AiLevelPathName = "";
 f32 g_unk0099d29c = 1.0f;
 f32 Unk_99d2a0 = 1.0f;
-CHECK_ANTINODE_FN checkantinodefns[3] = {AISysCheckAntinode_Circle, FUN_006a7c20, FUN_006a8050};
+CHECK_ANTINODE_FN checkantinodefns[3] = {AISysCheckAntinode_Circle, AISysCheckAntinode_Ellipse, AISysCheckAntinode_Rectangle};
 f32 AIPathConnectionMargin = 0.05f;
 f32 AIMovementInstructionPositiveThreshold = 0.5f;
 f32 AIMovementInstructionNegativeThreshold = -0.5f;
@@ -2371,7 +2371,7 @@ static __forceinline NULISTLNK *BugPitSkipToElse(BugPitScriptOwner *self, NULIST
     return node;
 }
 
-static i32 FUN_006b9640(BugPitScriptOwner *self) {
+static i32 AIScriptNextAction(BugPitScriptOwner *self) {
     NULISTLNK *node;
     if (self != 0) {
         if (self->cur != 0) {
@@ -2393,7 +2393,7 @@ static i32 FUN_006b9640(BugPitScriptOwner *self) {
     return 0;
 }
 
-void FUN_006b96f0(BugPitScriptOwner *self, char *owner) {
+void AIScriptSetState(BugPitScriptOwner *self, char *owner) {
     if (self != 0 && owner != 0) {
         if ((self->flags50 & 4) == 0) {
             self->fb6 = 0;
@@ -2404,7 +2404,7 @@ void FUN_006b96f0(BugPitScriptOwner *self, char *owner) {
         self->cur = 0;
         self->f10 = 0;
         self->f38 = 1;
-        FUN_006b9640(self);
+        AIScriptNextAction(self);
     }
 }
 
@@ -2414,7 +2414,7 @@ i32 AIScriptSetStateByName(AISCRIPTPROCESS_s *processor, char *name) {
     if (name != NULL && processor != NULL && processor->script != NULL) {
         state = AIStateFind(name, processor->script);
         if (state != NULL) {
-            FUN_006b96f0((BugPitScriptOwner *)processor, (char *)state);
+            AIScriptSetState((BugPitScriptOwner *)processor, (char *)state);
             return 1;
         }
     }
@@ -2443,7 +2443,7 @@ i32 AIScriptSetBaseScriptStateByName(AISCRIPTPROCESS_s *processor_, char *name) 
         return 0;
     }
     if (processor->script == processor->base_script) {
-        FUN_006b96f0((BugPitScriptOwner *)processor, (char *)(void *)state);
+        AIScriptSetState((BugPitScriptOwner *)processor, (char *)(void *)state);
         return 1;
     }
     AIScriptProcessorInit(NULL, NULL, processor, NULL, NULL, NULL, 0, processor->base_script, state);
@@ -2488,7 +2488,7 @@ void AIScriptProcessorInit(AISYS_s *system, AIPACKET_s *packet, AISCRIPTPROCESS_
             start_state = AIStateFind(start_state_name, script);
         }
         if (start_state != NULL) {
-            FUN_006b96f0((BugPitScriptOwner *)processor, (char *)start_state);
+            AIScriptSetState((BugPitScriptOwner *)processor, (char *)start_state);
         } else {
             AIScriptSetStateByName(processor, "Base");
         }
@@ -2567,7 +2567,7 @@ void AIScriptProcess(AISYS_s *system_, GameObject_s *object, AIPACKET_s *packet_
     }
     if (processor->script->was_replaced == 1) {
         AIScriptRelinkGlobal(&processor->script);
-        FUN_006b96f0((BugPitScriptOwner *)processor, (char *)NuListGetHead(&processor->script->states));
+        AIScriptSetState((BugPitScriptOwner *)processor, (char *)NuListGetHead(&processor->script->states));
     }
     processor->script_timer += elapsed;
     for (index = 0; index < processor->active_ref_count; index++) {
@@ -2598,10 +2598,10 @@ void AIScriptProcess(AISYS_s *system_, GameObject_s *object, AIPACKET_s *packet_
         }
     }
     if (processor->next_state != NULL) {
-        FUN_006b96f0((BugPitScriptOwner *)processor, (char *)processor->next_state);
+        AIScriptSetState((BugPitScriptOwner *)processor, (char *)processor->next_state);
         processor->next_state = NULL;
     } else if (processor->state == NULL) {
-        FUN_006b96f0((BugPitScriptOwner *)processor, (char *)NuListGetHead(&processor->script->states));
+        AIScriptSetState((BugPitScriptOwner *)processor, (char *)NuListGetHead(&processor->script->states));
     }
     if (processor->state != NULL) {
         while (processor->action_node != NULL) {
@@ -2641,7 +2641,7 @@ void AIScriptProcess(AISYS_s *system_, GameObject_s *object, AIPACKET_s *packet_
             if (processor->is_first_time_action) {
                 continue;
             }
-            if (FUN_006b9640((BugPitScriptOwner *)processor) == 0) {
+            if (AIScriptNextAction((BugPitScriptOwner *)processor) == 0) {
                 break;
             }
         }
@@ -2654,7 +2654,7 @@ void AIScriptProcess(AISYS_s *system_, GameObject_s *object, AIPACKET_s *packet_
         processor->interrupt_timer -= elapsed;
     }
     if (old_interrupt_timer > 0.0f && processor->interrupt_timer <= 0.0f && processor->interrupt_state != NULL) {
-        FUN_006b96f0((BugPitScriptOwner *)processor, (char *)processor->interrupt_state);
+        AIScriptSetState((BugPitScriptOwner *)processor, (char *)processor->interrupt_state);
         processor->interrupt_priority = 0;
         processor->interrupt_state = NULL;
         return;
@@ -2663,7 +2663,7 @@ void AIScriptProcess(AISYS_s *system_, GameObject_s *object, AIPACKET_s *packet_
         transition = FUN_006b3b70(0, system_, &processor->state->conditions, packet_, processor);
         if (transition != NULL) {
             processor->unknown_flag_4 = transition->flags >> 1;
-            FUN_006b96f0((BugPitScriptOwner *)processor, (char *)transition->next_state);
+            AIScriptSetState((BugPitScriptOwner *)processor, (char *)transition->next_state);
         }
     }
 }
@@ -5552,7 +5552,7 @@ static AIPATHSYS_s *AISysLoadPaths(VARIPTR *cursor, i32 version, nugscn_s *scene
     return system;
 }
 
-AIGROUP_s *FUN_006a71d0(AISYS_s *obj, i32 type, f32 a, f32 b, f32 c) {
+AIGROUP_s *CreateAIGroup(AISYS_s *obj, i32 type, f32 a, f32 b, f32 c) {
     if (obj != 0 && type != 0) {
         AIGROUP_s *s = &obj->groups[0];
         for (i32 i = 0; i < 16; i++) {
@@ -5871,7 +5871,7 @@ void AISysCheckAntinode_Circle(APIOBJECT_s *object, AIANTINODE *antinode, NUVEC 
 extern "C" int __cdecl abs(int n);
 #pragma intrinsic(abs)
 
-void FUN_006a7c20(APIOBJECT_s *object, AIANTINODE *antinode, NUVEC *difference, f32 radius) {
+void AISysCheckAntinode_Ellipse(APIOBJECT_s *object, AIANTINODE *antinode, NUVEC *difference, f32 radius) {
     f32 distance_squared;
     f32 aspect;
     NUVEC local_position;
@@ -5962,7 +5962,7 @@ void FUN_006a7c20(APIOBJECT_s *object, AIANTINODE *antinode, NUVEC *difference, 
     }
 }
 
-void FUN_006a8050(APIOBJECT_s *object, AIANTINODE *antinode, NUVEC *difference, f32 radius) {
+void AISysCheckAntinode_Rectangle(APIOBJECT_s *object, AIANTINODE *antinode, NUVEC *difference, f32 radius) {
     i32 corner_angle;
     NUVEC local_object;
     f32 scale;
@@ -7668,7 +7668,7 @@ i32 Action_MoveAwayFromNode(AISYS_s *sys, AISCRIPTPROCESS_s *processor, AIPACKET
 
 void AISysGetCharacterPathPos(AISYS_s *system, GameObject_s *obj, AIPACKET_s *packet, i32 checks, i32 ground);
 
-void FUN_006bc210(AISYS_s *system, APIOBJECT_s *object, AIPACKET_s *packet, i32 ground, f32 elapsed) {
+void AISysUpdateCharacterPathPos(AISYS_s *system, APIOBJECT_s *object, AIPACKET_s *packet, i32 ground, f32 elapsed) {
     i32 should_find_path = (packet->flags & 0x2000000) == 0 &&
                            (((object->flags & 4) == 0 || (packet->path_info.flags & 1) == 0) || object->supporting_platform_id != -1);
 
@@ -8876,7 +8876,7 @@ u32 CalculateIntersection(void *system, AIPACKET_s *packet, APIOBJECT_s *object,
     return ((packet->flags & AIPACKET_RIGHT_DIVERSION) != 0) | ((packet->flags & AIPACKET_LEFT_DIVERSION) != 0);
 }
 
-f32 FUN_00691510(NUVEC *start, NUVEC *end, NUVEC *point);
+f32 NuInfiniteLineToPointDistSqr(NUVEC *start, NUVEC *end, NUVEC *point);
 u32 NuRandInt(void);
 
 i32 RowMoveWander(AIGROUP_s *group, AIROW_s *row, AIROW_s *previous, APIOBJECT_s *leader) {
@@ -9002,7 +9002,7 @@ i32 RowMoveWander(AIGROUP_s *group, AIROW_s *row, AIROW_s *previous, APIOBJECT_s
             next = row->next_connection;
             node = &row->path_info.path->nodes[next->node_indices[0]];
             other = &row->path_info.path->nodes[next->node_indices[1]];
-            distance = FUN_00691510(&node->position, &other->position, &centre);
+            distance = NuInfiniteLineToPointDistSqr(&node->position, &other->position, &centre);
             if (distance <= group->radius * group->radius) {
                 row->is_turning = 1;
             }
@@ -9170,7 +9170,7 @@ i32 RowMoveTowards(AIGROUP_s *group, AIROW_s *row, AIROW_s *previous, APIOBJECT_
                 nodes = row->path_info.path->nodes;
                 node = &nodes[row->next_connection->node_indices[0]];
                 node1 = &nodes[row->next_connection->node_indices[1]];
-                distance = FUN_00691510(&node->position, &node1->position, &centre);
+                distance = NuInfiniteLineToPointDistSqr(&node->position, &node1->position, &centre);
                 if (distance <= group->radius * group->radius) {
                     row->is_turning = 1;
                 }
@@ -9280,14 +9280,14 @@ void AISysProcessCharacter(AISYS_s *system, APIOBJECT_s *object, AIPACKET_s *pac
         AISTATE_s *saved_state = primary->process.state;
         AISTATE_s *initial_state = (primary->process.script == NULL ? NULL : AIStateFind("Initialise", primary->process.script));
         if (initial_state != NULL) {
-            FUN_006b96f0((BugPitScriptOwner *)primary, (char *)(void *)initial_state);
+            AIScriptSetState((BugPitScriptOwner *)primary, (char *)(void *)initial_state);
             AIScriptProcess(system, (GameObject_s *)object, packet, &primary->process, 0.0f);
-            FUN_006b96f0((BugPitScriptOwner *)primary, (char *)(void *)saved_state);
+            AIScriptSetState((BugPitScriptOwner *)primary, (char *)(void *)saved_state);
         }
         packet->flags |= 0x00010000u;
     }
     if (process_ai != 0) {
-        FUN_006bc210(system, object, packet, ground, elapsed);
+        AISysUpdateCharacterPathPos(system, object, packet, ground, elapsed);
         packet->flags &= 0xfff7fbf7u;
         packet->movement_look_target = NULL;
         if ((object->flags & 0x80u) != 0 && (object->flags & 0x100u) == 0) {
@@ -9648,9 +9648,9 @@ static i32 AIMoveAdjustDestinationPath(AIPACKET_s *o);
 
 void AINodeDestPoint(AIPACKET_s *packet, APIOBJECT_s *object, i32 node_index, char force);
 
-void FUN_006ad930(void *unused, AIPACKET_s *packet, APIOBJECT_s *object, i32 checks);
+void AIRoutePlanner(void *unused, AIPACKET_s *packet, APIOBJECT_s *object, i32 checks);
 
-void FUN_006addc0(AISYS_s *system, AIPACKET_s *self, APIOBJECT_s *object, i32 checks);
+void ThreadedAIRouteChooser(AISYS_s *system, AIPACKET_s *self, APIOBJECT_s *object, i32 checks);
 
 void AIFormationFollow(AIPACKET_s *packet) {
     AIGROUP_s *group = packet->group;
@@ -9691,7 +9691,7 @@ void AIFormationFollow(AIPACKET_s *packet) {
     }
 }
 
-void FUN_006b7330(AISYS_s *system, AIPACKET_s *packet, APIOBJECT_s *object, i32 checks) {
+void AIRouteChooser(AISYS_s *system, AIPACKET_s *packet, APIOBJECT_s *object, i32 checks) {
     AIPATH_s *path = packet->path_info.path;
     AIPATHCNX_s *connection = packet->path_info.connection;
     AIPATHCNX_s *target;
@@ -9732,7 +9732,7 @@ void FUN_006b7330(AISYS_s *system, AIPACKET_s *packet, APIOBJECT_s *object, i32 
         if (packet->path_info.connection->node_indices[0] != packet->route_first &&
             packet->path_info.connection->node_indices[1] != packet->route_first) {
             packet->route_count = 0;
-            FUN_006b7330(system, packet, object, checks);
+            AIRouteChooser(system, packet, object, checks);
             return;
         }
         for (i = packet->route_count - 1; i > -1; i--) {
@@ -9742,7 +9742,7 @@ void FUN_006b7330(AISYS_s *system, AIPACKET_s *packet, APIOBJECT_s *object, i32 
         }
         if (i < 0) {
             packet->route_count = 0;
-            FUN_006b7330(system, packet, object, checks);
+            AIRouteChooser(system, packet, object, checks);
             return;
         }
         i++;
@@ -9767,9 +9767,9 @@ void FUN_006b7330(AISYS_s *system, AIPACKET_s *packet, APIOBJECT_s *object, i32 
                 }
                 if (packet->path_info.connection != NULL) {
                     if (g_ad4544 == 0) {
-                        FUN_006ad930(system, packet, object, checks);
+                        AIRoutePlanner(system, packet, object, checks);
                     } else {
-                        FUN_006addc0(system, packet, object, checks);
+                        ThreadedAIRouteChooser(system, packet, object, checks);
                     }
                     return;
                 }
@@ -9781,7 +9781,7 @@ void FUN_006b7330(AISYS_s *system, AIPACKET_s *packet, APIOBJECT_s *object, i32 
         if (path->nodes[packet->route_first].radius + 0.5 >
             NuVecDist(&path->nodes[packet->route_first].position, &packet->terrain_origin, &delta)) {
             if (packet->route_links[0] >= path->nodes[packet->route_first].connection_count) {
-                FUN_006ad930(system, packet, object, checks);
+                AIRoutePlanner(system, packet, object, checks);
                 return;
             }
             f32 nearest = FLT_MAX;
@@ -9813,15 +9813,15 @@ void FUN_006b7330(AISYS_s *system, AIPACKET_s *packet, APIOBJECT_s *object, i32 
         return;
     }
     if (g_ad4544 == 0) {
-        FUN_006ad930(system, packet, object, checks);
+        AIRoutePlanner(system, packet, object, checks);
     } else {
-        FUN_006addc0(system, packet, object, checks);
+        ThreadedAIRouteChooser(system, packet, object, checks);
     }
 }
 
 void AIMoveToDestination(AISYS_s *system, AIPACKET_s *packet, APIOBJECT_s *object, i32 checks) {
     if (Unk_99d278 > 1) {
-        FUN_006b7330(system, packet, object, checks);
+        AIRouteChooser(system, packet, object, checks);
     } else {
         AIPATHCNX_s *previous;
         i32 direction;
@@ -10550,7 +10550,7 @@ bool FUN_006ad8d0(AIPACKET_s *src) {
     return NuListGetHead((NULISTHDR *)&hdr) != 0;
 }
 
-void FUN_006ad930(void *unused, AIPACKET_s *packet, APIOBJECT_s *object, i32 checks) {
+void AIRoutePlanner(void *unused, AIPACKET_s *packet, APIOBJECT_s *object, i32 checks) {
     AIPATH_s *path = packet->path_info.path;
     AIPATHCNX_s *connection = packet->fallback_path_info.connection;
     nuvec_s tmp;
@@ -10654,7 +10654,7 @@ unsigned long __stdcall FUN_006add70(void *param) {
     }
 }
 
-void FUN_006addc0(AISYS_s *system, AIPACKET_s *self, APIOBJECT_s *object, i32 checks) {
+void ThreadedAIRouteChooser(AISYS_s *system, AIPACKET_s *self, APIOBJECT_s *object, i32 checks) {
     nuvec_s *pos = &object->position;
     AIPATHCNX_s *sel = self->fallback_path_info.connection;
     AIPATH_s *set = self->path_info.path;

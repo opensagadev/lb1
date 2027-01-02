@@ -1720,7 +1720,7 @@ struct Unk6724f0View {
     i32 Get(i32 i);
 };
 
-void FUN_0061f8c0(i32 id, struct SUIT_s *name, f32 x, f32 y, f32 z, f32 scale, i32 special_index, f32 alpha_a, f32 alpha_b, i32 draw_icon,
+void DrawCharIcon(i32 id, struct SUIT_s *name, f32 x, f32 y, f32 z, f32 scale, i32 special_index, f32 alpha_a, f32 alpha_b, i32 draw_icon,
                   NUHSPECIAL *special);
 void DrawPlayerIconPrompts(i32, i32, f32, i32, i32, i32, i32, i32, i32, f32, i32, i32, i32, i32);
 
@@ -1741,7 +1741,7 @@ void FUN_00612310() {
         }
         // HubMissionActive0/1 lie right after HubFreePlayModel[2].
         alpha = ((u8 *)&HubFreePlayModel[2])[i] != 0 ? 1.0f : MissionDropInAlpha;
-        FUN_0061f8c0(HubFreePlayModel[i], 0, (i != 0 ? 1 : -1) * ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, g_unk009621b0, alpha, alpha,
+        DrawCharIcon(HubFreePlayModel[i], 0, (i != 0 ? 1 : -1) * ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, g_unk009621b0, alpha, alpha,
                      1, 0);
         i32 type = ((Unk6724f0View *)&g_obj00ac9d30)->Get(i);
         cancel[i] &= type != 16;

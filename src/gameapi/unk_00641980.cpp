@@ -91,7 +91,7 @@ void DestroySnakeBody(GameObject_s *object) {
 }
 
 i32 NuAngAdd(i32 a, i32 b);
-void FUN_006921b0(NUMTX *m, i32 *a);
+void NuMtxSetRotationXYVU0(NUMTX *m, i32 *a);
 i32 NuSpecialExistsFn(nuhspecial_s *sp);
 i32 NuSpecialDrawAt(nuhspecial_s *sp, NUMTX *mtx);
 

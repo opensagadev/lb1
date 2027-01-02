@@ -608,7 +608,7 @@ void ClearSpecialSlots(void) {
 
 extern "C" nugscn_s *NuGScnRead(variptr_u *buf, variptr_u buf_end, char *path);
 
-i32 FUN_004f4680(u32 *p, i32 a) {
+i32 LoadIcon_Load(u32 *p, i32 a) {
     *p = (*p + 3) & ~3;
     void *s = NuGScnRead((variptr_u *)p, *(variptr_u *)&a, g_unk0094309c);
     g_unk009cbedc = s;
@@ -818,7 +818,7 @@ static void Unk4f5000(Unk4f5000Obj *obj) {
 }
 
 extern f32 g_unk00a94fe4;
-void *FUN_006ce970(char *name, variptr_u *p, variptr_u *end, i32 flag);
+void *NuGCutSceneLoad(char *name, variptr_u *p, variptr_u *end, i32 flag);
 struct NUHGOBJ_EVAL *NuGHGRead(char *path, variptr_u *buf_, variptr_u end);
 void NuGCutSceneFixUp(void *asset, void *gscene, void *extra_scene, i32 page);
 struct instnugcutscene_s *FUN_006ceec0(void *asset, i32 a, i32 b, char *name, VARIPTR *buffer, i32 c, i32 d);
@@ -967,7 +967,7 @@ static void LoadPermData(u32 *p, i32 end) {
     if (g_unk00943150 != 0) {
         g_unk009cc0b8 = 1;
         *p = (*p + 3) & ~3;
-        BatIdent.scene = FUN_006ce970("cut\\ident\\batident.cu2", (variptr_u *)p, (variptr_u *)&end, 0);
+        BatIdent.scene = NuGCutSceneLoad("cut\\ident\\batident.cu2", (variptr_u *)p, (variptr_u *)&end, 0);
         if (BatIdent.scene == 0) {
             g_unk00943150 = 0;
         } else {
@@ -1032,7 +1032,7 @@ extern void rtlFrameUpdate(f32 frame_time);
 extern void NuGScnUpdate(void *scene, f32 t);
 extern void FUN_006d1e10(i32 a, i32 b, f32 c);
 extern i32 instNuGCutSceneIsFinished(void *cutscene);
-void FUN_006d11d0(struct instnugcutscene_s *inst);
+void instNuGCutSceneEnd(struct instnugcutscene_s *inst);
 
 static void Unk_004f5740(f32 a, f32 b) {
     f32 p;
@@ -1076,7 +1076,7 @@ static void Unk_004f5740(f32 a, f32 b) {
         } else if (BatIdent.previous_frame >= g_unk00943198) {
             g_unk009cc0b4 = g_unk009cc0b4 + FRAMETIME;
             if ((GamePad->buttons_pressed & g_unk0095e750) != 0 || (GamePad[1].buttons_pressed & g_unk0095e750) != 0) {
-                FUN_006d11d0(BatIdent.instance);
+                instNuGCutSceneEnd(BatIdent.instance);
                 g_unk009cc0b8 = 7;
                 music_man.StopAll(0);
                 if (g_unk00943098 == 0) {
@@ -1357,15 +1357,15 @@ extern i32 g_unk00960c4c;
 extern i16 g_unk00960c54;
 extern i16 g_unk00960c58;
 extern i32 g_unk00960c50;
-void Unk_004fd9b0(bolt_s *bolt);
+void Torpedo_InitBolt(bolt_s *bolt);
 void Torpedo_UpdateBolt(bolt_s *bolt);
-void FUN_004fdc00(bolt_s *bolt);
+void Torpedo_EndBolt(bolt_s *bolt);
 void Torpedo_InitRicochet(bolt_s *bolt, NUVEC *position);
 f32 Torpedo_Scale(bolt_s *bolt);
-void FUN_00502c60(bolt_s *bolt);
+void FBBolt_EndBolt(bolt_s *bolt);
 void AlertSurroundingCreatures(GameObject_s *object, nuvec_s *pos, int flag);
 struct GameObject_s;
-u16 FUN_004cb3a0(GameObject_s *object, nuvec_s *direction, BoltTypeKw_s *bolt);
+u16 GetShootDirection_Batman(GameObject_s *object, nuvec_s *direction, BoltTypeKw_s *bolt);
 extern GizForceBoltSys g_unk00934c04;
 
 static __declspec(noinline) void Unk_004f61f0() {
@@ -2229,7 +2229,7 @@ AREADATA_s *Areas_ConfigureList(char *path, variptr_u *buffer, variptr_u *buffer
 void FUN_004ab9d0();
 EDATA_s *Episodes_ConfigureList(char *path, VARIPTR *buffer, VARIPTR *buffer_end, i32 max_count, i32 *count_out);
 i32 LevelObject_FindIndexFromName(char *name);
-void FUN_00434120();
+void NewGame();
 void InitGameAfterConfig();
 void CutScenes_ConfigureList(char *filename, VARIPTR *buffer, VARIPTR end);
 void CutScenePlayer_Configure(char *file, VARIPTR *buffer, VARIPTR *end, i16 *a4, i16 *a5, i16 *a6, i16 *a7, i16 *a8, i16 *a9, i16 *a10);
@@ -2462,7 +2462,7 @@ static void Unk_004f7d80(i32 show_legal) {
     EDataList = Episodes_ConfigureList("levels\\episodes.txt", THINGS_BUF, THINGS_END, 6, &EPISODECOUNT);
     Customiser::Configure("chars\\weirdo\\customiser_data.txt", THINGS_BUF, THINGS_END, id_WEIRDO1, id_WEIRDO2, 0xc, 0x12, 0xf,
                           LevelObject_FindIndexFromName);
-    FUN_00434120();
+    NewGame();
     InitGameAfterConfig();
     CutScenes_ConfigureList("cut\\cutscenes.txt", THINGS_BUF, permbuffer_end);
     CutScenePlayer_Configure("cut\\clips.txt", THINGS_BUF, THINGS_END, &g_unk009cc834, &g_unk009cc838, &g_unk009cc83c, &g_unk009cc840,

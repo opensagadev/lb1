@@ -623,7 +623,7 @@ typedef struct SPINNERSAVE_s {
 f32 GameAnimSet_GetAnimPos(GAMEANIMOBJ *object);
 static i32 GizSpinner_WithinOutput(SPINNER *spinner);
 
-i32 FUN_005b4680(SPINNER *spinner, i32 context) {
+i32 GizSpinner_Push(SPINNER *spinner, i32 context) {
     f32 frame_time = FRAMETIME;
     i32 rotation_step = (i32)((f64)frame_time * 5461.0);
     i32 result = 0;
@@ -730,7 +730,7 @@ i32 FUN_005b4680(SPINNER *spinner, i32 context) {
 
 i32 GameAnimSet_GetVisibility(GAMEANIMSET_s *set);
 
-i32 FUN_005b4850(SPINNER_s *p, i32 dir) {
+i32 GizSpinner_Spin(SPINNER_s *p, i32 dir) {
     if ((p->flags84 & 0x4000) != 0 && dir != 0x1e) {
         return 2;
     }
@@ -1068,7 +1068,7 @@ static void GizSpinner_HitByBolt(SPINNER *spinner, bolt_s *bolt, u8 *hit_flags) 
     if (spinner == NULL || (spinner->flags84 & 8)) {
         return;
     }
-    i32 state = FUN_005b4850(spinner, bolt->impact_surface);
+    i32 state = GizSpinner_Spin(spinner, bolt->impact_surface);
     if ((state == 2 || state == 1) && hit_flags != NULL) {
         GameAudio_PlaySfx(0x3c, &bolt->position, 0, 0);
         Bolt_AddDeflectedBolt(bolt, &bolt->velocity, &bolt->hit_normal, hit_flags);

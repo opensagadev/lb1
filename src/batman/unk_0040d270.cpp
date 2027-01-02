@@ -595,7 +595,7 @@ static void FUN_0040eb00(GameObject_s *plr, i32 arg) {
 }
 
 struct numtx_s;
-void FUN_006858a0(numtx_s *m, i32 angle, nuvec_s *axis);
+void NuMtxSetRotationAxis(numtx_s *m, i32 angle, nuvec_s *axis);
 f32 SeekLinearF(f32 current, f32 target, f32 step);
 i32 Cheat_IsOn(CHEAT_s *cheat);
 
@@ -626,7 +626,7 @@ i32 FUN_0040eb80(BATARANG_s *batarang, nuvec_s *normal) {
     f32 cosine = NuFdiv(dot, magnitudes);
     // An i16 in the original, as move_unk.cpp's Jumping_AcosFromSin.
     i32 angle = (i16)(0x4000 - ((i16(*)(f32))NuASin)(cosine));
-    FUN_006858a0((numtx_s *)rotation, 0x8000 - angle * 2, &axis);
+    NuMtxSetRotationAxis((numtx_s *)rotation, 0x8000 - angle * 2, &axis);
     NuVecMtxRotate(&reflected_velocity, &reflected_velocity, (numtx_s *)rotation);
     f32 speed = NuVecNorm(&original_velocity, &original_velocity);
     NuVecNorm(&reflected_velocity, &reflected_velocity);
@@ -1312,7 +1312,7 @@ void GameCam_HitJudder(void);
 i32 FUN_004108c0(BATARANG_s *obj, nuvec_s *out);
 i32 StunGameObject(GameObject_s *obj, GameObject_s *src, f32 amount, i32 a);
 i32 FreezePlayer(GameObject_s *obj, f32 amount, GameObject_s *src);
-i32 FUN_004c1a90(struct GameObject_s *o);
+i32 StartBlock(struct GameObject_s *o);
 i32 ObjHitObj(GameObject_s *a, GameObject_s *b, i32 c, i32 d, i32 e, i32 f);
 void Detonator_Explode(WORLDINFO_s *world, DETONATOR_s *det, i32 clear_char);
 i32 GizmoBlowupBlowup(GIZMOBLOWUP_s *g, i32 a, i32 b, i32 c, GameObject_s *d, i32 e);
@@ -1407,7 +1407,7 @@ void FUN_00410fe0(WORLDINFO_s *pl) {
                                    (u8)tgt->b24c == 0xff) {
                             tgt->flags140c |= 2;
                         } else if (tgt->flags140c & 0x80000000) {
-                            FUN_004c1a90(tgt);
+                            StartBlock(tgt);
                         } else if (Cheat_IsOn(&g_unk00935f10[CHEAT_BATARANGMAXDMG]) ||
                                    (Cheat_IsOn(&g_unk00935f10[CHEAT_FLAMINGBATARANGS]) && e->owner != 0 && e->owner->p1144 != 0 &&
                                     (e->owner->p1144->b14 & 1))) {
