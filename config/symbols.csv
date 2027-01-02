@@ -1242,8 +1242,8 @@ address,symbol,size,ctype,unit
 0x00415c60,batman/unk_00415b90.cpp:?FUN_00415c60@@YAHPAUGameObject_s@@H@Z,116,,
 0x00415d00,?Detonate@@YAPAUEXPLOSION@@PAUnuvec_s@@HM@Z,391,,batman/unk_00415b90.cpp
 0x00415ef0,batman/unk_00415b90.cpp:?FUN_00415ef0@@YAXPAE@Z,107,,
-0x00415f80,batman/unk_00415b90.cpp:?Unk_00415f80@@YAMM@Z,27,,
-0x00415fb0,batman/unk_00415b90.cpp:?Unk_00415fb0@@YAMM@Z,27,,
+0x00415f80,?Unk_00415f80@@YAMM@Z,27,,batman/unk_00415b90.cpp
+0x00415fb0,?Unk_00415fb0@@YAMM@Z,27,,batman/unk_00415b90.cpp
 0x00415fe0,batman/cable_unk.cpp:?NuFdiv@@YAMMM@Z,54,,
 0x00416030,batman/cable_unk.cpp:?NuSinApprox@@YAMH@Z,147,,
 0x004160f0,batman/cable_unk.cpp:?NuVec4Set@@YAXPAMMMMM@Z,28,,
@@ -2312,7 +2312,7 @@ address,symbol,size,ctype,unit
 0x004823d0,batman/unk_00481b80.cpp:?GizAction_ActivateGizmo@@YAXPAPAXPAXPAPADH@Z,245,,
 0x00482510,batman/unk_00481b80.cpp:?GizAction_ActivateChar@@YAXPAPAXPAXPAPADH@Z,763,,
 0x004828d0,batman/unk_00481b80.cpp:?GizActions_ChangeObstTriggerType@@YAXPAPAXPAXPAPADH@Z,363,,
-0x00482aa0,?GizAction_ChangeTechnoTgt@@YAXPAX0PAPADH@Z,850,,batman/unk_00481b80.cpp
+0x00482aa0,batman/unk_00481b80.cpp:?GizAction_ChangeTechnoTgt@@YAXPAX0PAPADH@Z,850,,
 0x00482ed0,batman/unk_00481b80.cpp:?GizAction_SetAIMessage@@YAXPAUGIZFLOW@@PAUFLOWBOX@@PAPADH@Z,329,,
 0x00483070,batman/unk_00481b80.cpp:?GizAction_SetAIState@@YAXPAUGIZFLOW@@PAUFLOWBOX@@PAPADH@Z,693,,
 0x004833e0,batman/unk_00481b80.cpp:?GizActions_CompleteLevel@@YAXPAUGIZFLOW@@PAUFLOWBOX@@PAPADH@Z,235,,
@@ -3003,7 +3003,7 @@ address,symbol,size,ctype,unit
 0x004c17a0,batman/move_unk.cpp:?BlockFindBolt@@YAPAUbolt_s@@PAUGameObject_s@@@Z,41,,
 0x004c17e0,batman/move_unk.cpp:?BlockFindAttack@@YAPAUGameObject_s@@PAU1@@Z,114,,
 0x004c1870,batman/move_unk.cpp:?BlockFindSpecialAttack@@YAPAUGameObject_s@@PAU1@@Z,107,,
-0x004c1900,?run@Unk4c1900@@QAEHXZ,110,,batman/move_unk.cpp
+0x004c1900,batman/move_unk.cpp:?Unk_004c1900@@YAHPAUUnk4c1900@@@Z,110,,
 0x004c1990,batman/move_unk.cpp:?FUN_004c1990@@YAXPAUGameObject_s@@H@Z,203,,
 0x004c1a90,?FUN_004c1a90@@YAHPAUGameObject_s@@@Z,248,,batman/move_unk.cpp
 0x004c1bd0,?ObjBlocking@@YAIPAUGameObject_s@@@Z,111,,batman/move_unk.cpp
@@ -3064,7 +3064,7 @@ address,symbol,size,ctype,unit
 0x004cc1e0,?FUN_004cc1e0@@YAXPAUGameObject_s@@HM@Z,570,,batman/move_unk.cpp
 0x004cc4b0,batman/move_unk.cpp:?CommunicateCode@@YAXPAUGameObject_s@@HH@Z,780,,
 0x004cc880,?Update@MoveUnk4cc880Obj@@QAEXXZ,289,,batman/move_unk.cpp
-0x004cc9f0,?Update@MoveUnk4cc9f0Obj@@QAEXXZ,173,,batman/move_unk.cpp
+0x004cc9f0,batman/move_unk.cpp:?Unk_004cc9f0@@YAXPAUGameObject_s@@@Z,173,,
 0x004ccad0,batman/move_unk.cpp:?UpdateFallAnimationTimer@@YAXPAUGameObject_s@@@Z,65,,
 0x004ccb30,batman/move_unk.cpp:?BeastStartFallCode@@YAXPAUGameObject_s@@@Z,193,,
 0x004ccc30,batman/move_unk.cpp:?FUN_004ccc30@@YAXPAUGameObject_s@@@Z,591,,

@@ -4037,12 +4037,10 @@ struct Unk4c1900 {
     f32 f1e0;
     char pad2[0x24c - 0x1e4];
     u8 f24c;
-    i32 run();
 };
 struct Part8380 *FUN_005f7d60(void *owner, nuvec_s *position, f32 radius, u32 flags, f32 range);
 
-i32 Unk4c1900::run() {
-    Unk4c1900 *p = this;
+static i32 Unk_004c1900(Unk4c1900 *p) {
     if (p->f24c == 0xff) {
         return 0;
     }
@@ -4151,7 +4149,7 @@ static void FUN_004c1c60(GameObject_s *object, i32 pressed, i32 held, i32 jump_p
         object->incoming_melee = melee;
         object->incoming_special = BlockFindSpecialAttack(object);
         if (bolt == NULL && melee == NULL) {
-            object->incoming_part = (PART_s *)((Unk4c1900 *)object)->run();
+            object->incoming_part = (PART_s *)Unk_004c1900((Unk4c1900 *)object);
         }
         if ((object->flags130c & 0x200000) == 0 &&
             (object->incoming_bolt != NULL || object->incoming_melee != NULL || object->incoming_part != NULL) &&
@@ -7843,8 +7841,7 @@ void MoveUnk4cc880Obj::Update() {
 }
 
 // saga-pc SetDefaultCharacterAnim
-void MoveUnk4cc9f0Obj::Update() {
-    GameObject_s *object = (GameObject_s *)this;
+static void Unk_004cc9f0(GameObject_s *object) {
     object->requested_anim = 5;
     if (object->character_context == 0x2b) {
         return;
@@ -8355,7 +8352,7 @@ void Animate_CHARACTER(GameObject_s *obj) {
                (g_unk0095f52c != -1 && obj->character_context == g_unk0095f52c)) {
         SpecialMove_PickAnim_0062f040(obj);
     } else {
-        ((MoveUnk4cc9f0Obj *)obj)->Update();
+        Unk_004cc9f0(obj);
         if (obj->character_context == 0) {
             ((MoveUnk4cc880Obj *)obj)->Update();
         } else if (Unk005cfd50(obj) != 0) {
@@ -8698,7 +8695,7 @@ void Animate_BEAST(GameObject_s *obj) {
     if ((flags & 0x10) != 0) {
         obj->requested_anim = obj->context_animation;
     } else {
-        ((MoveUnk4cc9f0Obj *)obj)->Update();
+        Unk_004cc9f0(obj);
         if (Unk005cfd50(obj) != 0) {
             obj->requested_anim = 5;
         } else if (obj->requested_anim != 5) {
@@ -8754,7 +8751,7 @@ void Animate_JEDI(GameObject_s *object) {
         if ((flags & 0x10) != 0) {
             object->requested_anim = object->context_animation;
         } else {
-            ((MoveUnk4cc9f0Obj *)object)->Update();
+            Unk_004cc9f0(object);
             if (object->character_context == 0) {
                 ((MoveUnk4cc880Obj *)object)->Update();
             } else if (Unk005cfd50(object) != 0) {
@@ -8825,7 +8822,7 @@ void Animate_CRITTER(GameObject_s *obj) {
         obj->requested_anim = 5;
         return;
     }
-    ((MoveUnk4cc9f0Obj *)obj)->Update();
+    Unk_004cc9f0(obj);
     if (Unk005cfd50(obj) != 0) {
         obj->requested_anim = 5;
         Unk_004cab90((MvAnim004cab90 *)obj);

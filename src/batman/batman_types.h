@@ -19,10 +19,6 @@ class InputRemapClass {
     void DebugSaveMappingAsText(char *dir, KNOWNJOYPADMAPPINGS *m);
 };
 
-struct MoveUnk4cc9f0Obj {
-    void Update();
-};
-
 typedef struct STATUSCOLLECT_s {
     u16 completion_points; // 0x00
     u8 gold_bricks;        // 0x02

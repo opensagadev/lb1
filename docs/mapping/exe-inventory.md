@@ -180,10 +180,12 @@ In order.
    - That link makes 2,571 thunks, not 1,309. `link.exe` gives one to every
      external function of a directly linked object and none to a `static` one, so
      the exe says which functions were `static`. 984 of our external functions
-     below `0x51c560` are `static` there, 2 the other way round (`0x415f80`,
-     `0x415fb0`), 1,830 agree. Another 231 thunks are inline copies and
-     stand-ins with no address in `src/`. With the exe's linkage patched into
-     copies of the objects: 1,263 thunks. `[confirmed]`
+     below `0x51c560` were `static` there when that link was made; 5 still are:
+     `0x4a6260` and `0x4f4330`, which another of our files calls (#12),
+     `0x4cc880`, which stops matching, and `0x4087e0` and `0x408820`, which
+     nothing calls. Another 231 thunks were inline copies and stand-ins with no
+     address in `src/`. With the exe's linkage patched into copies of the
+     objects: 1,263 thunks. `[confirmed]`
    - 688 functions of the direct part come out of their object in another place
      than in the exe `[confirmed]`:
      - 563 are out of address order in our `.cpp`;

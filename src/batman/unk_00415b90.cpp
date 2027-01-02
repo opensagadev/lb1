@@ -218,8 +218,8 @@ EXPLOSION *Detonate(nuvec_s *position, i32 flags, f32 radius) {
     return 0;
 }
 
-static f32 Unk_00415f80(f32 x);
-static f32 Unk_00415fb0(f32 x);
+f32 Unk_00415f80(f32 x);
+f32 Unk_00415fb0(f32 x);
 
 static void FUN_00415ef0(u8 *part) {
     if (0) {
@@ -244,10 +244,10 @@ static void FUN_00415ef0(u8 *part) {
     }
 }
 
-static f32 Unk_00415f80(f32 x) {
+f32 Unk_00415f80(f32 x) {
     return (f32)ceil((f64)x);
 }
 
-static f32 Unk_00415fb0(f32 x) {
+f32 Unk_00415fb0(f32 x) {
     return (f32)ceil((f64)x);
 }
