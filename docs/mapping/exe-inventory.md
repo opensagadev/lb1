@@ -129,10 +129,15 @@ signature, so a link fails.
 
 | status | functions | data |
 |---|---:|---:|
-| ours | 7,504 | 5,896 |
+| ours | 7,644 | 5,882 |
 | library | 107 | 141 |
-| spelled | 244 | 28 |
-| missing | 9 | 132 |
+| spelled | 1 | 1 |
+| missing | 0 | 127 |
+
+The two `spelled` ones are needed to match: `FUN_0041d1e0` by `ResetPlayer`,
+`g_unk029dbbec` by `FUN_006f5560`. Of the `missing`, 126 are shaders that are
+built from our `.hlsl` files, which `linkstat` does not see; the other is
+`___ImageBase`, which the linker defines.
 
 ## 4. data
 
@@ -140,17 +145,27 @@ signature, so a link fails.
 
 | section | area | size | produced | remaining |
 |---|---|---:|---:|---:|
-| `.rdata` | strings | 416,322 | 92,481 | 323,841 |
-| `.rdata` | vtables, function pointers | 264,409 | 9,873 | 254,536 |
+| `.rdata` | strings | 416,322 | 92,686 | 323,636 |
+| `.rdata` | vtables, function pointers | 264,409 | 10,261 | 254,148 |
 | `.rdata` | EH tables | 3,183 | 2,932 | 251 |
-| `.rdata` | debug directory | 376 | 0 | 376 |
-| `.rdata` | other | 244,060 | 19,700 | 224,360 |
+| `.rdata` | debug directory | 376 | 12 | 364 |
+| `.rdata` | other | 244,060 | 26,593 | 217,467 |
 | `.rdata` | padding | 1,442 | 0 | 1,442 |
-| `.data` | strings | 8,937 | 3,524 | 5,413 |
-| `.data` | function pointers | 17,043 | 14,444 | 2,599 |
+| `.data` | strings | 8,937 | 7,279 | 1,658 |
+| `.data` | function pointers | 17,043 | 15,885 | 1,158 |
 | `.data` | EH | 34 | 0 | 34 |
-| `.data` | other | 539,234 | 161,977 | 377,257 |
-| `.bss` | all | 33,916,048 | 33,382,961 | 533,087 |
+| `.data` | other | 539,234 | 435,142 | 104,092 |
+| `.bss` | all | 33,916,048 | 33,383,750 | 532,298 |
+
+Little of what remains in the first two rows is the game's (shares are
+estimates by bytes):
+
+- strings: about 49% is zeros (143,537 bytes of them in one run at `0x90ae47`),
+  43% library text, mostly `DxErr9.lib`'s, and 8% comes from our `.hlsl`
+  files, whose output `linkstat` does not count. Under 1% is anything else.
+- vtables, function pointers: about 93% is `DxErr9.lib`'s UTF-16 text, which
+  `linkstat` takes for pointers because its words fall into `.text`'s address
+  range. No vtable of the game was found missing.
 
 ## 5. what stands between this and a matching link
 
@@ -208,10 +223,10 @@ In order.
    - The last padded stretch ends at `0x51c540`. 69 files of `src/batman/` lie
      below it, 4 on both sides, 41 wholly above. Those 41 are either filed in
      the wrong tree or the reading is incomplete. `[open]`
-3. **One name and prototype per symbol** (#35, #55): 244 functions and 28
-   data symbols are `spelled` (section 3).
-4. **Definitions.** 132 data symbols and 9 functions are `missing` (section 3),
-   and much of the game data is not produced yet (section 4).
+3. **One name and prototype per symbol** (#35, #55): one function and one
+   data symbol are still `spelled` (section 3).
+4. **Definitions.** No function or variable of the game is `missing`
+   (section 3), but some of its data is not produced yet (section 4).
 5. **One `.cpp` per original translation unit, in link order** (#12).
    `LAYOUT_EXEMPT` lists 10 files that interleave with others, holding 557
    functions. The Rich header fixes the object counts the link must
