@@ -36,11 +36,6 @@ f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height, i32 te
 void AISysGetPathPos2(AISYS_s *system, nuvec_s *position, struct AIPATHINFO_s *info, nuvec_s *path_position, AIPATH_s *path, i32 a);
 
 void fairgroundBad_a_Update(WORLDINFO_s *world) {
-    if (0) {
-        // Something in this object calls these and the call is optimised out: the
-        // original has a copy of each. Which function it is isn't known.
-        NuFabs(0);
-    }
     i32 count = 0;
     GameObject_s *found = NULL;
     nuvec_s *position = NULL;
@@ -75,5 +70,3 @@ void fairgroundBad_a_Update(WORLDINFO_s *world) {
 
 void fairgroundBad_a_Draw(void) {
 }
-
-static f32 NuFabs(f32 f);

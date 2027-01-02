@@ -1331,13 +1331,7 @@ void FUN_0063fc50(WORLDINFO_s *o, RTL_LIGHT *s, i32 id);
 void Unk_0063fbf0(RTL_LIGHT *o, nuvec_s *v);
 void Light_SetBit0(RTL_LIGHT *l, i32 on);
 
-static void Unk_00485140(void);
-
 static void GizActions_SetRTL(void *flow, void *box, char **params, i32 count) {
-    if (0) {
-        // Called somewhere in this object and optimised out; where isn't known.
-        Unk_00485140();
-    }
     nuvec_s color;
     i32 id = -1;
     i32 on = 0;
@@ -1418,7 +1412,4 @@ GIZACTIONDEFN_s g_gizActionDefs[38] = {{"SetVisibility", (void *)GizAction_SetVi
 
 void SetGizActionDefsDefault(void) {
     SetGizActionDefs(g_gizActionDefs);
-}
-
-static void Unk_00485140(void) {
 }

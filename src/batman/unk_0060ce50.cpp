@@ -36,11 +36,6 @@ struct MENUFNINFO;
 extern MENUFNINFO MenuInfo[0x64];
 
 i32 GetMenuID() {
-    if (0) {
-        // Something in this object calls these and the call is optimised out: the
-        // original has a copy of each. Which function it is isn't known.
-        NuSinApprox(0);
-    }
     i16 menu = GameMenu[g_unk0099d384].menu;
     if (menu == -1) {
         return -1;
@@ -99,5 +94,3 @@ void Unk_0060cfe0(...) {
 
 void Unk_0060cff0(void) {
 }
-
-static f32 NuSinApprox(i32 angle);

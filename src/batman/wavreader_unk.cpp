@@ -213,6 +213,3 @@ HRESULT WavReader::Read(u8 *buf, u32 size, u32 *read) {
     }
     return E_FAIL;
 }
-
-void Unk_0053aae0(void) {
-}

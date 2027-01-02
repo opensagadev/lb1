@@ -1,6 +1,10 @@
 // batman/, file unknown: DynamicMaterialManager (Mac: StringToHash,
 // IsDynamicMaterial, GetMaterial_Internal), 0x67a7c0..0x67a9d0.
 
+// Before the header statics in the original.
+void Unk_0067a7b0(void) {
+}
+
 #include <new>
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nustring.h"

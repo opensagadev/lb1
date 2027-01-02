@@ -44,19 +44,10 @@ extern i32 g_unk00ad0fd8;
 extern i32 g_unk00ad0fdc;
 void edSpline_RegisterSplineTypes(struct IndexEntryView *entries);
 
-static void Unk_00478190(void);
-
 void Status_LoadVec(void) {
-    if (0) {
-        // Called somewhere in this object and optimised out; where isn't known.
-        Unk_00478190();
-    }
     edSpline_RegisterSplineTypes(dat_0093c674);
     g_unk00ad0fdc = g_climbBatmanSplineType;
     dat_00ad0fd0 = g_flockBatmanSplineType;
     g_unk00ad0fd8 = g_pushObstacleBatmanSplineType;
     g_unk00ad0fd4 = g_penguinBombSplineType;
-}
-
-static void Unk_00478190(void) {
 }

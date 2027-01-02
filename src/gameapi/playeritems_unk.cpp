@@ -1,5 +1,12 @@
 // gameapi/playeritems_unk.cpp: placed by tools/new.py; file name unproven.
 
+// Error reports, compiled out. The original has them before the header statics.
+void Unk005ed960(...) {
+}
+
+void Unk_005ed970(...) {
+}
+
 #include "playeritems_unk.h"
 #include "../batman/leveldata_unk.h"
 #include "../batman/optionssave_unk.h"
@@ -40,13 +47,6 @@
 #include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
-
-// Error reports, compiled out.
-void Unk005ed960(...) {
-}
-
-void Unk_005ed970(...) {
-}
 
 // Types are 0x118 bytes each.
 struct PLAYERITEMTYPESYS_s {

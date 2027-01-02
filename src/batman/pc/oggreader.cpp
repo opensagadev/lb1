@@ -1,6 +1,10 @@
 // batman/pc/oggreader.cpp (its allocations name it): OggReader, a WavReader
 // that decodes .ogg files through vorbisfile.
 
+// Before the header statics in the original.
+void Unk_0053aae0(void) {
+}
+
 #include "../../nu2api/nucore/common.h"
 #include "../../nu2api/nucore/numem.h"
 #include "../../nu2api/nucore/nustring.h"

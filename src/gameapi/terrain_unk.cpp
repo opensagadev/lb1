@@ -1,5 +1,9 @@
 // gameapi/terrain_unk.cpp: placed by tools/new.py; file name unproven.
 
+// Before the header statics in the original.
+void Unk_005c8030(void) {
+}
+
 #include "../batman/interactivedisplaymanager_unk.h"
 #include "../batman/worldinfo_type_unk.h"
 #include "../nu2api/nucore/common.h"

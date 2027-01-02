@@ -599,17 +599,8 @@ void FUN_0040a6b0(WORLDINFO_s *a, AITRIGGERSET_s *objs) {
     }
 }
 
-static void Unk_0040a850(void);
-
 void *FUN_0040a820(void *a, void *b) {
-    if (0) {
-        // Called somewhere in this object and optimised out; where isn't known.
-        Unk_0040a850();
-    }
     void *p = AISysBufferAlloc((VARIPTR *)a, (VARIPTR *)b, 0x4b04);
     FUN_00409230((AITRIGGERSETSYS_s *)p);
     return p;
-}
-
-static void Unk_0040a850(void) {
 }

@@ -1216,6 +1216,3 @@ void InteractiveDisplay::Update(f32 dt) {
         transition += dt;
     }
 }
-
-void Unk_005c8030(void) {
-}

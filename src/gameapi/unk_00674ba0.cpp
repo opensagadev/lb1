@@ -47,6 +47,3 @@ void Unk_00674c10(void) {
 void GameThingManager_Create(void) {
     g_gameThingManager = new GameThingManager();
 }
-
-void Unk_00674cd0(void) {
-}

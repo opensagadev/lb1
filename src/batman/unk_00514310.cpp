@@ -1,6 +1,10 @@
 // batman/unk_00514310.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+// Empty in the release build; the original has it before the header statics.
+static void Unk_00514300(...) {
+}
+
 #include "../gameapi/anim_unk.h"
 #include "../gameapi/apichar_unk.h"
 #include "../gameapi/area_unk.h"
@@ -370,14 +374,9 @@ extern "C" i32 NuFParPushCom(NUFPAR *parser, void *commands);
 extern "C" i32 NuFParGetLine(NUFPAR *parser);
 extern "C" i32 NuFParInterpretWord(NUFPAR *parser);
 extern "C" void NuFParDestroy(NUFPAR *parser);
-static void Unk_00514300(...); // empty in the release build
-
 extern ShopComputer *g_unk009ce618; // the shop computer being parsed
 
 extern nufpcomjmp_s g_unk00944d00[]; // ShopComputer keyword table
-
-static void Unk_00514300(...) {
-}
 
 void ShopComputer::InitializeLevel(WORLDINFO_s *world) {
     InteractiveDisplay::InitializeLevel(world);

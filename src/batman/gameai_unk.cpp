@@ -4349,14 +4349,8 @@ i32 TryToTeleportToNextNode(GameObject_s *object, AIPATHNODE_s *node, i32 tightr
     return 1;
 }
 
-static void Unk_0044c550(void);
-
 // from saga-pc legogame/gameai.cpp
 ai_control_system_s *AIPathCnxControlSysCreate(VARIPTR *buffer, VARIPTR *end, i32 count) {
-    if (0) {
-        // Called somewhere in this object and optimised out; where isn't known.
-        Unk_0044c550();
-    }
     AI_CONTROL_SYSTEM *system = (AI_CONTROL_SYSTEM *)AISysBufferAlloc(buffer, end, sizeof(*system));
     if (system != NULL) {
         memset(system, 0, sizeof(*system));
@@ -4367,7 +4361,4 @@ ai_control_system_s *AIPathCnxControlSysCreate(VARIPTR *buffer, VARIPTR *end, i3
         }
     }
     return system;
-}
-
-static void Unk_0044c550(void) {
 }

@@ -1,6 +1,10 @@
 // batman/unk_004782f0.cpp: TU of unknown name, found by its header-static
 // copies. The status screen stages are part of it.
 
+// Before the header statics in the original.
+static void Unk_00478190(void) {
+}
+
 #include "../gameapi/area_unk.h"
 #include "../gameapi/characterdata_unk.h"
 #include "../gameapi/cheat_types.h"
@@ -41,6 +45,10 @@ struct Unk_00478320 {
 };
 
 void Unk_00478320::SetB(f32 v) {
+    if (0) {
+        // Called somewhere in this object and optimised out; where isn't known.
+        Unk_00478190();
+    }
     b = v;
 }
 

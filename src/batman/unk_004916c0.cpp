@@ -1,6 +1,10 @@
 // batman/unk_004916c0.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+// Before the header statics in the original.
+static void Unk_004916b0(void) {
+}
+
 #include <new>
 #include "../gameapi/gizmo_unk.h"
 #include "../nu2api/nucore/nustring.h"
@@ -55,6 +59,10 @@ extern "C" void EdFileReadNuVec(nuvec_s *out);
 extern "C" u8 EdFileReadUnsignedChar(void);
 
 static i32 GizTorp_Load(void *world_ptr, void *unused) {
+    if (0) {
+        // Called somewhere in this object and optimised out; where isn't known.
+        Unk_004916b0();
+    }
     WORLDINFO_s *world = (WORLDINFO_s *)world_ptr;
     GIZTORPMACHINESYS *sys;
     if (world == NULL || (sys = world->giz_torp_machine_sys) == NULL || sys->count != 0) {

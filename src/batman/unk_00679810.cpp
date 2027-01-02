@@ -975,9 +975,6 @@ void WorldMapBase::parse_location(NUFPAR *fp) {
     }
 }
 
-void Unk_0067a7b0(void) {
-}
-
 extern nufpcomjmp_s g_unk00967b38[17];
 extern f32 g_unk00967c60[4];
 

@@ -2,6 +2,10 @@
 // keyword parsers (keyword table 0x00935288); between pcbatman.cpp and
 // pcapi.cpp by link order, file name unproven.
 
+// Before the header statics in the original.
+static void Unk_0041cfe0(void) {
+}
+
 #include <new>
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gamecharacterdata_unk.h"
@@ -29,6 +33,10 @@ struct CCState00628a70 {
 extern CCState00628a70 CCS;
 
 static void CC_variant(NUFPAR *parser) {
+    if (0) {
+        // Called somewhere in this object and optimised out; where isn't known.
+        Unk_0041cfe0();
+    }
     if (NuFParGetWord(parser) != 0) {
         if (NuStrICmp(parser->word_buf, "off") == 0) {
             CCS.runtime->movement_type = -1;

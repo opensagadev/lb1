@@ -1,6 +1,10 @@
 // batman/, file unknown: player activation (0x0043d430); saga keeps these in
 // legoapi/characters/core/players.cpp.
 
+// Before the header statics in the original.
+static void Unk_0043a810(void) {
+}
+
 #include "../gameapi/addpart_unk.h"
 #include "../gameapi/ai/aisys_unk.h"
 #include "../gameapi/ai/aitriggerset_unk.h"
@@ -115,6 +119,10 @@ void GameCam_Judder(GAMECAMERA_s *cam, f32 amount, i32 a, nuvec_s *pos);
 void NewRumbleAllPlayers(f32 a, f32 b, i32 c, i32 d);
 
 void CreatureCrate_Stop(PART_s *part) {
+    if (0) {
+        // Called somewhere in this object and optimised out; where isn't known.
+        Unk_0043a810();
+    }
     GameObject_s *obj = part->owner;
     if (obj) {
         i16 debris = FindGameDebris(WORLD->debris_sys, "CRATE_POP");

@@ -1,5 +1,9 @@
 // batman/, file unknown: gizmo flow actions (0x00483e20).
 
+// Before the header statics in the original.
+static void Unk_00486000(void) {
+}
+
 #include "../gameapi/addpart_unk.h"
 #include "../gameapi/ai/aisys_unk.h"
 #include "../gameapi/area_unk.h"
@@ -97,6 +101,10 @@ extern "C" void NuFParDestroy(NUFPAR *parser);
 extern "C" char *NuSpecialGetName(nuhspecial_s *sp);
 
 void FUN_00486120(GameObject_s *p_) {
+    if (0) {
+        // Called somewhere in this object and optimised out; where isn't known.
+        Unk_00486000();
+    }
     GameObject_s *p = p_;
     if (p->los_info != 0) {
         memset(p->los_info, 0, 0x630);
