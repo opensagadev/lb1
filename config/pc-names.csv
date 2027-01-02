@@ -180,7 +180,7 @@ pc_addr,mac_addr,mac_name,demangled,method,round
 0044e930,00076458,__Z24Condition_PlayerOnGroundP7AISYS_sP17AISCRIPTPROCESS_sP10AIPACKET_sPcPv,"Condition_PlayerOnGround(AISYS_s*, AISCRIPTPROCESS_s*, AIPACKET_s*, char*, void*)",confirmed,0
 0044e960,0007647a,__Z18Condition_OnGroundP7AISYS_sP17AISCRIPTPROCESS_sP10AIPACKET_sPcPv,"Condition_OnGround(AISYS_s*, AISCRIPTPROCESS_s*, AIPACKET_s*, char*, void*)",confirmed,0
 0044e9a0,000764a8,__Z15Condition_InMudP7AISYS_sP17AISCRIPTPROCESS_sP10AIPACKET_sPcPv,"Condition_InMud(AISYS_s*, AISCRIPTPROCESS_s*, AIPACKET_s*, char*, void*)",confirmed,0
-0044e9d0,,Condition_RidingElephantInWaterInit,Condition_RidingElephantInWaterInit,confirmed,0
+0044e9d0,00099b50,__Z27Condition_PlayerOnBeastInitP7AISYS_sPcP10AISCRIPT_s,"Condition_PlayerOnBeastInit(AISYS_s*, char*, AISCRIPT_s*)",confirmed,0
 0044ea10,000764d4,__Z33Condition_PlayerOnElephantInWaterP7AISYS_sP17AISCRIPTPROCESS_sP10AIPACKET_sPcPv,"Condition_PlayerOnElephantInWater(AISYS_s*, AISCRIPTPROCESS_s*, AIPACKET_s*, char*, void*)",confirmed,0
 0044ea70,00076520,__Z21Condition_BeenAlertedP7AISYS_sP17AISCRIPTPROCESS_sP10AIPACKET_sPcPv,"Condition_BeenAlerted(AISYS_s*, AISCRIPTPROCESS_s*, AIPACKET_s*, char*, void*)",confirmed,0
 0044eaa0,0007654c,__Z22Condition_OnObjectInitP7AISYS_sPcP10AISCRIPT_s,"Condition_OnObjectInit(AISYS_s*, char*, AISCRIPT_s*)",confirmed,0
@@ -321,7 +321,7 @@ pc_addr,mac_addr,mac_name,demangled,method,round
 00451640,00078554,__Z29Condition_LocatorIsFirstInSetP7AISYS_sP17AISCRIPTPROCESS_sP10AIPACKET_sPcPv,"Condition_LocatorIsFirstInSet(AISYS_s*, AISCRIPTPROCESS_s*, AIPACKET_s*, char*, void*)",confirmed,0
 00451690,00078592,__Z24Condition_GotOpponentLOSP7AISYS_sP17AISCRIPTPROCESS_sP10AIPACKET_sPcPv,"Condition_GotOpponentLOS(AISYS_s*, AISCRIPTPROCESS_s*, AIPACKET_s*, char*, void*)",order,1
 00451720,00078626,__Z23Condition_EmptyTakeOverP7AISYS_sP17AISCRIPTPROCESS_sP10AIPACKET_sPcPv,"Condition_EmptyTakeOver(AISYS_s*, AISCRIPTPROCESS_s*, AIPACKET_s*, char*, void*)",confirmed,0
-00451830,,Condition_HasTakeOverTarget,Condition_HasTakeOverTarget,confirmed,0
+00451830,000786f8,__Z21Condition_HasTakeOverP7AISYS_sP17AISCRIPTPROCESS_sP10AIPACKET_sPcPv,"Condition_HasTakeOver(AISYS_s*, AISCRIPTPROCESS_s*, AIPACKET_s*, char*, void*)",confirmed,0
 00451870,00078724,__Z23Condition_TakeOverRangeP7AISYS_sP17AISCRIPTPROCESS_sP10AIPACKET_sPcPv,"Condition_TakeOverRange(AISYS_s*, AISCRIPTPROCESS_s*, AIPACKET_s*, char*, void*)",confirmed,0
 004518c0,0007876a,__Z19Condition_GotVictimP7AISYS_sP17AISCRIPTPROCESS_sP10AIPACKET_sPcPv,"Condition_GotVictim(AISYS_s*, AISCRIPTPROCESS_s*, AIPACKET_s*, char*, void*)",confirmed,0
 004518f0,00078790,__Z20Condition_ScreenWipeP7AISYS_sP17AISCRIPTPROCESS_sP10AIPACKET_sPcPv,"Condition_ScreenWipe(AISYS_s*, AISCRIPTPROCESS_s*, AIPACKET_s*, char*, void*)",confirmed,0
@@ -578,10 +578,10 @@ pc_addr,mac_addr,mac_name,demangled,method,round
 0046ea00,000846ec,__Z25Action_AddScriptProcessorP7AISYS_sP17AISCRIPTPROCESS_sP10AIPACKET_sPPciif,"Action_AddScriptProcessor(AISYS_s*, AISCRIPTPROCESS_s*, AIPACKET_s*, char**, int, int, float)",strings,0
 0046eee0,00084b5e,__Z21Action_ForceLightningP7AISYS_sP17AISCRIPTPROCESS_sP10AIPACKET_sPPciif,"Action_ForceLightning(AISYS_s*, AISCRIPTPROCESS_s*, AIPACKET_s*, char**, int, int, float)",strings,0
 0046f160,00097ede,__Z22Action_SetUseOneAtOnceP7AISYS_sP17AISCRIPTPROCESS_sP10AIPACKET_sPPciif,"Action_SetUseOneAtOnce(AISYS_s*, AISCRIPTPROCESS_s*, AIPACKET_s*, char**, int, int, float)",strings,0
-0046f2a0,,Action_SetAO_MaxAttackers,Action_SetAO_MaxAttackers,confirmed,0
-0046f340,,Action_SetAO_AttackersPerRow,Action_SetAO_AttackersPerRow,confirmed,0
-0046f3e0,,Action_SetAO_RowDist,Action_SetAO_RowDist,confirmed,0
-0046f470,,Action_SetAO_InitRowDist,Action_SetAO_InitRowDist,confirmed,0
+0046f2a0,00084dcc,__Z25Action_SetAttackersAtOnceP7AISYS_sP17AISCRIPTPROCESS_sP10AIPACKET_sPPciif,"Action_SetAttackersAtOnce(AISYS_s*, AISCRIPTPROCESS_s*, AIPACKET_s*, char**, int, int, float)",confirmed,0
+0046f340,00084e36,__Z25Action_SetAttackersPerRowP7AISYS_sP17AISCRIPTPROCESS_sP10AIPACKET_sPPciif,"Action_SetAttackersPerRow(AISYS_s*, AISCRIPTPROCESS_s*, AIPACKET_s*, char**, int, int, float)",confirmed,0
+0046f3e0,00084ea0,__Z27Action_SetAtOnceRowDistanceP7AISYS_sP17AISCRIPTPROCESS_sP10AIPACKET_sPPciif,"Action_SetAtOnceRowDistance(AISYS_s*, AISCRIPTPROCESS_s*, AIPACKET_s*, char**, int, int, float)",confirmed,0
+0046f470,00084efe,__Z18Action_InitRowDistP7AISYS_sP17AISCRIPTPROCESS_sP10AIPACKET_sPPciif,"Action_InitRowDist(AISYS_s*, AISCRIPTPROCESS_s*, AIPACKET_s*, char**, int, int, float)",confirmed,0
 0046f500,00097fde,__Z24Action_SetTechnoCompleteP7AISYS_sP17AISCRIPTPROCESS_sP10AIPACKET_sPPciif,"Action_SetTechnoComplete(AISYS_s*, AISCRIPTPROCESS_s*, AIPACKET_s*, char**, int, int, float)",strings,0
 0046f6e0,00084f5c,__Z21Action_LetGoOfBalloonP7AISYS_sP17AISCRIPTPROCESS_sP10AIPACKET_sPPciif,"Action_LetGoOfBalloon(AISYS_s*, AISCRIPTPROCESS_s*, AIPACKET_s*, char**, int, int, float)",confirmed,0
 0046f710,0009817c,__Z24Action_DrawBossHitPointsP7AISYS_sP17AISCRIPTPROCESS_sP10AIPACKET_sPPciif,"Action_DrawBossHitPoints(AISYS_s*, AISCRIPTPROCESS_s*, AIPACKET_s*, char**, int, int, float)",confirmed,0
@@ -613,7 +613,7 @@ pc_addr,mac_addr,mac_name,demangled,method,round
 00471c00,0008631e,__Z31Action_ForceDropSuperCarryItemsP7AISYS_sP17AISCRIPTPROCESS_sP10AIPACKET_sPPciif,"Action_ForceDropSuperCarryItems(AISYS_s*, AISCRIPTPROCESS_s*, AIPACKET_s*, char**, int, int, float)",confirmed,0
 00471c50,0008636e,__Z30Action_ResetContextAIAnimationP7AISYS_sP17AISCRIPTPROCESS_sP10AIPACKET_sPPciif,"Action_ResetContextAIAnimation(AISYS_s*, AISCRIPTPROCESS_s*, AIPACKET_s*, char**, int, int, float)",confirmed,0
 00471ca0,000863a6,__Z27Action_BlowupSuperCarryItemP7AISYS_sP17AISCRIPTPROCESS_sP10AIPACKET_sPPciif,"Action_BlowupSuperCarryItem(AISYS_s*, AISCRIPTPROCESS_s*, AIPACKET_s*, char**, int, int, float)",confirmed,0
-00472210,,Action_CanUseSupercarry,Action_CanUseSupercarry,confirmed,0
+00472210,00086482,__Z23Action_CanUseSuperCarryP7AISYS_sP17AISCRIPTPROCESS_sP10AIPACKET_sPPciif,"Action_CanUseSuperCarry(AISYS_s*, AISCRIPTPROCESS_s*, AIPACKET_s*, char**, int, int, float)",confirmed,0
 00472370,00098fe4,__Z19Action_IgnorePhobiaP7AISYS_sP17AISCRIPTPROCESS_sP10AIPACKET_sPPciif,"Action_IgnorePhobia(AISYS_s*, AISCRIPTPROCESS_s*, AIPACKET_s*, char**, int, int, float)",confirmed,0
 00472580,000865ae,__Z29Action_SetFlockAntinodeActiveP7AISYS_sP17AISCRIPTPROCESS_sP10AIPACKET_sPPciif,"Action_SetFlockAntinodeActive(AISYS_s*, AISCRIPTPROCESS_s*, AIPACKET_s*, char**, int, int, float)",confirmed,0
 00472640,00086656,__Z27Action_AttachNodeToPlatformP7AISYS_sP17AISCRIPTPROCESS_sP10AIPACKET_sPPciif,"Action_AttachNodeToPlatform(AISYS_s*, AISCRIPTPROCESS_s*, AIPACKET_s*, char**, int, int, float)",confirmed,0
@@ -3036,9 +3036,9 @@ pc_addr,mac_addr,mac_name,demangled,method,round
 00620eb0,0027a8a4,__Z19CC_hair_layer_indexP8nufpar_s,CC_hair_layer_index(nufpar_s*),confirmed,0
 00620ee0,0027a8ee,__Z18CC_hat_layer_indexP8nufpar_s,CC_hat_layer_index(nufpar_s*),confirmed,0
 00620f10,0027a938,__Z19CC_cape_layer_indexP8nufpar_s,CC_cape_layer_index(nufpar_s*),confirmed,0
-00620f40,,CC_hair_layer,CC_hair_layer,confirmed,0
-00620f80,,CC_cape_layer,CC_cape_layer,confirmed,0
-00620fc0,,CC_hat_layer,CC_hat_layer,confirmed,0
+00620f40,0027a982,__Z18CC_hair_layer_nameP8nufpar_s,CC_hair_layer_name(nufpar_s*),confirmed,0
+00620f80,0027a9d0,__Z18CC_cape_layer_nameP8nufpar_s,CC_cape_layer_name(nufpar_s*),confirmed,0
+00620fc0,0027aa1e,__Z17CC_hat_layer_nameP8nufpar_s,CC_hat_layer_name(nufpar_s*),confirmed,0
 006212e0,0027ac44,__Z14CC_bsa_defaultP8nufpar_s,CC_bsa_default(nufpar_s*),confirmed,0
 00621340,0027acb6,__Z13CC_bsa_alwaysP8nufpar_s,CC_bsa_always(nufpar_s*),confirmed,0
 00621390,0027f374,__Z13CC_anim_startP8nufpar_s,CC_anim_start(nufpar_s*),strings,0
