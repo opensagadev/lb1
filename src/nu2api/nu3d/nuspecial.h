@@ -81,14 +81,8 @@ struct nuclipobject_s {
     int f8;
 };
 
-// 0xc bytes per entry in nugscn_s::splines. length is signed (movsx), pts is
-// read as NUVEC[] (PointAlongSpline, SplineLength).
-struct nugspline_s {
-    short length;        // 0x00
-    short pt_size;       // 0x02, signed: MoveSplinePosition movsx
-    char *name;          // 0x04
-    struct nuvec_s *pts; // 0x08
-};
+// 0xc bytes per entry in nugscn_s::splines.
+#include "nuspline_unk.h"
 
 // Display-list special, 0xd0 bytes (saga NUDISPLAYSPECIAL).
 struct NUDISPLAYSPECIAL {

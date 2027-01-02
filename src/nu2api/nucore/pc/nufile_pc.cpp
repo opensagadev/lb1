@@ -17,12 +17,7 @@
 // ---------------------------------------
 
 // The fields of nufile_gen.cpp's NUFILEDEVICE these use.
-struct NUFILEDEVICE {
-    i32 id; // 0x0, 1 = no directories (NuFileOpenDir returns 0x1000), 2 = ";1"
-    u8 pad4[0x22c - 4];
-    i32 (*format_name_fn)(NUFILEDEVICE *device, char *dst, char *path,
-                          i32 size); // 0x22c
-};
+#include "../nufiledevice_unk.h"
 
 extern NUFILEDEVICE g_unk0099e4a0;
 

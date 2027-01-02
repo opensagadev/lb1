@@ -59,33 +59,7 @@ extern "C" void *NuShaderManagerRetrieveShader(const void *desc, const void *mat
 extern "C" void *NuShaderManagerRetrieveShaderVariant(const void *desc, const void *material, i32 variant);
 i32 FUN_007a4600(i32 a, i32 b);
 
-struct MtlShaderFlags1f0 {
-    u32 lo : 11;
-    u32 tex_units : 3;
-    u32 mid : 4;
-    u32 is_2d : 1;
-    u32 hi : 13;
-};
-
-// The fields of the material that NuMtlUpdatePS reads.
-struct MtlUpdateView {
-    char pad00[0x3c];
-    i32 f3c;
-    u32 flags40;
-    u32 flags44;
-    char pad48[0x74 - 0x48];
-    i16 tex_id;
-    char pad76[0x15c - 0x76];
-    u8 b15c;
-    char pad15d[0x1f0 - 0x15d];
-    MtlShaderFlags1f0 flags1f0;
-    i16 shader_id;
-    i16 shader_variant_id;
-    char pad1f8[0x270 - 0x1f8];
-    u32 flags270;
-    char pad274[0x2bc - 0x274];
-    i32 f2bc;
-};
+#include "mtlupdate_unk.h"
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nu3d_includes.cpp

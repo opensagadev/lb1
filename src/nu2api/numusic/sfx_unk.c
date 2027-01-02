@@ -3673,10 +3673,7 @@ void SetDebrisF32(f32 v) {
     g_debrisSetterF32 = v;
 }
 
-typedef struct debris_part_header_s {
-    char pad0[0x14];
-    f32 last_render_time; // 0x14
-} debris_part_header_s;
+#include "debris_part_unk.h"
 
 typedef struct debris_glass_chunk_slip_s {
     char pad0[0x20];

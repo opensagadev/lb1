@@ -180,13 +180,9 @@ static f32 NuFdiv(f32 a, f32 b);
 static f32 NuSinApprox(i32 angle);
 static f32 NuCosApprox(i32 angle);
 
-// TCS layout, from saga-pc nu2api/nu3d/nuspline.h
-typedef struct nugspline_s { // size 0xc
-    i16 length;              // 0x0
-    i16 pt_size;             // 0x2
-    char *name;              // 0x4
-    NUVEC *pts;              // 0x8
-} NUGSPLINE;
+#include "../nu3d/nuspline_unk.h"
+
+typedef struct nugspline_s NUGSPLINE;
 
 typedef struct nugscn_s NUGSCN;
 

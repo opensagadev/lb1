@@ -104,3 +104,13 @@ class ShaderBuilderGen { // size 0xcc0
     ShaderCompilerBufferAllocator source_buffer; // 0xca0
     VirtualStackAllocator parser_memory;         // 0xcb0
 };
+
+class HLSLShaderBuilder : public ShaderBuilderGen {
+  public:
+    HLSLShaderBuilder(VirtualStackAllocator &a) : ShaderBuilderGen(a, 0) {
+    }
+
+    // MSVC lays overloaded virtuals out in reverse: desc is slot 5, filter 6.
+    virtual void buildHeader(const ShaderMtlDescFilter *filter, PreInterpretor &interp);
+    virtual void buildHeader(const nushadermtldesc_s *desc, PreInterpretor &interp);
+};

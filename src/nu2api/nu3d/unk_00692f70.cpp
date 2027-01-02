@@ -7,6 +7,7 @@
 char g_unk00968d60[256] = "shaders";
 
 #include "../numath/numath_types.h"
+#include "shader_object_unk.h"
 #include <stdlib.h>
 #include <string.h>
 
@@ -21,13 +22,6 @@ struct VirtualStackAllocator {
     void setExternalMemoryPool(void *pool, unsigned long size) throw();
     i32 GetUsed2() const;
     i32 Alloc(i32 size, i32 align);
-};
-
-// from saga-pc nu3d/ShaderObjectKey.h: two words of the shader material
-// description from layer_flags on, passed by value.
-struct PC_SHADER_LAYER_WORD {
-    u32 flags;
-    u32 selectors;
 };
 
 class ShaderManagerHLSL {
@@ -61,14 +55,6 @@ static i32 Unk_00692970(i32 *a, i32 *b) {
 }
 
 void FUN_00693c40(u32 *out, class ShaderMtlDescFilter *filter_, i32 pixel_stage);
-
-class ShaderObjectKey {
-  public:
-    u32 key; // 0x0
-
-    ShaderObjectKey(ShaderMtlDescFilter *filter, bool flag);
-    bool operator==(const ShaderObjectKey &other) const;
-};
 
 ShaderObjectKey::ShaderObjectKey(ShaderMtlDescFilter *filter, bool flag) {
     Unk_00692960((i32 *)&key);
@@ -111,22 +97,6 @@ void operator delete(void *, VirtualStackAllocator &, i32) {
 }
 
 #include "pc/pcdevice_pc_unk.h"
-
-class NuShaderObject {
-  public:
-    i32 marker;    // 0x0, < 0 = unused
-    i32 ref_count; // 0x4
-    u32 key;       // 0x8
-    char padc[0x5a4 - 0xc];
-    void *vertex_shader; // 0x5a4
-    void *pixel_shader;  // 0x5a8
-    i32 pad5ac;
-    void IncRefCount();
-    void DecRefCount();
-    i32 GetRefCount();
-    u32 *GetKey();
-    void Bind();
-};
 
 struct Unk_00692a70_s {
     i32 value; // 0x0
@@ -240,19 +210,6 @@ void NuShaderObject::Bind() {
 
 struct Obj00694630;
 void FUN_00694630(Obj00694630 *o);
-
-struct Unk00692ef0Mgr {
-    char pad0[4];
-    NuShaderObject slots[1000];
-    int cur;               // 0x163784
-    NuShaderObject *bound; // 0x163788
-    Obj00694630 *Alloc(int *out_index);
-    void DestroyShaders();
-    void BindShader(NuShaderObject *slot);
-    NuShaderObject *FindShader(const u32 *key);
-    void DestroyShader(u32 index);
-    NuShaderObject *GetShader(u32 index);
-};
 
 void Unk_00692bf0(void) {
 }

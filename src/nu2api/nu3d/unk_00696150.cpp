@@ -7,13 +7,7 @@
 #include "../nucore/numem.h"
 #include "../nucore/nustring.h"
 
-// TCS layout, from saga-pc gamelib/util/CRC16.h
-class CRC16 {
-  public:
-    CRC16();
-    static u32 hash(const unsigned char *, i32);
-    static u32 hashInverse(const unsigned char *, i32);
-};
+#include "crc16_unk.h"
 
 u32 CRC16TablePC[256] = {0};
 // Constructed at start-up to fill the table.
@@ -64,17 +58,10 @@ u32 CRC16::hashInverse(const unsigned char *data, i32 length) {
 #include "pc/pc_types.h"
 #include "shader_builder_unk.h"
 #include "shader_parser_unk.h"
+#include "shader_nodes_unk.h"
+#include "shader_param_unk.h"
+#include "shader_uniform_unk.h"
 #include <string.h>
-
-struct ShaderUniformRecord {
-    const char *vertex_name;   // 0x00
-    const char *fragment_name; // 0x04
-    u32 pad08[2];
-    u32 stage_mask;     // 0x10
-    i32 register_index; // 0x14
-    i32 binding_scope;  // 0x18
-    f32 values[16];     // 0x1c
-};
 
 const char *g_unk00999c20[22] = {"undefined", "float",     "float",     "float2",    "float3",      "float4",  "float3x3", "float4x4",
                                  "half",      "half",      "half2",     "half3",     "half4",       "half3x3", "half4x4",  "bool",
@@ -236,47 +223,6 @@ i32 __fastcall FUN_00695c10(Unk00695c10Obj *obj, u8 layer) {
         return id != 0 ? (i32)NuTextureGetDimensions(id)->resource : 0;
     }
 }
-
-// TCS layout, from saga-pc nu2api/nu3d/nushaderobject.h
-struct PC_SHADER_PARAMETER_LOCAL { // size 0xc
-    i16 register_index;            // 0x0
-    u16 unknown_02;                // 0x2
-
-    union { // size 0x4
-        u32 metadata;
-
-        struct {               // size 0x4
-            u8 register_count; // 0x4
-            u8 array_count;    // 0x5
-            u8 semantic;       // 0x6
-            u8 type_stage;     // 0x7
-        };
-    }; // 0x4
-
-    PC_SHADER_PARAMETER_LOCAL *next; // 0x8
-#ifdef __cplusplus
-    void SetScalarValues(i32 first_element, i32 count, const f32 *values);
-    void SetVectorValues(i32 first_element, i32 count, const f32 *values);
-    void SetMatrixValues(i32 first_element, i32 count, const f32 *values);
-    void SetTransposedMatrixValues(i32 first_element, i32 count, const f32 *values);
-    void SetScalar(f32 value);
-    void SetVector(const f32 *values);
-    void SetVectorElement(i32 index, const f32 *values);
-    void SetFloat2(const f32 *values);
-    void SetFloat3(const f32 *values);
-    void SetValues(i32 first_element, i32 count, const f32 *values);
-    void SetValuesByType(i32 first_element, i32 count, const f32 *values);
-    i32 GetRegisterIndex();
-    PC_SHADER_PARAMETER_LOCAL *GetNext();
-    void SetNext(PC_SHADER_PARAMETER_LOCAL *parameter);
-    PC_SHADER_PARAMETER_LOCAL *fun_00742180();
-    void SetMatrixValue(i32 first_element, const f32 *values);
-    void SetElementValues(i32 index, const f32 *values);
-    i32 IsBound();
-    void SetClassValues(i32 first_element, i32 count, const f32 *values);
-    void SetFirstMatrix(const f32 *values);
-#endif
-};
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nushaderobject.cpp
@@ -1514,39 +1460,16 @@ char *ShaderCloneArenaString(const char *source, VirtualStackAllocator *arena) {
     return result;
 }
 
-struct ShaderSourceNode {        // size 0x24
-    u32 flags;                   // 0x00
-    i32 type;                    // 0x04
-    i32 array_count;             // 0x08
-    const char *name;            // 0x0c
-    i32 semantic;                // 0x10
-    const char *custom_semantic; // 0x14
-    i32 vertex_register;         // 0x18
-    i32 pixel_register;          // 0x1c
-    i32 expansion_state;         // 0x20
-    ShaderSourceNode(u32, i32, i32, const char *, i32, const char *, i32, i32);
-    const char *SemanticName();
-    i32 GetComponentCount();
-    const char *GetTypeName();
-};
-
-struct ShaderMacroDefinition { // size 0xc
-    const char *name;          // 0x0
-    const char *value;         // 0x4
-    u8 emit;                   // 0x8
-    ShaderMacroDefinition(const char *, const char *, u8);
-};
-
 ShaderMacroDefinition::ShaderMacroDefinition(const char *input_name, const char *input_value, u8 input_emit) {
     name = input_name;
     value = input_value;
-    emit = input_emit;
+    constant = input_emit;
 }
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/shader_dictionary.cpp
 ShaderSourceNode::ShaderSourceNode(u32 input_flags, i32 input_type, i32 input_array_count, const char *input_name, i32 input_semantic,
-                                   const char *input_custom_semantic, i32 input_vertex_register, i32 input_pixel_register) {
+                                   const char *input_custom_semantic, i32 input_vertex_register, i32 input_pixel_register) throw() {
     flags = input_flags;
     type = input_type;
     array_count = input_array_count;
@@ -1557,12 +1480,6 @@ ShaderSourceNode::ShaderSourceNode(u32 input_flags, i32 input_type, i32 input_ar
     pixel_register = input_pixel_register;
     expansion_state = 0;
 }
-
-struct ShaderConditionNode {
-    ShaderConditionNode *first; // 0x00
-    ShaderConditionNode *next;  // 0x04
-    const char *text;           // 0x08
-};
 
 extern const i32 g_unk0086f958[22] = {-1, 1, 1, 2, 3, 4, 9, 16, 1, 1, 2, 3, 4, 9, 16, 1, 1, -1, -1, -1, -1, -1}; // component count per type
 
@@ -1703,14 +1620,14 @@ void PreInterpretor::FUN_00697f80(ShaderCompilerBufferAllocator *out) {
 // from saga-pc nu2api/shader_dictionary.cpp
 void ShaderCompilerDictionary::AppendConditionText(ShaderConditionNode *node, char *buffer) {
     while (true) {
-        if (node->first != NULL) {
-            AppendConditionText(node->first, buffer);
+        if (node->left != NULL) {
+            AppendConditionText(node->left, buffer);
         }
-        strcat(buffer, node->text);
-        if (node->next == NULL) {
+        strcat(buffer, node->token);
+        if (node->right == NULL) {
             break;
         }
-        node = node->next;
+        node = node->right;
     }
 }
 
@@ -1773,12 +1690,6 @@ const char *ShaderRegisterComponents(i32 first, i32 count) {
     }
 }
 
-struct Table698350 {
-    ShaderMacroDefinition *items[0x15e];
-    i32 count;
-    void Remove(const char *name);
-};
-
 const char *PreInterpretor::getDefineMarker(const Variable &v) {
     marker.length = 0;
     switch (v.type) {
@@ -1838,15 +1749,6 @@ struct Unk00698420Entry {
     i32 key;
     char pad4[8];
     const char *name;
-};
-
-struct Unk00698420Table {
-    char pad0[0x57c];
-    Unk00698420Entry *entries[0x104];
-    i32 count;
-    Unk00698420Entry *Find(const char *name, i32 key);
-    Unk00698420Entry *FindFlagged(const char *name);
-    void InsertSorted(Unk00698420Entry *entry);
 };
 
 struct Unk00698390Entry {

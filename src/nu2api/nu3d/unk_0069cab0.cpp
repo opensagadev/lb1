@@ -8,6 +8,7 @@
 #include "nucamera.h"
 #include "shader_alloc_unk.h"
 #include "shader_parser_unk.h"
+#include "shader_param_unk.h"
 #include <string.h>
 
 struct Unk0069cad0Material {
@@ -30,11 +31,6 @@ float NuRandFloatSeeded(unsigned int *seed);
 
 extern "C" NUCAMERA global_camera;
 
-struct ShaderParamTableView {
-    u8 pad0[0x130];
-    i16 water_register; // 0x130: params[23]
-};
-
 void ShaderParamSetValuesByIndex(ShaderParamTableView *table, i32 index, i32 first_element, i32 count, const f32 *values);
 
 struct Unk0069cad0Water {
@@ -54,7 +50,7 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nushaderobjectbase.cpp
 void FUN_0069cad0(ShaderParamTableView *shader, Unk0069cad0Material *material) {
-    if (shader->water_register < 0) {
+    if (shader->params[23].register_index < 0) {
         return;
     }
     NUVEC scale = {0.5f, 0.5f, 0.5f};

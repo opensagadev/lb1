@@ -155,15 +155,7 @@ ShaderBuilderGen::ShaderBuilderGen(VirtualStackAllocator &alloc, i32 lang)
     save_dir[0] = 0;
 }
 
-class ShaderCompilerParser {
-  public:
-    ShaderCompilerParser();
-    ~ShaderCompilerParser();
-    void SetIncludeDirectories(const char *dirs);
-    ShaderParserNode *Parse(ShaderCompilerBufferAllocator *input, i32 offset, u8 emit, VirtualStackAllocator *memory);
-
-    char pad[0x45c];
-};
+#include "shader_compiler_unk.h"
 
 extern "C" char *strncpy(char *, const char *, unsigned);
 

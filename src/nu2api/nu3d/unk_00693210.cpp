@@ -197,16 +197,7 @@ struct LayerOtherView {
     i16 s74;
 };
 
-struct LayerCheck {
-    LayerOwnerView *owner;
-    LayerOtherView *other;
-    i32 f8;
-    char padc[4];
-    u8 b10;
-    char pad11[0x1c - 0x11];
-    i32 f1c;
-    bool Check(i32 idx);
-};
+#include "layercheck_unk.h"
 
 bool LayerCheck::Check(i32 idx) {
     if (idx == 0 || f8 > 1) {

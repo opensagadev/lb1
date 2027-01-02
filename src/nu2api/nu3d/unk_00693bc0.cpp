@@ -26,15 +26,9 @@ i32 Unk00693be0View::FUN_00693be0() {
     return LayerBit(this, 20) && desc->lightmap_tids[0] > parameter;
 }
 
-struct LayerCheck {
-    bool Check(i32 idx);
-};
+#include "layercheck_unk.h"
 
-class CRC16 {
-  public:
-    static u32 hash(const unsigned char *, i32);
-    static u32 hashInverse(const unsigned char *, i32);
-};
+#include "crc16_unk.h"
 
 extern u32 ShaderProgramHashPC[4];
 
@@ -136,44 +130,7 @@ void FUN_00693c40(u32 *out, class ShaderMtlDescFilter *filter_, i32 pixel_stage)
     *out |= (u16)CRC16::hash((const unsigned char *)&key, 0x68);
 }
 
-// TCS layout, from saga-pc nu2api/nu3d/nushaderobject.h
-struct PC_SHADER_PARAMETER_LOCAL { // size 0xc
-    i16 register_index;            // 0x0
-    u16 unknown_02;                // 0x2
-
-    union { // size 0x4
-        u32 metadata;
-
-        struct {               // size 0x4
-            u8 register_count; // 0x4
-            u8 array_count;    // 0x5
-            u8 semantic;       // 0x6
-            u8 type_stage;     // 0x7
-        };
-    }; // 0x4
-
-    PC_SHADER_PARAMETER_LOCAL *next; // 0x8
-#ifdef __cplusplus
-    void SetScalarValues(i32 first_element, i32 count, const f32 *values);
-    void SetVectorValues(i32 first_element, i32 count, const f32 *values);
-    void SetMatrixValues(i32 first_element, i32 count, const f32 *values);
-    void SetTransposedMatrixValues(i32 first_element, i32 count, const f32 *values);
-    void SetScalar(f32 value);
-    void SetVector(const f32 *values);
-    void SetVectorElement(i32 index, const f32 *values);
-    void SetFloat2(const f32 *values);
-    void SetFloat3(const f32 *values);
-    void SetValues(i32 first_element, i32 count, const f32 *values);
-    i32 GetRegisterIndex();
-    PC_SHADER_PARAMETER_LOCAL *GetNext();
-    void SetNext(PC_SHADER_PARAMETER_LOCAL *parameter);
-    PC_SHADER_PARAMETER_LOCAL *fun_00742180();
-    void SetMatrixValue(i32 first_element, const f32 *values);
-    void SetElementValues(i32 index, const f32 *values);
-    i32 IsBound();
-    void SetClassValues(i32 first_element, i32 count, const f32 *values);
-#endif
-};
+#include "shader_param_unk.h"
 
 void FUN_00694040(u32 *key, nushadermtldesc_s const *desc, numtl_s const *material, i32 flags, i32 variant, i32 pixel_stage) {
     u32 storage[8]; // constructed by Init alone, not the inline constructor
