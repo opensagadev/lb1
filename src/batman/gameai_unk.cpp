@@ -167,7 +167,7 @@ extern f32 g_unk00850fb4;
 // The name the helpers below are recorded with; elsewhere it is WORLD.
 extern WORLDINFO_s *WORLD;
 
-static i32 FUN_00443cf0(GameObject_s *a, GameObject_s *b, f32 dist, u64 mask, f32 dx, f32 dz) {
+static i32 CanSeeOrHearOpponent(GameObject_s *a, GameObject_s *b, f32 dist, u64 mask, f32 dx, f32 dz) {
     if (party_under_cover != 0 && !(a->p54->game_character->flags14c & 0x400) && !(b->p54->game_character->flags14c & 0x400) &&
         !(a->objptr->flags140c & 0x80000000) && !(b->objptr->flags140c & 0x80000000) &&
         (!(a->flags1f8 & 0x400) || !(b->flags1f8 & 0x400))) {
@@ -230,8 +230,8 @@ extern i32 g_unk009c4b4c;
 
 // Ages who is aware of whom and picks an opponent for every creature
 // (saga-pc GameCreatureOpponentSelection).
-void FUN_00443f20(AiSelectSys *system, i32 count, GameObject_s **objects, i32 goody_count, GameObject_s **goodies, i32 baddy_count,
-                  GameObject_s **baddies, u64 awareness, f32 unused) {
+void GameCreatureOpponentSelection(AiSelectSys *system, i32 count, GameObject_s **objects, i32 goody_count, GameObject_s **goodies,
+                                   i32 baddy_count, GameObject_s **baddies, u64 awareness, f32 unused) {
     i32 i;
     i32 j;
     f32 distance;
@@ -339,7 +339,7 @@ void FUN_00443f20(AiSelectSys *system, i32 count, GameObject_s **objects, i32 go
                     } else if (WORLD->api_object_sys->line_of_sight[goody->object_id] & ((u64)1 << baddy->object_id)) {
                         distance = NuVecDist(&baddy->position, &goody->position, &difference);
                         have_distance = 1;
-                        if (FUN_00443cf0(goody, baddy, distance, awareness, difference.x, difference.z)) {
+                        if (CanSeeOrHearOpponent(goody, baddy, distance, awareness, difference.x, difference.z)) {
                             goody->awareness |= (u64)1 << baddy->object_id;
                             awareness |= goody->awareness;
                         }
@@ -365,7 +365,7 @@ void FUN_00443f20(AiSelectSys *system, i32 count, GameObject_s **objects, i32 go
                             distance = NuVecDist(&baddy->position, &goody->position, &difference);
                         }
                         have_distance = 1;
-                        if (FUN_00443cf0(baddy, goody, distance, awareness, -difference.x, -difference.z)) {
+                        if (CanSeeOrHearOpponent(baddy, goody, distance, awareness, -difference.x, -difference.z)) {
                             baddy->awareness |= (u64)1 << goody->object_id;
                             awareness |= baddy->awareness;
                         }
@@ -620,7 +620,7 @@ static __forceinline u32 AiObjBaddieFlags(Ai445230Obj *obj) {
 
 // Makes the two sides forget each other and works out whether the party is
 // under cover (saga-pc MakeBaddiesForgetAboutParty).
-void FUN_00445230(i32 check_hostility) {
+void MakeBaddiesForgetAboutParty(i32 check_hostility) {
     i32 counts[2];
 #define baddie_count counts[0]
 #define player_count counts[1]
@@ -807,10 +807,10 @@ i32 NuAngAdd(i32 a, i32 b);
 i32 FUN_0073c960(f32 v);
 extern f32 ai_moveradius;
 
-void Unk_00445760(void) {
+void GameAttackInit(void) {
 }
 
-static void CreatureInteractionOrbit(Ai2DObj *object, nuvec_s *difference, Ai2DObj *centre, f32 radius) {
+static void TestWalkAround(Ai2DObj *object, nuvec_s *difference, Ai2DObj *centre, f32 radius) {
     f32 fraction;
     i32 turn;
     nuvec_s *difference_local = difference;
@@ -920,18 +920,18 @@ static void GameCreatureInteraction2D(AISYS_s *system, i32 object_count, Ai2DObj
                     second->resolved_priority = first->priority;
                     difference.x = -difference.x;
                     difference.z = -difference.z;
-                    CreatureInteractionOrbit(second, &difference, first, radius);
+                    TestWalkAround(second, &difference, first, radius);
                 }
             } else if (second_fixed) {
                 if (second->priority > first->resolved_priority) {
                     first->resolved_priority = second->priority;
-                    CreatureInteractionOrbit(first, &difference, second, radius);
+                    TestWalkAround(first, &difference, second, radius);
                 }
             } else {
                 first->resolved_priority = second->priority;
                 difference.x = -difference.x;
                 difference.z = -difference.z;
-                CreatureInteractionOrbit(second, &difference, first, radius);
+                TestWalkAround(second, &difference, first, radius);
             }
             if (first->ai->antinode_timer > g_unk0099d29c && second->ai->antinode_timer > g_unk0099d29c) {
                 if (first->ai->antinode_timer > second->ai->antinode_timer) {
@@ -1303,7 +1303,7 @@ i32 CheckPosAIArea(UnkAIArea *area, NUVEC *position, float tolerance) {
 
 extern char *g_unk00939fb8[];
 
-static char FindStoryCharByName(char *name) {
+static char LevelCharacterTypeID(char *name) {
     if (NuStrICmp(name, "Everyone") == 0) {
         return 0x40;
     }
@@ -1331,7 +1331,7 @@ static i32 IsSpecialRouteCharacterSkipped(char *name) {
 
 extern SUITTABLE_s *g_itemTable;
 
-static char SpecialRouteCharacterTypeID(char *name) {
+static char SpecialRouteCharacterTypeID_Batman(char *name) {
     i32 skipped = 0;
     if (NuStrICmp(name, "Everyone") == 0) {
         return 0x40;
@@ -1360,7 +1360,7 @@ static char SpecialRouteCharacterTypeID(char *name) {
 }
 
 // from saga-pc legogame/gameai.cpp (LevelCharacterName)
-static char *FUN_00446fd0(u8 index) {
+static char *LevelCharacterName(u8 index) {
     if (index != 0xff && CurrentStoryCList != NULL && CurrentStoryCList[index].model_id != -1) {
         return apicharsys->char_data[CurrentStoryCList[index].model_id].file;
     }
@@ -1368,7 +1368,7 @@ static char *FUN_00446fd0(u8 index) {
 }
 
 // from saga-pc legogame/gameai.cpp (SpecialRouteCharacterName)
-static char *FUN_00447020(u8 id) {
+static char *SpecialRouteCharacterName_Batman(u8 id) {
     i32 skipped = 0;
     if (id != 0xff) {
         if (g_itemTable->items != NULL && id < g_itemTable->count) {
@@ -1405,7 +1405,7 @@ void Batman_GameAISysInit(void);
 PLAYERITEMTYPE_s *PlayerItemType_FindFromIx(i32 ix);
 
 // Name of one of a character's items (the item type starts with its name).
-static const char *FUN_00447180(i32 charidx, i16 item) {
+static const char *AISysPlayerItemNameFromIx(i32 charidx, i16 item) {
     if (item == -1) {
         return "NONE";
     }
@@ -1418,7 +1418,7 @@ static const char *FUN_00447180(i32 charidx, i16 item) {
     return NULL;
 }
 
-static i16 FindCharItemByName(i32 charidx, const char *name) {
+static i16 AISysPlayerItemIXFromName(i32 charidx, const char *name) {
     if (NuStrICmp("NONE", name) == 0) {
         return -1;
     }
@@ -1436,7 +1436,7 @@ static i16 FindCharItemByName(i32 charidx, const char *name) {
 }
 
 // from saga-pc legogame/gameai.cpp (GlobalCharacterTypeID)
-static i32 FUN_004472a0(char *name) {
+static i32 GlobalCharacterTypeID(char *name) {
     for (i32 i = 0; i < apicharsys->character_count; ++i) {
         if (NuStrICmp(name, apicharsys->char_data[i].file) == 0) {
             return i;
@@ -1445,7 +1445,7 @@ static i32 FUN_004472a0(char *name) {
     return -1;
 }
 
-static char *FUN_00447300(i32 id) {
+static char *GlobalCharacterName(i32 id) {
     if (id != -1 && id < apicharsys->character_count) {
         return apicharsys->char_data[id].file;
     }
@@ -1453,7 +1453,7 @@ static char *FUN_00447300(i32 id) {
 }
 
 // from saga-pc legogame/gameai.cpp (GlobalCharacterHGobj)
-static void *FUN_00447330(i32 id) {
+static void *GlobalCharacterHGobj(i32 id) {
     if (id != -1) {
         i16 model = apicharsys->playermodelids[id];
         if (model != -1) {
@@ -1521,28 +1521,28 @@ static f32 GetCharacterGoalSpeed(GoalSpeedObj *object) {
     }
 }
 
-static f32 FUN_004474a0(i32 id) {
+static f32 GetViewRange(i32 id) {
     if (id == -1) {
         return 0.0f;
     }
     return apicharsys->char_data[id].game_character->viewrange;
 }
 
-static f32 FUN_004474d0(i32 id) {
+static f32 GetHearDistance(i32 id) {
     if (id == -1) {
         return 0.0f;
     }
     return apicharsys->char_data[id].game_character->heardistance;
 }
 
-static f32 FUN_00447500(i32 id) {
+static f32 GetMaxViewHeight(i32 id) {
     if (id == -1) {
         return 0.0f;
     }
     return apicharsys->char_data[id].game_character->max_viewheight;
 }
 
-static f32 FUN_00447530(i32 id) {
+static f32 GetMinViewHeight(i32 id) {
     if (id == -1) {
         return 0.0f;
     }
@@ -1604,7 +1604,7 @@ static GameObject_s *GetNamedAPIObject(AISYS_s *sys, char *name) {
     return NULL;
 }
 
-NUVEC *FUN_00447740(char *ctx, char *obj) {
+NUVEC *GetAICreatureOrigin(char *ctx, char *obj) {
     if (ctx == NULL || obj == NULL) {
         return NULL;
     }
@@ -1633,7 +1633,7 @@ extern "C" i32 EdFileReadInt(void);
 extern "C" char EdFileReadChar(void);
 extern "C" void EdFileRead(void *buf, i32 len);
 
-static void FUN_00447850(char *obj, i32 version) {
+static void GameAILoad(char *obj, i32 version) {
     char tag[8];
     VARIPTR cursor;
     i32 i, j, k;
@@ -1671,7 +1671,7 @@ extern const f64 g_unk00851bb8 = 1.5;
 extern u32 g_ab0570;
 extern u32 g_ab0574;
 
-static i32 FUN_00447990(GameObject_s *ai) {
+static i32 AIRespawnOnPath(GameObject_s *ai) {
     if (ai->b257 == 0 && !(*(u8 *)((char *)ai->p4 + 0x166) & 1) && (ai->flags1fc & 0x2000) && !(ai->p54->model_flags & 0x400000) &&
         !Techno_GetFlag25(ai->objptr)) {
         if ((u8)ai->objptr->character_context != 0x2b && ai->objptr->p1158 == 0 && ai->respawn_timer > g_unk00851120 &&
@@ -1718,7 +1718,7 @@ static i32 GameFindAlternativeSpecialObject(AISYS_s *system, nuhspecial_s *speci
 }
 
 // from saga-pc legogame/gameai.cpp (GameAPIOBJECTFromObjID)
-void *FUN_00447c70(u8 id) {
+void *GameAPIOBJECTFromObjID(u8 id) {
     if (id < HIGHGAMEOBJECT) {
         GameObject_s *object = &Obj[id];
         u32 flags = object->flags1fc;
@@ -1736,22 +1736,22 @@ void *FUN_00447c70(u8 id) {
     return NULL;
 }
 
-void ResetAndInitGameAISys(void) {
+void GameAISysSetGame(void) {
     g_unkac74ec = 0;
     Batman_GameAISysInit();
 }
 
 struct GoalSpeedObj;
 static f32 GetCharacterGoalSpeed(GoalSpeedObj *object);
-static f32 FUN_004474a0(i32 id);
-static f32 FUN_004474d0(i32 id);
-static f32 FUN_00447500(i32 id);
-static f32 FUN_00447530(i32 id);
+static f32 GetViewRange(i32 id);
+static f32 GetHearDistance(i32 id);
+static f32 GetMaxViewHeight(i32 id);
+static f32 GetMinViewHeight(i32 id);
 static i32 GameFindAlternativeSpecialObject(AISYS_s *system, nuhspecial_s *special);
 void Batman_GameAISysInit();
-void FUN_0041e3e0();
-void *FUN_00447c70(u8 id);
-NUVEC *FUN_00447740(char *ctx, char *obj);
+void ClearAICreatures();
+void *GameAPIOBJECTFromObjID(u8 id);
+NUVEC *GetAICreatureOrigin(char *ctx, char *obj);
 struct GameObject_s;
 struct AISYS_s;
 static GameObject_s *GetNamedAPIObject(AISYS_s *, char *);
@@ -2466,59 +2466,59 @@ extern f32 AiLoadMaximumRespawnTime;
 extern i32 g_unkac74ec;
 void RegisterAIScriptActions(AIACTIONENTRY_s *);
 void FUN_006a1910(AICONDITIONENTRY_s *);
-void FUN_006a6100(u8 (*v)(char *name));
-void FUN_006a6110(void *);
-void FUN_006a6120(void *);
-void FUN_006a6130(void *);
-void FUN_006a6140(void *);
-void FUN_006a6150(void *);
-void FUN_006a6160(void *);
-void FUN_006a6180(void *);
-void FUN_006a6190(void *);
-void FUN_006a61a0(void *);
-void FUN_006a61b0(void *);
-void FUN_006a61c0(void *);
-void FUN_006a61d0(void *);
-void FUN_006a6200(void *);
-void FUN_006a6210(void *);
-void FUN_006a6220(void *);
-void FUN_006a6230(void *);
-void FUN_006a6240(void *);
-void FUN_006a6250(void *);
-void FUN_006a6260(void *);
+void InitFn_LevelCharacterTypeID(u8 (*v)(char *name));
+void InitFn_SpecialRouteCharacterTypeID(void *);
+void InitFn_LevelCharacterName(void *);
+void InitFn_SpecialRouteCharacterName(void *);
+void InitFn_LevelCharacterGlobalID(void *);
+void InitFn_GlobalCharacterTypeID(void *);
+void InitFn_GlobalCharacterName(void *);
+void InitFn_GlobalCharacterHGobj(void *);
+void InitFn_ClearAICreatures(void *);
+void InitFn_GetCharacterGoalSpeedFn(void *);
+void InitFn_FindAlternativeSpecialObjectFn(void *);
+void InitFn_APIOBJECTFromObjIDFn(void *);
+void InitFn_GameAILoad(void *);
+void InitFn_AIActionParseSpeed(void *);
+void InitFn_AIRespawnOnPath(void *);
+void InitFn_AIBigJumpToDestination(void *);
+void InitFn_GetViewRange(void *);
+void InitFn_GetHearDistance(void *);
+void InitFn_GlobalGetMaxViewHeight(void *);
+void InitFn_GlobalGetMinViewHeight(void *);
 void SetUnk00ad595c(i32);
 void SetUnk00ad5960(i32);
 extern "C" void SetScriptErrorLevel(u32);
 void SecurityDoorType_SetTable(SECURITYDOORTYPE_s *);
 
-void FUN_00447d00() {
+void GameAISysInit() {
     RegisterAIScriptActions(g_unk0093ab98);
     FUN_006a1910(g_unk0093a148);
-    FUN_006a6100((u8(*)(char *))FindStoryCharByName);
-    FUN_006a6110((void *)SpecialRouteCharacterTypeID);
-    FUN_006a6120((void *)FUN_00446fd0);
-    FUN_006a6130((void *)FUN_00447020);
-    FUN_006a6140((void *)LevelCharacterGlobalID);
-    FUN_006a6150((void *)FUN_004472a0);
-    FUN_006a6160((void *)FUN_00447300);
-    FUN_006a6180((void *)FUN_00447330);
-    FUN_006a6190((void *)FUN_0041e3e0);
-    FUN_006a61a0((void *)GetCharacterGoalSpeed);
-    FUN_006a6230((void *)FUN_004474a0);
-    FUN_006a6240((void *)FUN_004474d0);
-    FUN_006a6250((void *)FUN_00447500);
-    FUN_006a6260((void *)FUN_00447530);
-    FUN_006a61d0((void *)FUN_00447850);
-    FUN_006a6200((void *)GameAIActionParseSpeed);
-    FUN_006a6210((void *)FUN_00447990);
-    FUN_006a6220((void *)AIBigJumpToDestination);
-    FUN_006a61b0((void *)GameFindAlternativeSpecialObject);
-    FUN_006a61c0((void *)FUN_00447c70);
+    InitFn_LevelCharacterTypeID((u8(*)(char *))LevelCharacterTypeID);
+    InitFn_SpecialRouteCharacterTypeID((void *)SpecialRouteCharacterTypeID_Batman);
+    InitFn_LevelCharacterName((void *)LevelCharacterName);
+    InitFn_SpecialRouteCharacterName((void *)SpecialRouteCharacterName_Batman);
+    InitFn_LevelCharacterGlobalID((void *)LevelCharacterGlobalID);
+    InitFn_GlobalCharacterTypeID((void *)GlobalCharacterTypeID);
+    InitFn_GlobalCharacterName((void *)GlobalCharacterName);
+    InitFn_GlobalCharacterHGobj((void *)GlobalCharacterHGobj);
+    InitFn_ClearAICreatures((void *)ClearAICreatures);
+    InitFn_GetCharacterGoalSpeedFn((void *)GetCharacterGoalSpeed);
+    InitFn_GetViewRange((void *)GetViewRange);
+    InitFn_GetHearDistance((void *)GetHearDistance);
+    InitFn_GlobalGetMaxViewHeight((void *)GetMaxViewHeight);
+    InitFn_GlobalGetMinViewHeight((void *)GetMinViewHeight);
+    InitFn_GameAILoad((void *)GameAILoad);
+    InitFn_AIActionParseSpeed((void *)GameAIActionParseSpeed);
+    InitFn_AIRespawnOnPath((void *)AIRespawnOnPath);
+    InitFn_AIBigJumpToDestination((void *)AIBigJumpToDestination);
+    InitFn_FindAlternativeSpecialObjectFn((void *)GameFindAlternativeSpecialObject);
+    InitFn_APIOBJECTFromObjIDFn((void *)GameAPIOBJECTFromObjID);
     SetUnk00ad595c((i32)GetNamedAPIObject);
-    SetUnk00ad5960((i32)FUN_00447740);
+    SetUnk00ad5960((i32)GetAICreatureOrigin);
     if (g_unk00961144 != 0) {
-        g_unk00ad5948 = (void *)FUN_00447180;
-        (*(void **)&g_unk00ad594c) = (void *)FindCharItemByName;
+        g_unk00ad5948 = (void *)AISysPlayerItemNameFromIx;
+        (*(void **)&g_unk00ad594c) = (void *)AISysPlayerItemIXFromName;
     }
     default_path_heighttol = 0.2f;
     AiLoadActivationDifficulty = 1;
@@ -2533,7 +2533,7 @@ void FUN_00447d00() {
 }
 
 // Where a creature jumps to from the path node it stands on.
-void UnkAISet(GameObject_s *o, AIPATHNODE_s *target, AIPATHNODE_s *previous, u8 state) {
+void SetSpecialMove(GameObject_s *o, AIPATHNODE_s *target, AIPATHNODE_s *previous, u8 state) {
     o->f15d4 = 0.0f;
     o->path_target = target;
     o->b15ca = state;
@@ -2541,7 +2541,7 @@ void UnkAISet(GameObject_s *o, AIPATHNODE_s *target, AIPATHNODE_s *previous, u8 
     o->previous_path_target = previous;
 }
 
-void UnkAIReset(GameObject_s *o) {
+void ClearSpecialMove(GameObject_s *o) {
     o->f15d4 = 1.0f;
     o->path_target = 0;
     o->b15ca = 0;
@@ -2580,8 +2580,8 @@ extern i32 blowup_gizmotype_id;
 extern i32 zipup_gizmotype_id;
 extern i32 grapple_gizmotype_id;
 
-AI_CONTROL_SLOT *FUN_00447fb0(AI_CONTROL_SYSTEM *system, AISYS_s *ai, AIPATH_s *path, char *from, char *to, i32 target_type,
-                              char *target_name, i32 fake_animation_id, i32 gizmo_output) {
+AI_CONTROL_SLOT *AIPathCnxControllerCreate(AI_CONTROL_SYSTEM *system, AISYS_s *ai, AIPATH_s *path, char *from, char *to, i32 target_type,
+                                           char *target_name, i32 fake_animation_id, i32 gizmo_output) {
     nuhspecial_s special;
     AI_CONTROL_SLOT *controller = NULL;
     void *target = NULL;
@@ -2680,7 +2680,7 @@ AI_CONTROL_SLOT *FUN_00447fb0(AI_CONTROL_SYSTEM *system, AISYS_s *ai, AIPATH_s *
     return controller;
 }
 
-void FUN_00448390(AI_CONTROL_SYSTEM *system, AI_CONTROL_SLOT *node) {
+void AIPathCnxControllerDestroy(AI_CONTROL_SYSTEM *system, AI_CONTROL_SLOT *node) {
     if (system != NULL && node != NULL) {
         NuListRemove((nulisthdr_s *)&system->active, (nulistlnk_s *)node);
         memset(node, 0, sizeof(*node));
@@ -2694,7 +2694,7 @@ extern "C" nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *special);
 extern "C" float NuAnimEndFrameOld(void *animation_data);
 extern float g_unk009c4b50[1];
 
-void FUN_004483e0(AI_CONTROL_SLOT *o, i32 first, i32 last) {
+void AIPathCnxControllerSetOnRange(AI_CONTROL_SLOT *o, i32 first, i32 last) {
     if (o == NULL) {
         return;
     }
@@ -2769,7 +2769,7 @@ extern float g_unk009c4fe0[1];
 
 // Updates which path connections the controllers have opened (saga-pc
 // AIPathCnxControlSysUpdate).
-void FUN_00448540(AI_CONTROL_SYSTEM *system) {
+void AIPathCnxControlSysUpdate(AI_CONTROL_SYSTEM *system) {
     AI_CONTROL_SLOT *controller;
     i32 end;
     i32 frame;
@@ -2989,14 +2989,14 @@ void oneAtOnce_SetAttackersPerRow(i32 attackers) {
     AtOnce_attackersPerRow = attackers;
 }
 
-void UnkSetClampedF32(f32 x) {
+void oneAtOnce_SetDistPerRow(f32 x) {
     if (x < 0.0f) {
         x = 0.0f;
     }
     g_unk00939f80 = x;
 }
 
-void UnkSetClampedF32B(f32 x) {
+void oneAtOnce_SetInitDistPerRow(f32 x) {
     if (x < 0.0f) {
         x = 0.0f;
     }
@@ -3378,11 +3378,11 @@ void AISysGetPathPos2(AISYS_s *system, nuvec_s *position, AIPATHINFO_s *info, nu
     }
 }
 
-static i32 AIProcessor_GetMaxGizmos(void *world) {
+static i32 AI_GetMaxGizmos(void *world) {
     return 0x20;
 }
 
-static void AIProcessor_AddGizmos(GIZMOSYS_s *gizmo_sys, i32 type_id, void *world_ptr, void *unused) {
+static void AI_AddGizmos(GIZMOSYS_s *gizmo_sys, i32 type_id, void *world_ptr, void *unused) {
     i32 i;
     LevelScriptProcessView_s *item = (LevelScriptProcessView_s *)((WORLDINFO_s *)world_ptr)->processors;
     if (item == NULL) {
@@ -3395,7 +3395,7 @@ static void AIProcessor_AddGizmos(GIZMOSYS_s *gizmo_sys, i32 type_id, void *worl
 
 static char g_unk009c5118[0x10] = {0};
 
-static char *AIProcessor_GetGizmoName(GIZMO_s *gizmo) {
+static char *AI_GetGizmoName(GIZMO_s *gizmo) {
     if (gizmo == NULL || gizmo->object == NULL) {
         return NULL;
     }
@@ -3437,28 +3437,28 @@ static char *AIProcessor_GetGizmoName(GIZMO_s *gizmo) {
     return g_unk009c5118;
 }
 
-static i32 AIProcessor_GetOutput(GIZMO_s *gizmo, i32 a, i32 b) {
+static i32 AI_GetOutput(GIZMO_s *gizmo, i32 a, i32 b) {
     if (gizmo != NULL && gizmo->object != NULL) {
         return !((AIPROCESSORGIZMO *)gizmo->object)->disabled;
     }
     return 0;
 }
 
-static i32 AIProcessor_GetNumOutputs(GIZMO_s *gizmo) {
+static i32 AI_GetNumOutputs(GIZMO_s *gizmo) {
     return 1;
 }
 
-char *AIProcessor_GetOutputName(GIZMO_s *gizmo, i32 output) {
+char *AI_GetOutputName(GIZMO_s *gizmo, i32 output) {
     return AIProcessor_OutputName;
 }
 
-void AIProcessor_Activate(GIZMO_s *gizmo, i32 active) {
+void AI_Activate(GIZMO_s *gizmo, i32 active) {
     if (gizmo != NULL && gizmo->object != NULL) {
         ((AIPROCESSORGIZMO *)gizmo->object)->disabled = active == 0;
     }
 }
 
-ADDGIZMOTYPE *AIProcessor_RegisterGizmo(i32 type_id) {
+ADDGIZMOTYPE *AI_RegisterGizmo(i32 type_id) {
     static ADDGIZMOTYPE addtype;
 
     addtype = Default_ADDGIZMOTYPE;
@@ -3486,17 +3486,17 @@ ADDGIZMOTYPE *AIProcessor_RegisterGizmo(i32 type_id) {
     addtype.fns.add_level_sfx_fn = NULL;
     addtype.name = "AIProcessor";
     addtype.prefix = "ai_";
-    addtype.fns.get_max_gizmos_fn = AIProcessor_GetMaxGizmos;
-    addtype.fns.add_gizmos_fn = AIProcessor_AddGizmos;
-    addtype.fns.get_gizmo_name_fn = AIProcessor_GetGizmoName;
-    addtype.fns.get_output_fn = AIProcessor_GetOutput;
-    addtype.fns.get_output_name_fn = AIProcessor_GetOutputName;
-    addtype.fns.get_num_outputs_fn = AIProcessor_GetNumOutputs;
-    addtype.fns.activate_fn = AIProcessor_Activate;
+    addtype.fns.get_max_gizmos_fn = AI_GetMaxGizmos;
+    addtype.fns.add_gizmos_fn = AI_AddGizmos;
+    addtype.fns.get_gizmo_name_fn = AI_GetGizmoName;
+    addtype.fns.get_output_fn = AI_GetOutput;
+    addtype.fns.get_output_name_fn = AI_GetOutputName;
+    addtype.fns.get_num_outputs_fn = AI_GetNumOutputs;
+    addtype.fns.activate_fn = AI_Activate;
     return &addtype;
 }
 
-i32 FUN_00449f70() {
+i32 GameAI_TotalScore() {
     i32 sum = 0;
     GameObject_s *o = Obj;
     for (i32 i = 0; i < HIGHGAMEOBJECT; i++, o++) {
@@ -3618,7 +3618,7 @@ void oneAtOnce_MaintainArray(void);
 // Per frame AI update: works out whether the party is under cover, sorts every
 // character into goodies, baddies and neutrals, runs their AI, and turns the
 // result into pad input (saga-pc GameAIProcess).
-void FUN_00449ff0(void) {
+void GameAIProcess(void) {
     i32 index;
     u16 angle;
     GameObject_s *object;
@@ -4217,8 +4217,8 @@ void FUN_00449ff0(void) {
             }
         }
     }
-    FUN_00443f20((AiSelectSys *)WORLD->aisys, interactive_count, (GameObject_s **)interactive_objects, goody_count,
-                 (GameObject_s **)goodies, baddy_count, (GameObject_s **)baddies, awareness, FRAMETIME);
+    GameCreatureOpponentSelection((AiSelectSys *)WORLD->aisys, interactive_count, (GameObject_s **)interactive_objects, goody_count,
+                                  (GameObject_s **)goodies, baddy_count, (GameObject_s **)baddies, awareness, FRAMETIME);
     GizTurrets_OpponentSelection(WORLD->giz_turret_sys, goody_count, (struct TurretApiObject **)goodies, baddy_count,
                                  (struct TurretApiObject **)baddies);
     oneAtOnce_MaintainArray();
@@ -4276,7 +4276,7 @@ extern "C++" i32 FUN_0064b4d0(GameObject_s *obj, nuvec_s *pos);
 void Player_ClearContext(GameObject_s *object, i32 mode);
 void Player_ResetContexts(GameObject_s *object);
 
-i32 FUN_0044c150(GameObject_s *object, AIPATHNODE_s *node, i32 tightrope, i32 (*callback)(GameObject_s *)) {
+i32 TryToTeleportToNextNode(GameObject_s *object, AIPATHNODE_s *node, i32 tightrope, i32 (*callback)(GameObject_s *)) {
     i32 i;
     if (object->character_context == 0x58) {
         return 0;
@@ -4312,7 +4312,7 @@ i32 FUN_0044c150(GameObject_s *object, AIPATHNODE_s *node, i32 tightrope, i32 (*
         return 0;
     }
     if (callback != NULL && callback(object) != 0) {
-        UnkAIReset(object);
+        ClearSpecialMove(object);
         return 1;
     }
     if (object->character_id == id_DUMMYCHAR || object->character_id == id_DUMMYCHARB || object->character_id == id_DUMMYCHARC) {

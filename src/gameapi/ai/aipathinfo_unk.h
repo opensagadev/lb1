@@ -34,5 +34,5 @@ typedef struct AIPATHINFO_s {
     f32 distance;
     f32 width;
     AIPATHCNX_s *weighted_connection; // Batman only: where the character's
-                                      // weight was last added (Unk_006a7820)
+                                      // weight was last added (AIUpdateCnxCosts)
 } AIPATHINFO;

@@ -243,7 +243,7 @@ f32 FUN_00431b90(ADAPTIVEDIFFICULTY *c);
 void SockSlotsFixup(WORLDINFO_s *owner);
 extern "C" void TerrainPlatformOldUpdate(void);
 void ProcessGizFlow(struct GIZFLOW *system, f32 delta_time);
-void FUN_00448540(struct ai_control_system_s *system);
+void AIPathCnxControlSysUpdate(struct ai_control_system_s *system);
 void NuGScnUpdate(void *scene, f32 delta);
 struct GAMEANIMSYS_s;
 void GameAnimSys_Update(GAMEANIMSYS_s *system);
@@ -521,7 +521,7 @@ static __declspec(noinline) void NuMainUpdateFrame(WORLDINFO_s *world, i32 *fram
             ProcessGizFlow(world->giz_flow, FRAMETIME);
         }
         if (world->ai_path_cnx_control_sys != 0) {
-            FUN_00448540(world->ai_path_cnx_control_sys);
+            AIPathCnxControlSysUpdate(world->ai_path_cnx_control_sys);
         }
         if (world->current_gscn != 0) {
             NuGScnUpdate(world->current_gscn, FRAMETIME * 60.0f);
@@ -874,7 +874,7 @@ void MenuInitialise(MENUFNINFO *menu_info, i32 menu_id_count, i32 language_count
 void MenuReset(void);
 i32 FUN_00719fc0(i32 v);
 i32 FUN_00719fd0(i32 v);
-void FUN_00447d00();
+void GameAISysInit();
 void APITransparentInit(void);
 void NuSoundSetScaledValue(f32 v);
 void FUN_0063f310(void);
@@ -895,7 +895,7 @@ void NuFrameBegin(void);
 f32 NuFrameEnd(void);
 void SetUnk00ad1590(u8 v);
 void SetUnk00ad1594(u16 v);
-void ResetAndInitGameAISys(void);
+void GameAISysSetGame(void);
 void InitObstacleCallbacks(void);
 extern "C" void NuMemDumpFn(int min_size);
 void ResetGizAIMessageSys(struct gizaimessagesys_s *sys);
@@ -1009,7 +1009,7 @@ i32 Batte_main(i32 argc, char **argv) {
     MenuReset();
     FUN_00719fc0(1);
     FUN_00719fd0(1);
-    FUN_00447d00();
+    GameAISysInit();
     APITransparentInit();
     NuSoundSetScaledValue(0.5f);
     FUN_0063f310();
@@ -1081,7 +1081,7 @@ i32 Batte_main(i32 argc, char **argv) {
             (g_unk009619c4 == -1 || (!(ADataList[g_unk009619c4].flags & 2) && !(ADataList[g_unk009619c4].flags & 0x40)))) {
             FinishLoop(2);
         }
-        ResetAndInitGameAISys();
+        GameAISysSetGame();
         InitObstacleCallbacks();
         highallocaddr = 0;
         current_episode = g_unk009619c4 != -1 ? ADataList[g_unk009619c4].episode_index : -1;

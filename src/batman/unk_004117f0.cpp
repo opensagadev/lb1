@@ -89,13 +89,13 @@ struct BugPitCyl;
 struct Unk5e22a0;
 typedef i32 (*Unk5e2200Cb)(AIPATHCNXHELPER_s *, Unk5e22a0 *, i32, u8, u8);
 static i32 FUN_00411890(GameObject_s *o);
-i32 FUN_0044c150(GameObject_s *object, AIPATHNODE_s *node, i32 tightrope, i32 (*callback)(GameObject_s *));
+i32 TryToTeleportToNextNode(GameObject_s *object, AIPATHNODE_s *node, i32 tightrope, i32 (*callback)(GameObject_s *));
 struct AIPATHCNXHELPER_s *FUN_005e2200(AIPATHCNXHELPERSYS_s *t, struct Ai445Obj *p_, i32 id, u8 a, u8 b, Unk5e2200Cb cb);
 i32 FUN_005e22a0(struct Ai445Obj *p_, u8 v);
-i32 BugPitPosInCylinder(nuvec_s *pos, AIPATHNODE_s *cyl);
+i32 NuVecInsideAIPathNode(nuvec_s *pos, AIPATHNODE_s *cyl);
 i32 StartBigJump(GameObject_s *, nuvec_s *, i32, f32, f32, i32, i32);
-void UnkAISet(GameObject_s *o, AIPATHNODE_s *target, AIPATHNODE_s *previous, u8 state);
-void UnkAIReset(GameObject_s *o);
+void SetSpecialMove(GameObject_s *o, AIPATHNODE_s *target, AIPATHNODE_s *previous, u8 state);
+void ClearSpecialMove(GameObject_s *o);
 void GameObjectSetCanUse(GameObject_s *object, void *target, u8 action, u8 b, f32 time);
 i32 FUN_005adae0(GameObject_s *t);
 i32 NuSpecialExistsFn(nuhspecial_s *special);
@@ -227,7 +227,7 @@ static i32 FUN_00411d90(void *system, AIPACKET_s *packet, void **object) {
             GameObjectSetCanUse(go, 0, 6, 0, 1.0f);
         }
         if (go->character_context == g_unk0095f48c) {
-            UnkAIReset(go);
+            ClearSpecialMove(go);
             return 0;
         }
     } else {
@@ -260,11 +260,11 @@ static i32 FUN_00411d90(void *system, AIPACKET_s *packet, void **object) {
     if (((GameObject_s *)object)->respawn_timer > 2.0f ||
         (skip_inside == 0 && go->s3b4 == go->path_target - go->path->nodes && (capabilities & 0x1000000) == 0 &&
          (go->ground_flags != 0 || go->velocity.y < 0.0f))) {
-        UnkAIReset(go);
+        ClearSpecialMove(go);
     } else if (go->character_context != 0 &&
                (go->position.y < go->path_target->min_height ||
                 (packet->path_info.connection->traversal_flags[packet->path_info.direction] & 0x80000000) != 0)) {
-        UnkAIReset(go);
+        ClearSpecialMove(go);
     }
     if (go->path_target == 0) {
         return 0;
@@ -323,7 +323,7 @@ i32 FUN_004121f0(void *self, void *p2, void *p3) {
                 if ((packet->path_info.connection->traversal_flags[packet->path_info.direction] & 0x200) == 0 &&
                     packet->inside_path_node != destination_index &&
                     (packet->path_info.path->previous_inside_node_bits[destination_index / 8] & (1 << (destination_index % 8))) != 0) {
-                    if (FUN_0044c150(owner, destination, 0, 0) != 0) {
+                    if (TryToTeleportToNextNode(owner, destination, 0, 0) != 0) {
                         return 1;
                     }
                     packet->path_update_flag = AIJUMP_APPROACH;
@@ -347,7 +347,7 @@ i32 FUN_004121f0(void *self, void *p2, void *p3) {
                 pos.x = owner->position.x;
                 pos.y = owner->external_force.y;
                 pos.z = owner->position.z;
-                if (BugPitPosInCylinder(&pos, destination) != 0) {
+                if (NuVecInsideAIPathNode(&pos, destination) != 0) {
                     return 0;
                 }
             }
@@ -394,7 +394,7 @@ i32 FUN_004121f0(void *self, void *p2, void *p3) {
                     u32 traversal = packet->path_info.connection->traversal_flags[packet->path_info.direction];
                     if ((traversal & 0x200) == 0 && packet->inside_path_node != destination_index &&
                         (packet->path_info.path->previous_inside_node_bits[destination_index / 8] & (1 << (destination_index % 8))) != 0) {
-                        if (FUN_0044c150(owner, destination, 0, 0) != 0) {
+                        if (TryToTeleportToNextNode(owner, destination, 0, 0) != 0) {
                             return 1;
                         }
                     } else if ((traversal & 0x800) == 0) {
@@ -451,7 +451,7 @@ i32 FUN_004121f0(void *self, void *p2, void *p3) {
                 packet->path_update_flag = AIJUMP_JUMP;
                 (*(Flags00411d90 *)&owner->flags140c).jump_pending = 0;
             case AIJUMP_JUMP:
-                if (FUN_0044c150(owner, destination, 0, 0) != 0) {
+                if (TryToTeleportToNextNode(owner, destination, 0, 0) != 0) {
                     return 1;
                 }
                 connection = packet->path_info.connection;
@@ -492,7 +492,7 @@ i32 FUN_004121f0(void *self, void *p2, void *p3) {
                         return 1;
                     }
                 }
-                UnkAISet(owner, destination, 0, 1);
+                SetSpecialMove(owner, destination, 0, 1);
                 owner->p112c->buttons_pressed |= g_unk0095e728;
                 break;
         }
@@ -511,11 +511,11 @@ static i32 FUN_00412be0(AIPACKET_s *packet, GameObject_s *object) {
         if (((u8)owner->character_context) == 0xf) {
             packet->movement_destination = destination->position;
             packet->movement_stopping_distance = 0.0f;
-            UnkAISet(owner, destination, 0, 2);
+            SetSpecialMove(owner, destination, 0, 2);
             object->collision_priority |= 0x2000;
             return 1;
         }
-        if (FUN_0044c150(owner, destination, 0, 0) != 0) {
+        if (TryToTeleportToNextNode(owner, destination, 0, 0) != 0) {
             return 1;
         }
         packet->movement_destination =
@@ -549,7 +549,7 @@ static i32 FUN_00412da0(AISYS_s *system, AIPACKET_s *packet, GameObject_s *objec
     owner->capabilities = flags & ~0x10;
     AISysGetCharacterPathPos(system, owner, (AIPACKET_s *)&owner->u290, 0xff, 1);
     owner->capabilities = flags;
-    UnkAIReset(owner);
+    ClearSpecialMove(owner);
     return 0;
 }
 
@@ -566,11 +566,11 @@ static i32 FUN_00412e60(AIPACKET_s *packet, GameObject_s *object) {
         object->collision_priority |= 0x2000;
         return 1;
     }
-    if (FUN_0044c150(owner, destination, 0, 0) != 0) {
+    if (TryToTeleportToNextNode(owner, destination, 0, 0) != 0) {
         return 1;
     }
     StartBigJump(owner, &destination->position, 0, 0.5f, 1.0f, 0, 0);
-    UnkAISet(owner, destination, 0, 3);
+    SetSpecialMove(owner, destination, 0, 3);
     return 0;
 }
 
@@ -582,7 +582,7 @@ static i32 FUN_00412f80(void *system, void *packet, GameObject_s *object) {
         object->collision_priority |= 0x4000;
         return 1;
     }
-    UnkAIReset(owner);
+    ClearSpecialMove(owner);
     return 0;
 }
 
@@ -591,11 +591,11 @@ static i32 FUN_00412fe0(AIPACKET_s *packet, GameObject_s *object) {
     AIPATHNODE_s *destination =
         &packet->path_info.path->nodes[packet->path_info.connection->node_indices[packet->path_info.direction == 0]];
     GameObject_s *owner = object->objptr;
-    if (FUN_0044c150(owner, destination, 1, 0) != 0) {
+    if (TryToTeleportToNextNode(owner, destination, 1, 0) != 0) {
         return 1;
     }
     if (owner->character_context != 0x44 && owner->f15d4 <= 0.0f) {
-        UnkAISet(owner, destination, 0, 4);
+        SetSpecialMove(owner, destination, 0, 4);
         object->collision_priority |= 0x2000;
         return 1;
     }
@@ -619,7 +619,7 @@ static i32 FUN_00413080(void *system, void *packet, GameObject_s *object) {
     }
     if (((u8)owner->character_context) == 0x44 ||
         (owner->character_context != 0 && (owner->ground_flags != 0 || owner->position.y < owner->path_target->min_height))) {
-        UnkAIReset(owner);
+        ClearSpecialMove(owner);
         return 0;
     }
     return 1;
@@ -639,7 +639,7 @@ static i32 FUN_00413160(AIPACKET_s *packet, GameObject_s *object) {
             &packet->path_info.path->nodes[packet->path_info.connection->node_indices[packet->path_info.direction == 0]];
         AIPATHNODE_s *source = &packet->path_info.path->nodes[packet->path_info.connection->node_indices[packet->path_info.direction]];
         if ((packet->path_info.connection->traversal_flags[packet->path_info.direction] & 0x200000) == 0) {
-            if (FUN_0044c150(owner, destination, 0, 0) != 0) {
+            if (TryToTeleportToNextNode(owner, destination, 0, 0) != 0) {
                 return 1;
             }
         }
@@ -654,12 +654,12 @@ static i32 FUN_00413160(AIPACKET_s *packet, GameObject_s *object) {
             }
         } else {
             if (destination->position.y > source->position.y) {
-                UnkAISet(owner, destination, source, 5);
+                SetSpecialMove(owner, destination, source, 5);
             } else {
                 if (owner->ground_flags != 0 && owner->position.y < source->min_height) {
                     return 0;
                 }
-                UnkAISet(owner, destination, source, 6);
+                SetSpecialMove(owner, destination, source, 6);
             }
         }
     }
@@ -675,7 +675,7 @@ static i32 FUN_00413330(void *system, AIPACKET_s *packet, GameObject_s *object) 
         return 1;
     }
     GameObjectSetCanUse(owner, (void *)owner->path_helper->targets[packet->path_info.direction == 0], 6, 0, 1.0f);
-    UnkAIReset(owner);
+    ClearSpecialMove(owner);
     nuvec_s pos = owner->collision_position;
     i32 angle;
     i32 hit = Ledge_AttachPoint(owner, WORLD, &pos.x, 0, 0, &angle, 0, 0, 0);
@@ -702,7 +702,7 @@ static i32 FUN_00413470(AIPACKET_s *packet, void *p2, void *p3) {
                 return 1;
             };
         }
-        if (FUN_0044c150(go, destination, 0, FUN_00411890)) {
+        if (TryToTeleportToNextNode(go, destination, 0, FUN_00411890)) {
             return 1;
         }
         if (go->path_helper != 0) {
@@ -720,7 +720,7 @@ static i32 FUN_00413470(AIPACKET_s *packet, void *p2, void *p3) {
                 pos.x = go->position.x;
                 pos.y = go->external_force.y;
                 pos.z = go->position.z;
-                if (BugPitPosInCylinder(&pos, destination) != 0) {
+                if (NuVecInsideAIPathNode(&pos, destination) != 0) {
                     return 0;
                 }
             }
@@ -731,7 +731,7 @@ static i32 FUN_00413470(AIPACKET_s *packet, void *p2, void *p3) {
                 if (other != 0) {
                     go->movement_angle = go->facing_angle = go->movement_facing_angle = (*(i16 *)((char *)(other) + (0x44))) + (i16)0x8000;
                 }
-                UnkAISet(go, destination, 0, 9);
+                SetSpecialMove(go, destination, 0, 9);
                 f32 d = g_unk0093498c != 0 ? NuVecDist(&source->position, &pos, 0) : NuVecDist(&go->collision_position, &pos, 0);
                 if (g_unk00934984 > 0.0f) {
                     d = NuFdiv(d, g_unk00934984 * go->p54->game_character->run_speed);
@@ -768,7 +768,7 @@ static i32 FUN_00413830(AIPACKET_s *packet, void *p2, void *p3) {
     GameObjectSetCanUse(go, 0, 6, 0, 1.0f);
     AIPATHNODE_s *destination =
         &packet->path_info.path->nodes[packet->path_info.connection->node_indices[packet->path_info.direction == 0]];
-    return FUN_0044c150(go, destination, 0, FUN_00411890) != 0;
+    return TryToTeleportToNextNode(go, destination, 0, FUN_00411890) != 0;
 }
 
 static i32 FUN_00413910(void *system, AIPACKET_s *packet, GameObject_s *object) {
@@ -778,7 +778,7 @@ static i32 FUN_00413910(void *system, AIPACKET_s *packet, GameObject_s *object) 
         AIPATHNODE_s *node = owner->path_target;
         if (owner->upper_position.y > node->max_height) {
             owner->p112c->buttons_pressed |= g_unk0095e728;
-            UnkAISet(owner, owner->path_target, 0, 0);
+            SetSpecialMove(owner, owner->path_target, 0, 0);
             return 1;
         }
         if (((u8)owner->character_context) == 0x43) {
@@ -795,7 +795,7 @@ static i32 FUN_00413910(void *system, AIPACKET_s *packet, GameObject_s *object) 
         owner->movement_stopping_distance = 0.0f;
         return 1;
     }
-    UnkAIReset(owner);
+    ClearSpecialMove(owner);
     return 0;
 }
 
@@ -828,7 +828,7 @@ static i32 FUN_00413a30(void *system, AIPACKET_s *packet, GameObject_s *object) 
         return 1;
     }
 reset:
-    UnkAIReset(owner);
+    ClearSpecialMove(owner);
     return 0;
 }
 
@@ -842,7 +842,7 @@ static i32 FUN_00413b80(AIPACKET_s *packet, GameObject_s *object) {
     AIPATHNODE_s *source = &packet->path_info.path->nodes[packet->path_info.connection->node_indices[packet->path_info.direction]];
     AIPATHNODE_s *destination =
         &packet->path_info.path->nodes[packet->path_info.connection->node_indices[packet->path_info.direction == 0]];
-    if (FUN_0044c150(owner, destination, 0, 0) == 0) {
+    if (TryToTeleportToNextNode(owner, destination, 0, 0) == 0) {
         object->collision_priority |= 0x2000;
         if (((u8)owner->character_context) != 0x46 && ((u8)owner->character_context) != 0x6b && ((u8)owner->character_context) != 0x6c) {
             packet->movement_destination = source->position;
@@ -855,7 +855,7 @@ static i32 FUN_00413b80(AIPACKET_s *packet, GameObject_s *object) {
             return 0;
         }
         GameObjectSetCanUse(owner, owner->context_object, 1, 0x32, 0.0f);
-        UnkAISet(owner, destination, source, 8);
+        SetSpecialMove(owner, destination, source, 8);
         owner->f15d4 = 1.0f;
         return 1;
     } else {
@@ -892,7 +892,7 @@ static i32 FUN_00413cf0(void *self, void *unused, void *p3) {
             }
             if (go->b15cb == 0) {
                 if (go->f15d4 < 0.0f) {
-                    UnkAIReset(go);
+                    ClearSpecialMove(go);
                     return 0;
                 }
                 go->p112c->buttons_held |= g_unk0095e730;
@@ -903,7 +903,7 @@ static i32 FUN_00413cf0(void *self, void *unused, void *p3) {
                 go->movement_destination = go->path_target->position;
                 go->movement_stopping_distance = 0.0f;
                 go->p112c->buttons_pressed |= g_unk0095e728;
-                UnkAISet(go, go->path_target, 0, 0);
+                SetSpecialMove(go, go->path_target, 0, 0);
                 go->b15cb = 0;
                 return 1;
             }
@@ -914,7 +914,7 @@ static i32 FUN_00413cf0(void *self, void *unused, void *p3) {
                     go->movement_destination = go->path_target->position;
                     go->movement_stopping_distance = 0.0f;
                     go->p112c->buttons_pressed |= g_unk0095e728;
-                    UnkAISet(go, go->path_target, 0, 0);
+                    SetSpecialMove(go, go->path_target, 0, 0);
                     return 1;
                 } else {
                     go->ai_frame_event = 1;
@@ -926,7 +926,7 @@ static i32 FUN_00413cf0(void *self, void *unused, void *p3) {
                 go->movement_destination = go->path_target->position;
                 go->movement_stopping_distance = 0.0f;
                 go->p112c->buttons_pressed |= g_unk0095e728;
-                UnkAISet(go, go->path_target, 0, 0);
+                SetSpecialMove(go, go->path_target, 0, 0);
                 return 1;
             } else {
                 go->ai_frame_event = 2;
@@ -936,7 +936,7 @@ static i32 FUN_00413cf0(void *self, void *unused, void *p3) {
             }
         }
     }
-    UnkAIReset(go);
+    ClearSpecialMove(go);
     return 0;
 }
 
@@ -945,7 +945,7 @@ static i32 FUN_00413cf0(void *self, void *unused, void *p3) {
 static i32 FUN_004140a0(void *system, void *packet, GameObject_s *object) {
     GameObject_s *owner = object->objptr;
     if (owner->character_context == 0) {
-        UnkAISet(owner, owner->path_target, 0, 0);
+        SetSpecialMove(owner, owner->path_target, 0, 0);
         owner->movement_destination = owner->path_target->position;
         owner->movement_stopping_distance = 0.0f;
     } else {
@@ -1009,7 +1009,7 @@ static i32 FUN_00414140(AIPACKET_s *packet, GameObject_s *object) {
                     break;
                 case 1:
                     if (current->open != 0) {
-                        UnkAISet(object->objptr, far_node, 0, 0);
+                        SetSpecialMove(object->objptr, far_node, 0, 0);
                     }
                     break;
             }
@@ -1032,12 +1032,12 @@ static i32 FUN_004143a0(AIPACKET_s *packet, GameObject_s *object) {
     packet->movement_stopping_distance = 0.0f;
     if ((connection->traversal_flags[packet->path_info.direction] & 0x200) == 0 &&
         (packet->path_info.path->previous_inside_node_bits[to / 8] & (1 << (to % 8))) != 0) {
-        if (FUN_0044c150(owner, target, 0, 0) != 0) {
+        if (TryToTeleportToNextNode(owner, target, 0, 0) != 0) {
             return 1;
         }
         packet->path_update_flag = 0;
     } else {
-        if (packet->path_update_flag != 0 && FUN_0044c150(owner, target, 0, 0) != 0) {
+        if (packet->path_update_flag != 0 && TryToTeleportToNextNode(owner, target, 0, 0) != 0) {
             return 1;
         }
         switch (packet->path_update_flag) {
@@ -1054,7 +1054,7 @@ static i32 FUN_004143a0(AIPACKET_s *packet, GameObject_s *object) {
                 packet->path_update_flag = 2;
             case 2:
                 packet->path_update_flag = 0;
-                UnkAISet(owner, target, 0, 0);
+                SetSpecialMove(owner, target, 0, 0);
                 packet->movement_destination = target->position;
                 packet->movement_stopping_distance = 0.0f;
                 break;
@@ -1076,7 +1076,7 @@ static i32 FUN_004145c0(AIPACKET_s *packet, GameObject_s *object) {
                 &packet->path_info.path->nodes[packet->path_info.connection->node_indices[packet->path_info.direction == 0]];
             ReleaseTakeOver(participant, 1);
             StartBigJump(participant, &destination->position, 0, 0.5f, 1.0f, 0, 0);
-            UnkAISet(participant, destination, 0, 3);
+            SetSpecialMove(participant, destination, 0, 3);
         }
         return 1;
     }
@@ -1122,8 +1122,8 @@ static i32 Batman_PreparingForSpecialMove(AIPACKET_s *packet, GameObject_s *obje
     }
     if ((packet->flags & 0x20000000) != 0 && (owner->tag_flags & 2) == 0 && drop_back_in_timer > 0.0f &&
         (packet->path_info.connection->traversal_flags[packet->path_info.direction] & 0xd8000000) == 0) {
-        FUN_0044c150(owner, &packet->path_info.path->nodes[packet->path_info.connection->node_indices[packet->path_info.direction == 0]], 0,
-                     0);
+        TryToTeleportToNextNode(
+            owner, &packet->path_info.path->nodes[packet->path_info.connection->node_indices[packet->path_info.direction == 0]], 0, 0);
     }
     return 0;
 }
@@ -1135,8 +1135,8 @@ static i32 Batman_MidSpecialMove(void *system, void *packet, GameObject_s *objec
     GameObject_s *owner = object->objptr;
     owner->f15d4 -= FRAMETIME;
     if (owner->path_target != 0) {
-        if (owner->b15ca != 4 && FUN_0044c150(owner, owner->path_target, 0, FUN_00411890) != 0) {
-            UnkAIReset(owner);
+        if (owner->b15ca != 4 && TryToTeleportToNextNode(owner, owner->path_target, 0, FUN_00411890) != 0) {
+            ClearSpecialMove(owner);
         } else {
             MidSpecialMoveFn00414850 function = g_unk00934998[((i8)owner->b15ca)];
             if (function != 0) {

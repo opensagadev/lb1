@@ -82,12 +82,12 @@ pc_addr,mac_addr,mac_name,demangled,method,round
 00447500,0006f614,__Z16GetMaxViewHeighti,GetMaxViewHeight(int),order,1
 00447530,0006f63c,__Z16GetMinViewHeighti,GetMinViewHeight(int),order,1
 00447560,0006f664,__Z17GetNamedAPIObjectP7AISYS_sPc,"GetNamedAPIObject(AISYS_s*, char*)",strings,0
-00449ba0,,AIProcessor_GetMaxGizmos,AIProcessor_GetMaxGizmos,confirmed,0
-00449dd0,,AIProcessor_GetOutput,AIProcessor_GetOutput,confirmed,0
-00449e00,,AIProcessor_GetNumOutputs,AIProcessor_GetNumOutputs,confirmed,0
-00449e10,,AIProcessor_GetOutputName,AIProcessor_GetOutputName,confirmed,0
-00449e20,,AIProcessor_Activate,AIProcessor_Activate,confirmed,0
-00449e50,,AIProcessor_RegisterGizmo,AIProcessor_RegisterGizmo,confirmed,0
+00449ba0,,AI_GetMaxGizmos,AI_GetMaxGizmos,confirmed,0
+00449dd0,,AI_GetOutput,AI_GetOutput,confirmed,0
+00449e00,,AI_GetNumOutputs,AI_GetNumOutputs,confirmed,0
+00449e10,,AI_GetOutputName,AI_GetOutputName,confirmed,0
+00449e20,,AI_Activate,AI_Activate,confirmed,0
+00449e50,,AI_RegisterGizmo,AI_RegisterGizmo,confirmed,0
 0044bf50,0006fe0c,__Z14GameAISysResetP7AISYS_s,GameAISysReset(AISYS_s*),strings,0
 0044c5d0,00074e12,_NuSinApprox,_NuSinApprox,gapfill,1
 0044c930,00075012,__Z18GetNamedGameObjectP7AISYS_sPc,"GetNamedGameObject(AISYS_s*, char*)",confirmed,0

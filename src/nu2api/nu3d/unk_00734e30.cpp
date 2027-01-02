@@ -169,7 +169,6 @@ typedef void (*ANI3_ROOT_CALLBACK)(NUMTX *, void *, NUVEC *, NUVEC *, NUVEC *, f
 // TCS layout, from saga-pc nu2api/nu3d/nu3d_includes.h
 
 extern "C" void NuRndrEndScene(void);
-void NuRndrEndScene(void);
 
 typedef struct state_anim_s STATE_ANIM;
 
