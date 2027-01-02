@@ -1,6 +1,10 @@
 // batman/unk_00485150.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+// Before the header statics in the original.
+static void Unk_00485140(void) {
+}
+
 #include "../gameapi/cheats_unk.h"
 #include <new>
 #include "../gameapi/gizmo_unk.h"
@@ -83,6 +87,10 @@ GAMEANIMSET_s *GameAnimSet_Create(variptr_u *buf, variptr_u *buf_end, GAMEANIMOB
 i32 GizmoFileReadGameAnimSet(GAMEANIMSET *set, char *world, void (*read_data)(GAMEANIMOBJ *, u8), u8 version, char *prefix, char *suffix);
 
 static void Gizbombgen_ReadAnimSetData(void *obj_ptr, u8 version) {
+    if (0) {
+        // Called somewhere in this object and optimised out; where isn't known.
+        Unk_00485140();
+    }
     GAMEANIMOBJ *obj = (GAMEANIMOBJ_s *)obj_ptr;
     if (obj != NULL) {
         i16 dummy;
@@ -481,13 +489,7 @@ static void GizBombGens_StoreProgress(void *world, void *system_ptr, void *progr
     }
 }
 
-static void Unk_00486000(void);
-
 ADDGIZMOTYPE *GizBombGen_RegisterGizmo(i32 type_id) {
-    if (0) {
-        // Called somewhere in this object and optimised out; where isn't known.
-        Unk_00486000();
-    }
     static char *name = "BombGenerator";
     static ADDGIZMOTYPE addtype;
 
@@ -525,7 +527,4 @@ ADDGIZMOTYPE *GizBombGen_RegisterGizmo(i32 type_id) {
     addtype.fns.add_level_sfx_fn = NULL;
     bombgen_gizmotype_id = type_id;
     return &addtype;
-}
-
-static void Unk_00486000(void) {
 }

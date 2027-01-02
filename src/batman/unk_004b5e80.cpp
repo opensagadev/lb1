@@ -1,6 +1,10 @@
 // batman/unk_004b5e80.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+// Before the header statics in the original.
+static void Unk_004b5e70(void) {
+}
+
 #include <new>
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gamecharacterdata_unk.h"
@@ -22,6 +26,10 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 struct GAMECHARACTERDATA_s;
 
 u32 GetUnk4b5eb0Flag(GAMECHARACTERDATA_s *p_) {
+    if (0) {
+        // Called somewhere in this object and optimised out; where isn't known.
+        Unk_004b5e70();
+    }
     GAMECHARACTERDATA_s *p = p_;
     if (p != 0) {
         return (p->flags148 >> 26) & 1;

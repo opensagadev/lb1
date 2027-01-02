@@ -1,6 +1,10 @@
 // gameapi/unk_00674ce0.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+// Before the header statics in the original.
+void Unk_00674cd0(void) {
+}
+
 #include "../batman/worldinfo_type_unk.h"
 #include "../nu2api/nu3d/nugscn_unk.h"
 #include "../nu2api/nu3d/nuhspecial.h"

@@ -579,13 +579,7 @@ extern "C" f32 NuVecDist(NUVEC *v0, NUVEC *v1, NUVEC *d);
 void NuCameraSet(i32 a);
 f32 NuCameraFocalLenToFOV(f32 focal_length);
 
-static void Unk_0041cfe0(void);
-
 void MoveGameCamera(GAMECAMERA_s *cam) {
-    if (0) {
-        // Called somewhere in this object and optimised out; where isn't known.
-        Unk_0041cfe0();
-    }
     NUVEC pos;
     NUVEC target;
     NUVEC v50;
@@ -1298,7 +1292,4 @@ void MoveGameCamera(GAMECAMERA_s *cam) {
     } else {
         CamResetFloats_005a1700(cam);
     }
-}
-
-static void Unk_0041cfe0(void) {
 }

@@ -3177,13 +3177,7 @@ void FUN_004efca0(void) {
     }
 }
 
-static void Unk_004efee0(void);
-
 i32 FUN_004efda0(nuvec_s *pos, nuvec_s *target) {
-    if (0) {
-        // Called somewhere in this object and optimised out; where isn't known.
-        Unk_004efee0();
-    }
     SHOP_s *p = WORLD->shop;
     if (p == 0) {
         return 0;
@@ -3224,7 +3218,4 @@ i32 FUN_004efda0(nuvec_s *pos, nuvec_s *target) {
         return 1;
     }
     return 1;
-}
-
-static void Unk_004efee0(void) {
 }

@@ -1538,13 +1538,7 @@ void AddCoinsToPanel(i32 coins, nuvec_s *position, i32 player, f32 unused, void 
     }
 }
 
-static void Unk_0048eed0(void);
-
 void FUN_0048ee10(unsigned char *counts, int a2, int a3, float f4, float f5, float f6) {
-    if (0) {
-        // Called somewhere in this object and optimised out; where isn't known.
-        Unk_0048eed0();
-    }
     for (int i = 0; i < 4; i++) {
         int idx = CoinTab[i];
         for (int j = 0; j < counts[idx]; j++) {
@@ -1553,7 +1547,4 @@ void FUN_0048ee10(unsigned char *counts, int a2, int a3, float f4, float f5, flo
             ((void (*)(int, int, nuvec_s *, float, float, int))FUN_0048e780)(idx, a3, &v, f5, f6, 1);
         }
     }
-}
-
-static void Unk_0048eed0(void) {
 }

@@ -1866,19 +1866,10 @@ static void MenuE3UpdateConfirmReset(MENU *menu) {
     }
 }
 
-static void Unk_004b5e70(void);
-
 static void MenuE3DrawConfirmReset(MENU *menu) {
-    if (0) {
-        // Called somewhere in this object and optimised out; where isn't known.
-        Unk_004b5e70();
-    }
     i32 alpha = (i32)((f32)MenuA * g_unk009c9dec);
     menu->draw_y = g_unk00940054 - menu->centre_offset;
     SmartTextEx("Are You Sure?", 0.0f, g_unk00940528, g_unk0094052c, 0.6f, 0.6f, 1.0f, 0, 0, 0xff, 0, 1.7f, 5, 0, 0, alpha);
     _DrawMenuEntryEx(menu, TTab[g_unk009cc8a8], alpha);
     _DrawMenuEntryEx(menu, TTab[g_unk009cc898], alpha);
-}
-
-static void Unk_004b5e70(void) {
 }

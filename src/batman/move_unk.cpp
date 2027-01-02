@@ -2,6 +2,10 @@
 // the moves, the beast and the vehicle. One unit in the original: the functions
 // call each other's statics by their register conventions. File name unproven.
 
+// Before the header statics in the original.
+static void Unk_004b7af0(void) {
+}
+
 #define VUVEC_LEFT_SCALE_LATER
 #include "../gameapi/addpart_unk.h"
 #include "../gameapi/ai/aisys_unk.h"
@@ -1070,6 +1074,10 @@ extern f32 FRAMETIME;
 void SpecialMove_Victim_GetDrawOffset(GameObject_s *obj, f32 *out);
 
 void DrawOffsetCode(GameObject_s *go, i32 reset) {
+    if (0) {
+        // Called somewhere in this object and optimised out; where isn't known.
+        Unk_004b7af0();
+    }
     GameObject_s *o = go;
     nuvec_s delta;
     f32 speed = 0.4f;

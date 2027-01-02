@@ -387,13 +387,7 @@ struct GameObject_s;
 extern GameObject_s *Obj;
 GameObject_s *FindGameObject(i32 character_id, u32 required_flags, i32 alive_only, i32 vehicle_only, i32 non_level_only);
 
-static void Unk_004b7af0(void);
-
 void FUN_004b7950(MISSIONSYS_s *system) {
-    if (0) {
-        // Called somewhere in this object and optimised out; where isn't known.
-        Unk_004b7af0();
-    }
     GameObject_s *target;
     GameObject_s *candidate;
     u64 mask;
@@ -433,7 +427,4 @@ void FUN_004b7950(MISSIONSYS_s *system) {
             return;
         }
     }
-}
-
-static void Unk_004b7af0(void) {
 }

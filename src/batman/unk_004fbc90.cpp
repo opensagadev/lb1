@@ -1,6 +1,10 @@
 // batman/unk_004fbc90.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+// Before the header statics in the original.
+static void Unk_004fbc80(void) {
+}
+
 #include "unk_004fbc90.h"
 #include "../gameapi/addpart_unk.h"
 #include "../gameapi/area_unk.h"
@@ -73,6 +77,7 @@ static void NuMtxRotateYInline(f32 *m, i32 a);
 extern "C" void InitTorpedoPackets(void) {
     if (0) {
         // Called somewhere in this object and optimised out; where isn't known.
+        Unk_004fbc80();
         NuMtxSetRotationXY_unk(0, 0, 0);
         NuVec4Copy(0, 0);
     }

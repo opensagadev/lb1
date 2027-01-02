@@ -1,6 +1,10 @@
 // batman/unk_0048eee0.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+// Before the header statics in the original.
+static void Unk_0048eed0(void) {
+}
+
 #include <new>
 #include "../gameapi/gameobject_unk.h"
 #include "../gameapi/gamepads_unk.h"
@@ -103,6 +107,10 @@ extern "C" i32 NewPlatPickupInst(void *object, i32 type);
 extern "C" void PlatInstRotate(i32 id, i32 rotate);
 
 static void GizPanel_CreateTerrain(GIZPANEL *panel) {
+    if (0) {
+        // Called somewhere in this object and optimised out; where isn't known.
+        Unk_0048eed0();
+    }
     if (panel == NULL) {
         return;
     }
@@ -1074,13 +1082,7 @@ static void GizPanel_Activate(GIZMO *gizmo, i32 active) {
     }
 }
 
-static void Unk_004916b0(void);
-
 ADDGIZMOTYPE *GizPanel_RegisterGizmo(i32 type_id) {
-    if (0) {
-        // Called somewhere in this object and optimised out; where isn't known.
-        Unk_004916b0();
-    }
     static ADDGIZMOTYPE addtype;
 
     addtype = Default_ADDGIZMOTYPE;
@@ -1117,7 +1119,4 @@ ADDGIZMOTYPE *GizPanel_RegisterGizmo(i32 type_id) {
     addtype.fns.load_fn = GizPanels_Load;
     addtype.fns.add_level_sfx_fn = GizPanels_AddLevelSfx;
     return &addtype;
-}
-
-static void Unk_004916b0(void) {
 }

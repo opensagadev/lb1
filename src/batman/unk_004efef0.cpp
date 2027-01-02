@@ -1,6 +1,10 @@
 // batman/unk_004efef0.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+// Before the header statics in the original.
+static void Unk_004efee0(void) {
+}
+
 #include "../gameapi/charactermodel_unk.h"
 #include <new>
 #include "../gameapi/gameobject1144_unk.h"
@@ -59,6 +63,10 @@ int NuSpecialExistsFn(nuhspecial_s *sp);
 struct GIZMOBLOWUP_s *GizmoBlowUp_FindByName(WORLDINFO_s *world, char *name);
 
 static i32 Signals_Load(void *world_ptr, void *unused) {
+    if (0) {
+        // Called somewhere in this object and optimised out; where isn't known.
+        Unk_004efee0();
+    }
     WORLDINFO_s *world = (WORLDINFO_s *)world_ptr;
     char special_name[0x100];
     char blowup_name[0x100];

@@ -1,6 +1,10 @@
 // batman/, file unknown: AI script Action_* and Condition_* handlers
 // (0x00443ba0..0x00475e60).
 
+// Before the header statics in the original.
+static void Unk_0044c550(void) {
+}
+
 #include "aiactions_unk.h"
 #include "../gameapi/addpart_unk.h"
 #include "../gameapi/ai/ai_types.h"
@@ -155,6 +159,7 @@ u16 GetGenericGoon(i32 second, i32 random) {
         NuSinApprox(0);
         NuCosApprox(0);
         NuVecZeroInline(0);
+        Unk_0044c550();
     }
     i32 ids[3];
     i32 count;

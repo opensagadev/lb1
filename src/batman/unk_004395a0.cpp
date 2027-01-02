@@ -442,13 +442,7 @@ struct RIPPLE_SET;
 void AddRipple(struct RIPPLE_SET *set, NUMTX *matrix, f32 size, f32 growth, f32 lifetime, f32 delay, RIPPLECOLOR start_color,
                RIPPLECOLOR end_color, i32 flags, void *material, NUVEC *velocity);
 
-static void Unk_0043a810(void);
-
 void AddSurfaceRipples(GameObject_s *obj) {
-    if (0) {
-        // Called somewhere in this object and optimised out; where isn't known.
-        Unk_0043a810();
-    }
     GameObject_s *object = obj;
     NUVEC position;
     NUVEC normal;
@@ -544,9 +538,6 @@ void AddSurfaceRipples(GameObject_s *obj) {
         }
     }
 #undef RIPPLE_WORLD
-}
-
-static void Unk_0043a810(void) {
 }
 
 extern u16 *g_unk00965a78;

@@ -636,13 +636,7 @@ i32 FUN_004fb660(GameObject_s *object, i32 alt) {
     return result;
 }
 
-static void Unk_004fbc80(void);
-
 GameObject_s *FindNearestTarget(GameObject_s *object, f32 range, i32 arc) {
-    if (0) {
-        // Called somewhere in this object and optimised out; where isn't known.
-        Unk_004fbc80();
-    }
     f32 range_sq = range * range;
     nuvec_s forward;
     nuvec_s delta;
@@ -708,7 +702,4 @@ GameObject_s *FindNearestTarget(GameObject_s *object, f32 range, i32 arc) {
         }
     }
     return best;
-}
-
-static void Unk_004fbc80(void) {
 }

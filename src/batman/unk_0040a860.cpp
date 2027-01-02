@@ -1,6 +1,10 @@
 // batman/unk_0040a860.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+// Before the header statics in the original.
+static void Unk_0040a850(void) {
+}
+
 #include "unk_0040a860.h"
 #include <new>
 #include "../gameapi/gameanim_unk.h"
@@ -77,6 +81,10 @@ static const f32 kBuildItLaserEnd = 0.2f;
 static const f32 kCountTextScale = 0.75f;
 
 static i32 Attractos_Load(void *context, void *unused) {
+    if (0) {
+        // Called somewhere in this object and optimised out; where isn't known.
+        Unk_0040a850();
+    }
     WORLDINFO_s *world = (WORLDINFO_s *)context;
     if (world->attracto_count == 0) {
         i32 version = EdFileReadInt();
