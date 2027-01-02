@@ -2,6 +2,7 @@
 // copies (the functions after them are not matched yet).
 
 #include "../batman/worldinfo_unk.h"
+#include "../nu2api/numath/nutrig_mtx_unk.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nutrig_unk.h"
@@ -40,15 +41,6 @@ struct SnakeObject_s {
 };
 
 extern SnakeBody_s snakebodies[4];
-
-void FUN_006921b0(NUMTX *m, i32 *a);
-
-static void Unk_00641960(NUMTX *m, i32 x, i32 y) {
-    i32 angles[3];
-    angles[0] = x;
-    angles[1] = y;
-    FUN_006921b0(m, angles);
-}
 
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
@@ -160,8 +152,8 @@ void FUN_00641d70(SnakeObject_s *object) {
     }
     for (segment_index = 0; segment_index < object->snake_body->segment_count; ++segment_index) {
         object->collision_scale = object->snake_body->scale;
-        Unk_00641960(&matrix, object->snake_body->segments[segment_index].pitch,
-                     NuAngAdd(object->snake_body->segments[segment_index].yaw, 0x8000));
+        NuMtxSetRotationXY_unk(&matrix, object->snake_body->segments[segment_index].pitch,
+                               NuAngAdd(object->snake_body->segments[segment_index].yaw, 0x8000));
         if (object->snake_body->scale != 1.0f) {
             scale.z = object->snake_body->scale;
             scale.y = scale.z;
@@ -193,7 +185,8 @@ void BlowUpSnakeBody(SnakeObject_s *object) {
         return;
     }
     for (index = 0; index < object->snake_body->segment_count; ++index) {
-        Unk_00641960(&matrix, object->snake_body->segments[index].pitch, NuAngAdd(object->snake_body->segments[index].yaw, 0x8000));
+        NuMtxSetRotationXY_unk(&matrix, object->snake_body->segments[index].pitch,
+                               NuAngAdd(object->snake_body->segments[index].yaw, 0x8000));
         if (object->snake_body->scale != 1.0f) {
             scale.x = scale.y = scale.z = object->snake_body->scale;
             NuMtxPreScale(&matrix, &scale);
@@ -240,7 +233,8 @@ void SnakeBeenHit(SnakeObject_s *object) {
     }
     for (i = 0; i < 2; ++i) {
         i32 index = object->snake_body->segment_count - i - 1;
-        Unk_00641960(&matrix, object->snake_body->segments[index].pitch, NuAngAdd(object->snake_body->segments[index].yaw, 0x8000));
+        NuMtxSetRotationXY_unk(&matrix, object->snake_body->segments[index].pitch,
+                               NuAngAdd(object->snake_body->segments[index].yaw, 0x8000));
         if (object->snake_body->scale != 1.0f) {
             scale.x = scale.y = scale.z = object->snake_body->scale;
             NuMtxPreScale(&matrix, &scale);

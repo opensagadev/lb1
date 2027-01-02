@@ -40,6 +40,7 @@
 #include "../nu2api/nu3d/nuhgobj_unk.h"
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nustring.h"
+#include "../nu2api/numath/nutrig_mtx_unk.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx.h"
 #include "../nu2api/numath/numtx_api.h"
@@ -346,15 +347,6 @@ static const f32 kDeathFallSpeed = -1.0f;
 static f32 NuFabs(f32 f);
 static f32 NuSinApprox(i32 angle);
 static f32 NuCosApprox(i32 angle);
-
-void FUN_006921b0(NUMTX *m, i32 *a);
-
-static __declspec(noinline) void MtxSetRotationXY_0041d2c0(NUMTX *m, i32 x, i32 y) {
-    i32 a[3];
-    a[0] = x;
-    a[1] = y;
-    FUN_006921b0(m, a);
-}
 
 static void NuVec4Copy(f32 *dst, f32 *src);
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -3537,7 +3529,7 @@ void FUN_00732850(nuvec_s *position, f32 radius, i32 alpha, u16 pitch, u16 zero,
 void ConfigureComplexShadow(GameObject_s *object) {
     if (0) {
         // Called somewhere in this object and optimised out; where isn't known.
-        MtxSetRotationXY_0041d2c0(0, 0, 0);
+        NuMtxSetRotationXY_unk(0, 0, 0);
     }
     NUVEC direction;
     f32 distance;

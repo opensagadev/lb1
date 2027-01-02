@@ -16,6 +16,7 @@
 #include "../gameapi/grapple_unk.h"
 #include "../nu2api/nu3d/nuspecial.h"
 #include "../nu2api/nucore/nustring.h"
+#include "../nu2api/numath/nutrig_mtx_unk.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx.h"
 #include "../nu2api/numath/nutrig_unk.h"
@@ -28,15 +29,6 @@
 static f32 NuSinApprox(i32 angle);
 static f32 NuCosApprox(i32 angle);
 static void NuVecZeroInline(f32 *v);
-
-void FUN_006921b0(NUMTX *m, i32 *a);
-
-static __declspec(noinline) void FUN_00502690(NUMTX *m, i32 x, i32 y) {
-    i32 a[3];
-    a[0] = x;
-    a[1] = y;
-    FUN_006921b0(m, a);
-}
 
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
@@ -337,7 +329,7 @@ void FortBloxHero_C_Update(WORLDINFO_s *world) {
             NuVecNorm(&g_unk009cd7f0, &g_unk009cd7f0);
             NuVecScale(&g_unk009cd7f0, &g_unk009cd7f0, g_unk009cd854);
             FindAnglesXY(&g_unk009cd7f0, 0, 0);
-            FUN_00502690((numtx_s *)g_unk009cd814, temp_xrot, temp_yrot);
+            NuMtxSetRotationXY_unk((numtx_s *)g_unk009cd814, temp_xrot, temp_yrot);
         }
     }
     if ((*(Unk00503f10View **)&g_unk009c9264[1]) != 0 && (*(Unk00503f10View **)&g_unk009c9264[1])->value == 1.0f) {
@@ -350,7 +342,7 @@ void FortBloxHero_C_Update(WORLDINFO_s *world) {
             NuVecNorm(&g_unk009cd7f0, &g_unk009cd7f0);
             NuVecScale(&g_unk009cd7f0, &g_unk009cd7f0, g_unk009cd854);
             FindAnglesXY(&g_unk009cd7f0, 0, 0);
-            FUN_00502690((numtx_s *)g_unk009cd814, temp_xrot, temp_yrot);
+            NuMtxSetRotationXY_unk((numtx_s *)g_unk009cd814, temp_xrot, temp_yrot);
         }
     }
     if (g_unk009c8fd0[1] == 0) {

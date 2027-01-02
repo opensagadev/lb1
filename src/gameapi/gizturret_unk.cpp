@@ -8,6 +8,7 @@
 #include "../nu2api/nucore/nulist.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nufloat.h"
+#include "../nu2api/numath/nutrig_mtx_unk.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx.h"
 #include "../nu2api/numath/numtx_api.h"
@@ -80,18 +81,9 @@ i32 GizmoBlowupGetNameTableId(char *name);
 i32 GizmoFileReadName(char *name);
 i32 BoltType_FindIDByName(char *name, struct BTWorld_s *world);
 
-void FUN_006921b0(numtx_s *m, i32 *a);
-
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 static f32 NuSinApprox(i32 angle);
 static f32 NuCosApprox(i32 angle);
-
-static void Unk_0065fa50(numtx_s *m, i32 x, i32 y) {
-    i32 a[3];
-    a[0] = x;
-    a[1] = y;
-    FUN_006921b0(m, a);
-}
 
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
@@ -884,7 +876,7 @@ void GizTurrets_Update(void *context, void *system_ptr, f32 frame_time) {
                                                                        &autoaim_target->collision_position, &autoaim_target->velocity,
                                                                        speed, &direction, NULL, player_controlled);
                                     FindAnglesXY(&direction, NULL, NULL);
-                                    Unk_0065fa50(&direction_matrix, temp_xrot, temp_yrot);
+                                    NuMtxSetRotationXY_unk(&direction_matrix, temp_xrot, temp_yrot);
                                 }
                                 i32 flags = turret->controller != NULL ? 4 : 2;
                                 if (muzzle != sound_muzzle) {

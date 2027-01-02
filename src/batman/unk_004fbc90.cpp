@@ -16,6 +16,7 @@
 #include "../gameapi/gizmoblowup_unk.h"
 #include "../gameapi/gizobstacle_unk.h"
 #include "../gameapi/gizturret_unk.h"
+#include "../nu2api/numath/nutrig_mtx_unk.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx.h"
 #include "../nu2api/numath/numtx_api.h"
@@ -58,16 +59,6 @@ static f32 NuSinApprox(i32 angle);
 static f32 NuCosApprox(i32 angle);
 
 struct numtx_s;
-void FUN_006921b0(numtx_s *m, i32 *a);
-
-static void FUN_004fbfe0(numtx_s *m, i32 x, i32 y) {
-    i32 angles[3];
-
-    angles[0] = x;
-    angles[1] = y;
-    FUN_006921b0(m, angles);
-}
-
 static void NuVec4Copy(f32 *dst, f32 *src);
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
@@ -82,7 +73,7 @@ static void NuMtxRotateYInline(f32 *m, i32 a);
 extern "C" void InitTorpedoPackets(void) {
     if (0) {
         // Called somewhere in this object and optimised out; where isn't known.
-        FUN_004fbfe0(0, 0, 0);
+        NuMtxSetRotationXY_unk(0, 0, 0);
         NuVec4Copy(0, 0);
     }
     memset(TorpedoPackets, 0, sizeof(TorpedoPackets));
