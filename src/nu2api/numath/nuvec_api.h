@@ -4,42 +4,31 @@
 
 #include "nuvec.h"
 
-f32 NuVecDist(NUVEC *v0, NUVEC *v1, NUVEC *d);
-f32 NuVecXZDist(NUVEC *v0, NUVEC *v1, NUVEC *d);
-f32 NuLineSegToPointDistSqrEx(NUVEC *start, NUVEC *end, NUVEC *point, NUVEC *closest);
-void NuVecRotateZ(NUVEC *out, NUVEC *v, i32 angle);
-void NuVecNeg(NUVEC *out, NUVEC *v);
-void NuVecAdd(NUVEC *out, NUVEC *a, NUVEC *b);
-void NuVecSub(NUVEC *out, NUVEC *a, NUVEC *b);
-void NuVecScale(NUVEC *out, NUVEC *v, float s);
 #ifdef __cplusplus
 extern "C" {
 #endif
+    f32 NuVecDist(NUVEC *v0, NUVEC *v1, NUVEC *d);
+    void NuVecRotateZ(NUVEC *out, NUVEC *v, i32 angle);
+    void NuVecAdd(NUVEC *out, NUVEC *a, NUVEC *b);
+    void NuVecSub(NUVEC *out, NUVEC *a, NUVEC *b);
+    void NuVecScale(NUVEC *out, NUVEC *v, float s);
     void NuVecAddScale(NUVEC *v, NUVEC *v0, NUVEC *v1, f32 k);
     void NuVecCross(NUVEC *out, const NUVEC *left, const NUVEC *right);
+    float NuVecNorm(NUVEC *out, NUVEC *v);
+    void NuVecRotateY(NUVEC *v, NUVEC *v0, i32 a);
 #ifdef __cplusplus
 }
 #endif
+
+f32 NuVecXZDist(NUVEC *v0, NUVEC *v1, NUVEC *d);
+f32 NuLineSegToPointDistSqrEx(NUVEC *start, NUVEC *end, NUVEC *point, NUVEC *closest);
+void NuVecNeg(NUVEC *out, NUVEC *v);
 float NuVecDot(NUVEC *a, NUVEC *b);
 void NuVecMax(NUVEC *v, NUVEC *v0, NUVEC *v1);
 void NuVecMin(NUVEC *v, NUVEC *v0, NUVEC *v1);
 float NuVecMagSqr(NUVEC *v);
-#ifdef __cplusplus
-extern "C" {
-#endif
-    float NuVecNorm(NUVEC *out, NUVEC *v);
-#ifdef __cplusplus
-}
-#endif
 void NuVecSurfaceNormal(NUVEC *out, NUVEC *a, NUVEC *b, NUVEC *c);
 float NuVecDistSqr(NUVEC *a, NUVEC *b, NUVEC *d);
 float NuVecXZDistSqr(NUVEC *a, NUVEC *b, NUVEC *d);
 void NuVecLerp(NUVEC *out, NUVEC *left, NUVEC *right, f32 t);
 void NuVecRotateX(NUVEC *v, NUVEC *v0, i32 a);
-#ifdef __cplusplus
-extern "C" {
-#endif
-    void NuVecRotateY(NUVEC *v, NUVEC *v0, i32 a);
-#ifdef __cplusplus
-}
-#endif

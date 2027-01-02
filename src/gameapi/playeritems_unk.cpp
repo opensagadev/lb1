@@ -427,10 +427,10 @@ __declspec(noinline) PLAYERITEMTYPE_s *PlayerItemType_FindFromIx(i32 ix) {
     return 0;
 }
 
-i32 NuFParGetLine(NUFPAR *parser);
-i32 NuFParGetWord(NUFPAR *parser);
-f32 NuFParGetFloat(NUFPAR *parser);
-i32 NuFParGetInt(NUFPAR *parser);
+extern "C" i32 NuFParGetLine(NUFPAR *parser);
+extern "C" i32 NuFParGetWord(NUFPAR *parser);
+extern "C" f32 NuFParGetFloat(NUFPAR *parser);
+extern "C" i32 NuFParGetInt(NUFPAR *parser);
 i16 DefinedLocators_FindIX(char *name);
 
 #define Unk5ee1e0Init(l)                                                                                                                   \
@@ -2019,7 +2019,7 @@ void LightList_DestroyAll(LightList005f2800 *list) {
     }
 }
 
-i32 NuCameraClipTestExtents(nuvec_s *min, nuvec_s *max, numtx_s *m, f32 r, i32 z);
+extern "C" i32 NuCameraClipTestExtents(nuvec_s *min, nuvec_s *max, numtx_s *m, f32 r, i32 z);
 
 struct Unk00492cb0 {
     u32 f0;
@@ -3991,8 +3991,8 @@ void Text3DEx(char *text, f32 x, f32 y, f32 z, f32 sx, f32 sy, f32 sz, u32 align
 i32 FUN_0073c960(f64 v);
 void Text3DEx(char *text, f32 x, f32 y, f32 z, f32 sx, f32 sy, f32 sz, u32 alignment, u32 red, u32 green, u32 blue, u8 alpha);
 static f32 NuSinApprox(i32 angle);
-i32 NuFParGetLine(NUFPAR *parser);
-i32 NuFParGetWord(NUFPAR *parser);
+extern "C" i32 NuFParGetLine(NUFPAR *parser);
+extern "C" i32 NuFParGetWord(NUFPAR *parser);
 
 struct nuvec_s;
 extern i32 HIGHGAMEOBJECT;

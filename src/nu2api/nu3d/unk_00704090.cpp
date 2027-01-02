@@ -2411,11 +2411,11 @@ struct Unk707d70Mtx {
     f32 f[16];
 };
 
-void NuMtxSetIdentity(numtx_s *m);
+extern "C" void NuMtxSetIdentity(numtx_s *m);
 void NuMtxInv(numtx_s *m, numtx_s *m0);
 
 void NuMtxTranspose(numtx_s *m, numtx_s *m0);
-void NuVecMtxRotate(nuvec_s *out, nuvec_s *v, numtx_s *m);
+extern "C" void NuVecMtxRotate(nuvec_s *out, nuvec_s *v, numtx_s *m);
 numtx_s *NuMtxMulH(numtx_s *out, const numtx_s *a, const numtx_s *b);
 void NuMtxInvH(numtx_s *mi, const numtx_s *m0);
 

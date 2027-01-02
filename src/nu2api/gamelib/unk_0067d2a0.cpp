@@ -31,8 +31,8 @@ extern "C" void DebReAlloc(DEBRISKEY *key, i32 particle_count);
 extern "C" void DebReAlloc2(DEBRISKEY *key);
 extern "C" void FUN_006eea30(DEBRIS_INFO *effect);
 extern "C" int qrand(void);
-void NuTimeBarSlotBegin(i32 bar, i32 slot, i32 value);
-i32 NuTimeBarSlotEnd(i32 bar, i32 slot);
+extern "C" void NuTimeBarSlotBegin(i32 bar, i32 slot, i32 value);
+extern "C" i32 NuTimeBarSlotEnd(i32 bar, i32 slot);
 
 extern f32 g_debrisSetterF32;
 extern DEBRIS_INFO **debtab;

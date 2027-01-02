@@ -1256,7 +1256,7 @@ static void GizActions_CanTakeOver(GIZFLOW *flow, FLOWBOX *box, char **params, i
 }
 
 int NuSpecialExistsFn(nuhspecial_s *sp);
-nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp);
+extern "C" nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp);
 
 static void GizActions_SetRailSpecial(void *flow, void *box, char **params, i32 count) {
     char *name = 0;

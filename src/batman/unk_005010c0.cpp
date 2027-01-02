@@ -51,8 +51,8 @@ extern f32 g_unk0095ed30;
 extern f32 g_unk0095ed34;
 struct nuhspecial_s;
 i32 NuSpecialExistsFn(nuhspecial_s *sp);
-numtx_s *NuSpecialGetMtx(nuhspecial_s *sp);
-nuvec_s *NuSpecialGetPos(nuhspecial_s *sp);
+extern "C" numtx_s *NuSpecialGetMtx(nuhspecial_s *sp);
+extern "C" nuvec_s *NuSpecialGetPos(nuhspecial_s *sp);
 
 struct World00501100 {
     char pad0[0x140];

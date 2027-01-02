@@ -165,13 +165,13 @@ char *Text_GetLanguagePath(i32 language) {
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/nufile/nufpar.h"
 
-NUFPAR *NuFParCreate(char *filename);
-i32 NuFParGetLine(NUFPAR *parser);
+extern "C" NUFPAR *NuFParCreate(char *filename);
+extern "C" i32 NuFParGetLine(NUFPAR *parser);
 i32 NuFParGetLineW(NUFPAR *parser);
-i32 NuFParGetWord(NUFPAR *parser);
+extern "C" i32 NuFParGetWord(NUFPAR *parser);
 i32 NuFParGetWordW(NUFPAR *parser);
-i32 NuFParGetInt(NUFPAR *parser);
-void NuFParDestroy(NUFPAR *parser);
+extern "C" i32 NuFParGetInt(NUFPAR *parser);
+extern "C" void NuFParDestroy(NUFPAR *parser);
 int NuStrLenW(const unsigned short *s);
 unsigned char *NuUTF8CharFromUnicode(unsigned char *dst, unsigned short c);
 
@@ -544,7 +544,7 @@ void TextCrawl_Init(TEXTCRAWL *crawl, i32 id, i32 reset) {
 struct MISSIONSYS_s;
 
 struct MISSIONDATA_s *Mission_Active(MISSIONSYS_s *ms);
-NUMTX *NuCameraGetMtx(void);
+extern "C" NUMTX *NuCameraGetMtx(void);
 void NuQFntSet(VUFNT *font);
 void NuQFntSetMtx(VUFNT *font, NUMTX *mtx);
 void NuQFntPushPrintMode(u32 mode);

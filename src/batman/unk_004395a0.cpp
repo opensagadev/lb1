@@ -355,10 +355,10 @@ struct MtlView439e00 {
     u16 s74;
 };
 
-numtl_s *NuMtlCreateEx3D(i32 count, u32 plane);
-void NuMtlUpdate(numtl_s *mtl);
-void NuMtlDestroy(struct MtlFlags *material);
-int NuTexRead(char *path, struct Unk6e6030Tex **cursor, void *buf_end);
+extern "C" numtl_s *NuMtlCreateEx3D(i32 count, u32 plane);
+extern "C" void NuMtlUpdate(numtl_s *mtl);
+extern "C" void NuMtlDestroy(struct MtlFlags *material);
+extern "C" int NuTexRead(char *path, struct Unk6e6030Tex **cursor, void *buf_end);
 
 void InitRippleMtl(char *name, MtlView439e00 **out, variptr_u *buf, void **tex) {
     i32 *cursor = (i32 *)buf;

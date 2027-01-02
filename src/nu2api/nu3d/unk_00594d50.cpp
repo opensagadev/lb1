@@ -41,14 +41,14 @@ struct SubEntry00594da0 {
 struct SubPos00594da0 {
     i32 v[5];
 };
-struct nufpar_s *NuFParCreate(char *filename);
+extern "C" struct nufpar_s *NuFParCreate(char *filename);
 void NuFParGetPos(struct nufpar_s *parser, struct nufparpos_s *position);
 void NuFParSetPos(struct nufpar_s *parser, struct nufparpos_s *position);
-int NuFParGetLine(struct nufpar_s *parser);
-int NuFParGetWord(struct nufpar_s *parser);
+extern "C" int NuFParGetLine(struct nufpar_s *parser);
+extern "C" int NuFParGetWord(struct nufpar_s *parser);
 float NuFParGetFloatRDP(struct nufpar_s *parser);
 struct nufpar_s;
-void NuFParDestroy(nufpar_s *p);
+extern "C" void NuFParDestroy(nufpar_s *p);
 int NuStrICmp(const char *a, const char *b);
 int NuStrLen(const char *s);
 int NuStrCpy(char *dst, const char *src);

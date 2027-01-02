@@ -959,7 +959,7 @@ i32 LineIntersectCircle(NUVEC *origin, NUVEC *direction, NUVEC *center, f32 radi
     return 0;
 }
 
-f32 NuVecDist(nuvec_s *v0, nuvec_s *v1, nuvec_s *d);
+extern "C" f32 NuVecDist(nuvec_s *v0, nuvec_s *v1, nuvec_s *d);
 
 // from saga-pc legoapi/utilities.cpp
 void MoveSplinePosition(SPLINEPOS_s *position, f32 distance) {
@@ -1348,7 +1348,7 @@ void *GameBufferAlloc(variptr_u *buf, variptr_u *buf_end, i32 size) {
 }
 
 numtx_s *NuSpecialGetInstanceMtx(nuhspecial_s *special);
-nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp);
+extern "C" nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp);
 // Names after saga (0x7378c0, 0x72d8c0).
 void NuAnimData2CalcMatrix(i32 a, i32 b, f32 c, i32 d);
 void NuSpecialUpdate(nuhspecial_s *special);
@@ -1513,13 +1513,13 @@ WORLDINFO_s *WorldInfo_CurrentlyActive(void);
 
 int NuSpecialDrawAt(nuhspecial_s *sp, numtx_s *mtx);
 // Names after saga (0x716370, 0x6edd40).
-numtx_s *NuCameraGetMtx(void);
+extern "C" numtx_s *NuCameraGetMtx(void);
 i32 NuSpecialDrawAtAlpha(nuhspecial_s *handle, numtx_s *matrix, f32 alpha);
 
-NUFPAR *NuFParCreate(char *filename);
-i32 NuFParGetLine(NUFPAR *parser);
-i32 NuFParGetWord(NUFPAR *parser);
-void NuFParDestroy(NUFPAR *parser);
+extern "C" NUFPAR *NuFParCreate(char *filename);
+extern "C" i32 NuFParGetLine(NUFPAR *parser);
+extern "C" i32 NuFParGetWord(NUFPAR *parser);
+extern "C" void NuFParDestroy(NUFPAR *parser);
 // Name after saga (0x712170).
 NuTexAnmProg *NuTexAnimProgReadScript(char *path, variptr_u *buffer, variptr_u end, i32 fps);
 
@@ -1673,8 +1673,8 @@ i32 DrawPanel3DObjectMtxNoAlpha(nuhspecial_s *special, numtx_s *matrix) {
 
 // Names after saga (0x727d40, 0x727d80).
 numtl_s *NuMtlCreate(i32 count);
-numtl_s *NuMtlCreate3D(i32 count);
-void NuMtlUpdate(numtl_s *mtl);
+extern "C" numtl_s *NuMtlCreate3D(i32 count);
+extern "C" void NuMtlUpdate(numtl_s *mtl);
 
 struct DcoObjTab {
     u8 pad0;

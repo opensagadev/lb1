@@ -6737,7 +6737,7 @@ struct nuhspecial_s;
 typedef numtx_s DrawMtx;
 int NuSpecialExistsFn(nuhspecial_s *sp);
 extern "C" void NuSpecialSetVisibility(nuhspecial_s *sp, i32 visible);
-DrawMtx *NuSpecialGetDrawMtx(nuhspecial_s *sp);
+extern "C" DrawMtx *NuSpecialGetDrawMtx(nuhspecial_s *sp);
 void NuSpecialSetDrawMtx(nuhspecial_s *special_, numtx_s *mtx);
 void NuSpecialUpdate(nuhspecial_s *sp);
 

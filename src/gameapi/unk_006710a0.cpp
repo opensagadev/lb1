@@ -63,7 +63,7 @@ numtl_s *GetPauseRndrMtl(void); // returns the pause/still-screen material
 i32 NuRndrBeginScene(i32 flags);
 void NuRndrClear(i32 clear_flags, i32 background_colour, f32 alpha);
 void NuRndrGradRectUV2di(i32 x, i32 y, i32 w, i32 h, f32 u0, f32 v0, f32 u1, f32 v1, u32 *colours, numtl_s *material);
-void NuRndrEndScene();
+extern "C" void NuRndrEndScene();
 
 extern numtl_s *g_unk00a96cf0; // fade material
 extern i32 g_unk00a96d34;

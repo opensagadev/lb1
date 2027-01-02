@@ -1846,7 +1846,7 @@ struct Unk720ef0Special {
     Unk720ef0Disp *disp;
 };
 
-void NuVecMtxTransform(nuvec_s *out, nuvec_s *v, numtx_s *m);
+extern "C" void NuVecMtxTransform(nuvec_s *out, nuvec_s *v, numtx_s *m);
 void FUN_006f1b90(Unk720ef0Special *special, NUMTX *m);
 
 static __declspec(noinline) void Unk720ef0Abs(NUVEC4 *destination, NUVEC4 *source) {
@@ -2506,7 +2506,7 @@ static __forceinline void *DisplayListItemGetNext(NUDISPLAYLISTITEM *item) {
 #define DisplayListSetShadowCasterFlagPS(first, last, shadow) Unk_006f1ca0((Unk006f1ca0Obj *)(first), (i32)(last), shadow)
 struct PartList_s;
 void FUN_006f4d30(PartList_s *list, void *state);
-i32 NuCameraClipTestExtents(NUVEC *min, NUVEC *max, NUMTX *world, f32 far_clip, i32 clip_screen);
+extern "C" i32 NuCameraClipTestExtents(NUVEC *min, NUVEC *max, NUMTX *world, f32 far_clip, i32 clip_screen);
 
 // The fields NuDisplayListBurstRndrSpecial reads.
 struct Unk721a30ClipObject { // size 0xc

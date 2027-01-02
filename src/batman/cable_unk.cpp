@@ -561,7 +561,7 @@ struct Unk5ff8f0Mtl;
 extern Unk5ff8f0Mtl *g_unk00ac95b0;
 struct SHADOWMTL_s;
 extern SHADOWMTL_s *SolidMtl3D;
-f32 NuFmin(f32 a, f32 b);
+extern "C" f32 NuFmin(f32 a, f32 b);
 i32 NuRndrLine3d(struct RndrVtx3d_s *vertices, void *material, void *matrix);
 void NuLgtLaser(i32 type, f32 sizew, f32 sizel, f32 sizewab, nuvec_s *pos, nuvec_s *dir, i32 col, f32 endw, f32 len);
 void FUN_005ffa20(nuvec_s *a, nuvec_s *b, f32 amount, void *material, f32 t, f32 g, f32 spacing, f32 scale);

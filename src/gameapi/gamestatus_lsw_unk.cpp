@@ -141,7 +141,7 @@ struct nuvec_s;
 struct vufnt_s;
 typedef struct vufnt_s VUFNT;
 void NuQFntSetJustifiedTolerances(f32 squash, f32 stretch);
-numtx_s *NuCameraGetMtx(void);
+extern "C" numtx_s *NuCameraGetMtx(void);
 void NuQFntSet(VUFNT *font);
 void NuQFntSetMtx(VUFNT *font, struct numtx_s *mtx);
 void NuQFntPushPrintMode(u32 mode);
@@ -1566,7 +1566,7 @@ extern const i32 g_unk0085ad44;
 extern i32 GAMEDEMO;
 extern i32 g_unk0095f30c;
 float NuFmod(float a, float b);
-void NuRndrEndScene(void);
+extern "C" void NuRndrEndScene(void);
 i32 NuRndrBeginScene(i32);
 extern "C" void Text3D(char *text, f32 x, f32 y, f32 z, f32 x_scale, f32 y_scale, f32 z_scale, u32 alignment, u8 red, u8 green, u8 blue);
 i32 DrawPanel3DObjectNoAlpha(f32 x, f32 y, f32 z, f32 scale_x, f32 scale_y, f32 scale_z, u16 rotate_x, u16 rotate_y, u16 rotate_z,

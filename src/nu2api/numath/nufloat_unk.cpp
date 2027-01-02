@@ -25,11 +25,11 @@ f32 NuFrsqrt(f32 f) {
     return 1.0f / (f32)sqrt((f64)f);
 }
 
-f32 NuFmax(f32 a, f32 b) {
+extern "C" f32 NuFmax(f32 a, f32 b) {
     return a > b ? a : b;
 }
 
-f32 NuFmin(f32 a, f32 b) {
+extern "C" f32 NuFmin(f32 a, f32 b) {
     return a < b ? a : b;
 }
 

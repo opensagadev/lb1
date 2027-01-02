@@ -105,10 +105,10 @@ static __forceinline i32 Unk5e7680InRange(f32 t, const Unk5e7680Ent *e, f32 firs
     return 0;
 }
 
-struct nufpar_s *NuFParCreate(char *filename);
-int NuFParGetLine(struct nufpar_s *parser);
-int NuFParGetWord(struct nufpar_s *parser);
-void NuFParDestroy(struct nufpar_s *p_);
+extern "C" struct nufpar_s *NuFParCreate(char *filename);
+extern "C" int NuFParGetLine(struct nufpar_s *parser);
+extern "C" int NuFParGetWord(struct nufpar_s *parser);
+extern "C" void NuFParDestroy(struct nufpar_s *p_);
 extern i32 ActionFromName(const char *name);
 
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);

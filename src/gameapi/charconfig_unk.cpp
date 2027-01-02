@@ -745,8 +745,8 @@ char *GCData_FindName(char *name) {
 }
 
 NUFPAR *NuFParOpen(int file_handle);
-i32 NuFParGetLine(NUFPAR *parser);
-i32 NuFParGetWord(NUFPAR *parser);
+extern "C" i32 NuFParGetLine(NUFPAR *parser);
+extern "C" i32 NuFParGetWord(NUFPAR *parser);
 void NuFParClose(NUFPAR *parser);
 void *GameBufferAlloc(variptr_u *buf, variptr_u *buf_end, i32 size);
 
@@ -801,7 +801,7 @@ i16 DefinedLocators_FindIX(char *name) {
 }
 
 NUFPAR *NuFParCreateMem(char *name, char *buffer, i32 bufferSize);
-void NuFParDestroy(NUFPAR *parser);
+extern "C" void NuFParDestroy(NUFPAR *parser);
 i32 Text_StripComments(char *text, char *destination, i32 separators);
 i32 CharIDFromName(char *name);
 
@@ -844,7 +844,7 @@ i32 Unk_00620c00(void) {
     return 0;
 }
 
-i32 NuFParGetInt(NUFPAR *parser);
+extern "C" i32 NuFParGetInt(NUFPAR *parser);
 
 void CC_name_id(NUFPAR *parser) {
     CCS.character->name_id = NuFParGetInt(parser);
@@ -852,11 +852,11 @@ void CC_name_id(NUFPAR *parser) {
 
 static inline f32 NuFabsU(f32 f);
 
-f32 NuFParGetFloat(NUFPAR *parser);
+extern "C" f32 NuFParGetFloat(NUFPAR *parser);
 
-f32 NuFParGetFloat(NUFPAR *parser);
+extern "C" f32 NuFParGetFloat(NUFPAR *parser);
 
-f32 NuFParGetFloat(NUFPAR *parser);
+extern "C" f32 NuFParGetFloat(NUFPAR *parser);
 
 void CC_mass(NUFPAR *parser) {
     CCS.character->scaled_radius = NuFParGetFloat(parser);
@@ -1053,7 +1053,7 @@ void CC_bsa_always(NUFPAR *parser) {
     CCS.flags |= 2;
 }
 
-i32 NuFParGetWord(NUFPAR *parser);
+extern "C" i32 NuFParGetWord(NUFPAR *parser);
 int NuAToI(const char *s);
 
 static void ParseFlagOnOff(CHARACTERANIM_s *t, u32 mask, NUFPAR *parser) {
@@ -1065,7 +1065,7 @@ static void ParseFlagOnOff(CHARACTERANIM_s *t, u32 mask, NUFPAR *parser) {
     }
 }
 
-i32 NuFParGetLine(NUFPAR *parser);
+extern "C" i32 NuFParGetLine(NUFPAR *parser);
 
 struct APIDEBRISSYS_s;
 i32 FindGameDebris(APIDEBRISSYS_s *debris_sys, char *name);
@@ -1816,10 +1816,10 @@ void CC_backpack_locators(NUFPAR *parser) {
 
 i16 DefinedLocators_FindIX(char *name);
 f32 Unk006207d0(i32 angle);
-i32 NuFParPushCom(nufpar_s *parser, void *commands);
-i32 NuFParGetLine(NUFPAR *parser);
-i32 NuFParInterpretWord(NUFPAR *parser);
-void NuFParPopCom(NUFPAR *parser);
+extern "C" i32 NuFParPushCom(nufpar_s *parser, void *commands);
+extern "C" i32 NuFParGetLine(NUFPAR *parser);
+extern "C" i32 NuFParInterpretWord(NUFPAR *parser);
+extern "C" void NuFParPopCom(NUFPAR *parser);
 
 // parser arrives in esi (static custom convention)
 static i32 ParseStreakCol(NUFPAR *parser) {
@@ -3196,8 +3196,8 @@ struct AnimIncSlot {
 };
 
 extern char ConfigBuffer[];
-NUFPAR *NuFParCreate(char *filename);
-void NuFParDestroy(NUFPAR *parser);
+extern "C" NUFPAR *NuFParCreate(char *filename);
+extern "C" void NuFParDestroy(NUFPAR *parser);
 NUFPAR *NuFParCreateMem(char *name, char *buffer, i32 buffer_size);
 extern "C" i32 NuFileLoadBuffer(char *filepath, void *buf, i32 buf_size);
 i32 Text_StripComments(char *text, char *dest, i32 separators);
@@ -3335,8 +3335,8 @@ extern char MiniBuffer[32768];
 i32 CharIDFromName(char *name);
 char *GCData_FindName(char *name);
 i32 NuFParPushCom2(NUFPAR *parser, void *commands, void *commands2);
-i32 NuFParInterpretWord(NUFPAR *parser);
-void NuFParDestroy(NUFPAR *parser);
+extern "C" i32 NuFParInterpretWord(NUFPAR *parser);
+extern "C" void NuFParDestroy(NUFPAR *parser);
 void Unk_00620750(void);
 
 static i32 FUN_00628a40(i32 character_id, i32 source_id, char *directory, char *filename, VARIPTR *arena, VARIPTR *arena_end, i32 permanent,

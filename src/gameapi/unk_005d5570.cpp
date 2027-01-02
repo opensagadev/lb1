@@ -415,7 +415,7 @@ extern "C" void FullReflect(NUVEC *normal, NUVEC *movement, NUVEC *result);
 extern "C" i32 NewRayCastGetImpactTerrainType(void);
 extern "C" void NewRayCastGetImpactNormal(NUVEC *normal);
 f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height, i32 flags);
-void NuVecRotateZ(NUVEC *out, NUVEC *v, i32 a);
+extern "C" void NuVecRotateZ(NUVEC *out, NUVEC *v, i32 a);
 void GameAntinode_FindGridPosition(WORLDINFO_s *world, nuvec_s *node, f32 a, f32 b, u8 *c, u8 *d, u8 *e, u8 *f);
 void PushAway(NUVEC *pos, f32 a, i32 b, i32 c, i32 d, i32 e, i32 f, f32 g, i32 h);
 struct GIZMOBLOWUP_s *FindNearestGizmoBlowUpRadius(WORLDINFO_s *world, f32 *pos, f32 radius);

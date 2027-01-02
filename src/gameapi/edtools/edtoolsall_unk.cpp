@@ -137,9 +137,9 @@ int NuFileAlign(int file, int mask);
 
 __int64 NuFileSeek(int file, __int64 offset, int whence);
 
-NUMTL *NuMtlCreate3D(i32 count);
+extern "C" NUMTL *NuMtlCreate3D(i32 count);
 
-void NuMtlUpdate(NUMTL *mtl);
+extern "C" void NuMtlUpdate(NUMTL *mtl);
 
 char *NuStrRChr(char *s, char c);
 
@@ -147,7 +147,7 @@ void FUN_006f5c90(u32 primitive_type, u32 vertex_format, struct PrimMtl *materia
 
 extern "C" void NuVecRotateY(nuvec_s *v, nuvec_s *v0, i32 a);
 
-void NuMtxTranslate(NUMTX *m, nuvec_s *v);
+extern "C" void NuMtxTranslate(NUMTX *m, nuvec_s *v);
 
 void NuMtxTranslateNeg(NUMTX *m, nuvec_s *v);
 
@@ -157,7 +157,7 @@ void Unk00797be0(NUMTX *matrix, f32 half_height, f32 radius, f32 top_radius, i32
 
 void NuVecRotateX(nuvec_s *v, nuvec_s *v0, i32 a);
 
-void NuVecRotateZ(nuvec_s *v, nuvec_s *v0, i32 a);
+extern "C" void NuVecRotateZ(nuvec_s *v, nuvec_s *v0, i32 a);
 
 // LB1 draw-range test on a point (camera distance against a threshold).
 i32 Unk796980(nuvec_s *point);
@@ -167,13 +167,13 @@ void Unk00796c70(NUVEC *a, NUVEC *b, i32 colour);
 
 i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *dest, char *name, i32 flags);
 
-char *NuSpecialGetName(nuhspecial_s *sp);
+extern "C" char *NuSpecialGetName(nuhspecial_s *sp);
 
 extern "C" void *NuSpecialGetMtl(nuhspecial_s *special, i32 index);
 
 extern "C" void NuSpecialSetVisibility(nuhspecial_s *sp, i32 visible);
 
-numtx_s *NuSpecialGetMtx(nuhspecial_s *sp);
+extern "C" numtx_s *NuSpecialGetMtx(nuhspecial_s *sp);
 
 void NuSpecialSetMtx(nuhspecial_s *sp, numtx_s *matrix);
 
@@ -181,7 +181,7 @@ void NuSpecialSetDrawMtx(nuhspecial_s *sp, numtx_s *matrix);
 
 void NuSpecialSetDrawPos(nuhspecial_s *sp, nuvec_s *position);
 
-nuvec_s *NuSpecialGetPos(nuhspecial_s *sp);
+extern "C" nuvec_s *NuSpecialGetPos(nuhspecial_s *sp);
 
 nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp);
 
@@ -189,7 +189,7 @@ i32 NuSpecialExistsFn(nuhspecial_s *sp);
 
 i32 NuSpecialNumMtls(nuhspecial_s *special);
 
-i32 NuSpecialGetVisibilityFn(nuhspecial_s *sp);
+extern "C" i32 NuSpecialGetVisibilityFn(nuhspecial_s *sp);
 
 void NuSpecialGetRadius(nuhspecial_s *sp, NUVEC *centre, f32 *radius);
 
@@ -199,7 +199,7 @@ void NuSpecialSetCollision(nuhspecial_s *sp, i32 on);
 
 i32 NuSpecialDrawAt(nuhspecial_s *sp, numtx_s *matrix);
 
-numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
+extern "C" numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
 
 f32 BezierLineLength(VuVec &start, VuVec &first_control, VuVec &end, VuVec &second_control);
 
@@ -247,9 +247,9 @@ void NuSpecialSetAppData(nuhspecial_s *sp, void *data);
 
 extern "C" void NuSpecialSetVisibility(nuhspecial_s *sp, i32 on);
 
-i32 NuGScnNumSpecials(struct nugscn_s *scene_);
+extern "C" i32 NuGScnNumSpecials(struct nugscn_s *scene_);
 
-void NuGScnGetSpecial(nuhspecial_s *out_, struct nugscn_s *scene_, i32 idx);
+extern "C" void NuGScnGetSpecial(nuhspecial_s *out_, struct nugscn_s *scene_, i32 idx);
 
 i32 BezierLinePos(VuVec &result, VuVec &start, VuVec &first_control, VuVec &end, VuVec &second_control, f32 t);
 

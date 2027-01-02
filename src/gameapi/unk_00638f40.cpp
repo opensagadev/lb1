@@ -15,14 +15,14 @@
 
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
-i32 NuFParGetLine(NUFPAR *parser);
-i32 NuFParGetWord(NUFPAR *parser);
+extern "C" i32 NuFParGetLine(NUFPAR *parser);
+extern "C" i32 NuFParGetWord(NUFPAR *parser);
 
 NUFPAR *NuFParCreateMem(char *name, char *buffer, i32 bufferSize);
-i32 NuFParGetLine(NUFPAR *parser);
-i32 NuFParGetWord(NUFPAR *parser);
+extern "C" i32 NuFParGetLine(NUFPAR *parser);
+extern "C" i32 NuFParGetWord(NUFPAR *parser);
 i32 CharIDFromName(char *name);
-void NuFParDestroy(NUFPAR *parser);
+extern "C" void NuFParDestroy(NUFPAR *parser);
 
 // from saga legoapi/characters/core/charplatforms.cpp
 void CharPlatforms_Configure(WORLDINFO_s *world, char *config) {
@@ -104,7 +104,7 @@ struct Unk6390d0Sys {
 
 extern i32 HIGHGAMEOBJECT;
 extern "C" i32 FindPlatInst(i32 instance);
-extern i32 NuSpecialGetInstanceix(nuhspecial_s *handle);
+extern "C" i32 NuSpecialGetInstanceix(nuhspecial_s *handle);
 extern "C" void NuSpecialSetVisibility(nuhspecial_s *special, i32 visible);
 GameObject_s *FindGameObject(i32 character_id, u32 required_flags, i32 alive_only, i32 vehicle_only, i32 non_level_only);
 
@@ -137,7 +137,7 @@ void FUN_006390d0(Unk6390d0Sys *sys) {
     }
 }
 
-extern numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
+extern "C" numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
 extern void NuSpecialUpdate(nuhspecial_s *sp);
 
 void FUN_00639180(Unk6390d0Sys *sys) {

@@ -301,9 +301,9 @@ void Grapples_Reset(void *world_ptr, void *unused, void *progress_ptr) {
 }
 
 numtl_s *NuMtlCreate(i32 count);
-void NuMtlUpdate(numtl_s *mtl);
-void NuMtlDestroy(struct MtlFlags *material);
-int NuTexRead(char *path, struct Unk6e6030Tex **cursor, void *buf_end);
+extern "C" void NuMtlUpdate(numtl_s *mtl);
+extern "C" void NuMtlDestroy(struct MtlFlags *material);
+extern "C" int NuTexRead(char *path, struct Unk6e6030Tex **cursor, void *buf_end);
 
 struct Unk5a9810Inner {
     char pad0[0xa0];
@@ -510,7 +510,7 @@ GRAPPLE_s *FUN_005a9b60(WORLDINFO_s *obj, nuvec_s *pos) {
     }
     return found;
 }
-struct numtl_s *NuMtlCreate3D(i32 count);
+extern "C" struct numtl_s *NuMtlCreate3D(i32 count);
 
 GIZMO *AddGizmo(GIZMOSYS_s *gizmo_sys, i32 type_id, char *name, void *object);
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
@@ -2192,9 +2192,9 @@ i32 FUN_005adae0(GameObject_s *t) {
 }
 
 i32 FUN_0073c960(f32 v);
-void NuVecSub(nuvec_s *out, nuvec_s *a, nuvec_s *b);
+extern "C" void NuVecSub(nuvec_s *out, nuvec_s *a, nuvec_s *b);
 extern "C" f32 NuVecNorm(nuvec_s *out, nuvec_s *v);
-void NuVecScale(nuvec_s *out, nuvec_s *v, f32 s);
+extern "C" void NuVecScale(nuvec_s *out, nuvec_s *v, f32 s);
 
 void FUN_005adb40(GameObject_s *self, nuvec_s *out) {
     GRAPPLE *tgt = self->grapple;

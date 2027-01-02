@@ -131,7 +131,7 @@ i32 InteractiveDisplay::Unk005c3eb0(WORLDINFO_s *world) {
     return 1;
 }
 
-void NuMtlUpdate(numtl_s *mtl);
+extern "C" void NuMtlUpdate(numtl_s *mtl);
 
 void InteractiveDisplay::Unk005c3f00(const VuVec &v) {
     v100.x = v.x;
@@ -958,7 +958,7 @@ void InteractiveDisplay::UpdateBackgroundAlpha(f32 dt) {
     f234 = 1.0f;
 }
 
-nuvec_s *NuSpecialGetPos(nuhspecial_s *sp);
+extern "C" nuvec_s *NuSpecialGetPos(nuhspecial_s *sp);
 
 void InteractiveDisplay::UpdateGameCamera(nuvec_s &pos, nuvec_s &target) {
     IDVEC2_s v;
@@ -1112,7 +1112,7 @@ void InteractiveDisplay::Render() {
 }
 
 extern "C" void NuSpecialGetBounds(nuhspecial_s *special, nuvec_s *min, nuvec_s *max);
-extern numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
+extern "C" numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
 void GetUnk716ab0(nuvec_s *out);
 
 struct IDU4 {

@@ -188,12 +188,12 @@ typedef struct nugscn_s NUGSCN;
 
 NUFPAR *NuFParCreateMem(char *name, char *buffer, i32 size);
 i32 NuFParPushComCTX(NUFPAR *parser, void *commands);
-i32 NuFParGetLine(NUFPAR *parser);
-i32 NuFParGetWord(NUFPAR *parser);
-i32 NuFParGetInt(NUFPAR *parser);
-f32 NuFParGetFloat(NUFPAR *parser);
+extern "C" i32 NuFParGetLine(NUFPAR *parser);
+extern "C" i32 NuFParGetWord(NUFPAR *parser);
+extern "C" i32 NuFParGetInt(NUFPAR *parser);
+extern "C" f32 NuFParGetFloat(NUFPAR *parser);
 i32 NuFParInterpretWordCTX(NUFPAR *parser, void *ctx);
-void NuFParDestroy(NUFPAR *parser);
+extern "C" void NuFParDestroy(NUFPAR *parser);
 
 NUGSCN *sockpar_scene = 0;
 SOCK *sockpar_sock = 0;
@@ -1431,7 +1431,7 @@ struct SockParContext {
     SOCK *sock;        // 0x0c
 };
 
-void NuFParPopCom(NUFPAR *parser);
+extern "C" void NuFParPopCom(NUFPAR *parser);
 // Empty (folded) in this build; the call still passes the file name.
 void Unk_0067e220(void);
 

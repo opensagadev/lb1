@@ -87,14 +87,14 @@ extern GIZFORCE_s *GizForceSFX_force;
 extern NUFPCOMJMP GizForceSFX_ConfigKeywords[];
 
 NUFPAR *NuFParCreateMem(char *name, char *buffer, i32 bufferSize);
-i32 NuFParPushCom(nufpar_s *parser, void *commands);
-i32 NuFParGetLine(NUFPAR *parser);
-i32 NuFParGetWord(NUFPAR *parser);
-i32 NuFParInterpretWord(NUFPAR *parser);
-void NuFParPopCom(NUFPAR *parser);
-void NuFParDestroy(NUFPAR *parser);
+extern "C" i32 NuFParPushCom(nufpar_s *parser, void *commands);
+extern "C" i32 NuFParGetLine(NUFPAR *parser);
+extern "C" i32 NuFParGetWord(NUFPAR *parser);
+extern "C" i32 NuFParInterpretWord(NUFPAR *parser);
+extern "C" void NuFParPopCom(NUFPAR *parser);
+extern "C" void NuFParDestroy(NUFPAR *parser);
 
-char *NuSpecialGetName(nuhspecial_s *sp);
+extern "C" char *NuSpecialGetName(nuhspecial_s *sp);
 
 void FUN_00486120(GameObject_s *p_) {
     GameObject_s *p = p_;
@@ -488,11 +488,11 @@ struct GizForceAnimData {
     i16 platform_id; // 0x02
 };
 
-i32 NuSpecialGetInstanceix(nuhspecial_s *handle);
+extern "C" i32 NuSpecialGetInstanceix(nuhspecial_s *handle);
 extern "C" i32 FindPlatInst(i32 instance);
 struct nugscn_s;
 struct nuvec_s;
-i16 NuPortalWhichRoom(nugscn_s *scene, nuvec_s *position);
+extern "C" i16 NuPortalWhichRoom(nugscn_s *scene, nuvec_s *position);
 void GameAnimSet_SetOffset(GAMEANIMSET_s *set, nuvec_s *offset);
 void GameAnimSet_EvaluateState(GAMEANIMSET_s *set);
 int NuSpecialExistsFn(nuhspecial_s *sp);
@@ -664,7 +664,7 @@ i32 FUN_00487280() {
 void ResetShadowMapRendering(void);
 void EnableShadowMapRendering(i32);
 void GameAnimSet_DrawReflection(GAMEANIMSET_s *set, i32 axis, f32 offset, struct numtx_s *matrix);
-struct numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
+extern "C" struct numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
 int NuSpecialDrawAt(nuhspecial_s *sp, struct numtx_s *mtx);
 i32 MatrixReflection(struct numtx_s *matrix, i32 axis, f32 plane, f32 override_plane, struct numtx_s *result);
 extern "C" void NuRndrStartReflectionRender(i32 value);
@@ -788,7 +788,7 @@ struct PART_s;
 
 extern f32 FRAMETIME;
 
-numtx_s *NuSpecialGetMtx(nuhspecial_s *sp);
+extern "C" numtx_s *NuSpecialGetMtx(nuhspecial_s *sp);
 void MakeThrowVector(nuvec_s *out_, nuvec_s *from, nuvec_s *q_, nuvec_s *vel, f32 spd, f32 grav);
 void PartKill_ForceThrow(PART_s *part, i32 reason);
 void NewRumble(nupad_s *pad, f32 strength, i32 frames);

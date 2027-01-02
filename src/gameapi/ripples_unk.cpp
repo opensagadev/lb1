@@ -78,14 +78,14 @@ static i32 RippleEraseCount = 0;
 struct MtlView439e00;
 
 NUFPAR *NuFParCreateMem(char *name, char *buffer, i32 bufferSize);
-i32 NuFParPushCom(NUFPAR *parser, void *commands);
-i32 NuFParGetLine(NUFPAR *parser);
-i32 NuFParGetWord(NUFPAR *parser);
-i32 NuFParInterpretWord(NUFPAR *parser);
-void NuFParDestroy(NUFPAR *parser);
+extern "C" i32 NuFParPushCom(NUFPAR *parser, void *commands);
+extern "C" i32 NuFParGetLine(NUFPAR *parser);
+extern "C" i32 NuFParGetWord(NUFPAR *parser);
+extern "C" i32 NuFParInterpretWord(NUFPAR *parser);
+extern "C" void NuFParDestroy(NUFPAR *parser);
 void InitRippleMtl(char *name, MtlView439e00 **material, VARIPTR *buf, void **end);
 
-i32 NuFParGetInt(NUFPAR *parser);
+extern "C" i32 NuFParGetInt(NUFPAR *parser);
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -110,7 +110,7 @@ void RE_end_colour(NUFPAR *parser) {
     RE_rippleeffect->end_color.rgba[3] = NuFParGetInt(parser);
 }
 
-f32 NuFParGetFloat(NUFPAR *parser);
+extern "C" f32 NuFParGetFloat(NUFPAR *parser);
 
 void RE_life(NUFPAR *parser) {
     RE_rippleeffect->lifetime = NuFParGetFloat(parser);
@@ -457,8 +457,8 @@ void UpdateRippleSet(RIPPLE_SET *set) {
     RippleEraseCount = 0;
 }
 
-void NuMtlDestroy(struct MtlFlags *material);
-void NuTexDestroy(int);
+extern "C" void NuMtlDestroy(struct MtlFlags *material);
+extern "C" void NuTexDestroy(int);
 
 extern "C" void DrawRipple(RIPPLE_NODE *node);
 

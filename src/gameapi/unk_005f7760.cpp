@@ -483,7 +483,7 @@ void SetKillPartMom(nuvec_s *momentum);
 u32 FUN_004269a0(u32 bits, GameObject_s *obj);
 void EvalModelAnim(CHARACTERMODEL_s *model, ANIMPACKET_s *packet, numtx_s *world_matrix, numtx_s *joint_matrices, void ***dwa_output,
                    nuvec_s *locator_positions, numtx_s *locator_matrices, u32 layer_mask);
-void NuMtxMul(numtx_s *out, numtx_s *a, numtx_s *b);
+extern "C" void NuMtxMul(numtx_s *out, numtx_s *a, numtx_s *b);
 u64 Cheats_CheckFlags(u64 flags);
 
 void FUN_005f83b0(KpObj *obj, i32 animation, i32 excluded, i32 mode, f32 vertical_scale, i32 use_reset_velocity, u16 *angle, f32 amp,

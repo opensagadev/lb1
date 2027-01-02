@@ -4118,7 +4118,7 @@ void MakeFreePlayModelList(i32 a, i32 b, i32 area, i32 c, i32 d);
 extern i32 last_hub_area;
 
 extern i32 g_unk00935940;
-extern numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
+extern "C" numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
 void SetLevelSfxBits(WORLDINFO_s *a);
 
 struct HubUpdateView9114;

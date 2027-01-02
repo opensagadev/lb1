@@ -314,7 +314,7 @@ struct CsUserView {
 };
 
 f32 DistSqrToUnk716a50(nuvec_s *a);
-i32 NuCameraClipTestExtents(nuvec_s *b, nuvec_s *min, numtx_s *mtx, f32 r, i32 z);
+extern "C" i32 NuCameraClipTestExtents(nuvec_s *b, nuvec_s *min, numtx_s *mtx, f32 r, i32 z);
 
 struct HoldScene {
     char pad0[8];
@@ -2752,7 +2752,7 @@ static void CutSceneTriggerSysReset(instnugcutscene_s *instance) {
     }
 }
 
-nuvec_s *NuSpecialGetPos(nuhspecial_s *sp);
+extern "C" nuvec_s *NuSpecialGetPos(nuhspecial_s *sp);
 int NuSpecialExistsFn(nuhspecial_s *sp);
 
 // from saga-pc nu2api/cutscene_include.cpp
@@ -2980,9 +2980,9 @@ union CutVariPtr {
     void *void_ptr;
 };
 
-i32 NuFParGetLine(NUFPAR *parser);
-i32 NuFParGetWord(NUFPAR *parser);
-i32 NuFParGetInt(NUFPAR *parser);
+extern "C" i32 NuFParGetLine(NUFPAR *parser);
+extern "C" i32 NuFParGetWord(NUFPAR *parser);
+extern "C" i32 NuFParGetInt(NUFPAR *parser);
 extern "C" int sprintf(char *, const char *, ...);
 
 static CUT_SCRIPT_NODE *CutScriptNodeAlloc(i32 type, CutVariPtr *buffer, CUT_SCRIPT_NODE *prev, CUT_SCRIPT_NODE **head) {
@@ -3248,8 +3248,8 @@ static CUT_SCRIPT *CutScriptRead(NUFPAR *fp, CutVariPtr *buffer, i32 unused) {
     return script;
 }
 
-NUFPAR *NuFParCreate(char *filename);
-void NuFParDestroy(NUFPAR *parser);
+extern "C" NUFPAR *NuFParCreate(char *filename);
+extern "C" void NuFParDestroy(NUFPAR *parser);
 
 CUT_SCRIPT *NuScriptSetLoadBuff(char *file, CutVariPtr *buffer, i32 unused) {
     CUT_SCRIPT *head = NULL;
@@ -4432,7 +4432,7 @@ struct NUHGOBJ_EVAL {
 void NuHGobjEvalAnim2(NUHGOBJ_EVAL *object, ANI3_HEADER *animation, f32 time, i32 override_count, NUHGOBJ_JOINT_OVERRIDE *overrides,
                       NUMTX *matrices);
 void NuVec4MtxRotateVU0(NUVEC4 *out, NUVEC4 *input, NUMTX *matrix);
-void NuMtlUpdate(numtl_s *mtl);
+extern "C" void NuMtlUpdate(numtl_s *mtl);
 
 static void CutSceneLocatorLookAtUpdate(CUT_LOAD_LOCATOR_INSTANCE *instance, CUT_LOAD_LOCATOR *locator, f32 frame, NUMTX *parent,
                                         INSTNUGCUTSCENE *owner) {
@@ -4757,7 +4757,7 @@ void CutScriptExecute(CsNode *node, void *scene, cut_trigger_set_s *set) {
     }
 }
 
-int NuStrNICmp(const char *a, const char *b, int n);
+extern "C" int NuStrNICmp(const char *a, const char *b, int n);
 
 i32 CutScriptRun(CUT_SCRIPT *scripts, char *name, NUGSCN *scene, CUT_TRIGGER_SET *set) {
     CsAppCommand *command = g_unk00ad65dc;
@@ -4928,7 +4928,7 @@ void FUN_006d0b70(instnugcutscene_s *owner, CUT_LOAD_LOCATOR_SYSTEM *system, CUT
 
 i32 StateAnimEvaluate(struct TfAnim *animation, u8 *idx, u8 *out, f32 t);
 extern "C" void NuSpecialSetVisibility(nuhspecial_s *special, i32 visible);
-int NuSpecialGetVisibilityFn(nuhspecial_s *sp);
+extern "C" int NuSpecialGetVisibilityFn(nuhspecial_s *sp);
 void NuGCutRigidCalcMtx(struct cut_load_rigid_s *rigid, f32 frame, NUMTX *matrix);
 void NuSpecialSetDrawMtx(nuhspecial_s *special, numtx_s *matrix);
 int NuSpecialDrawAt(nuhspecial_s *sp, numtx_s *mtx);
@@ -5176,7 +5176,7 @@ void instNuGCutSceneJumpToEndFlagged(instnugcutscene_s *inst) {
     FUN_006d13c0(inst, 1);
 }
 
-numtx_s *NuCameraGetMtx(void);
+extern "C" numtx_s *NuCameraGetMtx(void);
 void instNuGCutSceneStart(instnugcutscene_s *instance);
 void copyAnims(cut_scene_load_s *target, cut_scene_load_s *source);
 void CutSceneSwapStreamAsset(instnugcutscene_s *instance);

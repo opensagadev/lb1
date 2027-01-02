@@ -25,9 +25,9 @@ struct FADER_s {
 };
 
 NUFPAR *NuFParCreateMem(char *name, char *buffer, i32 bufferSize);
-i32 NuFParGetLine(NUFPAR *parser);
-i32 NuFParGetWord(NUFPAR *parser);
-void NuFParDestroy(NUFPAR *parser);
+extern "C" i32 NuFParGetLine(NUFPAR *parser);
+extern "C" i32 NuFParGetWord(NUFPAR *parser);
+extern "C" void NuFParDestroy(NUFPAR *parser);
 
 // from saga legoapi/render/light/faders.cpp
 void Faders_Configure(WORLDINFO_s *world, char *config) {
@@ -96,7 +96,7 @@ struct Unk006559b0Cam {
 struct nucamera_s;
 extern nucamera_s *pNuCam;
 i32 NuSpecialExistsFn(nuhspecial_s *sp);
-numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
+extern "C" numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
 f32 NuSpecialGetAnimPos(nuhspecial_s *sp);
 i32 NuSpecialDrawAtAlpha(nuhspecial_s *handle, numtx_s *matrix, f32 alpha);
 

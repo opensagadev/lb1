@@ -2485,8 +2485,8 @@ struct TransMtlView {
 
 TransMtlView *g_unk02a13dc0 = 0;
 TransMtlView *g_unk02a13dc4 = 0;
-numtl_s *NuMtlCreate3D(i32 count);
-void NuMtlUpdate(numtl_s *mtl);
+extern "C" numtl_s *NuMtlCreate3D(i32 count);
+extern "C" void NuMtlUpdate(numtl_s *mtl);
 
 void APITransparentInit(void) {
     g_unk02a13dc0 = (TransMtlView *)NuMtlCreate3D(1);
@@ -2571,7 +2571,7 @@ void FUN_0059b840(struct CutDrawHier *hierarchy_, int world, int render_count, s
 
 extern i32 g_unk029f2f60;
 
-i32 NuCameraClipTestExtents(NUVEC *min, NUVEC *max, NUMTX *world, f32 far_clip, i32 clip_screen);
+extern "C" i32 NuCameraClipTestExtents(NUVEC *min, NUVEC *max, NUMTX *world, f32 far_clip, i32 clip_screen);
 i32 FUN_007143c0(NUHGOBJ_EVAL *object, NUMTX *world, NUMTX *joints, i32 count, NUVEC *positions, i32 exclusion_mask);
 extern "C" void NuRndrStartReflectionRender(i32 value);
 extern "C" void NuRndrEndReflectionRender(void);
@@ -2873,11 +2873,11 @@ u32 ParseAnimStance(char *name, i32 alternate) {
     return alternate != 0 ? 0x4000 : 0x20000;
 }
 
-nufpar_s *NuFParCreate(char *filename);
+extern "C" nufpar_s *NuFParCreate(char *filename);
 struct nufpar_s;
-i32 NuFParGetLine(nufpar_s *parser);
-i32 NuFParGetWord(nufpar_s *parser);
-void NuFParDestroy(nufpar_s *parser);
+extern "C" i32 NuFParGetLine(nufpar_s *parser);
+extern "C" i32 NuFParGetWord(nufpar_s *parser);
+extern "C" void NuFParDestroy(nufpar_s *parser);
 
 CHARACTERDATA *ConfigureCharacterList(char *file, VARIPTR *buffer_start, VARIPTR *buffer_end, i32 maximum, i32 *count_out, i32 game_stride,
                                       void **game_data_out) {

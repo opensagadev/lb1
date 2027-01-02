@@ -45,7 +45,7 @@ void FUN_0065ba90(PART_s *p) {
 }
 
 struct PART_s;
-void NuVecRotateZ(nuvec_s *out, nuvec_s *v, i32 a);
+extern "C" void NuVecRotateZ(nuvec_s *out, nuvec_s *v, i32 a);
 void FUN_0065bb10(void *);
 struct PART_s;
 

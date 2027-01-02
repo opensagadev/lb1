@@ -15,9 +15,9 @@
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
-i32 NuFParGetWord(NUFPAR *parser);
-i32 NuFParGetInt(NUFPAR *parser);
-f32 NuFParGetFloat(NUFPAR *parser);
+extern "C" i32 NuFParGetWord(NUFPAR *parser);
+extern "C" i32 NuFParGetInt(NUFPAR *parser);
+extern "C" f32 NuFParGetFloat(NUFPAR *parser);
 
 struct GIZMOSYS_s;
 i32 GizmoGetTypeIDByName(GIZMOSYS_s *gizmo_sys, char *name);
@@ -600,10 +600,10 @@ void ProcessFlowBox(GIZFLOW *system, FLOWBOX *box, u8 frame) {
     }
 }
 
-i32 NuFParGetLine(NUFPAR *parser);
-i32 NuFParInterpretWord(NUFPAR *parser);
-i32 NuFParPushCom(NUFPAR *parser, void *commands);
-void NuFParPopCom(NUFPAR *parser);
+extern "C" i32 NuFParGetLine(NUFPAR *parser);
+extern "C" i32 NuFParInterpretWord(NUFPAR *parser);
+extern "C" i32 NuFParPushCom(NUFPAR *parser, void *commands);
+extern "C" void NuFParPopCom(NUFPAR *parser);
 
 // from saga-pc legoapi/gizflow.cpp
 void GizFlowConfigCollapse(NUFPAR *parser) {

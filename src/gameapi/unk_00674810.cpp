@@ -95,8 +95,8 @@ i32 FUN_00674930(void) {
 }
 
 i32 FUN_005a3990(void);
-void NuSoundMgrUnk00536120();
-void NuSound3Update();
+extern "C" void NuSoundMgrUnk00536120();
+extern "C" void NuSound3Update();
 i32 NuFmvPlayV(i32 option, ...);
 
 i32 FUN_006749d0(const char *name, void *buffer, void **end, f32 frameTime, i32 (*callback)(void), f32 volume, i32 flag) {

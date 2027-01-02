@@ -66,11 +66,11 @@ i32 FindGameDebris(APIDEBRISSYS_s *debris_sys, char *name);
 int NuStrCpy(char *dst, const char *src);
 int NuStrLen(const char *s);
 int NuStrICmp(const char *a, const char *b);
-int NuFParGetWord(NUFPAR *parser);
-int NuFParGetLine(NUFPAR *parser);
-f32 NuFParGetFloat(NUFPAR *parser);
+extern "C" int NuFParGetWord(NUFPAR *parser);
+extern "C" int NuFParGetLine(NUFPAR *parser);
+extern "C" f32 NuFParGetFloat(NUFPAR *parser);
 NUFPAR *NuFParCreateMem(char *name, char *buffer, i32 bufferSize);
-void NuFParDestroy(nufpar_s *p);
+extern "C" void NuFParDestroy(nufpar_s *p);
 i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *out, char *name, i32 flag);
 i32 NuSpecialExistsFn(nuhspecial_s *sp);
 

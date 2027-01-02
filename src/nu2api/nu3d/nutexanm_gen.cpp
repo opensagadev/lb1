@@ -121,8 +121,8 @@ i32 do_octree = 0;
 // Not yet named (nucore).
 extern "C" void *NuMemAllocFn(int size, const char *file, int line);
 struct nufpar_s;
-i32 NuFParGetWord(nufpar_s *parser);
-i32 NuFParGetInt(NUFPAR *parser);
+extern "C" i32 NuFParGetWord(nufpar_s *parser);
+extern "C" i32 NuFParGetInt(NUFPAR *parser);
 int NuStrICmp(const char *a, const char *b);
 int NuStrCpy(char *dst, const char *src);
 
@@ -490,11 +490,11 @@ void pftaScriptname(NuParse *p) {
 }
 
 // Not yet named (nufpar / numemblk ranges); saga names in comments.
-NUFPAR *NuFParOpen(int file_handle);               // NuFParOpen
-i32 NuFParPushCom(NUFPAR *parser, void *commands); // NuFParPushCom
-int NuFParGetLine(NUFPAR *parser);                 // NuFParGetLine
-i32 NuFParInterpretWord(NUFPAR *parser);           // NuFParInterpretWord
-void NuFParClose(NUFPAR *parser);                  // NuFParClose
+NUFPAR *NuFParOpen(int file_handle);                          // NuFParOpen
+extern "C" i32 NuFParPushCom(NUFPAR *parser, void *commands); // NuFParPushCom
+extern "C" int NuFParGetLine(NUFPAR *parser);                 // NuFParGetLine
+extern "C" i32 NuFParInterpretWord(NUFPAR *parser);           // NuFParInterpretWord
+void NuFParClose(NUFPAR *parser);                             // NuFParClose
 void NuTexAnimProgInit(struct TEXTURE_ANIM_PROGRAM *program);
 void NuTexAnimProgAssembleEnd(struct TEXTURE_ANIM_PROGRAM *program);
 
@@ -575,12 +575,12 @@ i32 NuFilePakGetItemInfo(void *hdr_ptr, i32 item_handle, void **addr, i32 *size)
 int NuMemFileOpen(void *buf, int buf_size, int mode);
 char *NuStrRChr(char *s, char c);
 nufpar_s *NuFParOpen(i32 file_handle);
-NUFPAR *NuFParCreate(char *filename);
-i32 NuFParGetLine(nufpar_s *parser);
-i32 NuFParGetWord(nufpar_s *parser);
+extern "C" NUFPAR *NuFParCreate(char *filename);
+extern "C" i32 NuFParGetLine(nufpar_s *parser);
+extern "C" i32 NuFParGetWord(nufpar_s *parser);
 void NuFParClose(nufpar_s *parser);
 struct NuPadUnk006dd580;
-void NuFParDestroy(nufpar_s *p); // NuFParDestroy
+extern "C" void NuFParDestroy(nufpar_s *p); // NuFParDestroy
 
 // from saga-pc nu2api/nu3d_includes.cpp (NuTexAnimProgReadCFG)
 i32 NuTexAnimProgReadCFG(char *path, VARIPTR *buffer, VARIPTR end) {
@@ -1845,7 +1845,7 @@ extern "C" void NuRndrEndReflectionRender(void) {
     RndrStateSetReflection(0);
 }
 
-float NuRandFloatSeeded(unsigned int *seed);
+extern "C" float NuRandFloatSeeded(unsigned int *seed);
 extern "C" int qrand(void); // 0x0068b580, nu2api's own
 f32 NuSinApprox(i32 angle);
 
@@ -2003,7 +2003,7 @@ struct PC_HG_SHADOW_GROUP { // size 0x10
 };
 
 extern i32 g_unk009a6750;
-i32 NuCameraClipTestExtents(NUVEC *mins, NUVEC *maxs, NUMTX *mtx, f32 r, i32 z);
+extern "C" i32 NuCameraClipTestExtents(NUVEC *mins, NUVEC *maxs, NUMTX *mtx, f32 r, i32 z);
 
 // from saga-pc nu2api/nu3d_includes.cpp (NuHGobjRndrRandShadowSurfacePoints)
 i32 FUN_007143c0(NUHGOBJ_EVAL *object, NUMTX *world, NUMTX *joints, i32 count, NUVEC *positions, i32 exclusion_mask) {

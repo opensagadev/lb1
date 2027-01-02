@@ -25,8 +25,8 @@ struct WORLDINFO_s;
 
 // Raw view of the WORLDINFO_s level buffer (0x104).
 
-int NuTexRead(char *path, struct Unk6e6030Tex **cursor, void *buf_end);
-void NuTexDestroy(i32 tid);
+extern "C" int NuTexRead(char *path, struct Unk6e6030Tex **cursor, void *buf_end);
+extern "C" void NuTexDestroy(i32 tid);
 
 void NuSevereWarning(const char *fmt, ...);
 

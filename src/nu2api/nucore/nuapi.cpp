@@ -63,7 +63,7 @@ int g_nuStartupStringY = 0;
 const char *GetPCStartupMessage(void);
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 i32 NuRndrBeginScene(i32);
-void NuRndrEndScene(void);
+extern "C" void NuRndrEndScene(void);
 void NuMtlAnimate(f32 frame_time);
 void NuTexAnimProcess(f32 frame_time);
 void NuWindAnimate(struct nuwind_s *wind, f32 frame_time);

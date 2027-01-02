@@ -33,8 +33,8 @@ i32 DynamicMaterialManager::IsDynamicMaterial(numtl_s *mtl) {
     return 0;
 }
 
-numtl_s *NuMtlCreateEx3D(i32 count, u32 plane);
-void NuMtlUpdate(numtl_s *mtl);
+extern "C" numtl_s *NuMtlCreateEx3D(i32 count, u32 plane);
+extern "C" void NuMtlUpdate(numtl_s *mtl);
 
 numtl_s *DynamicMaterialManager::GetMaterial(char const *a, char const *b, i32 plane) {
     u32 hash_b = 1;

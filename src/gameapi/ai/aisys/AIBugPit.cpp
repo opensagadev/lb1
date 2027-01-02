@@ -1013,9 +1013,9 @@ extern "C" i32 AiSysIsCurrentPlatform(char *name);
 static void FUN_006a1c60(AICONDITION *cond, NUFPAR *parser);
 
 static void FUN_006a1d60(NUFPAR *parser_, i32 *complex_idx);
-i32 NuFParGetLine(NUFPAR *parser);
+extern "C" i32 NuFParGetLine(NUFPAR *parser);
 
-i32 NuFParGetWord(NUFPAR *parser);
+extern "C" i32 NuFParGetWord(NUFPAR *parser);
 
 void xConditions(struct nufpar_s *parser) {
     i32 complex_idx = 0;
@@ -1144,7 +1144,7 @@ void xActions(struct nufpar_s *parser) {
 static void AIScriptLoadBody(VARIPTR *buff, NUFPAR *parser, VARIPTR *endbuff, AISCRIPT *script);
 
 static NUFPAR *AIScriptOpenParser(void *pak, char *filename, char *path, VARIPTR *buffer, VARIPTR *end);
-void NuFParDestroy(struct nufpar_s *parser);
+extern "C" void NuFParDestroy(struct nufpar_s *parser);
 
 void AIScriptOpenPakFileParse(AISCRIPT_s **script_ref, void *pak, char *filename, char *path, VARIPTR *buffer, VARIPTR *end) {
     struct nufpar_s *parser = AIScriptOpenParser(pak, filename, path, buffer, end);
@@ -1409,9 +1409,9 @@ static char *AIScriptCopyString(char *str, VARIPTR *buf, VARIPTR *buf_end) {
     return dst;
 }
 
-f32 NuFParGetFloat(NUFPAR *parser);
+extern "C" f32 NuFParGetFloat(NUFPAR *parser);
 
-i32 NuFParGetInt(NUFPAR *parser);
+extern "C" i32 NuFParGetInt(NUFPAR *parser);
 
 typedef i32 nurdpgetvarfn(char *expr, f32 *float_out, i32 *int_out);
 f32 NuRDPFVar(char *input, nurdpgetvarfn *get_var_fn);
@@ -1617,9 +1617,9 @@ i32 NuFilePakGetItem(void *pak, char *name);
 i32 NuFilePakGetItemInfo(void *pak, i32 item, void **addr, i32 *size);
 i32 NuMemFileOpen(void *buf, i32 size, i32 mode);
 NUFPAR *NuFParOpen(i32 file);
-NUFPAR *NuFParCreate(char *filename);
+extern "C" NUFPAR *NuFParCreate(char *filename);
 
-void NuFParPopCom(NUFPAR *parser);
+extern "C" void NuFParPopCom(NUFPAR *parser);
 
 // from saga-pc gameapi/aisysall.cpp; keyword "}" in table 0x0099ccb8
 void xEndState(NUFPAR *parser) {
@@ -1670,8 +1670,8 @@ static NUFPAR *AIScriptOpenParser(void *pak, char *filename, char *path, VARIPTR
     return parser;
 }
 
-i32 NuFParPushCom(NUFPAR *parser, void *commands);
-i32 NuFParInterpretWord(NUFPAR *parser);
+extern "C" i32 NuFParPushCom(NUFPAR *parser, void *commands);
+extern "C" i32 NuFParInterpretWord(NUFPAR *parser);
 extern "C" void NuListInsert(NULISTHDR *list, NULISTLNK *node);
 
 // keyword "STATE" in table 0x0099cce0
@@ -2745,9 +2745,9 @@ i16 FindAnimIX(struct CHARACTERDATA *character, char *name);
 f32 NuVecDistSqr(nuvec_s *a, nuvec_s *b, nuvec_s *d);
 f32 NuVecXZDist(NUVEC *v0, NUVEC *v1, NUVEC *d);
 float NuVecXZDistSqr(nuvec_s *a, nuvec_s *b, nuvec_s *d);
-f32 NuVecDist(nuvec_s *v0, nuvec_s *v1, nuvec_s *d);
+extern "C" f32 NuVecDist(nuvec_s *v0, nuvec_s *v1, nuvec_s *d);
 
-void NuVecSub(nuvec_s *out, nuvec_s *a, nuvec_s *b);
+extern "C" void NuVecSub(nuvec_s *out, nuvec_s *a, nuvec_s *b);
 
 // Generic AI script conditions (saga aisys.cpp), reached through the
 // condition keyword table.
@@ -4868,9 +4868,9 @@ i32 AIScriptSetInterrupt(AISCRIPTPROCESS *processor, u8 priority, u8 id, char *s
 #define AIPACKET_RIGHT_DIVERSION 0x20
 #define AIPACKET_LEFT_DIVERSION 0x40
 
-void NuVecAdd(nuvec_s *out, nuvec_s *a, nuvec_s *b);
+extern "C" void NuVecAdd(nuvec_s *out, nuvec_s *a, nuvec_s *b);
 
-void NuVecScale(nuvec_s *out, nuvec_s *v, float s);
+extern "C" void NuVecScale(nuvec_s *out, nuvec_s *v, float s);
 
 void AIScriptClearInterrupt(AISCRIPTPROCESS *processor, char *state_name) {
     if (processor->interrupt_state != NULL) {
@@ -5613,9 +5613,9 @@ void AiClear144(void *p) {
 #define AIGROUP_IN_USE 0x1
 #define AIGROUP_ALL_DEAD 0x2
 
-int NuSpecialGetVisibilityFn(nuhspecial_s *sp);
-numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
-void NuVecMtxRotate(nuvec_s *out, nuvec_s *v, numtx_s *m);
+extern "C" int NuSpecialGetVisibilityFn(nuhspecial_s *sp);
+extern "C" numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
+extern "C" void NuVecMtxRotate(nuvec_s *out, nuvec_s *v, numtx_s *m);
 f32 NuAtan2(f32 x, f32 y);
 extern "C" f32 NuVecNorm(nuvec_s *out, nuvec_s *v);
 i32 NuAngAdd(i32 a, i32 b);
@@ -8168,7 +8168,7 @@ void AIPathNodeBeenMoved(AISYS_s *context, AIPATH_s *path, AIPATHNODE_s *node) {
     node->runtime_flags &= ~0x02;
 }
 
-nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp);
+extern "C" nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp);
 
 void AIPathNodeUpdatePos(AISYS_s *context, AIPATH_s *path, AIPATHNODE_s *node) {
     i32 node_index;
@@ -9469,7 +9469,7 @@ static void FormationMove(AIGROUP_s *group, AIROWMOVEFN move) {
 
 f32 NuVecXZDistSqr(nuvec_s *a, nuvec_s *b, nuvec_s *d);
 f32 NuVecXZDist(nuvec_s *a, nuvec_s *b, nuvec_s *d);
-void NuVecScale(nuvec_s *out, nuvec_s *v, f32 s);
+extern "C" void NuVecScale(nuvec_s *out, nuvec_s *v, f32 s);
 void AIScriptProcess(AISYS_s *system_, GameObject_s *object, AIPACKET_s *packet_, AISCRIPTPROCESS_s *processor, f32 elapsed);
 
 void FUN_006b8940(AISYS_s *system, AIPACKET_s *packet, APIOBJECT_s *object, i32 checks);
@@ -10215,7 +10215,7 @@ static i32 FUN_006ac6d0(AIPACKET_s *o) {
     return -1;
 }
 
-extern "C++" f32 NuVecDist(nuvec_s *v0, nuvec_s *v1, nuvec_s *d);
+extern "C" f32 NuVecDist(nuvec_s *v0, nuvec_s *v1, nuvec_s *d);
 
 int FUN_006ac730(nulisthdr_s *list, AIPACKET_s *ent) {
     AIROUTENODE_s *node = (AIROUTENODE_s *)NuListGetHead(list);
@@ -10322,7 +10322,7 @@ struct Unk6ad8d0Buf {
 };
 
 extern "C" void NuListInsertBefore(NULISTHDR *list, NULISTLNK *position, NULISTLNK *node);
-NULISTLNK *NuListGetNext(NULISTHDR *list, NULISTLNK *node);
+extern "C" NULISTLNK *NuListGetNext(NULISTHDR *list, NULISTLNK *node);
 #define BEND (nodes[g->nodes[cur->node].connections[k]->node_indices[sel]])
 #define BEEO (g->nodes[g->nodes[cur->node].connections[k]->node_indices[sel]])
 
@@ -11264,7 +11264,7 @@ NULISTLNK *FUN_006af010(AIMESSAGESYS_s *sys, NULISTLNK *message) {
     return NuListGetNext(&sys->list, message);
 }
 
-int NuStrNICmp(const char *a, const char *b, int n);
+extern "C" int NuStrNICmp(const char *a, const char *b, int n);
 
 void FUN_006af040(AIMESSAGESYS_s *sys, char *name, NULISTLNK *message) {
     if (sys != NULL) {

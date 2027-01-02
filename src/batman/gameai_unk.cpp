@@ -2690,7 +2690,7 @@ void FUN_00448390(AI_CONTROL_SYSTEM *system, AI_CONTROL_SLOT *node) {
 
 struct nuhspecial_s;
 struct nuinstanim_s;
-nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *special);
+extern "C" nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *special);
 extern "C" float NuAnimEndFrameOld(void *animation_data);
 extern float g_unk009c4b50[1];
 
@@ -2764,7 +2764,7 @@ struct GIZMOSYS_s;
 struct GIZMO_s;
 i32 GizmoGetOutput(GIZMOSYS_s *sys, GIZMO_s *gizmo, i32 output, i32 a);
 i32 GizForce_Complete(GIZFORCE_s *force);
-extern "C++" i32 NuSpecialGetVisibilityFn(nuhspecial_s *special);
+extern "C" i32 NuSpecialGetVisibilityFn(nuhspecial_s *special);
 extern float g_unk009c4fe0[1];
 
 // Updates which path connections the controllers have opened (saga-pc

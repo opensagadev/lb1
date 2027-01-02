@@ -57,12 +57,12 @@ i32 g_AreaIdCount_aca5ac = 0;
 
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
-NUFPAR *NuFParCreate(char *filename);
-i32 NuFParGetLine(NUFPAR *parser);
-i32 NuFParGetWord(NUFPAR *parser);
-i32 NuFParGetInt(NUFPAR *parser);
-f32 NuFParGetFloat(NUFPAR *parser);
-void NuFParDestroy(NUFPAR *parser);
+extern "C" NUFPAR *NuFParCreate(char *filename);
+extern "C" i32 NuFParGetLine(NUFPAR *parser);
+extern "C" i32 NuFParGetWord(NUFPAR *parser);
+extern "C" i32 NuFParGetInt(NUFPAR *parser);
+extern "C" f32 NuFParGetFloat(NUFPAR *parser);
+extern "C" void NuFParDestroy(NUFPAR *parser);
 i32 NuAToI(const char *s);
 i32 CharIDFromName(char *name);
 struct LEVELDATA_s;
@@ -592,7 +592,7 @@ struct GIZAIMESSAGESYS_s;
 GIZAIMESSAGE_s *CheckGizAIMessage(GIZAIMESSAGESYS_s *sys, char const *name, GIZAIMESSAGE_s *message);
 extern GIZAIMESSAGESYS_s *gizaimessagesys;
 
-void NuFParDestroy(nufpar_s *p);
+extern "C" void NuFParDestroy(nufpar_s *p);
 LEVELDATA *Level_FindByName(char *name, i32 *idx_out);
 struct MISSIONDATA_s *Mission_Active(struct MISSIONSYS_s *ms);
 

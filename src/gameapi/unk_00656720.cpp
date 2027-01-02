@@ -40,7 +40,7 @@ extern "C" void NuSpecialSetVisibility(nuhspecial_s *special, int visible);
 
 int NuSpecialExistsFn(struct nuhspecial_s *sp);
 
-extern void NuMtlDestroy(struct MtlFlags *material);
+extern "C" void NuMtlDestroy(struct MtlFlags *material);
 
 void __stdcall Unk_00656760(i32 a) {
 }
@@ -60,7 +60,7 @@ struct Colour006567a0 {
 
 struct NUMTL_P;
 struct numtl_s *NuMtlCreate(i32 count);
-void NuMtlUpdate(struct numtl_s *mtl);
+extern "C" void NuMtlUpdate(struct numtl_s *mtl);
 struct InitMtl;
 extern InitMtl *g_defaultMtl29edb64;
 
@@ -127,7 +127,7 @@ void LightningManager::AddHidden(WORLDINFO_s *world, char *name) {
     }
 }
 
-i32 NuFParGetWord(struct nufpar_s *);
+extern "C" i32 NuFParGetWord(struct nufpar_s *);
 struct WORLDINFO_s *WorldInfo_CurrentlyLoading(void);
 
 int LightningManager::AddId(void *frame) {
@@ -353,10 +353,10 @@ void ParseHiddenSpecial(NUFPAR *parser) {
 extern NUFPCOMJMP Lightning_ConfigKeywords[];
 
 NUFPAR *NuFParCreateMem(char *name, char *buffer, i32 bufferSize);
-i32 NuFParPushCom(NUFPAR *parser, void *commands);
-i32 NuFParGetLine(NUFPAR *parser);
-i32 NuFParInterpretWord(NUFPAR *parser);
-void NuFParDestroy(NUFPAR *parser);
+extern "C" i32 NuFParPushCom(NUFPAR *parser, void *commands);
+extern "C" i32 NuFParGetLine(NUFPAR *parser);
+extern "C" i32 NuFParInterpretWord(NUFPAR *parser);
+extern "C" void NuFParDestroy(NUFPAR *parser);
 
 WORLDINFO_s *WorldInfo_CurrentlyLoading(void);
 int NuAToI(const char *s);

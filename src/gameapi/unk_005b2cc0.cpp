@@ -330,7 +330,7 @@ void *GizSpinner_ReserveBufferSpace(void *world_ptr) {
     return world->spinners;
 }
 
-i32 NuSpecialGetInstanceix(nuhspecial_s *special);
+extern "C" i32 NuSpecialGetInstanceix(nuhspecial_s *special);
 i32 NuSpecialCompare(nuhspecial_s *a, nuhspecial_s *b);
 extern "C" i32 FindPlatInst(i32 instance);
 extern "C" i32 NewPlatPickupInst(void *object, i32 type);
@@ -383,8 +383,8 @@ void GizSpinners_InitTerrain(WORLDINFO_s *world) {
     }
 }
 
-char *NuSpecialGetName(nuhspecial_s *sp);
-numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
+extern "C" char *NuSpecialGetName(nuhspecial_s *sp);
+extern "C" numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
 i32 NuSpecialDrawAt(nuhspecial_s *sp, numtx_s *mtx);
 void EnableShadowMapRendering(i32 enable);
 void ResetShadowMapRendering(void);
@@ -1442,7 +1442,7 @@ i32 GizSpinner_FillRingPoints(SPINNER_s *s, nuvec_s *p, nuvec_s *d);
 
 i32 qrand(void);
 extern "C" void AddVariableShotDebrisEffect(i32 effect, nuvec_s *position, i32 count, i16 z_rotation, i16 y_rotation);
-i32 NuSpecialGetVisibilityFn(nuhspecial_s *sp);
+extern "C" i32 NuSpecialGetVisibilityFn(nuhspecial_s *sp);
 i32 ObjHitObj(GameObject_s *a, GameObject_s *b, i32 c, i32 d, i32 e, i32 f);
 extern GameObject_s *player;
 

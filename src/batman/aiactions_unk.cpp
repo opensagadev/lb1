@@ -107,7 +107,7 @@ AI_CONTROL_SLOT *FUN_00447fb0(AI_CONTROL_SYSTEM *system, AISYS_s *ai, AIPATH_s *
                               char *target_name, i32 fake_animation_id, i32 gizmo_output);
 i32 GizmoGetOutput(GIZMOSYS_s *sys, GIZMO_s *gizmo, i32 output, i32 a);
 i32 GizForce_Complete(GIZFORCE_s *force);
-extern "C++" i32 NuSpecialGetVisibilityFn(nuhspecial_s *special);
+extern "C" i32 NuSpecialGetVisibilityFn(nuhspecial_s *special);
 extern nuvec_s plr_lastpos;
 extern "C++" void AISysCharacterSetPath(AIPACKET_s *packet, AIPATH_s *path);
 void AISysGetCharacterPathPos(AISYS_s *system, GameObject_s *obj, AIPACKET_s *packet, i32 checks, i32 ground);
@@ -182,7 +182,7 @@ static i32 PartyMemberInWay(GameObject_s *object, GameObject_s *opponent) {
 i32 NuCameraClipTestSphere(nuvec_s *pos, f32 radius, numtx_s *mtx);
 
 struct nugscn_s;
-i16 NuPortalWhichRoom(nugscn_s *, nuvec_s *);
+extern "C" i16 NuPortalWhichRoom(nugscn_s *, nuvec_s *);
 i32 qrand(void);
 
 AILOCATOR_s *LocalGetRandomLocator(AILOCATOR_s **locators_, i32 count, f32 clip_radius, NUVEC *position, f32 max_distance,
@@ -1272,7 +1272,7 @@ static f32 Condition_BeenAlerted(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPAC
     return 0.0f;
 }
 
-i32 NuSpecialGetInstanceix(nuhspecial_s *special);
+extern "C" i32 NuSpecialGetInstanceix(nuhspecial_s *special);
 extern "C" i32 FindPlatInst(i32 instance);
 
 static void *Condition_OnObjectInit(AISYS_s *sys, char *name, AISCRIPT_s *script) {
@@ -2015,7 +2015,7 @@ void AILocatorSet_CheckLocatorsStillAssigned(AISYS_s *, AILOCATORSET_s *);
 
 extern i32 obstacle_gizmotype_id;
 
-i32 NuSpecialGetVisibilityFn(nuhspecial_s *special);
+extern "C" i32 NuSpecialGetVisibilityFn(nuhspecial_s *special);
 i32 NuSpecialExistsFn(nuhspecial_s *special);
 
 i32 GizmoGetOutput(GIZMOSYS_s *sys, GIZMO_s *gizmo, i32 output, i32 a);
@@ -2190,7 +2190,7 @@ static f32 Condition_ScriptParam(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPAC
 }
 
 i32 NuSpecialExistsFn(nuhspecial_s *special);
-nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *special);
+extern "C" nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *special);
 
 static void *Condition_AnimationFinishedInit(AISYS_s *sys, char *name, AISCRIPT_s *script) {
     nuhspecial_s special;
@@ -7574,7 +7574,7 @@ void FUN_0045f340(PART_s *part) {
 
 extern f32 test_missile_scale;
 void FUN_0045f340(PART_s *part);
-numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *special);
+extern "C" numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *special);
 void NuSpecialGetRadius(nuhspecial_s *sp, nuvec_s *center, float *radius);
 
 static i32 Action_LaunchGuidedMissile(AISYS_s *sys, AISCRIPTPROCESS_s *processor, AIPACKET_s *packet, char **params, int count,
@@ -10092,7 +10092,7 @@ struct CameraCutMtx_s {
     nuvec_s translation; // 0x30
 };
 
-numtx_s *NuCameraGetMtx(void);
+extern "C" numtx_s *NuCameraGetMtx(void);
 void Door_SetCamState(nuvec_s *camera, nuvec_s *target, i32 zero, f32 start, f32 end, f32 blend_in, f32 blend_out, i32 follow, i32 zero2,
                       i32 borders);
 
@@ -10715,7 +10715,7 @@ static i32 Action_SetForceBack(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKE
     return 1;
 }
 
-numtx_s *NuCameraGetMtx(void);
+extern "C" numtx_s *NuCameraGetMtx(void);
 void SetHeadTarget(GameObject_s *o, nuvec_s *target, i8 prio, f32 a4, f32 a5, f32 a6);
 
 static i32 Action_FaceCamera(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags, f32 time) {
@@ -14270,7 +14270,7 @@ static i32 Action_SetFlockAntinodeActive(AISYS_s *sys, AISCRIPTPROCESS_s *proces
 }
 
 AIPATH_s *AISysFindPath(AISYS_s *sys, char *name);
-numtx_s *NuSpecialGetMtx(nuhspecial_s *special);
+extern "C" numtx_s *NuSpecialGetMtx(nuhspecial_s *special);
 
 static i32 Action_AttachNodeToPlatform(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags,
                                        f32 time) {
@@ -14492,7 +14492,7 @@ static i32 Action_GetOutRideObject(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIP
 }
 
 RIDEOBJECT_s *RideObject_FindAvailable(GameObject_s *obj, i32 a);
-numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *special);
+extern "C" numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *special);
 
 static i32 Action_GetInRideObject(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags,
                                   f32 time) {

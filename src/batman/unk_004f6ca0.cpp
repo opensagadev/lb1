@@ -633,9 +633,9 @@ struct HintMtx {
 int NuSpecialExistsFn(struct nuhspecial_s *sp);
 void NuMtxSetScale(numtx_s *m, nuvec_s *s);
 extern "C" void NuMtxRotateX(numtx_s *m, i32 a);
-void NuMtxRotateY(numtx_s *m, i32 a);
+extern "C" void NuMtxRotateY(numtx_s *m, i32 a);
 extern "C" void NuMtxRotateZ(numtx_s *m, i32 a);
-void NuMtxTranslate(numtx_s *m, nuvec_s *v);
+extern "C" void NuMtxTranslate(numtx_s *m, nuvec_s *v);
 struct nuhspecial_s;
 struct numtx_s;
 extern i32 DrawPanel3DObjectMtxNoAlpha(nuhspecial_s *sp, numtx_s *m);
@@ -706,7 +706,7 @@ struct SpecialMtx {
     u32 v[16];
 };
 
-numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
+extern "C" numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
 
 struct nucamera_s;
 extern nucamera_s *pNuCam;
@@ -1287,8 +1287,8 @@ extern "C" void DebrisSetup(VARIPTR *buffer, VARIPTR buffer_end, char *texture_n
 extern "C" void Unk_SetGlobal_00560b80(i32 v);
 extern "C" void Unk_SetGlobal_0055fe40(i32 v);
 extern "C" void edgraSetup(VARIPTR *buffer, VARIPTR *end, i32 clumps, i32 individual_clumps, i32 units_per_clump);
-numtl_s *NuMtlCreateEx(i32 count, u32 plane);
-void NuMtlUpdate(numtl_s *mtl);
+extern "C" numtl_s *NuMtlCreateEx(i32 count, u32 plane);
+extern "C" void NuMtlUpdate(numtl_s *mtl);
 extern "C" void NuLgtSetArcMat(i32 mat, f32 a, f32 b, f32 c, f32 d);
 void FUN_006e6f90();
 void InitParts(i32 count, PartVariPtr *buffer, PartVariPtr end);
@@ -2519,13 +2519,13 @@ void ReadPads(void);
 void FUN_004b3560(GAMEPAD_s *pad, i32 check_buttons);
 struct TIMER_s;
 void UpdateTimer(TIMER_s *timer);
-void NuSound3Update();
+extern "C" void NuSound3Update();
 void __fastcall NuMusic_Process_005380d0(NuMusic *music, f32 delta);
 vufnt_s *Text_IsFontLoaded(void);
 struct menu_s;
 menu_s *NewMenuBatte(i32 menu_id, i32 menu_y, i32 unused);
 i32 NuRndrBeginScene(i32 flags);
-void NuRndrEndScene(void);
+extern "C" void NuRndrEndScene(void);
 void NuRndrGradClear(i32 clear_flags, i32 top_colour, i32 bottom_colour, f32 depth);
 void FUN_004a9c60(f32 a);
 i32 NuSpecialDrawAtAlpha(nuhspecial_s *handle, numtx_s *matrix, f32 alpha);

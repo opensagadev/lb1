@@ -234,7 +234,7 @@ PC_CONTROL_SCREEN::PC_CONTROL_SCREEN() {
 extern "C" void PcInputSetBlockedKeys(const char *keys);
 extern "C" i32 NuMtlSetCurrentRenderPlane(i32 plane);
 numtl_s *NuMtlCreate(i32 count);
-void NuMtlUpdate(numtl_s *mtl);
+extern "C" void NuMtlUpdate(numtl_s *mtl);
 
 void Unk_00404690(void) {
 }

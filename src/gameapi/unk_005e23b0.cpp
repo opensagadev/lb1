@@ -113,7 +113,7 @@ f32 AnimDuration(i32 character_id, i32 animation, f32 start_frame, f32 end_frame
 f32 AnimSpeedZ(struct CHARACTERMODEL_s *model, i32 animation);
 u16 GamePad_InputAngle(GameObject_s *object, struct GAMEPAD_s *pad);
 f32 PushingTowardsAngle(u16 input_angle, u16 direction);
-void NuVecAdd(nuvec_s *out, nuvec_s *a, nuvec_s *b);
+extern "C" void NuVecAdd(nuvec_s *out, nuvec_s *a, nuvec_s *b);
 
 void FUN_005e25c0(GameObject_s *object) {
     nuvec_s position;
@@ -305,9 +305,9 @@ void ClimbObj_SelectAnim(GameObject_s *obj) {
     }
 }
 
-void NuVecScale(nuvec_s *out, nuvec_s *v, f32 s);
-void NuVecAdd(nuvec_s *out, nuvec_s *a, nuvec_s *b);
-void NuVecSub(nuvec_s *out, nuvec_s *a, nuvec_s *b);
+extern "C" void NuVecScale(nuvec_s *out, nuvec_s *v, f32 s);
+extern "C" void NuVecAdd(nuvec_s *out, nuvec_s *a, nuvec_s *b);
+extern "C" void NuVecSub(nuvec_s *out, nuvec_s *a, nuvec_s *b);
 
 u16 SeekRot(u16 current, u16 target, f32 rate);
 
@@ -353,7 +353,7 @@ struct Unk5e2e70Ent {
 
 struct nuhspecial_s;
 i32 NuSpecialExistsFn(nuhspecial_s *sp);
-i32 NuSpecialGetVisibilityFn(nuhspecial_s *sp);
+extern "C" i32 NuSpecialGetVisibilityFn(nuhspecial_s *sp);
 f32 SplineLength(nugspline_s *spline, i32 closed);
 void InitSplinePosition(SPLINEPOS_s *pos, struct nugspline_s *spline, f32 d, i32 a);
 void MoveSplinePosition(SPLINEPOS_s *pos, f32 d);
@@ -486,9 +486,9 @@ void FUN_005e30d0(WORLDINFO_s *w, u32 *mem, void **unused) {
     }
 }
 
-f32 NuVecDist(nuvec_s *v0, nuvec_s *v1, nuvec_s *tmp);
-f32 NuFmax(f32 a, f32 b);
-f32 NuFmin(f32 a, f32 b);
+extern "C" f32 NuVecDist(nuvec_s *v0, nuvec_s *v1, nuvec_s *tmp);
+extern "C" f32 NuFmax(f32 a, f32 b);
+extern "C" f32 NuFmin(f32 a, f32 b);
 void ConstantRumble(GameObject_s *obj, f32 a, f32 b);
 extern GameObject_s *Player[8];
 extern i32 CUTSTOPGAME;

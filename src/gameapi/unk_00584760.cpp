@@ -367,7 +367,7 @@ void InitParts(i32 count, PartVariPtr *buffer, PartVariPtr end) {
 }
 
 extern "C" u32 NuRandIntSeeded(u32 *seed);
-f32 NuRandFloatSeeded(u32 *seed);
+extern "C" f32 NuRandFloatSeeded(u32 *seed);
 
 void PartRandomizeSeedsUnk(PART_s *p) {
     for (i32 i = 0; i < 2; i++) {
@@ -497,13 +497,13 @@ PART_s *FindPart(nuvec_s *position, i32 player, void *owner) {
     return result;
 }
 
-i32 NuStrNICmp(const char *a, const char *b, i32 n);
+extern "C" i32 NuStrNICmp(const char *a, const char *b, i32 n);
 
 void SetPartRTLSet(u32 rtl_set) {
     PartRTL = (void *)rtl_set;
 }
 
-f32 NuRandFloatSeeded(u32 *seed);
+extern "C" f32 NuRandFloatSeeded(u32 *seed);
 i32 FUN_0073c960(f32 v);
 
 void PARTStartOffset(i32 index, f32 offset) {
@@ -614,7 +614,7 @@ f32 PARTGetTotalOffTime(i32 index) {
 }
 
 i32 AddPARTEffect(i32 effect, nuvec_s *position);
-f32 NuRandFloatSeeded(u32 *seed);
+extern "C" f32 NuRandFloatSeeded(u32 *seed);
 
 void PARTStartOffset(i32 index, f32 offset);
 
@@ -703,13 +703,13 @@ void KillPartsByScene(void *scene) {
     }
 }
 
-char *NuSpecialGetName(nuhspecial_s *sp);
+extern "C" char *NuSpecialGetName(nuhspecial_s *sp);
 
 int NuSpecialExistsFn(nuhspecial_s *sp);
 
-void NuGScnGetSpecial(nuhspecial_s *, NUGSCN *, i32);
+extern "C" void NuGScnGetSpecial(nuhspecial_s *, NUGSCN *, i32);
 
-i32 NuGScnNumSpecials(NUGSCN *);
+extern "C" i32 NuGScnNumSpecials(NUGSCN *);
 
 // from saga-pc gameapi/objectsall.cpp
 i32 edpartLookupObjectInScene(char *name, NUGSCN *scene) {

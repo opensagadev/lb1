@@ -385,7 +385,7 @@ typedef struct NUINSTANIM_UNK_s {
     u16 anim_ix; // 0x5c
 } NUINSTANIM_UNK;
 
-nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp);
+extern "C" nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp);
 void GameAudio_PlaySfxById(i32 sfx_id, nuvec_s *position, i32 a, i32 b);
 
 PLAYERITEMTYPE_s *PlayerItemType_FindFromIx(i32 ix);
@@ -509,7 +509,7 @@ struct nuvec_s;
 i32 AddGameDebris(APIDEBRISSYS_s *system, i32 type, nuvec_s *position);
 
 i32 NuSpecialCompare(nuhspecial_s *a, nuhspecial_s *b);
-char *NuSpecialGetName(nuhspecial_s *sp);
+extern "C" char *NuSpecialGetName(nuhspecial_s *sp);
 extern "C" f32 NuAnimEndFrameOld(void *anim);
 void GameAntiNodeData_Init(void *data, nuhspecial_s *special);
 
@@ -1488,7 +1488,7 @@ i32 GizmoBlowupTypeNameBlank(char *name) {
 }
 
 extern "C" i32 DeletePlatinst(i32 index);
-i32 NuSpecialGetInstanceix(nuhspecial_s *special);
+extern "C" i32 NuSpecialGetInstanceix(nuhspecial_s *special);
 extern "C" i32 FindPlatInst(i32 instance);
 extern "C" i32 NewPlatPickupInst(void *object, i32 type);
 extern "C" i32 NewPlatInst(void *object, i32 instance);
@@ -1568,7 +1568,7 @@ void GizBlowup_DeleteTerrain() {
     }
 }
 
-numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
+extern "C" numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
 
 extern nuvec_s g_unk0095ed38;
 

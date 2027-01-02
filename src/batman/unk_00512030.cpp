@@ -23,8 +23,8 @@ union variptr_u;
 #include "../gameapi/gamecamera_unk.h"
 #include "../nu2api/nu3d/numtl.h"
 
-NUMTL *NuMtlCreateEx3D(i32 count, u32 plane);
-void NuMtlUpdate(NUMTL *mtl);
+extern "C" NUMTL *NuMtlCreateEx3D(i32 count, u32 plane);
+extern "C" void NuMtlUpdate(NUMTL *mtl);
 
 // Slot order from the PC vtable at 0x0085d75c (src/batman/unk_004f6ca0.cpp).
 #include "interactivedisplay_unk.h"

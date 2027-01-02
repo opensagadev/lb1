@@ -349,7 +349,7 @@ struct Unk507d70Anim {
 i32 NuSpecialExistsFn(nuhspecial_s *special);
 struct nuinstanim_s;
 struct nuhspecial_s;
-nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *special);
+extern "C" nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *special);
 extern "C" void NuSpecialSetVisibility(nuhspecial_s *special, i32 visible);
 
 extern nuhspecial_s LevHSpecial[88];
@@ -424,7 +424,7 @@ void EvilHarbourC_Reset(WORLDINFO_s *world) {
 }
 
 i32 Cheat_IsOn(CHEAT_s *cheat);
-i32 NuSpecialGetVisibilityFn(nuhspecial_s *special);
+extern "C" i32 NuSpecialGetVisibilityFn(nuhspecial_s *special);
 nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *special);
 
 struct Unk5081e0Anim {
@@ -608,7 +608,7 @@ struct GameObject_s;
 TRENCHRUN_s trenchrun = {0};
 
 extern GIZAIMESSAGESYS_s *gizaimessagesys;
-void NuMtxSetIdentity(numtx_s *m);
+extern "C" void NuMtxSetIdentity(numtx_s *m);
 GameObject_s *FindGameObject(i32 character_id, u32 required_flags, i32 alive_only, i32 vehicle_only, i32 non_level_only);
 EvilArcticCState g_unk009cdc00 = {0};
 extern GIZAIMESSAGESYS_s *gizaimessagesys;
@@ -624,8 +624,8 @@ extern ZooDState g_unk009cda80;
 
 struct GameObject_s;
 extern GameObject_s *g_unk009c8fd0[8];
-void NuVecSub(nuvec_s *out, nuvec_s *a, nuvec_s *b);
-void NuVecScale(nuvec_s *out, nuvec_s *v, float s);
+extern "C" void NuVecSub(nuvec_s *out, nuvec_s *a, nuvec_s *b);
+extern "C" void NuVecScale(nuvec_s *out, nuvec_s *v, float s);
 void NuSpecialGetRadius(nuhspecial_s *sp, nuvec_s *center, f32 *radius);
 extern GameObject_s *Player[8];
 f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height, i32 terrain_mask);

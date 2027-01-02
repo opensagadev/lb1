@@ -82,7 +82,7 @@ struct WORLDINFO_s;
 struct numtx_s;
 extern nuhspecial_s LevHSpecial[88];
 extern i32 blowup_gizmotype_id;
-numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
+extern "C" numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
 int NuSpecialDrawAt(nuhspecial_s *sp, numtx_s *mtx);
 i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *out, char *name, i32 flags);
 extern "C" void NuSpecialSetVisibility(nuhspecial_s *special, i32 visible);

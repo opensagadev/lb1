@@ -67,7 +67,7 @@ extern "C" i16 EdFileReadShort(void);
 extern "C" void EdFileRead(void *buf, i32 len);
 extern "C" void EdFileReadNuVec(nuvec_s *out);
 int NuSpecialDrawAt(nuhspecial_s *sp, numtx_s *mtx);
-void NuVecRotateZ(nuvec_s *v, nuvec_s *v0, i32 a);
+extern "C" void NuVecRotateZ(nuvec_s *v, nuvec_s *v0, i32 a);
 unsigned __int64 Cheats_CheckFlags(unsigned __int64 flags);
 void NewBuzzFrames(nupad_s *pad, i32 frames, i32);
 

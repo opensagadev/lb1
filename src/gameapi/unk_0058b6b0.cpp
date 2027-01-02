@@ -1959,8 +1959,8 @@ void Unk_0058cbd0(void) {
 
 void rtlResetEx(RTL_DATA *o, i32 flag);
 static void FUN_0058cbe0(RTL_SET *set, RTL_DATA *data, NUVEC *position, NUMTX *view, NUMTX *projection, i32 identity, i32 spots, i32 mode);
-void NuTimeBarSlotBegin(i32 bar, i32 slot, i32 value);
-i32 NuTimeBarSlotEnd(i32 bar, i32 slot);
+extern "C" void NuTimeBarSlotBegin(i32 bar, i32 slot, i32 value);
+extern "C" i32 NuTimeBarSlotEnd(i32 bar, i32 slot);
 extern "C" f32 NuFsqrt(f32 f);
 void NuVec4MtxTransform(NUVEC4 *out, const NUVEC *v, const NUMTX *m);
 #define MIN(a, b) ((a) < (b) ? (a) : (b))

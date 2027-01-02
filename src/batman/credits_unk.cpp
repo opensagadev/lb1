@@ -1756,10 +1756,10 @@ void FUN_0041e6f0(i32 *out, i32 *count, i32 a, i32 b, CHARACTERMODEL_s *set);
 void FUN_0042aaf0(GameObject_s *obj, i32 a2, i32 locator, numtx_s *a4, i32 a5, numtx_s *mtx, i32 a7, i32 a8);
 void NuMtxSetScale(numtx_s *m, nuvec_s *s);
 extern "C" void NuMtxRotateX(numtx_s *m, i32 a);
-void NuMtxRotateY(numtx_s *m, i32 a);
+extern "C" void NuMtxRotateY(numtx_s *m, i32 a);
 extern "C" void NuMtxRotateZ(numtx_s *m, i32 a);
-void NuMtxTranslate(numtx_s *m, nuvec_s *v);
-void NuVecScale(nuvec_s *out, nuvec_s *v, f32 s);
+extern "C" void NuMtxTranslate(numtx_s *m, nuvec_s *v);
+extern "C" void NuVecScale(nuvec_s *out, nuvec_s *v, f32 s);
 i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *out, char *name);
 i32 NuSpecialExistsFn(nuhspecial_s *sp);
 i32 Cheat_IsOn(CHEAT_s *cheat);
@@ -2264,8 +2264,8 @@ struct SPROG_ANIM {
     u16 animation_index;
 };
 
-int NuSpecialGetVisibilityFn(nuhspecial_s *sp);
-nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp);
+extern "C" int NuSpecialGetVisibilityFn(nuhspecial_s *sp);
+extern "C" nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp);
 
 void StoreSceneProgress(nugscn_s *scene, SPROG *progress, i32 copy_tfactor) {
     nuhspecial_s special;
@@ -2328,7 +2328,7 @@ struct RS_PROG {
 };
 
 void NuAnimData2CalcMatrix(i32 a, i32 b, f32 c, i32 d);
-numtx_s *NuSpecialGetMtx(nuhspecial_s *sp);
+extern "C" numtx_s *NuSpecialGetMtx(nuhspecial_s *sp);
 void NuSpecialSetDrawMtx(nuhspecial_s *sp, numtx_s *m);
 void NuSpecialUpdate(nuhspecial_s *sp);
 
@@ -2512,8 +2512,8 @@ static void Level_StatusUpdate2(WORLDINFO_s *world);
 
 char *Text_GetLanguagePath(i32 language);
 
-i32 NuFParGetInt(NUFPAR *parser);
-f32 NuFParGetFloat(NUFPAR *parser);
+extern "C" i32 NuFParGetInt(NUFPAR *parser);
+extern "C" f32 NuFParGetFloat(NUFPAR *parser);
 extern LEVELDATA *levelconfig_ldata;
 
 static void LC_BL_max_tightropes(NUFPAR *parser) {
@@ -2902,7 +2902,7 @@ static void Level_StatusUpdate2(WORLDINFO_s *world) {
 extern f32 FRAMETIME;
 extern LEVELDATA *NewLData;
 i32 FUN_0073c960(f32 v);
-numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
+extern "C" numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
 i32 NuSpecialDrawAtAlpha(nuhspecial_s *handle, numtx_s *matrix, f32 alpha);
 
 void FUN_004ab2f0(void) {
@@ -4192,10 +4192,10 @@ BGPROCREQ *bgPostRequest(void *fn, void *param, void *data, int size);
 struct nulstnode_s *bgGetProcActive(void);
 void NuFrameBegin(void);
 f32 NuFrameEnd(void);
-void NuSound3Update();
+extern "C" void NuSound3Update();
 void __fastcall NuMusic_Process_005380d0(NuMusic *music, f32 delta);
 i32 NuRndrBeginScene(i32 flags);
-void NuRndrEndScene(void);
+extern "C" void NuRndrEndScene(void);
 void SetQFont2D();
 void LevelStreaming_DrawDebugText(int idx, float time);
 f32 SetMusicVolumeFromOptions0059f3a0(OPTIONSSAVE_s *options);

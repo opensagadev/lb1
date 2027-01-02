@@ -245,10 +245,10 @@ TIGHTROPE *FUN_00649c20(GameObject_s *o, WORLDINFO_s *world, nuvec_s *position) 
     }
     return NULL;
 }
-struct numtl_s *NuMtlCreate3D(i32 count);
+extern "C" struct numtl_s *NuMtlCreate3D(i32 count);
 struct numtl_s;
-void NuMtlUpdate(numtl_s *mtl);
-int NuTexRead(char *path, struct Unk6e6030Tex **cursor, void *buf_end);
+extern "C" void NuMtlUpdate(numtl_s *mtl);
+extern "C" int NuTexRead(char *path, struct Unk6e6030Tex **cursor, void *buf_end);
 
 void FUN_00649e10(void *a, u32 *cursor, i32 *c) {
     g_unk00ad01d4 = 0;

@@ -67,10 +67,10 @@ static void Unk_00593490(u32 ms) {
 }
 
 struct numtl_s;
-numtl_s *NuMtlCreateEx(i32 count, u32 plane);
-numtl_s *NuMtlCreateEx3D(i32 count, u32 plane);
+extern "C" numtl_s *NuMtlCreateEx(i32 count, u32 plane);
+extern "C" numtl_s *NuMtlCreateEx3D(i32 count, u32 plane);
 struct numtl_s;
-void NuMtlUpdate(numtl_s *mtl);
+extern "C" void NuMtlUpdate(numtl_s *mtl);
 
 void FUN_005934a0(void) {
     g_unk00a93004[0].open = 0;
@@ -139,7 +139,7 @@ i32 NuFileExists(char *name);
 i32 NuVideoGetAspect(void);
 i32 NuVideoSetSwapMode(i32 mode);
 i32 NuRndrBeginScene(i32 flags);
-void NuRndrEndScene(void);
+extern "C" void NuRndrEndScene(void);
 void NuRndrClear(i32 clear_flags, i32 background_colour, f32 alpha);
 i32 NuRndrSwapScreen(i32 mode);
 void NuTimeGet(NUTIME *t);

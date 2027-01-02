@@ -2972,7 +2972,7 @@ void ResetScene(nugscn_s *scene, RS_PROG *progress);
 void GizmoBlowupVisibilityOverrides(WORLDINFO_s *world);
 void SetTexAnimSignals(void);
 void CutScenes_Reset(WORLDINFO_s *world);
-void NuSound3Update();
+extern "C" void NuSound3Update();
 void FUN_00612060();
 void FUN_005f8b00();
 void FUN_005d83d0(void);
@@ -3732,7 +3732,7 @@ i32 Unk_004372b0(void) {
 struct DynPathInfo;
 struct DynGroup;
 struct PLAYERITEMTYPE_s;
-char *NuSpecialGetName(nuhspecial_s *sp);
+extern "C" char *NuSpecialGetName(nuhspecial_s *sp);
 extern i32 netclient;
 extern u8 aicreature_sets_alive[16];
 extern i16 id_RAT;

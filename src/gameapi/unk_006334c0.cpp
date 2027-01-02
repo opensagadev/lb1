@@ -733,7 +733,7 @@ extern "C" void NewTerrPlatformsOff(void);
 f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height, i32 terrain_mask);
 void FindAnglesZX(nuvec_s *normal, u16 *x_rotation, u16 *z_rotation);
 struct nugscn_s;
-i16 NuPortalWhichRoom(nugscn_s *scene, nuvec_s *pos);
+extern "C" i16 NuPortalWhichRoom(nugscn_s *scene, nuvec_s *pos);
 SUPERCOUNTER *SuperCounter_FindFromNameAndLevel(char *name, WORLDINFO_s *world_, SUPERCOUNTER_PICKUP **pickup_out);
 struct SUPERCOUNTER;
 i32 SuperCounter_AnyCollected(struct SUPERCOUNTER *counter_, WORLDINFO_s *world_);
@@ -882,8 +882,8 @@ f32 g_unk0096430c = 0.5f;
 f32 g_unk00964310 = 0.05f;
 i32 g_unk00964318[1] = {-1};
 i32 g_unk0096431c = -1;
-i32 NuFParGetLine(NUFPAR *parser);
-i32 NuFParGetWord(NUFPAR *parser);
+extern "C" i32 NuFParGetLine(NUFPAR *parser);
+extern "C" i32 NuFParGetWord(NUFPAR *parser);
 i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *out, char *name);
 
 typedef void (*Pk6355f0Fn)(WORLDINFO_s *, GIZMOPICKUP_s *, i32, GameObject_s *, i32);
@@ -944,7 +944,7 @@ extern i32 g_unk009621d4;
 extern f32 g_unk00acc9c4[2];
 
 NUFPAR *NuFParCreateMem(char *name, char *buffer, i32 bufferSize);
-void NuFParDestroy(NUFPAR *parser);
+extern "C" void NuFParDestroy(NUFPAR *parser);
 
 struct Unk00636050Obj {
     char pad0[0x30];
@@ -998,7 +998,7 @@ struct MiniKitSys {
 };
 
 i32 NuSpecialExistsFn(nuhspecial_s *sp);
-nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp);
+extern "C" nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp);
 extern "C" float NuAnimEndFrameOld(void *animation_data);
 extern i32 MiniCutCam;
 extern i32 turret_gizmotype_id;
@@ -1009,9 +1009,9 @@ i32 SuperCounter_AnyCollected(SUPERCOUNTER *counter, WORLDINFO_s *world);
 void MiniKitDetector(nuvec_s *position);
 void GameAudio_PlaySfxAndSetVolume(i32 sfx, nuvec_s *position, f32 volume);
 
-i32 NuSpecialGetVisibilityFn(nuhspecial_s *sp);
+extern "C" i32 NuSpecialGetVisibilityFn(nuhspecial_s *sp);
 nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp);
-numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
+extern "C" numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
 i32 GizmoGetVisibility(GIZMOSYS_s *sys, GIZMO_s *gizmo);
 void *GizmoGetPos(GIZMOSYS_s *sys, GIZMO_s *gizmo);
 extern nuvec_s v010;
@@ -1025,7 +1025,7 @@ struct Unk636900Type {
     void (*update_fn)(WORLDINFO_s *, GIZMOPICKUP_s *); // 0x24
 };
 
-extern numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
+extern "C" numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
 extern "C" f32 NuFsqrt(f32 f);
 
 u32 GizmoPickups_TotalScore(WORLDINFO_s *world) {

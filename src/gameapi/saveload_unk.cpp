@@ -921,7 +921,7 @@ struct MSGMTL_s {
 };
 
 numtl_s *NuMtlCreate(i32 count);
-void NuMtlUpdate(struct numtl_s *mtl);
+extern "C" void NuMtlUpdate(struct numtl_s *mtl);
 MSGMTL_s *MessageMtl = 0;
 extern i32 MessageMtlInit;
 
@@ -1091,7 +1091,7 @@ void MessageBoxInitMtl(void) {
 extern const f64 g_unk00851018;
 
 i32 NuRndrBeginScene(i32 flags);
-void NuRndrEndScene(void);
+extern "C" void NuRndrEndScene(void);
 void NuRndrRect2di(i32 x, i32 y, i32 w, i32 h, u32 colour, void *material);
 void NuRndrGradRectUV2di(i32 x, i32 y, i32 w, i32 h, f32 u0, f32 v0, f32 u1, f32 v1, u32 *colours, numtl_s *material);
 
@@ -1415,7 +1415,7 @@ void NuQFntSetColour(VUFNT *font, u32 colour);
 void NuQFntSetICGap(VUFNT *font, f32 gap);
 void NuQFntMove(VUFNT *font, f32 x, f32 y, f32 z);
 void NuQFntPrintW(VUFNT *font, u16 *text);
-numtx_s *NuCameraGetMtx(void);
+extern "C" numtx_s *NuCameraGetMtx(void);
 
 extern f32 g_unk0099dff8;
 

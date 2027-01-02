@@ -471,11 +471,11 @@ void MenuDrawEndChallenge(menu_s *menu) {
     DrawMiniKitCount(minikittime, MiniKitScale, g_unk00ac9438, 10);
 }
 
-NUFPAR *NuFParCreate(char *filename);
-i32 NuFParGetLine(NUFPAR *parser);
-i32 NuFParGetWord(NUFPAR *parser);
-f32 NuFParGetFloat(NUFPAR *parser);
-void NuFParDestroy(NUFPAR *parser);
+extern "C" NUFPAR *NuFParCreate(char *filename);
+extern "C" i32 NuFParGetLine(NUFPAR *parser);
+extern "C" i32 NuFParGetWord(NUFPAR *parser);
+extern "C" f32 NuFParGetFloat(NUFPAR *parser);
+extern "C" void NuFParDestroy(NUFPAR *parser);
 
 void LoadVersionName(char *file) {
     NUFPAR *parser = NuFParCreate(file);

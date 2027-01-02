@@ -201,7 +201,7 @@ void NuTimeBarSlotReset(i32 set, i32 slot) {
     timebar->accumulators[timebar->toggle_flags[slot] == 0][slot] = 0;
 }
 
-void NuTimeBarSlotBegin(i32 bar, i32 slot, i32 value) {
+extern "C" void NuTimeBarSlotBegin(i32 bar, i32 slot, i32 value) {
     NUTIMEBAR *b;
     if (g_nuTimeBarEnabled != 0) {
         b = (NUTIMEBAR *)g_timeBarTable[bar + 1];
@@ -213,7 +213,7 @@ void NuTimeBarSlotBegin(i32 bar, i32 slot, i32 value) {
 void NuTimeSub(NUTIME *t, NUTIME *a, NUTIME *b);
 f32 NuTimeMicroSeconds(NUTIME *t);
 
-i32 NuTimeBarSlotEnd(i32 bar, i32 slot) {
+extern "C" i32 NuTimeBarSlotEnd(i32 bar, i32 slot) {
     NUTIMEBAR *b;
     NUTIME now;
     NUTIME diff;
@@ -691,7 +691,7 @@ u16 NuPortalGetRoomCount(NUGSCN *scene) {
 }
 
 // from saga-pc nu2api/nu3d_includes.cpp
-i16 NuPortalWhichRoom(NUGSCN *scene, NUVEC *position) {
+extern "C" i16 NuPortalWhichRoom(NUGSCN *scene, NUVEC *position) {
     i16 candidates[2];
     i16 candidate_count = 0;
     i16 room_index;
@@ -1892,7 +1892,7 @@ extern "C" void ReadInstAnimBlock(NUFILE file, NUGSCN *scene) {
 
 extern volatile i32 g_unk029f3004;
 
-i32 NuGScnNumSpecials(nugscn_s *scene_) {
+extern "C" i32 NuGScnNumSpecials(nugscn_s *scene_) {
     RiaScene *scene = (RiaScene *)scene_;
     if (scene != NULL) {
         if (scene->display_list != NULL) {
@@ -1909,7 +1909,7 @@ struct PortalRefOut {
     char *b;
 };
 
-void NuGScnGetSpecial(nuhspecial_s *out_, nugscn_s *scene_, i32 idx) {
+extern "C" void NuGScnGetSpecial(nuhspecial_s *out_, nugscn_s *scene_, i32 idx) {
     PortalRefOut *out = (PortalRefOut *)out_;
     RiaScene *scene = (RiaScene *)scene_;
     if (scene != NULL && out != NULL) {
@@ -1967,7 +1967,7 @@ i32 Unk_00719d50Get(void) {
     return g_unk029f3004;
 }
 
-i32 NuCameraClipTestExtents(nuvec_s *min, nuvec_s *max, numtx_s *m, f32 r, i32 z);
+extern "C" i32 NuCameraClipTestExtents(nuvec_s *min, nuvec_s *max, numtx_s *m, f32 r, i32 z);
 extern u8 g_unk_029f300c;
 extern u8 g_unk_029f300d;
 

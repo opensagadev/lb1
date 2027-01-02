@@ -230,11 +230,11 @@ void Unk_SetPair_0060d0c0(i32 a, i32 b) {
     g_unk_00ac98d0 = b;
 }
 
-void NuFParDestroy(nufpar_s *p);
-NUFPAR *NuFParCreate(char *filename);
-int NuFParGetLine(NUFPAR *parser);
-int NuFParGetWord(NUFPAR *parser);
-i32 NuFParGetInt(NUFPAR *parser);
+extern "C" void NuFParDestroy(nufpar_s *p);
+extern "C" NUFPAR *NuFParCreate(char *filename);
+extern "C" int NuFParGetLine(NUFPAR *parser);
+extern "C" int NuFParGetWord(NUFPAR *parser);
+extern "C" i32 NuFParGetInt(NUFPAR *parser);
 int NuStrICmp(const char *a, const char *b);
 int NuStrLen(const char *s);
 int NuStrCpy(char *dst, const char *src);
@@ -418,7 +418,7 @@ LEVELDATA *Levels_ConfigureList(char *path, VARIPTR *buffer, VARIPTR *buffer_end
     return 0;
 }
 
-i32 NuSpecialGetInstanceix(nuhspecial_s *handle);
+extern "C" i32 NuSpecialGetInstanceix(nuhspecial_s *handle);
 
 extern i32 LEVELCOUNT;
 
@@ -461,10 +461,10 @@ LEVELDATA *Level_FindByFlags(u32 mask, u32 value, i32 *idx_out) {
 
 NUFPAR *NuFParCreateMem(char *name, char *buffer, i32 size);
 i32 NuFParPushCom2(nufpar_s *parser, void *a, void *b);
-i32 NuFParGetLine(NUFPAR *parser);
-i32 NuFParGetWord(NUFPAR *parser);
-i32 NuFParInterpretWord(NUFPAR *parser);
-void NuFParDestroy(NUFPAR *parser);
+extern "C" i32 NuFParGetLine(NUFPAR *parser);
+extern "C" i32 NuFParGetWord(NUFPAR *parser);
+extern "C" i32 NuFParInterpretWord(NUFPAR *parser);
+extern "C" void NuFParDestroy(NUFPAR *parser);
 
 extern LEVELDATA *levelconfig_ldata;
 extern nufpcomjmp_s LevelConfig_BeforeLoad_GenericKeywords[];
@@ -516,7 +516,7 @@ void Levels_FixUp(LEVELFIXUP *fixup) {
     }
 }
 
-f32 NuFParGetFloat(NUFPAR *parser);
+extern "C" f32 NuFParGetFloat(NUFPAR *parser);
 
 extern nufpcomjmp_s LevelConfig_AfterLoad_GenericKeywords[];
 

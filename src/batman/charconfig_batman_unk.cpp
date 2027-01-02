@@ -16,7 +16,7 @@ i32 g_unk00935284 = -1;
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
-i32 NuFParGetWord(NUFPAR *parser);
+extern "C" i32 NuFParGetWord(NUFPAR *parser);
 i32 CharVariant_Find(char *name);
 i32 SecurityDoor_FindTypeIX(char *name);
 

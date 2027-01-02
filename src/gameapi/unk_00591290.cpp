@@ -32,8 +32,8 @@ struct ThingProcessData {
     i32 paused; // 0x04
 };
 
-void NuTimeBarSlotBegin(i32 bar, i32 slot, i32 value);
-i32 NuTimeBarSlotEnd(i32 timer, i32 colour);
+extern "C" void NuTimeBarSlotBegin(i32 bar, i32 slot, i32 value);
+extern "C" i32 NuTimeBarSlotEnd(i32 timer, i32 colour);
 i32 NuTimeBarCreateSet(i32 *colours);
 extern "C" void NuTimeBarSetRender(i32 set);
 

@@ -101,11 +101,11 @@ void NuVec4MtxRotateVU0(NUVEC4 *out, NUVEC4 *input, NUMTX *matrix) {
 }
 
 // from saga-pc nu2api/numaths.c
-void NuMtxMulVU0(NUMTX *result, NUMTX *left, NUMTX *right) {
+extern "C" void NuMtxMulVU0(NUMTX *result, NUMTX *left, NUMTX *right) {
     D3DXMatrixMultiply((D3DXMATRIX *)result, (D3DXMATRIX *)left, (D3DXMATRIX *)right);
 }
 
-void NuMtxMul(numtx_s *m, numtx_s *m0, numtx_s *m1);
+extern "C" void NuMtxMul(numtx_s *m, numtx_s *m0, numtx_s *m1);
 
 void FUN_00691ec0(numtx_s *m, numtx_s *m0, ...) {
     va_list args;

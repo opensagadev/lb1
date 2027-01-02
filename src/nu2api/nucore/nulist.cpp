@@ -80,7 +80,7 @@ extern "C" void NuListRemove(NULISTHDR *list, NULISTLNK *node) {
     }
 }
 
-NULISTLNK *NuListGetHead(NULISTHDR *list) {
+extern "C" NULISTLNK *NuListGetHead(NULISTHDR *list) {
     return list->head;
 }
 
@@ -88,7 +88,7 @@ extern "C" NULISTLNK *NuListGetTail(NULISTHDR *list) {
     return list->tail;
 }
 
-NULISTLNK *NuListGetNext(NULISTHDR *list, NULISTLNK *node) {
+extern "C" NULISTLNK *NuListGetNext(NULISTHDR *list, NULISTLNK *node) {
     if (node) {
         return node->next;
     }

@@ -1368,13 +1368,13 @@ typedef i32 NUANG;
 // TCS layout, from saga-pc nu2api/nu3d/nu3d_includes.h
 
 // TCS layout, from saga-pc nu2api/nu3d/nu3d_includes.h
-void NuVecSub(nuvec_s *out, nuvec_s *a, nuvec_s *b);
+extern "C" void NuVecSub(nuvec_s *out, nuvec_s *a, nuvec_s *b);
 
-void NuVecMtxRotate(nuvec_s *out, nuvec_s *v, numtx_s *m);
+extern "C" void NuVecMtxRotate(nuvec_s *out, nuvec_s *v, numtx_s *m);
 
 void NuMtxPreTranslate(numtx_s *m, nuvec_s *t);
 
-void NuMtxTranslate(numtx_s *m, nuvec_s *v);
+extern "C" void NuMtxTranslate(numtx_s *m, nuvec_s *v);
 
 void NuMtxPreScaleVU0(NUMTX *matrix, NUVEC *scale);
 
@@ -1382,14 +1382,14 @@ void NuMtxSetRotateXYZVU0(NUMTX *matrix, struct NUANGVEC *angles);
 
 f32 NuAnimCurve2CalcValEx(DWA_CURVE_CELL *, NUANIM_TIME2 *, u32);
 
-void NuMtxSetIdentity(numtx_s *m);
+extern "C" void NuMtxSetIdentity(numtx_s *m);
 
 struct GlobalBufView {
     char pad0[8];
     f32 *animation_values;
 };
 
-extern f32 NuFmax(f32 a, f32 b);
+extern "C" f32 NuFmax(f32 a, f32 b);
 f32 CalcValue1648(char *data, i32 quarter, i32 stride, f32 fraction, ANI3_SCALEMIN *scale_min);
 f32 FUN_0070bf40(char *data, i32 quarter, i32 stride, f32 fraction, ANI3_SCALEMIN *scale_min);
 
@@ -1987,7 +1987,7 @@ struct Mtl727b10 {
     u16 pad6;
 };
 
-void NuMtlUpdate(NUMTL *mtl);
+extern "C" void NuMtlUpdate(NUMTL *mtl);
 
 void NuDisplayListBurstRndrSpecial(struct nuhspecial_s *handle, u32 count, struct numtx_s *matrices, i32 clip);
 
@@ -1999,8 +1999,8 @@ struct MtlFlags {
     short in_use : 1;
 };
 
-void NuMtlDestroy(struct MtlFlags *material);
-void NuTexDestroy(int);
+extern "C" void NuMtlDestroy(struct MtlFlags *material);
+extern "C" void NuTexDestroy(int);
 void NuQFntSetScale2d(VUFNT *font, f32 x_scale, f32 y_scale);
 u16 UnicodeToIndexFast(vucharidx_s *map, i32 count, u16 unicode);
 #include "../nucore/numem.h"
@@ -2017,7 +2017,7 @@ i32 NuTexGetHeight(i32 tex_id);
 i32 NuTexGetWidth(i32 tex_id);
 
 struct QfMtl; // Unk_006f01b0's name for NUMTL
-int NuTexRead(char *path, struct Unk6e6030Tex **cursor, void *buf_end);
+extern "C" int NuTexRead(char *path, struct Unk6e6030Tex **cursor, void *buf_end);
 
 struct QFntLoadMtl {
     char pad0[0x40];
@@ -3503,11 +3503,11 @@ void FUN_0070ecf0(Unk0070ecf0Scene *scene) {
     }
 }
 
-void NuMtxMulVU0(NUMTX *result, NUMTX *left, NUMTX *right);
+extern "C" void NuMtxMulVU0(NUMTX *result, NUMTX *left, NUMTX *right);
 void NuMtxPreScale(NUMTX *m, NUVEC *s);
 void AnimationDiagnosticNoOp(void);
 NUVEC NuMtxGetScale(NUMTX *m);
-void NuVecMtxTransform(NUVEC *out, NUVEC *v, NUMTX *m);
+extern "C" void NuVecMtxTransform(NUVEC *out, NUVEC *v, NUMTX *m);
 void NuMtxSetRotateXYZUnk(numtx_s *m, struct CutAngVec3 *angles);
 void NuMtxPreScale(numtx_s *m, nuvec_s *s);
 extern u32 NuQFntMode;
@@ -3559,7 +3559,7 @@ extern "C" f32 NuVecNorm(NUVEC *out, NUVEC *input);
 
 void NuMtxGetTranslation(NUMTX *matrix, NUVEC *translation);
 
-NUMTX *NuCameraGetMtx(void);
+extern "C" NUMTX *NuCameraGetMtx(void);
 
 extern "C" void NuVecCross(nuvec_s *out, const nuvec_s *left, const nuvec_s *right);
 
@@ -3688,7 +3688,7 @@ void Unk_006edfb0(void);
 void NuVpUpdate(void);
 void FUN_006922c0(NUMTX *m, NUMTX *m0);
 void NuMtxInv(NUMTX *m, NUMTX *m0);
-void NuMtxMul(NUMTX *m, NUMTX *m0, NUMTX *m1);
+extern "C" void NuMtxMul(NUMTX *m, NUMTX *m0, NUMTX *m1);
 void NuMtxSetPerspectiveUnk(f32 *m, f32 fov, f32 aspect, f32 n, f32 f);
 void NuMtxSetOrthoUnk(f32 *m, f32 a, f32 b, f32 n, f32 f);
 NUMTX *NuMtxMulH(NUMTX *dst, const NUMTX *a, const NUMTX *b);

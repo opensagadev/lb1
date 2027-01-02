@@ -808,7 +808,7 @@ f32 NuCameraFOVToFocalLen(f32 fov);
 extern "C" f32 NuCameraCalcAperture(f32 focal, f32 root);
 struct nucamera_s;
 nucamera_s *NuCameraGetAxes(void);
-numtx_s *NuCameraGetMtx(void);
+extern "C" numtx_s *NuCameraGetMtx(void);
 void NuVecInvMtxRotateTranslate_006923d0(nuvec_s *out, nuvec_s *v, numtx_s *m);
 void Unk_007149b0(NU_POST_DOF_PARAMETERS *src);
 extern u8 CutSceneCameraCTRL;
@@ -1068,7 +1068,7 @@ int NuSpecialSetClipping(int enabled, int state);
 void NuSpecialClearShadowLights(void);
 void NuSpecialClearShadowClipTestResults(void);
 i32 NuRndrBeginScene(i32 flags);
-void NuRndrEndScene(void);
+extern "C" void NuRndrEndScene(void);
 
 void FUN_0063fa70(i32 unused) {
     if (g_PCSettings.shadows_enabled != 0 && g_PCSettings.f45c == 2 && PCShadowCurrentLight != NULL &&
