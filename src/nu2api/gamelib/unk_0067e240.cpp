@@ -52,7 +52,7 @@ void SockParCamDistRatio(NUFPAR *parser, void *);
 void SockParIgnore(NUFPAR *parser, void *);
 void SockParYLimits(NUFPAR *, void *);
 void SockParTurnOff(NUFPAR *, void *);
-i32 SockParseName(NUFPAR *parser, void *);
+i32 SockParName(NUFPAR *parser, void *);
 void SockParMoveAngle(NUFPAR *parser, void *);
 void SockParCamBehind(NUFPAR *parser, void *);
 void SockParCamBlendTime(NUFPAR *parser, void *);
@@ -68,11 +68,11 @@ void SockParBlend(NUFPAR *parser, void *);
 void SockCamATSTLIFT(NUFPAR *parser, void *);
 void SockCamATSTDIST(NUFPAR *parser, void *);
 void SockCamATSTCAMRANGE(NUFPAR *parser, void *);
-void Unk_00680a40(NUFPAR *parser, void *);
-void Unk_00680a60(NUFPAR *parser, void *);
-void SockCamCAMERARAYTILTDIST(NUFPAR *parser, void *);
 void SockCamATSTTILT(NUFPAR *parser, void *);
 void SockCamATSTTILTRATE(NUFPAR *parser, void *);
+void SockCamCAMERARAYTILTDIST(NUFPAR *parser, void *);
+void SockCamCAMERARAYTILTHEIGHT(NUFPAR *parser, void *);
+void SockManCam_MAX_X(NUFPAR *parser, void *);
 void SockManCam_MAX_Y(NUFPAR *parser, void *);
 void SockTerrainCamInActive(NUFPAR *, void *);
 void SockMaxPOICamBackoffDist(NUFPAR *parser, void *);
@@ -132,7 +132,7 @@ NUFPCOMJMP SockSys_ConfigKeywords[] = {
     {"ignore_socks", (void (*)(NUFPAR *))SockParIgnore},
     {"y_limits", (void (*)(NUFPAR *))SockParYLimits},
     {"turn_off", (void (*)(NUFPAR *))SockParTurnOff},
-    {"name", (void (*)(NUFPAR *))SockParseName},
+    {"name", (void (*)(NUFPAR *))SockParName},
     {"move_angle", (void (*)(NUFPAR *))SockParMoveAngle},
     {"cam_behind_setting", (void (*)(NUFPAR *))SockParCamBehind},
     {"cam_blend_time", (void (*)(NUFPAR *))SockParCamBlendTime},
@@ -148,11 +148,11 @@ NUFPCOMJMP SockSys_ConfigKeywords[] = {
     {"CamCharCloseLift", (void (*)(NUFPAR *))SockCamATSTLIFT},
     {"CamMinDist", (void (*)(NUFPAR *))SockCamATSTDIST},
     {"CamRangeOfEffect", (void (*)(NUFPAR *))SockCamATSTCAMRANGE},
-    {"CamTiltAngChange", (void (*)(NUFPAR *))Unk_00680a40},
-    {"CamTiltAngRate", (void (*)(NUFPAR *))Unk_00680a60},
+    {"CamTiltAngChange", (void (*)(NUFPAR *))SockCamATSTTILT},
+    {"CamTiltAngRate", (void (*)(NUFPAR *))SockCamATSTTILTRATE},
     {"CamTiltDist", (void (*)(NUFPAR *))SockCamCAMERARAYTILTDIST},
-    {"CamTiltHeight", (void (*)(NUFPAR *))SockCamATSTTILT},
-    {"ManCam_MAX_X", (void (*)(NUFPAR *))SockCamATSTTILTRATE},
+    {"CamTiltHeight", (void (*)(NUFPAR *))SockCamCAMERARAYTILTHEIGHT},
+    {"ManCam_MAX_X", (void (*)(NUFPAR *))SockManCam_MAX_X},
     {"ManCam_MAX_Y", (void (*)(NUFPAR *))SockManCam_MAX_Y},
     {"TerrainCamInActive", (void (*)(NUFPAR *))SockTerrainCamInActive},
     {"MaxPoiCamBackoffDist", (void (*)(NUFPAR *))SockMaxPOICamBackoffDist},
@@ -1300,7 +1300,7 @@ void SockParTurnOff(NUFPAR *, void *) {
     sockpar_sock->flags |= 0x100;
 }
 
-i32 SockParseName(NUFPAR *parser, void *) {
+i32 SockParName(NUFPAR *parser, void *) {
     if (NuFParGetWord(parser) != 0 && NuStrLen(parser->word_buf) < 0x10) {
         return NuStrCpy((char *)sockpar_sock + 0xe0, parser->word_buf);
     }
@@ -1367,11 +1367,11 @@ void SockCamATSTCAMRANGE(NUFPAR *parser, void *) {
     sockpar_sock->f110 = NuFParGetFloat(parser);
 }
 
-void Unk_00680a40(NUFPAR *parser, void *) {
+void SockCamATSTTILT(NUFPAR *parser, void *) {
     sockpar_sock->f114 = NuFParGetFloat(parser);
 }
 
-void Unk_00680a60(NUFPAR *parser, void *) {
+void SockCamATSTTILTRATE(NUFPAR *parser, void *) {
     sockpar_sock->f118 = NuFParGetFloat(parser);
 }
 
@@ -1390,12 +1390,12 @@ struct SockEdgeView {
 };
 
 // from saga-pc nu2api/socksysall.c
-void SockCamATSTTILT(NUFPAR *parser, void *) {
+void SockCamCAMERARAYTILTHEIGHT(NUFPAR *parser, void *) {
     sockpar_sock->camera_tilt_angle_change = NuFParGetFloat(parser);
 }
 
 // from saga-pc nu2api/socksysall.c
-void SockCamATSTTILTRATE(NUFPAR *parser, void *) {
+void SockManCam_MAX_X(NUFPAR *parser, void *) {
     sockpar_sock->camera_tilt_angle_rate = NuFParGetFloat(parser);
 }
 

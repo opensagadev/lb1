@@ -1312,7 +1312,7 @@ static f32 Condition_InMud(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s 
     return 0.0f;
 }
 
-static void *Condition_RidingElephantInWaterInit(AISYS_s *sys, char *name, AISCRIPT_s *script) {
+static void *Condition_PlayerOnBeastInit(AISYS_s *sys, char *name, AISCRIPT_s *script) {
     GameObject_s *obj = NULL;
     if (name != NULL && sys != NULL) {
         obj = GetNamedGameObject(sys, name);
@@ -3040,7 +3040,7 @@ static f32 Condition_EmptyTakeOver(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIP
     return 0.0f;
 }
 
-static f32 Condition_HasTakeOverTarget(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char *str, void *data) {
+static f32 Condition_HasTakeOver(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char *str, void *data) {
     if (packet != NULL && packet->owner != NULL && packet->owner->obj != NULL && packet->owner->obj->takeover_target != NULL) {
         return 1.0f;
     }
@@ -13193,7 +13193,7 @@ static i32 Action_SetUseOneAtOnce(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPA
 
 void oneAtOnce_SetNumAttackers(i32 count);
 
-static i32 Action_SetAO_MaxAttackers(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags,
+static i32 Action_SetAttackersAtOnce(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags,
                                      f32 time) {
     if (flags != 0) {
         if (argc != 0) {
@@ -13210,8 +13210,8 @@ static i32 Action_SetAO_MaxAttackers(AISYS_s *sys, AISCRIPTPROCESS_s *process, A
 
 void oneAtOnce_SetAttackersPerRow(i32 count);
 
-static i32 Action_SetAO_AttackersPerRow(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags,
-                                        f32 time) {
+static i32 Action_SetAttackersPerRow(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags,
+                                     f32 time) {
     if (flags != 0) {
         if (argc != 0) {
             for (i32 i = 0; i < argc; i++) {
@@ -13227,7 +13227,8 @@ static i32 Action_SetAO_AttackersPerRow(AISYS_s *sys, AISCRIPTPROCESS_s *process
 
 void oneAtOnce_SetDistPerRow(f32 dist);
 
-static i32 Action_SetAO_RowDist(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags, f32 time) {
+static i32 Action_SetAtOnceRowDistance(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags,
+                                       f32 time) {
     if (flags != 0) {
         for (i32 i = 0; i < argc; i++) {
             WORLDINFO_s *s = (WORLDINFO_s *)NuStrIStr(args[i], "Dist");
@@ -13239,8 +13240,7 @@ static i32 Action_SetAO_RowDist(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACK
     return 1;
 }
 
-static i32 Action_SetAO_InitRowDist(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags,
-                                    f32 time) {
+static i32 Action_InitRowDist(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags, f32 time) {
     if (flags != 0) {
         for (i32 i = 0; i < argc; i++) {
             WORLDINFO_s *s = (WORLDINFO_s *)NuStrIStr(args[i], "Dist");
@@ -14255,7 +14255,7 @@ i32 Action_ThrowBlowUp(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *pac
     return 0;
 }
 
-i32 Action_CanUseSupercarry(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags, f32 time) {
+i32 Action_CanUseSuperCarry(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags, f32 time) {
     f32 duration = 1000000000.0f;
     GameObject_s *obj = 0;
     if (packet != 0 && packet->owner != 0 && packet->owner->obj != 0 && flags != 0) {
@@ -14757,7 +14757,7 @@ i32 Techno_FindOperator(void *target, struct GAMEPAD_s **pad_, GameObject_s **op
 extern "C" i32 NuStrNCpy(char *dst, const char *src, i32 n);
 extern "C" i32 NuStrCpy(char *dst, const char *src);
 
-static i32 GizAction_ChangeTechnoTgt(void *unused0, void *unused1, void *unused2, char **params, i32 count) {
+static i32 Action_ChangeTechnoTgt(void *unused0, void *unused1, void *unused2, char **params, i32 count) {
     void *old_controlled;
     i32 old_complete;
     i32 index;
@@ -16252,7 +16252,7 @@ AICONDITIONENTRY_s g_unk0093a148[220] = {
     {"EitherPlayerLocatorRangeXZ", (void *)Condition_EitherPlayerLocatorRangeXZ, (void *)Batman_Condition_LocatorRangeInit},
     {"OnGround", (void *)Condition_OnGround, 0},
     {"InMud", (void *)Condition_InMud, 0},
-    {"RidingElephantInWater", (void *)Condition_PlayerOnElephantInWater, (void *)Condition_RidingElephantInWaterInit},
+    {"RidingElephantInWater", (void *)Condition_PlayerOnElephantInWater, (void *)Condition_PlayerOnBeastInit},
     {"BeenAlerted", (void *)Condition_BeenAlerted, 0},
     {"PlayerOnGround", (void *)Condition_PlayerOnGround, 0},
     {"SpawnCount", (void *)Condition_SpawnCount, 0},
@@ -16393,7 +16393,7 @@ AICONDITIONENTRY_s g_unk0093a148[220] = {
     {"LocatorIsFirstInSet", (void *)Condition_LocatorIsFirstInSet, 0},
     {"GotOpponentLOS", (void *)Condition_GotOpponentLOS, 0},
     {"EmptyTakeOver", (void *)Condition_EmptyTakeOver, 0},
-    {"HasTakeOverTarget", (void *)Condition_HasTakeOverTarget, 0},
+    {"HasTakeOverTarget", (void *)Condition_HasTakeOver, 0},
     {"TakeOverRange", (void *)Condition_TakeOverRange, 0},
     {"TakeOverTargetInTriggerArea", (void *)Condition_TakeOverTargetInTriggerArea, (void *)Condition_TakeOverTargetInTriggerAreaInit},
     {"EitherPlayerInMyTriggerArea", (void *)Condition_EitherPlayerInMyTriggerArea, 0},
@@ -16652,10 +16652,10 @@ AIACTIONENTRY_s g_unk0093ab98[273] = {
     {"WalkBackwards", (void *)Action_WalkBackwards, 0},
     {"AddScriptProcessor", (void *)Action_AddScriptProcessor, 0},
     {"SetUseOneAtOnce", (void *)Action_SetUseOneAtOnce, 0},
-    {"SetAO_MaxAttackers", (void *)Action_SetAO_MaxAttackers, 0},
-    {"SetAO_AttackersPerRow", (void *)Action_SetAO_AttackersPerRow, 0},
-    {"SetAO_RowDist", (void *)Action_SetAO_RowDist, 0},
-    {"SetAO_InitRowDist", (void *)Action_SetAO_InitRowDist, 0},
+    {"SetAO_MaxAttackers", (void *)Action_SetAttackersAtOnce, 0},
+    {"SetAO_AttackersPerRow", (void *)Action_SetAttackersPerRow, 0},
+    {"SetAO_RowDist", (void *)Action_SetAtOnceRowDistance, 0},
+    {"SetAO_InitRowDist", (void *)Action_InitRowDist, 0},
     {"SetTechnoComplete", (void *)Action_SetTechnoComplete, 0},
     {"LetGoOfBalloon", (void *)Action_LetGoOfBalloon, 0},
     {"DrawBossHitPoints", (void *)Action_DrawBossHitPoints, 1},
@@ -16693,7 +16693,7 @@ AIACTIONENTRY_s g_unk0093ab98[273] = {
     {"ResetContextAIAnimation", (void *)Action_ResetContextAIAnimation, 0},
     {"BlowupSuperCarryItem", (void *)Action_BlowupSuperCarryItem, 0},
     {"SetCapability", (void *)Action_SetCapability, 0},
-    {"CanUseSupercarry", (void *)Action_CanUseSupercarry, 0},
+    {"CanUseSupercarry", (void *)Action_CanUseSuperCarry, 0},
     {"IgnorePhobia", (void *)Action_IgnorePhobia, 0},
     {"SetFlockAntinodeActive", (void *)Action_SetFlockAntinodeActive, 0},
     {"AttachNodeToPlatform", (void *)Action_AttachNodeToPlatform, 0},
@@ -16711,7 +16711,7 @@ AIACTIONENTRY_s g_unk0093ab98[273] = {
     {"UncoupleVehicles", (void *)Action_UncoupleVehicles, 0},
     {"JokerCopter_CathC", (void *)Action_JokerCopter_CathC, 0},
     {"SetBallooning", (void *)Action_SetBallooning, 0},
-    {"ChangeTechnoTgt", (void *)GizAction_ChangeTechnoTgt, 0},
+    {"ChangeTechnoTgt", (void *)Action_ChangeTechnoTgt, 0},
     {"SetFlickerTime", (void *)Action_SetFlickerTime, 0},
     {"GoToLocator", (void *)Batman_Action_GoToLocator, 0},
     {"ChangeSpecialRoute", (void *)Action_ChangeSpecialRoute, 0},

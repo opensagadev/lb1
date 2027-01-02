@@ -770,7 +770,7 @@ void RooftopFlight_C_Reset(WORLDINFO_s *world_);
 void RooftopFlight_C_Update(WORLDINFO_s *world);
 void SlumsB_Init(WORLDINFO_s *world_);
 void SlumsB_Reset(WORLDINFO_s *world_);
-void FUN_0050cc30(WORLDINFO_s *world_);
+void SlumsB_Update(WORLDINFO_s *world_);
 void SlumsB_Draw(void);
 void SlumsD_Update(WORLDINFO_s *world_);
 void Cathedral_A_Reset(WORLDINFO_s *world);

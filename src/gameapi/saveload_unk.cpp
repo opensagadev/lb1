@@ -1808,14 +1808,14 @@ void MenuPCConfirmSettingsUpdate(MENU *menu) {
     }
 }
 
-void MenuUpdateHiresNotice(MENU *menu) {
+void MenuPCMustRestartUpdate(MENU *menu) {
     if (menu->confirm_pressed != 0 || menu->cancel_pressed != 0) {
         MenuSFX = MENUSFX_MENUBACK;
         BackupMenu();
     }
 }
 
-extern "C" void MenuUpdateQuit(MENU *menu) {
+extern "C" void MenuPCQuitUpdate(MENU *menu) {
     if ((menu->selected_row == 0 && menu->confirm_pressed != 0) || menu->cancel_pressed != 0) {
         MenuSFX = MENUSFX_MENUBACK;
         BackupMenu();
@@ -2967,7 +2967,7 @@ void MenuDrawNoMemoryCard(MENU *menu) {
     _DrawMenuEntryEx(menu, (char *)g_txt_GEN_CANCEL, (u8)MenuA);
 }
 
-void MenuDrawWarningCancel(MENU *menu) {
+void MenuDrawNoData(MENU *menu) {
     Unk_006c6be0();
     menu->draw_y = MENUBOTY;
     _DrawMenuEntryEx(menu, (char *)g_txt_GEN_CANCEL, (u8)MenuA);
@@ -3011,7 +3011,7 @@ void MenuDrawSaveConfirm(MENU *menu) {
     _DrawMenuEntryEx(menu, (char *)apitxt_NO, (u8)MenuA);
 }
 
-void MenuDrawWarningOk(MENU *menu) {
+void MenuDrawAutoSaveWarning(MENU *menu) {
     Unk_006c72d0();
     menu->draw_y = MENUBOTY;
     _DrawMenuEntryEx(menu, (char *)g_txt_GEN_OK, (u8)MenuA);
@@ -3281,7 +3281,7 @@ void MenuPCMustRestartDraw(MENU *menu) {
     _DrawMenuEntryEx(menu, (char *)MenuSettingsString(13), (u8)MenuA);
 }
 
-void MenuDrawQuit(MENU *menu) {
+void MenuPCQuitDraw(MENU *menu) {
     _DrawMenuEntryEx(menu, (char *)MenuSettingsString(3), (u8)MenuA);
     _DrawMenuEntryEx(menu, (char *)MenuSettingsString(1), (u8)MenuA);
 }
@@ -3425,13 +3425,13 @@ void MenuExitSave(void);
 void MenuDrawDoNotRemoveCard(void);
 void MenuEnterInsertCard(void);
 void MenuDrawInsertCard(void);
-void MenuUpdateNotEnoughSpace(MENU *menu);
+void MenuUpdateInsertCard(MENU *menu);
 void MenuEnterNoMemoryCard(void);
 void MenuDrawNoMemoryCard(MENU *menu);
 void MenuUpdateNoMemoryCard(MENU *menu);
 void MenuDrawNotEnoughSpace(MENU *menu);
-void Unk_006c07c0(void);
-void MenuDrawWarningCancel(MENU *menu);
+void MenuUpdateNotEnoughSpace(void);
+void MenuDrawNoData(MENU *menu);
 void MenuUpdateNoData(MENU *menu);
 void MenuDrawFormatConfirm(void);
 void MenuUpdateFormatConfirm(MENU *menu);
@@ -3442,7 +3442,7 @@ void MenuUpdateSaveConfirm(MENU *menu);
 void MenuDrawSaving(MENU *menu);
 void MenuUpdateSaving(MENU *menu);
 void MenuEnterAutoSaveWarning(void);
-void MenuDrawWarningOk(MENU *menu);
+void MenuDrawAutoSaveWarning(MENU *menu);
 void MenuUpdateAutoSaveWarning(MENU *menu);
 void MenuEnterAutoSaveCancel(MENU *menu);
 void MenuDrawAutoSaveCancel(MENU *menu);
@@ -3480,15 +3480,15 @@ void MenuPCVideoSettingsExit(void);
 void MenuPCEffectsSettingsEnter(void);
 void MenuPCEffectsSettingsUpdate(MENU *menu);
 void MenuPCEffectsSettingsExit(void);
-void MenuEnterVideoConfirm(MENU *menu);
+void MenuPCConfirmSettingsEnter(MENU *menu);
 void MenuPCConfirmSettingsUpdate(MENU *menu);
 void MenuPCConfirmSettingsExit(void);
 void MenuPCMustRestartEnter(i16 *menu);
 void MenuPCMustRestartDraw(MENU *menu);
-void MenuUpdateHiresNotice(MENU *menu);
+void MenuPCMustRestartUpdate(MENU *menu);
 void MenuPCMustRestartExit(void);
 void MenuPCQuitEnter(i16 *menu);
-void MenuDrawQuit(MENU *menu);
+void MenuPCQuitDraw(MENU *menu);
 void MenuPCQuitExit(void);
 void MenuPCQuitConfirmEnter(void);
 void MenuPCQuitConfirmDraw(void);
@@ -3500,19 +3500,19 @@ extern "C" void MenuDrawFormatting(MENU *menu);
 extern "C" void MenuPCVideoSettingsDraw(MENU *menu);
 extern "C" void MenuPCEffectsSettingsDraw(MENU *menu);
 extern "C" void MenuPCConfirmSettingsDraw(MENU *menu);
-extern "C" void MenuUpdateQuit(MENU *menu);
+extern "C" void MenuPCQuitUpdate(MENU *menu);
 MENUFNINFO MenuInfo[0x64] = {
     {1000, MenuEnterSave, MenuDrawSave, MenuUpdateSave, (MENUFN)MenuExitSave, -1, -1, 0, 1, 0},
     {1001, 0, (MENUFN)MenuDrawDoNotRemoveCard, MenuUpdateDoNotRemoveCard, 0, -1, -1, 0, 0, 0},
-    {1002, (MENUFN)MenuEnterInsertCard, (MENUFN)MenuDrawInsertCard, MenuUpdateNotEnoughSpace, 0, -1, -1, 0, 1, 0},
+    {1002, (MENUFN)MenuEnterInsertCard, (MENUFN)MenuDrawInsertCard, MenuUpdateInsertCard, 0, -1, -1, 0, 1, 0},
     {1004, (MENUFN)MenuEnterNoMemoryCard, MenuDrawNoMemoryCard, MenuUpdateNoMemoryCard, 0, -1, -1, 0, 1, 0},
-    {1003, 0, MenuDrawNotEnoughSpace, (MENUFN)Unk_006c07c0, 0, -1, -1, 0, 1, 0},
-    {1005, 0, MenuDrawWarningCancel, MenuUpdateNoData, 0, -1, -1, 0, 1, 0},
+    {1003, 0, MenuDrawNotEnoughSpace, (MENUFN)MenuUpdateNotEnoughSpace, 0, -1, -1, 0, 1, 0},
+    {1005, 0, MenuDrawNoData, MenuUpdateNoData, 0, -1, -1, 0, 1, 0},
     {1006, 0, (MENUFN)MenuDrawFormatConfirm, MenuUpdateFormatConfirm, 0, -1, -1, 0, 1, 0},
     {1007, 0, MenuDrawFormatting, MenuUpdateFormatting, 0, -1, -1, 0, 0, 0},
     {1008, MenuEnterSaveConfirm, MenuDrawSaveConfirm, MenuUpdateSaveConfirm, 0, -1, -1, 0, 1, 1},
     {1009, 0, MenuDrawSaving, MenuUpdateSaving, 0, -1, -1, 0, 0, 0},
-    {1010, (MENUFN)MenuEnterAutoSaveWarning, MenuDrawWarningOk, MenuUpdateAutoSaveWarning, 0, -1, -1, 0, 1, 0},
+    {1010, (MENUFN)MenuEnterAutoSaveWarning, MenuDrawAutoSaveWarning, MenuUpdateAutoSaveWarning, 0, -1, -1, 0, 1, 0},
     {1011, MenuEnterAutoSaveCancel, MenuDrawAutoSaveCancel, MenuUpdateAutoSaveCancel, 0, -1, -1, 0, 1, 0},
     {1012, MenuEnterLoad, MenuDrawLoad, MenuUpdateLoad, (MENUFN)MenuExitLoad, -1, -1, 0, 1, 0},
     {1013, 0, MenuDrawLoadConfirm, MenuUpdateLoadConfirm, 0, -1, -1, 0, 1, 1},
@@ -3531,10 +3531,10 @@ MENUFNINFO MenuInfo[0x64] = {
      1, 1},
     {1026, (MENUFN)MenuPCEffectsSettingsEnter, MenuPCEffectsSettingsDraw, MenuPCEffectsSettingsUpdate, (MENUFN)MenuPCEffectsSettingsExit,
      -1, -1, 0, 1, 1},
-    {1027, MenuEnterVideoConfirm, MenuPCConfirmSettingsDraw, MenuPCConfirmSettingsUpdate, (MENUFN)MenuPCConfirmSettingsExit, -1, -1, 0, 0,
-     0},
-    {1028, (MENUFN)MenuPCMustRestartEnter, MenuPCMustRestartDraw, MenuUpdateHiresNotice, (MENUFN)MenuPCMustRestartExit, -1, -1, 0, 0, 0},
-    {1029, (MENUFN)MenuPCQuitEnter, MenuDrawQuit, MenuUpdateQuit, (MENUFN)MenuPCQuitExit, -1, -1, 0, 0, 0},
+    {1027, MenuPCConfirmSettingsEnter, MenuPCConfirmSettingsDraw, MenuPCConfirmSettingsUpdate, (MENUFN)MenuPCConfirmSettingsExit, -1, -1, 0,
+     0, 0},
+    {1028, (MENUFN)MenuPCMustRestartEnter, MenuPCMustRestartDraw, MenuPCMustRestartUpdate, (MENUFN)MenuPCMustRestartExit, -1, -1, 0, 0, 0},
+    {1029, (MENUFN)MenuPCQuitEnter, MenuPCQuitDraw, MenuPCQuitUpdate, (MENUFN)MenuPCQuitExit, -1, -1, 0, 0, 0},
     {1030, (MENUFN)MenuPCQuitConfirmEnter, (MENUFN)MenuPCQuitConfirmDraw, (MENUFN)MenuPCQuitConfirmUpdate, (MENUFN)MenuPCQuitConfirmExit,
      -1, -1, 0, 0, 0},
 };

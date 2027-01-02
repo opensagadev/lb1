@@ -50,13 +50,13 @@ void MenuDrawDoNotRemoveCard(void);
 extern "C" void MenuUpdateDoNotRemoveCard(MENU *menu);
 void MenuEnterInsertCard(void);
 void MenuDrawInsertCard(void);
-void MenuUpdateNotEnoughSpace(MENU *menu);
+void MenuUpdateInsertCard(MENU *menu);
 void MenuEnterNoMemoryCard(void);
 void MenuDrawNoMemoryCard(MENU *menu);
 void MenuUpdateNoMemoryCard(MENU *menu);
 void MenuDrawNotEnoughSpace(MENU *menu);
-void Unk_006c07c0(void);
-void MenuDrawWarningCancel(MENU *menu);
+void MenuUpdateNotEnoughSpace(void);
+void MenuDrawNoData(MENU *menu);
 void MenuUpdateNoData(MENU *menu);
 void MenuDrawFormatConfirm(void);
 void MenuUpdateFormatConfirm(MENU *menu);
@@ -68,7 +68,7 @@ void MenuUpdateSaveConfirm(MENU *menu);
 void MenuDrawSaving(MENU *menu);
 void MenuUpdateSaving(MENU *menu);
 void MenuEnterAutoSaveWarning(void);
-void MenuDrawWarningOk(MENU *menu);
+void MenuDrawAutoSaveWarning(MENU *menu);
 void MenuUpdateAutoSaveWarning(MENU *menu);
 void MenuEnterAutoSaveCancel(MENU *menu);
 void MenuDrawAutoSaveCancel(MENU *menu);
@@ -108,17 +108,17 @@ void MenuPCEffectsSettingsEnter(void);
 extern "C" void MenuPCEffectsSettingsDraw(MENU *menu);
 void MenuPCEffectsSettingsUpdate(MENU *menu);
 void MenuPCEffectsSettingsExit(void);
-void MenuEnterVideoConfirm(MENU *menu);
+void MenuPCConfirmSettingsEnter(MENU *menu);
 extern "C" void MenuPCConfirmSettingsDraw(MENU *menu);
 void MenuPCConfirmSettingsUpdate(MENU *menu);
 void MenuPCConfirmSettingsExit(void);
 void MenuPCMustRestartEnter(i16 *menu);
 void MenuPCMustRestartDraw(MENU *menu);
-void MenuUpdateHiresNotice(MENU *menu);
+void MenuPCMustRestartUpdate(MENU *menu);
 void MenuPCMustRestartExit(void);
 void MenuPCQuitEnter(i16 *menu);
-void MenuDrawQuit(MENU *menu);
-extern "C" void MenuUpdateQuit(MENU *menu);
+void MenuPCQuitDraw(MENU *menu);
+extern "C" void MenuPCQuitUpdate(MENU *menu);
 void MenuPCQuitExit(void);
 void MenuPCQuitConfirmEnter(void);
 void MenuPCQuitConfirmDraw(void);
@@ -385,8 +385,7 @@ void MenuPCEffectsSettingsExit(void) {
 extern f32 MenuVideoConfirmDuration;
 extern i32 MenuVideoConfirmWait;
 
-// name is a pairing hint (saga-pc-guess): verify
-void MenuEnterVideoConfirm(MENU *menu) {
+void MenuPCConfirmSettingsEnter(MENU *menu) {
     MenuVideoConfirmDuration = 15.0f;
     MenuVideoConfirmWait = 3;
     menu->selected_row = 1;
@@ -1303,7 +1302,7 @@ extern "C" void MenuUpdateDoNotRemoveCard(MENU *menu) {
 
 extern f32 memcard_formatresult_delay;
 
-void MenuUpdateNotEnoughSpace(MENU *menu) {
+void MenuUpdateInsertCard(MENU *menu) {
     if (menu->confirm_pressed != 0 && menu->selected_row == menu->last_row) {
         MenuSFX = g_unk0099d394;
         BackupMenuNoFn();
@@ -1329,7 +1328,7 @@ void MenuUpdateNoMemoryCard(MENU *menu) {
     }
 }
 
-void Unk_006c07c0(void) {
+void MenuUpdateNotEnoughSpace(void) {
 }
 
 void MenuUpdateNoData(MENU *menu) {

@@ -81,8 +81,8 @@ void BT_debris_moving(NUFPAR *parser);
 void BT_part_hit(NUFPAR *parser);
 void BT_sfx_shoot(NUFPAR *parser);
 void BT_sfx_hit(NUFPAR *parser);
-void BT_TargetDist_Near(NUFPAR *parser);
-void BT_TargetDist_Mid(NUFPAR *parser);
+void TargetDist_Near(NUFPAR *parser);
+void TargetDist_Mid(NUFPAR *parser);
 void BT_TargetDeg_Near(NUFPAR *parser);
 void BT_TargetDeg_Mid(NUFPAR *parser);
 void BT_TargetDeg_Far(NUFPAR *parser);
@@ -176,8 +176,8 @@ NUFPCOMJMP BoltType_ConfigKeywords[] = {
     {"sfx", BT_sfx_shoot},
     {"sfx_shoot", BT_sfx_shoot},
     {"sfx_hit", BT_sfx_hit},
-    {"TargetDist_Near", BT_TargetDist_Near},
-    {"TargetDist_Mid", BT_TargetDist_Mid},
+    {"TargetDist_Near", TargetDist_Near},
+    {"TargetDist_Mid", TargetDist_Mid},
     {"TargetDeg_Near", BT_TargetDeg_Near},
     {"TargetDeg_Mid", BT_TargetDeg_Mid},
     {"TargetDeg_Far", BT_TargetDeg_Far},
@@ -795,12 +795,12 @@ void BT_sfx_hit(NUFPAR *parser) {
     }
 }
 
-void BT_TargetDist_Near(NUFPAR *parser) {
+void TargetDist_Near(NUFPAR *parser) {
     f64 d = NuFParGetFloat(parser);
     BT_bolttype->target_dist_near = d * d;
 }
 
-void BT_TargetDist_Mid(NUFPAR *parser) {
+void TargetDist_Mid(NUFPAR *parser) {
     f64 d = NuFParGetFloat(parser);
     BT_bolttype->target_dist_mid = d * d;
 }

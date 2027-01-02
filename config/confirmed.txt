@@ -1115,7 +1115,7 @@
 004707c0 Action_PartyCanBeUnderCover  keyword table 0x93ab98
 00465730 Action_DeflectPlayersPart  keyword table 0x93ab98
 00467eb0 Action_DontRaycastLOS  keyword table 0x93ab98
-0046f470 Action_SetAO_InitRowDist  keyword table 0x93ab98
+0046f470 Action_InitRowDist  keyword table 0x93ab98
 00472830 Action_PlayerItemIgnoreLOS  keyword table 0x93ab98
 004633a0 Action_CanShootOffScreen  keyword table 0x93ab98
 00465a10 Action_SetLoopingSfx  keyword table 0x93ab98
@@ -1158,9 +1158,9 @@
 00464be0 Action_TagCharacter  keyword table 0x93ab98
 004701d0 Action_IgnoreTriggerSet  keyword table 0x93ab98
 00473c60 Action_SetFlickerTime  keyword table 0x93ab98
-0046f3e0 Action_SetAO_RowDist  keyword table 0x93ab98
+0046f3e0 Action_SetAtOnceRowDistance  keyword table 0x93ab98
 004623d0 Action_MoveAwayFromLastAttacker  keyword table 0x93ab98
-00472210 Action_CanUseSupercarry  keyword table 0x93ab98
+00472210 Action_CanUseSuperCarry  keyword table 0x93ab98
 00456410 Action_SetLocatorSet  keyword table 0x93ab98
 004736a0 Action_SetBallooning  keyword table 0x93ab98
 004608c0 Action_EnableSock  keyword table 0x93ab98
@@ -1184,10 +1184,10 @@
 0046ff80 Action_GizmoSetVisibility  keyword table 0x93ab98
 00470fd0 Action_AddItem  keyword table 0x93ab98
 004621e0 Action_GoToLevelPath  keyword table 0x93ab98
-0046f340 Action_SetAO_AttackersPerRow  keyword table 0x93ab98
+0046f340 Action_SetAttackersPerRow  keyword table 0x93ab98
 00472370 Action_IgnorePhobia  keyword table 0x93ab98
 004644c0 Action_NotWithParty  keyword table 0x93ab98
-0046f2a0 Action_SetAO_MaxAttackers  keyword table 0x93ab98
+0046f2a0 Action_SetAttackersAtOnce  keyword table 0x93ab98
 0045b990 Action_DontPush  keyword table 0x93ab98
 00462cb0 Action_CanTriggerObstacle  keyword table 0x93ab98
 0046d4f0 Action_IgnoreSlideTerrain  keyword table 0x93ab98
@@ -1222,7 +1222,7 @@
 0045e190 Action_SetMessage  keyword table 0x93ab98
 00468b60 Action_FaceLocator  keyword table 0x93ab98
 0044e8c0 Condition_OffScreenTimerInit  condition table init slot (0x93a1bc) + Mac name
-0044e9d0 Condition_RidingElephantInWaterInit  condition table init slot (0x93a21c)
+0044e9d0 Condition_PlayerOnBeastInit  condition table init slot (0x93a21c)
 0044f000 Condition_BeenHitByBatarangInit  condition table init slot (0x93a27c) + Mac name
 0044f070 Condition_BeenHitByWhipInit  condition table init slot (0x93a288) + Mac name
 0044f110 Condition_HitPointsInit  condition table init slot (0x93a2a0)
@@ -1236,7 +1236,7 @@
 00451350 Condition_UnderPlayerControlInit  condition table init slot
 004513b0 Condition_CharacterExistsInit  condition table init slot
 004515b0 Condition_GotLocatorInSetInit  condition table init slot
-00451830 Condition_HasTakeOverTarget  condition table condition slot
+00451830 Condition_HasTakeOver  condition table condition slot
 004524e0 Condition_NotTaggableSetInit  condition table init slot
 004510d0 Condition_HelpWithCoupledTakeOver  condition table condition slot
 00451510 Condition_LastAttackerRange  condition table condition slot
@@ -1270,9 +1270,9 @@
 00620eb0 CC_hair_layer_index  keyword table 0x962ff0
 00620ee0 CC_hat_layer_index  keyword table 0x962ff0
 00620f10 CC_cape_layer_index  keyword table 0x962ff0
-00620f40 CC_hair_layer  keyword table 0x962ff0
-00620f80 CC_cape_layer  keyword table 0x962ff0
-00620fc0 CC_hat_layer  keyword table 0x962ff0
+00620f40 CC_hair_layer_name  keyword table 0x962ff0
+00620f80 CC_cape_layer_name  keyword table 0x962ff0
+00620fc0 CC_hat_layer_name  keyword table 0x962ff0
 006212e0 CC_bsa_default  keyword table 0x962ff0
 00621340 CC_bsa_always  keyword table 0x962ff0
 00623a80 CC_headlight_locator  keyword table 0x962ff0

@@ -72,7 +72,7 @@ void CC_hover_height(NUFPAR *parser);
 void CC_maxheadturn(NUFPAR *parser);
 void CC_maxheadtilt(NUFPAR *parser);
 void CC_headrotrate(NUFPAR *parser);
-void FUN_00621fa0(NUFPAR *parser);
+void CC_anim_start(NUFPAR *parser);
 void CC_name_id(NUFPAR *parser);
 void CC_mass(NUFPAR *parser);
 void CC_radius(NUFPAR *parser);
@@ -80,9 +80,9 @@ void CC_miny(NUFPAR *parser);
 void CC_maxy(NUFPAR *parser);
 void CC_scale(NUFPAR *parser);
 void CC_layer(NUFPAR *parser);
-void CC_hair_layer(NUFPAR *parser);
-void CC_cape_layer(NUFPAR *parser);
-void CC_hat_layer(NUFPAR *parser);
+void CC_hair_layer_name(NUFPAR *parser);
+void CC_cape_layer_name(NUFPAR *parser);
+void CC_hat_layer_name(NUFPAR *parser);
 void CC_hair_layer_index(NUFPAR *parser);
 void CC_cape_layer_index(NUFPAR *parser);
 void CC_hat_layer_index(NUFPAR *parser);
@@ -392,9 +392,9 @@ NUFPCOMJMP ConfigChar_Keywords[] = {
     {"maxy", CC_maxy},
     {"scale", CC_scale},
     {"layer", CC_layer},
-    {"hair_layer", CC_hair_layer},
-    {"cape_layer", CC_cape_layer},
-    {"hat_layer", CC_hat_layer},
+    {"hair_layer", CC_hair_layer_name},
+    {"cape_layer", CC_cape_layer_name},
+    {"hat_layer", CC_hat_layer_name},
     {"hair_layer_index", CC_hair_layer_index},
     {"cape_layer_index", CC_cape_layer_index},
     {"hat_layer_index", CC_hat_layer_index},
@@ -408,7 +408,7 @@ NUFPCOMJMP ConfigChar_Keywords[] = {
     {"ride_layersoff", CC_ride_layersoff},
     {"bsa_default", CC_bsa_default},
     {"bsa_always", CC_bsa_always},
-    {"anim_start", FUN_00621fa0},
+    {"anim_start", CC_anim_start},
     {"anim_include", CC_anim_include},
     {"collision_locator", CC_collision_locator},
     {"weapon_locator", CC_weapon_locator_1},
@@ -950,19 +950,19 @@ void CC_cape_layer_index(NUFPAR *parser) {
 
 i32 LayerFromName(GAMECHARACTERDATA_s *character, char *name);
 
-void CC_hair_layer(NUFPAR *parser) {
+void CC_hair_layer_name(NUFPAR *parser) {
     if (NuFParGetWord(parser) != 0) {
         CCS.runtime->hair_layer = (i8)LayerFromName(CCS.runtime, parser->word_buf);
     }
 }
 
-void CC_cape_layer(NUFPAR *parser) {
+void CC_cape_layer_name(NUFPAR *parser) {
     if (NuFParGetWord(parser) != 0) {
         CCS.runtime->cape_layer = (i8)LayerFromName(CCS.runtime, parser->word_buf);
     }
 }
 
-void CC_hat_layer(NUFPAR *parser) {
+void CC_hat_layer_name(NUFPAR *parser) {
     if (NuFParGetWord(parser) != 0) {
         CCS.runtime->hat_layer = (i8)LayerFromName(CCS.runtime, parser->word_buf);
     }
@@ -1095,7 +1095,7 @@ struct CCEffect00621390 {
     f32 maximum;
 };
 
-static void CC_anim_start(NUFPAR *parser, CHARACTERANIM_s *animation, i32 character_id, CCEffect00621390 *effects, i32 *effect_count) {
+static void FUN_00621390(NUFPAR *parser, CHARACTERANIM_s *animation, i32 character_id, CCEffect00621390 *effects, i32 *effect_count) {
     CCEffect00621390 *effect;
     i16 action_id = animation->animation_id;
     if (action_id == -1) {
@@ -1352,7 +1352,7 @@ static void CharConfigWordDiagnostic(...) {
 i32 ActionFromName(const char *name);
 u32 ParseAnimStance(char *name, i32 alternate);
 
-void FUN_00621fa0(NUFPAR *parser) {
+void CC_anim_start(NUFPAR *parser) {
     char name[0x20];
     u32 st;
     i32 n;
@@ -1583,7 +1583,7 @@ void FUN_00621fa0(NUFPAR *parser) {
         } else if (NuStrICmp(W, "effect_start") == 0) {
             if ((CCS.flags & 0x80) && (CCS.flags & 0x40)) {
                 if (CCS.effect_count < 0x20) {
-                    CC_anim_start(parser, &e, CCS.character_id, (CCEffect00621390 *)CCS.effect_scratch, &CCS.effect_count);
+                    FUN_00621390(parser, &e, CCS.character_id, (CCEffect00621390 *)CCS.effect_scratch, &CCS.effect_count);
                 }
             } else {
                 while (NuFParGetLine(parser) != 0) {
@@ -3272,7 +3272,7 @@ void AnimInclude_Init(char *filename, VARIPTR *mem, VARIPTR *mem2) {
                 if (sub != 0) {
                     while (NuFParGetLine(sub)) {
                         if (NuFParGetWord(sub) && NuStrICmp(sub->word_buf, "anim_start") == 0) {
-                            FUN_00621fa0(sub);
+                            CC_anim_start(sub);
                         }
                     }
                     NuFParDestroy(sub);
