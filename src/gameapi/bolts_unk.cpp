@@ -227,12 +227,7 @@ static f32 NuFdiv(f32 a, f32 b);
 static f32 NuSinApprox(i32 angle);
 static f32 NuCosApprox(i32 angle);
 
-static inline void BoltsMtxSetRotationXY(NUMTX *m, i32 x, i32 y) {
-    i32 a[3];
-    a[0] = x;
-    a[1] = y;
-    FUN_006921b0(m, a);
-}
+static inline void BoltsMtxSetRotationXY(NUMTX *m, i32 x, i32 y);
 
 static void NuVec4Copy(f32 *dst, f32 *src);
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -881,9 +876,7 @@ struct NETMESSAGE_DATA {
     u8 bytes[0x4b0];
     u32 references; // 0x4b0
 
-    u8 *GetBytes() {
-        return bytes;
-    }
+    u8 *GetBytes();
 
     NETMESSAGE_DATA *AcquireFirstReference() {
         references = 1;
@@ -1423,6 +1416,10 @@ void BoltSys_Init(char *path, GizForceBoltSys *system, void *buf, void *buf_end)
         }
         BoltSys_FixUpBoltTypes(0);
     }
+}
+
+inline u8 *NETMESSAGE_DATA::GetBytes() {
+    return bytes;
 }
 
 Unk_005e99a0_s *Unk_005e99a0_s::Get() {
@@ -2432,6 +2429,13 @@ void Bolts_Update(BTWorld_s *world) {
             }
         }
     }
+}
+
+static inline void BoltsMtxSetRotationXY(NUMTX *m, i32 x, i32 y) {
+    i32 a[3];
+    a[0] = x;
+    a[1] = y;
+    FUN_006921b0(m, a);
 }
 
 void Bolt_Shoot(GameObject_s *object, i32 type_id, i32 fire_flags) {

@@ -267,8 +267,7 @@ static __declspec(noinline) i32 *Unk_0060fda0(Unk_0060fda0_s *p) {
 struct __declspec(align(16)) CustomiserVec {
     f32 x, y, z, w;
 
-    CustomiserVec() {
-    }
+    CustomiserVec();
 
     CustomiserVec(f32 ax, f32 ay, f32 az) {
         x = ax;
@@ -365,6 +364,9 @@ struct Unk_0060fe40_s {
 
 i32 Unk_0060fe40_s::Get() {
     return value;
+}
+
+CustomiserVec::CustomiserVec() {
 }
 
 struct GameObject_s;

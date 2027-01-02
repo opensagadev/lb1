@@ -137,6 +137,79 @@ i32 LineIntersectSphere(nuvec_s *origin, nuvec_s *direction, nuvec_s *center, f3
 static f32 NuFabs(f32 f);
 static f32 NuFdiv(f32 a, f32 b);
 
+extern u16 id_POLICEMAN1;
+extern i16 id_PENGUIN_GOON;
+extern i16 id_PENGUIN_GOON_GUN;
+extern i16 id_JOKER_GOON;
+extern i16 id_JOKER_GOON_GUN;
+extern i16 id_RIDDLER_GOON;
+extern i16 id_RIDDLER_GOON_GUN;
+extern i32 g_unk0093a104;
+extern i32 g_unk0093a108;
+struct CHARACTERMODEL_s *APICharacterLoaded(i32 character_id);
+
+u16 GetGenericGoon(i32 second, i32 random) {
+    if (0) {
+        // Something in this object calls these and the call is optimised out: the
+        // original has a copy of each. Which function it is isn't known.
+        NuSinApprox(0);
+        NuCosApprox(0);
+        NuVecZeroInline(0);
+    }
+    i32 ids[3];
+    i32 count;
+
+    if (second != 0) {
+        if (g_unk0093a104 != -1) {
+            return g_unk0093a104;
+        }
+    } else if (g_unk0093a108 != -1) {
+        return g_unk0093a108;
+    }
+    if ((WORLD->area->flags & 0x8000) && id_POLICEMAN1 != 0xffff && APICharacterLoaded((i16)id_POLICEMAN1)) {
+        return id_POLICEMAN1;
+    }
+    count = 0;
+    if (second != 0) {
+        if (id_PENGUIN_GOON_GUN != -1 && APICharacterLoaded(id_PENGUIN_GOON_GUN)) {
+            ids[0] = id_PENGUIN_GOON_GUN;
+            count = 1;
+        }
+        if (id_JOKER_GOON_GUN != -1 && APICharacterLoaded(id_JOKER_GOON_GUN)) {
+            ids[count] = id_JOKER_GOON_GUN;
+            count++;
+        }
+        if (id_RIDDLER_GOON_GUN != -1 && APICharacterLoaded(id_RIDDLER_GOON_GUN)) {
+            ids[count] = id_RIDDLER_GOON_GUN;
+            count++;
+        }
+    } else {
+        if (id_PENGUIN_GOON != -1 && APICharacterLoaded(id_PENGUIN_GOON)) {
+            ids[0] = id_PENGUIN_GOON;
+            count = 1;
+        }
+        if (id_JOKER_GOON != -1 && APICharacterLoaded(id_JOKER_GOON)) {
+            ids[count] = id_JOKER_GOON;
+            count++;
+        }
+        if (id_RIDDLER_GOON != -1 && APICharacterLoaded(id_RIDDLER_GOON)) {
+            ids[count] = id_RIDDLER_GOON;
+            count++;
+        }
+    }
+    if (count == 0) {
+        return 0xffff;
+    }
+    if (random != 0) {
+        i32 pick = (i32)(NuRandFloat() * count);
+        if (count < pick) {
+            pick = count;
+        }
+        return ids[pick];
+    }
+    return ids[0];
+}
+
 GameObject_s *GetNamedGameObject(AISYS_s *sys, char *name) {
     APIOBJECT_s *api;
     if (GetNamedAPIObjectFn && (api = GetNamedAPIObjectFn(sys, name))) {
@@ -16693,72 +16766,3 @@ static f32 NuCosApprox(i32 angle);
 static void NuVecZeroInline(f32 *v);
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 struct WORLDINFO_s;
-extern u16 id_POLICEMAN1;
-extern i16 id_PENGUIN_GOON;
-extern i16 id_PENGUIN_GOON_GUN;
-extern i16 id_JOKER_GOON;
-extern i16 id_JOKER_GOON_GUN;
-extern i16 id_RIDDLER_GOON;
-extern i16 id_RIDDLER_GOON_GUN;
-
-u16 GetGenericGoon(i32 second, i32 random) {
-    if (0) {
-        // Something in this object calls these and the call is optimised out: the
-        // original has a copy of each. Which function it is isn't known.
-        NuSinApprox(0);
-        NuCosApprox(0);
-        NuVecZeroInline(0);
-    }
-    i32 ids[3];
-    i32 count;
-
-    if (second != 0) {
-        if (g_unk0093a104 != -1) {
-            return g_unk0093a104;
-        }
-    } else if (g_unk0093a108 != -1) {
-        return g_unk0093a108;
-    }
-    if ((WORLD->area->flags & 0x8000) && id_POLICEMAN1 != 0xffff && APICharacterLoaded((i16)id_POLICEMAN1)) {
-        return id_POLICEMAN1;
-    }
-    count = 0;
-    if (second != 0) {
-        if (id_PENGUIN_GOON_GUN != -1 && APICharacterLoaded(id_PENGUIN_GOON_GUN)) {
-            ids[0] = id_PENGUIN_GOON_GUN;
-            count = 1;
-        }
-        if (id_JOKER_GOON_GUN != -1 && APICharacterLoaded(id_JOKER_GOON_GUN)) {
-            ids[count] = id_JOKER_GOON_GUN;
-            count++;
-        }
-        if (id_RIDDLER_GOON_GUN != -1 && APICharacterLoaded(id_RIDDLER_GOON_GUN)) {
-            ids[count] = id_RIDDLER_GOON_GUN;
-            count++;
-        }
-    } else {
-        if (id_PENGUIN_GOON != -1 && APICharacterLoaded(id_PENGUIN_GOON)) {
-            ids[0] = id_PENGUIN_GOON;
-            count = 1;
-        }
-        if (id_JOKER_GOON != -1 && APICharacterLoaded(id_JOKER_GOON)) {
-            ids[count] = id_JOKER_GOON;
-            count++;
-        }
-        if (id_RIDDLER_GOON != -1 && APICharacterLoaded(id_RIDDLER_GOON)) {
-            ids[count] = id_RIDDLER_GOON;
-            count++;
-        }
-    }
-    if (count == 0) {
-        return 0xffff;
-    }
-    if (random != 0) {
-        i32 pick = (i32)(NuRandFloat() * count);
-        if (count < pick) {
-            pick = count;
-        }
-        return ids[pick];
-    }
-    return ids[0];
-}

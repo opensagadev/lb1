@@ -175,6 +175,40 @@ extern "C" void NuFParDestroy(NUFPAR *parser);
 int NuStrLenW(const unsigned short *s);
 unsigned char *NuUTF8CharFromUnicode(unsigned char *dst, unsigned short c);
 
+extern i32 create_qfont3dz;
+
+VUFNT *LoadGameFont(char *path, char *name, variptr_u *buf, variptr_u *buf_end, i32 render_plane);
+VUFNT *LoadButtonFont(char *path, char *name, variptr_u *buf, variptr_u *buf_end, i32 render_plane);
+
+void Text_LoadFont(char *path, variptr_u *buf, variptr_u *buf_end) {
+    create_qfont3dz = 1;
+    app_fnt = LoadGameFont(path, path, buf, buf_end, 1);
+    LoadButtonFont("stuff\\text\\buttons_PC", 0, buf, buf_end, 0);
+}
+
+VUFNT *Text_IsFontLoaded(void) {
+    return app_fnt;
+}
+
+void Text_InitStringTable(i32 count, variptr_u *buf, variptr_u *) {
+    buf->addr = (buf->addr + 3) & ~3U;
+    u32 table_size = (count + 1) * sizeof(char *);
+    TTab_Original = (char **)buf->void_ptr;
+    buf->addr = (buf->addr + table_size + 3) & ~3U;
+    char **table = TTab_Original;
+    memset(table, 0, table_size);
+    table[0] = Text_ErrString;
+    TTab = table + 1;
+    Text_MaxStrings_Overall = count;
+    Text_StringBits = (u32 *)buf->void_ptr;
+    memset(Text_StringBits, 0, ((count + 31) / 32) * sizeof(u32));
+    buf->addr += ((count + 31) / 32) * sizeof(u32);
+}
+
+i32 Text_GetMaxOverallStrings(void) {
+    return Text_MaxStrings_Overall;
+}
+
 static i32 Text_PlatformSpecificIgnore(NUFPAR *parser) {
     if (NuStrICmp(parser->word_buf, "360") == 0) {
         return 1;
@@ -270,40 +304,6 @@ void Text_LoadAndFixUpStrings(unsigned char *filename, unsigned char **buffer, c
 
 i32 Text_ExpandButtonString(char *input, char *output);
 extern u32 g_unk0095e778;
-
-extern i32 create_qfont3dz;
-
-VUFNT *LoadGameFont(char *path, char *name, variptr_u *buf, variptr_u *buf_end, i32 render_plane);
-VUFNT *LoadButtonFont(char *path, char *name, variptr_u *buf, variptr_u *buf_end, i32 render_plane);
-
-void Text_LoadFont(char *path, variptr_u *buf, variptr_u *buf_end) {
-    create_qfont3dz = 1;
-    app_fnt = LoadGameFont(path, path, buf, buf_end, 1);
-    LoadButtonFont("stuff\\text\\buttons_PC", 0, buf, buf_end, 0);
-}
-
-VUFNT *Text_IsFontLoaded(void) {
-    return app_fnt;
-}
-
-void Text_InitStringTable(i32 count, variptr_u *buf, variptr_u *) {
-    buf->addr = (buf->addr + 3) & ~3U;
-    u32 table_size = (count + 1) * sizeof(char *);
-    TTab_Original = (char **)buf->void_ptr;
-    buf->addr = (buf->addr + table_size + 3) & ~3U;
-    char **table = TTab_Original;
-    memset(table, 0, table_size);
-    table[0] = Text_ErrString;
-    TTab = table + 1;
-    Text_MaxStrings_Overall = count;
-    Text_StringBits = (u32 *)buf->void_ptr;
-    memset(Text_StringBits, 0, ((count + 31) / 32) * sizeof(u32));
-    buf->addr += ((count + 31) / 32) * sizeof(u32);
-}
-
-i32 Text_GetMaxOverallStrings(void) {
-    return Text_MaxStrings_Overall;
-}
 
 void Text_InsertCommasIntoNumber(char *number, char *text, i32 length);
 

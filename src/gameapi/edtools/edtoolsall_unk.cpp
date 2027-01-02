@@ -2075,6 +2075,13 @@ void LevelEditor::SetDestroyingObjects(u8 value) {
     destroying_objects = value;
 }
 
+static __declspec(noinline) void Unk_007a4570(f32 *out, f32 x, f32 y, f32 z, f32 w) {
+    out[0] = x;
+    out[1] = y;
+    out[2] = z;
+    out[3] = w;
+}
+
 void LevelEditor::SetCurrentEditor(BaseEditor *editor) {
     if (0) {
         // Called somewhere in this object and optimised out; where isn't known.
@@ -5452,6 +5459,12 @@ void SceneObjectHelper::Initialise() {
     }
 }
 
+void SplineObject::SmoothKnots() {
+    for (SplineKnot *knot = knots.First(); knot != NULL; knot = knot->Next()) {
+        knot->Smooth();
+    }
+}
+
 void SplineKnot::Smooth() {
     VuVec before;
     VuVec after;
@@ -5491,12 +5504,6 @@ void SplineKnot::Smooth() {
     }
     NuVec4Copy((f32 *)&out_tangent, (f32 *)&out);
     NuVec4Copy((f32 *)&in_tangent, (f32 *)&in);
-}
-
-void SplineObject::SmoothKnots() {
-    for (SplineKnot *knot = knots.First(); knot != NULL; knot = knot->Next()) {
-        knot->Smooth();
-    }
 }
 
 void SplineObject::GenPointsAndCentre() {
@@ -6580,13 +6587,6 @@ i32 Unk007a4550::Unk_007a4550(const Unk007a4550 &other) const {
 
 i32 Unk007a4550::Unk_007a4560(const Unk007a4550 &other) const {
     return key > other.key;
-}
-
-static __declspec(noinline) void Unk_007a4570(f32 *out, f32 x, f32 y, f32 z, f32 w) {
-    out[0] = x;
-    out[1] = y;
-    out[2] = z;
-    out[3] = w;
 }
 
 Unk007a4590Entry *Unk_007a4590(const Unk007a4590Entry *key, Unk007a4590Entry *first, i32 count, u8 *found) {
