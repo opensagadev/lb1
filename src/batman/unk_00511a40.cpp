@@ -47,6 +47,7 @@ extern f32 g_unk00944a08;
 f32 SeekValF(f32 current, f32 target, f32 step);
 
 static const f32 kShopFadeSpeed = 10.0f;
+f32 g_unk009449d0[4] = {1.0f, 1.0f, 0.0f, 1.0f}; // unreferenced
 
 void SHOPMENU_s::Update(f32 dt) {
     for (i32 i = 0; i < count; i++) {

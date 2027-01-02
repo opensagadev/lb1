@@ -120,6 +120,11 @@ static f32 g_unk00940054 = -0.5f;
 // blue it fades between.
 u8 g_unk00940058[8] = {255, 191, 191, 95, 128, 255, 31, 128};
 // from saga-pc legogame/menu.cpp
+// Unreferenced: follows VuMtx_Identity in the PC .data.
+f32 g_unk00940440[4] = {1.0f, 1.0f, 0.0f, 1.0f};
+f32 g_unk00940450 = 0.075f;
+f32 g_unk00940454 = 4.0f;
+f32 g_unk00940060 = 0.5f; // unreferenced
 f32 MenuSaveSlotsWidth = 0.5f;
 f32 g_unk0094006c = 1.5f;
 i32 g_unk00940070 = -1;

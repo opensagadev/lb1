@@ -44,6 +44,8 @@
 #include <string.h>
 
 static const f32 kScreenAspect = 0.75f;
+extern const f32 g_unk0085d414 = 0.005f;         // unreferenced
+f32 g_unk00943250[4] = {1.0f, 1.0f, 0.0f, 1.0f}; // unreferenced
 static const f32 kMapCentre = 0.5f;
 static const f32 kMapMarkerScale = 0.4f;
 

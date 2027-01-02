@@ -68,6 +68,7 @@ void InteractiveDisplayManager::DumpLevel(WORLDINFO_s *world) {
 }
 
 #include "../gameapi/gamepads_unk.h"
+f32 g_unk00961c30[4] = {1.0f, 1.0f, 0.0f, 1.0f}; // unreferenced
 
 // Raw view for UpdateInputs.
 

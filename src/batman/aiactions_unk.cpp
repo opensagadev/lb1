@@ -16135,6 +16135,9 @@ extern struct nugspline_s *script_spline_selected;
 extern u32 g_unk009c51d4;
 
 extern f32 g_unk00939f74;
+// Unreferenced.
+f32 g_unk0093a10c = 1.0f;
+f32 g_unk0093a13c = 1.0f;
 f32 g_alertConstA = 10.0f;
 f32 g_alertConstB = 2.0f;
 i32 GameAiLosDivisor = 2;

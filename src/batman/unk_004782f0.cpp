@@ -155,6 +155,10 @@ i32 NuSpecialExistsFn(nuhspecial_s *sp);
 i32 NuSpecialCompare(nuhspecial_s *a, nuhspecial_s *b);
 extern "C" void NuSpecialGetBounds(nuhspecial_s *special, nuvec_s *min, nuvec_s *max);
 
+// Unreferenced.
+f32 g_unk0093c77c = -0.2f;
+f32 g_unk0093c794 = 10.0f;
+f32 g_unk0093c798 = 0.7f;
 f32 g_unk009c51ec = 0.0f;
 f32 g_unk009c51f0 = 0.0f;
 f32 g_unk009c51f4 = 0.0f;
@@ -212,10 +216,18 @@ f32 g_unk0093cd60 = 0.65f;
 static const f32 kMiniKitSize = 0.333f;
 static const f32 kMiniKitY = -0.65f;
 static const f32 kMiniKitX = -0.62f;
+extern const f32 g_unk00858954 = 0.2f;   // unreferenced
+extern const f32 g_unk00858958 = -0.65f; // unreferenced
 static const f32 kMiniKitEndSize = 0.2f;
 static const f32 kTrueHeroX = 0.65f;
+extern const f32 g_unk00858960 = 1.1f; // unreferenced
 static const f32 kItemNameY = -0.25f;
 static const f32 kCharacterNameY = 0.06f;
+// Unreferenced.
+extern const f32 g_unk0085896c = 0.5f;
+extern const f32 g_unk00858970 = -0.01f;
+extern const f32 g_unk00858974 = -0.04f;
+extern const f32 g_unk00858978 = 0.5f;
 static const f32 kMiniKitWait = 0.4f;
 static const f32 kPercentStartX = -3.0f;
 static const f32 kPercentX = 0.5f;

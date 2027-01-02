@@ -9,6 +9,10 @@
 
 i16 g_unk00967de4 = 1;
 i32 g_unk00967eb4 = 45;
+// Unreferenced: follows VuMtx_Identity in the PC .data.
+f32 g_unk00967e90[4] = {1.0f, 1.0f, 0.0f, 1.0f};
+f32 g_unk00967ea0 = 0.075f;
+f32 g_unk00967ea4 = 4.0f;
 i32 PS2_VCNTR_X = 320;
 i32 PS2_VCNTR_Y = 240;
 i32 saveload_cardtype = 2;

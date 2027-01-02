@@ -601,6 +601,13 @@ static __forceinline u8 Unk00515da0Byte(f32 f) {
 }
 
 static const f32 kScreenCentre = 0.5f;
+// Unreferenced.
+extern const f32 g_unk0085f67c = 0.6f;
+extern const f32 g_unk0085f6a0 = 0.6f;
+extern const f32 g_unk0085f6a4 = 2.0f;
+extern const f32 g_unk0085f6a8 = 0.5f;
+extern const f32 g_unk0085f6ac = 3.5f;
+f32 g_unk00944de0[4] = {1.0f, 1.0f, 0.0f, 1.0f}; // unreferenced
 static const f32 kMessageScale = 0.075f;
 
 void ShopComputer::FUN_00515da0() {

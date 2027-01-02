@@ -27,6 +27,7 @@
 #include "gameobject_unk.h"
 #include <stddef.h>
 #include <string.h>
+f32 g_unk0095ef28 = 0.01f; // unreferenced
 
 typedef struct OBSTACLETRIGGER_s {
     i32 type;     // 0x00

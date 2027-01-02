@@ -18,6 +18,7 @@
 #include "../nu2api/numath/nuvec.h"
 #include "unk_0041d1c0.h"
 
+f32 g_unk00935c20[4] = {1.0f, 1.0f, 0.0f, 1.0f}; // unreferenced
 i32 g_unk00935b74 = 3;
 i32 g_unk00935b78 = 1;
 i8 DropInPendingPlayer = -1;

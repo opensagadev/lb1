@@ -63,6 +63,7 @@
 #include <string.h>
 struct RTL_DATA;
 
+f32 g_unk009359f0[4] = {1.0f, 1.0f, 0.0f, 1.0f}; // unreferenced
 f32 DrawGameObjectsFarClip = 20.0f;
 f32 DrawGameObjectsVehicleFarClip = 50.0f;
 

@@ -23,6 +23,7 @@
 #include <string.h>
 struct AIGROUP_s;
 struct SpinnerAntiNode;
+extern const f32 g_unk0086a300 = 0.1684f; // unreferenced
 f32 g_unk00960040 = 0.75f;
 f32 g_unk00960044 = 1.0f;
 f32 g_unk00960048 = 0.010000001f;

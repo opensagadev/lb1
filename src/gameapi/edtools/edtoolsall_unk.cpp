@@ -1928,6 +1928,7 @@ static inline VuVec VuVecMake(f32 x, f32 y, f32 z, f32 w) {
 
 void EdDrawPolyTri(NUVEC *a, NUVEC *b, NUVEC *c, i32 colour);
 
+f32 g_unk009a8238 = 0.25f; // unreferenced
 f32 g_unk009a8224 = 50.0f;
 
 char *EdLevelFileExtension = ".led";

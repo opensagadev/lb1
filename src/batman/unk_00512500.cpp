@@ -10,6 +10,7 @@ struct WORLDINFO_s;
 
 // Slot order from the PC vtable at 0x0085d75c (src/batman/unk_004f6ca0.cpp).
 #include "interactivedisplay_unk.h"
+f32 g_unk00944bb0[4] = {1.0f, 1.0f, 0.0f, 1.0f}; // unreferenced
 
 // Mac: LoadScreenDisplay (same file on the Mac, right after
 // LightFlickerOverlay).

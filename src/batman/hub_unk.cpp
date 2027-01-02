@@ -111,6 +111,10 @@ extern i16 tLEVEL;
 extern i16 tMODE;
 extern i16 tPLAY;
 
+// Unreferenced: follows VuMtx_Identity in the PC .data.
+f32 g_unk0093e680[4] = {1.0f, 1.0f, 0.0f, 1.0f};
+f32 g_unk0093e690 = 0.075f;
+f32 g_unk0093e694 = 4.0f;
 f32 HubEpisodeTitleY = -0.595f;
 f32 HubEpisodeTitleSize = 0.5f;
 f32 HubEpisodeSubtitleY = -0.745f;
@@ -317,6 +321,7 @@ struct Unk00492cb0 {
 };
 
 static const f32 kDoorWarpTime = 2.0f;
+extern const f32 g_unk00859ebc = 3.0f; // unreferenced
 static const f32 kBatLightFar = 40.0f;
 static const f32 kBatLightNear = 20.0f;
 

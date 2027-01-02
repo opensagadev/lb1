@@ -33,6 +33,10 @@
 #include "worldinfo_type_unk.h"
 #include <string.h>
 
+// Unreferenced: follows VuMtx_Identity in the PC .data.
+f32 g_unk00942940[4] = {1.0f, 1.0f, 0.0f, 1.0f};
+f32 g_unk00942950 = 0.075f;
+f32 g_unk00942954 = 4.0f;
 f32 g_unk00942794 = 1222.0f;
 f32 g_unk00942798 = 1145.0f;
 f32 HudNameScale = 0.35f;

@@ -102,6 +102,7 @@ void CS_wipe_out(NUFPAR *parser);
 void LocatorFunction_Blaster(instnugcutscene_s *owner, CUT_LOAD_LOCATOR_SYSTEM *system, CUT_LOAD_LOCATOR_INSTANCE *instance,
                              CUT_LOAD_LOCATOR *locator, f32 frame, NUMTX *parent, i32 unused);
 
+f32 g_unk00962980 = 0.6f; // unreferenced
 i32 g_unk00962954 = 1;
 DcoCutScene g_unk00962958 = {{0}, -1, -1, -1, 0};
 DcoCutScene *CutSceneSys = &g_unk00962958;

@@ -79,6 +79,7 @@ void GetUnk716ab0(nuvec_s *out);
 void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 
 static const f32 kThunderShakeSpeed = 3.0f;
+f32 g_unk00944ac0[4] = {1.0f, 1.0f, 0.0f, 1.0f}; // unreferenced
 
 void LightFlickerOverlay::Update(f32 dt) {
     InteractiveDisplay::Update(dt);

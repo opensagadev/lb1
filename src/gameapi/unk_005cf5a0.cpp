@@ -20,6 +20,7 @@ struct TECHNO_s;
 i32 Unk005cf970(GameObject_s *obj);
 i32 Unk005cf9c0(GameObject_s *obj);
 
+f32 g_unk0095fbd0 = 1.0f; // unreferenced
 f32 g_unk0095fbc4 = 1.14f;
 f32 g_unk0095fbc8 = 1.0f;
 f32 g_unk0095fbcc = 0.3f;
