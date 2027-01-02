@@ -296,7 +296,7 @@ extern f32 g_unk00a95078;
 
 i32 NuSpecialDrawAt(nuhspecial_s *special, numtx_s *mtx);
 void FloorTarget_Draw(WORLDINFO_s *world, nuvec_s *pos, u16 angle_z, u16 angle_x, f32 scale, f32 alpha, i32 a, i32 b);
-extern "C" void MatrixText(VUFNT *font, char *text, f32 a, f32 b, f32 c, f32 d, f32 e, i32 f, u32 colour, numtx_s *mtx, i32 g);
+extern "C" void MatrixText(void *font, unsigned char *text, f32 a, f32 b, f32 c, f32 d, f32 e, u32 f, u32 colour, numtx_s *mtx, i32 g);
 
 static void Attractos_Draw(void *context, void *unused, f32 dt) {
     WORLDINFO_s *world = (WORLDINFO_s *)context;
@@ -331,7 +331,7 @@ static void Attractos_Draw(void *context, void *unused, f32 dt) {
             }
             numtx_s text_mtx = attracto->transform;
             NuMtxPreRotateY(&text_mtx, 0x8000);
-            MatrixText(InteractiveDisplayQFont3DZ, text, 0.0002f, 0.52f, -0.35f, kCountTextScale, kCountTextScale, 0,
+            MatrixText(InteractiveDisplayQFont3DZ, (unsigned char *)text, 0.0002f, 0.52f, -0.35f, kCountTextScale, kCountTextScale, 0,
                        ((u8)((g_unk00a95078 * 0.2f + 0.6f) * 128.0f) << 24) | 0xffffff, &text_mtx, 0);
         }
         f32 t = GameTimer.time_elapsed;

@@ -5934,7 +5934,7 @@ struct Unk0051cc70 {
     void FUN_0051cc70();
 };
 
-extern "C" void *PcOpenPlatformFile(const char *name, const char *prefix, int a, const char *mode);
+extern "C" FILE *PcOpenPlatformFile(const char *name, const char *prefix, int a, const char *mode);
 
 void __stdcall Unk_0051cb40(i32 a) {
 }
@@ -5947,7 +5947,7 @@ void Unk0051cc70::FUN_0051cb50(void *dest, const char *path) {
         NuStrCpy(name, path);
         NuStrCat(name, "Mappings.dat");
         memset(dest, 0, 0x2700);
-        FILE *f = (FILE *)PcOpenPlatformFile(name, "", 0, "rb");
+        FILE *f = PcOpenPlatformFile(name, "", 0, "rb");
         if (f != NULL) {
             int size;
             fseek(f, 0, 2);
@@ -7963,7 +7963,7 @@ i32 PC_INPUT_RUNTIME::KeyboardPortFor(i32 port, i32 index) {
 
 struct KNOWNJOYPADMAPPINGS;
 extern "C" int sprintf(char *, const char *, ...);
-extern "C" void *PcOpenPlatformFile(const char *name, const char *prefix, i32 use_user_folder, const char *mode);
+extern "C" FILE *PcOpenPlatformFile(const char *name, const char *prefix, i32 use_user_folder, const char *mode);
 
 struct KNOWNJOYPADMAPPINGS {
     char name[0x5e];
@@ -7979,7 +7979,7 @@ void InputRemapClass::DebugSaveMappingAsText(char *dir, KNOWNJOYPADMAPPINGS *m) 
         FILE *f;
         FUN_0051cd00(m->name, name);
         sprintf(path, "%s%s_v%d.txt", dir, name, m->version);
-        f = (FILE *)PcOpenPlatformFile(path, "", 0, "w");
+        f = PcOpenPlatformFile(path, "", 0, "w");
         if (f != 0) {
             ((pcfull::PC_INPUT_RUNTIME *)this)->FormatConfigText(text, (PC_INPUT_CONFIG *)m);
             i32 len = NuStrLen(text);
@@ -9644,7 +9644,7 @@ void Unk522ba0View::FUN_00522ba0(KNOWNJOYPADMAPPINGS *records, i32 count, char *
         i32 i;
         NuStrCpy(path, directory);
         NuStrCat(path, "Mappings.dat");
-        FILE *file = (FILE *)PcOpenPlatformFile(path, "", 0, "wb");
+        FILE *file = PcOpenPlatformFile(path, "", 0, "wb");
         if (file != 0) {
             i = 0x4d415056;
             fwrite(&i, 4, 1, file);

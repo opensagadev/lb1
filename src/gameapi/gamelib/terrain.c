@@ -7929,9 +7929,9 @@ i32 TerrainPlatId(void) {
     return plathitid;
 }
 
-void TerrainPlatGetMtx(i32 index, f32 **previous, void **current) {
+void TerrainPlatGetMtx(i32 index, NUMTX **previous, NUMTX **current) {
     if (index > -1) {
-        *previous = &CurTerr->platforms[index].previous_matrix.m00;
+        *previous = &CurTerr->platforms[index].previous_matrix;
         *current = CurTerr->platforms[index].scene_object;
     }
 }

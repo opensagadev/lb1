@@ -801,7 +801,7 @@ void FUN_0041e450(LEVELPROGRESS_s *out) {
 struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
 void AIScriptProcessorInit(AISYS_s *system, AIPACKET_s *packet, AISCRIPTPROCESS_s *processor, AICREATURE_s *creature, char *script_name,
-                           char *start_state_name, i32 can_use_default, AISCRIPT *script, AISTATE *start_state);
+                           char *start_state_name, i32 can_use_default, AISCRIPT_s *script, AISTATE *start_state);
 
 void FUN_0041e4f0(GameObject_s *obj) {
     void **slot = (void **)&obj->u290;
@@ -2939,7 +2939,7 @@ void DrawObjectOnCharacter(WORLDINFO_s *world, GameObject_s *gobj, i32 object_id
                            i32 extra, numtx_s *out);
 struct NUANGVEC;
 void NuMtxSetRotateXYZVU0(numtx_s *matrix, NUANGVEC *angles);
-extern "C" void FUN_0063e980(char *obj);
+extern "C" void FUN_0063e980(GameObject_s *obj);
 
 static __forceinline i32 PulsePeriod_00424720(char *n, f32 *period) {
     char *p = (*(char **)((char *)n + 8));
@@ -2999,7 +2999,7 @@ static __declspec(noinline) void FUN_00424720(GameObject_s *obj) {
                     g_unk00964868 = d + s + r;
                     g_unk00964870 = r + s * 0.5f;
                     g_unk0096486c = r + s * 0.5f;
-                    FUN_0063e980((char *)obj);
+                    FUN_0063e980((GameObject_s *)obj);
                 }
                 DrawObjectOnCharacter(WORLD, obj, -1, &n->type->special, locator, -1, &obj->locator_matrices[0], 0, obj->u1584, rotation,
                                       translation, 1.0f, n->scale, 1, &out);
@@ -3007,7 +3007,7 @@ static __declspec(noinline) void FUN_00424720(GameObject_s *obj) {
                     g_unkac9ffc((char *)obj, &out, (char *)n->type, n->lifetime);
                 }
                 if (pulse != 0) {
-                    FUN_0063e980((char *)obj);
+                    FUN_0063e980((GameObject_s *)obj);
                 }
                 if ((n->type->flags & 1) != 0 && n->state == 2) {
                     NuVecMtxTransform(&obj->hand_position, &n->type->shoot_offset, &out);
@@ -3991,7 +3991,7 @@ void ResetPlayerMoves(GameObject_s *object_) {
 struct AISYS_s;
 i32 NuStrICmp(const char *a, const char *b);
 void AIScriptProcessorInit(AISYS_s *system, AIPACKET_s *packet, AISCRIPTPROCESS_s *processor, AICREATURE_s *creature, char *script_name,
-                           char *start_state_name, i32 can_use_default, AISCRIPT *script, AISTATE *start_state);
+                           char *start_state_name, i32 can_use_default, AISCRIPT_s *script, AISTATE *start_state);
 void ResetAICreature(GameObject_s *obj, AISYS_s *sys);
 extern i32 HIGHGAMEOBJECT;
 

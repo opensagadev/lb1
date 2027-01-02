@@ -907,7 +907,7 @@ void PlayJumpSfx(GameObject_s *object_, i32 type);
 i32 RotDiff(u16 current, u16 target);
 void FindAnglesZX(nuvec_s *normal, u16 *x_rotation, u16 *z_rotation);
 void Hint_SetComplete(i32 id);
-TIGHTROPE *FUN_00649c20(GameObject_s *o, void *world, nuvec_s *pos);
+TIGHTROPE *FUN_00649c20(GameObject_s *o, WORLDINFO_s *world, nuvec_s *pos);
 void FUN_005cf740(GameObject_s *obj, i32 type, i32 sfx);
 i32 FUN_005cfe40(struct GameObject_s *obj_, i32 action);
 i32 FUN_005cfda0(GameObject_s *obj);

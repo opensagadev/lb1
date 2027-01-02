@@ -503,7 +503,7 @@ i32 GizmoPickup_GetNumOutputs(GIZMO *gizmo) {
     return 1;
 }
 
-extern "C" void SuperCounter_ActivateGizmoPickup(GIZMO *gizmo, GIZMOPICKUP_s *pickup);
+extern "C" void SuperCounter_ActivateGizmoPickup(void *gizmo, GIZMOPICKUP_s *pickup);
 i32 AddGameDebris(APIDEBRISSYS_s *system, i32 type, nuvec_s *position);
 
 void GizmoPickup_Activate(GIZMO *gizmo, i32 active) {

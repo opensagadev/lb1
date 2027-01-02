@@ -1090,12 +1090,8 @@ struct Unk0062c0c0Obj;
 struct Unk0062c0c0Target;
 struct Unk0062bfc0Obj;
 struct Unk0062bfc0Target;
-struct V5f15f0;
-struct Unk5f34f0Src;
-struct Unk5f34f0Target;
-struct Unk5f34f0Res;
-struct Src005f1580;
-struct Dst005f1550;
+struct PART_s;
+struct GIZMOBLOWUP_s;
 struct GIZMOBLOWUP_s;
 struct GAMEPAD_s;
 struct GAMECAMERA_s;
@@ -1136,10 +1132,10 @@ void PlayGruntSfx(GameObject_s *object);
 i32 GizmoBlowupBlowup(GIZMOBLOWUP_s *blowup, i32 effects, i32 hit_type, i32 damage, GameObject_s *object, i32 hit_context);
 void NewBuzz(nupad_s *pad, float duration, i32);
 void NewRumble(nupad_s *pad, float strength, i32);
-Unk5f34f0Res *FUN_005f34f0(Unk5f34f0Src *src, Unk5f34f0Target *dst);
+PART_s *FUN_005f34f0(GameObject_s *src, GIZMOBLOWUP_s *dst);
 void SuperCarry_PickUpBlowUp(GameObject_s *obj);
 u32 FUN_00642bd0(GameObject_s *obj, void *special, u16 target, f32 *out, f32 *out2, i16 *rot, f32 *size);
-i32 FUN_005f1550(Src005f1580 *src, Dst005f1550 *dst);
+i32 FUN_005f1550(GameObject_s *src, PART_s *dst);
 void GameCam_Blend(GAMECAMERA_s *camera, f32 duration, f32 curve, i32 mode);
 void SuperCarry_Start(GameObject_s *obj, GIZMOBLOWUP_s *blowup, i32 immediate);
 i32 FUN_005cfda0(GameObject_s *obj);
@@ -1148,7 +1144,7 @@ __int64 PlayerItems_GetField64(GameObject_s *p);
 bool IsUnk0062bf20Clear(Unk0062bf20 *p, i32 item);
 void FUN_0062c850(GameObject_s *obj, i32 item, i32 flag);
 Unk0062c1a0Target *FUN_0062c1a0(Unk0062c1a0Obj *o);
-V5f15f0 *FUN_005f15f0(V5f15f0 *ref, f32 range, f32 extra, V5f15f0 *only);
+PART_s *FUN_005f15f0(GameObject_s *ref, f32 range, f32 extra, PART_s *only);
 Unk0062c0c0Target *FUN_0062c0c0(Unk0062c0c0Obj *o);
 GIZMOBLOWUP_s *GizmoBlowUpOpponent(GameObject_s *game_object, f32 range, f32 extra_radius, f32 minimum_radius, i32 mode, i32 mask,
                                    i32 value, i32 require, i32 exclude, i32 no_sa8, i32 only);
@@ -1267,7 +1263,7 @@ void FUN_00607370(GameObject_s *object, i32 mode) {
                         break;
                     case 5:
                         hit = 1;
-                        if (FUN_005f34f0((Unk5f34f0Src *)object, (Unk5f34f0Target *)object->context_object)) {
+                        if (FUN_005f34f0(object, (GIZMOBLOWUP_s *)object->context_object)) {
                             hit = 2;
                             FUN_00606cc0(0, (i32)object->context_object);
                         }
@@ -1285,7 +1281,7 @@ void FUN_00607370(GameObject_s *object, i32 mode) {
                         break;
                     case 4:
                         hit = 1;
-                        if (FUN_005f1550((Src005f1580 *)object, (Dst005f1550 *)object->context_object)) {
+                        if (FUN_005f1550(object, (PART_s *)object->context_object)) {
                             hit = 2;
                             FUN_00606cc0(1, (i32)object->context_object);
                         }
@@ -1383,7 +1379,7 @@ void FUN_00607370(GameObject_s *object, i32 mode) {
         i32 anim = g_unk009609f0;
         GameObject_s *target = NULL;
         WHIPPER *whipper = NULL;
-        V5f15f0 *item = NULL;
+        PART_s *item = NULL;
         i32 whole = 0;
         i32 strong = 0;
         WhipBlowup *blowup = NULL;
@@ -1438,7 +1434,7 @@ void FUN_00607370(GameObject_s *object, i32 mode) {
         if (low && kind == -1) {
             if (g_unk00960a10 != -1 && object->p50->animations[g_unk00960a10] != 0) {
                 if (((i32(*)(Unk0062bf20 *, i32))IsUnk0062bf20Clear)((Unk0062bf20 *)object, 0x12)) {
-                    item = FUN_005f15f0((V5f15f0 *)object, 1.0f, 0.24f, 0);
+                    item = FUN_005f15f0(object, 1.0f, 0.24f, 0);
                     if (item != NULL) {
                         FUN_0062c850(object, (i32)item, 0x12);
                         g_unk00ac96b4 = (i32)item;
@@ -1446,9 +1442,9 @@ void FUN_00607370(GameObject_s *object, i32 mode) {
                     }
                 }
                 if (pressed) {
-                    item = (V5f15f0 *)FUN_0062c0c0((Unk0062c0c0Obj *)object);
+                    item = (PART_s *)FUN_0062c0c0((Unk0062c0c0Obj *)object);
                     if (item != NULL) {
-                        item = FUN_005f15f0((V5f15f0 *)object, 1.0f, 0.24f, item);
+                        item = FUN_005f15f0(object, 1.0f, 0.24f, item);
                         if (item != NULL) {
                             kind = 4;
                         }

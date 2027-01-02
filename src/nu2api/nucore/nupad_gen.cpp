@@ -43,7 +43,7 @@ extern NuPadCurvePoint g_nuPadCurve[5];
 
 int g_nuPadUnk099f2dc = 2;
 
-extern "C" void NuPadOpenPS(NUPAD *pad);
+extern "C" void NuPadOpenPS(struct FRAME_PAD *pad);
 extern "C" void NuPadSetMotorsPS(int);
 
 int g_nuPadUnk099f2d8 = -1;
@@ -52,7 +52,7 @@ int g_nuPadUnk0b038f4 = 0;
 
 int g_nuPadUnk0b038f8 = 0;
 
-extern "C" void NuPadClosePS(NUPAD *pad);
+extern "C" void NuPadClosePS(struct FRAME_PAD *pad);
 
 typedef struct _nugenericpad_s {
     unsigned char is_valid;
@@ -214,13 +214,13 @@ NUPAD *NuPadOpen(int port, int slot) {
         pad->analog_right_x = pad->analog_right_y = pad->analog_left_x = pad->analog_left_y = 0x80;
     }
 
-    NuPadOpenPS(pad);
+    NuPadOpenPS((FRAME_PAD *)pad);
 
     return pad;
 }
 
 void NuPadClose(NUPAD *pad) {
-    NuPadClosePS(pad);
+    NuPadClosePS((FRAME_PAD *)pad);
     NuMemFreeFn(pad, SOURCE_DIR "\\nu2api\\nucore\\nupad_gen.cpp", 0xcc);
 }
 

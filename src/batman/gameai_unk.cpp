@@ -112,7 +112,7 @@ extern "C++" void AISysCharacterSetPathCnx(AIPACKET_s *packet, NUVEC *position, 
 extern "C++" void InitSplinePosition(struct SPLINEPOS_s *position, struct nugspline_s *spline, f32 distance, i32 looping);
 extern "C++" void PointAlongSpline(struct nugspline_s *spline, f32 along, NUVEC *position, u16 *angle, u16 *pitch, i32 looping);
 void AIScriptProcessorInit(AISYS_s *system, AIPACKET_s *packet, AISCRIPTPROCESS_s *processor, AICREATURE_s *creature, char *script_name,
-                           char *start_state_name, i32 can_use_default, AISCRIPT *script, AISTATE *start_state);
+                           char *start_state_name, i32 can_use_default, AISCRIPT_s *script, AISTATE *start_state);
 extern "C++" void GetTopBot(GameObject_s *object);
 extern "C++" void GameObjectDimensions(GameObject_s *object);
 extern "C++" void GameObjectOrigin(GameObject_s *object);
@@ -3281,7 +3281,7 @@ struct LevelScriptProcessView_s {
 };
 
 i32 AISysSetLevelPath(AISYS_s *sys, const char *name);
-AISCRIPT *AIScriptFind(AISYS_s *sys, char *name, i32 can_use_default, i32 a, i32 b);
+AISCRIPT_s *AIScriptFind(AISYS_s *sys, char *name, i32 can_use_default, i32 a, i32 b);
 void AIScriptProcessorInit(AISYS_s *sys, AIPACKET_s *ai, AISCRIPTPROCESS_s *process, AICREATURE_s *a, char *name, char *c, i32 d,
                            AISCRIPT_s *script, AISTATE_s *state);
 void LevelScriptReStoreProgress(WORLDINFO_s *world, LEVELSCRIPTPROCESS_s *process);

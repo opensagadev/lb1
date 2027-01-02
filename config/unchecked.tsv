@@ -598,14 +598,14 @@ fn	9377a24020eca252ae12746de1f96253	src/nu2api/nu3d/unk_0069cab0.cpp	public: __t
 fn	84474fb489601699d21816fa762b9f13	src/nu2api/nucore/numem_gen.cpp	int __cdecl NuMemMarkDiffers(char const *, char const *)
 fn	1b0a68036061586d683c6a23a78aa8ef	src/nu2api/numath/numath_includes.cpp	_expf
 fn	f2458912e02a8288b4057308365976ee	src/nu2api/numath/numath_includes.cpp	_logf
-pp	88b24510fc63697c16986aef50715592	src/batman/aiactions_unk.cpp	if 0
+pp	96ce1398b43ea800acc992a48ceefbed	src/batman/aiactions_unk.cpp	if 0
 pp	2695cf4102065376158e4a388494c068	src/batman/credits_unk.cpp	if 0
 pp	88d96840858df7f385db7970a9ce79cc	src/batman/gameobjects_unk.cpp	if 0
 pp	2d24cfaac96243e277f9e7a7aea1cfed	src/batman/shop_unk.cpp	if 0
 pp	a3d0e6fcca0b66c8e16a352ffb81262c	src/batman/unk_004e26d0.cpp	ifndef NULL
 pp	105e6897f6f37bc3e7c4cab022c450c2	src/gameapi/bolts_unk.cpp	if 0
 pp	95a8972b40f4434c46c0c754232e03d6	src/gameapi/bolts_unk.cpp	if 0
-pp	932cf66e22e4a98209a00c68f1df8809	src/gameapi/gizmo_sys_unk.cpp	if 0
+pp	4138e4770ea431972c3b084cbe1b540f	src/gameapi/gizmo_sys_unk.cpp	if 0
 pp	6748a62dba6e03f949cd9d1be80e048f	src/gameapi/unk_0058b6b0.cpp	ifndef MIN
 pp	1160deb40581c2b962ef5d1e0676ef36	src/gameapi/unk_00591290.cpp	if 0
 pp	2fad48107120d09804633351beeee496	src/nu2api/nu3d/pc/cd3dcore_pc_unk.h	else

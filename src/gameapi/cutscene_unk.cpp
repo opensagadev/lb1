@@ -1835,7 +1835,7 @@ void **NuHGobjEvalDwaBlend2(i32 count, i16 *indices, struct DwaAnim *animation_a
 void **NuHGobjEvalDwaBlend(i32 count, i16 *indices, struct DwaAnim *animation, f32 frame);
 struct CHARACTERMODEL_s;
 f32 AnimEndFrame(CHARACTERMODEL_s *model, i32 animation);
-void StoreLocatorCoordinates(CHARACTERMODEL_s *model, NUMTX *world, NUMTX *joints, NUVEC *positions, NUMTX *matrices);
+void StoreLocatorCoordinates(struct CutDrawModel *model, NUMTX *world, NUMTX *joints, NUVEC *positions, NUMTX *matrices);
 void EnableShadowMapRendering(i32 enable);
 void ResetShadowMapRendering(void);
 unsigned __int64 Cheats_CheckFlags(unsigned __int64 flags);
@@ -2101,7 +2101,7 @@ void CutScene_Cb_0061bae0(int index, instnugcutscene_s *cs, float frame, i32 pau
     NUVEC locator_positions[20];
     NUMTX locator_matrices[20];
     NUMTX locator_parent;
-    StoreLocatorCoordinates(model, &world_matrix, joint_matrices, locator_positions, locator_matrices);
+    StoreLocatorCoordinates((CutDrawModel *)model, &world_matrix, joint_matrices, locator_positions, locator_matrices);
 
     if (animation_a != NULL && instance->animation_a != 0xff && instance->animation_a > 0 &&
         (cut == NULL || cut != g_unk00aca71c || g_unk00aca788 == 0)) {

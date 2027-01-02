@@ -1353,7 +1353,7 @@ struct AICHARMODEL_s {
     i16 model_id;
 };
 
-AISCRIPT *AIScriptFind(AISYS_s *sys, char *name, i32 can_use_default, i32 check_level_scripts, i32 check_global_scripts) {
+AISCRIPT_s *AIScriptFind(AISYS_s *sys, char *name, i32 can_use_default, i32 check_level_scripts, i32 check_global_scripts) {
     AISCRIPT *script;
 
     if (name != NULL) {
@@ -1961,7 +1961,7 @@ void AIScriptLoadAllPakFile(void *pak, char *path, VARIPTR *buffer, VARIPTR *end
     }
 }
 
-i32 AIScriptBuildDerivedScript(AISCRIPT *script_, VARIPTR *buffer, VARIPTR *end_buffer, AISYS_s *sys) {
+i32 AIScriptBuildDerivedScript(AISCRIPT_s *script_, VARIPTR *buffer, VARIPTR *end_buffer, AISYS_s *sys) {
     AISCRIPT *script = script_;
     AISCRIPT *source_script;
     AISTATE *state;
@@ -2430,7 +2430,7 @@ bugThing::BugPitDensityGrid::BugPitDensityGrid(f32 cell, const AIVec &lo, const 
 }
 
 void AIScriptProcessorInit(AISYS_s *system, AIPACKET_s *packet, AISCRIPTPROCESS_s *processor, AICREATURE_s *creature, char *script_name,
-                           char *start_state_name, i32 can_use_default, AISCRIPT *script, AISTATE *start_state);
+                           char *start_state_name, i32 can_use_default, AISCRIPT_s *script, AISTATE *start_state);
 
 i32 AIScriptSetBaseScriptStateByName(AISCRIPTPROCESS_s *processor_, char *name) {
     AISCRIPTPROCESS_s *processor = processor_;
@@ -2452,7 +2452,7 @@ i32 AIScriptSetBaseScriptStateByName(AISCRIPTPROCESS_s *processor_, char *name) 
 }
 
 void AIScriptProcessorInit(AISYS_s *system, AIPACKET_s *packet, AISCRIPTPROCESS_s *processor, AICREATURE_s *creature, char *script_name,
-                           char *start_state_name, i32 can_use_default, AISCRIPT *script, AISTATE *start_state) {
+                           char *start_state_name, i32 can_use_default, AISCRIPT_s *script, AISTATE *start_state) {
     i32 i;
 
     if (processor == NULL) {
@@ -12209,7 +12209,7 @@ struct BugPitV3 {
     float x, y, z;
 };
 
-extern "C" int NewRayCast(BugPitV3 *position, BugPitV3 *movement, float radius, int scan_flags);
+extern "C" int NewRayCast(nuvec_s *position, nuvec_s *movement, float radius, int scan_flags);
 
 void bugThing::BugPitData::Init(biospline_s *spline_, f32 density_cell, f32 splatter_cell, char *name, i32 bugs_per_cell_, f32 scale_,
                                 f32 spread_, f32 terrain_offset, f32 active_dist, f32 active_z_min_, f32 active_z_max_, i32 flat,
@@ -12231,7 +12231,7 @@ void bugThing::BugPitData::Init(biospline_s *spline_, f32 density_cell, f32 spla
         BugPitV3 d2 = (*(BugPitV3 *)&dir.x);
         BugPitV3 o2 = (*(BugPitV3 *)&origin.x);
         BugPitV3 r;
-        if (NewRayCast(&o2, &d2, 4.0f, 0)) {
+        if (NewRayCast((nuvec_s *)&o2, (nuvec_s *)&d2, 4.0f, 0)) {
             NuVecAdd((nuvec_s *)&r, (nuvec_s *)&o2, (nuvec_s *)&d2);
             floor = r.y + terrain_offset;
         }
@@ -12914,7 +12914,7 @@ void bugThing::BugPitData::FixUpSplatterGrid(f32 terrain_offset) {
             BugPitV3 d2 = (*(BugPitV3 *)&dir.x);
             BugPitV3 o2 = (*(BugPitV3 *)&origin.x);
             BugPitV3 r;
-            if (NewRayCast(&o2, &d2, 4.0f, 0)) {
+            if (NewRayCast((nuvec_s *)&o2, (nuvec_s *)&d2, 4.0f, 0)) {
                 NuVecAdd((nuvec_s *)&r, (nuvec_s *)&o2, (nuvec_s *)&d2);
                 zone->pos.y = r.y + terrain_offset;
             }
