@@ -405,7 +405,7 @@ i32 DebrisAllCollisionCheckScaleYFlag(NUVEC *p, f32 r, f32 y, u8 f) {
     return result;
 }
 
-i32 FUN_00560990(void) {
+i32 DebrisGlassParticlesActive(void) {
     return freedebchkptrg > 0;
 }
 
@@ -431,10 +431,10 @@ void DebrisGlassClose(void) {
     }
 }
 
-void Unk_005609f0(void) {
+void ReleaseDebrisRT(void) {
 }
 
-void Unk_00560a00(void) {
+void CreateDebrisRT(void) {
 }
 
 typedef struct DebrisGlassAttribs {

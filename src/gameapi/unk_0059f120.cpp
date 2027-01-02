@@ -1179,7 +1179,7 @@ struct Unk5a0880Obj {
 
 extern LEVELDATA_s *CREDITS_LDATA;
 
-static void FUN_005a0880(Unk5a0880Obj *o, i32 **a, i32 **b, i32 **c, i32 flag) {
+static void GetMusicHandles(Unk5a0880Obj *o, i32 **a, i32 **b, i32 **c, i32 flag) {
     if (o != 0) {
         if (o == ((Unk5a0880Obj *)TITLES_LDATA) && flag == 0) {
             if (TitleSeqTracks[0] != -1 || TitleSeqTracks[2] != -1 || TitleSeqTracks[4] != -1) {
@@ -1211,7 +1211,7 @@ struct Unk5a0940Flag {
     char on;
 };
 
-void FUN_005a0940(Unk5a0880Obj *o, i32 same, Unk5a0940Flag *f, i32 flag) {
+void GamePlayMusic(Unk5a0880Obj *o, i32 same, Unk5a0940Flag *f, i32 flag) {
     i32 other = g_unk00a94aac;
     i32 music_other;
     i32 *a;
@@ -1238,7 +1238,7 @@ void FUN_005a0940(Unk5a0880Obj *o, i32 same, Unk5a0940Flag *f, i32 flag) {
         g_unk00a94d94 = g_unk00a94ab4;
     }
 
-    FUN_005a0880(o, &a, &b, &c, flag);
+    GetMusicHandles(o, &a, &b, &c, flag);
     music_man.SelectTrackByHandle(1, a[g_unk00a94aac]);
     music_man.SelectTrackByHandle(2, b[g_unk00a94aac]);
     music_man.SelectTrackByHandle(0x20, c[g_unk00a94aac]);
@@ -1303,7 +1303,7 @@ extern LEVELDATA_s *LDataList;
 i32 Cheat_PowerUpActive(i32 index);
 void __fastcall NuMusic_Process_005380d0(NuMusic *music, f32 delta);
 
-i32 Unk_005a0ac0(void) {
+i32 CheckMusicSwapInstant(void) {
     return 0;
 }
 
@@ -1349,7 +1349,7 @@ void ProcessMusicChanges(Unk5a0880Obj *level, MusicOptions005a0ad0 *options) {
             level = (Unk5a0880Obj *)&LDataList[cut->skip_level];
         }
     }
-    FUN_005a0880(level, &a, &b, &c, 0);
+    GetMusicHandles(level, &a, &b, &c, 0);
     music_man.SelectTrackByHandle(1, a[g_unk00a94aac]);
     music_man.SelectTrackByHandle(2, b[g_unk00a94aac]);
     music_man.SelectTrackByHandle(0x20, c[g_unk00a94aac]);

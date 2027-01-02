@@ -866,7 +866,7 @@ extern i16 g_unk009cc8a8;
 extern i16 g_unk009cc898;
 extern i32 HubArcadeScore[2];
 void Text_MakeScore(u32 score, char *text);
-AREADATA_s *FUN_00648140(int *out, AREADATA_s **tbl[]);
+AREADATA_s *Arcade_CanStart(int *out, AREADATA_s **tbl[]);
 
 void Text_MakeScore(u32 score, char *text);
 
@@ -939,7 +939,7 @@ static void HubDrawArcadeMenu(i32 selected, f32 alpha) {
                 }
                 break;
             case 4:
-                if (FUN_00648140(NULL, HubArcadeLevels) == NULL) {
+                if (Arcade_CanStart(NULL, HubArcadeLevels) == NULL) {
                     opacity /= 3;
                 }
                 break;
@@ -1007,7 +1007,7 @@ static void HubDrawArcadeStats(f32 alpha) {
             return;
         }
         i32 unavailable;
-        if (FUN_00648140(&unavailable, HubArcadeLevels) != NULL || unavailable != 1) {
+        if (Arcade_CanStart(&unavailable, HubArcadeLevels) != NULL || unavailable != 1) {
             return;
         }
         text = g_unk009cc7f0;
@@ -1052,7 +1052,7 @@ extern "C" void PlaySfx(char *name, struct nuvec_s *position);
 struct LEVELDATA_s;
 extern LEVELDATA_s *NewLData;
 
-void Unk_00494350(MENU *menu) {
+void Arcade_UpdateEndMenu(MENU *menu) {
     if (menu->menu_time >= 5.0f) {
         NewLData = WORLD->current_level;
     } else if (menu->menu_time >= 1.5f && BonusWinFlag == 0) {
@@ -3101,7 +3101,8 @@ static void HubDrawBonusMode(void) {
     f32 prompt_alpha = 1.0f;
     if (g_unk009c80a4 != 0) {
         prompt_alpha = 0.333f;
-        if ((g_unk009c8170 == 4 && FUN_00648140(NULL, HubArcadeLevels) != NULL) || (g_unk009c8170 == 3 && HubArcadeEntries[3].index == 1)) {
+        if ((g_unk009c8170 == 4 && Arcade_CanStart(NULL, HubArcadeLevels) != NULL) ||
+            (g_unk009c8170 == 3 && HubArcadeEntries[3].index == 1)) {
             prompt_alpha = 1.0f;
         }
         const i32 colour = menu_flash != 0 ? 191 : 255;
@@ -3807,7 +3808,7 @@ extern f32 g_unk00965860;
 void EnableShadowMapRendering(i32 enable);
 void ResetShadowMapRendering(void);
 void SetLevelLights(void *set, f32 scale);
-void FUN_0063e300(void *position, f32 scale, void *set, RTL_DATA *buf);
+void FindAndSetLights(void *position, f32 scale, void *set, RTL_DATA *buf);
 i32 MatrixReflection(numtx_s *matrix, i32 axis, f32 plane, f32 override_plane, numtx_s *out);
 i32 NuSpecialDrawAtAlpha(nuhspecial_s *handle, numtx_s *matrix, f32 alpha);
 extern i32 NuSpecialDrawAt(nuhspecial_s *special, numtx_s *matrix);
@@ -3912,7 +3913,7 @@ void Hub_DrawMiniKits(WORLDINFO_s *wi) {
         NuMtxPreRotateZ(&matrix, (i32)(RotDiff(0, kit->rotation_velocity) * scale));
         NuMtxPreRotateZ(&matrix_c, (i32)(RotDiff(0, kit->rotation_velocity) * scale));
         NuMtxPreRotateZ(&matrix_b, (i32)(RotDiff(0, kit->rotation_velocity) * scale));
-        FUN_0063e300(&matrix.m30, 1.0f, wi->rtl_set, (RTL_DATA *)&lights);
+        FindAndSetLights(&matrix.m30, 1.0f, wi->rtl_set, (RTL_DATA *)&lights);
         f32 kit_bottom = 1000000000.0f;
         f32 kit_top = -1000000000.0f;
         i32 pieces_drawn = 0;
@@ -5534,7 +5535,7 @@ static void HubUpdateBonusMode(void) {
                             GameAudio_PlaySfx(0x45, NULL, 0, 0);
                         }
                     } else if (g_unk009c8170 == 4) {
-                        AREADATA_s *area = FUN_00648140(NULL, HubArcadeLevels);
+                        AREADATA_s *area = Arcade_CanStart(NULL, HubArcadeLevels);
                         if (area != NULL) {
                             GameAudio_PlaySfx(0x43, NULL, 0, 0);
                             hub_new_level = area->levels[0];

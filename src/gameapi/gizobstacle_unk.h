@@ -34,7 +34,7 @@ typedef struct GIZOBSTACLE_s {
     nuvec_s v84;            // 0x84
     u32 flags90;            // 0x90
     i32 i94;                // 0x94
-    u32 u98;                // 0x98, Unk0048af80 clears it
+    u32 u98;                // 0x98, GizObstacle_GameDrawFn_Batman clears it
     u32 i9c;                // 0x9c
     u32 ia0;                // 0xa0
     nuvec_s va4;            // 0xa4

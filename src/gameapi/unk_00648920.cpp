@@ -424,7 +424,7 @@ struct LEVELDATA_s;
 extern LEVELDATA_s *LDataList;
 
 typedef struct LEVELDATA_s LEVELDATA;
-void FUN_0060f0d0(LEVELDATA *cur, i32 b, i32 c, i32 d);
+void NewLevelFromMenu(LEVELDATA *cur, i32 b, i32 c, i32 d);
 
 extern char **TTab;
 extern i16 *g_unk00a9481c;
@@ -523,7 +523,7 @@ void Unk_006495c0(menu_s *menu) {
             Mission_Clear((MISSIONSYS *)MissionSys);
         }
         ChallengeMode = 0;
-        FUN_0060f0d0((LEVELDATA *)&((Unk00649690Level *)LDataList)[ADataList[g_unk00ad01d0].levels[row]], -1, -1, 1);
+        NewLevelFromMenu((LEVELDATA *)&((Unk00649690Level *)LDataList)[ADataList[g_unk00ad01d0].levels[row]], -1, -1, 1);
     } else if (menu->cancel_pressed != 0) {
         BackupMenu();
     }

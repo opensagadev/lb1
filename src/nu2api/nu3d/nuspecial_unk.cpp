@@ -2577,7 +2577,7 @@ void NuTexAnimProgSysInit(void) {
     texanim_rand.value = 0;
 }
 
-void Unk_007111f0(void) {
+void NuTexAnimProgRelease(void) {
     g_texAnmProgs = 0;
 }
 

@@ -1291,7 +1291,7 @@ struct Unk0060eee0Obj {
     Unk0060eee0Vt *vt;
 };
 
-void FUN_0060eee0(Unk0060eee0Obj *obj) {
+void Level_Update(Unk0060eee0Obj *obj) {
     void (*cb)(void *) = obj->vt->callback;
     if (cb != NULL) {
         cb(obj);
@@ -1308,7 +1308,7 @@ void FUN_0060eee0(Unk0060eee0Obj *obj) {
     }
 }
 
-void FUN_0060ef70(Unk0060ef70Obj *obj) {
+void Level_Draw(Unk0060ef70Obj *obj) {
     void (*cb)(void *) = obj->vt->callback;
     if (cb != NULL) {
         cb(obj);
@@ -1354,7 +1354,7 @@ void *NewCutScene(CUTINFO_s *info, struct cutsys_s *system, char *name);
 void NewGameMode();
 void GizmoTypeStoreProgress(GIZMOSYS_s *gizmo_sys, void *world, i32 progress_index, i32 type_id, char *name);
 
-void FUN_0060f020(WORLDINFO_s *world, char *cutscene) {
+void ResetLevel(WORLDINFO_s *world, char *cutscene) {
     g_unk00aca710 = NULL;
     if (world != NULL && ((void *(*)(void *, void *, char *, i32))NewCutScene)(NULL, world->cutscene_sys, cutscene, 0) != NULL) {
         ResetBits |= 7;
@@ -1390,7 +1390,7 @@ extern LEVELDATA *PrevLevelData;
 void Unk_00719d40Set(i32 v);
 void Door_Reset();
 
-void FUN_0060f0d0(LEVELDATA *cur, i32 b, i32 c, i32 d) {
+void NewLevelFromMenu(LEVELDATA *cur, i32 b, i32 c, i32 d) {
     if (g_unk00ac5f40 != NULL) {
         g_unk00ac5f40();
     }
@@ -1468,7 +1468,7 @@ void FUN_0060f290(Unk0060f290Menu *menu) {
         for (i32 i = 0; i < LEVELCOUNT; i++) {
             if (LDataList[i].area_index == -1) {
                 if (n == menu->index) {
-                    ((LoadLevelFn0060f290)FUN_0060f0d0)(&LDataList[i], -1, -1, 1);
+                    ((LoadLevelFn0060f290)NewLevelFromMenu)(&LDataList[i], -1, -1, 1);
                     return;
                 }
                 n++;

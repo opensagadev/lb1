@@ -832,16 +832,16 @@ i32 DebrisPreCheckCollisions(void *position, f32 radius) {
     return numspherecolldata + numtoruscolldata;
 }
 
-int NuTexUnk006e61f0(int a, int b);
-int NuTexUnk006e6200(int a);
-void NuTexUnk006e6210(int a);
+int NuTexGetReqSize(int a, int b);
+int NuTexReserve(int a);
+void NuTexUnReserveEx(int a);
 i32 FUN_00713a70(i32 a, i32 b, i32 c);
 void Unk_0067dc70(int a);
 void NuRndrEndScene(void);
 
 void FUN_0057f350(i32 flicker) {
     if (DebrisGlassInitialized != 0) {
-        int h = NuTexUnk006e6200(NuTexUnk006e61f0(debris_rt, 0));
+        int h = NuTexReserve(NuTexGetReqSize(debris_rt, 0));
         g_unk0095ca8c = h;
         // Both arms are the same call: only a branch here keeps the argument pops
         // above apart from this call's.
@@ -855,13 +855,13 @@ void FUN_0057f350(i32 flicker) {
         }
         Unk_0067dc70(h);
         NuRndrEndScene();
-        NuTexUnk006e6210(g_unk0095ca8c);
+        NuTexUnReserveEx(g_unk0095ca8c);
     }
 }
 
 void FUN_0057f3c0(void) {
     if (DebrisGlassInitialized != 0) {
-        int h = NuTexUnk006e6200(NuTexUnk006e61f0(debris_rt, 0));
+        int h = NuTexReserve(NuTexGetReqSize(debris_rt, 0));
         g_unk0095ca8c = h;
         FUN_00713a70(1, 2, 1);
         if (freedebchkptrg > 0) {
@@ -869,7 +869,7 @@ void FUN_0057f3c0(void) {
         }
         Unk_0067dc70(h);
         NuRndrEndScene();
-        NuTexUnk006e6210(g_unk0095ca8c);
+        NuTexUnReserveEx(g_unk0095ca8c);
     }
 }
 typedef struct PortalRefOut PortalRefOut;

@@ -107,7 +107,7 @@ void Cathedral_A_Reset(WORLDINFO_s *world) {
     g_unk009c8fd0[1] = GetNamedGameObject(world->aisys, "water_cannon_2");
 }
 
-void Unk00501a40(PART_s *obj, i32 unused) {
+void Cathedral_A_PartKill_ThermalDetonator(PART_s *obj, i32 unused) {
     GameObject_s *v = obj->recipient;
     if (v == 0) {
         return;
@@ -135,7 +135,7 @@ void Cathedral_A_Draw(WORLDINFO_s *world) {
     FUN_00409140();
 }
 
-void Unk_00501b70(void) {
+void Cathedral_B_Reset(void) {
 }
 struct GIZOBSTACLE_s *GizObstacle_FindByName(struct GIZOBSTACLESYS_s *sys, char *name);
 
@@ -144,7 +144,7 @@ void Cathedral_C_Reset(WORLDINFO_s *world) {
     g_fa0[1] = (GIZOBSTACLE_s *)GizObstacle_FindByName(world->giz_obstacle_sys, "BELL_R_RING");
 }
 
-void FUN_00501bd0(GameObject_s *obj, i32 *out, i32 *count) {
+void CathedralCBossTerrainHack(GameObject_s *obj, i32 *out, i32 *count) {
     Top00501bd0 *t;
     if ((u16)obj->character_id == id_HARLEYQUINN) {
         t = ((Top00501bd0 *)g_fa0[0]);

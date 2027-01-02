@@ -82,7 +82,7 @@ void SurfaceMaskOn(u32 *surface_mask) {
 
 struct TERRSURFACE_s;
 
-void FUN_005f8af0(int *p) {
+void SurfaceMaskOff(int *p) {
     *p = 0;
 }
 
@@ -96,7 +96,7 @@ struct Ent005f8b00 {
     char pad[0x1b];
 };
 
-void FUN_005f8b00() {
+void Surfaces_Reset() {
     u32 i;
     LAYER_HOVERIGNORE = 0x10;
     g_unkaca1e8 = 0;

@@ -525,7 +525,7 @@ void DrawRippleSet(RIPPLE_SET *set) {
     }
 }
 
-void FUN_006565e0(WORLDINFO_s *owner) {
+void DestroyRippleMtls(WORLDINFO_s *owner) {
     int i;
     for (i = 0; i < owner->ripple_effect_count; i++) {
         char *m = (char *)owner->ripple_effects[i].material;

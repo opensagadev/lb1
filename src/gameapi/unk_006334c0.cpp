@@ -1582,7 +1582,7 @@ void SpecialMiniKits_Configure(WORLDINFO_s *world, char *config) {
     world->buffer_ptr.addr = (world->buffer_ptr.addr + sizeof(MiniKitSys) + 3U) & ~3U;
 }
 
-void FUN_006364f0(WORLDINFO_s *world) {
+void SpecialMiniKits_Reset(WORLDINFO_s *world) {
     if (world->minikit_piece_sys != NULL && (u8)GizmoPickupSys->type_b != 0xff) {
         PlatEnt3c *e = (PlatEnt3c *)world->minikit_piece_sys->items;
         for (i32 i = 0; i < world->minikit_piece_sys->count; i++, e++) {

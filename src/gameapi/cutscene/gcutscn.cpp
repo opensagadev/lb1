@@ -381,14 +381,14 @@ void NuGCutSceneSysInitMemoryManager(MemoryManager *memory) {
     g_unk00ad6584 = memory;
 }
 
-void Unk_006c9060(i32 a, i32 b, i32 c, i32 d) {
+void NuGCutSceneSysInitVfx(i32 a, i32 b, i32 c, i32 d) {
     (*(i32 *)&LookupLocatorVfxFn) = a;
     (*(i32 *)&TriggerLocatorVfxFn) = b;
     ReleaseLocatorVfxFn = c;
     UpdateLocatorVfxFn = d;
 }
 
-i32 Unk_006c9090(void) {
+i32 NUGCutGetCutScenePlaying(void) {
     return g_cutAnyFlagged_ad7540;
 }
 
@@ -572,7 +572,7 @@ instnugcutscene_s *instNuGCutSceneFindActive(char *name) {
     return NULL;
 }
 
-i32 Unk_006c9510(CsUserView *a, CsUserView *b) {
+i32 NuHSpecialMatch(CsUserView *a, CsUserView *b) {
     return a != NULL && b != NULL && a->f8 == b->f8 && a->f4 == b->f4;
 }
 
@@ -581,7 +581,7 @@ instnugcutscene_s *FUN_006c9540(CsUserView *key) {
         if (node->scene != NULL && node->scene->rigid_system != NULL) {
             for (i32 i = 0; i < node->scene->rigid_system->count; i++) {
                 CsUserView *entry = (CsUserView *)&node->rigid_instance->rigids[i];
-                if (Unk_006c9510(entry, key)) {
+                if (NuHSpecialMatch(entry, key)) {
                     return node;
                 }
             }
@@ -2930,7 +2930,7 @@ struct Unk006cd110Scene {
     u8 *remap; // 0x17c
 };
 
-void FUN_006cd110(Unk006cd110Scene *scene, Unk006cd110Node *node, i32 index) {
+void NuHGobjSetClippingRootTrackerOverride(Unk006cd110Scene *scene, Unk006cd110Node *node, i32 index) {
     g_unk_029f300c = node->b41;
     if (g_unk_029f300c != 0) {
         g_unk_029f300d = 0;
@@ -2944,7 +2944,7 @@ void FUN_006cd110(Unk006cd110Scene *scene, Unk006cd110Node *node, i32 index) {
     }
 }
 
-void SetUnk029f300c(unsigned char a, unsigned char b) {
+void NuHGobjSetClippingRootTrackerOverrideSimple(unsigned char a, unsigned char b) {
     g_unk_029f300c = a;
     g_unk_029f300d = b;
 }

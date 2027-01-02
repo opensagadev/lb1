@@ -253,7 +253,7 @@ void FadeLoop_SetObj(struct nugscn_s *scene, char *name) {
     }
 }
 
-i32 Unk_005a3ec0(void) {
+i32 FadeLoop_UsingObj(void) {
     return FadeLoop_ObjScene != 0;
 }
 
@@ -459,7 +459,7 @@ extern "C" void NuSpecialSetVisibility(nuhspecial_s *special, i32 visible);
 
 int NuSpecialFindSubstr(nugscn_s *scene, nuhspecial_s *dest, char *pattern, int capacity, int flags);
 
-void Unk_LoadSpecials(WORLDINFO_s *obj, i32 arg) {
+void FoglessSpecials_Init(WORLDINFO_s *obj, i32 arg) {
     i32 buf[0xc0];
     if (obj->fogless_specials == 0) {
         i32 n = NuSpecialFindSubstr(obj->current_gscn, (nuhspecial_s *)buf, (char *)arg, 0x40, 0);
@@ -487,7 +487,7 @@ void FUN_00409140(void);
 extern "C" numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
 i32 NuSpecialDrawAt(nuhspecial_s *sp, numtx_s *mtx);
 
-void FUN_005a46e0(WORLDINFO_s *obj) {
+void FoglessSpecials_Draw(WORLDINFO_s *obj) {
     if (obj->fogless_specials != 0) {
         f32 saved = GameFog.density;
         GameFog.density = 0.0f;
@@ -509,7 +509,7 @@ void FUN_005a46e0(WORLDINFO_s *obj) {
 
 extern struct nucamera_s *pNuCam;
 
-void FUN_005a4760(nuhspecial_s *sp) {
+void DrawParallax(nuhspecial_s *sp) {
     numtx_s mtx;
     nuvec_s scale;
     scale.x = scale.y = scale.z = (f32)(pNuCam->far_clip * (f64)0.1f * 0.5);
@@ -737,7 +737,7 @@ void GameDisplaySettings(LEVEL_DISPLAY_unk *display, i32 *colours) {
 extern u8 CutSceneCameraCTRL;
 extern f32 cutscenecam_focalLength;
 f32 NuCameraFocalLenToFOV(f32 focal_length);
-void SetUnk0099dfec(f32 a, f32 b);
+void SmartTextSetWidescreen(f32 a, f32 b);
 
 // from saga-pc legoapi/screen.cpp (WidescreenCode)
 void FUN_005a5000(i32 widescreen) {
@@ -788,7 +788,7 @@ void FUN_005a5000(i32 widescreen) {
                 ratio = 1.3333334f;
                 break;
         }
-        SetUnk0099dfec((f32)((f64)1.3333334f / ratio), 1.0f);
+        SmartTextSetWidescreen((f32)((f64)1.3333334f / ratio), 1.0f);
     } else {
         f32 a;
         pNuCam->aspect = a = 0.75f;
@@ -799,7 +799,7 @@ void FUN_005a5000(i32 widescreen) {
         } else {
             pNuCam->fov = NuCameraFocalLenToFOV(cutscenecam_focalLength);
         }
-        SetUnk0099dfec(1.0f, 1.0f);
+        SmartTextSetWidescreen(1.0f, 1.0f);
     }
 }
 

@@ -2953,7 +2953,7 @@ i32 GizmoBlowupGetTypeFromNameTableId(WORLDINFO_s *world, i32 name_id) {
 }
 
 // from saga-pc legoapi/gizmoblowups.cpp (FindNearestGizmoBlowUp)
-char *FUN_005de870(WORLDINFO_s *world, nuvec_s *position, f32 range, i32 require) {
+char *FindNearestGizmoBlowUp(WORLDINFO_s *world, nuvec_s *position, f32 range, i32 require) {
     GIZMOBLOWUP_s *nearest;
     f32 nearest_distance;
     i32 index;

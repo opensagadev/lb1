@@ -320,7 +320,7 @@ static void Signals_Reset(WORLDINFO_s *w, i32 unused, char *data) {
 extern GameObject_s *Player[8];
 SUIT_s *Unk_FindItemByIds(i32 id);
 
-i32 Unk_004f0a70(i16 *type) {
+i32 Singals_UpdateHint(i16 *type) {
     WORLDINFO_s *w = WorldInfo_CurrentlyActive();
     SIGNAL_s *item = w->signals;
     i32 i;
@@ -357,7 +357,7 @@ i32 Unk_004f0a70(i16 *type) {
     return 0;
 }
 
-void FUN_004f0c80(SIGNAL_s *s) {
+void Signal_DistToCameraCode(SIGNAL_s *s) {
     f32 dx = GameCam->position.x - s->position.x;
     f32 dy = GameCam->position.y - s->position.y;
     f32 dz = GameCam->position.z - s->position.z;
@@ -434,7 +434,7 @@ static void Signals_LateUpdate(WORLDINFO_s *world) {
                 } else {
                     target = s->f3d0;
                 }
-                FUN_004f0c80(s);
+                Signal_DistToCameraCode(s);
                 s->f7c = SeekLinearF(s->f7c, target, FRAMETIME * 3.0);
                 if (s->cnt > 0) {
                     s->cnt = s->cnt - 1;

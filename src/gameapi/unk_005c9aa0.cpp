@@ -321,7 +321,7 @@ void Shards_UpdateAfterCharacters(void *world_ptr, void *unused, f32 dt) {
     }
 }
 
-SHARD *FUN_005ca3b0(WORLDINFO_s *world, nuvec_s *position, GameObject_s *object, f32 *distance_squared) {
+SHARD *Shard_FindNearest(WORLDINFO_s *world, nuvec_s *position, GameObject_s *object, f32 *distance_squared) {
     SHARD *shard = world->shards;
     SHARD *nearest = NULL;
     f32 best_distance = 1000000000.0f;

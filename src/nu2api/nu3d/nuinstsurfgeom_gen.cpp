@@ -2719,7 +2719,7 @@ struct SubView {
     char *base;
 };
 
-i32 FUN_0070ae10(HdrView *h) {
+i32 NuAnimGetAnimDataSizeANI3(HdrView *h) {
     u32 r;
     char *start = (char *)h;
     if (h->magic < 0x414e4938) {
@@ -2751,7 +2751,7 @@ struct RelocSub {
     u32 *items;
 };
 
-void FUN_0070ae50(RelocHdr *h, i32 d) {
+void NuAnimRelocatePtrsANI3(RelocHdr *h, i32 d) {
     if (h->magic < 0x414e4938) {
         while (1) {
             if (h->f24) {

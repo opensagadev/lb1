@@ -733,7 +733,7 @@ extern "C" void SetScriptErrorLevel(u32 level) {
     }
 }
 
-static void *FUN_006a17c0(VARIPTR *buf, VARIPTR *buf_end, u32 size) {
+static void *AIScriptBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, u32 size) {
     void *ret = NULL;
     if (buf != NULL && buf_end != NULL) {
         if (buf->addr + size < buf_end->addr) {
@@ -807,7 +807,7 @@ void RegisterAIScriptActions(AIACTIONENTRY *actions) {
     }
 }
 
-void FUN_006a1910(AICONDITIONENTRY *conditions) {
+void RegisterAIScriptConditions(AICONDITIONENTRY *conditions) {
     ai_script_conditions = conditions;
 }
 
@@ -1105,7 +1105,7 @@ void xActions(struct nufpar_s *parser) {
                 if (definition != 0) {
                     i32 param_count;
                     i32 i;
-                    AIACTION *action = (AIACTION *)FUN_006a17c0(load_buff, load_endbuff, sizeof(AIACTION));
+                    AIACTION *action = (AIACTION *)AIScriptBufferAlloc(load_buff, load_endbuff, sizeof(AIACTION));
                     if (action == 0) {
                         continue;
                     }
@@ -1121,7 +1121,7 @@ void xActions(struct nufpar_s *parser) {
                         }
                     }
                     if (param_count != 0) {
-                        action->params = (char **)FUN_006a17c0(load_buff, load_endbuff, param_count * sizeof(char *));
+                        action->params = (char **)AIScriptBufferAlloc(load_buff, load_endbuff, param_count * sizeof(char *));
                         if (action->params != 0) {
                             action->param_count = param_count;
                             for (i = 0; i < param_count; i++) {
@@ -1153,7 +1153,7 @@ void AIScriptOpenPakFileParse(AISCRIPT_s **script_ref, void *pak, char *filename
     AISCRIPT_s *script;
     if (parser != 0) {
         if (*script_ref == 0) {
-            script = (AISCRIPT_s *)FUN_006a17c0(buffer, end, 0x5c);
+            script = (AISCRIPT_s *)AIScriptBufferAlloc(buffer, end, 0x5c);
             *script_ref = script;
             if (script != 0) {
                 memset(script, 0, 0x5c);
@@ -1183,7 +1183,7 @@ void xConditionMacro(struct nufpar_s *parser) {
     }
     VARIPTR *buf = load_buff;
     VARIPTR *buf_end = load_endbuff;
-    macro = (AISCRIPTMACRO_s *)FUN_006a17c0(buf, buf_end, sizeof(AISCRIPTMACRO_s));
+    macro = (AISCRIPTMACRO_s *)AIScriptBufferAlloc(buf, buf_end, sizeof(AISCRIPTMACRO_s));
     if (macro == 0) {
         return;
     }
@@ -1206,7 +1206,7 @@ void xActionMacro(struct nufpar_s *parser) {
     }
     VARIPTR *buf = load_buff;
     VARIPTR *buf_end = load_endbuff;
-    macro = (AISCRIPTMACRO_s *)FUN_006a17c0(buf, buf_end, sizeof(AISCRIPTMACRO_s));
+    macro = (AISCRIPTMACRO_s *)AIScriptBufferAlloc(buf, buf_end, sizeof(AISCRIPTMACRO_s));
     if (macro == 0) {
         return;
     }
@@ -1244,7 +1244,7 @@ void xRefScript(struct nufpar_s *parser) {
         return;
     }
     saved_buffer = *load_buff;
-    reference = (AIREFSCRIPT *)FUN_006a17c0(load_buff, load_endbuff, sizeof(AIREFSCRIPT));
+    reference = (AIREFSCRIPT *)AIScriptBufferAlloc(load_buff, load_endbuff, sizeof(AIREFSCRIPT));
     if (reference == 0) {
         return;
     }
@@ -1402,7 +1402,7 @@ static char *AIScriptCopyString(char *str, VARIPTR *buf, VARIPTR *buf_end) {
     if (str != 0) {
         u32 len = NuStrLen(str);
         if (len != 0) {
-            dst = (char *)FUN_006a17c0(buf, buf_end, len + 1);
+            dst = (char *)AIScriptBufferAlloc(buf, buf_end, len + 1);
             NuStrCpy(dst, str);
         }
     }
@@ -1515,7 +1515,7 @@ static void FUN_006a1d60(NUFPAR *parser, i32 *complex_idx) {
 
     definition = AIConditionFind(parser->word_buf);
     if (definition != NULL) {
-        cond = (AICONDITION *)FUN_006a17c0(load_buff, load_endbuff, sizeof(AICONDITION));
+        cond = (AICONDITION *)AIScriptBufferAlloc(load_buff, load_endbuff, sizeof(AICONDITION));
         if (cond == NULL) {
             return;
         }
@@ -1687,7 +1687,7 @@ void xState(NUFPAR *parser) {
 
     buf_end = load_endbuff;
     buf = load_buff;
-    state = (AISTATE *)FUN_006a17c0(buf, buf_end, sizeof(AISTATE));
+    state = (AISTATE *)AIScriptBufferAlloc(buf, buf_end, sizeof(AISTATE));
     g_unk00ad34fc = state;
     g_unk00ad3508 = &state->ref_scripts;
     if (state == NULL) {
@@ -1803,7 +1803,7 @@ static void AIScriptCopyConditions(NULISTHDR *src, NULISTHDR *dst, VARIPTR *buf,
     AICONDITION *src_cond;
     src_cond = (AICONDITION *)NuListGetHead(src);
     while (src_cond != 0) {
-        AICONDITION *dst_cond = (AICONDITION *)FUN_006a17c0(buf, buf_end, sizeof(AICONDITION));
+        AICONDITION *dst_cond = (AICONDITION *)AIScriptBufferAlloc(buf, buf_end, sizeof(AICONDITION));
         if (dst_cond != 0) {
             memset(dst_cond, 0, sizeof(AICONDITION));
             NuMemCpy((unsigned char *)dst_cond, (unsigned char *)src_cond, sizeof(AICONDITION));
@@ -1824,9 +1824,9 @@ static void FUN_006a28a0(NULISTHDR *src, NULISTHDR *dst, VARIPTR *buf, VARIPTR *
     while (src_action != NULL) {
         AIACTION *dst_action;
 
-        dst_action = (AIACTION *)FUN_006a17c0(buf, buf_end, sizeof(AIACTION));
+        dst_action = (AIACTION *)AIScriptBufferAlloc(buf, buf_end, sizeof(AIACTION));
         if (dst_action != NULL) {
-            dst_action->params = (char **)FUN_006a17c0(buf, buf_end, src_action->param_count * sizeof(char *));
+            dst_action->params = (char **)AIScriptBufferAlloc(buf, buf_end, src_action->param_count * sizeof(char *));
             dst_action->param_count = src_action->param_count;
 
             for (i = 0; i < dst_action->param_count; i++) {
@@ -1847,7 +1847,7 @@ static AISTATE *FUN_006a2a30(VARIPTR *buffer_in, AISTATE *source_state, VARIPTR 
     AISTATE *copy;
     AIREFSCRIPT *source_reference;
 
-    copy = (AISTATE *)FUN_006a17c0(buffer, end_buffer, sizeof(AISTATE));
+    copy = (AISTATE *)AIScriptBufferAlloc(buffer, end_buffer, sizeof(AISTATE));
     if (copy != NULL) {
         copy->name = AIScriptCopyString(source_state->name, buffer, end_buffer);
         AIScriptCopyConditions(&source_state->conditions, &copy->conditions, buffer, end_buffer);
@@ -1855,7 +1855,7 @@ static AISTATE *FUN_006a2a30(VARIPTR *buffer_in, AISTATE *source_state, VARIPTR 
         source_reference = (AIREFSCRIPT *)NuListGetHead(&source_state->ref_scripts);
         while (source_reference != NULL) {
             AIREFSCRIPT *reference_copy;
-            reference_copy = (AIREFSCRIPT *)FUN_006a17c0(buffer, end_buffer, sizeof(AIREFSCRIPT));
+            reference_copy = (AIREFSCRIPT *)AIScriptBufferAlloc(buffer, end_buffer, sizeof(AIREFSCRIPT));
             if (reference_copy != NULL) {
                 reference_copy->name = AIScriptCopyString(source_reference->name, buffer, end_buffer);
                 reference_copy->return_state_name = AIScriptCopyString(source_reference->return_state_name, buffer, end_buffer);
@@ -9644,7 +9644,7 @@ static i32 AIMoveChooseExitNodePath(AISYS_s *system, AIPACKET_s *packet) {
     return 0;
 }
 
-static i32 FUN_006ac6d0(AIPACKET_s *o);
+static i32 AIMoveAdjustDestinationPath(AIPACKET_s *o);
 
 void AINodeDestPoint(AIPACKET_s *packet, APIOBJECT_s *object, i32 node_index, char force);
 
@@ -9698,7 +9698,7 @@ void FUN_006b7330(AISYS_s *system, AIPACKET_s *packet, APIOBJECT_s *object, i32 
     nuvec_s delta;
     i32 i;
     i32 direction;
-    if (FUN_006ac6d0(packet) < 0) {
+    if (AIMoveAdjustDestinationPath(packet) < 0) {
         packet->movement_destination = packet->owner->position;
         packet->movement_stopping_distance = 0.0f;
         return;
@@ -9863,7 +9863,7 @@ void AIMoveToDestination(AISYS_s *system, AIPACKET_s *packet, APIOBJECT_s *objec
         saved_parameter = packet->movement_parameter;
         saved_path_info = packet->fallback_path_info;
         path = packet->path_info.path;
-        diverted = FUN_006ac6d0(packet);
+        diverted = AIMoveAdjustDestinationPath(packet);
         if (diverted < 0) {
             position = &packet->owner->position;
             packet->movement_destination = *position;
@@ -9892,7 +9892,7 @@ void AIMoveToDestination(AISYS_s *system, AIPACKET_s *packet, APIOBJECT_s *objec
                 packet->movement_parameter = saved_parameter;
                 packet->fallback_path_info = saved_path_info;
                 AIMoveChooseExitNodePath(system, packet);
-                FUN_006ac6d0(packet);
+                AIMoveAdjustDestinationPath(packet);
                 path = packet->path_info.path;
                 connection = packet->path_info.connection;
                 destination_connection = packet->fallback_path_info.connection;
@@ -10094,7 +10094,7 @@ void AIMoveToDestination(AISYS_s *system, AIPACKET_s *packet, APIOBJECT_s *objec
                     packet->movement_parameter = saved_parameter;
                     packet->fallback_path_info = saved_path_info;
                     AIMoveChooseExitNodePath(system, packet);
-                    FUN_006ac6d0(packet);
+                    AIMoveAdjustDestinationPath(packet);
                 }
             }
             distance_squared = NuFsqrt(distance_squared);
@@ -10204,7 +10204,7 @@ void AIMoveToDestination(AISYS_s *system, AIPACKET_s *packet, APIOBJECT_s *objec
     }
 }
 
-static i32 FUN_006ac6d0(AIPACKET_s *o) {
+static i32 AIMoveAdjustDestinationPath(AIPACKET_s *o) {
     if (o->path_info.path == o->fallback_path_info.path && o->fallback_path_info.connection != 0) {
         return 0;
     }
@@ -10217,7 +10217,7 @@ static i32 FUN_006ac6d0(AIPACKET_s *o) {
 
 extern "C" f32 NuVecDist(nuvec_s *v0, nuvec_s *v1, nuvec_s *d);
 
-int FUN_006ac730(nulisthdr_s *list, AIPACKET_s *ent) {
+int AIMoveStarDest(nulisthdr_s *list, AIPACKET_s *ent) {
     AIROUTENODE_s *node = (AIROUTENODE_s *)NuListGetHead(list);
     AIPATH_s *mgr = ent->path_info.path;
     AIROUTENODE_s *prev;
@@ -10585,7 +10585,7 @@ rebuild:
         packet->route_count = AISortAStarConnectVals((nulisthdr_s *)&hdr, packet->fallback_path_info.connection, packet->path_info.path);
         packet->turn_x = FLT_MAX;
         packet->turn_z = FLT_MAX;
-        i32 steps = FUN_006ac730((nulisthdr_s *)(&hdr), packet);
+        i32 steps = AIMoveStarDest((nulisthdr_s *)(&hdr), packet);
         if (packet->route_count > 15) {
             packet->route_count = 15;
         }
@@ -10623,7 +10623,7 @@ void FUN_006adbe0(i32 index) {
         return;
     }
     g_ad4394[index]->route_count = AISortAStarConnectVals((nulisthdr_s *)&hdr, dst.destination, dst.path_info->path);
-    steps = FUN_006ac730((nulisthdr_s *)(&hdr), g_ad4394[index]);
+    steps = AIMoveStarDest((nulisthdr_s *)(&hdr), g_ad4394[index]);
     if (g_ad4394[index]->route_count > 15) {
         g_ad4394[index]->route_count = 15;
     }
@@ -11182,7 +11182,7 @@ void AISysReturnRoute(AIPACKET_s *packet, char *name) {
 
 static AIPATHCNX_s *GetNextConnection(const AIPACKET_s *packet, i32 *direction);
 
-i32 FUN_006aeed0(AIPACKET_s *packet, nuvec_s *position) {
+i32 AISysGetCharacterWaypoint(AIPACKET_s *packet, nuvec_s *position) {
     i32 direction;
     AIPATHCNX_s *connection;
     if (packet->path_info.connection != packet->fallback_path_info.connection) {
@@ -11569,27 +11569,27 @@ void AILocatorSet_AssignRandomLocator(AISYS_s *obj_, AILOCATORSET_s *arg_, GameO
 
 extern const u32 g_unk00871aec[5] = {0xffff0000, 0xff00ff00, 0xff00ffff, 0xffff00ff, 0xffffff00};
 
-i32 FUN_006af7b0(i32 index) {
+i32 AISysGetPathColour(i32 index) {
     return g_unk00871aec[index];
 }
 
-i32 Unk_006af7c0(void) {
+i32 AISysGetPathColourCount(void) {
     return 5;
 }
 
-void SetUnk00ad5954(i32 v) {
+void InitFn_PreparingForSpecialMove(i32 v) {
     g_unk00ad5954 = v;
 }
 
-void SetUnk00ad5958(i32 v) {
+void InitFn_MidSpecialMove(i32 v) {
     g_unk00ad5958 = v;
 }
 
-void SetUnk00ad595c(i32 v) {
+void InitFn_GetNamedAPIObject(i32 v) {
     (*(i32 *)&GetNamedAPIObjectFn) = v;
 }
 
-void SetUnk00ad5960(i32 v) {
+void InitFn_GetAICreatureOrigin(i32 v) {
     (*(i32 *)&GetAICreatureOriginFn) = v;
 }
 
@@ -11610,12 +11610,12 @@ i32 NuVecInsideAIPathNode(nuvec_s *pos_, AIPATHNODE_s *cyl) {
     return 0;
 }
 
-void Unk_006af880(void) {
+void AITerrInit(void) {
 }
 
 extern "C" f32 NewShadow(NUVEC *position, f32 a, f32 height, i32 terrain_mask);
 
-f32 FUN_006af890(NUVEC *position, f32 height_above, f32 height_below, i32 terrain_mask) {
+f32 AITerrShadow(NUVEC *position, f32 height_above, f32 height_below, i32 terrain_mask) {
     f32 height;
     if (geom == 0) {
         height = NewShadow(position, height_above, height_below, terrain_mask);

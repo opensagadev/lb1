@@ -1154,14 +1154,14 @@ void fnReverb(NUFPAR *fpar) {
     }
 }
 
-REVERBDEF *FUN_0055a160(i32 index) {
+REVERBDEF *audioGetReverbInfo(i32 index) {
     if (index >= 0 && index < num_reverb_defs) {
         return &reverb_defs[index];
     }
     return 0;
 }
 
-void *FUN_0055a180(const char *name) {
+void *audioGetReverbByName(const char *name) {
     i32 i;
     for (i = 0; i < num_reverb_defs; i++) {
         if (NuStrICmp(reverb_defs[i].name, name) == 0) {
@@ -1173,7 +1173,7 @@ void *FUN_0055a180(const char *name) {
 
 void NuFParPopCom(NUFPAR *parser);
 
-void Unk_0055a1d0(NUFPAR *fpar) {
+void fnEndIfPlatform(NUFPAR *fpar) {
     NuFParPopCom(fpar);
 }
 
@@ -1347,14 +1347,14 @@ void PauseGameAudio(i32 ignored) {
 
 // TCS layout, from saga-pc legoapi/render/core/gameliball.h
 
-void Unk_0055a600(void) {
+void ResumeGameAudio(void) {
 }
 
-i32 Unk_0055a610(void) {
+i32 GetSfxCount(void) {
     return g_sfxEntIdx;
 }
 
-i32 Unk_0055a620(void) {
+i32 GetLogicalSfxCount(void) {
     return g_soundNameIndex;
 }
 
@@ -1414,15 +1414,15 @@ void PlayAMusic(i32 stream, i32 track, i32 volume, i32 one_shot) {
     }
 }
 
-i32 Unk_0055a750(void) {
+i32 GetCurrentMusicId(void) {
     return Music.current_track;
 }
 
-i32 Unk_0055a760(void) {
+i32 GetOppMusicId(void) {
     return Music.queued_track;
 }
 
-void Unk_0055a770(f32 value) {
+void SetPreSeekStartPoint(f32 value) {
     Music.seek_offset = value;
 }
 
@@ -1442,11 +1442,11 @@ void SetMusicVolume(f32 volume) {
 
 extern f32 g_unk0095c90c;
 
-void Unk_0055a7e0(f32 value) {
+void SetCutVolume(f32 value) {
     g_unk0095c90c = value;
 }
 
-i32 Unk_0055a7f0(void) {
+i32 GetCurPreSeek(void) {
     return Music.requested_track;
 }
 
@@ -1586,7 +1586,7 @@ i32 NuSoundGetStereoStreamStatus(i32 stream);
 void NuSound3FlushLoops(void);
 void NuSoundMgrUnk00536120(void);
 
-void FUN_0055acb0(void) {
+void SoundKillAll(void) {
     SoundStopMusic();
     NuSound3FlushLoops();
     NuSoundMgrUnk00536120();
@@ -2458,11 +2458,11 @@ DEBRISPARTICLE *GenDebIndexRadialStar(DEBRISKEY *key, DEBRIS_INFO *effect, float
     return particle;
 }
 
-DEBRISPARTICLE *FUN_0055cbd0(DEBRISKEY *key, DEBRIS_INFO *effect, f32 time) {
+DEBRISPARTICLE *GenDebDummy(DEBRISKEY *key, DEBRIS_INFO *effect, f32 time) {
     return GenDebIndex(key, effect, time);
 }
 
-void FUN_0055cbf0(DEBRISKEY *key, DEBRIS_INFO *effect, DEBRISPARTICLE *particle) {
+void GenDebMomAdjFromPos(DEBRISKEY *key, DEBRIS_INFO *effect, DEBRISPARTICLE *particle) {
     particle->momentum.x = particle->position.x * (f64)2.0f;
     particle->momentum.z = particle->position.z * (f64)2.0f;
 }
@@ -2480,12 +2480,12 @@ void GenDebMomAdjFromPosRev(DEBRISKEY *key, DEBRIS_INFO *effect, DEBRISPARTICLE 
     particle->momentum.z = -particle->position.z;
 }
 
-void FUN_0055cc60(DEBRISKEY *key, DEBRIS_INFO *effect, DEBRISPARTICLE *particle) {
+void GenDebMomAdjFromSplash(DEBRISKEY *key, DEBRIS_INFO *effect, DEBRISPARTICLE *particle) {
     particle->momentum.x = particle->position.x * (f64)4.0f;
     particle->momentum.z = particle->position.z * (f64)4.0f;
 }
 
-void FUN_0055cc80(DEBRISKEY *key, DEBRIS_INFO *effect, DEBRISPARTICLE *particle) {
+void GenDebMomAdjFromAshRock(DEBRISKEY *key, DEBRIS_INFO *effect, DEBRISPARTICLE *particle) {
     particle->momentum.x = particle->position.x * (f64)16.0f;
     particle->momentum.z = particle->position.z * (f64)16.0f;
 }
@@ -3942,7 +3942,7 @@ extern u32 nusound_seed = 0x20558057;
 char g_sfxConfigFilename[16] = "Audio/audio.cfg";
 f32 g_masterVolume = 1.0f;
 f32 g_audioFadeLevel = 1.0f;
-NUFPCOMJMP audioCom[2] = {{"EndIfPlatform", Unk_0055a1d0}, {0, 0}};
+NUFPCOMJMP audioCom[2] = {{"EndIfPlatform", fnEndIfPlatform}, {0, 0}};
 NUFPCOMJMP g_audioCom2[7] = {{"IfPlatform", fnIfPlatform},
                              {"BasePath", fnBasePath},
                              {"Audio", fnAudioAudio},

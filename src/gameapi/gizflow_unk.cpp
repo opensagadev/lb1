@@ -1159,7 +1159,7 @@ void ResetGizFlowPointers(GIZFLOW *system) {
     }
 }
 
-void FUN_006550e0(char *src, unsigned int *dst) {
+void GizFlowStoreProgress(char *src, unsigned int *dst) {
     if (src == 0) {
         return;
     }

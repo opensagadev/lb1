@@ -407,7 +407,7 @@ void SetCameraMatrices(void) {
     SetCameraEffectMatrix();
 }
 
-void FUN_005a24e0(NUVEC *center, NUVEC *player_a, NUVEC *player_b, NUVEC *reference) {
+void CentreTwoPlayerCamera(NUVEC *center, NUVEC *player_a, NUVEC *player_b, NUVEC *reference) {
     f32 distances[2];
     f32 blend;
     distances[0] = NuVecDist(reference, player_a, 0);

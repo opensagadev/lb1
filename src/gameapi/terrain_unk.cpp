@@ -546,7 +546,7 @@ extern "C" void edanimStopPage(i32 page);
 extern "C" void FUN_0057fa30(i32 page);
 void FUN_0061e010(WORLDINFO_s *o);
 void FUN_00732990(int *obj, int idx);
-void FUN_006565e0(WORLDINFO_s *owner);
+void DestroyRippleMtls(WORLDINFO_s *owner);
 
 void ShadowLightSetFlag(WORLDINFO_s *obj);
 void GizmoPickups_SetAreaGlobals(WORLDINFO_s *world);
@@ -816,7 +816,7 @@ void WorldInfo_Dump(WORLDINFO_s *world) {
         world->lightning->DestroyMtls();
     }
     FUN_00732990((int *)&world->ripple_mtls, 0);
-    FUN_006565e0(world);
+    DestroyRippleMtls(world);
     if (world->current_gscn != NULL) {
         NuGScnRemove(world->current_gscn);
         world->current_gscn = NULL;

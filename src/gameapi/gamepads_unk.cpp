@@ -114,16 +114,16 @@ void GamePads_Init(void) {
     }
 }
 
-void Unk_005a2ae0(void) {
+void GamePads_NetClient(void) {
 }
 
-void Unk_005a2af0(void) {
+void GamePads_NetHost(void) {
 }
 
-void Unk_005a2b00(void) {
+void GamePads_NetReset(void) {
 }
 
-f32 FUN_005a2b10(GameObject_s *object) {
+f32 GamePad_Rotate(GameObject_s *object) {
     GAMEPAD_s *pad;
     i32 index;
     i32 current_delta;

@@ -1198,7 +1198,7 @@ extern "C" void NuMtxInvRSS(numtx_s *inverse, numtx_s *matrix) {
     *inverse = result;
 }
 
-void FUN_00686eb0(numtx_s *inverse, numtx_s *matrix) {
+void NuMtxInvTranspose3x3(numtx_s *inverse, numtx_s *matrix) {
     numtx_s result;
     f32 determinant;
     f32 inverse_determinant;

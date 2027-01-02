@@ -86,7 +86,7 @@ extern "C" void NuFadeObjInit(void) {
     TerrainSetCur(terrain);
 }
 
-void FUN_0067b830(i32 a, i32 b) {
+void NuFadeObjSet_SetLightsFn(i32 a, i32 b) {
     g_unk00ad2960 = a;
     g_unk00ad2964 = b;
 }
@@ -337,7 +337,7 @@ void NuFadeObjUpdateOne(nuvec_s *pos) {
     NuFadeObjUpdateArray(positions);
 }
 
-void Unk_0067bea0(void) {
+void NuFadeObjCallBack(void) {
 }
 
 void NuFadeObjDraw(void) {

@@ -48,7 +48,7 @@ struct cutsys_s;
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 struct UnkBitWorld;
-i32 Unk_SetWorldFlagBit(UnkBitWorld *world, u32 index, i32 clear);
+i32 PartEffectOffProgress_Update(UnkBitWorld *world, u32 index, i32 clear);
 i32 NuAToI(const char *s);
 struct WORLDINFO_s *WorldInfo_CurrentlyActive(void);
 extern "C" char g_credits_flags[0x80];
@@ -70,7 +70,7 @@ static void GizAction_ActivateEffect(void *flow, void *box, char **params, i32 c
     }
     if (id != -1) {
         g_credits_flags[id] = visible;
-        Unk_SetWorldFlagBit((UnkBitWorld *)WorldInfo_CurrentlyActive()->level_progress, id, visible);
+        PartEffectOffProgress_Update((UnkBitWorld *)WorldInfo_CurrentlyActive()->level_progress, id, visible);
     }
 }
 
@@ -91,7 +91,7 @@ static void GizAction_ActivatePartEffect(void *flow, void *box, char **params, i
     }
     if (id != -1) {
         g_credits_flags[id] = visible;
-        Unk_SetWorldFlagBit((UnkBitWorld *)WorldInfo_CurrentlyActive()->level_progress, id, visible);
+        PartEffectOffProgress_Update((UnkBitWorld *)WorldInfo_CurrentlyActive()->level_progress, id, visible);
     }
 }
 

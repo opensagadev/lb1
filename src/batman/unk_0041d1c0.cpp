@@ -505,7 +505,7 @@ extern nuvec_s v010;
 
 // Batman's version of saga legoapi/characters/core/creature.cpp
 // ResetPlayerPacket (the original's character argument is unused).
-void FUN_0041db30(GameObject_s *obj, void *unused) {
+void ResetPlayerPacket(GameObject_s *obj, void *unused) {
     i32 i;
     obj->b9ed_lo = 0;
     obj->ground_contact_grace_timer = 0.0f;
@@ -778,7 +778,7 @@ struct Item41e6f0 {
     u32 flags;
 };
 
-void FUN_0041e450(LEVELPROGRESS_s *out) {
+void StoreProgressAICharacter(LEVELPROGRESS_s *out) {
     if (out) {
         GameObject_s *obj = Obj;
         out->dead_creatures = 0;
@@ -795,7 +795,7 @@ extern WORLDINFO_s *WORLD;
 void AIScriptProcessorInit(AISYS_s *system, AIPACKET_s *packet, AISCRIPTPROCESS_s *processor, AICREATURE_s *creature, char *script_name,
                            char *start_state_name, i32 can_use_default, AISCRIPT_s *script, AISTATE *start_state);
 
-void FUN_0041e4f0(GameObject_s *obj) {
+void AICreatureResumeScript(GameObject_s *obj) {
     void **slot = (void **)&obj->u290;
     AISCRIPT_s *p = (AISCRIPT_s *)(*slot);
     if (p != 0) {
@@ -1198,7 +1198,7 @@ extern i32 LIFTPLAYER;
 extern u16 g_unk00aca6a0[2]; // Hub_PadAngle
 extern f32 g_unk00aca6b4[2]; // Hub_PadSpeed
 struct GAMEPAD_s;
-f32 FUN_005a2b10(GameObject_s *object);
+f32 GamePad_Rotate(GameObject_s *object);
 i32 GamePad_Waggle(GAMEPAD_s *pad);
 i32 GetUnk0093518c();
 NUANG NuAngSub(NUANG a, NUANG b);
@@ -1344,7 +1344,7 @@ void MovePlayer(GameObject_s *obj) {
                 }
                 pad->waggle = GamePad_Waggle(object->p112c);
                 pad->waggle_magnitude =
-                    (char *)object == ((char **)Player)[0] || (char *)object == ((char **)Player)[1] ? FUN_005a2b10(object) : 0.0f;
+                    (char *)object == ((char **)Player)[0] || (char *)object == ((char **)Player)[1] ? GamePad_Rotate(object) : 0.0f;
             }
         } else {
             if (object->dont_move) {
@@ -1654,7 +1654,7 @@ i32 CurrentAnim(ANIMPACKET_s *packet);
 i32 AnimSpeedXZ(CHARACTERMODEL_s *model, i32 animation, f32 *x, f32 *z);
 u32 FUN_0062eea0(GameObject_s *obj);
 void FUN_005f90e0(nuvec_s *normal, nuvec_s *movement, nuvec_s *result, i32 mode);
-void FUN_00501bd0(GameObject_s *obj, i32 *out, i32 *count);
+void CathedralCBossTerrainHack(GameObject_s *obj, i32 *out, i32 *count);
 extern "C" void NewTerrainScaleYMask(nuvec_s *position, nuvec_s *movement, u8 *hit_flags, i32 object_index, f32 radius,
                                      f32 collision_radius, f32 object_scale, i32 embedded_retry, i32 scan_flags, i32 terrain_mask);
 NUANG NuAngAdd(NUANG a, NUANG b);
@@ -2059,7 +2059,7 @@ void TerrainPlayer(GameObject_s *obj) {
                     }
                     LEVELDATA_s *level = WORLD->current_level;
                     if (level == g_unk009c9870 && (object->flags140c & 0x80000000) != 0) {
-                        FUN_00501bd0(object, excluded_platforms, &excluded_count);
+                        CathedralCBossTerrainHack(object, excluded_platforms, &excluded_count);
                     }
                     for (i32 i = 0; i < excluded_count; i++) {
                         PlatOnOff(excluded_platforms[i], 0);
@@ -3931,7 +3931,7 @@ static __declspec(noinline) void Unk_00426fc0(f32 *dst) {
 extern nuvec_s v000;
 extern f32 TOGGLEHOLDTIME;
 void FUN_00423780(GameObject_s *object, i32 a);
-void FUN_0041db30(GameObject_s *obj, void *unused);
+void ResetPlayerPacket(GameObject_s *obj, void *unused);
 void ResetCharacterIdle(GameObject_s *object, i32 mode, i32 anim);
 void FUN_004b8c10(GameObject_s *object, i32 a);
 void ResetAnimPacket(ANIMPACKET_s *packet, i32 animation);
@@ -3950,7 +3950,7 @@ void ResetPlayerMoves(GameObject_s *object_) {
     GameObject_s *object = object_;
     CHARACTERDATA *character_data;
     FUN_00423780(object, 1);
-    FUN_0041db30(object, ((char *)object->p54));
+    ResetPlayerPacket(object, ((char *)object->p54));
     object->fall_acceleration_timer = 0.0f;
     object->v200 = v000;
     object->f120c = 0.0f;
@@ -4728,7 +4728,7 @@ i32 InitCreature(GameObject_s *object_, i32 id, i32 parameter) {
     pad->input_mode = 1;
     object->current_hp = object->hitpoints = object->p54->game_character->hit_points;
     Unk4c51b0_Clear((struct Unk4c51b0 *)object);
-    FUN_0041db30(object, ((char *)object->p54));
+    ResetPlayerPacket(object, ((char *)object->p54));
     object->v200 = v000;
     object->shield_hitpoints = object->p54->game_character->shield_hit_points;
     object->shield_state = 4;
@@ -5261,7 +5261,7 @@ struct ANIMPACKET_s;
 struct Unk59b620Info;
 void AnimPacket_MiniToFull(MINIANIMPACKET_s *mini_packet, ANIMPACKET_s *packet);
 
-i32 Unk59b620(Unk59b620Info *info, i32 a, i32 b);
+i32 AnimsAvailableToBothCharacters(Unk59b620Info *info, i32 a, i32 b);
 
 void FUN_0042ab30(GameObject_s *obj, numtx_s *joints, i32 a3) {
     Unk42ab30Packet packet;
@@ -5282,7 +5282,7 @@ void FUN_0042ab30(GameObject_s *obj, numtx_s *joints, i32 a3) {
         ci = id_UMBRELLA;
         AnimPacket_MiniToFull((MINIANIMPACKET_s *)obj->mini_anim_packet, (ANIMPACKET_s *)&packet);
     } else if ((obj->p54->game_character->flags148 & 0x200) && !(obj->flags1418 & 0x400000) &&
-               Unk59b620((Unk59b620Info *)&obj->anim_time, obj->character_id, id_WHIP)) {
+               AnimsAvailableToBothCharacters((Unk59b620Info *)&obj->anim_time, obj->character_id, id_WHIP)) {
         ci = id_WHIP;
         packet = (*(Unk42ab30Packet *)&obj->anim_time);
         if (locator == -1 || obj->p50->points_of_interest[locator] == 0) {
@@ -5794,8 +5794,8 @@ extern i32 Paused;
 extern f32 ForceGlowTime;
 void EnableShadowMapRendering(i32 enable);
 void ResetShadowMapRendering(void);
-i32 SetUnk0095d230(i32 value);
-void FUN_00641d70(struct SnakeObject_s *object);
+i32 rtlDynamicMasterEnable(i32 value);
+void DrawSnakeBody(struct SnakeObject_s *object);
 static void FUN_0042ad10(void *object);
 
 extern "C" void DrawGameObjectsDraw(i32 pass) {
@@ -5805,7 +5805,7 @@ extern "C" void DrawGameObjectsDraw(i32 pass) {
     CHARACTERMODEL_s *model;
     PostAnimateFn post_animate;
     EnableShadowMapRendering(0);
-    SetUnk0095d230(0);
+    rtlDynamicMasterEnable(0);
     object = Obj;
     for (index = 0; index < HIGHGAMEOBJECT; index++, object++) {
         if ((object->flags1f8 & 0x800) != 0) {
@@ -5830,7 +5830,7 @@ extern "C" void DrawGameObjectsDraw(i32 pass) {
                                 object);
         }
         if (object->u15f0 != 0) {
-            FUN_00641d70((struct SnakeObject_s *)object);
+            DrawSnakeBody((struct SnakeObject_s *)object);
         }
         object->b258 = 1;
         if (object->b254 != 0) {
@@ -5841,7 +5841,7 @@ extern "C" void DrawGameObjectsDraw(i32 pass) {
         }
     }
     ResetShadowMapRendering();
-    SetUnk0095d230(1);
+    rtlDynamicMasterEnable(1);
 }
 
 extern i32 VehicleArea;

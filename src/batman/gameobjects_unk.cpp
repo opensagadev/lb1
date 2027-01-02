@@ -388,7 +388,7 @@ struct Unk0062bef0;
 void Unk0062bef0_Init(Unk0062bef0 *p);
 void FUN_00486120(GameObject_s *p);
 void FUN_0040f450(GameObject_s *o);
-void FUN_0041e4f0(GameObject_s *obj);
+void AICreatureResumeScript(GameObject_s *obj);
 void FUN_004c6fa0(GameObject_s *obj_, i32 arg);
 void ReleaseBuildIt(struct GameObject_s *player, i32 blend);
 void FUN_00659f80(GameObject_s *object);
@@ -498,7 +498,7 @@ i32 TagCode(GameObject_s *source_in, GameObject_s *destination_in, i32 takeover,
         destination->f1534 = timer;
         SetPlayerControl(source, destination_player);
         SetPlayerControl(destination, source_player);
-        FUN_0041e4f0(source);
+        AICreatureResumeScript(source);
         if (takeover != 0) {
             if (source->b24c != -1) {
                 Player[source->b24c] = source;
@@ -571,7 +571,7 @@ i32 TagCode(GameObject_s *source_in, GameObject_s *destination_in, i32 takeover,
             memcpy(destination->process290, &source_script, 0xcc);
             source->process290[180] = source_script.creature_set;
             destination->process290[180] = destination_script.creature_set;
-            FUN_0041e4f0(source);
+            AICreatureResumeScript(source);
             source->ai_override_control = destination_ai;
             destination->ai_override_control = source_ai;
             FUN_004c6fa0(source, 0);
@@ -705,7 +705,7 @@ struct WORLDINFO_s;
 struct Unk006be0b0Proc;
 struct Ai446990Sys;
 i32 TagCode(GameObject_s *rider, GameObject_s *object, i32 a, i32 b, i32 c);
-void FUN_0041e4f0(GameObject_s *obj);
+void AICreatureResumeScript(GameObject_s *obj);
 void FUN_004b62e0(GameObject_s *obj);
 void FUN_006383f0(GameObject_s *obj, GameObject_s *target);
 
@@ -768,7 +768,7 @@ void ReleaseTakeOver(GameObject_s *obj, i32 a) {
         (*(AISCRIPTPROCESS_s *)&object->u290) = rider_script;
         rider->creature_set = rider_script.unknown_b0;
         object->creature_set = object_set;
-        FUN_0041e4f0(object);
+        AICreatureResumeScript(object);
         rider->ai_override_control = object_flag;
         object->ai_override_control = rider_flag;
         rider->p1158 = NULL;
@@ -1309,7 +1309,7 @@ extern "C" int NuStrICmp(const char *a, const char *b);
 char *Tag_FindGameObject_TRANSFER(GameObject_s *me);
 char *Tag_FindGameObject_HUBTOGGLE(GameObject_s *src);
 i32 Tag_FindGameObject_TOGGLE(GameObject_s *obj);
-i32 GetUnk00acd070();
+i32 Tag_GetFlags();
 void Tag_SetDone(GameObject_s *obj);
 void FUN_00638070(GameObject_s *s, GameObject_s *p);
 void GameCam_Reset(GAMECAMERA_s *cam_);
@@ -1427,7 +1427,7 @@ void Tag_Check(GameObject_s *object) {
                     if (object->b9ec >= 0) {
                         to = Player[object->b9ec];
                         from = object;
-                    } else if ((GetUnk00acd070() & 8) != 0 && to == NULL) {
+                    } else if ((Tag_GetFlags() & 8) != 0 && to == NULL) {
                         GameAudio_PlaySfx(0x32, &object->collision_position, 0, 0);
                     }
                 }
@@ -1483,7 +1483,7 @@ check:
     if (result == 1) {
         object->b9ed_2 = 0;
         GameAudio_PlaySfx(0x31, &from->collision_position, 0, 0);
-        if (to->b254 == 0 && !(NuVecDistSqr(&object->position, &to->position, NULL) < 25.0) && (GetUnk00acd070() & 4) == 0) {
+        if (to->b254 == 0 && !(NuVecDistSqr(&object->position, &to->position, NULL) < 25.0) && (Tag_GetFlags() & 4) == 0) {
             GameCam_Reset((GAMECAMERA_s *)((CamResetView *)(void *)GameCam));
         } else {
             GameCam_Blend((GAMECAMERA_s *)GameCam, 0.75f, 0.0f, 1);

@@ -15,7 +15,7 @@ typedef struct LEVELPROGRESS_s {
     u8 scene_progress[0x2800]; // 0x0000
     u32 flags;                 // 0x2800
     u8 pad2804[4];
-    u64 dead_creatures;     // 0x2808, a bit per GameObject (FUN_0041e450)
+    u64 dead_creatures;     // 0x2808, a bit per GameObject (StoreProgressAICharacter)
     NUVEC grabber_position; // 0x2810, y 2000000 = none
     u8 grabber_active;      // 0x281c
     u8 grabber_visible;     // 0x281d

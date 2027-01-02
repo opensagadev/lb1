@@ -769,7 +769,7 @@ void Unk_006f01e0(void) {
 }
 
 void FUN_006f01f0(f32 a, f32 b, i32 c, i32 d, i32 e, i32 f, f32 g, f32 h, f32 i) {
-    FUN_006eb3f0(1);
+    NuRndrStateSetFogEnabled(1);
     NuRndrStateSetFogState(a, b, c, g, h, i);
 }
 

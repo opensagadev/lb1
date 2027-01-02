@@ -137,7 +137,7 @@ DoorCallback g_unk00aca084 = {0};
 
 extern LEVELDATA *LDataList;
 
-i32 FUN_0061b430(i32 *key);
+i32 CutScene_HasPlayed(i32 *key);
 static void *Door_UnplayedCutScene(DOOR_s *door);
 
 // 0x2e90 bytes per entry; only the completion flag byte is evidenced.
@@ -488,7 +488,7 @@ void Door_SetCutCam(DOOR_s *door) {
 }
 
 static void *Door_UnplayedCutScene(DOOR_s *door) {
-    if (door->cutscene != NULL && FUN_0061b430((i32 *)door->cutscene) == 0) {
+    if (door->cutscene != NULL && CutScene_HasPlayed((i32 *)door->cutscene) == 0) {
         return door->cutscene;
     }
     g_unk00ac9fcc = 0;
@@ -721,7 +721,7 @@ void FUN_006158c0(WORLDINFO_s *world, DOOR_s *door, GameObject_s *object, i32 mo
         }
         NuStrCpy(Door_ExitName, door->name);
         cutscene = NULL;
-        if (door->cutscene != NULL && FUN_0061b430((i32 *)door->cutscene) == 0) {
+        if (door->cutscene != NULL && CutScene_HasPlayed((i32 *)door->cutscene) == 0) {
             cutscene = door->cutscene;
         } else {
             g_unk00ac9fcc = 0;

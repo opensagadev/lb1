@@ -3115,7 +3115,7 @@ void NuPrim2DAddXYZ(f32 x, f32 y, f32 z);
 void NuPrimFlushCount(void);
 void *NuScratchAlloc128(i32 size);
 extern "C" void NuScratchRelease(void);
-void Unk_00691d50(NUVEC4 *out, NUVEC4 *input, f32 scale);
+void NuVec4ScaleXYZVU0(NUVEC4 *out, NUVEC4 *input, f32 scale);
 extern "C" f32 NuVecNorm(nuvec_s *out, nuvec_s *v);
 extern "C" f32 NuFsqrt(f32 f);
 
@@ -3241,9 +3241,9 @@ void FUN_00722880(i32 paused) {
         vertices[7].w = 1.0f;
         NuVec4MtxTransformVU0(&vertices[4], &vertices[6], &vpc_vport_mtx);
         width_scale = 1.0f / vertices[4].w;
-        Unk_00691d50(&vertices[4], &vertices[4], width_scale);
+        NuVec4ScaleXYZVU0(&vertices[4], &vertices[4], width_scale);
         NuVec4MtxTransformVU0(&vertices[5], &vertices[7], &vpc_vport_mtx);
-        Unk_00691d50(&vertices[5], &vertices[5], 1.0f / vertices[5].w);
+        NuVec4ScaleXYZVU0(&vertices[5], &vertices[5], 1.0f / vertices[5].w);
         if (vertices[4].x < 0.0f && vertices[5].x < 0.0f) {
             continue;
         }
@@ -3291,7 +3291,7 @@ void FUN_00722880(i32 paused) {
         vertices[4].w = 1.0f;
         NuVec4MtxTransformVU0(&vertices[4], &vertices[4], &vpc_vport_mtx);
         width_scale = 1.0f / vertices[4].w;
-        Unk_00691d50(&vertices[4], &vertices[4], width_scale);
+        NuVec4ScaleXYZVU0(&vertices[4], &vertices[4], width_scale);
         if (remaining < NuLgtLaserData[i].length) {
             if (remaining < 0.0f) {
                 width_scale *= NuLgtLaserData[i].end_width_ratio;
@@ -3337,7 +3337,7 @@ void FUN_00722880(i32 paused) {
             vertices[5].w = 1.0f;
             NuVec4MtxTransformVU0(&vertices[5], &vertices[5], &vpc_vport_mtx);
             width_scale = 1.0f / vertices[5].w;
-            Unk_00691d50(&vertices[5], &vertices[5], width_scale);
+            NuVec4ScaleXYZVU0(&vertices[5], &vertices[5], width_scale);
             if (remaining < NuLgtLaserData[i].length) {
                 if (remaining < 0.0f) {
                     width_scale *= NuLgtLaserData[i].end_width_ratio;
@@ -3489,9 +3489,9 @@ void FUN_00723360(i32 paused) {
             }
             vertices[7].w = 1.0f;
             NuVec4MtxTransformVU0(&vertices[4], &vertices[6], &g_unk009a60d0);
-            Unk_00691d50(&vertices[4], &vertices[4], 1.0f / vertices[4].w);
+            NuVec4ScaleXYZVU0(&vertices[4], &vertices[4], 1.0f / vertices[4].w);
             NuVec4MtxTransformVU0(&vertices[5], &vertices[7], &g_unk009a60d0);
-            Unk_00691d50(&vertices[5], &vertices[5], 1.0f / vertices[5].w);
+            NuVec4ScaleXYZVU0(&vertices[5], &vertices[5], 1.0f / vertices[5].w);
             if (vertices[4].x < 0.0f && vertices[5].x < 0.0f) {
                 continue;
             }
@@ -3546,7 +3546,7 @@ void FUN_00723360(i32 paused) {
             vertices[4].w = 1.0f;
             NuVec4MtxTransformVU0(&vertices[4], &vertices[4], &g_unk009a60d0);
             width_scale = 1.0f / vertices[4].w;
-            Unk_00691d50(&vertices[4], &vertices[4], width_scale);
+            NuVec4ScaleXYZVU0(&vertices[4], &vertices[4], width_scale);
             offset.x = width_scale * perpendicular.x;
             offset.y = width_scale * perpendicular.y;
             vertices[1].x = vertices[4].x - offset.x;
@@ -3575,7 +3575,7 @@ void FUN_00723360(i32 paused) {
                 vertices[5].w = 1.0f;
                 NuVec4MtxTransformVU0(&vertices[5], &vertices[5], &g_unk009a60d0);
                 width = 1.0f / vertices[5].w;
-                Unk_00691d50(&vertices[5], &vertices[5], width);
+                NuVec4ScaleXYZVU0(&vertices[5], &vertices[5], width);
                 if (fraction < wobble_limit && NuLgtSeed != 0) {
                     wobble_y = (f32)((NU_LGT_RAND() & 0xff) - 128);
                     wobble_x = wobble_y * perpendicular.x * e->f6 * width;

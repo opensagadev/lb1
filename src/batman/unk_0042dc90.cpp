@@ -106,7 +106,7 @@ void DropInOutCode(GameObject_s *o) {
 
 i32 TagCharacter(GameObject_s *a, GameObject_s *b, i32 c);
 
-void FUN_0042def0() {
+void CheckForPlayersTurnedOff() {
     GameObject_s **a = (GameObject_s **)Player;
     for (i32 ii = 0; ii < 2; ii++) {
         GameObject_s **i = (GameObject_s **)&Player[ii];
@@ -184,9 +184,9 @@ void NuPadSetStatus(int slot, int state);
 extern void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 void ReleaseTakeOver(GameObject_s *obj, i32 a);
 void ReleaseEat(GameObject_s *o_);
-void FUN_0041db30(GameObject_s *obj, void *unused);
+void ResetPlayerPacket(GameObject_s *obj, void *unused);
 
-void FUN_0041e4f0(GameObject_s *obj);
+void AICreatureResumeScript(GameObject_s *obj);
 void GameCam_Blend(GAMECAMERA_s *camera, f32 duration, f32 curve, i32 mode);
 void ResumeGame(i32 play_sound);
 extern i32 Unk_00499190(void);
@@ -204,13 +204,13 @@ void FUN_0042e280(i32 player, i32 resume, i32 quiet, i32 unused) {
         i32 c = (i16)o->tertiary_lean_angle;
         ReleaseEat(o);
         if (VehicleArea != 0 && g_unk00aaf938 != 0) {
-            FUN_0041db30(o, o->p54);
+            ResetPlayerPacket(o, o->p54);
             o->secondary_lean_angle = a;
             o->movement_lean_angle = b;
             o->tertiary_lean_angle = c;
         }
         SetPlayerControl(o, 0);
-        FUN_0041e4f0(o);
+        AICreatureResumeScript(o);
         if (VehicleArea != 0 && g_unk00aaf938 != 0) {
             FUN_0042de00(o);
         }
@@ -297,7 +297,7 @@ i32 PlayersDropInOut() {
     i32 menu;
     i32 drop_index;
     i32 index;
-    FUN_0042def0();
+    CheckForPlayersTurnedOff();
     if (g_unk009c9e58 != 0) {
         return 0;
     }
