@@ -417,7 +417,6 @@ fn	f0154af0fe2919ae8f274e902e465860	src/gameapi/edtools/edtoolsall_unk.cpp	publi
 fn	8f044e53ae440fb86e5e88b7b13507f8	src/gameapi/edtools/edtoolsall_unk.cpp	public: __thiscall EdVuMtx::EdVuMtx(float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float)
 fn	ca94842c595f8cb25fdfa1e196a01398	src/gameapi/edtools/edtoolsall_unk.cpp	public: __thiscall EdVuVec::EdVuVec(float, float, float, float)
 fn	9a1e4da28a2eb6258e87675e0abb9679	src/gameapi/edtools/edtoolsall_unk.cpp	public: __thiscall SceneObject::SceneObject(int)
-fn	901a5a8073fb373e0b671a1ab28d7d40	src/gameapi/edtools/edtoolsall_unk.cpp	public: __thiscall Unk007a4590Value::Unk007a4590Value(void)
 fn	75364a5016cba26072932ccc08b70b36	src/gameapi/edtools/edtoolsall_unk.cpp	public: int __thiscall EdStack<int, 8>::PopChecked(void)
 fn	621ee199930c7dbec29e0a5d9c4d954b	src/gameapi/edtools/edtoolsall_unk.cpp	public: static void * __cdecl EdRegistry::operator new(unsigned int, void *)
 fn	0ed8d84d1e1800600253cde2e1ae5b81	src/gameapi/edtools/edtoolsall_unk.cpp	public: struct EdFileInputStream::Block & __thiscall EdStack<struct EdFileInputStream::Block, 8>::TopChecked(void)
@@ -425,7 +424,6 @@ fn	685b631d2b718e5624688b70f630b3fb	src/gameapi/edtools/edtoolsall_unk.cpp	publi
 fn	fb7c70debf9dab7a2fc31652ddebb791	src/gameapi/edtools/edtoolsall_unk.cpp	public: void __thiscall EdStack<int, 8>::PushChecked(int)
 fn	6784833871d407826e2c3f12d3530ad0	src/gameapi/edtools/edtoolsall_unk.cpp	public: void __thiscall EdStack<struct EdFileInputStream::Block, 8>::PushChecked(struct EdFileInputStream::Block)
 fn	0e2e21bcf8ccc2e11634d0becf012d01	src/gameapi/edtools/edtoolsall_unk.cpp	public: void __thiscall EdStack<struct EdViewItem *, 16>::PushChecked(struct EdViewItem *)
-fn	c1c40048dd694be426ce978a34e7d96c	src/gameapi/edtools/edtoolsall_unk.cpp	struct Unk007a4590Entry * __cdecl Unk007a4600Find(struct Unk007a4590Entry, unsigned char *)
 fn	715643a0c55c79bef1ef8cc3502293db	src/gameapi/edtools/edtoolsall_unk.cpp	struct VuVec __cdecl VuVecMake(float, float, float, float)
 fn	f97e6564238704a92d3190b323aefec7	src/gameapi/edtools/edtoolsall_unk.cpp	void __cdecl SceneDefunctObject(void *, struct EdClass *)
 fn	06c7b44575a55463d43ec39f8e37f60e	src/gameapi/gizflock_unk.cpp	_sqrtf
@@ -573,6 +571,8 @@ fn	32737d823a337f0be77f6028a3b33d2c	src/nu2api/nu3d/nu3dall_unk.cpp	void __cdecl
 fn	d7085eb7ad16f17b8edd077140bd92a6	src/nu2api/nu3d/nu3dall_unk.cpp	void __cdecl Unk_006f1080(...)
 fn	6ec640e439ae4b589f32a403013c3e49	src/nu2api/nu3d/nu3dall_unk.cpp	void __cdecl Unmark6ff260(char *, char *)
 fn	930c6e764f05f4a9240962e06d9fa82e	src/nu2api/nu3d/nu3dall_unk.cpp	void __cdecl VecSub7338b0(struct nuvec4_s &, struct nuvec4_s const &, struct nuvec4_s const &)
+fn	901a5a8073fb373e0b671a1ab28d7d40	src/nu2api/nu3d/pc/unk_007a44d0.cpp	public: __thiscall Unk007a4590Value::Unk007a4590Value(void)
+fn	c1c40048dd694be426ce978a34e7d96c	src/nu2api/nu3d/pc/unk_007a44d0.cpp	struct Unk007a4590Entry * __cdecl Unk007a4600Find(struct Unk007a4590Entry, unsigned char *)
 fn	9709b7597269fee908944639190ca3d1	src/nu2api/nu3d/unk_00595360.cpp	int __cdecl Unk_CreateTex(struct Unk595650Dev *, int, int, struct Unk595650Rel **, int *)
 fn	7ccc231a921c793ca0180976ab264623	src/nu2api/nu3d/unk_00693590.cpp	public: bool __thiscall PC_SHADER_MATERIAL_FILTER::EnoughLayers(int)
 fn	0730d33a9e15792246173589a163fab5	src/nu2api/nu3d/unk_00693590.cpp	public: bool __thiscall PC_SHADER_MATERIAL_FILTER::LayerPresent(int)
@@ -634,7 +634,7 @@ sec	46c1450ee4b698c6f9fdc8da3ebb2d82	src/batman/unk_004f9850.cpp	.CRT$XCU
 sec	66e9af03a45d24d72831e73585da3f33	src/batman/unk_0059d660.cpp	.CRT$XCU
 sec	d0e59dc4a1cb2f2d81d57ed4087ab6b2	src/gameapi/customiser_settings_unk.cpp	.CRT$XCU
 sec	1f37f97f4d4cb2bfa01d5b5f484be469	src/gameapi/cutscene_unk.cpp	.CRT$XCU
-sec	e3e7c9dd1dcbf7fa87369222c812a7b5	src/gameapi/edtools/edtoolsall_unk.cpp	.CRT$XCU
+sec	d41c928a9d6ae503441765a1512dafd7	src/gameapi/edtools/edtoolsall_unk.cpp	.CRT$XCU
 sec	d401316178dc6ead798f81db3cbf10e1	src/gameapi/hubareainfo_unk.cpp	.CRT$XCU
 sec	5e787bf82d8119e870f24cd46d094f91	src/gameapi/screen_unk.cpp	.CRT$XCU
 sec	0d64fd04707601d6ba6ed0ce0404e3cd	src/gameapi/unk_0058b6b0.cpp	.CRT$XCU
@@ -642,6 +642,7 @@ sec	466edc9d9c18d5fa0f221089e0b99ba8	src/gameapi/unk_005d5570.cpp	.CRT$XCU
 sec	f78a9566f4824c55d8721cb199614670	src/gameapi/unk_0065e640.cpp	.CRT$XCU
 sec	5282224c60f26fd0cc308016a28ed118	src/nu2api/nu3d/nu3d_pc_includes.cpp	.CRT$XCU
 sec	344ae2175d1de617b6b9ea1629dab8b2	src/nu2api/nu3d/nu3dall_unk.cpp	.CRT$XCU
+sec	2b64ed545d27db64a71d2641d16d8168	src/nu2api/nu3d/pc/unk_007a44d0.cpp	.CRT$XCU
 sec	85d1b136b6d599c39a064f50eb01ab8f	src/nu2api/nu3d/unk_005941c0.cpp	.CRT$XCU
 sec	70ce25e33d151b2e60c8ae46d33ae6b6	src/nu2api/nu3d/unk_00696150.cpp	.CRT$XCU
 sec	39bf75c8abc8c59d020f379649718f22	src/nu2api/nustream/nustreamprocessjob_api_unk.cpp	.CRT$XCU

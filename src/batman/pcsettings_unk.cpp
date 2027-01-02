@@ -59,9 +59,6 @@ NUFPCOMJMP g_pcConfigKeywords[] = {
 i32 g_unk0094ab90 = 2; // config file version
 PCSettingsManager g_PCSettings;
 
-// Unreferenced.
-i32 g_unk0094b180[20] = {51, 50, 58, 60, 59, 0, 1, 0, 7, 9, 8, 0, 10, 11, 12, 13, 14, 0, 0, 0};
-
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
@@ -461,13 +458,7 @@ extern "C" i32 NuFParInterpretWord(NUFPAR *parser);
 extern "C" void NuFParDestroy(NUFPAR *parser);
 extern "C" void NuFileGetAppDirectory(char *dest);
 
-static __declspec(noinline) void FUN_00524fa0(f32 *out, f32 x, f32 y, f32 z, f32 w);
-
 void PCSettingsManager::FUN_00524dd0() {
-    if (0) {
-        // Called somewhere in this object and optimised out; where isn't known.
-        FUN_00524fa0(0, 0, 0, 0, 0);
-    }
     char buf[0x104];
     HKEY key;
     unsigned long size;
@@ -511,14 +502,4 @@ void PCSettingsManager::FUN_00524dd0() {
         }
     }
     Validate();
-}
-
-static __declspec(noinline) void FUN_00524fa0(f32 *out, f32 x, f32 y, f32 z, f32 w) {
-    out[0] = x;
-    out[1] = y;
-    out[2] = z;
-    out[3] = w;
-}
-
-void Unk_00524fc0(void) {
 }
