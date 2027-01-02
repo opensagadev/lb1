@@ -1,35 +1,92 @@
+// gameapi/, file unknown (between terrain.c and rtleditor.cpp by link order).
+// The include order is the exe's function order.
+
+#define MEMORYMANAGER_FREEPOOL_LATER
 #include "../nu2api/nu3d/nu3d_types.h"
 #include "../nu2api/nucore/nuapi_unk.h"
 #include "../nu2api/nucore/numem.h"
+#include "../nu2api/numath/nuinline_scalar_unk.h"
+#include "../nu2api/numath/nuvec.h"
+#include "../nu2api/numath/nuvec4.h"
+#include "../nu2api/nu3d/nulightstate_unk.h"
+#include <stddef.h>
+
+// The light setters stand between the header statics of nuinline_scalar_unk.h
+// and those of nuinline_fn_unk.h.
+struct nuvec_s;
+void NuRndrSetDirectionalLightsPS(nuvec_s *a0, nuvec_s *a1, nuvec_s *a2, nuvec_s *a3, nuvec_s *a4, nuvec_s *a5);
+void FUN_006eb050(nuvec_s *a0, nuvec_s *a1, nuvec_s *a2, nuvec_s *a3, nuvec_s *a4, nuvec_s *a5);
+extern i32 NuRndrSetSpecularLightPS(const NUVEC *direction, const NUVEC4 *intensity);
+void NuRndrSetAmbientLightPS(const NUVEC *colour);
+
+extern PcGlobalLightingState PCGlobalLightingState;
+extern nuvec_s g_unk029f0b94;
+extern nuvec_s g_unk029f0ba0;
+extern nuvec_s g_unk029f0bac;
+extern nuvec_s g_unk029f0bb8;
+extern nuvec_s g_unk029f0bc4;
+extern nuvec_s g_unk029f0bd0;
+
+static void FUN_00588d70(nuvec_s *q0, nuvec_s *q1, nuvec_s *q2, nuvec_s *q3, nuvec_s *q4, nuvec_s *q5) {
+    PCGlobalLightingState.direction[0] = *q0;
+    PCGlobalLightingState.direction[1] = *q2;
+    PCGlobalLightingState.direction[2] = *q4;
+    PCGlobalLightingState.intensity[0] = *q1;
+    PCGlobalLightingState.intensity[1] = *q3;
+    PCGlobalLightingState.intensity[2] = *q5;
+    NuRndrSetDirectionalLightsPS(q0, q1, q2, q3, q4, q5);
+}
+
+static void FUN_00588e30(nuvec_s *q0, nuvec_s *q1, nuvec_s *q2, nuvec_s *q3, nuvec_s *q4, nuvec_s *q5) {
+    g_unk029f0b94 = *q0;
+    g_unk029f0ba0 = *q2;
+    g_unk029f0bac = *q4;
+    g_unk029f0bb8 = *q1;
+    g_unk029f0bc4 = *q3;
+    g_unk029f0bd0 = *q5;
+    FUN_006eb050(q0, q1, q2, q3, q4, q5);
+}
+
+static __declspec(noinline) i32 FUN_00588ef0(nuvec_s *colour) {
+    PCGlobalLightingState.ambient = *colour;
+    return ((i32(*)(NUVEC *))NuRndrSetAmbientLightPS)(colour);
+}
+
+extern NUVEC g_unk029f0bdc;
+extern i32 g_unk029f0be8;
+extern NUVEC4 g_unk029f0bec;
+extern i32 g_unk029f0bfc;
+
+static void FUN_00588f20(const NUVEC *direction, const NUVEC4 *intensity) {
+    if (direction != NULL) {
+        g_unk029f0bdc = *direction;
+        g_unk029f0be8 = 0;
+    } else {
+        g_unk029f0be8 = 1;
+    }
+    if (intensity != NULL) {
+        g_unk029f0bec = *intensity;
+        g_unk029f0bfc = 1;
+    } else {
+        g_unk029f0bfc = 0;
+    }
+    NuRndrSetSpecularLightPS(direction, intensity);
+}
+
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/numtx_inline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
-#include "edtools/edclass_unk.h"
-#include "edtools/edref_unk.h"
 #include <new>
 #include "gameapi_types.h"
-#include "rtlhelper_unk.h"
+#include "memorymanager_unk.h"
 #include <stdio.h>
 
-// Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
-static f32 NuFdiv(f32 a, f32 b);
-static f32 NuSinApprox(i32 angle);
-static f32 NuCosApprox(i32 angle);
-
-// Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
-static void NuVecZeroInline(f32 *v);
-#include "../nu2api/numath/nuvec.h"
-struct nuvec_s;
-void NuRndrSetDirectionalLightsPS(nuvec_s *a0, nuvec_s *a1, nuvec_s *a2, nuvec_s *a3, nuvec_s *a4, nuvec_s *a5);
-void FUN_006eb050(nuvec_s *a0, nuvec_s *a1, nuvec_s *a2, nuvec_s *a3, nuvec_s *a4, nuvec_s *a5);
 #include "../nu2api/nu3d/nucamera.h"
-#include "../nu2api/nu3d/nulightstate_unk.h"
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/nucore/nuthread.h"
 #include "../nu2api/numath/nuinline_fn_unk.h"
-#include "../nu2api/numath/nuvec4.h"
 #include "../nu2api/numath/nuvec_api.h"
 #include "../nu2api/numath/nuvecclass_unk.h"
 #include "basething_unk.h"
@@ -110,96 +167,6 @@ struct RtlModifierValue {
     char *name;
 };
 
-f32 g_unk0095d224 = 0.25f;
-// gameapi/, file unknown (between terrain.c and rtleditor.cpp by link order).
-
-int g_unk_0095d230 = 1;
-i32 g_unk0095d234 = 7;
-f32 g_unk0095d238 = 2.0f;
-static NUVEC g_unk0095d23c = {0.1f, 0.1f, 0.1f};
-static u16 rtl_uid_unk = 1;
-RtlModifierValue g_unk0095d250 = {1.0f, "default"};
-f32 *modifiers = &g_unk0095d250.value;
-char **modifier_names = &g_unk0095d250.name;
-i32 modifier_cnt = 1;
-char *g_unk0095d268[16] = {"ID 0", "ID 1", "ID 2",  "ID 3",  "ID 4",  "ID 5",  "ID 6",  "ID 7",
-                           "ID 8", "ID 9", "ID 10", "ID 11", "ID 12", "ID 13", "ID 14", "ID 15"};
-char *g_unk0095d2a8[16] = {"NO ID", "ID 1", "ID 2",  "ID 3",  "ID 4",  "ID 5",  "ID 6",  "ID 7",
-                           "ID 8",  "ID 9", "ID 10", "ID 11", "ID 12", "ID 13", "ID 14", "ID 15"};
-f32 rtlwob = 0.05f;
-f32 rtltimer1adv = 2500.0f;
-RTLHelper theRTLHelper;
-FogHelper theFogHelper;
-RTL_SET *curr_set = 0;
-BURN_SET *edrtl_edit_burnset = 0;
-i32 g_unk00a36464 = 0;
-struct nulsthdr_s *rtl_dynamic_pool = 0;
-int rtl_dynamic_max = 0;
-static int rtl_dynamic_cnt = 0;
-i32 g_unk00a3647c = 0;
-f32 g_unk00a36484 = 0.0f;
-i32 rtl_light_mask = 0;
-i32 g_unk00a3648c = 0; // point and spot tables in use
-i32 rtltimer1 = 0;
-static RtlGridView *dbg_rtlindex = 0;
-
-extern PcGlobalLightingState PCGlobalLightingState;
-extern nuvec_s g_unk029f0b94;
-extern nuvec_s g_unk029f0ba0;
-extern nuvec_s g_unk029f0bac;
-extern nuvec_s g_unk029f0bb8;
-extern nuvec_s g_unk029f0bc4;
-extern nuvec_s g_unk029f0bd0;
-
-static void FUN_00588d70(nuvec_s *q0, nuvec_s *q1, nuvec_s *q2, nuvec_s *q3, nuvec_s *q4, nuvec_s *q5) {
-    PCGlobalLightingState.direction[0] = *q0;
-    PCGlobalLightingState.direction[1] = *q2;
-    PCGlobalLightingState.direction[2] = *q4;
-    PCGlobalLightingState.intensity[0] = *q1;
-    PCGlobalLightingState.intensity[1] = *q3;
-    PCGlobalLightingState.intensity[2] = *q5;
-    NuRndrSetDirectionalLightsPS(q0, q1, q2, q3, q4, q5);
-}
-
-static void FUN_00588e30(nuvec_s *q0, nuvec_s *q1, nuvec_s *q2, nuvec_s *q3, nuvec_s *q4, nuvec_s *q5) {
-    g_unk029f0b94 = *q0;
-    g_unk029f0ba0 = *q2;
-    g_unk029f0bac = *q4;
-    g_unk029f0bb8 = *q1;
-    g_unk029f0bc4 = *q3;
-    g_unk029f0bd0 = *q5;
-    FUN_006eb050(q0, q1, q2, q3, q4, q5);
-}
-
-extern i32 NuRndrSetSpecularLightPS(const NUVEC *direction, const NUVEC4 *intensity);
-void NuRndrSetAmbientLightPS(const NUVEC *colour);
-
-static __declspec(noinline) i32 FUN_00588ef0(nuvec_s *colour) {
-    PCGlobalLightingState.ambient = *colour;
-    return ((i32(*)(NUVEC *))NuRndrSetAmbientLightPS)(colour);
-}
-
-extern NUVEC g_unk029f0bdc;
-extern i32 g_unk029f0be8;
-extern NUVEC4 g_unk029f0bec;
-extern i32 g_unk029f0bfc;
-
-static void FUN_00588f20(const NUVEC *direction, const NUVEC4 *intensity) {
-    if (direction != NULL) {
-        g_unk029f0bdc = *direction;
-        g_unk029f0be8 = 0;
-    } else {
-        g_unk029f0be8 = 1;
-    }
-    if (intensity != NULL) {
-        g_unk029f0bec = *intensity;
-        g_unk029f0bfc = 1;
-    } else {
-        g_unk029f0bfc = 0;
-    }
-    NuRndrSetSpecularLightPS(direction, intensity);
-}
-
 static void NuVec4Copy(f32 *dst, f32 *src);
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 static void NuVecAddInline(f32 *out, f32 *a, f32 *b);
@@ -233,6 +200,106 @@ struct nulstnode_s;
 
 struct nulstnode_s *NuLstGetByIdx(struct nulst_s *list, int index);
 void NuLstFree(nulstnode_s *node);
+
+char *MemoryManager::AllocMem(u32 size, i32 align, i32 clear) {
+    char *memory = NULL;
+    if (size < buffer_end->addr - buffer->addr) {
+        buffer->addr = (buffer->addr + align - 1) & ~(align - 1);
+        memory = (char *)buffer->addr;
+        buffer->addr += size;
+        if (clear) {
+            memset(memory, 0, size);
+        }
+        used += size;
+        remaining -= size;
+        last = *buffer;
+    }
+    return memory;
+}
+
+char *MemoryManager::_AllocMem(u32 size, i32 align, i32 clear) {
+    i32 last = (i32)size - 1 > 0 ? (i32)size - 1 : 0;
+    i32 total = (TrashSize() + (last / 32 + 1) * 16) * 2 + HeaderSize();
+    char *memory = AllocMem(total, align, clear);
+    NuMemCpy(memory + HeaderSize(), "BAADFOODBAADFOOD", TrashSize());
+    NuMemCpy(memory + total - TrashSize(), "BAADFOODBAADFOOD", TrashSize());
+    return memory + TrashSize() + HeaderSize();
+}
+
+char *MemoryManager::_AllocPool(u32 size, i32 clear, const char *name, i32 line) {
+    i32 last = size - 1;
+    i32 rounded = ((last > 0 ? last : 0) / 32 + 1) * 32;
+    i32 index = (rounded - 1 > 0 ? rounded - 1 : 0) / 32;
+    char *memory;
+    if (index < POOLS && (memory = (char *)pools[index]) != NULL) {
+        pools[index] = ((PoolBlock *)memory)->next;
+        pool_blocks--;
+        pool_counts[index]--;
+    } else {
+        memory = NULL;
+        if (free_list != NULL && rounded <= largest_free) {
+            memory = RemFreeMemory(rounded);
+        }
+    }
+    if (memory == NULL) {
+        memory = _AllocMem(rounded, 16, 1);
+        Defrag(pool_blocks);
+    }
+    if (memory != NULL) {
+        AddHeader(memory, rounded, name, line);
+        if (clear) {
+            memset(memory, 0, rounded);
+        }
+    }
+    return memory;
+}
+
+// Below _AllocPool, as in the exe.
+#include "memorymanager_freepool_unk.h"
+#include "edtools/edclass_unk.h"
+
+struct Unk00589690 : EdClassInterface {
+    virtual ~Unk00589690();
+};
+
+#include "edtools/edref_unk.h"
+
+void EdRef::operator delete(void *memory) {
+    g_unk02a115cc->FreePool(memory, 0x40, false);
+}
+
+#include "rtlhelper_unk.h"
+
+f32 g_unk0095d224 = 0.25f;
+int g_unk_0095d230 = 1;
+i32 g_unk0095d234 = 7;
+f32 g_unk0095d238 = 2.0f;
+static NUVEC g_unk0095d23c = {0.1f, 0.1f, 0.1f};
+static u16 rtl_uid_unk = 1;
+RtlModifierValue g_unk0095d250 = {1.0f, "default"};
+f32 *modifiers = &g_unk0095d250.value;
+char **modifier_names = &g_unk0095d250.name;
+i32 modifier_cnt = 1;
+char *g_unk0095d268[16] = {"ID 0", "ID 1", "ID 2",  "ID 3",  "ID 4",  "ID 5",  "ID 6",  "ID 7",
+                           "ID 8", "ID 9", "ID 10", "ID 11", "ID 12", "ID 13", "ID 14", "ID 15"};
+char *g_unk0095d2a8[16] = {"NO ID", "ID 1", "ID 2",  "ID 3",  "ID 4",  "ID 5",  "ID 6",  "ID 7",
+                           "ID 8",  "ID 9", "ID 10", "ID 11", "ID 12", "ID 13", "ID 14", "ID 15"};
+f32 rtlwob = 0.05f;
+f32 rtltimer1adv = 2500.0f;
+RTLHelper theRTLHelper;
+FogHelper theFogHelper;
+RTL_SET *curr_set = 0;
+BURN_SET *edrtl_edit_burnset = 0;
+i32 g_unk00a36464 = 0;
+struct nulsthdr_s *rtl_dynamic_pool = 0;
+int rtl_dynamic_max = 0;
+static int rtl_dynamic_cnt = 0;
+i32 g_unk00a3647c = 0;
+f32 g_unk00a36484 = 0.0f;
+i32 rtl_light_mask = 0;
+i32 g_unk00a3648c = 0; // point and spot tables in use
+i32 rtltimer1 = 0;
+static RtlGridView *dbg_rtlindex = 0;
 
 struct RTL_FOG_VIEW {
     u8 pad00[8];
@@ -291,138 +358,6 @@ class EdRefRTL : public EdRef {
     virtual void GetMemberData(void *object, i32 type, void *data, i32 size);
     virtual void SetMemberData(void *object, i32 type, void *data, i32 size, i16 *changed);
 };
-
-char *MemoryManager::AllocMem(u32 size, i32 align, i32 clear) {
-    char *memory = NULL;
-    if (size < buffer_end->addr - buffer->addr) {
-        buffer->addr = (buffer->addr + align - 1) & ~(align - 1);
-        memory = (char *)buffer->addr;
-        buffer->addr += size;
-        if (clear) {
-            memset(memory, 0, size);
-        }
-        used += size;
-        remaining -= size;
-        last = *buffer;
-    }
-    return memory;
-}
-
-char *MemoryManager::_AllocMem(u32 size, i32 align, i32 clear) {
-    i32 last = (i32)size - 1 > 0 ? (i32)size - 1 : 0;
-    i32 total = (TrashSize() + (last / 32 + 1) * 16) * 2 + HeaderSize();
-    char *memory = AllocMem(total, align, clear);
-    NuMemCpy(memory + HeaderSize(), "BAADFOODBAADFOOD", TrashSize());
-    NuMemCpy(memory + total - TrashSize(), "BAADFOODBAADFOOD", TrashSize());
-    return memory + TrashSize() + HeaderSize();
-}
-
-char *MemoryManager::_AllocPool(u32 size, i32 clear, const char *name, i32 line) {
-    i32 last = size - 1;
-    i32 rounded = ((last > 0 ? last : 0) / 32 + 1) * 32;
-    i32 index = (rounded - 1 > 0 ? rounded - 1 : 0) / 32;
-    char *memory;
-    if (index < POOLS && (memory = (char *)pools[index]) != NULL) {
-        pools[index] = ((PoolBlock *)memory)->next;
-        pool_blocks--;
-        pool_counts[index]--;
-    } else {
-        memory = NULL;
-        if (free_list != NULL && rounded <= largest_free) {
-            memory = RemFreeMemory(rounded);
-        }
-    }
-    if (memory == NULL) {
-        memory = _AllocMem(rounded, 16, 1);
-        Defrag(pool_blocks);
-    }
-    if (memory != NULL) {
-        AddHeader(memory, rounded, name, line);
-        if (clear) {
-            memset(memory, 0, rounded);
-        }
-    }
-    return memory;
-}
-
-struct Unk00589690 : EdClassInterface {
-    virtual ~Unk00589690();
-};
-
-// Both are inline in edclass_unk.h.
-
-void EdClassInterface::DefunctObject(void *object) {
-}
-
-void EdClassInterface::ReviveObject(void *object) {
-}
-
-void EdClassInterface::SetObjectGuid(void *object, i32 guid) {
-}
-
-i32 EdClassInterface::v10(i32 a) {
-    return 0;
-}
-
-i32 EdClassInterface::v11(i32 a, i32 b, i32 c) {
-    return 0;
-}
-
-void EdClassInterface::v12(i32 a, i32 b) {
-}
-
-void EdClassInterface::v13(i32 a, i32 b) {
-}
-
-void EdClassInterface::v14(i32 a, i32 b) {
-}
-
-void EdClassInterface::v15() {
-}
-
-void EdClassInterface::v16() {
-}
-
-void EdClassInterface::v17() {
-}
-
-void EdClassInterface::v18() {
-}
-
-void EdClassInterface::LoadLevel(u32 slot) {
-}
-
-void EdClassInterface::ClearLevel(i32 level) {
-}
-
-void EdClassInterface::Unk54(i32 a, i32 b) {
-}
-
-void EdClassInterface::Unk58(i32 a, i32 b) {
-}
-
-void EdClassInterface::GeneratePoints(i32 a, i32 b) {
-}
-
-void EdClassInterface::v24() {
-}
-
-void EdClassInterface::v25() {
-}
-
-void EdClassInterface::SerialiseObject(EdStream &stream, void *object) {
-}
-
-i32 EdClassInterface::v29(i32 a) {
-    return 0;
-}
-
-void EdClassInterface::v30() {
-}
-
-void EdRef::operator delete(void *memory) {
-    g_unk02a115cc->FreePool(memory, 0x40, false);
-}
 
 i32 Unk_005895b0(void) {
     return 0;
