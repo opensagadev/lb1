@@ -808,7 +808,7 @@ void PlayGruntSfx(GameObject_s *object);
 extern void GizmoBlowup_SetVisibility(GIZMOBLOWUP_s *blowup, i32 visible);
 extern i16 g_unk0096097c;
 extern f32 AnimDuration(i32 character_id, i32 animation, f32 start_frame, f32 end_frame, i32 subtract_blend_out);
-i32 FUN_005f5320(GameObject_s *obj, struct Unk5f5320TgtA *a, struct Unk5f5320TgtB *b);
+i32 FUN_005f5320(GameObject_s *obj, struct GIZMOBLOWUP_s *a, struct PART_s *b);
 Unk00ad0080 *Unk_00642a90(void *p);
 extern GameObject_s *player;
 extern GameObject_s *player2;
@@ -885,7 +885,7 @@ void SuperCarry_Start(GameObject_s *obj, GIZMOBLOWUP_s *blowup, i32 immediate) {
         (GIZMOBLOWUP_s *)other->context_object == blowup) {
         return;
     }
-    if (FUN_005f5320(obj, (struct Unk5f5320TgtA *)blowup, 0)) {
+    if (FUN_005f5320(obj, (struct GIZMOBLOWUP_s *)blowup, 0)) {
         return;
     }
     if (blowup->sa8 & 2) {

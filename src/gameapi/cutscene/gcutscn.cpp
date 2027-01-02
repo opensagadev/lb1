@@ -3977,7 +3977,7 @@ void instNuGCutSceneStop(instnugcutscene_s *owner_) {
     }
 }
 
-void instNuGCutSceneStart(INSTNUGCUTSCENE *);
+void instNuGCutSceneStart(instnugcutscene_s *);
 
 void Unk_006cf090(instnugcutscene_s *cutscene) {
     instnugcutscene_s *p = cutscene;
@@ -4011,7 +4011,7 @@ void Unk_006cf090(instnugcutscene_s *cutscene) {
     }
 }
 
-void instNuGCutSceneStart(INSTNUGCUTSCENE *instance) {
+void instNuGCutSceneStart(instnugcutscene_s *instance) {
     instance->current_frame = 1.0f;
     instance->render_frame = 1.0f;
     instance->flags_8c &= ~0x1000;
@@ -4251,7 +4251,7 @@ int NuAnimNumNodes(void *animation);
 struct Unk0072d5f0Anim;
 void FUN_0072d5f0(Unk0072d5f0Anim *anim, i32 node, f32 frame, numtx_s *matrix);
 
-void FUN_006cf7f0(INSTNUGCUTSCENE *instance, f32 frame) {
+void FUN_006cf7f0(instnugcutscene_s *instance, f32 frame) {
     CUT_LOAD_CAMERA_INSTANCE *state = instance->camera_instance;
     CUT_LOAD_CAMERA_SYSTEM *system = instance->scene->camera_system;
     CUT_LOAD_CAMERA *camera;
@@ -4893,7 +4893,7 @@ i32 CutTriggerHit(NUVEC *pos, f32 radius, i16 amount) {
 }
 
 // from saga-pc nu2api/cutscene_include.cpp (instNuGCutLocatorUpdate)
-void FUN_006d0b70(INSTNUGCUTSCENE *owner, CUT_LOAD_LOCATOR_SYSTEM *system, CUT_LOAD_LOCATOR_INSTANCE *instance, CUT_LOAD_LOCATOR *locator,
+void FUN_006d0b70(instnugcutscene_s *owner, CUT_LOAD_LOCATOR_SYSTEM *system, CUT_LOAD_LOCATOR_INSTANCE *instance, CUT_LOAD_LOCATOR *locator,
                   f32 frame, NUMTX *parent, i32 paused) {
     CUT_LOAD_LOCATOR_TYPE *type = &system->types[locator->type_index];
     if ((type->flags & CUTLOCATOR_DEBRIS) != 0) {
@@ -4921,7 +4921,7 @@ void FUN_006d0b70(INSTNUGCUTSCENE *owner, CUT_LOAD_LOCATOR_SYSTEM *system, CUT_L
     }
 }
 
-void FUN_006d0b70(INSTNUGCUTSCENE *owner, CUT_LOAD_LOCATOR_SYSTEM *system, CUT_LOAD_LOCATOR_INSTANCE *instance, CUT_LOAD_LOCATOR *locator,
+void FUN_006d0b70(instnugcutscene_s *owner, CUT_LOAD_LOCATOR_SYSTEM *system, CUT_LOAD_LOCATOR_INSTANCE *instance, CUT_LOAD_LOCATOR *locator,
                   f32 frame, NUMTX *parent, i32 paused);
 
 i32 StateAnimEvaluate(struct TfAnim *animation, u8 *idx, u8 *out, f32 t);

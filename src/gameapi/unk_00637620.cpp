@@ -342,7 +342,7 @@ i32 KillGameObject(GameObject_s *object, i32 reason, i32 a);
 struct GameObject_s;
 struct nuvec_s;
 struct AIPATHINFO_s;
-void SnapCreaturePos(GameObject_s *object, nuvec_s *position, i32 angle, AIPATHINFO_s *path_info, i32 set_on_surface);
+void SnapCreaturePos(GameObject_s *object, nuvec_s *position, i32 angle, AIPATHINFO *path_info, i32 set_on_surface);
 void InitPlayerAI(GameObject_s *object);
 void TakeOverGameObject(GameObject_s *rider, GameObject_s *vehicle, i32 blend_camera, i32 immediate);
 

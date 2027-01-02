@@ -227,7 +227,7 @@ typedef struct EdgraSample {
 
 extern f32 NuFsqrt(f32 f);
 f32 NuRandFloatSeeded(u32 *seed);
-f32 *FUN_0067b8f0(f32 *out, void *pos);
+f32 *FUN_0067b8f0(f32 *out, struct nuvec_s *pos);
 
 // from saga-pc gameapi/gameliball.cpp (edgraCalculatePage)
 void edgraCalculatePage(i8 page, i32 calculate_vectors) {

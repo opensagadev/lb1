@@ -892,7 +892,7 @@ f32 FUN_0071a6a0(f32 y) {
     return y;
 }
 
-void FUN_0071a6c0(NUVPCURRENT *out) {
+void FUN_0071a6c0(nuvpcurrent_s *out) {
     if (out) {
         *out = (*(NUVPCURRENT *)&g_unk009a6220);
     }

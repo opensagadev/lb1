@@ -712,7 +712,7 @@ void InteractiveDisplay::Unk005c5e30(i32 slot, f32 x, f32 y, f32 depth, f32 h, i
 }
 
 struct vufnt_s;
-extern "C" void MatrixText(VUFNT *font, char *text, f32 a, f32 b, f32 c, f32 d, f32 e, i32 f, u32 colour, numtx_s *mtx, i32 g);
+extern "C" void MatrixText(void *font, unsigned char *text, f32 a, f32 b, f32 c, f32 d, f32 e, u32 f, u32 colour, numtx_s *mtx, i32 g);
 
 i32 InteractiveDisplay::RenderText(char *str, f32 *pos, f32 lh, i32 p5, u8 p6, u8 p7, u8 p8, u8 p9, u8 wrap, i32 nodraw) {
     char buf[128];
@@ -773,7 +773,8 @@ i32 InteractiveDisplay::RenderText(char *str, f32 *pos, f32 lh, i32 p5, u8 p6, u
     f32 s = GetTextScaleMultiplier() * this->fa0 * lh;
     if (nodraw == 0) {
         DynamicMaterialManager::IsDynamicMaterial(0);
-        MatrixText(InteractiveDisplayQFont3DZ, str, 0.0f, 0.0f, 0.0f, s, s, p5, (((p9 << 8 | p8) << 8) | p7) << 8 | p6, (numtx_s *)m, 0);
+        MatrixText(InteractiveDisplayQFont3DZ, (unsigned char *)str, 0.0f, 0.0f, 0.0f, s, s, p5, (((p9 << 8 | p8) << 8) | p7) << 8 | p6,
+                   (numtx_s *)m, 0);
     }
     return 1;
 }

@@ -1034,7 +1034,7 @@ extern "C" i16 EdFileReadShort(void);
 extern "C" f32 EdFileReadFloat(void);
 extern "C" void EdFileRead(void *buf, i32 len);
 extern "C" void EdFileReadNuVec(nuvec_s *out);
-i32 GizmoFileReadGameAnimSet(GAMEANIMSET_s *set, char *world, void (*)(struct GAMEANIMOBJ_s *, u8), u8 version, char *prefix, char *suffix);
+i32 GizmoFileReadGameAnimSet(GAMEANIMSET_s *set, char *world, void (*)(GAMEANIMOBJ *, u8), u8 version, char *prefix, char *suffix);
 i32 GizmoBlowupGetNameTableId(char *name);
 
 i32 GameAnimSet_JumpToEnd(GAMEANIMSET_s *set);

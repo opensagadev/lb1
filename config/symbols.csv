@@ -6703,7 +6703,6 @@ address,symbol,size,ctype,unit
 0x0059a0b0,?FindAnimIX@@YAFPAUCHARACTERDATA@@PAD@Z,60,,gameapi/apiobject_unk.cpp
 0x0059a0f0,?AnimDuration@@YAMHHMMH@Z,338,,gameapi/apiobject_unk.cpp
 0x0059a250,?MakeLayerList_Index@@YAHPAUCHARACTERMODEL_s@@PAFI@Z,71,,gameapi/apiobject_unk.cpp
-0x0059a2a0,?StoreLocatorCoordinates@@YAXPAUCHARACTERMODEL_s@@PAUnumtx_s@@1PAUnuvec_s@@1@Z,,,
 0x0059a2a0,?StoreLocatorCoordinates@@YAXPAUCutDrawModel@@PAUnumtx_s@@1PAUnuvec_s@@1@Z,171,,gameapi/apiobject_unk.cpp
 0x0059a350,?EvalModelAnim@@YAXPAUCHARACTERMODEL_s@@PAUANIMPACKET_s@@PAUnumtx_s@@2PAPAPAXPAUnuvec_s@@2I@Z,852,,gameapi/apiobject_unk.cpp
 0x0059a6b0,?BlendTimeBetweenAnims@@YAMPAUCHARACTERMODEL_s@@HH@Z,82,,gameapi/apiobject_unk.cpp
@@ -8169,9 +8168,7 @@ address,symbol,size,ctype,unit
 0x005f1450,?FUN_005f1450@@YAHPAUGameObject_s@@@Z,50,,gameapi/playeritems_unk.cpp
 0x005f1490,?FUN_005f1490@@YAHPAUnuvec_s@@00@Z,191,,gameapi/playeritems_unk.cpp
 0x005f1550,?FUN_005f1550@@YAHPAUGameObject_s@@PAUPART_s@@@Z,153,,gameapi/playeritems_unk.cpp
-0x005f1550,?FUN_005f1550@@YAHPAUSrc005f1580@@PAUDst005f1550@@@Z,,,
 0x005f15f0,?FUN_005f15f0@@YAPAUPART_s@@PAUGameObject_s@@MMPAU1@@Z,482,,gameapi/playeritems_unk.cpp
-0x005f15f0,?FUN_005f15f0@@YAPAUV5f15f0@@PAU1@MM0@Z,,,
 0x005f17e0,?GetUnk5f17e0@@YAGPAUGameObject_s@@@Z,20,,gameapi/playeritems_unk.cpp
 0x005f1800,?FUN_005f1800@@YAGPAUGameObject_s@@@Z,20,,gameapi/playeritems_unk.cpp
 0x005f1820,?FUN_005f1820@@YAHPAUGameObject_s@@H@Z,1741,,gameapi/playeritems_unk.cpp
@@ -8195,7 +8192,6 @@ address,symbol,size,ctype,unit
 0x005f33f0,?FUN_005f33f0@@YAXPAUGameObject_s@@PAEE@Z,31,,gameapi/playeritems_unk.cpp
 0x005f3410,?PlayerItems_RemoveItem@@YAXPAUGameObject_s@@PAUPLAYERITEM_s@@H@Z,212,,gameapi/playeritems_unk.cpp
 0x005f34f0,?FUN_005f34f0@@YAPAUPART_s@@PAUGameObject_s@@PAUGIZMOBLOWUP_s@@@Z,271,,gameapi/playeritems_unk.cpp
-0x005f34f0,?FUN_005f34f0@@YAPAUUnk5f34f0Res@@PAUUnk5f34f0Src@@PAUUnk5f34f0Target@@@Z,,,
 0x005f3600,?Unk_005f3600@@YAXPAUUnk5f3600Set@@@Z,60,,gameapi/playeritems_unk.cpp
 0x005f3640,?PlayerItems_RemoveItems@@YAXPAUGameObject_s@@HHH_KH@Z,135,,gameapi/playeritems_unk.cpp
 0x005f36d0,?FUN_005f36d0@@YAXPAUGameObject_s@@H@Z,30,,gameapi/playeritems_unk.cpp
@@ -8217,7 +8213,6 @@ address,symbol,size,ctype,unit
 0x005f4dd0,?FUN_005f4dd0@@YAXPAUGameObject_s@@@Z,1209,,gameapi/playeritems_unk.cpp
 0x005f5290,?FUN_005f5290@@YAXPAUGameObject_s@@H@Z,140,,gameapi/playeritems_unk.cpp
 0x005f5320,?FUN_005f5320@@YAHPAUGameObject_s@@PAUGIZMOBLOWUP_s@@PAUPART_s@@@Z,808,,gameapi/playeritems_unk.cpp
-0x005f5320,?FUN_005f5320@@YAHPAUGameObject_s@@PAUUnk5f5320TgtA@@PAUUnk5f5320TgtB@@@Z,,,
 0x005f5650,?FUN_005f5650@@YAXPAUGameObject_s@@@Z,66,,gameapi/playeritems_unk.cpp
 0x005f56a0,?FUN_005f56a0@@YAXPAUGameObject_s@@IIH@Z,5678,,gameapi/playeritems_unk.cpp
 0x005f6cd0,gameapi/area_unk.cpp:?NuSinApprox@@YAMH@Z,147,,

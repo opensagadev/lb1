@@ -2009,7 +2009,7 @@ typedef struct AIROW {          // size 0x34
     }; // 0x30
 } AIROW;
 
-void AILocatorSet_CheckLocatorsStillAssigned(AISYS *, AILOCATORSET *);
+void AILocatorSet_CheckLocatorsStillAssigned(AISYS_s *, AILOCATORSET_s *);
 
 #endif
 
@@ -12961,7 +12961,7 @@ static i32 Action_WalkBackwards(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACK
 
 struct GIZFLOW;
 void GizmoSysAddGizmos(GIZMOSYS_s *gizmo_sys, GIZFLOW *giz_flow, WORLDINFO_s *world);
-AISCRIPT *AIScriptFind(AISYS_s *sys, char *name, i32 can_use_default, i32 search_level, i32 search_global);
+AISCRIPT_s *AIScriptFind(AISYS_s *sys, char *name, i32 can_use_default, i32 search_level, i32 search_global);
 struct nugspline_s *NuSplineFind(nugscn_s *scene, char *name);
 
 static i32 Action_AddScriptProcessor(AISYS_s *system, AISCRIPTPROCESS_s *processor, AIPACKET_s *packet, char **params, i32 count,
