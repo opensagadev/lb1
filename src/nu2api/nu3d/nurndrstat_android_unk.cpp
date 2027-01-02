@@ -665,7 +665,7 @@ extern i32 DwaPointerCapacity;
 extern i32 DwaBlockCapacity;
 extern i32 DwaEnabled;
 extern i32 DwaStreamCapacity;
-extern char DwaBlockTable[0x400];
+extern char g_dwa_block_pool[0xf000 * 0x208];
 
 void NuRndrDwaInit(void) {
     DwaWeightCapacity = 0x4000;
@@ -675,7 +675,8 @@ void NuRndrDwaInit(void) {
     DwaBlockCount = 0;
     g_dwa_limit = 0xef00;
     g_dwa_count = 0x800;
-    memset(DwaBlockTable, 0, sizeof(DwaBlockTable));
+    // the entries above g_dwa_limit's start
+    memset(g_dwa_block_pool + 0xef00 * 0x208, 0, 0x400);
     DwaStreamCapacity = 0x2000;
 }
 
@@ -737,7 +738,7 @@ extern i32 g_dwa_limit;
 extern i32 g_dwa_count;
 extern void *g_dwa_pool[2048];
 
-extern char g_dwa_block_pool[31815680];
+extern char g_dwa_block_pool[0xf000 * 0x208];
 
 extern i32 g_unk029f2f70;
 
@@ -3131,8 +3132,7 @@ extern i32 NuQFntScanY;
 extern RndrMatView *g_rndr_mat_b1ba7c;
 extern VARIPTR g_stream_b1bf68;
 extern f32 g_unk00b1af6c;
-extern char g_dwa_block_pool[31815680];
-extern char DwaBlockTable[0x400];
+extern char g_dwa_block_pool[0xf000 * 0x208];
 extern u8 g_unk02992f74;
 extern u32 g_stream_used_2993f78;
 extern u8 NuPortalVisibilityBits[632];
@@ -3218,6 +3218,7 @@ i32 g_unk009a09dc = 1;
 RPV_PREFIX RenderPostViewportPrefix = {
     0.0f, 0.0f, 640.0f, 224.0f, 0.0f, 0.0f, 640.0f, 224.0f, 1.0f, 1.0f, 0.0f, 0.0f, {1.0f, 1.0f, 0.0f, 0.0f},
 };
+u16 gammaramp[3][256] = {0}; // nothing refers to it; name and size from the Mac exe
 i32 g_unk00b04f88 = 0;
 void *g_unk00b04ff0 = 0;
 void *g_unk00b04ff8 = 0;
@@ -3247,8 +3248,7 @@ i32 NuQFntScanY = 0;
 RndrMatView *g_rndr_mat_b1ba7c = 0;
 VARIPTR g_stream_b1bf68 = {0};
 f32 g_unk00b1af6c = 0.0f;
-char g_dwa_block_pool[31815680] = {0};
-char DwaBlockTable[0x400] = {0};
+char g_dwa_block_pool[0xf000 * 0x208] = {0}; // the size of the Mac's rndr_blend_shape_deformer_wts
 u8 g_unk02992f74 = 0;
 u32 g_stream_used_2993f78 = 0;
 u8 NuPortalVisibilityBits[632] = {0};
@@ -3267,6 +3267,7 @@ extern "C" NUVEC4 PcGeometryDistanceOrigin = {0};
 u32 g_unk029955ac = 0;
 __declspec(align(16)) NUMTX g_unk029955b0 = {0};
 NuTexMat16 g_unk029955f8 = {0};
+char MtxBuffer[163840] = {0}; // nothing refers to it, nor to the Mac's MtxBuffer
 NUVEC4 g_unk029bd638[32] = {0};
 i32 g_unk029d0040 = 0;
 char *g_nuScreenDumpName = 0;

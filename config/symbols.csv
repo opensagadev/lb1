@@ -45181,6 +45181,7 @@ address,symbol,size,ctype,unit
 0x00acd0a8,?g_unk00acd0a8@@3P6AXPAUGameObject_s@@0@ZA,4,,gameapi/unk_00637620.cpp
 0x00acd0ac,?g_unk00acd0ac@@3HA,4,,gameapi/unk_00637620.cpp
 0x00acd0b0,?g_unk00acd0b0@@3HA,4,,gameapi/unk_00637620.cpp
+0x00acd0b8,?GizDigLOSInfo@@3PADA,3168,,gameapi/gizdig_unk.cpp
 0x00acdd18,?g_unk00acdd18@@3MA,4,,gameapi/gizdig_unk.cpp
 0x00acdd20,?GizDigSFX_dig@@3PAUGIZDIG_s@@A,4,,gameapi/gizdig_unk.cpp
 0x00acdd24,?GizDigSFX_worldinfo@@3PAUWORLDINFO_s@@A,4,,gameapi/gizdig_unk.cpp
@@ -45884,6 +45885,7 @@ address,symbol,size,ctype,unit
 0x00b04930,?bgProcInitialised@@3HA,4,,nu2api/nucore/pc/nucore_pc_includes.cpp
 0x00b04940,?RndrStateScaledTransform@@3Unumtx_s@@A,64,,nu2api/nu3d/nu3d_pc_includes.cpp
 0x00b04984,?g_unk00b04984@@3HA,4,,nu2api/nu3d/nu3d_pc_includes.cpp
+0x00b04988,?gammaramp@@3PAY0BAA@GA,1536,,nu2api/nu3d/nu3d_pc_includes.cpp
 0x00b04f88,?g_unk00b04f88@@3HA,4,,nu2api/nu3d/nu3d_pc_includes.cpp
 0x00b04ff0,?g_unk00b04ff0@@3PAXA,4,,nu2api/nu3d/nu3d_pc_includes.cpp
 0x00b04ff8,?g_unk00b04ff8@@3PAXA,4,,nu2api/nu3d/nu3d_pc_includes.cpp
@@ -45917,8 +45919,7 @@ address,symbol,size,ctype,unit
 0x00b1aa88,?g_unk00b1aa88@@3PAUUnk006f6630Entry@@A,1248,,nu2api/nu3d/nu3d_pc_includes.cpp
 0x00b1af68,?g_stream_b1bf68@@3Tvariptr_u@@A,4,,nu2api/nu3d/nu3d_pc_includes.cpp
 0x00b1af6c,?g_unk00b1af6c@@3MA,4,,nu2api/nu3d/nu3d_pc_includes.cpp
-0x00b1af70,?g_dwa_block_pool@@3PADA,31815680,,nu2api/nu3d/nu3d_pc_includes.cpp
-0x02972770,?DwaBlockTable@@3PADA,1024,,nu2api/nu3d/nu3d_pc_includes.cpp
+0x00b1af70,?g_dwa_block_pool@@3PADA,31948800,,nu2api/nu3d/nu3d_pc_includes.cpp
 0x02992f74,?g_unk02992f74@@3EA,1,,nu2api/nu3d/nu3d_pc_includes.cpp
 0x02992f78,?g_stream_used_2993f78@@3IA,4,,nu2api/nu3d/nu3d_pc_includes.cpp
 0x02992f80,?NuPortalVisibilityBits@@3PAEA,632,,nu2api/nu3d/nu3d_pc_includes.cpp
@@ -45939,6 +45940,7 @@ address,symbol,size,ctype,unit
 0x029955b0,?g_unk029955b0@@3Unumtx_s@@A,64,,nu2api/nu3d/nu3d_pc_includes.cpp
 0x029955f4,?PCStartupMaterial1@@3PAUStartupMtl@@A,4,,nu2api/nu3d/nu3d_pc_includes.cpp
 0x029955f8,?g_unk029955f8@@3UNuTexMat16@@A,64,,nu2api/nu3d/nu3d_pc_includes.cpp
+0x02995638,?MtxBuffer@@3PADA,163840,,nu2api/nu3d/nu3d_pc_includes.cpp
 0x029bd638,?g_unk029bd638@@3PAUnuvec4_s@@A,512,,nu2api/nu3d/nu3d_pc_includes.cpp
 0x029d0040,?g_unk029d0040@@3HA,4,,nu2api/nu3d/nu3d_pc_includes.cpp
 0x029d0048,?g_nuScreenDumpName@@3PADA,4,,nu2api/nu3d/nu3d_pc_includes.cpp

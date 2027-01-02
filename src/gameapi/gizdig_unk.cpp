@@ -56,6 +56,7 @@ f32 g_unk0096470c = 1.5f;
 nuvec_s g_unk00964710 = {0.1f, 0.0f, 0.2f};
 f32 g_unk009647c0 = 5.0f;
 f32 g_unk009647c4 = 25.0f;
+char GizDigLOSInfo[3168] = {0}; // nothing refers to it; name and size from the Mac exe
 f32 g_unk00acdd18 = 0.0f;
 GIZDIG_s *GizDigSFX_dig = 0;
 WORLDINFO_s *GizDigSFX_worldinfo = 0;
