@@ -4,6 +4,7 @@
 #include "../batman/nufpjmp_unk.h"
 #include "../batman/worldinfo_type_unk.h"
 #include "../nu2api/nucore/common.h"
+#include "../nu2api/numath/nutrig_mtx_unk.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/numtx_inline_unk.h"
@@ -217,8 +218,6 @@ f32 BoltOverridePlayerSpeed = 0.0f;
 f32 BoltOverridePlayerDuration = 0.0f;
 i32 (*BoltInitSfxFn)(GameObject_s *) = 0;
 
-void FUN_006921b0(NUMTX *m, i32 *a);
-
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 static f32 NuFabs(f32 f);
 static f32 NuFdiv(f32 a, f32 b);
@@ -226,8 +225,6 @@ static f32 NuFdiv(f32 a, f32 b);
 // Body in nutrig_unk.h: this TU's copy of the static.
 static f32 NuSinApprox(i32 angle);
 static f32 NuCosApprox(i32 angle);
-
-static inline void BoltsMtxSetRotationXY(NUMTX *m, i32 x, i32 y);
 
 static void NuVec4Copy(f32 *dst, f32 *src);
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -974,7 +971,7 @@ void Bolt_AddDeflectedBolt(BOLT *bolt, NUVEC *incoming, NUVEC *normal, u8 *proce
         i_temp_xrot += (i32)((f64)qrand() * (f64)(1.0f / 65535.0f) * 10922.0 - 5461.0);
         temp_yrot += (i16)(u16)((f64)qrand() * (f64)(1.0f / 65535.0f) * 10922.0 - 5461.0);
     }
-    BoltsMtxSetRotationXY(&matrix, i_temp_xrot, temp_yrot);
+    NuMtxSetRotationXY_unk(&matrix, i_temp_xrot, temp_yrot);
     if (type->reflect_type < 0 || type->reflect_type >= BoltSys->count) {
         type_id = bolt->type_id;
     } else {
@@ -1653,7 +1650,7 @@ void Bolt_HitGameObjectRC(NETMESSAGE &message) {
             }
             NewBuzz((nupad_s *)object->p112c->bound_pad, 0.1f, 0);
             NUMTX matrix;
-            BoltsMtxSetRotationXY(&matrix, temp_xrot, temp_yrot);
+            NuMtxSetRotationXY_unk(&matrix, temp_xrot, temp_yrot);
             BOLT *reflected = Bolt_Add((struct BoltObj_s *)object, &points[hit], &matrix, bolt->type_id, 0);
             if (reflected != NULL) {
                 reflected->flags |= 0x10000000;
@@ -1675,7 +1672,7 @@ void Bolt_HitGameObjectRC(NETMESSAGE &message) {
                 temp_yrot += (u16)(qrand() * (f64)(1.0f / 65535.0f) * 16384.0 - 5461.0);
                 temp_xrot = (u16)(-1820.0 - qrand() * (f64)(1.0f / 65535.0f) * 6371.0);
                 NUMTX matrix;
-                BoltsMtxSetRotationXY(&matrix, temp_xrot, temp_yrot);
+                NuMtxSetRotationXY_unk(&matrix, temp_xrot, temp_yrot);
                 g_unk00ac8ccc = 1;
                 BOLT *reflected = Bolt_Add((struct BoltObj_s *)object, &points[hit], &matrix, bolt->type_id, 0);
                 if (reflected != NULL) {
@@ -2439,13 +2436,6 @@ void Bolts_Update(BTWorld_s *world) {
     }
 }
 
-static inline void BoltsMtxSetRotationXY(NUMTX *m, i32 x, i32 y) {
-    i32 a[3];
-    a[0] = x;
-    a[1] = y;
-    FUN_006921b0(m, a);
-}
-
 void Bolt_Shoot(GameObject_s *object, i32 type_id, i32 fire_flags) {
     i32 bolts[5];
     i32 bolt_count = 0;
@@ -2598,7 +2588,7 @@ void Bolt_Shoot(GameObject_s *object, i32 type_id, i32 fire_flags) {
             if (target_position != NULL) {
                 heading = (u16)NuAtan2D(target_position->x - shot_position->x, target_position->z - shot_position->z);
             }
-            BoltsMtxSetRotationXY(&matrix, pitch, (u16)heading);
+            NuMtxSetRotationXY_unk(&matrix, pitch, (u16)heading);
         } else if (target_position != NULL) {
             if (velocity != NULL && (object->flags140c & 0x200000)) {
                 CalculateInterceptVector(shot_position, intercept_position, velocity, speed, &delta, NULL);
@@ -2606,7 +2596,7 @@ void Bolt_Shoot(GameObject_s *object, i32 type_id, i32 fire_flags) {
                 NuVecSub(&delta, target_position, shot_position);
             }
             FindAnglesXY(&delta, NULL, NULL);
-            BoltsMtxSetRotationXY(&matrix, temp_xrot, temp_yrot);
+            NuMtxSetRotationXY_unk(&matrix, temp_xrot, temp_yrot);
         } else if (flags & 0x800000000ULL) {
             locator = object->p54->game_character->weapon_shoot_locator[index];
             if (locator != -1 && object->p50->points_of_interest[locator] != NULL) {
@@ -2617,7 +2607,7 @@ void Bolt_Shoot(GameObject_s *object, i32 type_id, i32 fire_flags) {
             }
         } else if (object->b15c2 == 4) {
             FindAnglesXY(&direction, NULL, NULL);
-            BoltsMtxSetRotationXY(&matrix, temp_xrot, temp_yrot);
+            NuMtxSetRotationXY_unk(&matrix, temp_xrot, temp_yrot);
         } else {
             NuMtxSetRotationYInline(&matrix.m00, heading);
         }

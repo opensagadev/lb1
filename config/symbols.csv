@@ -1286,7 +1286,7 @@ address,symbol,size,ctype,unit
 0x0041d1e0,?FUN_0041d1e0@@YAMH@Z,,,
 0x0041d1e0,batman/unk_0041d1c0.cpp:?NuSinApprox@@YAMH@Z,147,,
 0x0041d2a0,batman/unk_0041d1c0.cpp:?NuCosApprox@@YAMH@Z,15,,
-0x0041d2c0,batman/unk_0041d1c0.cpp:?MtxSetRotationXY_0041d2c0@@YAXPAUnumtx_s@@HH@Z,28,,
+0x0041d2c0,batman/unk_0041d1c0.cpp:?NuMtxSetRotationXY_unk@@YAXPAUnumtx_s@@HH@Z,28,,
 0x0041d2f0,batman/unk_0041d1c0.cpp:?NuVec4Copy@@YAXPAM0@Z,23,,
 0x0041d310,batman/unk_0041d1c0.cpp:?NuVec4Set@@YAXPAMMMMM@Z,28,,
 0x0041d340,batman/unk_0041d1c0.cpp:?NuMtxCopyInline@@YAXPAM0@Z,95,,
@@ -3449,7 +3449,7 @@ address,symbol,size,ctype,unit
 0x004fbed0,batman/unk_004fbc90.cpp:?NuACos@@YAFM@Z,27,,
 0x004fbf00,batman/unk_004fbc90.cpp:?NuSinApprox@@YAMH@Z,147,,
 0x004fbfc0,batman/unk_004fbc90.cpp:?NuCosApprox@@YAMH@Z,15,,
-0x004fbfe0,batman/unk_004fbc90.cpp:?FUN_004fbfe0@@YAXPAUnumtx_s@@HH@Z,28,,
+0x004fbfe0,batman/unk_004fbc90.cpp:?NuMtxSetRotationXY_unk@@YAXPAUnumtx_s@@HH@Z,28,,
 0x004fc010,batman/unk_004fbc90.cpp:?NuVec4Copy@@YAXPAM0@Z,23,,
 0x004fc030,batman/unk_004fbc90.cpp:?NuVec4Set@@YAXPAMMMMM@Z,28,,
 0x004fc060,batman/unk_004fbc90.cpp:?NuMtxCopyInline@@YAXPAM0@Z,95,,
@@ -3520,7 +3520,7 @@ address,symbol,size,ctype,unit
 0x005025a0,batman/unk_005026c0.cpp:?NuSinApprox@@YAMH@Z,147,,
 0x00502660,batman/unk_005026c0.cpp:?NuCosApprox@@YAMH@Z,15,,
 0x00502680,batman/unk_005026c0.cpp:?NuVecZeroInline@@YAXPAM@Z,11,,
-0x00502690,batman/unk_005026c0.cpp:?FUN_00502690@@YAXPAUnumtx_s@@HH@Z,28,,
+0x00502690,batman/unk_005026c0.cpp:?NuMtxSetRotationXY_unk@@YAXPAUnumtx_s@@HH@Z,28,,
 0x005026c0,batman/unk_005026c0.cpp:?NuVec4Set@@YAXPAMMMMM@Z,28,,
 0x005026f0,?FortBloxHero_B_Init@@YAXPAUWORLDINFO_s@@@Z,221,,batman/unk_005026c0.cpp
 0x00502810,?FortBloxHero_B_Update@@YAXPAUWORLDINFO_s@@@Z,670,,batman/unk_005026c0.cpp
@@ -7913,7 +7913,7 @@ address,symbol,size,ctype,unit
 0x005e7b00,gameapi/bolts_unk.cpp:?NuFdiv@@YAMMM@Z,54,,
 0x005e7b40,gameapi/bolts_unk.cpp:?NuSinApprox@@YAMH@Z,147,,
 0x005e7be0,gameapi/bolts_unk.cpp:?NuCosApprox@@YAMH@Z,15,,
-0x005e7bf0,gameapi/bolts_unk.cpp:?BoltsMtxSetRotationXY@@YAXPAUnumtx_s@@HH@Z,28,,
+0x005e7bf0,gameapi/bolts_unk.cpp:?NuMtxSetRotationXY_unk@@YAXPAUnumtx_s@@HH@Z,28,,
 0x005e7c10,gameapi/bolts_unk.cpp:?NuVec4Copy@@YAXPAM0@Z,23,,
 0x005e7c30,gameapi/bolts_unk.cpp:?NuVec4Set@@YAXPAMMMMM@Z,28,,
 0x005e7c50,gameapi/bolts_unk.cpp:?NuMtxSetRotationYInline@@YAXPAMH@Z,146,,
@@ -9622,7 +9622,7 @@ address,symbol,size,ctype,unit
 0x006417d0,gameapi/unk_00641980.cpp:?NuFabs@@YAMM@Z,18,,
 0x006417f0,gameapi/unk_00641980.cpp:?NuFsign@@YAMM@Z,40,,
 0x00641820,gameapi/unk_00641980.cpp:?NuASin@@YAFM@Z,319,,
-0x00641960,gameapi/unk_00641980.cpp:?Unk_00641960@@YAXPAUnumtx_s@@HH@Z,28,,
+0x00641960,gameapi/unk_00641980.cpp:?NuMtxSetRotationXY_unk@@YAXPAUnumtx_s@@HH@Z,28,,
 0x00641980,gameapi/unk_00641980.cpp:?NuVec4Set@@YAXPAMMMMM@Z,28,,
 0x006419a0,?InitSnakes@@YAXPAUWORLDINFO_s@@@Z,99,,gameapi/unk_00641980.cpp
 0x00641a10,?FUN_00641a10@@YAPAUSnakeBody_s@@PAUSnakeObject_s@@H@Z,129,,gameapi/unk_00641980.cpp
@@ -10077,7 +10077,7 @@ address,symbol,size,ctype,unit
 0x0065f990,?Unk_0065f990@@YAXXZ,1,,gameapi/unk_0065e640.cpp
 0x0065f9a0,gameapi/gizturret_unk.cpp:?NuSinApprox@@YAMH@Z,147,,
 0x0065fa40,gameapi/gizturret_unk.cpp:?NuCosApprox@@YAMH@Z,15,,
-0x0065fa50,gameapi/gizturret_unk.cpp:?Unk_0065fa50@@YAXPAUnumtx_s@@HH@Z,28,,
+0x0065fa50,gameapi/gizturret_unk.cpp:?NuMtxSetRotationXY_unk@@YAXPAUnumtx_s@@HH@Z,28,,
 0x0065fa70,gameapi/gizturret_unk.cpp:?NuVec4Set@@YAXPAMMMMM@Z,28,,
 0x0065fa90,gameapi/gizturret_unk.cpp:?GizTurret_ClearUnk0065fa90@@YAXPAUGIZTURRET_s@@@Z,185,,
 0x0065fb50,gameapi/gizturret_unk.cpp:?GizTurret_ReadAnimSetData@@YAXPAUTURRETANIMOBJ_s@@E@Z,62,,
