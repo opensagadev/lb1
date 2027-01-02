@@ -109,7 +109,7 @@ static f32 NuSinApprox(i32 angle);
 static f32 NuCosApprox(i32 angle);
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
-extern numtx_s numtx_identity;
+extern "C" numtx_s numtx_identity;
 
 void *GameBufferAlloc(variptr_u *buf, variptr_u *buf_end, i32 size);
 void *GizmoBufferAlloc(variptr_u *buf, variptr_u *buf_end, i32 size);

@@ -809,10 +809,10 @@ struct DEBRISTYPE_s {
     char name[16]; // 0x00
 };
 
-extern i32 debinf_count;
+extern "C" i32 debinf_count;
 
 typedef struct debris_info_s DEBRIS_INFO;
-extern debris_info_s **debtab;
+extern "C" debris_info_s **debtab;
 
 extern "C" i32 LookupDebrisEffectPage(char *name, i32 page);
 extern "C" i32 LookupDebrisEffectPageOnly(char *name, char page);
@@ -900,7 +900,7 @@ i32 AddGameDebrisRot(APIDEBRISSYS_s *system, i32 type, nuvec_s *position, i32 co
 extern "C" void AddVariableShotDebrisEffectMtx3(i32 effect, nuvec_s *position, nuvec_s *momentum, i32 count, numtx_s *orientation,
                                                 numtx_s *matrix);
 
-extern nuvec_s APIObjectZeroMomentumPC;
+extern "C" nuvec_s APIObjectZeroMomentumPC;
 
 i32 AddGameDebrisMtx(APIDEBRISSYS_s *system, i32 type, nuvec_s *position, i32 count, numtx_s *matrix) {
     if (type >= 0 && type < system->capacity && system->entries[type].effect != -1 && count > 0) {

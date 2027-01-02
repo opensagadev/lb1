@@ -355,7 +355,7 @@ struct Unk64a100Vtx {
 
 extern i32 g_unk0096561c;
 extern nuvec_s g_unk00968604;
-extern numtx_s numtx_identity;
+extern "C" numtx_s numtx_identity;
 extern i16 g_unk00960a88;
 extern i16 g_unk009608d0;
 i32 NuSpecialDrawAt(nuhspecial_s *sp, numtx_s *mtx);

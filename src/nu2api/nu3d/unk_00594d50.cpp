@@ -12,8 +12,8 @@ static f32 *g_unk00a936a8 = 0;
 f32 *g_unk00a936ac = 0;
 i32 g_unk00a936b0 = 0;
 
-int NuStrCpy(char *dst, const char *src);
-int NuStrLen(const char *s);
+extern "C" int NuStrCpy(char *dst, const char *src);
+extern "C" int NuStrLen(const char *s);
 
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
@@ -49,9 +49,9 @@ extern "C" int NuFParGetWord(struct nufpar_s *parser);
 float NuFParGetFloatRDP(struct nufpar_s *parser);
 struct nufpar_s;
 extern "C" void NuFParDestroy(nufpar_s *p);
-int NuStrICmp(const char *a, const char *b);
-int NuStrLen(const char *s);
-int NuStrCpy(char *dst, const char *src);
+extern "C" int NuStrICmp(const char *a, const char *b);
+extern "C" int NuStrLen(const char *s);
+extern "C" int NuStrCpy(char *dst, const char *src);
 u16 *NuStringTableGetByName(char *name);
 
 void _NuFmvInitSubtitles(char *filename, VARIPTR *mem, VARIPTR mem_end, u32 arg) {

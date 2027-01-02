@@ -107,8 +107,8 @@ void *nurndr_forced_mtl = 0;
 Unk73a080Material **nurndr_forced_mtl_table = 0;
 int nurndr_nforced_mtls = 0;
 i32 g_unk029f2f70 = 0;
-i32 PS2_REZ_W = 0;
-i32 PS2_REZ_H = 0;
+extern "C" i32 PS2_REZ_W = 0;
+extern "C" i32 PS2_REZ_H = 0;
 f32 g_unk029f2f7c = 0.0f;
 i32 g_unk029f2f80 = 0;
 i32 g_unk029f2f84 = 0;
@@ -123,8 +123,8 @@ extern "C" void *NuMemAllocFn(int size, const char *file, int line);
 struct nufpar_s;
 extern "C" i32 NuFParGetWord(nufpar_s *parser);
 extern "C" i32 NuFParGetInt(NUFPAR *parser);
-int NuStrICmp(const char *a, const char *b);
-int NuStrCpy(char *dst, const char *src);
+extern "C" int NuStrICmp(const char *a, const char *b);
+extern "C" int NuStrCpy(char *dst, const char *src);
 
 struct NuTexAnmProg {
     int f0;

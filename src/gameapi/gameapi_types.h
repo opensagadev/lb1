@@ -219,7 +219,7 @@ extern i32 g_unk0099d384;
 extern i32 g_unk009c4a00;
 extern i32 g_unk009c8f50;
 extern i32 g_unk009c8f54;
-extern i32 g_unk00a0ea1c[8];
+extern "C" i32 g_unk00a0ea1c[8];
 extern i32 g_unk00a27cb0;
 extern i32 g_unk00ab2988;
 extern i32 g_unk00ac9428;

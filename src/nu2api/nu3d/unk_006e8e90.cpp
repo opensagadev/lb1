@@ -1468,7 +1468,7 @@ struct Unk6f8bd0Size {
     u32 height;
 };
 
-extern i32 PS2_REZ_W;
+extern "C" i32 PS2_REZ_W;
 
 extern char g_unk029dd3c9;
 

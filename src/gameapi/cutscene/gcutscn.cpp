@@ -559,7 +559,7 @@ void Unk_006c94c0(void) {
 }
 
 // Case-insensitive string compare (lives in the nucore/nustring.cpp).
-extern int NuStrICmp(const char *a, const char *b);
+extern "C" int NuStrICmp(const char *a, const char *b);
 
 instnugcutscene_s *instNuGCutSceneFindActive(char *name) {
     instnugcutscene_s *instance;
@@ -1743,8 +1743,8 @@ typedef struct CutDebrisType { // only the fields used here
     i16 frequency;             // 0x16
 } CutDebrisType;
 typedef struct debris_info_s DEBRIS_INFO;
-extern debris_info_s **debtab;
-extern f32 g_debrisSetterF32;
+extern "C" debris_info_s **debtab;
+extern "C" f32 g_debrisSetterF32;
 extern "C" void AddScaledFiniteShotDebrisEffect(i32 *key, i32 effect, NUVEC *position, NUVEC *orientation, NUVEC *momentum, i32 count,
                                                 f32 scale);
 extern "C" void DebrisEmitterOrientationMtx(i32 handle, NUMTX *source);

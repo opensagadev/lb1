@@ -96,7 +96,7 @@ i32 NuStrCpyWC(char *dst, const char *src, const char *replacement) {
     return copied;
 }
 
-void NuStrCat(char *dst, const char *src) {
+extern "C" void NuStrCat(char *dst, const char *src) {
     while (*dst) {
         dst++;
     }
@@ -131,7 +131,7 @@ int NuStrNCat(char *dst, const char *src, int n) {
     return count;
 }
 
-int NuStrCpy(char *dst, const char *src) {
+extern "C" int NuStrCpy(char *dst, const char *src) {
     char *start = dst;
     if (src) {
         while (*src) {
@@ -143,7 +143,7 @@ int NuStrCpy(char *dst, const char *src) {
 }
 
 // from saga-pc nu2api/nucore_includes.c
-int NuStrNCpy(char *dst, const char *src, int n) {
+extern "C" int NuStrNCpy(char *dst, const char *src, int n) {
     int count = 0;
 
     if (src == NULL) {
@@ -294,7 +294,7 @@ void NuStrUnk006dc350(const char *a, const char *b) {
     }
 }
 
-int NuStrICmp(const char *a, const char *b) {
+extern "C" int NuStrICmp(const char *a, const char *b) {
     if (!a) {
         return -1;
     }
@@ -508,7 +508,7 @@ int NuStrFixExtPlatform(char *dst, char *src, char *ext, int dst_size, char *pla
     return 1;
 }
 
-int NuStrLen(const char *s) {
+extern "C" int NuStrLen(const char *s) {
     int n = 0;
     while (*s) {
         s++;

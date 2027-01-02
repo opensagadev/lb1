@@ -344,7 +344,7 @@ void FUN_006f5e30(Unk006efb50Obj *o) {
         FUN_006e6ff0((void **)g_unk029dbd74);
     } else if (o->f99 == 0xab) {
         NuShaderManagerBindShader(0);
-        g_unk029dbbec = 0;
+        g_nutex_029dbbec = 0;
         g_nutex_029dbbf0 = 0;
         FUN_006e6ff0((void **)g_unk029dbd78);
         PCDeviceSetVertexDeclaration((void *)g_unk029dbd90);

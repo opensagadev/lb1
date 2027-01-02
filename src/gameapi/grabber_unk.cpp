@@ -952,7 +952,7 @@ i32 Cheat_PowerUpActive(i32 index);
 int qrand(void);
 void ConstantRumble(GameObject_s *object, float strength, float phase);
 void NuMtxPreScale(numtx_s *m, nuvec_s *s);
-void NuMtxPreRotateY(numtx_s *m, i32 a);
+extern "C" void NuMtxPreRotateY(numtx_s *m, i32 a);
 void NuSpecialSetDrawMtx(nuhspecial_s *special_, numtx_s *mtx);
 void NuSpecialUpdate(nuhspecial_s *special);
 f32 *AnimPlaying(ANIMPACKET_s *packet, i32 animation, i32 target, i32 source);

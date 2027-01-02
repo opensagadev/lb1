@@ -33,7 +33,13 @@ typedef struct sfx_file_info_s { // size 0x1c
 typedef float f32;
 typedef short i16;
 
-extern f32 globaltime;
+#ifdef __cplusplus
+extern "C" {
+#endif
+    extern f32 globaltime;
+#ifdef __cplusplus
+}
+#endif
 extern f32 panelglobaltime;
 extern i16 *freedebkeys;
 extern i32 freedebkeyptr;

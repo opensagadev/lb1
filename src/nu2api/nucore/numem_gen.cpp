@@ -416,7 +416,7 @@ extern "C" void NuMemFlushFn(void) {
 }
 
 // from saga-pc nu2api/nucore_includes.c (PCByteCopy there)
-void NuMemCpy(void *destination, const void *source, u32 count) {
+extern "C" void NuMemCpy(void *destination, const void *source, u32 count) {
     u8 *dst = (u8 *)destination;
     const u8 *src = (const u8 *)source;
 

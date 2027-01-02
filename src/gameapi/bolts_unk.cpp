@@ -856,7 +856,7 @@ extern "C" void EdFileSwapEndianess16(void *data);
 
 // NuMemCpy is known not to throw here: the original keeps the write offset in
 // registers across the copies.
-void NuMemCpy(void *destination, const void *source, u32 count) throw();
+extern "C" void NuMemCpy(void *destination, const void *source, u32 count) throw();
 extern "C" void EdFileSwapEndianess32(void *data);
 
 struct Unk_005e99a0_s {
@@ -1905,7 +1905,7 @@ i32 Bolt_HitGameObject(BOLT *bolt, struct BoltObj_s *object, NUVEC *points, NUVE
 
 extern i32 HIGHGAMEOBJECT;
 
-extern nuvec_s APIObjectZeroMomentumPC;
+extern "C" nuvec_s APIObjectZeroMomentumPC;
 
 struct PLAYERITEMTYPE_s;
 PLAYERITEMTYPE_s *PlayerItemType_FindFromIx(i32 ix);

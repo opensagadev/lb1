@@ -150,7 +150,7 @@ f32 g_unk00acfbd4 = 0.0f;
 
 void NuRndrSetDirectionalLightsPS(nuvec_s *a0, nuvec_s *a1, nuvec_s *a2, nuvec_s *a3, nuvec_s *a4, nuvec_s *a5);
 
-void NuRndrSetAmbientLightPS(NUVEC *colour);
+void NuRndrSetAmbientLightPS(const NUVEC *colour);
 
 Collection00434630 g_unk00acfbd8 = {0};
 extern PcGlobalLightingState PCGlobalLightingState;
@@ -337,7 +337,7 @@ void SetLights(NUVEC *colour0, NUVEC *direction0, NUVEC *colour1, NUVEC *directi
     LightingSetAmbientLight(ambient);
 }
 
-extern nuvec_s APIObjectZeroMomentumPC;
+extern "C" nuvec_s APIObjectZeroMomentumPC;
 
 extern NUVEC LightingUnitDirection;
 

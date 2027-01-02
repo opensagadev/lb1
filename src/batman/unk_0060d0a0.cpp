@@ -235,9 +235,9 @@ extern "C" NUFPAR *NuFParCreate(char *filename);
 extern "C" int NuFParGetLine(NUFPAR *parser);
 extern "C" int NuFParGetWord(NUFPAR *parser);
 extern "C" i32 NuFParGetInt(NUFPAR *parser);
-int NuStrICmp(const char *a, const char *b);
-int NuStrLen(const char *s);
-int NuStrCpy(char *dst, const char *src);
+extern "C" int NuStrICmp(const char *a, const char *b);
+extern "C" int NuStrLen(const char *s);
+extern "C" int NuStrCpy(char *dst, const char *src);
 void Unk_0060cfe0(...);
 
 LEVELDATA *Levels_ConfigureList(char *path, VARIPTR *buffer, VARIPTR *buffer_end, i32 max_count, i32 *count_out,

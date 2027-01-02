@@ -848,7 +848,7 @@ struct Unk4a84c0Vec {
     f32 x, y, z;
 };
 
-void NuRndrSetAmbientLightPS(NUVEC *colour);
+void NuRndrSetAmbientLightPS(const NUVEC *colour);
 
 static __declspec(noinline) i32 Unk_004a6440(Unk4a84c0Vec *colour) {
     (*(Unk4a84c0Vec *)&PCGlobalLightingState.ambient.x) = *colour;
@@ -1372,7 +1372,7 @@ i32 Unk_SetWorldFlagBit(UnkBitWorld *world, u32 index, i32 clear) {
 }
 
 void Particles_SetDebrisAlwaysOn(char *name, i32 on);
-extern char g_credits_flags[0x80];
+extern "C" char g_credits_flags[0x80];
 
 void Credits_FillFlags(LEVELPROGRESS_s *p) {
     if (p != NULL) {
@@ -4151,8 +4151,8 @@ extern i32 SuperStory;
 extern volatile i32 g_unk0095f8a8;
 extern i32 g_unk009c9c38;
 extern f32 g_unk00a94fe4;
-extern i32 g_unk00a27b4c;
-extern i32 NOMUSIC;
+extern "C" i32 g_unk00a27b4c;
+extern "C" i32 NOMUSIC;
 extern NuMusic music_man;
 extern Unk4a6580Area *g_unk00ac9564;
 struct HubCharInfo;

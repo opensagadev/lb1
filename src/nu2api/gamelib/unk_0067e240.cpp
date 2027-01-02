@@ -173,7 +173,7 @@ void *g_unk00ad29dc = 0;
 f32 NuPowKeyY[32] = {0};
 f32 NuPowVal[32] = {0};
 f32 NuPowKeyX[32] = {0};
-nuvec_s APIObjectZeroMomentumPC = {0};
+extern "C" nuvec_s APIObjectZeroMomentumPC = {0};
 
 static f32 NuFabs(f32 f);
 static f32 NuFdiv(f32 a, f32 b);

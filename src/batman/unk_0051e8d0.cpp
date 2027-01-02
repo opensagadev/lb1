@@ -8937,7 +8937,7 @@ struct Fwd521f40View {
     void AssignBinding(i32 action, i32 port, i32 kind, i32 value, i32 unused, i32 auxiliary, i32 bank, u32 excluded);
 };
 
-int NuStrLen(const char *s);
+extern "C" int NuStrLen(const char *s);
 int NuLanguageGet(void);
 extern "C" int sprintf(char *, const char *, ...);
 

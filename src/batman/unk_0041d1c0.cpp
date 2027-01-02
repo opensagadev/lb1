@@ -1618,7 +1618,7 @@ extern "C" f32 EShadY;
 extern const u8 *g_unk00ac5f3c;
 extern i32 g_unk0095fe88;
 extern i32 g_unk00ac9208;
-extern NUMTX numtx_identity;
+extern "C" NUMTX numtx_identity;
 extern i32 g_unk0095f578;
 extern "C" i32 IgnoreWallSplines;
 extern i32 g_unk0095f584;
@@ -3981,7 +3981,7 @@ void ResetPlayerMoves(GameObject_s *object_) {
 }
 
 struct AISYS_s;
-i32 NuStrICmp(const char *a, const char *b);
+extern "C" i32 NuStrICmp(const char *a, const char *b);
 void AIScriptProcessorInit(AISYS_s *system, AIPACKET_s *packet, AISCRIPTPROCESS_s *processor, AICREATURE_s *creature, char *script_name,
                            char *start_state_name, i32 can_use_default, AISCRIPT_s *script, AISTATE *start_state);
 void ResetAICreature(GameObject_s *obj, AISYS_s *sys);

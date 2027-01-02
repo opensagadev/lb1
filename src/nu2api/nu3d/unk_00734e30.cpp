@@ -45,7 +45,7 @@ struct nuanimbuff_s;
 struct numtx_s;
 
 extern "C" void NuMtxMulVU0(NUMTX *result, NUMTX *left, NUMTX *right);
-extern NUMTX numtx_identity;
+extern "C" NUMTX numtx_identity;
 struct PrimMtl;
 
 extern "C" f32 NuVecNorm(NUVEC *out, NUVEC *v);

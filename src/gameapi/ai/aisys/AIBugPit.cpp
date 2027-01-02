@@ -6085,7 +6085,7 @@ struct UnkPosRot6a8540 {
 };
 
 void NuMtxSetTranslation(numtx_s *m, nuvec_s *v);
-void NuMtxPreRotateY(numtx_s *m, i32 a);
+extern "C" void NuMtxPreRotateY(numtx_s *m, i32 a);
 
 void Unk_006a8530(void) {
 }
@@ -11416,7 +11416,7 @@ void AILocatorSet_CheckLocatorsStillAssigned(AISYS_s *obj, AILOCATORSET_s *arg) 
 
 extern "C++" f32 NuVecDistSqr(nuvec_s *a, nuvec_s *b, nuvec_s *d);
 extern "C++" int NuCameraClipTestSphere(nuvec_s *v, f32 r, numtx_s *m);
-extern numtx_s numtx_identity;
+extern "C" numtx_s numtx_identity;
 
 void AILocatorSet_AssignNearestLocator(AISYS_s *obj_, AILOCATORSET_s *arg_, GameObject_s *ent_, f32 r, nuvec_s *pos, nuvec_s *pos2,
                                        f32 radius, int flag) {

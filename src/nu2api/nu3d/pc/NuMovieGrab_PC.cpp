@@ -2419,7 +2419,7 @@ struct DLVertexGroupSource {
 
 extern void *nuspecial_vertex_states;
 
-extern i32 PS2_REZ_H;
+extern "C" i32 PS2_REZ_H;
 void NuVpGetPosition2(f32 *x, f32 *y);
 void NuVpGetSize2(f32 *width, f32 *height);
 

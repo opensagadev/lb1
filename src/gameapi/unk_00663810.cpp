@@ -77,7 +77,7 @@ void Unk_00663900(GIZOBSTACLE_s *obstacle, GIZOBSTACLE_s *controlled, const char
 
 extern ADDGAMEMSG AddGameMsg_Default;
 extern char *g_unk00a94800;
-int NuStrCpy(char *dst, const char *src);
+extern "C" int NuStrCpy(char *dst, const char *src);
 struct GAMEMESSAGE_s *AddGameMsg(ADDGAMEMSG_s *message);
 
 void FUN_00663aa0(GameObject_s *obj, f32 scale, f32 intensity) {

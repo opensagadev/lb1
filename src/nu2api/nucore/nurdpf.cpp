@@ -36,7 +36,7 @@ char *rdp_multichar_tokens = rdp_default_multichar_tokens;
 
 static float f_expr(RDPFCTXT *ctx);
 static int term(RDPICTXT *ctx);
-int NuStrNCpy(char *dst, const char *src, int n);
+extern "C" int NuStrNCpy(char *dst, const char *src, int n);
 int NuStrNCmp(const char *a, const char *b, int n);
 int NuIsAlNum(char c);
 

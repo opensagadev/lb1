@@ -985,8 +985,8 @@ extern "C" void DrawPauseScreenWipe(void) {
 
 extern i32 PS2_VREZ_W;
 extern i32 PS2_VREZ_H;
-extern i32 PS2_REZ_W;
-extern i32 PS2_REZ_H;
+extern "C" i32 PS2_REZ_W;
+extern "C" i32 PS2_REZ_H;
 struct PrimMtl;
 void FUN_006f5af0(u32 a, u32 b, PrimMtl *c);
 void NuPrim2DAddXYZ(f32 x, f32 y, f32 z);
@@ -1294,7 +1294,7 @@ extern "C" void NoRender(void) {
     NuRndrEndScene();
 }
 
-extern NUMTX numtx_identity;
+extern "C" NUMTX numtx_identity;
 void NuFrameBegin(void);
 f32 NuFrameEnd(void);
 

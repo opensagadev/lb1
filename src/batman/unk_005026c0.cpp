@@ -692,7 +692,7 @@ GIZMOBLOWUP_s *GizmoBlowUp_FindByName(WORLDINFO_s *world, char *name);
 
 struct CUTINFO_s;
 extern CUTINFO_s *g_unk00aca71c;
-extern char g_credits_flags[0x80];
+extern "C" char g_credits_flags[0x80];
 void PartImpact_ThermalDetonator(PART_s *part);
 void PartKill_ThermalDetonator(PART_s *obj_, i32 arg);
 extern f32 FRAMETIME;

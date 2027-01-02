@@ -40,7 +40,7 @@ i32 Unk_00691cd0(void) {
 }
 
 void NuMtxSetRotateXYZUnk(numtx_s *m, struct CutAngVec3 *angles);
-void NuMtxScale(NUMTX *m, NUVEC *s);
+extern "C" void NuMtxScale(NUMTX *m, NUVEC *s);
 
 void NuMtxSetRotateXYZVU0(NUMTX *m, NUANGVEC *a) {
     NuMtxSetRotateXYZUnk((numtx_s *)m, (struct CutAngVec3 *)a);

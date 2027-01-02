@@ -1256,8 +1256,8 @@ void NuRndrRect2dUV(f32 x, f32 y, f32 z, f32 width, f32 height, f32 u0, f32 v0, 
     PCDeviceDrawPrimitiveUPPc(4, 2, vertices, sizeof(RndrVtx2d));
 }
 
-extern i32 PS2_REZ_W;
-extern i32 PS2_REZ_H;
+extern "C" i32 PS2_REZ_W;
+extern "C" i32 PS2_REZ_H;
 extern numtx_s NuCameraScalingTemplate;
 
 i32 Unk_006ed430(void) {
@@ -1508,7 +1508,7 @@ void FUN_006f5560(void) {
         PCDeviceSetRenderState(0x37, 3);
         PCDeviceSetRenderState(0x39, 0);
         ((CD3DCore *)&g_d3dCoreGrab)->FUN_0052bae0(0, 0, 0);
-        g_unk029dbbec = 0;
+        g_nutex_029dbbec = 0;
         g_nutex_029dbbf0 = 0;
         FUN_006e6ff0((void **)g_unk029dbd7c);
         PCGraphicsBindStageTexture(0, (StageTexView *)(Unk6f5560Tex *)((Unk6f3d50Tex *)g_d3dCoreGrab.surfaces[2]));
@@ -2009,7 +2009,7 @@ extern numtx_s g_rndr_mtx_29dcac8;
 typedef numtx_s NUMTX;
 struct nucamera_s;
 extern "C" nucamera_s global_camera;
-extern NUMTX numtx_identity;
+extern "C" NUMTX numtx_identity;
 void NuVecInvMtxRotate(NUVEC *out, NUVEC *v, NUMTX *m);
 void NuVecLerp(NUVEC *out, NUVEC *left, NUVEC *right, f32 t);
 extern "C" void NuVecMtxRotate(NUVEC *out, NUVEC *v, NUMTX *m);
@@ -2929,9 +2929,9 @@ struct debris_info_s {
     debris_part_header_s *native_data; // 0x2a8
 };
 
-extern debris_part_header_s **DmaDebTypes;
-extern i32 EDPP_MAX_DMADEBTYPES;
-extern i32 freeDmaDebType;
+extern "C" debris_part_header_s **DmaDebTypes;
+extern "C" i32 EDPP_MAX_DMADEBTYPES;
+extern "C" i32 freeDmaDebType;
 
 // from saga-pc nu2api/nu3d_pc_includes.cpp (GenericDebinfoDmaTypeUpdate)
 extern "C" void FUN_006eea30(DEBRIS_INFO *effect) {

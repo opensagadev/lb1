@@ -598,8 +598,8 @@ extern variptr_u characterbuffer_ptr;
 extern variptr_u characterbuffer_end;
 extern f32 FRAMETIME;
 extern f32 g_unk00a94fe4;
-extern i32 g_unk00a27b4c;
-extern i32 NOMUSIC;
+extern "C" i32 g_unk00a27b4c;
+extern "C" i32 NOMUSIC;
 extern WORLDINFO_s *WORLD;
 
 void RestoreOptions(void);

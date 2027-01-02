@@ -735,7 +735,7 @@ bool FUN_004e5960(void);
 extern const f32 g_unk0085caec;
 i32 GetUnk009cbce8();
 i32 GetUnk009cbbd4();
-void NuStrCat(char *dst, const char *src);
+extern "C" void NuStrCat(char *dst, const char *src);
 
 void ShopComputer::RenderWhiteNoise() const {
     if (white_noise > 0.001f) {

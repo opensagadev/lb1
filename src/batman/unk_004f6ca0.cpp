@@ -1023,8 +1023,8 @@ static void LoadPermData(u32 *p, i32 end) {
 }
 
 extern f32 g_unk00943148, g_unk0094314c;
-extern i32 g_unk00a27b4c;
-extern i32 NOMUSIC;
+extern "C" i32 g_unk00a27b4c;
+extern "C" i32 NOMUSIC;
 extern f32 FRAMETIME;
 void Unk_006cf090(struct instnugcutscene_s *cutscene);
 void instNuGCutSceneStart(struct instnugcutscene_s *instance);
@@ -1287,7 +1287,7 @@ extern "C" void NuLgtSetArcMat(i32 mat, f32 a, f32 b, f32 c, f32 d);
 void FUN_006e6f90();
 void InitParts(i32 count, PartVariPtr *buffer, PartVariPtr end);
 extern "C" void FUN_00562bc0(void);
-int NuStrCpy(char *dst, const char *src);
+extern "C" int NuStrCpy(char *dst, const char *src);
 int NuFileExists(char *name);
 extern "C" i32 edppLoadPage(char *path, i8 flag, struct nugscn_s *scene);
 struct APIDEBRISSYS_s;
@@ -1323,10 +1323,10 @@ void PlayerItemTypeSys_LoadGlobal(char *file, nugscn_s *scene, variptr_u *buffer
 void AIScriptLoadAll(char *path, VARIPTR *buf, VARIPTR *buf_end, AISYS_s *sys);
 void BoltSys_Init(char *path, GizForceBoltSys *system, void *buf, void *buf_end);
 
-extern f32 debris_thinning_level;
+extern "C" f32 debris_thinning_level;
 extern i32 Grass_Available;
 struct DdMaterial;
-extern DdMaterial *DebMat[];
+extern "C" DdMaterial *DebMat[];
 extern i32 g_unk009655e4;
 extern i32 g_unk009655e8;
 extern char *g_unk009394d0[400];
@@ -2528,7 +2528,7 @@ void IntroText_Draw(f32 alpha);
 void CutScenes_InitSystem(i32 system);
 extern i32 g_unk0093ff40;
 extern i32 g_unk009c9c38;
-extern numtx_s numtx_identity; // identity
+extern "C" numtx_s numtx_identity; // identity
 extern i32 GAMEDEMO;
 extern i32 readpads_always;
 extern TIMER g_unk00a94ff0;

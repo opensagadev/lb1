@@ -1305,7 +1305,7 @@ int FUN_006648f0(void *unused, GameObject_s *obj);
 i32 Customiser_GetSlotState_006102d0(i32 i);
 i32 InCollectList_Index(i32 id, COLLECTID *list, i32 count);
 void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
-int NuStrICmp(const char *a, const char *b);
+extern "C" int NuStrICmp(const char *a, const char *b);
 char *Tag_FindGameObject_TRANSFER(GameObject_s *me);
 char *Tag_FindGameObject_HUBTOGGLE(GameObject_s *src);
 i32 Tag_FindGameObject_TOGGLE(GameObject_s *obj);

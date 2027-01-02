@@ -172,7 +172,7 @@ static void FUN_00588e30(nuvec_s *q0, nuvec_s *q1, nuvec_s *q2, nuvec_s *q3, nuv
 }
 
 extern i32 NuRndrSetSpecularLightPS(const NUVEC *direction, const NUVEC4 *intensity);
-void NuRndrSetAmbientLightPS(NUVEC *colour);
+void NuRndrSetAmbientLightPS(const NUVEC *colour);
 
 static __declspec(noinline) i32 FUN_00588ef0(nuvec_s *colour) {
     PCGlobalLightingState.ambient = *colour;
@@ -2975,7 +2975,7 @@ struct Unk58f330Light {
 
 extern char Placeable_CurrentLedFile;
 f32 g_unk0095d22c = 1.0f;
-extern nuvec_s APIObjectZeroMomentumPC;
+extern "C" nuvec_s APIObjectZeroMomentumPC;
 
 void *RTLHelper::CreateObject(void *data, i32 index, i32 flags) {
     i32 slot = Placeable_CurrentLedFile;

@@ -108,7 +108,7 @@ i32 qrand(void);
 i32 FUN_00648d50(EDATA_s *o, u32 mask, u32 value);
 u8 *FindDoorEntry_00615460(WORLDINFO_s *ctx, i32 level, i32 id, nuvec_s *pos);
 DOOR_s *Door_FindByName(WORLDINFO_s *world, char *name);
-int NuStrCpy(char *dst, const char *src);
+extern "C" int NuStrCpy(char *dst, const char *src);
 i32 StartDoorPositions(void);
 nugspline_s *NuSplineFind(nugscn_s *scene, char *name);
 static f32 NuSinApprox(i32 angle);

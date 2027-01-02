@@ -1506,8 +1506,8 @@ extern i16 *g_unk00a94848;
 extern i16 *g_unk00a94850;
 void Text3DEx(char *text, f32 x, f32 y, f32 z, f32 sx, f32 sy, f32 sz, u32 alignment, u32 red, u32 green, u32 blue, u8 alpha);
 void Text_MakeTime(f32 time, i32 show_hours, i32 show_minutes, i32 show_seconds, char *out);
-void NuStrCat(char *dst, const char *src);
-int NuStrCpy(char *dst, const char *src);
+extern "C" void NuStrCat(char *dst, const char *src);
+extern "C" int NuStrCpy(char *dst, const char *src);
 
 void FUN_0064fa30(STATUSPACKET_s *packet, f32 position, i32 alpha) {
     f32 y = g_unk00965b84 * position;

@@ -141,7 +141,7 @@ extern CHARCONTEXTINFO_s *CInfo;
 extern i32 Arcade;
 extern GameObject_s *player;
 extern i32 g_unk00965620;
-extern numtx_s numtx_identity;
+extern "C" numtx_s numtx_identity;
 extern i32 g_unk00aaf938;
 i32 NuCameraClipTestSphere(nuvec_s *v, f32 r, numtx_s *m);
 void ResetPlayerMoves(GameObject_s *object);

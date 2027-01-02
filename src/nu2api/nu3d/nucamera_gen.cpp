@@ -171,8 +171,8 @@ void FUN_007151d0(CamProjView *c, CamSrcView *src, int skip) {
 
 extern i32 g_unk009a0e48;
 extern i32 g_unk009a0e4c;
-extern i32 PS2_REZ_W;
-extern i32 PS2_REZ_H;
+extern "C" i32 PS2_REZ_W;
+extern "C" i32 PS2_REZ_H;
 extern f32 g_unk029e2c70[84];
 
 // Gribb/Hartmann extraction of the four side planes (right, left, top,
