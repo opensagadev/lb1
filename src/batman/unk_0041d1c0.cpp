@@ -757,7 +757,7 @@ void FUN_0041e330(GameObject_s *from, GameObject_s *to) {
     to->flags1f8 = from->flags1f8;
 }
 
-void FUN_0041e3e0() {
+void ClearAICreatures() {
     GameObject_s *obj = Obj;
     for (i32 i = 0; i < HIGHGAMEOBJECT; i++, obj++) {
         if ((obj->b1fc & 1) && (obj->flags1f8 & 0x400)) {

@@ -959,7 +959,7 @@ u32 GizBuildIts_TotalScore(WORLDINFO_s *world);
 u32 GizForce_TotalScore(WORLDINFO_s *world);
 i32 FUN_005b9a80(WORLDINFO_s *obj);
 i32 GizTurrets_TotalScore(WORLDINFO_s *owner);
-i32 FUN_00449f70(void);
+i32 GameAI_TotalScore(void);
 
 void FUN_0048d870(void *a, void *b, f32 c, f32 d, i32 unused) {
     AddPartParams p;
@@ -1024,7 +1024,7 @@ i32 FUN_0048da20(WORLDINFO_s *world, i32 *o1, i32 *o2, i32 *o3, i32 *o4, i32 *o5
         *o6 = v;
     }
     AREADATA_s *w = world->area;
-    v = (w && (w->flags & 0x100)) ? FUN_00449f70() : 0;
+    v = (w && (w->flags & 0x100)) ? GameAI_TotalScore() : 0;
     total += v;
     if (o7) {
         *o7 = v;

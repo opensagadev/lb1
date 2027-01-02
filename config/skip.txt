@@ -180,7 +180,7 @@
 0060bca0 PushBlock_GetOutput: final je vs jmp-to-shared-jne, 5 forms tried
 0060bd60 PushBlocks_ClearProgress: header stores vs memset push scheduling, all 6 orders tried
 005aad10 Grapple_GetOutput: case 2 passes eax (=0) args, source expression unknown
-00449bb0 AIProcessor_AddGizmos: esi/edi swap between counter and pointer, 3 forms tried
+00449bb0 AI_AddGizmos: esi/edi swap between counter and pointer, 3 forms tried
 005a9370 Grapple_Reset: depends on Grapple_ResetShadow's convention
 005a9500 Grapples_Reset: progress bit insert / dynamic loop register allocation
 0048f120 GizPanels_Load: body matches, gizpanel_sys check-then-reload/shrink-wrap prologue not reproduced

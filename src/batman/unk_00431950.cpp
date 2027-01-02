@@ -3010,7 +3010,7 @@ void List00430f30ClearFlag(List00430f30 *l);
 GIZMOBLOWUPTYPE_s *GizmoBlowup_FindType(char *name, WORLDINFO_s *world);
 void DrawBossHitPoints(i32 a, i32 b);
 void ResetForceBack();
-void FUN_0041e3e0();
+void ClearAICreatures();
 void GameAISysReset(AISYS_s *system);
 void FUN_00637e20(i32 restore_progress);
 void AIScriptInitConditions(AISYS_s *sys);
@@ -3019,7 +3019,7 @@ void FUN_005f5290(GameObject_s *obj, i32 current);
 struct AISCRIPTPROCESS_s;
 i32 AIScriptSetBaseScriptStateByName(AISCRIPTPROCESS_s *processor, char *name);
 void FUN_005f4b20(WORLDINFO_s *world);
-void FUN_00445230(i32 check_hostility);
+void MakeBaddiesForgetAboutParty(i32 check_hostility);
 void ResetRadios(void);
 void FUN_006364f0(WORLDINFO_s *world);
 void SuperCounters_FixUpGizmos(WORLDINFO_s *wp);
@@ -3154,7 +3154,7 @@ void CheckResetBits() {
     if ((ResetBits & 1) != 0) {
         DrawBossHitPoints(0, 0);
         ResetForceBack();
-        FUN_0041e3e0();
+        ClearAICreatures();
         GameAISysReset(WORLD->aisys);
         FUN_00637e20(1);
         AIScriptInitConditions(WORLD->aisys);
@@ -3178,7 +3178,7 @@ void CheckResetBits() {
     }
     FUN_005f4b20(WORLD);
     if (g_unk009c4a54 != 0) {
-        FUN_00445230(0);
+        MakeBaddiesForgetAboutParty(0);
     }
     if ((ResetBits & 2) != 0) {
         for (i = 0; i < 8; ++i) {

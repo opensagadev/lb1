@@ -428,7 +428,7 @@ void GameCam_Blend(GAMECAMERA_s *camera, f32 duration, f32 curve, i32 mode);
 void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 void *FUN_005a7db0(TECHNO_s *obj);
 i32 KillGameObject(GameObject_s *obj, i32 a, i32 b);
-nuvec_s *FUN_00447740(char *ctx, char *obj);
+nuvec_s *GetAICreatureOrigin(char *ctx, char *obj);
 struct EXPLOSION *Detonate(nuvec_s *position, i32 flags, f32 radius);
 extern "C" void AddVariableShotDebrisEffect(i32 effect, nuvec_s *pos, i32 a, i16 b, i16 c);
 u8 *Unk_005f40a0(GameObject_s *obj, u64 need, u64 excl, i32 c, i32 b);
@@ -1258,7 +1258,7 @@ void FUN_005a83e0(WORLDINFO_s *world, GameObject_s *player) {
                 if (player->techno->pb8 != NULL && (u8)player->techno->pb8->b257 == 0) {
                     if (NuVecDist(&player->techno->position, (nuvec_s *)FUN_005a7db0(player->techno), &delta) > player->techno->fc4) {
                         techno = player->techno;
-                        nuvec_s *pos = FUN_00447740((char *)WorldInfo_CurrentlyActive()->aisys, (char *)&techno->pb8->u290);
+                        nuvec_s *pos = GetAICreatureOrigin((char *)WorldInfo_CurrentlyActive()->aisys, (char *)&techno->pb8->u290);
                         techno->pb8->flags140c |= 0x1000000;
                         AddVariableShotDebrisEffect(world->debris_sys->entries[g_unk00965624].effect, &techno->pb8->collision_position, 1,
                                                     0, 0);

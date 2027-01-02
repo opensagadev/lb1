@@ -45,7 +45,7 @@ ADDGIZMOTYPE *GizMiniCut_RegisterGizmo(i32 type_id);
 ADDGIZMOTYPE *Tubes_RegisterGizmo(i32 type_id);
 ADDGIZMOTYPE *ZipUps_RegisterGizmo(i32 type_id);
 ADDGIZMOTYPE *GizTurrets_RegisterGizmo(i32 type_id);
-ADDGIZMOTYPE *AIProcessor_RegisterGizmo(i32 type_id);
+ADDGIZMOTYPE *AI_RegisterGizmo(i32 type_id);
 ADDGIZMOTYPE *GizTimer_RegisterGizmo(i32 type_id);
 ADDGIZMOTYPE *GizRandom_RegisterGizmo(i32 type_id);
 ADDGIZMOTYPE *GizSpecial_RegisterGizmo(i32 type_id);
@@ -80,7 +80,7 @@ void RegisterLswGizmoTypes(variptr_u *buffer, variptr_u *buffer_end) {
     functions[15] = Tubes_RegisterGizmo;
     functions[16] = ZipUps_RegisterGizmo;
     functions[17] = GizTurrets_RegisterGizmo;
-    functions[18] = AIProcessor_RegisterGizmo;
+    functions[18] = AI_RegisterGizmo;
     functions[19] = GizTimer_RegisterGizmo;
     functions[20] = GizRandom_RegisterGizmo;
     functions[21] = GizSpecial_RegisterGizmo;

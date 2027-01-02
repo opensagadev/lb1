@@ -103,8 +103,8 @@ struct FLOWBOX *FlowBoxFindByName(struct GIZFLOW *system, char *name);
 int NuSpecialExistsFn(nuhspecial_s *sp);
 extern i32 force_gizmotype_id;
 extern i32 obstacle_gizmotype_id;
-AI_CONTROL_SLOT *FUN_00447fb0(AI_CONTROL_SYSTEM *system, AISYS_s *ai, AIPATH_s *path, char *from, char *to, i32 target_type,
-                              char *target_name, i32 fake_animation_id, i32 gizmo_output);
+AI_CONTROL_SLOT *AIPathCnxControllerCreate(AI_CONTROL_SYSTEM *system, AISYS_s *ai, AIPATH_s *path, char *from, char *to, i32 target_type,
+                                           char *target_name, i32 fake_animation_id, i32 gizmo_output);
 i32 GizmoGetOutput(GIZMOSYS_s *sys, GIZMO_s *gizmo, i32 output, i32 a);
 i32 GizForce_Complete(GIZFORCE_s *force);
 extern "C" i32 NuSpecialGetVisibilityFn(nuhspecial_s *special);
@@ -8355,9 +8355,9 @@ static i32 AIPathCnxTypeFromName(char *name) {
     return 0;
 }
 
-AI_CONTROL_SLOT *FUN_00447fb0(AI_CONTROL_SYSTEM *system, AISYS_s *ai, AIPATH_s *path, char *from, char *to, i32 target_type,
-                              char *target_name, i32 fake_animation_id, i32 gizmo_output);
-void FUN_004483e0(AI_CONTROL_SLOT *o, i32 first, i32 last);
+AI_CONTROL_SLOT *AIPathCnxControllerCreate(AI_CONTROL_SYSTEM *system, AISYS_s *ai, AIPATH_s *path, char *from, char *to, i32 target_type,
+                                           char *target_name, i32 fake_animation_id, i32 gizmo_output);
+void AIPathCnxControllerSetOnRange(AI_CONTROL_SLOT *o, i32 first, i32 last);
 
 static i32 Action_CnxController(AISYS_s *sys, AISCRIPTPROCESS_s *processor, AIPACKET_s *packet, char **params, i32 param_count,
                                 i32 first_time, f32 dt) {
@@ -8513,8 +8513,8 @@ static i32 Action_CnxController(AISYS_s *sys, AISCRIPTPROCESS_s *processor, AIPA
             }
         }
 
-        controller = FUN_00447fb0(WORLD->ai_path_cnx_control_sys, WORLD->aisys, path, from, to, target_type, target_name, fake_animation_id,
-                                  gizmo_output);
+        controller = AIPathCnxControllerCreate(WORLD->ai_path_cnx_control_sys, WORLD->aisys, path, from, to, target_type, target_name,
+                                               fake_animation_id, gizmo_output);
         if (controller != NULL) {
             controller->on_flags = on_flags;
             controller->off_flags = off_flags;
@@ -8548,7 +8548,7 @@ static i32 Action_CnxController(AISYS_s *sys, AISCRIPTPROCESS_s *processor, AIPA
                             : NuStrICmp(separator, "lastframe") == 0 ? -1
                                                                      : (i32)(AIParamToFloat(processor, separator));
                 if (end_frame >= start_frame || end_frame == -1 || end_frame == -2) {
-                    FUN_004483e0(controller, start_frame, end_frame);
+                    AIPathCnxControllerSetOnRange(controller, start_frame, end_frame);
                 }
             }
         }
@@ -11187,7 +11187,7 @@ i32 GizTechno_CanUseTechno(GameObject_s *obj, TECHNO_s *techno);
 typedef struct SPINNER_s SPINNER;
 f32 GizSpinner_GetNearestTargetPoint(SPINNER *spinner, nuvec_s *origin, nuvec_s *position, nuvec_s *direction, i32 check_direction);
 i32 GizTechno_CanUseTechno(GameObject_s *world, TECHNO_s *techno);
-void UnkAIReset(GameObject_s *o);
+void ClearSpecialMove(GameObject_s *o);
 
 i32 Action_HelpWithTriggers(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags, f32 time) {
     AITRIGGERSET_s *set;
@@ -11230,7 +11230,7 @@ i32 Action_HelpWithTriggers(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s
                 i32 i;
                 object->b15cc = 5;
                 GameObjectSetCanUse(object, grapple, 1, 50, 0.0f);
-                UnkAIReset(object);
+                ClearSpecialMove(object);
                 found = NULL;
                 for (i = 0; i < 2; ++i) {
                     GameObject_s *other;
@@ -12988,7 +12988,7 @@ static i32 Action_ThrowDetonator(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPAC
     return 1;
 }
 
-void UnkSetClampedF32B(f32 dist);
+void oneAtOnce_SetInitDistPerRow(f32 dist);
 
 static i32 Action_UseTimeBasedUpdate(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags,
                                      f32 time) {
@@ -13225,14 +13225,14 @@ static i32 Action_SetAO_AttackersPerRow(AISYS_s *sys, AISCRIPTPROCESS_s *process
     return 1;
 }
 
-void UnkSetClampedF32(f32 dist);
+void oneAtOnce_SetDistPerRow(f32 dist);
 
 static i32 Action_SetAO_RowDist(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags, f32 time) {
     if (flags != 0) {
         for (i32 i = 0; i < argc; i++) {
             WORLDINFO_s *s = (WORLDINFO_s *)NuStrIStr(args[i], "Dist");
             if (s != 0) {
-                UnkSetClampedF32(AIParamToFloat(process, (char *)s + 5));
+                oneAtOnce_SetDistPerRow(AIParamToFloat(process, (char *)s + 5));
             }
         }
     }
@@ -13245,7 +13245,7 @@ static i32 Action_SetAO_InitRowDist(AISYS_s *sys, AISCRIPTPROCESS_s *process, AI
         for (i32 i = 0; i < argc; i++) {
             WORLDINFO_s *s = (WORLDINFO_s *)NuStrIStr(args[i], "Dist");
             if (s != 0) {
-                UnkSetClampedF32B(AIParamToFloat(process, (char *)s + 5));
+                oneAtOnce_SetInitDistPerRow(AIParamToFloat(process, (char *)s + 5));
             }
         }
     }

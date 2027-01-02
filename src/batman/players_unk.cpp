@@ -232,7 +232,7 @@ void AIScriptProcess(AISYS_s *system_, GameObject_s *object, AIPACKET_s *packet_
 void AISysGetCharacterPathPos(AISYS_s *system, GameObject_s *obj, AIPACKET_s *packet, i32 checks, i32 ground);
 void ResetAICreature(GameObject_s *object, AISYS_s *system);
 void ResetPlayerMoves(GameObject_s *object);
-void AiClear144(void *p);
+void DestroyAIGroup(void *p);
 void FreeTorpedoPacket(TORPEDOPACKET_s **packet);
 void RemoveGameObject(GameObject_s *object, i32 unused);
 void SetToLastSafePos(GameObject_s *object);
@@ -281,7 +281,7 @@ void FUN_0043acd0(void) {
                                         }
                                     }
                                     if (!alive) {
-                                        AiClear144(object->group);
+                                        DestroyAIGroup(object->group);
                                     } else {
                                         for (j = 0; j < object->group->member_count; ++j) {
                                             if (object->group->members[j] == (APIOBJECT_s *)object) {
@@ -492,7 +492,7 @@ void FUN_0043acd0(void) {
                                         }
                                     }
                                     if (!alive) {
-                                        AiClear144(object->group);
+                                        DestroyAIGroup(object->group);
                                     } else {
                                         for (j = 0; j < object->group->member_count; ++j) {
                                             if (object->group->members[j] == (APIOBJECT_s *)object) {
@@ -2695,7 +2695,7 @@ typedef struct MISSIONDATA_s MISSIONDATA;
 MISSIONDATA *Mission_Active(MISSIONSYS *ms);
 void FUN_004b7950(MISSIONSYS_s *self);
 void SetPlayer(void);
-void FUN_00449ff0(void);
+void GameAIProcess(void);
 void GameAntinode_Update(void *sys);
 TECHNO_s *Technos_FindControllingTechno(GameObject_s *object);
 void SetFlicker(GameObject_s *object, f32 duration);
@@ -2861,7 +2861,7 @@ void UpdateGameObjects(WORLDINFO_s *world) {
     }
 
     GameAntinode_Update((void *)world->game_antinode_sys);
-    FUN_00449ff0();
+    GameAIProcess();
 
     object = Obj;
     for (i = 0; i < HIGHGAMEOBJECT; ++i, ++object) {

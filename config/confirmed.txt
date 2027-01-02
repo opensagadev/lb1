@@ -3080,12 +3080,12 @@
 005b4c10 GizSpinner_ClearProgress clear_progress slot of the "Spinner" ADDGIZMOTYPE; Mac name (GizSpinner file, same slot order)
 005b6ae0 Spinner_RegisterGizmo copies Default_ADDGIZMOTYPE, name "Spinner"; Mac name (GizSpinner file, same slot order)
 00670af0 GizMiniCut_RegisterGizmo copies Default_ADDGIZMOTYPE, name "MiniCut"
-00449ba0 AIProcessor_GetMaxGizmos get_max_gizmos slot of the "AIProcessor" ADDGIZMOTYPE
-00449dd0 AIProcessor_GetOutput get_output slot of the "AIProcessor" ADDGIZMOTYPE
-00449e00 AIProcessor_GetNumOutputs get_num_outputs slot of the "AIProcessor" ADDGIZMOTYPE
-00449e10 AIProcessor_GetOutputName get_output_name slot of the "AIProcessor" ADDGIZMOTYPE (via thunk 0x401e8d)
-00449e20 AIProcessor_Activate activate slot of the "AIProcessor" ADDGIZMOTYPE (via thunk 0x40245f)
-00449e50 AIProcessor_RegisterGizmo copies Default_ADDGIZMOTYPE, name "AIProcessor", prefix "ai_"
+00449ba0 AI_GetMaxGizmos get_max_gizmos slot of the "AIProcessor" ADDGIZMOTYPE
+00449dd0 AI_GetOutput get_output slot of the "AIProcessor" ADDGIZMOTYPE
+00449e00 AI_GetNumOutputs get_num_outputs slot of the "AIProcessor" ADDGIZMOTYPE
+00449e10 AI_GetOutputName get_output_name slot of the "AIProcessor" ADDGIZMOTYPE (via thunk 0x401e8d)
+00449e20 AI_Activate activate slot of the "AIProcessor" ADDGIZMOTYPE (via thunk 0x40245f)
+00449e50 AI_RegisterGizmo copies Default_ADDGIZMOTYPE, name "AIProcessor", prefix "ai_"
 006663d0 GizFlock_GetMaxGizmos Mac GizFlock_GetMaxGizmos, get_max_gizmos slot of the "GizFlock" ADDGIZMOTYPE
 006663f0 GizFlock_AddGizmos Mac GizFlock_AddGizmos, add_gizmos slot of the "GizFlock" ADDGIZMOTYPE
 00666530 GizFlock_GetGizmoName get_gizmo_name slot of the "GizFlock" ADDGIZMOTYPE
