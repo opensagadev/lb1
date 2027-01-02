@@ -3360,12 +3360,11 @@ extern CHARCONTEXTINFO *CInfo;
 struct FlagView;
 struct Unk5f04a0Obj;
 struct Unk659f80Obj;
-struct Obj005dfb30;
 u32 ObjBlocking(GameObject_s *object);
 i32 FUN_005f04a0(Unk5f04a0Obj *p, i32 v);
 void FUN_0065ba90(PART_s *p);
 void FUN_00659f80(GameObject_s *object);
-i32 CannotKill(Obj005dfb30 *obj);
+i32 CannotKill(GameObject_s *obj);
 void ReleaseBuildIt(GameObject_s *player, i32 blend);
 struct bolt_s;
 void ObjHitShield(GameObject_s *attacker, GameObject_s *target, i32 damage, bolt_s *bolt);
@@ -3471,7 +3470,7 @@ void PartCollide(PART_s *part, i32 threeDimensional) {
                     FUN_00659f80(object);
                     if (object->f11cc >= 1.0f) {
                         ObjHitShield(part->owner, object, object->shield_hitpoints, 0);
-                    } else if (CannotKill((Obj005dfb30 *)object)) {
+                    } else if (CannotKill(object)) {
                         NewRumble((nupad_s *)part->owner->p112c->bound_pad, 0.5f, 0);
                         NewRumble((nupad_s *)object->p112c->bound_pad, 0.5f, 0);
                     } else {

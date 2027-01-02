@@ -72,7 +72,7 @@ i32 NuSpecialExistsFn(nuhspecial_s *special);
 numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *special);
 void NuMtxSetIdentity(numtx_s *m);
 extern void NuMtxGetTranslation(numtx_s *m, nuvec_s *t);
-extern "C" void NuSpecialSetVisibility(void *special_ptr, int visible);
+extern "C" void NuSpecialSetVisibility(nuhspecial_s *special, i32 visible);
 GameObject_s *FindGameObject(i32 character_id, u32 required_flags, i32 alive_only, i32 vehicle_only, i32 non_level_only);
 extern EvilArcticCState g_unk009cdc00;
 struct Unk5103a0Obj;
@@ -168,10 +168,10 @@ void *Unk_00512c90(void) {
     return (void *)&DynamicMaterialManager::m_oSingleton;
 }
 
-extern "C" numtl_s *NuSpecialGetMtl(nuhspecial_s *special, int index);
+extern "C" void *NuSpecialGetMtl(nuhspecial_s *special, int index);
 
 numtl_s *FUN_00512ca0(nuhspecial_s *special) {
-    return NuSpecialGetMtl(special, 0);
+    return (numtl_s *)NuSpecialGetMtl(special, 0);
 }
 
 struct Unk_00512df0_s {
@@ -421,7 +421,7 @@ void SecurityCamera::InitializePerm(SecurityCameraType type, variptr_u *buffer, 
 void SecurityCamera::InitializeLevel(WORLDINFO_s *world) {
     InteractiveDisplay::InitializeLevel(world);
     if (NuStrICmp((char *)world, level_name) == 0) {
-        numtl_s *mtl = NuSpecialGetMtl(&screen, 0);
+        numtl_s *mtl = (numtl_s *)NuSpecialGetMtl(&screen, 0);
         if (mtl != NULL) {
             *(u32 *)&mtl->attribs |= 0xc000;
             NuMtlUpdate(mtl);

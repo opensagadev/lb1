@@ -66,7 +66,7 @@ void FUN_005d4200(struct GAMEMESSAGE_s *v, nuvec_s *pos, f32 scale);
 extern i32 HIGHGAMEOBJECT;
 struct GameObject_s;
 extern GameObject_s *Obj;
-extern "C" i32 Player_HasInvincibility(void *object);
+i32 Player_HasInvincibility(GameObject_s *object);
 i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage, i32 flags, i32 probe, i32 ignored);
 
 void FUN_00507100(void) {

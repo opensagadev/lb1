@@ -289,7 +289,7 @@ static void FUN_004e5e00(struct nugscn_s *scene, char *name, i32 count, struct n
 }
 
 i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *out, char *name, i32 flag);
-extern "C" void NuSpecialSetVisibility(void *special_ptr, i32 visible);
+extern "C" void NuSpecialSetVisibility(nuhspecial_s *special, i32 visible);
 
 i32 NuAtan2D(f32 dx, f32 dy);
 nugspline_s *NuSplineFind(nugscn_s *scene, char *name);

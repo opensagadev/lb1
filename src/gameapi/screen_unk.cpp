@@ -455,7 +455,7 @@ void BackDrop_Dump(void) {
     }
 }
 
-extern "C" void NuSpecialSetVisibility(void *special_ptr, int visible);
+extern "C" void NuSpecialSetVisibility(nuhspecial_s *special, i32 visible);
 
 int NuSpecialFindSubstr(nugscn_s *scene, nuhspecial_s *dest, char *pattern, int capacity, int flags);
 
@@ -478,7 +478,7 @@ void Unk_LoadSpecials(WORLDINFO_s *obj, i32 arg) {
 void HideAllSpecials(WORLDINFO_s *obj) {
     if (obj->fogless_specials != 0) {
         for (i32 i = 0; i < obj->fogless_special_count; i++) {
-            NuSpecialSetVisibility((char *)obj->fogless_specials + i * 12, 0);
+            NuSpecialSetVisibility((nuhspecial_s *)((char *)obj->fogless_specials + i * 12), 0);
         }
     }
 }

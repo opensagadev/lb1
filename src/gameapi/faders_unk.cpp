@@ -79,12 +79,12 @@ void Faders_Configure(WORLDINFO_s *world, char *config) {
     }
 }
 
-extern "C" void NuSpecialSetVisibility(void *special_ptr, int visible);
+extern "C" void NuSpecialSetVisibility(nuhspecial_s *special, i32 visible);
 
 void HideAllFaderSpecials(WORLDINFO_s *obj) {
     if (obj->faders != 0) {
         for (i32 i = 0; i < obj->fader_count; i++) {
-            NuSpecialSetVisibility((char *)obj->faders + i * 0x28, 0);
+            NuSpecialSetVisibility((nuhspecial_s *)((char *)obj->faders + i * 0x28), 0);
         }
     }
 }

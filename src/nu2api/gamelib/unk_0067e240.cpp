@@ -1912,7 +1912,7 @@ void SockOff(SOCKSYS *sys, i32 index) {
     }
 }
 
-extern "C" void NuSpecialSetVisibility(void *special_ptr, int visible);
+extern "C" void NuSpecialSetVisibility(nuhspecial_s *special, i32 visible);
 
 // from saga-pc nu2api/socksysall.c
 void SockSysSetObjectVisibility(SOCKSYS *system, i32 index, i32 visible) {
@@ -1922,7 +1922,7 @@ void SockSysSetObjectVisibility(SOCKSYS *system, i32 index, i32 visible) {
             i32 i;
 
             for (i = 0; i < sock->object_count; ++i) {
-                NuSpecialSetVisibility(&sock->objects[i], visible);
+                NuSpecialSetVisibility((nuhspecial_s *)&sock->objects[i], visible);
             }
         }
     }

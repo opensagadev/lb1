@@ -153,7 +153,7 @@ struct nuhspecial_s;
 i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *dest, char *name, i32 flags);
 i32 NuSpecialExistsFn(nuhspecial_s *sp);
 i32 NuSpecialCompare(nuhspecial_s *a, nuhspecial_s *b);
-extern "C" void NuSpecialGetBounds(Unk4785a0Special *special, f32 *min, f32 *max);
+extern "C" void NuSpecialGetBounds(nuhspecial_s *special, nuvec_s *min, nuvec_s *max);
 
 f32 g_unk009c51ec = 0.0f;
 f32 g_unk009c51f0 = 0.0f;
@@ -254,7 +254,7 @@ void FUN_004785a0(WORLDINFO_s *obj) {
                 } while (j <= count);
                 nuvec_s mx;
                 nuvec_s mn;
-                NuSpecialGetBounds(specials, &mn.x, &mx.x);
+                NuSpecialGetBounds((nuhspecial_s *)specials, (nuvec_s *)&mn.x, (nuvec_s *)&mx.x);
                 g_unk0093c774 = mx.x - mn.x;
                 g_unk0093c778 = mx.z - mn.z;
                 g_unk009c51ec = -g_unk0093c774;

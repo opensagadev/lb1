@@ -3018,10 +3018,9 @@ void FUN_004be910(GameObject_s *obj) {
     }
 }
 
-struct Obj005dfb30;
 struct Unk0042f410Obj;
 i32 FUN_0042f410(Unk0042f410Obj *o);
-i32 CannotKill(struct Obj005dfb30 *obj);
+i32 CannotKill(GameObject_s *obj);
 
 struct HINT_s;
 struct GIZAIMESSAGESYS_s;
@@ -3085,8 +3084,8 @@ static u32 FUN_004bf140(GameObject_s *go, GameObject_s *owner) {
     i8 context;
     GAMECHARACTERDATA_s *data;
     if ((target->flags1fc & 1) == 0 || (target->flags1fc & 0x1000) == 0 || target->b257 != 0 || target->ground_flags == 0 ||
-        (owner != NULL && go == owner) || target->b24c != -1 || (target->flags140c & 0x80000000) != 0 ||
-        CannotKill((Obj005dfb30 *)target) != 0 || target->p50->animations[0x41] == NULL) {
+        (owner != NULL && go == owner) || target->b24c != -1 || (target->flags140c & 0x80000000) != 0 || CannotKill(target) != 0 ||
+        target->p50->animations[0x41] == NULL) {
         return 0;
     }
     context = target->character_context;
@@ -3106,7 +3105,7 @@ static i32 Unk_004bf280(GameObject_s *go, GameObject_s *owner) {
     i8 context;
     u32 flags;
     if (!FUN_0042f410((Unk0042f410Obj *)target) || (owner != NULL && go == owner) || target->b24c != -1 ||
-        (target->flags140c & 0x80000000) != 0 || CannotKill((Obj005dfb30 *)target) != 0) {
+        (target->flags140c & 0x80000000) != 0 || CannotKill(target) != 0) {
         return 0;
     }
     flags = target->p54->game_character->flags13c;
@@ -5158,7 +5157,7 @@ static void FUN_004c3ab0(GameObject_s *object, i32 blade, i32 effect) {
         }
         if (nearest != NULL && (object->sabre_flags & 4) != 0) {
             AddGameDebris(WORLD->debris_sys, effect, &points[nearest_point]);
-            if (!CannotKill((Obj005dfb30 *)nearest) && !ObjBlocking(nearest)) {
+            if (!CannotKill(nearest) && !ObjBlocking(nearest)) {
                 i32 damage = object->sabre_damage;
                 if (damage > 0 && nearest->player_active) {
                     damage = 1;
@@ -6398,12 +6397,11 @@ void FindForcePushTarget(GameObject_s *object, i32 activate, i32 target_filter) 
     }
 }
 
-struct Obj005dfb30;
-i32 CannotKill(Obj005dfb30 *obj);
+i32 CannotKill(GameObject_s *obj);
 
 static u32 Move_CanGrab(GameObject_s *o, GameObject_s *a, GameObject_s *b) {
     if ((o->flags1fc & 1) && (o->flags1fc & 0x1000) && (u8)o->b257 == 0 && o != a && o != b && (u8)o->b24c == 0xff &&
-        !(o->flags140c & 0x80000000) && CannotKill((Obj005dfb30 *)o) == 0) {
+        !(o->flags140c & 0x80000000) && CannotKill(o) == 0) {
         CHARACTERDATA *l = o->p54;
         if ((l->model_flags & 0x4002010) == 0x10 && !(l->game_character->b13c & 0x40)) {
             return ~(l->game_character->flags144 >> 21) & 1;

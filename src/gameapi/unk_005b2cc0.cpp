@@ -333,9 +333,9 @@ void *GizSpinner_ReserveBufferSpace(void *world_ptr) {
 i32 NuSpecialGetInstanceix(nuhspecial_s *special);
 i32 NuSpecialCompare(nuhspecial_s *a, nuhspecial_s *b);
 extern "C" i32 FindPlatInst(i32 instance);
-extern "C" i16 NewPlatPickupInst(numtx_s *m, i32 type);
+extern "C" i32 NewPlatPickupInst(void *object, i32 type);
 extern "C" void PlatInstRotate(i32 id, i32 rotate);
-extern "C" i32 NewPlatInst(numtx_s *m, i32 instance);
+extern "C" i32 NewPlatInst(void *object, i32 instance);
 
 // from saga legoapi/gizmos/door/gizspinner.cpp
 void GizSpinners_InitTerrain(WORLDINFO_s *world) {

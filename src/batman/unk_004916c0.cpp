@@ -51,7 +51,7 @@ extern "C" i32 EdFileReadInt(void);
 extern "C" i16 EdFileReadShort(void);
 extern "C" f32 EdFileReadFloat(void);
 extern "C" void EdFileRead(void *buf, i32 len);
-extern "C" void EdFileReadNuVec(f32 *v);
+extern "C" void EdFileReadNuVec(nuvec_s *out);
 extern "C" u8 EdFileReadUnsignedChar(void);
 
 static i32 GizTorp_Load(void *world_ptr, void *unused) {
@@ -69,7 +69,7 @@ static i32 GizTorp_Load(void *world_ptr, void *unused) {
     }
     for (i32 i = 0; i < sys->count; i++) {
         EdFileRead(sys->machines[i].name, EdFileReadInt());
-        EdFileReadNuVec(sys->machines[i].position);
+        EdFileReadNuVec((nuvec_s *)sys->machines[i].position);
         sys->machines[i].s20 = EdFileReadShort();
         if (version >= 2) {
             sys->machines[i].b2 = EdFileReadUnsignedChar() != 0;

@@ -105,7 +105,7 @@ struct Unk6390d0Sys {
 extern i32 HIGHGAMEOBJECT;
 extern "C" i32 FindPlatInst(i32 instance);
 extern i32 NuSpecialGetInstanceix(nuhspecial_s *handle);
-extern "C" void NuSpecialSetVisibility(void *special_ptr, i32 visible);
+extern "C" void NuSpecialSetVisibility(nuhspecial_s *special, i32 visible);
 GameObject_s *FindGameObject(i32 character_id, u32 required_flags, i32 alive_only, i32 vehicle_only, i32 non_level_only);
 
 void FUN_006390d0(Unk6390d0Sys *sys) {
@@ -120,7 +120,7 @@ void FUN_006390d0(Unk6390d0Sys *sys) {
         if (i < sys->count) {
             Unk6390d0Entry *e = &sys->entries[0];
             do {
-                NuSpecialSetVisibility(e, 0);
+                NuSpecialSetVisibility((nuhspecial_s *)e, 0);
                 e->plat = (i16)FindPlatInst(NuSpecialGetInstanceix((nuhspecial_s *)e));
                 e->object = 0;
                 if (e->plat != -1) {
@@ -173,7 +173,7 @@ void FUN_00639180(Unk6390d0Sys *sys) {
                 break;
             }
         }
-        NuSpecialSetVisibility(e, vis);
+        NuSpecialSetVisibility((nuhspecial_s *)e, vis);
     }
 }
 

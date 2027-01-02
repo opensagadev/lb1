@@ -366,7 +366,7 @@ void KillParts(GameObject_s *go, i32 animation, i32 excluded, i32 mode, f32 vert
 void AddMiscPickups(nuvec_s *pos, i32 d, i32 type, i32 b, i32 e);
 void Hint_SetComplete(i32 id);
 void Player_ClearContext(GameObject_s *obj, i32 mode);
-i32 CannotKill(struct Obj005dfb30 *obj);
+i32 CannotKill(GameObject_s *obj);
 void SlowWeaponIn(GameObject_s *object);
 void FastWeaponIn(GameObject_s *obj, i32 force_sound);
 
@@ -510,7 +510,7 @@ void ElectricShock_MoveCode(GameObject_s *go, int unused, int pressed) {
             if (cand->p1158 != 0 && cand->character_context == 0x3b) {
                 continue;
             }
-            if (CannotKill((Obj005dfb30 *)cand) != 0) {
+            if (CannotKill(cand) != 0) {
                 continue;
             }
             if (cand->f1534 > 0.0f) {

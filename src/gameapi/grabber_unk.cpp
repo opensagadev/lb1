@@ -285,7 +285,7 @@ int NuFParGetLine(NUFPAR *parser);
 i32 NuFParInterpretWord(NUFPAR *parser);
 void NuFParDestroy(NUFPAR *parser);
 CHARACTERMODEL_s *APICharacterLoaded(i32 character_id);
-extern "C" void NuSpecialSetVisibility(void *special_ptr, int visible);
+extern "C" void NuSpecialSetVisibility(nuhspecial_s *special, i32 visible);
 numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
 i32 GameAudio_GetSfxId(i32 sfx);
 

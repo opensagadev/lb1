@@ -223,7 +223,7 @@ void SetGizAIMessageValue(GIZAIMESSAGESYS_s *sys, char const *name, f32 value, G
 // The setter leaves the message it found in eax.
 typedef void *(*Unk006637e0Fn)(GIZAIMESSAGESYS_s *, char const *, f32, GIZAIMESSAGE_s *);
 void GizmoActivate(GIZMOSYS_s *gizmo_sys, GIZMO_s *gizmo, i32 active, i32 b);
-extern "C" void NuSpecialSetVisibility(void *special_ptr, int visible);
+extern "C" void NuSpecialSetVisibility(nuhspecial_s *special, i32 visible);
 void GizmoSetVisibility(GIZMOSYS_s *gizmo_sys, GIZMO_s *gizmo, i32 visible, i32 b);
 
 void SlumsB_Reset(WORLDINFO_s *world_) {
@@ -248,14 +248,14 @@ void SlumsB_Reset(WORLDINFO_s *world_) {
     g_unk009ce3f8 = -1;
     g_unk009ce404 = 0;
     for (i = 0; i < g_disco.count; i++) {
-        NuSpecialSetVisibility(&g_disco.dot_off[i], 1);
-        NuSpecialSetVisibility(&g_disco.dot_flash[i], 0);
-        NuSpecialSetVisibility(&g_disco.dot_finish[i], 0);
+        NuSpecialSetVisibility((nuhspecial_s *)&g_disco.dot_off[i], 1);
+        NuSpecialSetVisibility((nuhspecial_s *)&g_disco.dot_flash[i], 0);
+        NuSpecialSetVisibility((nuhspecial_s *)&g_disco.dot_finish[i], 0);
     }
     g_disco.message_3e0 = ((Unk006637e0Fn)SetGizAIMessageValue)((GIZAIMESSAGESYS_s *)(void *)gizaimessagesys, "NextDiscoTile", 0.0f, 0);
     g_disco.message_3e4 = ((Unk006637e0Fn)SetGizAIMessageValue)((GIZAIMESSAGESYS_s *)(void *)gizaimessagesys, "DiscoComplete", 0.0f, 0);
     for (i = 0; i < 3; i++) {
-        NuSpecialSetVisibility(&g_9cdf1c[i], 0);
+        NuSpecialSetVisibility((nuhspecial_s *)&g_9cdf1c[i], 0);
         if (netclient == 0) {
             GizmoSetVisibility(world->gizmo_sys, (GIZMO_s *)g_9ce3ec[i], 1, 0);
             if (g_9ce3ec[i] != 0 && ((Unk0050c6d0Gizmo *)g_9ce3ec[i])->force->anim_set->state == 0) {
@@ -294,7 +294,7 @@ struct nuhspecial_s;
 struct GIZMOSYS_s;
 struct GIZMO_s;
 nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp);
-extern "C" void NuSpecialSetVisibility(void *special_ptr, int visible);
+extern "C" void NuSpecialSetVisibility(nuhspecial_s *special, i32 visible);
 void PlaySfx(char *name, struct nuvec_s *position);
 void GizmoSetVisibility(GIZMOSYS_s *gizmo_sys, GIZMO_s *gizmo, i32 visible, i32 b);
 extern i16 g_unk009ce402;
@@ -305,11 +305,11 @@ static void SlumsB_Update(WORLDINFO_s *world_) {
     i32 i;
     for (i = 0; i < g_disco.count; i++) {
         i32 bit = 1 << i;
-        NuSpecialSetVisibility(&g_disco.dot_off[i], 0);
-        NuSpecialSetVisibility(&g_disco.dot_flash[i], 0);
-        NuSpecialSetVisibility(&g_disco.dot_select[i], 0);
-        NuSpecialSetVisibility(&g_disco.dot_on[i], 0);
-        NuSpecialSetVisibility(&g_disco.dot_finish[i], 0);
+        NuSpecialSetVisibility((nuhspecial_s *)&g_disco.dot_off[i], 0);
+        NuSpecialSetVisibility((nuhspecial_s *)&g_disco.dot_flash[i], 0);
+        NuSpecialSetVisibility((nuhspecial_s *)&g_disco.dot_select[i], 0);
+        NuSpecialSetVisibility((nuhspecial_s *)&g_disco.dot_on[i], 0);
+        NuSpecialSetVisibility((nuhspecial_s *)&g_disco.dot_finish[i], 0);
         if (bit & g_unk009ce402) {
             PlaySfx(
                 "Puzzle_Simon_Light",
@@ -318,38 +318,38 @@ static void SlumsB_Update(WORLDINFO_s *world_) {
     }
     if (g_unk009ce404 != 0) {
         for (i = 0; i < 3; i++) {
-            NuSpecialSetVisibility(&g_9cdf1c[i], 1);
+            NuSpecialSetVisibility((nuhspecial_s *)&g_9cdf1c[i], 1);
             GizmoSetVisibility(world->gizmo_sys, (GIZMO_s *)g_9ce3ec[i], 0, 0);
         }
-        NuSpecialSetVisibility(&g_9cdefc, 1);
-        NuSpecialSetVisibility(&g_9cdf08, 1);
-        NuSpecialSetVisibility(&g_9cde10, 0);
-        NuSpecialSetVisibility(&g_9cde1c, 0);
-        NuSpecialSetVisibility(&g_9cdf60, 0);
-        NuSpecialSetVisibility(&g_9cdf6c, 1);
-        NuSpecialSetVisibility(&g_9cddbc, 1);
-        NuSpecialSetVisibility(&g_9cddc8, 1);
-        NuSpecialSetVisibility(&g_9cdf40, 0);
-        NuSpecialSetVisibility(&g_9ce3e0, 1);
+        NuSpecialSetVisibility((nuhspecial_s *)&g_9cdefc, 1);
+        NuSpecialSetVisibility((nuhspecial_s *)&g_9cdf08, 1);
+        NuSpecialSetVisibility((nuhspecial_s *)&g_9cde10, 0);
+        NuSpecialSetVisibility((nuhspecial_s *)&g_9cde1c, 0);
+        NuSpecialSetVisibility((nuhspecial_s *)&g_9cdf60, 0);
+        NuSpecialSetVisibility((nuhspecial_s *)&g_9cdf6c, 1);
+        NuSpecialSetVisibility((nuhspecial_s *)&g_9cddbc, 1);
+        NuSpecialSetVisibility((nuhspecial_s *)&g_9cddc8, 1);
+        NuSpecialSetVisibility((nuhspecial_s *)&g_9cdf40, 0);
+        NuSpecialSetVisibility((nuhspecial_s *)&g_9ce3e0, 1);
         if (g_disco.lit == 0) {
             PlaySfx("Kam_DiscoFloorPanelDone", NuSpecialGetDrawPos((nuhspecial_s *)g_disco.dot_off[i].d));
             g_disco.lit = 1;
         }
     } else {
         for (i = 0; i < 3; i++) {
-            NuSpecialSetVisibility(&g_9cdf1c[i], 0);
+            NuSpecialSetVisibility((nuhspecial_s *)&g_9cdf1c[i], 0);
             GizmoSetVisibility(world->gizmo_sys, (GIZMO_s *)g_9ce3ec[i], 1, 0);
         }
-        NuSpecialSetVisibility(&g_9cdefc, 0);
-        NuSpecialSetVisibility(&g_9cdf08, 0);
-        NuSpecialSetVisibility(&g_9cde10, 1);
-        NuSpecialSetVisibility(&g_9cde1c, 1);
-        NuSpecialSetVisibility(&g_9cdf60, 1);
-        NuSpecialSetVisibility(&g_9cdf6c, 0);
-        NuSpecialSetVisibility(&g_9cddbc, 0);
-        NuSpecialSetVisibility(&g_9cddc8, 0);
-        NuSpecialSetVisibility(&g_9ce3e0, 0);
-        NuSpecialSetVisibility(&g_9cdf40, 1);
+        NuSpecialSetVisibility((nuhspecial_s *)&g_9cdefc, 0);
+        NuSpecialSetVisibility((nuhspecial_s *)&g_9cdf08, 0);
+        NuSpecialSetVisibility((nuhspecial_s *)&g_9cde10, 1);
+        NuSpecialSetVisibility((nuhspecial_s *)&g_9cde1c, 1);
+        NuSpecialSetVisibility((nuhspecial_s *)&g_9cdf60, 1);
+        NuSpecialSetVisibility((nuhspecial_s *)&g_9cdf6c, 0);
+        NuSpecialSetVisibility((nuhspecial_s *)&g_9cddbc, 0);
+        NuSpecialSetVisibility((nuhspecial_s *)&g_9cddc8, 0);
+        NuSpecialSetVisibility((nuhspecial_s *)&g_9ce3e0, 0);
+        NuSpecialSetVisibility((nuhspecial_s *)&g_9cdf40, 1);
     }
 }
 

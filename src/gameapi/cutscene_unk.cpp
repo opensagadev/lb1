@@ -2619,7 +2619,7 @@ nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp);
 
 f32 NuSpecialGetAnimEndFrame(nuhspecial_s *special);
 
-extern "C" void NuSpecialSetVisibility(void *special_ptr, int visible);
+extern "C" void NuSpecialSetVisibility(nuhspecial_s *special, i32 visible);
 
 extern WORLDINFO_s *WORLD;
 

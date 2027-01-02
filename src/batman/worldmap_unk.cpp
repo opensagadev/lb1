@@ -86,7 +86,7 @@ void Hub_SetLevelSelectedCutscene(char *name);
 struct numtl_s;
 
 i32 NuSpecialExistsFn(nuhspecial_s *sp);
-extern "C" numtl_s *NuSpecialGetMtl(nuhspecial_s *special, int index);
+extern "C" void *NuSpecialGetMtl(nuhspecial_s *special, int index);
 extern "C" i32 NuMtlSetCurrentRenderPlane(i32 render_plane);
 
 struct numtl_s;
@@ -846,7 +846,7 @@ void WorldMap::InitializeLevel(WORLDINFO_s *world) {
         mtl994 = 0;
         NuSpecialFind(scene958, &sp, "circle_a", 0);
         if (NuSpecialExistsFn(&sp)) {
-            mtl994 = NuSpecialGetMtl(&sp, 0);
+            mtl994 = (numtl_s *)NuSpecialGetMtl(&sp, 0);
         }
         if (mtl998 != 0) {
             mtl998->tex_id = HiresTextureManager::m_oSingleton.GetTexture_Internal(

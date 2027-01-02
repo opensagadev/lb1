@@ -50,7 +50,7 @@ void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 void GameAnimSet_SetVisibility(struct GAMEANIMSET_s *set, i32 visibility);
 i32 GizmoBlowupGetTypeFromNameTableId(WORLDINFO_s *world, i32 id);
 extern "C" int sprintf(char *buf, const char *fmt, ...);
-extern "C" void NuSpecialSetVisibility(void *special_ptr, i32 visible);
+extern "C" void NuSpecialSetVisibility(nuhspecial_s *special, i32 visible);
 void *GameBufferAlloc(variptr_u *buf, variptr_u *buf_end, i32 size);
 struct GAMEANIMOBJPOOL_s;
 struct GAMEANIMSYS_s;
@@ -456,7 +456,7 @@ void GizTurrets_Reset(WORLDINFO_s *world, GIZTURRETSYS_s *system, void *progress
         if (set != NULL) {
             for (TurretResetObj *object = (TurretResetObj *)set->objects; object != NULL; object = object->next) {
                 if (object->data->kind == 3) {
-                    NuSpecialSetVisibility(object->special, turret->b5);
+                    NuSpecialSetVisibility((nuhspecial_s *)object->special, turret->b5);
                 }
             }
         }
@@ -1341,7 +1341,7 @@ i32 GizTurrets_Hit(WORLDINFO_s *world, GIZTURRET_s *turret, nuvec_s *hit_positio
             if (set != NULL) {
                 for (object = set->objects; object != NULL; object = object->next) {
                     if (object->data[1] == 3) {
-                        NuSpecialSetVisibility((char *)object + 4, 1);
+                        NuSpecialSetVisibility((nuhspecial_s *)((char *)object + 4), 1);
                     }
                 }
             }

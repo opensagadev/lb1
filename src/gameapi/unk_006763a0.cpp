@@ -99,7 +99,7 @@ int NuSpecialExistsFn(nuhspecial_s *sp);
 
 extern nugscn_s *things_scene;
 
-extern "C" void NuSpecialSetVisibility(void *special_ptr, int visible);
+extern "C" void NuSpecialSetVisibility(nuhspecial_s *special, i32 visible);
 
 void Puzzle_PreLoad(void *world_ptr, void *unused) {
     char name[0x20];
