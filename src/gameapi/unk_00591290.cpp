@@ -20,6 +20,7 @@ void Unk_00590bb0(void) {
 #include "basething_unk.h"
 #include "cslist_unk.h"
 #include <new>
+#include "../nu2api/numath/nuinline_unk.h"
 #include "memorymanager_unk.h"
 #include "rtlhelper_unk.h"
 #include <string.h>
