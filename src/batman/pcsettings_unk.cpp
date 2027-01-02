@@ -59,6 +59,9 @@ NUFPCOMJMP g_pcConfigKeywords[] = {
 i32 g_unk0094ab90 = 2; // config file version
 PCSettingsManager g_PCSettings;
 
+// Unreferenced.
+i32 g_unk0094b180[20] = {51, 50, 58, 60, 59, 0, 1, 0, 7, 9, 8, 0, 10, 11, 12, 13, 14, 0, 0, 0};
+
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 

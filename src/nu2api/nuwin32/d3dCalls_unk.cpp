@@ -21,6 +21,18 @@ struct CpuVendorWords {
 
 // Declared here so the extern "C" functions below name the C++ objects.
 u8 PCDeviceStateCacheEnabled = 1;
+
+// Unreferenced: a 640x480 screen quad.
+struct ScreenVertex_unk {
+    f32 x, y, z, rhw;
+    u32 colour;
+    f32 u, v;
+};
+
+ScreenVertex_unk g_unk0094d328[4] = {{0.0f, 0.0f, 0.01f, 0.1f, 0xffffffff, 0.0f, 0.0f},
+                                     {640.0f, 0.0f, 0.01f, 0.1f, 0xffffffff, 1.0f, 0.0f},
+                                     {0.0f, 480.0f, 0.01f, 0.1f, 0xffffffff, 0.0f, 1.0f},
+                                     {640.0f, 480.0f, 0.01f, 0.1f, 0xffffffff, 1.0f, 1.0f}};
 CpuVendorWords CpuVendorAmd = {1752462657, 1769238117, 1145913699};
 CpuVendorWords CpuVendorCyrix = {1769109827, 1936607608, 1684104564};
 CpuVendorWords CpuVendorName = {1061109567, 1061109567, 1061109567};

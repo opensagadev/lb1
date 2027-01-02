@@ -340,6 +340,12 @@ void CNuConsole::Unk0052e8c0() {
 
 CNuConsole g_nuConsole;
 
+// Unreferenced: corners of a cube from -1 to 1, then of one from z 0 to 1.
+f32 g_unk0094d100[8][4] = {{-1.0f, -1.0f, -1.0f, 1.0f}, {-1.0f, 1.0f, -1.0f, 1.0f}, {1.0f, 1.0f, -1.0f, 1.0f}, {1.0f, -1.0f, -1.0f, 1.0f},
+                           {-1.0f, -1.0f, 1.0f, 1.0f},  {-1.0f, 1.0f, 1.0f, 1.0f},  {1.0f, 1.0f, 1.0f, 1.0f},  {1.0f, -1.0f, 1.0f, 1.0f}};
+f32 g_unk0094d180[8][4] = {{-1.0f, -1.0f, 0.0f, 1.0f}, {-1.0f, 1.0f, 0.0f, 1.0f}, {1.0f, 1.0f, 0.0f, 1.0f}, {1.0f, -1.0f, 0.0f, 1.0f},
+                           {-1.0f, -1.0f, 1.0f, 1.0f}, {-1.0f, 1.0f, 1.0f, 1.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {1.0f, -1.0f, 1.0f, 1.0f}};
+
 CNuConsole::CNuConsole() {
     debug_enabled = 1;
     output_enabled = 0;
