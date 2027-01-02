@@ -264,11 +264,7 @@ extern u32 ShaderProgramHashPC[4];
 
 extern "C" {}
 
-class CRC16 {
-  public:
-    static u32 hash(const unsigned char *, i32);
-    static u32 hashInverse(const unsigned char *, i32);
-};
+#include "crc16_unk.h"
 
 struct Unk693ae0Key {
     u32 w0;

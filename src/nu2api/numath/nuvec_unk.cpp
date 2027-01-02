@@ -63,9 +63,7 @@ f32 FUN_006842e0(f32 x) {
 #include "nuvec4.h"
 #include <string.h>
 
-typedef struct NURAND {
-    int value;
-} NURAND;
+#include "nurand_unk.h"
 
 static f32 fetol = 0.01f;
 static int qseed = 0x1365;

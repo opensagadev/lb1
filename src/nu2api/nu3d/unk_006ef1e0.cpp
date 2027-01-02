@@ -284,23 +284,7 @@ struct NUMTL_PS {
 void NuShaderMtlDescInit(char *shader);
 typedef struct nuplane_s NUPLANE;
 
-struct NUPORTALSPHERE {
-    char pad0[0x10];
-};
-
-typedef struct NUGSCNROOM_s { // size 0x18
-    i16 *instance_indices;    // 0x00
-    NUPLANE *planes;          // 0x04
-    i16 *portal_indices;      // 0x08
-    i16 instance_count;       // 0x0c
-} NUGSCNROOM;
-
-typedef struct NUPORTAL_FRUSTUM {
-    f32 transposed_planes[32]; // 0x00
-    NUPLANE *planes;           // 0x80
-    char pad84[0x9c - 0x84];
-    i16 plane_count; // 0x9c
-} NUPORTAL_FRUSTUM;
+#include "nuportalscene_unk.h"
 
 struct PortalBox {
     f32 center[4];
@@ -316,13 +300,6 @@ struct PortalDisplayList {
     u8 *portal_visibility_overrides; // 0x88
 };
 
-struct PortalScene {
-    char pad0[0xf8];
-    NUPORTALSPHERE *portal_spheres; // 0xf8
-    PortalBox *portal_boxes;        // 0xfc
-    char pad100[0x110 - 0x100];
-    PortalDisplayList *display_list; // 0x110
-};
 struct Unk718b50Obj;
 i32 FUN_00718b50(f32 *center, f32 *extent, Unk718b50Obj *frustum);
 i32 clipTestSphere(NUPORTALSPHERE *sphere, NUPORTAL_FRUSTUM *frustum);

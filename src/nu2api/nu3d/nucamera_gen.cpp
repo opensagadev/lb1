@@ -1197,30 +1197,7 @@ void Unk_00716480(void) {
     g_unk029f2fb4 = 0;
 }
 
-// The six clip-plane tables from 0x29e2c70, saved as one block
-struct CameraClipPlanesBlock {
-    f32 m[0x54];
-};
-
-// TCS layout, from saga-pc CAMERA_SAVED_STATE
-struct CameraSavedState { // size 0x410
-    NUCAMERA camera;
-    NUMTX view;
-    NUMTX projection;
-    NUMTX screen;
-    NUMTX view_projection;
-    NUMTX view_projection_scissor;
-    NUMTX view_projection_viewport;
-    NUMTX viewport;
-    NUMTX view_projection_screen;
-    NUMTX projection_screen;
-    i32 effects;
-    f32 zx;
-    f32 zy;
-    f32 zxs;
-    f32 zys;
-    CameraClipPlanesBlock planes;
-};
+#include "nucamera_state_unk.h"
 
 extern CameraSavedState CameraSavedStates[16];
 struct numtx_s;

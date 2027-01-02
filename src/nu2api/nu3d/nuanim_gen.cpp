@@ -1853,14 +1853,7 @@ typedef struct NUPORTAL { // size 0x20
 } NUPORTAL;
 
 // TCS layout, from saga-pc nu2api/nu3d/nu3d_includes.h
-typedef struct NUPORTAL_FRUSTUM { // size 0xa0
-    f32 transposed_planes[32];    // 0x00
-    NUPLANE *planes;              // 0x80
-    NUVEC minimum;                // 0x84
-    NUVEC maximum;                // 0x90
-    i16 plane_count;              // 0x9c
-    i16 room_id;                  // 0x9e
-} NUPORTAL_FRUSTUM;
+#include "nuportalscene_unk.h"
 
 typedef struct NuPortalVisRoom { // size 0x18
     i16 *instance_indices;       // 0x00
@@ -1873,25 +1866,6 @@ typedef struct NuPortalVisRoom { // size 0x18
     u8 priority;                 // 0x14
     u8 unknown_15[3];            // 0x15
 } NuPortalVisRoom;
-
-// Partial view of the scene (TCS NUGSCN layout, offsets checked against
-// 0x731510, 0x731320 and 0x7310f0).
-typedef struct PortalScene {
-    char pad0[0x6c];
-    i32 max_portals;        // 0x6c
-    NUPORTAL *portals;      // 0x70
-    i32 num_rooms;          // 0x74
-    NuPortalVisRoom *rooms; // 0x78
-    char pad7c[0x9c - 0x7c];
-    NUPORTAL_FRUSTUM *portal_frusta[16]; // 0x9c
-    i32 num_portal_frusta;               // 0xdc
-    i32 camera_room;                     // 0xe0
-    i32 portal_depth;                    // 0xe4
-    char pade8[0xf0 - 0xe8];
-    i32 sphere_count;          // 0xf0
-    i32 portal_instance_count; // 0xf4
-    char *spheres;             // 0xf8
-} PortalScene;
 
 i32 NuPortalVisibility(PortalScene *scene);
 

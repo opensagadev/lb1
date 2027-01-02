@@ -9,6 +9,7 @@
 #include "../numath/nutrig_unk.h"
 #include "../numath/nuvec4_state.h"
 #include "pc/pc_types.h"
+#include "shader_object_unk.h"
 #include <stddef.h>
 #include <string.h>
 
@@ -63,14 +64,9 @@ static i32 Unk_006947d0(i32 *a, i32 *b) {
 
 void FUN_00693ae0(u32 *out, u32 a, u32 b);
 
-struct ShaderObjectKey {
-    u32 value; // 0x0
-    ShaderObjectKey(u32 a, u32 b);
-};
-
 ShaderObjectKey::ShaderObjectKey(u32 a, u32 b) {
-    Unk_006947c0((i32 *)&value);
-    FUN_00693ae0(&value, a, b);
+    Unk_006947c0((i32 *)&key);
+    FUN_00693ae0(&key, a, b);
 }
 
 #include "shader_builder_unk.h"
@@ -167,45 +163,21 @@ struct Unk_00694a40_s {
     i32 Get();
 };
 
-class HLSLShaderBuilder : public ShaderBuilderGen {
-  public:
-    HLSLShaderBuilder(VirtualStackAllocator &a) : ShaderBuilderGen(a, 0) {
-    }
-
-    virtual void buildHeader(const ShaderMtlDescFilter *filter, PreInterpretor &interp);
-    virtual void buildHeader(const nushadermtldesc_s *desc, PreInterpretor &interp);
-};
-
 i32 Unk_00694a40_s::Get() {
     return value >= 0;
 }
 
-// The vector iterators construct and destroy these with 0x694b40/0x694b50.
-class NuShaderObject { // size 0x5b0
-  public:
-    i32 state;
-    i32 refs; // 0x4
-    u32 key;  // 0x8
-    char pad[0x5ac - 0xc];
-    u32 flags; // 0x5ac
-    NuShaderObject();
-    ~NuShaderObject();
-    void InitHLSL(const u32 *key, i32 index, const char *vertex_source, i32 vertex_length, const char *pixel_source, i32 pixel_length,
-                  i32 version);
-    i32 GetMarker();
-};
-
 // Accessors in three layers, each calling the one below.
 static void NuShaderObjectBaseIncRef(NuShaderObject *shader) {
-    shader->refs++;
+    shader->ref_count++;
 }
 
 static i32 NuShaderObjectBaseGetRefCount(NuShaderObject *shader) {
-    return shader->refs;
+    return shader->ref_count;
 }
 
 static i32 NuShaderObjectBaseGetMarker(NuShaderObject *shader) {
-    return shader->state;
+    return shader->marker;
 }
 
 static u32 *NuShaderObjectBaseGetKeyAddress(NuShaderObject *shader) {
@@ -318,13 +290,6 @@ template <class T> class ShaderManagerTemplate {
 
     virtual void AdaptDescriptor(nushadermtldesc_s *shader_desc, numtl_s *mtl) {
     }
-};
-
-// from saga-pc nu3d/ShaderObjectKey.h: two words of the shader material
-// description from layer_flags on, passed by value.
-struct PC_SHADER_LAYER_WORD {
-    u32 flags;
-    u32 selectors;
 };
 
 class ShaderManagerHLSL : public ShaderManagerTemplate<NuShaderObject> {
@@ -571,7 +536,7 @@ ShaderManagerHLSL::ShaderManagerHLSL(VirtualStackAllocator &allocator) : a(0x100
 
 ShaderManagerHLSL::~ShaderManagerHLSL() {
     for (i32 i = 0; i < 1000; i++) {
-        if (slots[i].state >= 0) {
+        if (slots[i].marker >= 0) {
             FUN_00694630((Obj00694630 *)&slots[i]);
         }
     }
@@ -580,12 +545,6 @@ ShaderManagerHLSL::~ShaderManagerHLSL() {
 // from saga-pc nu3d/nushaderobject_access.h (AllocateSlot, a header template
 // member): the caller sees that `out_index` does not escape. Matched copy in
 // numath/nuvec4_unk.cpp.
-struct Unk00692ef0Mgr {
-    char pad0[4];
-    NuShaderObject slots[1000];
-    int cur; // 0x163784
-    Obj00694630 *Alloc(int *out_index);
-};
 
 inline Obj00694630 *Unk00692ef0Mgr::Alloc(int *out_index) {
     i32 i;

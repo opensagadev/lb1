@@ -2440,9 +2440,7 @@ void NuQFntSetMtx2d(VUFNT *font, NUMTX *matrix) {
 }
 
 // TCS layout, from saga-pc nu2api/numath/nurand.h
-typedef struct NURAND { // size 0x4
-    i32 value;          // 0x0
-} NURAND;
+#include "../numath/nurand_unk.h"
 
 extern NURAND texanim_rand;
 

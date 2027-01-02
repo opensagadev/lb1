@@ -133,24 +133,7 @@ void Unk_006f2ab0(i32 value) {
     PCClipExtentsEnabled = value;
 }
 
-struct CameraSavedState {
-    NUCAMERA camera;
-    NUMTX view;
-    NUMTX projection;
-    NUMTX screen;
-    NUMTX view_projection;
-    NUMTX view_projection_scissor;
-    NUMTX view_projection_viewport;
-    NUMTX viewport;
-    NUMTX view_projection_screen;
-    NUMTX projection_screen;
-    i32 effects;
-    f32 zx;
-    f32 zy;
-    f32 zxs;
-    f32 zys;
-    char pad2c0[0x150];
-};
+#include "nucamera_state_unk.h"
 
 extern CameraSavedState CameraSavedStates[];
 extern i32 g_unk029f2fb4;

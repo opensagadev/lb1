@@ -628,11 +628,7 @@ void NuPortalMaxDepth(NUGSCN *scene, i32 depth) {
 }
 
 // TCS layout, from saga-pc nu2api/nu3d/nuportal.h
-typedef struct NUPORTALSPHERE { // size 0x10
-    NUVEC center;               // 0x0
-    f32 radius;                 // 0xc
-} NUPORTALSPHERE;
-
+#include "nu3d/nuportalscene_unk.h"
 extern "C" i32 *NuPortalFrustumCount;
 
 static NUPORTAL_FRUSTUM *allocateFrustrum(i32 plane_count) {
@@ -667,21 +663,6 @@ NUPORTAL_FRUSTUM *copyFrustrum(NUPORTAL_FRUSTUM *source) {
     }
     return copy;
 }
-
-struct NUGSCNROOM_s {
-    i16 *instance_indices; // 0x00
-    NUPLANE *planes;       // 0x04
-    i16 *portal_indices;   // 0x08
-    i16 instance_count;    // 0x0c
-    u8 plane_count;        // 0x0e
-    u8 portal_count;       // 0x0f
-    u8 flags;              // 0x10
-    char pad11[3];
-    u8 priority; // 0x14
-    char pad15[3];
-};
-
-typedef NUGSCNROOM_s NUGSCNROOM;
 
 static i16 PortalPointInRoom(NUGSCNROOM *room, NUVEC *position) {
     f32 distance = 0.0f;
@@ -1221,7 +1202,7 @@ void NuRndrSphere(nuvec_s *center, f32 radius, i32 colour, f32 a);
 
 static void drawSceneSphere(PortalScene *scene, i32 sphere_index) {
     if (sphere_index != -1 && sphere_index < scene->sphere_count) {
-        char *sphere = scene->spheres + sphere_index * 16;
+        char *sphere = (char *)scene->portal_spheres + sphere_index * 16;
         NuRndrSphere((nuvec_s *)sphere, *(f32 *)(sphere + 0xc), 0x400000, 1.0f);
     }
 }

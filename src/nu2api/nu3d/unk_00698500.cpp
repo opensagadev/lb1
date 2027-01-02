@@ -8,21 +8,10 @@
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 #include "shader_builder_unk.h"
+#include "shader_nodes_unk.h"
 #include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
-
-struct ShaderConditionNode {
-    ShaderConditionNode *left;
-    ShaderConditionNode *right;
-    const char *token;
-};
-
-struct ShaderMacroDefinition {
-    char *name;
-    const char *value;
-    u8 constant;
-};
 
 int NuAToI(const char *s);
 
@@ -176,17 +165,7 @@ struct ShaderUniformRecord;
 ShaderUniformRecord *NuShaderUniformGetByString(const char *name);
 char *ShaderCloneArenaString(const char *source, VirtualStackAllocator *arena);
 
-struct ShaderSourceNode { // size 0x24
-    char pad0[0x24];
-    ShaderSourceNode(u32, i32, i32, const char *, i32, const char *, i32, i32) throw();
-};
 struct Unk00698420Entry;
-
-struct Unk00698420Table {
-    Unk00698420Entry *Find(const char *name, i32 key);
-    Unk00698420Entry *FindFlagged(const char *name);
-    void InsertSorted(Unk00698420Entry *entry);
-};
 
 // Node of the parsed shader source; the union members depend on kind.
 struct ShaderParserNode {
@@ -238,13 +217,6 @@ struct ShaderParserNode {
 };
 
 extern const char *g_unk00999c20[];
-
-struct Table698350 {
-    ShaderMacroDefinition *items[0x15e];
-    i32 count;
-    char pad57c[0xa38 - 0x57c];
-    char *pool;
-};
 
 static __forceinline char *PoolCopy698ae0(Table698350 *t, const char *s) {
     size_t n = strlen(s);

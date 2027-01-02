@@ -23,6 +23,7 @@
 #include "../nutex.h"
 #include "../shader_alloc_unk.h"
 #include "cd3dcore_pc_unk.h"
+#include "../shader_uniform_unk.h"
 #include "devicestatecache_unk.h"
 #include "pc_types.h"
 #include "pcdevice_pc_unk.h"
@@ -37,33 +38,7 @@ extern "C" void *NuShaderManagerRetrieveShader(const void *desc, const void *mat
 extern "C" void *NuShaderManagerRetrieveShaderVariant(const void *desc, const void *material, i32 variant);
 i32 FUN_007a4600(i32 a, i32 b);
 
-struct MtlShaderFlags1f0 {
-    u32 lo : 11;
-    u32 tex_units : 3;
-    u32 mid : 4;
-    u32 is_2d : 1;
-    u32 hi : 13;
-};
-
-// The fields of the material that NuMtlUpdatePS reads.
-struct MtlUpdateView {
-    char pad00[0x3c];
-    i32 f3c;
-    u32 flags40;
-    u32 flags44;
-    char pad48[0x74 - 0x48];
-    i16 tex_id;
-    char pad76[0x15c - 0x76];
-    u8 b15c;
-    char pad15d[0x1f0 - 0x15d];
-    MtlShaderFlags1f0 flags1f0;
-    i16 shader_id;
-    i16 shader_variant_id;
-    char pad1f8[0x270 - 0x1f8];
-    u32 flags270;
-    char pad274[0x2bc - 0x274];
-    i32 f2bc;
-};
+#include "../mtlupdate_unk.h"
 
 extern "C" void NuMtlUpdatePS(NUMTL *material) {
     MtlUpdateView *mtl = (MtlUpdateView *)material;
@@ -254,17 +229,6 @@ extern i32 g_unk029dbd88;
 extern i32 g_unk029dbd5c;
 
 extern i32 g_unk029dbd58;
-
-typedef struct ShaderUniformRecord { // size 0x5c
-    const char *vertex_name;         // 0x00
-    const char *fragment_name;       // 0x04
-    i32 value_count;                 // 0x08
-    i32 register_count;              // 0x0c
-    i32 stage_mask;                  // 0x10
-    i32 register_index;              // 0x14
-    i32 binding_scope;               // 0x18
-    f32 values[16];                  // 0x1c
-} ShaderUniformRecord;
 
 extern ShaderUniformRecord ShaderUniformRecords[118];
 

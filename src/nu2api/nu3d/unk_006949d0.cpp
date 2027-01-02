@@ -59,23 +59,7 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 struct numtl_s;
 
-struct PC_SHADER_PARAMETER_LOCAL {
-    i16 register_index;
-    u16 unknown_02;
-    u32 metadata;
-    PC_SHADER_PARAMETER_LOCAL *next;
-    void SetValuesByType(i32 first_element, i32 count, const f32 *values);
-    void SetTransposedMatrixValues(i32 first_element, i32 count, const f32 *values);
-    void SetValues(i32 first_element, i32 count, const f32 *values);
-    void SetClassValues(i32 first_element, i32 count, const f32 *values);
-    void SetMatrixValues(i32 first_element, i32 count, const f32 *values);
-    void FUN_00694380(i32 first_element, i32 count, const f32 *values);
-};
-
-struct ShaderParamTableView {
-    char pad0[0x1c];
-    PC_SHADER_PARAMETER_LOCAL params[1];
-};
+#include "shader_param_unk.h"
 
 void PC_SHADER_PARAMETER_LOCAL::SetValuesByType(i32 first_element, i32 count, const f32 *values) {
     PC_SHADER_PARAMETER_LOCAL *p = this;

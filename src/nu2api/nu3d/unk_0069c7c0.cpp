@@ -19,9 +19,7 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 #define SHADER_FILTER_LAYER_BIT(filter, bit) ((filter)->variant10 == 0 ? ((filter)->desc->layer_flags >> (bit)) & 1 : 0)
 
-struct LayerCheck {
-    bool Check(i32 idx);
-};
+#include "layercheck_unk.h"
 
 bool PC_SHADER_MATERIAL_FILTER::LacksVariantAndLayerFlag12() const {
     i32 flagged = variant10 != 0 || variant16 != 0 || (desc->layer_flags & 0x1000) != 0;
@@ -30,15 +28,7 @@ bool PC_SHADER_MATERIAL_FILTER::LacksVariantAndLayerFlag12() const {
 
 struct numtl_s;
 
-class ShaderCompilerParser { // size 0x45c
-  public:
-    ShaderCompilerParser();
-    ~ShaderCompilerParser();
-    void SetIncludeDirectories(const char *src);
-    ShaderParserNode *Parse(ShaderCompilerBufferAllocator *input, i32 offset, u8 emit, VirtualStackAllocator *memory);
-
-    u8 data[0x45c];
-};
+#include "shader_compiler_unk.h"
 
 extern "C" struct NUDATHDR *NuDatGet(void);
 extern "C" void *NuDatSet(void *header);
@@ -52,13 +42,6 @@ bool ShaderNextDirectory(const char *list, i32 *position, char *entry);
 // extern declaration gives another argument order.
 static void Unk_0069a920(...) {
 }
-
-class HLSLShaderBuilder : public ShaderBuilderGen {
-  public:
-    // MSVC lays overloaded virtuals out in reverse: desc is slot 5, filter 6.
-    virtual void buildHeader(ShaderMtlDescFilter const *filter, PreInterpretor &interp);
-    virtual void buildHeader(nushadermtldesc_s const *desc, PreInterpretor &interp);
-};
 
 bool ShaderBuilderGen::compileInto(const char *src, i32 len) {
     parsed_source = loadShaderGraphFromString(src, len, &source_buffer, 0x10400, &parser_memory);
