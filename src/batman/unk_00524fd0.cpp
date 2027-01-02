@@ -2,6 +2,7 @@
 // copies (the functions after them are not matched yet).
 
 #include "../nu2api/nu3d/pc/pc_types.h"
+#include "../nu2api/nu3d/pc/cd3dcore_pc_unk.h"
 #include "../nu2api/nu3d/pc/pcframestats.h"
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nuapi_unk.h"
@@ -9,6 +10,7 @@
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/nustream/nustreamprocess_unk.h"
+#include "pc/nukeyboard_pc_unk.h"
 #include "pcsettings_unk.h"
 #include <stdarg.h>
 #include <stdlib.h>
@@ -28,10 +30,6 @@ u8 g_unk009d00d0 = 0;
 
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
-class CD3DCore {
-  public:
-    void PreInitialize();
-};
 struct NUPAD;
 
 struct CD3DCoreGrab;
@@ -731,11 +729,6 @@ extern "C" i32 NuInitHardware(VARIPTR *buffer, VARIPTR *end, ...) {
     bgProcInit();
     return 1;
 }
-
-struct NuKeyboardOwner {
-    u8 pad0[0x10];
-    u8 device_present[0x10]; // 0x10
-};
 
 extern NuKeyboardOwner nu_keyboard_owner;
 

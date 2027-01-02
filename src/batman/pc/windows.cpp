@@ -2,6 +2,7 @@
 
 #include "../../nu2api/nu3d/pc/pc_types.h"
 #include "../../nu2api/nucore/common.h"
+#include "nukeyboard_pc_unk.h"
 #include "../../nu2api/nucore/nustring.h"
 #include "../../nu2api/numath/nuinline_unk.h"
 #include "../../nu2api/numath/nutrig_unk.h"
@@ -610,14 +611,9 @@ struct Unk0051e8d0 {
     void Reset();
 };
 
-struct NuKeyboardOwner {
-    u8 pad0[0x48];
-    NuKeyboardOwner();
-
-    ~NuKeyboardOwner() {
-        ((Unk0051e8d0 *)this)->Reset();
-    }
-};
+inline NuKeyboardOwner::~NuKeyboardOwner() {
+    ((Unk0051e8d0 *)this)->Reset();
+}
 
 extern i32 g_unk00ad21bc;
 struct HINSTANCE__;

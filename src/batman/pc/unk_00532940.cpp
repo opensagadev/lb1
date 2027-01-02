@@ -9,6 +9,7 @@
 #include "../../nu2api/nucore/nustring.h"
 #include "../../nu2api/numath/nuinline_unk.h"
 #include "../pcsettings_unk.h"
+#include "../../nu2api/nu3d/pc/cd3dcore_pc_unk.h"
 
 struct NUTIME_ {
     u32 low;
@@ -294,12 +295,6 @@ struct Unk532ec0Option {
 struct Unk532ec0Message {
     i32 type;
     const char *text;
-};
-
-struct CD3DCore {
-    void SetNextDisplayMode(u32 width, u32 height, u32 depth);
-    i32 HaveVideoChangesPending();
-    void BuildDeviceFromResolution(i32 flag);
 };
 
 extern "C" const Unk532ec0Option *oaGetNextOption();

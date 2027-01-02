@@ -3,6 +3,7 @@
 
 #include "../batman/pcsettings_unk.h"
 #include "../nu2api/nu3d/pc/pc_types.h"
+#include "../nu2api/nu3d/pc/cd3dcore_pc_unk.h"
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/numem.h"
 #include "../nu2api/nucore/nustring.h"
@@ -1546,17 +1547,6 @@ MENU *NewMenuBatte(i32 menu_id, i32 menu_y, i32 unused);
 
 extern i32 MenuVideoConfirmWait;
 extern f32 MenuVideoConfirmDuration;
-
-struct CD3DCore {
-    i32 HaveVideoChangesPending();
-    void FUN_0052a870();
-    void FUN_0052a980();
-    void FUN_0052aa90();
-    void FUN_0052ab00();
-    void FUN_0052ab70();
-    void SetNextDisplayMode(unsigned int width, unsigned int height, unsigned int depth);
-    void BuildDeviceFromResolution(i32 reposition);
-};
 
 struct CD3DCoreRes : CD3DCore {
     void FUN_0052e210();

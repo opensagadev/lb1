@@ -2,6 +2,7 @@
 
 #include "../nu2api_types.h"
 #include "../nu3d/pc/devicestatecache_unk.h"
+#include "../nu3d/pc/cd3dcore_pc_unk.h"
 #include "../nu3d/pc/pc_types.h"
 #include "../nu3d/pc/pcframestats.h"
 #include "../nucore/common.h"
@@ -96,13 +97,6 @@ __declspec(noinline) void PC_DEVICE_STATE_CACHE::Invalidate() {
     render_states[10] = -1;
     render_states[11] = -1;
 }
-
-class CD3DCore {
-  public:
-    void FUN_0052af40();
-    i32 FUN_0052af90();
-    void SetViewport(const D3DVIEWPORT9 *vp);
-};
 
 struct Unk_0052fe40_s {
     i32 value; // 0x0

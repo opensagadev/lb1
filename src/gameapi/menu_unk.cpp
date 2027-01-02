@@ -10,6 +10,7 @@ void Unk_006bebf0(void) {
 
 #include "../batman/pcsettings_unk.h"
 #include "../nu2api/nu3d/pc/pc_types.h"
+#include "../nu2api/nu3d/pc/pcbackend_pc_unk.h"
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nuapi_unk.h"
 #include "../nu2api/nucore/nustring.h"
@@ -217,21 +218,6 @@ struct PC_DISPLAY_MODE {
 };
 
 // TCS layout; only the fields the functions below read are kept.
-struct PC_DEVICE_BACKEND {
-    u8 unk_00[0x61c];
-    PC_DISPLAY_MODE *display_modes; // 0x61c
-    u8 unk_620[0x1c];
-    u8 multisample_enabled;     // 0x63c
-    u8 pad63d[3];               // 0x63d
-    i32 multisample_quality[5]; // 0x640
-
-    bool SupportsMultisample(i32 type) {
-        return multisample_enabled && multisample_quality[type] != -1;
-    }
-
-    PC_DISPLAY_MODE *GetDisplayMode(i32 index);
-    u8 SupportsAnyMultisample();
-};
 
 // name is a pairing hint (saga-pc-guess): verify
 PC_DISPLAY_MODE *PC_DEVICE_BACKEND::GetDisplayMode(i32 index) {

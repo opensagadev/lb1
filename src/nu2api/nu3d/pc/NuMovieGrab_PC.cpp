@@ -1406,10 +1406,6 @@ extern void (*g_unk029dbd08)(void);
 void FUN_00530330();
 extern "C" void PcInputEndFrame(void);
 
-struct CD3DCorePresent {
-    void FUN_0052e150(const RECT *a, const RECT *b, HWND c, const RGNDATA *d);
-};
-
 void NudxInput_Clearflags(void);
 void NuPostFiltersResetAll(void);
 void Unk_00720770(void);

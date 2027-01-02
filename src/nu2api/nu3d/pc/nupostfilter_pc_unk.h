@@ -48,24 +48,4 @@ struct PC_EFFECT_TEXTURE {
     i32 stamp;
 };
 
-// A render-target attachment (unknown class name) embedded in the PC filters.
-struct PC_EFFECT_SURFACE { // size 0x1c
-    PC_EFFECT_TEXTURE *texture;
-    u8 owns_texture;
-    u8 pad5[3];
-    PC_SURFACE_OBJ *surface;
-    u16 level;
-    u8 padE[2];
-    i32 face;
-    u16 width;
-    u16 height;
-    i16 registry_index; // 0x18
-    u8 pad1a[2];
-    PC_EFFECT_SURFACE();
-    ~PC_EFFECT_SURFACE();
-    void Reset();
-    void Set(PC_EFFECT_TEXTURE *tex, u32 lvl, char owns);
-    void CopyFrom(PC_EFFECT_SURFACE *source);
-    static void ReleaseResources();
-    static void RestoreResources();
-};
+#include "effectsurface_pc_unk.h"

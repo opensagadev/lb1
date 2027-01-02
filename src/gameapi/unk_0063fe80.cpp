@@ -9,6 +9,7 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "apichar_unk.h"
 #include "collection_unk.h"
+#include "../nu2api/nu3d/pc/pcbackend_pc_unk.h"
 #include <new>
 #include "fadesys_unk.h"
 #include "gameapi_types.h"
@@ -456,9 +457,6 @@ extern TIMER g_unk00a94ff0;
 struct OPTIONSSAVE_s;
 extern OPTIONSSAVE_s *Game_OptionsSave;
 
-struct PC_DEVICE_BACKEND {
-    f32 GetActiveAspect();
-};
 struct CD3DCoreGrab;
 extern CD3DCoreGrab g_d3dCoreGrab;
 

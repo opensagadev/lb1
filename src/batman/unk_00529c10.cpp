@@ -3,8 +3,11 @@
 
 #include "../nu2api/nu2api_types.h"
 #include "../nu2api/nu3d/nu3d_types.h"
+#include "../nu2api/nu3d/pc/cd3dcore_pc_unk.h"
 #include "../nu2api/nucore/common.h"
 #include "batman_types.h"
+#include "../nu2api/nu3d/pc/effectsurface_pc_unk.h"
+#include "pc/nukeyboard_pc_unk.h"
 #include <stddef.h>
 
 extern "C" void NuMemFreeFn(void *ptr, const char *file, int line);
@@ -16,16 +19,6 @@ void NudxFw_ReleaseThumbnailScreenshotData() {
     g_unk009d48fc = 0;
     g_unk009d4900 = 0;
 }
-
-struct NuKeyboardOwner {
-    void Shutdown();
-};
-
-class CD3DCore {
-  public:
-    void FUN_0052c140();
-    void FUN_0052d010();
-};
 
 extern CNuConsole g_nuConsole;
 extern NuKeyboardOwner nu_keyboard_owner;
@@ -47,9 +40,6 @@ struct Unk529c70Obj {
     virtual void m3(int a, int b);
 };
 
-struct PC_EFFECT_SURFACE {
-    static void RestoreResources();
-};
 class NuPostFilterGen;
 extern NuPostFilterGen *g_unk029f2e18;
 extern i32 PS2_REZ_W;

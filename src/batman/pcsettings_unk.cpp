@@ -2,6 +2,7 @@
 
 #include "pcsettings_unk.h"
 #include "../nu2api/nu3d/pc/pc_types.h"
+#include "../nu2api/nu3d/pc/cd3dcore_pc_unk.h"
 #include "../nu2api/nucore/nuapi_unk.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/nufile/nufpar.h"
@@ -82,10 +83,6 @@ u8 PCSettingsManager::FUN_005240e0(i32 mode) {
     }
     return result;
 }
-
-struct CD3DCore {
-    i32 DetermineNominalAspectRatio(unsigned int width, unsigned int height) const;
-};
 
 extern CD3DCoreGrab g_d3dCoreGrab;
 
