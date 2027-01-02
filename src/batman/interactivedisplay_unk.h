@@ -44,6 +44,9 @@ class InteractiveDisplay {
     virtual i32 IsCameraTransitioning() const;                               // 21
 
     // The colour scaled by the material's; a dynamic material's only with force.
+#ifdef MAKECOLOUR32_IN_LEVELS
+    static u32 MakeColour32(u8 r, u8 g, u8 b, u8 a, numtl_s *mtl, i32 force);
+#else
     static u32 MakeColour32(u8 r, u8 g, u8 b, u8 a, numtl_s *mtl, i32 force) {
         i32 dyn = DynamicMaterialManager::IsDynamicMaterial(mtl);
         if (mtl != 0 && (!dyn || force != 0)) {
@@ -53,6 +56,7 @@ class InteractiveDisplay {
         }
         return ((u32)a << 24) | ((u32)b << 16) | ((u32)g << 8) | r;
     }
+#endif
 
     static void *GetFirstSpecialMaterial(nugscn_s *scene, char *name);
     void RenderSquare(const VuVec &pos, f32 size, const u32 &colour, numtl_s *mtl, f32 depth) const;

@@ -1,6 +1,8 @@
 // batman/pccontrol_unk.cpp: the PC control screen, the first object linked;
 // file name unproven.
 
+// The original has VuVec's and VuMtx's constructors ahead of the prim helpers.
+#define NUINLINE_PRIM_LATER
 #include "pccontrol_unk.h"
 #include "../nu2api/nu3d/nu3d_types.h"
 #include "../nu2api/nu3d/numtl.h"
@@ -9,6 +11,7 @@
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvecclass_unk.h"
+#include "../nu2api/numath/nuinline_prim_unk.h"
 
 // TCS layout, from saga-pc gameapi/apitext.h
 struct PC_CONTROL_TEXT { // size 0x128

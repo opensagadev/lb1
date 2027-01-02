@@ -1,13 +1,31 @@
 // batman/pc/d3dCore.cpp (leaked __FILE__ anchor 0x0052bbd0). CNuConsole
 // lives in another TU: PreInitialize does not know ExitNow never returns.
 
+#include "../../nu2api/nucore/common.h"
+#include <math.h>
+
+// Above the other includes: the original has these ahead of the header statics.
+f32 FUN_00529d70(f32 x) {
+    return cosf(x);
+}
+
+f32 FUN_00529d90(f32 x) {
+    return sinf(x);
+}
+
+static void Unk_00529db0(...) {
+}
+
+static void Unk_00529dc0(...) {
+}
+
+// SupportsMultisample is defined below: the original's copy is in the middle of this file.
+#define SUPPORTSMULTISAMPLE_IN_D3DCORE
 #include "../../nu2api/nu3d/pc/pc_types.h"
 #include "../../nu2api/nu3d/pc/pcbackend_pc_unk.h"
 #include "../../nu2api/nu3d/pc/effectsurface_pc_unk.h"
-#include "../../nu2api/nucore/common.h"
 #include "../../nu2api/nucore/nuapi_unk.h"
 #include "../../nu2api/nucore/numem.h"
-#include <math.h>
 #include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
@@ -41,20 +59,6 @@ __declspec(align(16)) Unk52c210Vec4 g_unk0094d200[8] = {
     {{-0.5f, -0.5f, -0.5f}, 1.0f}, {{-0.5f, 0.5f, -0.5f}, 1.0f}, {{0.5f, 0.5f, -0.5f}, 1.0f}, {{0.5f, -0.5f, -0.5f}, 1.0f},
     {{-0.5f, -0.5f, 0.5f}, 1.0f},  {{-0.5f, 0.5f, 0.5f}, 1.0f},  {{0.5f, 0.5f, 0.5f}, 1.0f},  {{0.5f, -0.5f, 0.5f}, 1.0f}};
 void (*g_unk009d496c)(D3DPRESENT_PARAMETERS *parameters) = 0;
-
-f32 FUN_00529d70(f32 x) {
-    return cosf(x);
-}
-
-f32 FUN_00529d90(f32 x) {
-    return sinf(x);
-}
-
-static void Unk_00529db0(...) {
-}
-
-static void Unk_00529dc0(...) {
-}
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 static f32 NuSinApprox(i32 angle);
@@ -460,6 +464,10 @@ struct Unk_0052a210_s {
 
 i32 Unk_0052a210_s::Get() {
     return value == 0;
+}
+
+inline bool PC_DEVICE_BACKEND::SupportsMultisample(i32 type) {
+    return multisample_enabled && multisample_quality[type] != -1;
 }
 
 struct Unk_0052a250_s {

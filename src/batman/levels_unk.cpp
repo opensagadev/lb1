@@ -1,6 +1,8 @@
 
 // batman/, per-level files unknown: small level Init/Reset functions.
 
+// MakeColour32 is defined below: the original's copy is in the middle of this file.
+#define MAKECOLOUR32_IN_LEVELS
 #include "levels_unk.h"
 #include "../gameapi/anim_unk.h"
 #include "../gameapi/apichar_unk.h"
@@ -172,6 +174,16 @@ extern "C" void *NuSpecialGetMtl(nuhspecial_s *special, int index);
 
 numtl_s *FUN_00512ca0(nuhspecial_s *special) {
     return (numtl_s *)NuSpecialGetMtl(special, 0);
+}
+
+inline u32 InteractiveDisplay::MakeColour32(u8 r, u8 g, u8 b, u8 a, numtl_s *mtl, i32 force) {
+    i32 dyn = DynamicMaterialManager::IsDynamicMaterial(mtl);
+    if (mtl != 0 && (!dyn || force != 0)) {
+        r = (u8)(i32)(mtl->diffuse_r * (f32)r);
+        g = (u8)(i32)(mtl->diffuse_g * (f32)g);
+        b = (u8)(i32)(mtl->diffuse_b * (f32)b);
+    }
+    return ((u32)a << 24) | ((u32)b << 16) | ((u32)g << 8) | r;
 }
 
 struct Unk_00512df0_s {

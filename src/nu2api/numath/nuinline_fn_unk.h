@@ -157,17 +157,12 @@ static f32 NuVecDotInline(f32 *a, f32 *b) {
     return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 }
 
-// 33 bytes, v in eax; name unproven.
-static f32 NuVecMagSqrInline(f32 *v) {
-    return v[0] * v[0] + v[1] * v[1] + v[2] * v[2];
-}
-
-// NuFsqrt is declared in nufloat.h.
-
-// 46 bytes, v in eax; name unproven.
-static f32 NuVecMagInline(f32 *v) {
-    return NuFsqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
-}
+#ifdef NUVECMAG_INLINES_LATER // unk_004f6ca0.cpp includes them further down
+static f32 NuVecMagSqrInline(f32 *v);
+static f32 NuVecMagInline(f32 *v);
+#else
+#include "nuinline_mag_unk.h"
+#endif
 
 #ifdef NU3D_INLINES
 static void NuVec4AbsPrivate(f32 *out, const f32 *in) {

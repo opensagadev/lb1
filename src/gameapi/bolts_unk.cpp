@@ -874,32 +874,14 @@ struct NETMESSAGE_DATA {
     u32 references; // 0x4b0
 
     u8 *GetBytes();
-
-    NETMESSAGE_DATA *AcquireFirstReference() {
-        references = 1;
-        return this;
-    }
-
-    void DropReference() {
-        if (references > 1) {
-            references = references - 1;
-        } else {
-            references = 0;
-        }
-    }
+    NETMESSAGE_DATA *AcquireFirstReference();
+    void DropReference();
 };
 
 struct NETMESSAGE_POOL {
     NETMESSAGE_DATA items[4];
 
-    NETMESSAGE_DATA *Allocate() {
-        for (NETMESSAGE_DATA *p = items; p != items + 4; p++) {
-            if (!(p->references > 0u)) {
-                return p->AcquireFirstReference();
-            }
-        }
-        return 0;
-    }
+    NETMESSAGE_DATA *Allocate();
 };
 // Defined in batman/unk_004db8b0.cpp.
 extern struct MessageDataPool g_unk009ca360;
@@ -909,17 +891,8 @@ struct NETMESSAGE {
     u32 read;              // 0x4
     u32 write;             // 0x8
 
-    NETMESSAGE(u32 offset) {
-        data = ((NETMESSAGE_POOL *)&g_unk009ca360)->Allocate();
-        read = offset;
-        write = offset;
-    }
-
-    ~NETMESSAGE() {
-        if (data != 0) {
-            data->DropReference();
-        }
-    }
+    NETMESSAGE(u32 offset);
+    ~NETMESSAGE();
 
     void Write16(const u16 &value);
     void Write32(const i32 &value);
@@ -1870,6 +1843,41 @@ i32 Bolt_HitGameObject(BOLT *bolt, struct BoltObj_s *object, NUVEC *points, NUVE
 i32 Bolt_HitGameObjects(BOLT *bolt, NUVEC *points, NUVEC *minimum, NUVEC *maximum, f32 radius, u8 *hit_flags);
 
 void Bolt_HitGameObjectRC(NETMESSAGE &message);
+
+// Defined here, not in their classes: the original has their copies behind BoltTypes_Configure.
+inline NETMESSAGE_DATA *NETMESSAGE_DATA::AcquireFirstReference() {
+    references = 1;
+    return this;
+}
+
+inline NETMESSAGE_DATA *NETMESSAGE_POOL::Allocate() {
+    for (NETMESSAGE_DATA *p = items; p != items + 4; p++) {
+        if (!(p->references > 0u)) {
+            return p->AcquireFirstReference();
+        }
+    }
+    return 0;
+}
+
+inline NETMESSAGE::NETMESSAGE(u32 offset) {
+    data = ((NETMESSAGE_POOL *)&g_unk009ca360)->Allocate();
+    read = offset;
+    write = offset;
+}
+
+inline void NETMESSAGE_DATA::DropReference() {
+    if (references > 1) {
+        references = references - 1;
+    } else {
+        references = 0;
+    }
+}
+
+inline NETMESSAGE::~NETMESSAGE() {
+    if (data != 0) {
+        data->DropReference();
+    }
+}
 
 i32 Bolt_HitGameObject(BOLT *bolt, struct BoltObj_s *object, NUVEC *points, NUVEC *minimum, NUVEC *maximum, f32 radius, u8 *hit_flags) {
     NUVEC center = ((GameObject_s *)object)->collision_position;
