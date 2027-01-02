@@ -3,17 +3,8 @@
 
 #include "../nu2api_types.h"
 #include "../nucore/common.h"
+#include "pc/d3dxshader_unk.h"
 #include <string.h>
-
-struct D3dxUnknown {
-    virtual long __stdcall QueryInterface(const void *iid, void **object);
-    virtual u32 __stdcall AddRef();
-    virtual u32 __stdcall Release();
-};
-
-struct D3dxBuffer : public D3dxUnknown {
-    virtual void *__stdcall GetBufferPointer();
-};
 
 struct ID3DXConstantTable : public D3dxUnknown {};
 
@@ -112,9 +103,6 @@ struct PCShaderObjectView {
     IDirect3DPixelShader9 *pixel_shader;   // 0x5a8
 };
 
-extern "C" long __stdcall D3DXCompileShader(const char *source, u32 length, const void *defines, void *include, const char *function_name,
-                                            const char *profile, u32 flags, D3dxBuffer **shader, D3dxBuffer **errors,
-                                            ID3DXConstantTable **constants);
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 extern "C" void PCDeviceCreateVertexShader(const unsigned long *function, IDirect3DVertexShader9 **shader);
 extern "C" void PCDeviceCreatePixelShader(const unsigned long *function, IDirect3DPixelShader9 **shader);

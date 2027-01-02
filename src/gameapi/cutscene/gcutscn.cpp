@@ -22,8 +22,6 @@
 #include <stddef.h>
 #include <string.h>
 
-typedef void (*GCutsceneCallback)(void *);
-
 typedef union DWA_CURVE_CELL { // size 0x4
     f32 constant;
     void *encoded;
@@ -835,8 +833,6 @@ i32 instNuGCutSceneCharGetStartMtx(instnugcutscene_s *owner, char *name, numtx_s
 }
 
 // gameapi/cutscene/gcutscn.cpp: certain range 0x006c9c70..0x006ceec0.
-
-typedef void (*GCutsceneItemCallback)(int index, instnugcutscene_s *cs, float t, void *user);
 
 extern GCutsceneItemCallback g_cutsceneCallback_ad7590;
 

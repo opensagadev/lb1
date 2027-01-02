@@ -90,8 +90,7 @@ struct Unk5e22a0;
 typedef i32 (*Unk5e2200Cb)(AIPATHCNXHELPER_s *, Unk5e22a0 *, i32, u8, u8);
 static i32 FUN_00411890(GameObject_s *o);
 i32 FUN_0044c150(GameObject_s *object, AIPATHNODE_s *node, i32 tightrope, i32 (*callback)(GameObject_s *));
-struct AIPATHCNXHELPER_s *FUN_005e2200(AIPATHCNXHELPERSYS_s *t, struct Ai445Obj *p_, i32 id, u8 a, u8 b,
-                                       i32 (*)(struct AIPATHCNXHELPER_s *, struct Unk5e22a0 *, i32, u8, u8));
+struct AIPATHCNXHELPER_s *FUN_005e2200(AIPATHCNXHELPERSYS_s *t, struct Ai445Obj *p_, i32 id, u8 a, u8 b, Unk5e2200Cb cb);
 i32 FUN_005e22a0(struct Ai445Obj *p_, u8 v);
 i32 BugPitPosInCylinder(nuvec_s *pos, AIPATHNODE_s *cyl);
 i32 StartBigJump(GameObject_s *, nuvec_s *, i32, f32, f32, i32, i32);

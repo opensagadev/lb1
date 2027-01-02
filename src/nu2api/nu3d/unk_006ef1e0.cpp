@@ -889,7 +889,7 @@ void NuMtxSetTranslation(numtx_s *m, nuvec_s *v);
 void NuMtxGetTranslation(numtx_s *m, nuvec_s *t);
 
 extern void (**CurrentItemTable)(void *);
-void NuDisplayListExecute(struct nudisplaylistitem_s *item, void (**)(void *));
+void NuDisplayListExecute(struct nudisplaylistitem_s *item, void (**handlers)(void *));
 
 void FUN_006eb890(void);
 void FUN_007329f0(int a, int b);

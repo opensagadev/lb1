@@ -944,22 +944,16 @@ static void Unk_004f5150(i32 idx, ShObj *obj, f32 t) {
     }
 }
 
-void GCutsceneSetCallback_ad7590(void (*)(i32, struct instnugcutscene_s *, f32, void *));
-void GCutsceneSetCallback_ad7598(void (*)(void *));
-void GCutsceneSetCallback_ad759c(void (*)(void *));
-void GCutsceneSetCallback_ad75a4(void (*)(void *));
-void GCutsceneSetCallback_ad75a8(void (*)(void *));
-void GCutsceneSetCallback_ad75b4(void (*)(void *));
 struct cut_load_character_s;
 struct cut_load_character_instance_s;
 extern void CutScene_CreateCharacterInstance(cut_load_character_s *, cut_load_character_instance_s *);
 extern void CutScene_ResetCharacters(struct instnugcutscene_s *);
 
 static void FUN_004f53f0(void) {
-    GCutsceneSetCallback_ad7590((void (*)(i32, struct instnugcutscene_s *, f32, void *))((void *)Unk_004f5150));
-    GCutsceneSetCallback_ad759c((void (*)(void *))((void *)Unk4f5000));
-    GCutsceneSetCallback_ad75a8((void (*)(void *))((void *)CutScene_CreateCharacterInstance));
-    GCutsceneSetCallback_ad75a4((void (*)(void *))((void *)CutScene_ResetCharacters));
+    GCutsceneSetCallback_ad7590((GCutsceneItemCallback)((void *)Unk_004f5150));
+    GCutsceneSetCallback_ad759c((GCutsceneCallback)((void *)Unk4f5000));
+    GCutsceneSetCallback_ad75a8((GCutsceneCallback)((void *)CutScene_CreateCharacterInstance));
+    GCutsceneSetCallback_ad75a4((GCutsceneCallback)((void *)CutScene_ResetCharacters));
     GCutsceneSetCallback_ad7598(0);
     GCutsceneSetCallback_ad75b4(0);
 }

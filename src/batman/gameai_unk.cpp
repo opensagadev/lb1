@@ -752,8 +752,8 @@ struct Ai445Obj {
 
 void GameObjectSetCanUse(GameObject_s *object, void *target, u8 action, u8 action2, f32 parameter);
 struct Unk5e22a0;
-extern "C++" AIPATHCNXHELPER_s *FUN_005e2200(AIPATHCNXHELPERSYS_s *t, Ai445Obj *p, i32 id, u8 a, u8 b,
-                                             i32 (*cb)(AIPATHCNXHELPER_s *, Unk5e22a0 *, i32, u8, u8));
+typedef i32 (*Unk5e2200Cb)(AIPATHCNXHELPER_s *, Unk5e22a0 *, i32, u8, u8);
+extern "C++" AIPATHCNXHELPER_s *FUN_005e2200(AIPATHCNXHELPERSYS_s *t, Ai445Obj *p, i32 id, u8 a, u8 b, Unk5e2200Cb cb);
 extern "C++" i32 FUN_005e22a0(Ai445Obj *p, u8 v);
 
 // Local views of APIOBJECT and its AI packet for the 2D creature separation
