@@ -153,7 +153,7 @@ i32 AddFiniteShotPART(i32 effect, nuvec_s *position, i32 count);
 
 void edpartStartPage(char page);
 
-void FUN_005f7b00(WORLDINFO_s *a) {
+void Parts_Start(WORLDINFO_s *a) {
     if (a->page_part != -1) {
         edpartStartPage((char)a->page_part);
     }
@@ -161,7 +161,7 @@ void FUN_005f7b00(WORLDINFO_s *a) {
 
 void edpartStopPage(char page);
 
-void FUN_005f7b20(WORLDINFO_s *a) {
+void Parts_Stop(WORLDINFO_s *a) {
     if (a->page_part != -1) {
         edpartStopPage((char)a->page_part);
     }
@@ -267,7 +267,7 @@ i32 PartDraw_Flickerer(PART_s *part) {
 
 i32 LineIntersectSphere(nuvec_s *origin, nuvec_s *direction, nuvec_s *center, f32 radius_squared, f32 *distance_squared);
 
-Part8380 *FUN_005f7d60(void *owner, nuvec_s *position, f32 radius, u32 flags, f32 range) {
+Part8380 *FindIncomingPart(void *owner, nuvec_s *position, f32 radius, u32 flags, f32 range) {
     f32 radius_squared = radius * radius;
     Part8380 *nearest = 0;
     Part8380 *part = (Part8380 *)Part;

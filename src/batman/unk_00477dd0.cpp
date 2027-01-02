@@ -15,7 +15,7 @@ struct Unk5cc8e0Obj;
 i32 PlayerToggle_UpdateHint(HINT_s *hint);
 i32 FUN_005aae60(void);
 i32 FUN_00649e90(void);
-i32 Unk_004f0a70(i16 *type);
+i32 Singals_UpdateHint(i16 *type);
 i32 FUN_00641530(i16 *id);
 i32 Tag_UpdateHint(HINT_s *hint);
 i32 Batarang_UpdateHint(void *hint);
@@ -40,9 +40,9 @@ HINT g_unk0093bde8[59] = {
     {{400, 0, -1, 0, 7.5f}, 15.0f, {(i32(*)(HINT *))PlayerToggle_UpdateHint}, 0, {0, 0, 0}, 0.0f},
     {{401, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))FUN_005aae60}, 0, {0, 0, 0}, 0.0f},
     {{402, 0, -1, 0, 5.0f}, 10.0f, {(i32(*)(HINT *))FUN_00649e90}, 0, {0, 0, 0}, 0.0f},
-    {{403, 1, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))Unk_004f0a70}, 0, {0, 0, 0}, 0.0f},
-    {{404, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))Unk_004f0a70}, 0, {0, 0, 0}, 0.0f},
-    {{405, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))Unk_004f0a70}, 0, {0, 0, 0}, 0.0f},
+    {{403, 1, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))Singals_UpdateHint}, 0, {0, 0, 0}, 0.0f},
+    {{404, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))Singals_UpdateHint}, 0, {0, 0, 0}, 0.0f},
+    {{405, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))Singals_UpdateHint}, 0, {0, 0, 0}, 0.0f},
     {{406, 0, -1, 0, 10.0f}, 10.0f, {(i32(*)(HINT *))FUN_00641530}, 0, {0, 0, 0}, 0.0f},
     {{407, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))FUN_00641530}, 0, {0, 0, 0}, 0.0f},
     {{408, 0, -1, 0, 7.5f}, 10.0f, {(i32(*)(HINT *))Tag_UpdateHint}, 0, {0, 0, 0}, 0.0f},

@@ -213,7 +213,7 @@ i32 GizmoSys_BoltHit(GIZMOSYS_s *system, void *world, bolt_s *bolt, nuvec_s *poi
 
 void Move_BEAST(GameObject_s *go);
 
-i32 FUN_0048ae10(GIZOBSTACLE_s *obstacle, GameObject_s *object) {
+i32 GizObstacle_CheckExcludeFlagsFn_LSW(GIZOBSTACLE_s *obstacle, GameObject_s *object) {
     i32 flags = obstacle->i94;
     if ((flags & 1) && object->p54->game_character->hover_fall_mode != 5) {
         return 1;
@@ -224,7 +224,7 @@ i32 FUN_0048ae10(GIZOBSTACLE_s *obstacle, GameObject_s *object) {
     return 0;
 }
 
-void Unk_0048ae60(GIZOBSTACLE_s *obstacle, i32 on) {
+void edgizobstacle_GameFlagSetFn_Batman(GIZOBSTACLE_s *obstacle, i32 on) {
     if (on == 1) {
         if (obstacle->i94 & 1) {
             obstacle->flags90 |= 0x800;
@@ -234,7 +234,7 @@ void Unk_0048ae60(GIZOBSTACLE_s *obstacle, i32 on) {
     }
 }
 
-void Unk0048af80(void *unused, GIZOBSTACLE_s *obj);
+void GizObstacle_GameDrawFn_Batman(void *unused, GIZOBSTACLE_s *obj);
 
 struct GIZOBSTACLE_s;
 extern i32 (*g_unk00aaf6d8)(struct GIZOBSTACLE_s *, char *, i32);
@@ -260,7 +260,7 @@ extern i32 g_unk009c9854;
 struct GameObject_s;
 extern GameObject_s *g_unk009ce40c;
 
-static i32 Unk_0048aea0(GIZOBSTACLE_s *obstacle, GameObject_s *object, u8 *state) {
+static i32 GizObstacle_CheckExcludeFlagsFn_BATMAN(GIZOBSTACLE_s *obstacle, GameObject_s *object, u8 *state) {
     u32 flags = obstacle->i94;
     if (flags & 0x20) {
         if (state != 0 && !(*state & 0x20)) {
@@ -287,7 +287,7 @@ static i32 Unk_0048aea0(GIZOBSTACLE_s *obstacle, GameObject_s *object, u8 *state
     return 0;
 }
 
-void Unk0048af80(void *unused, GIZOBSTACLE_s *obj) {
+void GizObstacle_GameDrawFn_Batman(void *unused, GIZOBSTACLE_s *obj) {
     if ((obj->i94 & 2) && (obj->flags & 1) && obj->parts->state != 2 && !(obj->u98 & 1)) {
         Transform_DrawTarget(g_unk009cd749, 0, &obj->v28, (f32)(obj->f6c * (f64)1.4f), 0.4f);
     }
@@ -307,8 +307,8 @@ void Unk0048af80(void *unused, GIZOBSTACLE_s *obj) {
 }
 
 void InitObstacleCallbacks(void) {
-    (*(void **)&g_unk00aaf6d8) = (void *)Unk_0048aea0;
-    g_unk00aaf6e4 = ((void (*)(void *, void *))Unk0048af80);
+    (*(void **)&g_unk00aaf6d8) = (void *)GizObstacle_CheckExcludeFlagsFn_BATMAN;
+    g_unk00aaf6e4 = ((void (*)(void *, void *))GizObstacle_GameDrawFn_Batman);
 }
 
 struct WORLDINFO_s;

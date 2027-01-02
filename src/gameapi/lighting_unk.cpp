@@ -470,7 +470,7 @@ char *rtlGetEnvSceneName(void) {
     return WORLD->config_file;
 }
 
-void *FUN_0063e290(void) {
+void *rtlGetEnvSet(void) {
     return WORLD->rtl_set;
 }
 
@@ -508,22 +508,22 @@ struct Unk63f450Player {
     f32 f808;
 };
 
-extern i32 SetUnk0095d230(i32 value);
+extern i32 rtlDynamicMasterEnable(i32 value);
 
 struct Unk2ec {
     int d[0xbb];
 };
 
-void FUN_0063e300(void *c, f32 f, void *a, RTL_DATA *buf) {
+void FindAndSetLights(void *c, f32 f, void *a, RTL_DATA *buf) {
     Unk2ec local;
     if (buf == NULL) {
         buf = (RTL_DATA *)&local;
     }
     memset(buf, 0, 0x2ec);
     rtlResetEx(buf, 1);
-    SetUnk0095d230(0);
+    rtlDynamicMasterEnable(0);
     ((void (*)(void *, void *, void *, i32, i32, f32, i32))rtlApplySetScale)(a, (void *)buf, c, 0, -1, f, 0);
-    SetUnk0095d230(1);
+    rtlDynamicMasterEnable(1);
     FUN_0058c420(buf);
 }
 

@@ -2145,7 +2145,7 @@ static i32 Action_AlwaysDrawBossHitPoints(AISYS_s *sys, AISCRIPTPROCESS_s *proce
 i32 Action_MakeTargetableByTorps(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags, f32 time);
 i32 Unk00471d90(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags, f32 time);
 i32 Action_ActivateDoor(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags, f32 time);
-i32 FUN_004758e0(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags, f32 time);
+i32 Action_UseFreezeGun(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags, f32 time);
 static i32 Action_GoThroughDoor(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags, f32 time);
 static i32 Action_UpdatePathInfo(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags, f32 time);
 static f32 Condition_GlynTest(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char *str, void *data);
@@ -2465,7 +2465,7 @@ extern f32 AiLoadMinimumRespawnTime;
 extern f32 AiLoadMaximumRespawnTime;
 extern i32 g_unkac74ec;
 void RegisterAIScriptActions(AIACTIONENTRY_s *);
-void FUN_006a1910(AICONDITIONENTRY_s *);
+void RegisterAIScriptConditions(AICONDITIONENTRY_s *);
 void InitFn_LevelCharacterTypeID(u8 (*v)(char *name));
 void InitFn_SpecialRouteCharacterTypeID(void *);
 void InitFn_LevelCharacterName(void *);
@@ -2486,14 +2486,14 @@ void InitFn_GetViewRange(void *);
 void InitFn_GetHearDistance(void *);
 void InitFn_GlobalGetMaxViewHeight(void *);
 void InitFn_GlobalGetMinViewHeight(void *);
-void SetUnk00ad595c(i32);
-void SetUnk00ad5960(i32);
+void InitFn_GetNamedAPIObject(i32);
+void InitFn_GetAICreatureOrigin(i32);
 extern "C" void SetScriptErrorLevel(u32);
 void SecurityDoorType_SetTable(SECURITYDOORTYPE_s *);
 
 void GameAISysInit() {
     RegisterAIScriptActions(g_unk0093ab98);
-    FUN_006a1910(g_unk0093a148);
+    RegisterAIScriptConditions(g_unk0093a148);
     InitFn_LevelCharacterTypeID((u8(*)(char *))LevelCharacterTypeID);
     InitFn_SpecialRouteCharacterTypeID((void *)SpecialRouteCharacterTypeID_Batman);
     InitFn_LevelCharacterName((void *)LevelCharacterName);
@@ -2514,8 +2514,8 @@ void GameAISysInit() {
     InitFn_AIBigJumpToDestination((void *)AIBigJumpToDestination);
     InitFn_FindAlternativeSpecialObjectFn((void *)GameFindAlternativeSpecialObject);
     InitFn_APIOBJECTFromObjIDFn((void *)GameAPIOBJECTFromObjID);
-    SetUnk00ad595c((i32)GetNamedAPIObject);
-    SetUnk00ad5960((i32)GetAICreatureOrigin);
+    InitFn_GetNamedAPIObject((i32)GetNamedAPIObject);
+    InitFn_GetAICreatureOrigin((i32)GetAICreatureOrigin);
     if (g_unk00961144 != 0) {
         g_unk00ad5948 = (void *)AISysPlayerItemNameFromIx;
         (*(void **)&g_unk00ad594c) = (void *)AISysPlayerItemIXFromName;

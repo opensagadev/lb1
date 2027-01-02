@@ -440,7 +440,7 @@ static void StreetsChase_Reset(WORLDINFO_s *world) {
     }
 }
 
-static void FUN_00503870(void) {
+static void StreetsChase_DrawPanel(void) {
     f32 a[10];
     u16 b[10];
     u8 c[12];
@@ -463,13 +463,13 @@ GIZOBSTACLE *GizObstacle_FindByName(GIZOBSTACLESYS_s *sys, char *name);
 struct AIANTINODE;
 AIANTINODE *AIAntinodeCreateSingleFrame(nuvec_s *position, f32 radius);
 
-void Unk_00503940(WORLDINFO_s *world) {
+void StreetsChase_A_Reset(WORLDINFO_s *world) {
     g_unk009cd990 = 0;
     StreetsChase_Reset(world);
 }
 
-void Unk_00503960(void) {
-    FUN_00503870();
+void StreetsChase_A_DrawPanel(void) {
+    StreetsChase_DrawPanel();
 }
 
 void StreetsChase_C_Reset(WORLDINFO_s *world) {
@@ -487,8 +487,8 @@ void StreetsChase_C_Reset(WORLDINFO_s *world) {
     StreetsChase_Reset(world);
 }
 
-void Unk_00503a30(void) {
-    FUN_00503870();
+void StreetsChase_C_DrawPanel(void) {
+    StreetsChase_DrawPanel();
 }
 
 void StreetsChase_D_Reset(WORLDINFO_s *world) {
@@ -525,7 +525,7 @@ static inline nuvec_s *Unk503ad0Set(nuvec_s *d, Unk503ad0Obj *o, i32 i) {
     return d;
 }
 
-void Unk_00503ac0(void) {
+void StreetsChase_D_DrawPanel(void) {
 }
 
 void StreetsChase_VanParticles(GameObject_s *obj, i32 idx) {
@@ -672,7 +672,7 @@ GameObject_s *GetNamedGameObject(AISYS_s *sys, char *name);
 extern f32 g_unk009446d4;
 GameObject_s *GetNamedGameObject(AISYS_s *sys, char *name);
 AIAREA_s *AISysFindArea(AISYS_s *sys, char *name);
-void FUN_005f8af0(int *p);
+void SurfaceMaskOff(int *p);
 void SurfaceMaskOn(u32 *surface_mask);
 extern u32 g_unk009613b4;
 
@@ -851,7 +851,7 @@ extern i32 FreePlay;
 extern LEVELDATA_s *g_unk009c984c;
 
 void BotanicGardens_B_Reset(WORLDINFO_s *wi) {
-    FUN_005f8af0((int *)&g_unk009613b4);
+    SurfaceMaskOff((int *)&g_unk009613b4);
     SurfaceMaskOn((u32 *)&g_unk00ac91f8);
     g_unk009c9180[0] = GizmoFindByName(wi->gizmo_sys, techno_gizmotype_id, "techno1");
     g_unk009c923c[0] = GizmoBlowUp_FindByName(wi, "bomb_dropb1");
@@ -884,7 +884,7 @@ void FUN_00504160(WORLDINFO_s *wi) {
 }
 
 void FUN_005042e0(WORLDINFO_s *wi) {
-    FUN_005f8af0((int *)&g_unk009613b4);
+    SurfaceMaskOff((int *)&g_unk009613b4);
     SurfaceMaskOn((u32 *)&g_unk00ac91f8);
 }
 

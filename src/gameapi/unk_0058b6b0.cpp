@@ -1114,7 +1114,7 @@ i32 rtlDynamicSetPos(i32 id, NUVEC *position) {
     return 0;
 }
 
-i32 FUN_0058b350(i32 id, NUVEC *position) {
+i32 rtlDynamicGetPos(i32 id, NUVEC *position) {
     RTL_LIGHT *light;
     if (rtl_dynamic_pool == NULL || id < 0 || id >= rtl_dynamic_max) {
         return 0;
@@ -1195,7 +1195,7 @@ i32 rtlDynamicSetDirection(i32 id, NUVEC *direction) {
     return 0;
 }
 
-i32 Unk_0058b520(i32 id, f32 value) {
+i32 rtlDynamicSetAmbientFactor(i32 id, f32 value) {
     if (rtl_dynamic_pool == NULL || id < 0 || id >= rtl_dynamic_max) {
         return 0;
     }
@@ -1207,7 +1207,7 @@ i32 Unk_0058b520(i32 id, f32 value) {
     return 0;
 }
 
-i32 Unk_0058b590(i32 id, f32 value) {
+i32 rtlDynamicSetSpecularFactor(i32 id, f32 value) {
     if (rtl_dynamic_pool == NULL || id < 0 || id >= rtl_dynamic_max) {
         return 0;
     }
@@ -1220,7 +1220,7 @@ i32 Unk_0058b590(i32 id, f32 value) {
     return 0;
 }
 
-i32 Unk_0058b670(i32 id, f32 value) {
+i32 rtlDynamicSetSpotCosine(i32 id, f32 value) {
     if (rtl_dynamic_pool == NULL || id < 0 || id >= rtl_dynamic_max) {
         return 0;
     }
@@ -1233,7 +1233,7 @@ i32 Unk_0058b670(i32 id, f32 value) {
 }
 
 // Called with 0/1 around level loading; returns the previous value.
-int SetUnk0095d230(int value) {
+int rtlDynamicMasterEnable(int value) {
     int old = g_unk_0095d230;
     g_unk_0095d230 = value;
     return old;
@@ -1317,7 +1317,7 @@ void rtlFree(RTL_LIGHT *light) {
     light->type = 0;
 }
 
-void Unk_0058b8d0(i32 type) {
+void rtlFreeType(i32 type) {
     i32 i = 0;
     while (i < 128) {
         if (curr_set->lights[i].type == type) {
@@ -1351,7 +1351,7 @@ struct Unk0058b950Owner {
     char pad[0x4f84];
 };
 
-void FUN_0058b950(Unk0058b950Elem *e) {
+void fogFree(Unk0058b950Elem *e) {
     *(i32 *)&e->d[20] = 0;
     Unk0058b950Elem *n = e + 1;
     while (n < (Unk0058b950Elem *)((char *)(Unk0058b950Owner *)curr_set + 0x4f84)) {
@@ -3049,7 +3049,7 @@ RTL_SET *RTLHelper::GetIndexedSet(u32 i) {
 struct RTL_SET;
 
 extern RTL_SET *curr_set;
-void FUN_0058b950(struct Unk0058b950Elem *e);
+void fogFree(struct Unk0058b950Elem *e);
 
 struct RtlFog0058f520 {
     f32 start;
@@ -3124,6 +3124,6 @@ void FogHelper::DestroyObject(void *object, i32 flags) {
     char *p = theRTLHelper.tables[((char *)object)[0x38]];
     (*(char **)&curr_set) = p;
     if (p) {
-        FUN_0058b950((struct Unk0058b950Elem *)object);
+        fogFree((struct Unk0058b950Elem *)object);
     }
 }

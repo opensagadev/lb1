@@ -1784,14 +1784,21 @@ i32 DebrisSuspendDrawObjectSwitch = -1;
 f32 debris_thinning_level = 1.0f;
 i32 debris_detail_level = 4;
 DEBRISGENERATOR g_gensorttab_95ceec[13] = {
-    (DEBRISGENERATOR)GenDebIndex,           (DEBRISGENERATOR)FUN_0055cbd0,           (DEBRISGENERATOR)FUN_0055cbd0,
-    (DEBRISGENERATOR)FUN_0055cbd0,          (DEBRISGENERATOR)FUN_0055cbd0,           (DEBRISGENERATOR)FUN_0055cbd0,
-    (DEBRISGENERATOR)GenDebIndexRadial,     (DEBRISGENERATOR)GenDebIndexRadialRotor, (DEBRISGENERATOR)GenDebIndexSpheroid,
-    (DEBRISGENERATOR)GenDebIndexBounceY,    (DEBRISGENERATOR)GenDebIndexBounceXZ,    (DEBRISGENERATOR)GenDebIndexImprovedRadial,
+    (DEBRISGENERATOR)GenDebIndex,           (DEBRISGENERATOR)GenDebDummy,
+    (DEBRISGENERATOR)GenDebDummy,           (DEBRISGENERATOR)GenDebDummy,
+    (DEBRISGENERATOR)GenDebDummy,           (DEBRISGENERATOR)GenDebDummy,
+    (DEBRISGENERATOR)GenDebIndexRadial,     (DEBRISGENERATOR)GenDebIndexRadialRotor,
+    (DEBRISGENERATOR)GenDebIndexSpheroid,   (DEBRISGENERATOR)GenDebIndexBounceY,
+    (DEBRISGENERATOR)GenDebIndexBounceXZ,   (DEBRISGENERATOR)GenDebIndexImprovedRadial,
     (DEBRISGENERATOR)GenDebIndexRadialStar,
 };
-DEBRISMOMENTUMADJUSTER g_gencodetab_95cf20[7] = {
-    0, FUN_0055cbf0, GenDebMomAdjFromPosRev, FUN_0055cc60, FUN_0055cc80, GenDebMomAdjFromPosRevTree, GenDebMomAdjFromPosAll};
+DEBRISMOMENTUMADJUSTER g_gencodetab_95cf20[7] = {0,
+                                                 GenDebMomAdjFromPos,
+                                                 GenDebMomAdjFromPosRev,
+                                                 GenDebMomAdjFromSplash,
+                                                 GenDebMomAdjFromAshRock,
+                                                 GenDebMomAdjFromPosRevTree,
+                                                 GenDebMomAdjFromPosAll};
 i32 g_unk0095cf3c = 6;
 i32 debris_update_delay = 3;
 extern f32 g_unk00967c74;

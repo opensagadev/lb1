@@ -199,7 +199,7 @@ i32 GetAnimDirection(NUINSTANIM *animation);
 extern "C" float NuAnimEndFrameOld(void *animation_data);
 void GameAudio_PlaySfxById(i32 sfx_id, nuvec_s *position, i32 flags, i32);
 
-i32 FUN_00675000(i32 special_index) {
+i32 SpecialSfxAdd(i32 special_index) {
     nuhspecial_s special;
     SpecialSfxEntry *entry;
 
@@ -316,7 +316,7 @@ void UpdateSpecialSfx(WORLDINFO_s *world) {
     }
 }
 
-void Unk_CollectEntryIds(int *out, int *out_count, WORLDINFO_s *owner) {
+void SetSpecialSfxBits(int *out, int *out_count, WORLDINFO_s *owner) {
     if (owner != 0 && owner->special_sfx_event_count > 0) {
         for (int i = 0; i < owner->special_sfx_event_count; i++) {
             int id = owner->special_sfx_events[i].sfx_id;

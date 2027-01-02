@@ -966,7 +966,7 @@ i32 IsGrabbable(GameObject_s *object);
 GameObject_s *FindNearestGameObject(nuvec_s *position, GameObject_s *exclude, u32 required_flags, f32 radius, f32 extra_radius,
                                     i32 animation, i32 character_id, i32 player_index, f32 *distance_squared, i32 horizontal_only,
                                     i32 (*filter)(GameObject_s *));
-char *FUN_005de870(WORLDINFO_s *world, nuvec_s *position, f32 range, i32 require);
+char *FindNearestGizmoBlowUp(WORLDINFO_s *world, nuvec_s *position, f32 range, i32 require);
 struct GAMEANIMSET_s;
 i32 GameAnimSet_IsAnimationReset(GAMEANIMSET_s *set);
 extern "C" void AddVariableShotDebrisEffectTimed1(i32 effect, nuvec_s *position, i32 count, f32 time, i16 z_rotation, i16 y_rotation,
@@ -1202,7 +1202,7 @@ void Grabber_Update(struct WORLDINFO_s *world) {
                 if (grabber->victim != NULL) {
                     Grabber_GrabVictim(grabber->victim);
                 } else {
-                    grabber->blowup = (GIZMOBLOWUP_s *)FUN_005de870(world, position, 0.25f, 0);
+                    grabber->blowup = (GIZMOBLOWUP_s *)FindNearestGizmoBlowUp(world, position, 0.25f, 0);
                     if (grabber->blowup != NULL) {
                         grabber->carried_matrix = grabber->blowup->matrix;
                         if (!grabber->bits.can_bounce && !grabber->bits.can_bounce_heavy) {

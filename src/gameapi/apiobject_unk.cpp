@@ -2427,7 +2427,7 @@ struct Unk59b620Info {
     u16 f36;
 };
 
-i32 Unk59b620(Unk59b620Info *info, i32 a, i32 b) {
+i32 AnimsAvailableToBothCharacters(Unk59b620Info *info, i32 a, i32 b) {
     if (a != -1) {
         i16 *ids = apicharsys->playermodelids;
         i32 ia = ids[a];

@@ -53,14 +53,14 @@ bool Arcade_BothPlayersActive(void) {
 struct AREASAVE_s;
 extern AREASAVE_s *Game_AreaSave;
 
-i32 FUN_00648120(void) {
+i32 Arcade_GetLevelIndex(void) {
     if (Arcade == 0) {
         return HubArcadeEntries->index;
     }
     return -1;
 }
 
-AREADATA_s *FUN_00648140(i32 *out, AREADATA_s **tbl[]) {
+AREADATA_s *Arcade_CanStart(i32 *out, AREADATA_s **tbl[]) {
     AREADATA_s *l = *tbl[HubArcadeEntries->index];
     if (l && Game_AreaSave && Game_AreaSave[l->index].open != 0) {
         return l;

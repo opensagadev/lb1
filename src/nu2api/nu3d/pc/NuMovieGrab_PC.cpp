@@ -2423,7 +2423,7 @@ extern "C" i32 PS2_REZ_H;
 void NuVpGetPosition2(f32 *x, f32 *y);
 void NuVpGetSize2(f32 *width, f32 *height);
 
-void FUN_006eb310(void) {
+void NuRndrStateUpdateCameraState(void) {
     f32 *scissor = (f32 *)NuCameraGetScissorMtx();
     render_state.camera_matrix = *NuCameraGetViewportMtx();
     render_state.projection_m00 = scissor[0];
@@ -2449,7 +2449,7 @@ void FUN_006eb310(void) {
     }
 }
 
-void FUN_006eb3f0(i32 value) {
+void NuRndrStateSetFogEnabled(i32 value) {
     render_state.fog_state_word = value;
     render_state.global_id += 1;
     render_state.fog_id += 1;
@@ -2478,7 +2478,7 @@ struct Unk6eb490Src {
     NUVEC t;     // 0x1c0
 };
 
-i32 Unk_006eb420(void) {
+i32 NuRndrStateGetFogEnabled(void) {
     return render_state.fog_state_word;
 }
 
@@ -2860,7 +2860,7 @@ void FUN_006eb890(void) {
     render_state.fog_id += 1;
     render_state.fog_state_word = 0;
     render_state.fog_packet_cache = 0;
-    FUN_006eb310();
+    NuRndrStateUpdateCameraState();
 }
 
 void RndrStateSetConstAlphaTint(u8 a, u8 b, f32 c, nuvec_s *v_) {

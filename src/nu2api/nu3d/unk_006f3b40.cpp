@@ -263,7 +263,7 @@ void NuHGobjPOILocalMtxFromIX(NUHGOBJ_EVAL *object, u8 index, NUMTX *joints, NUM
     }
 }
 
-void Unk_006f2e10(void) {
+void NuHGobjPOIMtxFromIX(void) {
 }
 
 // name is a pairing hint (saga-pc-guess): verify

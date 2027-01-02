@@ -127,7 +127,7 @@ extern LEVELDATA_s *g_unk009c9830;
 extern LEVELDATA_s *g_unk009c9834;
 i32 InStory();
 
-void FUN_00507330(void) {
+void TheHarbourC_AlwaysUpdate(void) {
     if (g_unk009c9180[0] != 0 && *(u8 **)g_unk009c9180[0] != 0 && g_unk009c9804 != 0 && g_unk009c9808 != 0 && g_unk009c8fd0[0] != 0 &&
         g_unk009c8fd0[0]->current_hp == 0) {
         if (InStory()) {
@@ -138,7 +138,7 @@ void FUN_00507330(void) {
     }
 }
 
-void Unk_005073b0(void) {
+void TheHarbour_Update(void) {
     FUN_00507100();
 }
 
@@ -640,7 +640,7 @@ struct GameObject_s;
 extern f32 g_unk009446d4;
 
 struct GameObject_s;
-void FUN_005f8af0(int *p);
+void SurfaceMaskOff(int *p);
 void SurfaceMaskOn(u32 *surface_mask);
 extern u32 g_unk009613b4;
 extern AIAREA_s *g_unk009c9160[3];
@@ -1191,7 +1191,7 @@ void RoofBottoms_A_Update(WORLDINFO_s *world) {
 }
 
 void RoofTops_B_Reset(WORLDINFO_s *world) {
-    FUN_005f8af0((int *)&g_unk009613b4);
+    SurfaceMaskOff((int *)&g_unk009613b4);
     SurfaceMaskOn(&g_unk00ac91f4);
     g_unk009c8fd0[0] = GetNamedGameObject(world->aisys, "GyroCopter_1");
     ((i32 *)g_unk009c9160)[0] = (i32)AISysFindArea(world->aisys, "NoFlyZone");

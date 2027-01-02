@@ -138,14 +138,14 @@ struct nugscn_s;
 i32 edpartLoadPage(char *path, i8 a, nugscn_s *scene);
 PARTDEBRISSYS *InitPartDebris(variptr_u *buf, variptr_u *end, i32 capacity, i32 named_count, char **names, i32 page);
 
-void Unk_005f6e70(void) {
+void DrawExplosions(void) {
 }
 
 void NewBuzz(nupad_s *pad, f32 duration, i32 frames);
 void NewRumbleAllPlayers(f32 a, f32 b, i32 c, i32 d);
 void GameCam_HitJudder(void);
 
-static void FUN_005f6e80(EXPLOSION *o) {
+static void Explosion_Feedback(EXPLOSION *o) {
     if (o->flags & 0x40) {
         NewRumbleAllPlayers(0.5f, 0.1f, 0, 0);
         GameCam_HitJudder();
@@ -349,7 +349,7 @@ void UpdateExplosion_Generic(EXPLOSION *explosion) {
                         }
                     }
                 }
-                FUN_005f6e80(explosion);
+                Explosion_Feedback(explosion);
             }
             hit_character = 1;
         }
@@ -365,7 +365,7 @@ void UpdateExplosion_Generic(EXPLOSION *explosion) {
             hit_type = (explosion->flags & 0x8000) != 0 ? 9 : 2;
         }
         if (GizmoBlowUp_Hit(explosion->owner, &explosion->position, 1, radius, &minimum, &maximum, 0, hit_type, 0)) {
-            FUN_005f6e80(explosion);
+            Explosion_Feedback(explosion);
             return;
         }
     }
@@ -380,7 +380,7 @@ void UpdateExplosion_Generic(EXPLOSION *explosion) {
     bolt.type_id = 1;
     bolt.type = BoltType_FindByID(1, (BTWorld_s *)WORLD);
     if (Bolt_HitParts(&bolt, points, &minimum, &maximum, radius, 0) != 0) {
-        FUN_005f6e80(explosion);
+        Explosion_Feedback(explosion);
     }
 }
 

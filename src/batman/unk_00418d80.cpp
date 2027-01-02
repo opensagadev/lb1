@@ -90,7 +90,7 @@ void *FUN_005a7db0(TECHNO_s *obj);
 struct DETONATOR_s *Detonator_FindOldest(GameObject_s *owner, f32 range);
 void GameCam_Blend(struct GAMECAMERA_s *camera, f32 duration, f32 curve, i32 mode);
 struct GameObject_s *Grabber_FindControllerObj(void);
-void FUN_005a24e0(NUVEC *center, NUVEC *player_a, NUVEC *player_b, NUVEC *reference);
+void CentreTwoPlayerCamera(NUVEC *center, NUVEC *player_a, NUVEC *player_b, NUVEC *reference);
 extern "C" void NuVecSub(nuvec_s *out, nuvec_s *a, nuvec_s *b);
 extern "C" void NuVecScale(nuvec_s *out, nuvec_s *v, float s);
 extern "C" void NuVecAdd(nuvec_s *out, nuvec_s *a, nuvec_s *b);
@@ -285,7 +285,7 @@ static void Unk418ef0(GameObject_s *obj, nuvec_s *out, i32 arg) {
             NuVecAdd(&delta, &delta, out);
             *out = delta;
         } else {
-            FUN_005a24e0(out, out, target, (nuvec_s *)arg);
+            CentreTwoPlayerCamera(out, out, target, (nuvec_s *)arg);
         }
     }
 }

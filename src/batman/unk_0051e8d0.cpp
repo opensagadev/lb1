@@ -7453,7 +7453,7 @@ extern "C" void NuPadOpenPS(FRAME_PAD *pad) {
     pad->flags |= 4;
 }
 
-void Unk_0051f280(void) {
+void NuPadGetDeadzonePS(void) {
 }
 
 // from saga-pc nu2api/PCInput.cpp

@@ -580,7 +580,7 @@ void SlumsD_Update(WORLDINFO_s *world_) {
     }
 }
 
-i32 GetUnk009ce408(void) {
+i32 SlumsD_KillMothInAir(void) {
     return g_unk009ce408;
 }
 
@@ -727,10 +727,10 @@ void GameAudio_PlaySfxAndSetVolume(i32 sfx, nuvec_s *position, f32 volume);
 extern u32 g_unk009613b4;
 extern u32 g_unk00ac91f4;
 void SurfaceMaskOn(u32 *surface_mask);
-void FUN_005f8af0(int *p);
+void SurfaceMaskOff(int *p);
 
 void FUN_0050dca0(i32 unused) {
-    FUN_005f8af0((int *)&g_unk009613b4);
+    SurfaceMaskOff((int *)&g_unk009613b4);
     SurfaceMaskOn(&g_unk00ac91f4);
 }
 
@@ -1103,11 +1103,11 @@ void RooftopFlight_A_Update(WORLDINFO_s *world) {
     }
 }
 
-void Unk_0050f170(void) {
+void RooftopFlight_B_Init(void) {
 }
 
 void RooftopFlight_B_Reset(WORLDINFO_s *world_) {
-    FUN_005f8af0((int *)&g_unk009613b4);
+    SurfaceMaskOff((int *)&g_unk009613b4);
     SurfaceMaskOn(&g_unk00ac91f4);
     WORLDINFO_s *world = world_;
     (*(GameObject_s **)g_unk009c8fd0) = GetNamedGameObject(world->aisys, "JokerCopter");
@@ -1208,11 +1208,11 @@ void RooftopFlight_B_Update(WORLDINFO_s *world) {
     }
 }
 
-void Unk_0050f970(void) {
+void RooftopFlight_C_Init(void) {
 }
 
 void RooftopFlight_C_Reset(WORLDINFO_s *world_) {
-    FUN_005f8af0((int *)&g_unk009613b4);
+    SurfaceMaskOff((int *)&g_unk009613b4);
     SurfaceMaskOn(&g_unk00ac91f4);
     WORLDINFO_s *world = world_;
     (*(GameObject_s **)g_unk009c8fd0) = GetNamedGameObject(world->aisys, "JokerCopter");
@@ -1393,7 +1393,7 @@ void Fairground_C_AlwaysUpdate(WORLDINFO_s *world) {
     }
 }
 
-void FUN_00510220() {
+void EvilSlums_A_Update() {
     View_00510220 *p = g_unk009cdf58;
     if (p != NULL) {
         if (p->f28 == 1.0f) {

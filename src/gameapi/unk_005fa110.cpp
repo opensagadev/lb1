@@ -1111,7 +1111,7 @@ extern LEVELDATA *LDataList;
 
 void Mission_Clear(struct MISSIONSYS_s *);
 void BackupMenu(void);
-void FUN_0060f0d0(LEVELDATA *cur, i32 b, i32 c, i32 d);
+void NewLevelFromMenu(LEVELDATA *cur, i32 b, i32 c, i32 d);
 
 static void FUN_005fc5d0(AreaMenuView5fc5d0 *v, i32 flag) {
     i32 x = v->s8 - (i16)v->sc;
@@ -1136,7 +1136,7 @@ static void FUN_005fc5d0(AreaMenuView5fc5d0 *v, i32 flag) {
             Mission_Clear(MissionSys);
         }
         ChallengeMode = 0;
-        FUN_0060f0d0(&LDataList[ADataList[id].levels[v->f38]], -1, -1, 1);
+        NewLevelFromMenu(&LDataList[ADataList[id].levels[v->f38]], -1, -1, 1);
     } else if (v->f68 != 0) {
         BackupMenu();
     }

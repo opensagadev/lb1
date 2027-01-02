@@ -306,7 +306,7 @@ i32 clipTestSphere(NUPORTALSPHERE *sphere, NUPORTAL_FRUSTUM *frustum);
 i32 clipTestBox(NUVEC *minimum, NUVEC *maximum, NUPLANE *planes, i32 plane_count);
 
 // from saga-pc nu2api/nu3d_pc_includes.cpp
-void FUN_006ef5b0(PortalScene *scene, NUGSCNROOM *room, NUPORTAL_FRUSTUM *frustum) {
+void clipRoomAgainstFrustrum(PortalScene *scene, NUGSCNROOM *room, NUPORTAL_FRUSTUM *frustum) {
     PortalDisplayList *display = scene->display_list;
     i16 i;
     if (display != NULL && (display->render_flags & 0x4000) != 0) {

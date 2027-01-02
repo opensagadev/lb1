@@ -1227,7 +1227,7 @@ i32 DeactivatePlayer(GameObject_s *obj, f32 time, GameObject_s *by) {
     return 0;
 }
 
-void FUN_0043d5b0(GameObject_s *p) {
+void ActivatePlayer(GameObject_s *p) {
     p->character_context = -1;
     if (p->p50->animations[0x80] != 0) {
         p->character_context = 0x41;
@@ -1261,7 +1261,7 @@ void FindPlayerAndSetWeapon(i32 id, i32 weapon) {
 u32 FUN_004269a0(u32 bits, GameObject_s *obj);
 
 // from saga-pc legogame/game_obj.cpp
-void FUN_0043d6a0(GameObject_s *object) {
+void GameObjectToCameraCode(GameObject_s *object) {
     GAMECHARACTERDATA_s *data;
     u32 mask;
 
@@ -1824,7 +1824,7 @@ void Player_ClearContext(GameObject_s *obj, i32 a);
 u32 FUN_0048df00(GameObject_s *obj, i32 type);
 void AddPickups(i32 coins, i32 hearts, i32 torpedoes, i32 powerups, nuvec_s *position, nuvec_s *direction, f32 unused, i32 player_id,
                 f32 speed, f32 lifetime, GameObject_s *owner, i32 random_type, i32 bonus);
-void FUN_004c1120(GameObject_s *object);
+void PopBalloon(GameObject_s *object);
 void KillRumble(GameObject_s *object);
 void HitRumble(GameObject_s *object);
 i32 PlayDoomedSfx(GameObject_s *object);
@@ -2194,7 +2194,7 @@ i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage, i32 flag
                     if (probe) {
                         result = 2;
                     } else if (target->character_context == 0x5d) {
-                        FUN_004c1120(target);
+                        PopBalloon(target);
                         target->current_hp = 1;
                     } else if (g_unk009ca0b0 && FUN_0043eb20(flags, target, attacker)) {
                         f32 speed;
@@ -3092,7 +3092,7 @@ void UpdateGameObjects(WORLDINFO_s *world) {
                     object->b15c1++;
                 }
                 NuCameraTransformScreenClip(&object->camera_screen_position, &object->collision_position, 1, 0);
-                FUN_0043d6a0(object);
+                GameObjectToCameraCode(object);
             }
         }
         object->flags140c &= ~0x1f;
@@ -3196,7 +3196,7 @@ void UpdateGameObjects(WORLDINFO_s *world) {
                 object->b15c1++;
             }
             NuCameraTransformScreenClip(&object->camera_screen_position, &object->collision_position, 1, 0);
-            FUN_0043d6a0(object);
+            GameObjectToCameraCode(object);
         }
     }
 

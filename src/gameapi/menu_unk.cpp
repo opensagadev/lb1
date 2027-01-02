@@ -67,7 +67,7 @@ void MenuDrawSaveConfirm(MENU *menu);
 void MenuUpdateSaveConfirm(MENU *menu);
 void MenuDrawSaving(MENU *menu);
 void MenuUpdateSaving(MENU *menu);
-void Unk_006c0410(void);
+void MenuEnterAutoSaveWarning(void);
 void MenuDrawWarningOk(MENU *menu);
 void FUN_006c0b40(MENU *menu);
 void MenuEnterAutoSaveCancel(MENU *menu);
@@ -1171,7 +1171,7 @@ extern i32 memcard_autosaveenabled;
 
 extern i32 MenuASCancelFinished;
 
-void Unk_006c0410(void) {
+void MenuEnterAutoSaveWarning(void) {
     memcard_autosaveenabled = 1;
     memcard_autosavedisabled = 0;
 }

@@ -108,7 +108,7 @@ extern "C" i32 NuSpecialGetInstanceix(nuhspecial_s *handle);
 extern "C" void NuSpecialSetVisibility(nuhspecial_s *special, i32 visible);
 GameObject_s *FindGameObject(i32 character_id, u32 required_flags, i32 alive_only, i32 vehicle_only, i32 non_level_only);
 
-void FUN_006390d0(Unk6390d0Sys *sys) {
+void CharPlatforms_Reset(Unk6390d0Sys *sys) {
     if (sys != 0) {
         GameObject_s *o = Obj;
         for (i32 i = 0; i < HIGHGAMEOBJECT; i++, o++) {
@@ -140,7 +140,7 @@ void FUN_006390d0(Unk6390d0Sys *sys) {
 extern "C" numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
 extern void NuSpecialUpdate(nuhspecial_s *sp);
 
-void FUN_00639180(Unk6390d0Sys *sys) {
+void CharPlatforms_Update(Unk6390d0Sys *sys) {
     if (sys == 0) {
         return;
     }

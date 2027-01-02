@@ -18,13 +18,13 @@
 #include <string.h>
 
 void SockParCircuit(NUFPAR *, void *);
-void Unk_006800d0(NUFPAR *parser, void *);
+void SockParCurSpeed(NUFPAR *parser, void *);
 void SockParMidRangeInner(NUFPAR *parser, void *);
 void SockParMidRangeOuter(NUFPAR *parser, void *);
-void Unk_00680150(NUFPAR *parser, void *);
+void SockParMidforceYscale(NUFPAR *parser, void *);
 void SockParMidforce(NUFPAR *parser);
 void SockParMidForceDown(NUFPAR *, void *);
-void Unk_00680210(NUFPAR *parser, void *);
+void SockParMidForceYScale(NUFPAR *parser, void *);
 void SockParCamScaleLateral(NUFPAR *, void *);
 // from saga-pc nu2api/socksysall.c void SockParCamLookRatio(NUFPAR *parser,
 // void *context);
@@ -34,33 +34,33 @@ void SockParCamPosSeek(NUFPAR *parser, void *);
 void SockParCamAngSeek(NUFPAR *parser, void *);
 void SockParCamSegAhead(NUFPAR *parser, void *);
 void SockParCamLateralRatio(NUFPAR *parser, void *);
-void Unk_006803c0(NUFPAR *parser, void *);
+void SockParCamVerticalRatio(NUFPAR *parser, void *);
 void SockParCamOffset(NUFPAR *parser, void *);
-void Unk_00680420(NUFPAR *parser, void *);
-void Unk_00680440(NUFPAR *parser, void *);
-void Unk_00680460(NUFPAR *parser, void *);
-void Unk_00680480(NUFPAR *parser, void *);
-void Unk_006804a0(NUFPAR *parser, void *);
+void SockParCamXOffset(NUFPAR *parser, void *);
+void SockParCamYOffset(NUFPAR *parser, void *);
+void SockParCamZOffset(NUFPAR *parser, void *);
+void SockParCamRailOffset(NUFPAR *parser, void *);
+void SockParCamArenaOffset(NUFPAR *parser, void *);
 void SockParOffsetBlendRatio(NUFPAR *parser, void *);
-void Unk_00680500(NUFPAR *parser, void *);
-void Unk_00680520(NUFPAR *parser, void *);
-void Unk_00680540(NUFPAR *parser, void *);
+void SockParOffsetBlendXRatio(NUFPAR *parser, void *);
+void SockParOffsetBlendYRatio(NUFPAR *parser, void *);
+void SockParOffsetBlendZRatio(NUFPAR *parser, void *);
 void SockParCamDistToTargetXZ(NUFPAR *parser, void *);
 void SockParCamPullBackYRef(NUFPAR *, void *);
 void SockParCamDistToTarget(NUFPAR *parser, void *);
-void Unk_006805c0(NUFPAR *parser, void *);
+void SockParCamDistRatio(NUFPAR *parser, void *);
 void FUN_00680780(NUFPAR *parser, void *);
 void SockParYLimits(NUFPAR *, void *);
 void SockParTurnOff(NUFPAR *, void *);
 i32 SockParseName(NUFPAR *parser, void *);
 void SockParMoveAngle(NUFPAR *parser, void *);
 void SockParCamBehind(NUFPAR *parser, void *);
-void Unk_00680690(NUFPAR *parser, void *);
-void Unk_006806b0(NUFPAR *parser, void *);
-void Unk_006806d0(NUFPAR *parser, void *);
+void SockParCamBlendTime(NUFPAR *parser, void *);
+void SockParCam1Zoom(NUFPAR *parser, void *);
+void SockParPullbackRatio(NUFPAR *parser, void *);
 void SockParPullbackRatioXZ(NUFPAR *parser, void *);
 void SockParCamHeightAboveTerrain(NUFPAR *parser, void *);
-void Unk_00680740(NUFPAR *parser, void *);
+void SockParCamShake(NUFPAR *parser, void *);
 void SockParMisc1(NUFPAR *, void *);
 void SockParMisc2(NUFPAR *, void *);
 void SockParObj(NUFPAR *parser, void *);
@@ -77,7 +77,7 @@ void Unk_00680ae0(NUFPAR *parser, void *);
 void Unk_00680b00(NUFPAR *, void *);
 void Unk_00680b10(NUFPAR *parser, void *);
 i32 SockParCamCutPlayerReset(NUFPAR *parser, void *);
-void Unk_00680b90(NUFPAR *parser, void *);
+void SockGameCallback(NUFPAR *parser, void *);
 
 typedef struct nufpcomjmp_s {
     char *fn_name;
@@ -100,13 +100,13 @@ i32 complexsockposition_forcesock = -1;
 i32 LastSingleSockWeWereIn = -1;
 NUFPCOMJMP SockSys_ConfigKeywords[] = {
     {"circuit", (void (*)(NUFPAR *))SockParCircuit},
-    {"current_speed", (void (*)(NUFPAR *))Unk_006800d0},
+    {"current_speed", (void (*)(NUFPAR *))SockParCurSpeed},
     {"mid_range_inner", (void (*)(NUFPAR *))SockParMidRangeInner},
     {"mid_range_outer", (void (*)(NUFPAR *))SockParMidRangeOuter},
-    {"mid_force_yscale", (void (*)(NUFPAR *))Unk_00680150},
+    {"mid_force_yscale", (void (*)(NUFPAR *))SockParMidforceYscale},
     {"mid_force", SockParMidforce},
     {"mid_force_down", (void (*)(NUFPAR *))SockParMidForceDown},
-    {"mid_force_yscale", (void (*)(NUFPAR *))Unk_00680210},
+    {"mid_force_yscale", (void (*)(NUFPAR *))SockParMidForceYScale},
     {"cam_scale_lateral", (void (*)(NUFPAR *))SockParCamScaleLateral},
     {"cam_look_ratio", (void (*)(NUFPAR *))SockParCamLookRatio},
     {"cam_look_ratio_y", (void (*)(NUFPAR *))SockParCamLockRatioY},
@@ -114,33 +114,33 @@ NUFPCOMJMP SockSys_ConfigKeywords[] = {
     {"camang_seek", (void (*)(NUFPAR *))SockParCamAngSeek},
     {"cam_segments_ahead", (void (*)(NUFPAR *))SockParCamSegAhead},
     {"cam_lateral_ratio", (void (*)(NUFPAR *))SockParCamLateralRatio},
-    {"cam_vertical_ratio", (void (*)(NUFPAR *))Unk_006803c0},
+    {"cam_vertical_ratio", (void (*)(NUFPAR *))SockParCamVerticalRatio},
     {"cam_offset", (void (*)(NUFPAR *))SockParCamOffset},
-    {"cam_x_offset", (void (*)(NUFPAR *))Unk_00680420},
-    {"cam_y_offset", (void (*)(NUFPAR *))Unk_00680440},
-    {"cam_z_offset", (void (*)(NUFPAR *))Unk_00680460},
-    {"cam_rail_offset", (void (*)(NUFPAR *))Unk_00680480},
-    {"cam_arena_offset", (void (*)(NUFPAR *))Unk_006804a0},
+    {"cam_x_offset", (void (*)(NUFPAR *))SockParCamXOffset},
+    {"cam_y_offset", (void (*)(NUFPAR *))SockParCamYOffset},
+    {"cam_z_offset", (void (*)(NUFPAR *))SockParCamZOffset},
+    {"cam_rail_offset", (void (*)(NUFPAR *))SockParCamRailOffset},
+    {"cam_arena_offset", (void (*)(NUFPAR *))SockParCamArenaOffset},
     {"offset_blend_ratio", (void (*)(NUFPAR *))SockParOffsetBlendRatio},
-    {"offset_blend_x_ratio", (void (*)(NUFPAR *))Unk_00680500},
-    {"offset_blend_y_ratio", (void (*)(NUFPAR *))Unk_00680520},
-    {"offset_blend_z_ratio", (void (*)(NUFPAR *))Unk_00680540},
+    {"offset_blend_x_ratio", (void (*)(NUFPAR *))SockParOffsetBlendXRatio},
+    {"offset_blend_y_ratio", (void (*)(NUFPAR *))SockParOffsetBlendYRatio},
+    {"offset_blend_z_ratio", (void (*)(NUFPAR *))SockParOffsetBlendZRatio},
     {"cam_dist_to_target_xz", (void (*)(NUFPAR *))SockParCamDistToTargetXZ},
     {"cam_pullback_yref", (void (*)(NUFPAR *))SockParCamPullBackYRef},
     {"cam_dist_to_target", (void (*)(NUFPAR *))SockParCamDistToTarget},
-    {"cam_dist_ratio", (void (*)(NUFPAR *))Unk_006805c0},
+    {"cam_dist_ratio", (void (*)(NUFPAR *))SockParCamDistRatio},
     {"ignore_socks", (void (*)(NUFPAR *))FUN_00680780},
     {"y_limits", (void (*)(NUFPAR *))SockParYLimits},
     {"turn_off", (void (*)(NUFPAR *))SockParTurnOff},
     {"name", (void (*)(NUFPAR *))SockParseName},
     {"move_angle", (void (*)(NUFPAR *))SockParMoveAngle},
     {"cam_behind_setting", (void (*)(NUFPAR *))SockParCamBehind},
-    {"cam_blend_time", (void (*)(NUFPAR *))Unk_00680690},
-    {"cam_1player_zoom", (void (*)(NUFPAR *))Unk_006806b0},
-    {"cam_pullback_ratio", (void (*)(NUFPAR *))Unk_006806d0},
+    {"cam_blend_time", (void (*)(NUFPAR *))SockParCamBlendTime},
+    {"cam_1player_zoom", (void (*)(NUFPAR *))SockParCam1Zoom},
+    {"cam_pullback_ratio", (void (*)(NUFPAR *))SockParPullbackRatio},
     {"cam_pullback_ratio_xz", (void (*)(NUFPAR *))SockParPullbackRatioXZ},
     {"cam_height_above_terrain", (void (*)(NUFPAR *))SockParCamHeightAboveTerrain},
-    {"cam_shake", (void (*)(NUFPAR *))Unk_00680740},
+    {"cam_shake", (void (*)(NUFPAR *))SockParCamShake},
     {"set_misc_1", (void (*)(NUFPAR *))SockParMisc1},
     {"set_misc_2", (void (*)(NUFPAR *))SockParMisc2},
     {"obj", (void (*)(NUFPAR *))SockParObj},
@@ -157,7 +157,7 @@ NUFPCOMJMP SockSys_ConfigKeywords[] = {
     {"TerrainCamInActive", (void (*)(NUFPAR *))Unk_00680b00},
     {"MaxPoiCamBackoffDist", (void (*)(NUFPAR *))Unk_00680b10},
     {"CamCutPlayerReset", (void (*)(NUFPAR *))SockParCamCutPlayerReset},
-    {"GAME", (void (*)(NUFPAR *))Unk_00680b90},
+    {"GAME", (void (*)(NUFPAR *))SockGameCallback},
     {0, 0},
 };
 NUVEC NuPortalBoundsOne = {1.0f, 1.0f, 1.0f};
@@ -1060,7 +1060,7 @@ void SockParCircuit(NUFPAR *, void *) {
     sockpar_sock->looping = 1;
 }
 
-void Unk_006800d0(NUFPAR *parser, void *) {
+void SockParCurSpeed(NUFPAR *parser, void *) {
     *(f32 *)sockpar_sock->pad70 = NuFParGetFloat(parser);
 }
 
@@ -1079,7 +1079,7 @@ void SockParMidRangeOuter(NUFPAR *parser, void *) {
     }
 }
 
-void Unk_00680150(NUFPAR *parser, void *) {
+void SockParMidforceYscale(NUFPAR *parser, void *) {
     sockpar_sock->look_scale = NuFParGetFloat(parser);
 }
 
@@ -1101,7 +1101,7 @@ void SockParMidForceDown(NUFPAR *, void *) {
     sockpar_sock->flags |= 8;
 }
 
-void Unk_00680210(NUFPAR *parser, void *) {
+void SockParMidForceYScale(NUFPAR *parser, void *) {
     sockpar_sock->look_scale = NuFParGetFloat(parser);
 }
 
@@ -1155,7 +1155,7 @@ void SockParCamLateralRatio(NUFPAR *parser, void *) {
     sockpar_sock->camera_lateral_ratio = ratio;
 }
 
-void Unk_006803c0(NUFPAR *parser, void *) {
+void SockParCamVerticalRatio(NUFPAR *parser, void *) {
     sockpar_sock->camera_vertical_ratio = NuFParGetFloat(parser);
 }
 
@@ -1166,23 +1166,23 @@ void SockParCamOffset(NUFPAR *parser, void *) {
     sockpar_sock->camera_arena_offset.z = NuFParGetFloat(parser);
 }
 
-void Unk_00680420(NUFPAR *parser, void *) {
+void SockParCamXOffset(NUFPAR *parser, void *) {
     sockpar_sock->camera_arena_offset.x = NuFParGetFloat(parser);
 }
 
-void Unk_00680440(NUFPAR *parser, void *) {
+void SockParCamYOffset(NUFPAR *parser, void *) {
     sockpar_sock->camera_arena_offset.y = NuFParGetFloat(parser);
 }
 
-void Unk_00680460(NUFPAR *parser, void *) {
+void SockParCamZOffset(NUFPAR *parser, void *) {
     sockpar_sock->camera_arena_offset.z = NuFParGetFloat(parser);
 }
 
-void Unk_00680480(NUFPAR *parser, void *) {
+void SockParCamRailOffset(NUFPAR *parser, void *) {
     sockpar_sock->camera_rail_offset = NuFParGetFloat(parser);
 }
 
-void Unk_006804a0(NUFPAR *parser, void *) {
+void SockParCamArenaOffset(NUFPAR *parser, void *) {
     sockpar_sock->camera_rail_offset = NuFParGetFloat(parser);
 }
 
@@ -1194,15 +1194,15 @@ void SockParOffsetBlendRatio(NUFPAR *parser, void *) {
     sockpar_sock->camera_arena_blend.x = ratio;
 }
 
-void Unk_00680500(NUFPAR *parser, void *) {
+void SockParOffsetBlendXRatio(NUFPAR *parser, void *) {
     sockpar_sock->camera_arena_blend.x = NuFParGetFloat(parser);
 }
 
-void Unk_00680520(NUFPAR *parser, void *) {
+void SockParOffsetBlendYRatio(NUFPAR *parser, void *) {
     sockpar_sock->camera_arena_blend.y = NuFParGetFloat(parser);
 }
 
-void Unk_00680540(NUFPAR *parser, void *) {
+void SockParOffsetBlendZRatio(NUFPAR *parser, void *) {
     sockpar_sock->camera_arena_blend.z = NuFParGetFloat(parser);
 }
 
@@ -1222,7 +1222,7 @@ void SockParCamDistToTarget(NUFPAR *parser, void *) {
     sockpar_sock->camera_distance_to_target = NuFParGetFloat(parser);
 }
 
-void Unk_006805c0(NUFPAR *parser, void *) {
+void SockParCamDistRatio(NUFPAR *parser, void *) {
     sockpar_sock->camera_pullback_ratio = NuFParGetFloat(parser);
 }
 
@@ -1249,15 +1249,15 @@ void SockParCamBehind(NUFPAR *parser, void *) {
     sockpar_sock->camera_lateral_ratio = ratio;
 }
 
-void Unk_00680690(NUFPAR *parser, void *) {
+void SockParCamBlendTime(NUFPAR *parser, void *) {
     sockpar_sock->overlap_blend_ratio = NuFParGetFloat(parser);
 }
 
-void Unk_006806b0(NUFPAR *parser, void *) {
+void SockParCam1Zoom(NUFPAR *parser, void *) {
     sockpar_sock->single_player_pullback = NuFParGetFloat(parser);
 }
 
-void Unk_006806d0(NUFPAR *parser, void *) {
+void SockParPullbackRatio(NUFPAR *parser, void *) {
     sockpar_sock->two_player_pullback = NuFParGetFloat(parser);
 }
 
@@ -1274,7 +1274,7 @@ void SockParCamHeightAboveTerrain(NUFPAR *parser, void *) {
     sockpar_sock->camera_height_above_ground = NuFParGetFloat(parser);
 }
 
-void Unk_00680740(NUFPAR *parser, void *) {
+void SockParCamShake(NUFPAR *parser, void *) {
     sockpar_sock->camera_shake = NuFParGetFloat(parser);
 }
 
@@ -1419,7 +1419,7 @@ i32 SockParCamCutPlayerReset(NUFPAR *parser, void *) {
     return NuStrCpy(((SockEdgeView *)sockpar_sock)->e[((SockEdgeView *)sockpar_sock)->count++].name, parser->word_buf);
 }
 
-void Unk_00680b90(NUFPAR *parser, void *) {
+void SockGameCallback(NUFPAR *parser, void *) {
     if ((*(void (*(*))(NUFPAR *parser, SOCK *sock)) & g_unk00ad29dc)) {
         (*(void (*(*))(NUFPAR *parser, SOCK *sock)) & g_unk00ad29dc)(parser, sockpar_sock);
     }

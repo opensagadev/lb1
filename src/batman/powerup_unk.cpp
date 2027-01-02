@@ -157,14 +157,14 @@ static void Pup_UpdatePowerUp(char *world, char *pickup) {
 }
 
 // from saga-pc legogame/gizmopickup.cpp (PowerUp_UpdateMsg)
-static void FUN_0048b870(GAMEMESSAGE_s *message) {
+static void PowerUp_UpdateMsg(GAMEMESSAGE_s *message) {
     message->rotation_y = (u16)(i32)(message->rotation_y + 16384.0 * FRAMETIME);
     if (message->player_index == 0 || message->player_index == 1) {
         message->target_position.y = FUN_004dbdd0(message->player_index) + STATSPOSY;
     }
 }
 
-static void FUN_0048b910(i32 flag) {
+static void PowerUp_PanelFlash(i32 flag) {
     nuvec_s v;
     ADDGAMEMSG msg;
     v.x = flag ? ICONX : -ICONX;
@@ -185,10 +185,10 @@ static void FUN_0048b910(i32 flag) {
 int FindGameMsgs(int type, int unused, int clear, int player, struct GAMEMESSAGE_s *exclude, struct GAMEMESSAGE_s **out);
 
 // from saga-pc legogame/gizmopickup.cpp (PowerUp_EndMsg)
-static void FUN_0048b9d0(void *message) {
+static void PowerUp_EndMsg(void *message) {
     GameAudio_PlaySfx(0x39, 0, 0, 0);
     if (FindGameMsgs(7, 0, 0, ((GAMEMESSAGE_s *)message)->player_index, (GAMEMESSAGE_s *)message, 0)) {
-        FUN_0048b910(((GAMEMESSAGE_s *)message)->player_index);
+        PowerUp_PanelFlash(((GAMEMESSAGE_s *)message)->player_index);
     }
 }
 
@@ -200,10 +200,10 @@ struct nupad_s;
 void NewRumble(nupad_s *pad, f32 strength, i32 frames);
 void NewBuzz(nupad_s *pad, f32 duration, i32 mode);
 void Cheat_StartPowerUp(nuvec_s *position, GameObject_s *object);
-static void FUN_0048b9d0(void *);
+static void PowerUp_EndMsg(void *);
 
 // from saga-pc legogame/gizmopickup.cpp
-void FUN_0048ba20(GameObject_s *object, nuvec_s *position, u16 rotation, i32 flags) {
+void CollectPowerUp(GameObject_s *object, nuvec_s *position, u16 rotation, i32 flags) {
     nuvec_s target;
     ADDGAMEMSG msg;
     u16 panel_rotation;
@@ -216,7 +216,7 @@ void FUN_0048ba20(GameObject_s *object, nuvec_s *position, u16 rotation, i32 fla
         target.y = FUN_004dbdd0(object->b24c) + STATSPOSY;
         target.z = 1.0f;
         if (object->powerup_time > 0.0f) {
-            FUN_0048b910(object->b24c);
+            PowerUp_PanelFlash(object->b24c);
         }
         msg = AddGameMsg_Default;
         msg.icon = 0xb2;
@@ -226,8 +226,8 @@ void FUN_0048ba20(GameObject_s *object, nuvec_s *position, u16 rotation, i32 fla
         msg.position = position;
         msg.duration = 1.0f;
         msg.target_position = &target;
-        msg.tick_fn = (void (*)(GAMEMESSAGE_s *))FUN_0048b870;
-        msg.end_fn = (void (*)(GAMEMESSAGE_s *))FUN_0048b9d0;
+        msg.tick_fn = (void (*)(GAMEMESSAGE_s *))PowerUp_UpdateMsg;
+        msg.end_fn = (void (*)(GAMEMESSAGE_s *))PowerUp_EndMsg;
         msg.allow_temp = 1;
         msg.flags = 0x2112d;
         msg.player = (u8)object->b24c;
@@ -245,7 +245,7 @@ void FUN_0048ba20(GameObject_s *object, nuvec_s *position, u16 rotation, i32 fla
 
 // from saga-pc legogame/gizmopickup.cpp
 static void Pup_CollectPowerUp(void *world, GIZMOPICKUP_s *pickup, i32 type, GameObject_s *object, i32 flags) {
-    FUN_0048ba20(object, &pickup->position, pickup->rotation, flags);
+    CollectPowerUp(object, &pickup->position, pickup->rotation, flags);
 }
 
 void PowerupTimerTick(GameObject_s *obj) {

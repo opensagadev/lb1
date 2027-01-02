@@ -1728,7 +1728,7 @@ void NuTexCreatePS(nunativetex_s *tex_) {
     }
 }
 
-void Unk_006e61a0(void) {
+void NuTexDisplayTexturePage(void) {
 }
 
 void NuTexDestroyPS(nunativetex_s *tex_) {
@@ -1740,19 +1740,19 @@ void NuTexDestroyPS(nunativetex_s *tex_) {
     }
 }
 
-i32 Unk_006e61e0(void) {
+i32 NuTexCreate(void) {
     return 0;
 }
 
-extern "C" int NuTexUnk006e61f0(i32 unused0, i32 unused1) {
+extern "C" int NuTexGetReqSize(i32 unused0, i32 unused1) {
     return 0;
 }
 
-extern "C" int NuTexUnk006e6200(i32 unused) {
+extern "C" int NuTexReserve(i32 unused) {
     return -1;
 }
 
-extern "C" void NuTexUnk006e6210(i32 unused) {
+extern "C" void NuTexUnReserveEx(i32 unused) {
 }
 
 extern IDirect3DBaseTexture9 *g_LegoEnvTexture;
@@ -1760,14 +1760,14 @@ extern IDirect3DBaseTexture9 *g_PhongEnvTexture;
 extern IDirect3DTexture9 *g_permTexture2d;
 extern IDirect3DTexture9 *g_permGradTexture;
 
-void Unk_006e6220(void) {
+void NuTexAssignAddr(void) {
 }
 
 void _NuTexSetTextureWithStagePS(NuTex *tex, u32 stage) {
     PCDeviceSetTexture(stage, tex->d3dtex);
 }
 
-i32 Unk_006e6250(void) {
+i32 NuTexCreateEx(void) {
     return 0;
 }
 
@@ -1784,13 +1784,13 @@ void NuTexInitExPS() {
     }
 }
 
-void NuTexUnk006e62e0(void *unused0, void *unused1, f32 unused2, f32 unused3, f32 unused4, f32 unused5, f32 unused6) {
+void NuTexSetEnvironmentOverridesPS(void *unused0, void *unused1, f32 unused2, f32 unused3, f32 unused4, f32 unused5, f32 unused6) {
 }
 
-void Unk_006e62f0(void) {
+void NuTexReleaseObjects(void) {
 }
 
-void NuTexUnk006e6300() {
+void NuTexRestoreObjects() {
 }
 
 extern "C" void *NuMemAllocFn(int size, const char *file, int line);

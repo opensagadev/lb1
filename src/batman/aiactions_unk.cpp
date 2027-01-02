@@ -7640,13 +7640,13 @@ void GuidedMissile_Kill(PART_s *part, i32 reason) {
 
 void PartRandomizeSeedsUnk(PART_s *p);
 
-void FUN_0045f340(PART_s *part) {
+void GuidedMissile_Deflect(PART_s *part) {
     part->flags10c = (part->flags10c & ~0x4000) | 0x80;
     PartRandomizeSeedsUnk(part);
 }
 
 extern f32 test_missile_scale;
-void FUN_0045f340(PART_s *part);
+void GuidedMissile_Deflect(PART_s *part);
 extern "C" numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *special);
 void NuSpecialGetRadius(nuhspecial_s *sp, nuvec_s *center, float *radius);
 
@@ -7701,7 +7701,7 @@ static i32 Action_LaunchGuidedMissile(AISYS_s *sys, AISCRIPTPROCESS_s *processor
             part.kill_fn = GuidedMissile_Kill;
             part.model_scale = test_missile_scale;
             part.move_fn = GuidedMissile_Move;
-            part.deflect_fn = FUN_0045f340;
+            part.deflect_fn = GuidedMissile_Deflect;
             part.collision_fn = PartCollide_3D;
             part.recipient = player;
             AddPart(&part);
@@ -15481,7 +15481,7 @@ i32 FUN_00475880(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, c
     return 1;
 }
 
-i32 FUN_004758e0(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags, f32 time) {
+i32 Action_UseFreezeGun(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags, f32 time) {
     GameObject_s *obj;
     i32 i;
 
@@ -16726,7 +16726,7 @@ AIACTIONENTRY_s g_unk0093ab98[273] = {
     {"MakeTargetableByTorps", (void *)Action_MakeTargetableByTorps, 0},
     {"ThrowBlowUp", (void *)Unk00471d90, 0},
     {"ActivateDoor", (void *)Action_ActivateDoor, 0},
-    {"UseFreezeGun", (void *)FUN_004758e0, 0},
+    {"UseFreezeGun", (void *)Action_UseFreezeGun, 0},
     {"GoThroughDoor", (void *)Action_GoThroughDoor, 0},
     {"UpdatePathInfo", (void *)Action_UpdatePathInfo, 0},
     {0, 0, 0},

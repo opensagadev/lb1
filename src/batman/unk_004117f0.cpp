@@ -1379,8 +1379,8 @@ extern i32 g_unkac74ec;
 void AISysClearAllPathCnxTypes(void);
 void AISysRegisterDefaultPathCnxTypes(void);
 void AISysRegisterPathCnxType(char *name, char *short_name, u32 connection_flag, void *context, u32 flags);
-void SetUnk00ad5954(i32 v);
-void SetUnk00ad5958(i32 v);
+void InitFn_PreparingForSpecialMove(i32 v);
+void InitFn_MidSpecialMove(i32 v);
 
 void Batman_GameAISysInit(void) {
     AISysClearAllPathCnxTypes();
@@ -1426,7 +1426,7 @@ void Batman_GameAISysInit(void) {
     LEGO_AIPATHCNX_UNK1000000 = 0x1000000;
     LEGO_AIPATHCNX_UNK8 = 8;
     LEGO_AIPATHCNX_UNK2000000 = 0x2000000;
-    SetUnk00ad5954((i32)Batman_PreparingForSpecialMove);
-    SetUnk00ad5958((i32)Batman_MidSpecialMove);
+    InitFn_PreparingForSpecialMove((i32)Batman_PreparingForSpecialMove);
+    InitFn_MidSpecialMove((i32)Batman_MidSpecialMove);
     g_unkac74ec = (u32)FUN_004151c0;
 }

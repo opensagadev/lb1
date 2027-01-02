@@ -794,7 +794,7 @@ void FUN_0072ff70(Unk0072fd40Cam *camera, i32 fast) {
     g_unk029f0be8 = 1;
     g_unk029f0bfc = 0;
     NuRndrSetSpecularLightPS(NULL, NULL);
-    FUN_006eb310();
+    NuRndrStateUpdateCameraState();
     if ((*(Unk0072ff70Occlusion *)&g_OcclusionManager).initialized != 0 && (*(Unk0072ff70Occlusion *)&g_OcclusionManager).enabled != 0) {
         (*(Unk0072ff70Occlusion *)&g_OcclusionManager).current_set->queries_prepared = 0;
     }
@@ -1181,7 +1181,7 @@ void NuCameraGetClipMtx(NUMTX *viewport, NUMTX *scissor) {
     }
 }
 
-NUMTX *Unk_00716430(void) {
+NUMTX *NuCameraGetClipPlanes(void) {
     return &g_unk009a6150;
 }
 
@@ -1193,7 +1193,7 @@ extern "C" void NuCameraRayCast(NUVEC *point, f32 x, f32 y) {
     NuVecMtxRotate(point, point, &global_camera.mtx);
 }
 
-void Unk_00716480(void) {
+void NuCameraClearStateBuffer(void) {
     g_unk029f2fb4 = 0;
 }
 
@@ -1203,7 +1203,7 @@ extern CameraSavedState CameraSavedStates[16];
 struct numtx_s;
 
 // from saga-pc nu2api/nu3d_includes.cpp (NuCameraSaveState)
-i32 FUN_00716490(void) {
+i32 NuCameraSaveState(void) {
     i32 index = -1;
     if (g_unk029f2fb4 < 16) {
         CameraSavedState *state;
@@ -1261,7 +1261,7 @@ void NuCameraTransformScreenClip(NUVEC *screen, NUVEC *world, i32 count, NUMTX *
 }
 
 // from saga-pc nu2api/nu3d_includes.cpp
-void FUN_007166c0(NUVEC *screen, NUVEC *world, i32 count, NUMTX *matrix) {
+void NuCameraTransformScissorClip(NUVEC *screen, NUVEC *world, i32 count, NUMTX *matrix) {
     NUMTX transform;
     NUVEC *end = world + count;
     if (matrix != NULL) {
@@ -1275,7 +1275,7 @@ void FUN_007166c0(NUVEC *screen, NUVEC *world, i32 count, NUMTX *matrix) {
 }
 
 // from saga-pc nu2api/nu3d_includes.cpp
-void FUN_00716740(NUVEC *screen, NUVEC *world, i32 count, NUMTX *matrix) {
+void NuCameraTransformScreen(NUVEC *screen, NUVEC *world, i32 count, NUMTX *matrix) {
     NUMTX transform;
     NUVEC *end = world + count;
     if (matrix != NULL) {

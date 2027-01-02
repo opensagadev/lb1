@@ -95,7 +95,7 @@ void Tag_SetMode(i32 mode, f32 a, i32 b) {
     }
 }
 
-i32 GetUnk00acd070() {
+i32 Tag_GetFlags() {
     return g_unk00acd070;
 }
 

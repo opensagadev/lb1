@@ -112,7 +112,7 @@ void NuMemSetExternal(variptr_u *cursor, variptr_u *end) {
     }
 }
 
-i32 NuMemGetUnk00b02968(void) {
+i32 NuMemGetPeakAllocAddr(void) {
     return g_nuMemUnk00b02968;
 }
 

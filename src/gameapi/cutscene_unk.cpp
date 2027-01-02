@@ -1517,7 +1517,7 @@ void PcSetFlag009d48f8(u8 v);
 
 struct WORLDINFO_s *WorldInfo_CurrentlyActive(void);
 
-i32 FUN_0061b430(i32 *key) {
+i32 CutScene_HasPlayed(i32 *key) {
     cutsys_s *list = ((WORLDINFO_s * (*)()) WorldInfo_CurrentlyActive)()->cutscene_sys;
     if (list && key) {
         i32 found = -1;
@@ -1611,7 +1611,7 @@ i32 FUN_00648e10(u8 mask, i32 *total);
 extern LEVELDATA_s *TITLES_LDATA;
 extern LEVELDATA *NewLData;
 
-i32 FUN_0061b5f0(WORLDINFO_s *a, CUTINFO_s *b) {
+i32 CutScene_IsSkippable(WORLDINFO_s *a, CUTINFO_s *b) {
     LEVELDATA_s *p = a->current_level;
     if (p != TITLES_LDATA && !(p->flags & 0x1000400) && FadeSys.fade == 0.0f && NewMode == 0 && NewLData == 0 && b != 0 &&
         !(b->flags & 0x40000)) {
@@ -1658,7 +1658,7 @@ void CutScene_ResetCharacters(instnugcutscene_s *instance) {
     }
 }
 
-static char *FUN_0061b770(WORLDINFO_s *obj) {
+static char *CutScene_NewLDataAfterEnding(WORLDINFO_s *obj) {
     AREADATA_s *p = obj->area;
     i32 total;
     if (p != g_unkaca56c && (p->flags & 0x4000) && g_unkaca56c != NULL && FUN_00648e10(1, &total) == total) {
@@ -1671,7 +1671,7 @@ void SetLevelLights(void *set, f32 scale);
 void NuGCutSceneSysRender(i32 paused);
 void FUN_006f04c0(nugscn_s *scene);
 
-void FUN_0061b7c0(WORLDINFO_s *w) {
+void CutScenes_Draw(WORLDINFO_s *w) {
     WORLDINFO_s *world = w;
     if (world->cutscene_sys == NULL || g_unk00aca7ac <= 0) {
         return;
@@ -1833,9 +1833,9 @@ void ResetShadowMapRendering(void);
 unsigned __int64 Cheats_CheckFlags(unsigned __int64 flags);
 i32 Cheat_IsOn(CHEAT_s *cheat);
 void SetZeroLights(void);
-void FUN_0063e300(void *position, f32 scale, void *set, RTL_DATA *buf);
+void FindAndSetLights(void *position, f32 scale, void *set, RTL_DATA *buf);
 void FUN_0059b840(CutDrawHier *hierarchy_, int world, int render_count, short *indices, int joints, int weights, int render_flags);
-void SetUnk029f300c(u8 a, u8 b);
+void NuHGobjSetClippingRootTrackerOverrideSimple(u8 a, u8 b);
 i32 NuHGobjRndrMtxDwa(NUHGOBJ_EVAL *model, NUMTX *world, i32 render_count, i16 *render_indices, NUMTX *joints,
                       struct DWA_WEIGHT_BLOCK **weights_, i32 flags);
 void CharScene_Draw(WORLDINFO_s *world, i32 id, struct numtx_s *mtx, struct numtx_s *reflection_mtx);
@@ -2117,7 +2117,7 @@ void CutScene_Cb_0061bae0(int index, instnugcutscene_s *cs, float frame, i32 pau
     if (Cheats_CheckFlags(1) != 0) {
         SetZeroLights();
     } else {
-        FUN_0063e300(&world_matrix.m30, 1.0f, world->rtl_set, NULL);
+        FindAndSetLights(&world_matrix.m30, 1.0f, world->rtl_set, NULL);
     }
 
     if (g_unk00aca7ec != NULL && g_unk00aca7ec(world, cut, character_id) != 0) {
@@ -2133,7 +2133,7 @@ void CutScene_Cb_0061bae0(int index, instnugcutscene_s *cs, float frame, i32 pau
                      character->flags & 8);
     }
     if (hierarchy->joint_count > 1) {
-        SetUnk029f300c(cutscene->unknown_41, 1);
+        NuHGobjSetClippingRootTrackerOverrideSimple(cutscene->unknown_41, 1);
     }
     NuHGobjRndrMtxDwa(hierarchy, &world_matrix, render_count, render_indices, joint_matrices, (struct DWA_WEIGHT_BLOCK **)dwa,
                       character->flags & 8);
@@ -2619,7 +2619,7 @@ extern WORLDINFO_s *WORLD;
 extern i32 g_unk009676d4;
 extern i32 NextArea_FreePlay;
 extern i32 FreePlay;
-void FUN_0060f0d0(LEVELDATA *cur, i32 b, i32 c, i32 d);
+void NewLevelFromMenu(LEVELDATA *cur, i32 b, i32 c, i32 d);
 
 struct AREASAVE_s;
 extern AREASAVE_s *Game_AreaSave;
@@ -2692,7 +2692,7 @@ i32 FUN_0061d8a0(i32 index) {
             g_unk009676d4 = t->clips[index].movie;
         } else {
             FADETYPE type;
-            FUN_0060f0d0(&LDataList[t->clips[index].level_id], -1, -1, 1);
+            NewLevelFromMenu(&LDataList[t->clips[index].level_id], -1, -1, 1);
             t = CutScenePlayer;
             t->active = &t->clips[index];
             t->b0a = 1;
@@ -3273,7 +3273,7 @@ found:
     }
     pressed = 0;
 held:
-    if (FUN_0061b5f0(world, cut) != 0) {
+    if (CutScene_IsSkippable(world, cut) != 0) {
         if (pressed != 0) {
             if (!(CS_fade_factor(cut->unknown_1a0) >= 1.0f) && g_unk00aca7f0 != 0) {
                 if (cut->unknown_1a0 <= 0.0f) {
@@ -3312,17 +3312,17 @@ held:
             music_man.StopAll(0);
         }
         if (CutScenePlayer != NULL && CutScenePlayer->active != NULL) {
-            FUN_0060f0d0(BatcaveLevelA, -1, -1, 1);
+            NewLevelFromMenu(BatcaveLevelA, -1, -1, 1);
             RenderHubFromCutscenePlayer = 1;
         } else if (world->area != NULL && world->area == g_unk00ac9568) {
-            FUN_0060f0d0(Chapter1IntroALevel != NULL ? Chapter1IntroALevel : BatcaveLevelE, -1, -1, 1);
+            NewLevelFromMenu(Chapter1IntroALevel != NULL ? Chapter1IntroALevel : BatcaveLevelE, -1, -1, 1);
             if (GothamStreetsIntroLevel != NULL) {
                 PrevLevelData = GothamStreetsIntroLevel;
             } else {
                 PrevLevelData = BatcaveLevelE;
             }
         } else if (world->area != NULL && ((world->area->flags & 2) != 0 || world->area == g_unkaca56c)) {
-            NewLData = (LEVELDATA *)FUN_0061b770(world);
+            NewLData = (LEVELDATA *)CutScene_NewLDataAfterEnding(world);
         } else if (PrevLevelData != NULL && (world->area == NULL || (world->area->flags & 0x40) == 0)) {
             NewLData = PrevLevelData;
             PrevLevelData = NULL;
@@ -3339,7 +3339,7 @@ held:
             if (skip_level != -1 && skip_level != world->level_idx) {
                 NewLData = &LDataList[skip_level];
                 if (NewLData->area_index != world->area_index) {
-                    FUN_0060f0d0(BatcaveLevelE, -1, -1, 1);
+                    NewLevelFromMenu(BatcaveLevelE, -1, -1, 1);
                 } else {
                     LEVELDATA *level;
                     if ((world->current_level->flags & 0x80) != 0 && (level = Area_FindStatusLevel(world->area, NULL)) != NULL) {
@@ -3374,26 +3374,26 @@ held:
         NewLData = &LDataList[goto_level];
         if ((CutScenePlayer == NULL || CutScenePlayer->active == NULL) && world->area != NULL && world->area == g_unk00ac9568 &&
             NewLData->area_index != g_unk00ac9568->index) {
-            FUN_0060f0d0(Chapter1IntroALevel != NULL ? Chapter1IntroALevel : BatcaveLevelE, -1, -1, 1);
+            NewLevelFromMenu(Chapter1IntroALevel != NULL ? Chapter1IntroALevel : BatcaveLevelE, -1, -1, 1);
             PrevLevelData = GothamStreetsIntroLevel != NULL ? GothamStreetsIntroLevel : BatcaveLevelE;
             grab = 1;
         } else if ((NewLData->flags & 0x1000000) != 0) {
             if (CutScenePlayer != NULL && CutScenePlayer->active != NULL) {
-                FUN_0060f0d0(BatcaveLevelA, -1, -1, 1);
+                NewLevelFromMenu(BatcaveLevelA, -1, -1, 1);
                 RenderHubFromCutscenePlayer = 1;
                 grab = 1;
             } else if (world->area != NULL && ((world->area->flags & 2) != 0 || world->area == g_unkaca56c)) {
                 if (SuperStory != 0) {
                     NewLData = STATUS_LDATA;
                 } else {
-                    NewLData = (LEVELDATA *)FUN_0061b770(world);
+                    NewLData = (LEVELDATA *)CutScene_NewLDataAfterEnding(world);
                 }
             } else if (PrevLevelData != NULL && (world->area == NULL || (world->area->flags & 0x40) == 0)) {
                 NewLData = PrevLevelData;
                 PrevLevelData = NULL;
             }
         } else if (CutScenePlayer != NULL && CutScenePlayer->active != NULL && (NewLData->flags & 0xe0) == 0 && (cut->end_flags & 2) == 0) {
-            FUN_0060f0d0(BatcaveLevelA, -1, -1, 1);
+            NewLevelFromMenu(BatcaveLevelA, -1, -1, 1);
             RenderHubFromCutscenePlayer = 1;
             grab = 1;
         } else {
@@ -3417,7 +3417,7 @@ held:
     } else {
         void *next = NewCutScene(NULL, world->cutscene_sys, cut->next_cutscene);
         if (CutScenePlayer != NULL && CutScenePlayer->active != NULL && next == NULL) {
-            FUN_0060f0d0(BatcaveLevelA, -1, -1, 1);
+            NewLevelFromMenu(BatcaveLevelA, -1, -1, 1);
             RenderHubFromCutscenePlayer = 1;
         } else if ((cut->flags & 0x400) != 0) {
             NewMode = 1;

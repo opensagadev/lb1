@@ -450,7 +450,7 @@ NUMTL_PS *NuMtlCreateBuff3D(i32 count, VARIPTR *buffer, VARIPTR buffer_end) {
     return FUN_00727c70(buffer, buffer_end, 1);
 }
 
-void SetUnk009a6284(f32 v) {
+void NuMtlAnimateSetSpeedScale(f32 v) {
     FrameMaterialAnimationSpeed = v;
 }
 
@@ -664,10 +664,10 @@ void NuTexInitEx(VARIPTR *buffer, i32 count) {
 }
 
 // Empty in the retail build (lives in pc/nutex_pc.cpp).
-void NuTexUnk006e62e0(void *out, void *arg, f32 a, f32 b, f32 c, f32 d, f32 e);
+void NuTexSetEnvironmentOverridesPS(void *out, void *arg, f32 a, f32 b, f32 c, f32 d, f32 e);
 
-void FUN_00728190(void *out, void *arg, f32 a, f32 b, f32 c, f32 d, f32 e) {
-    NuTexUnk006e62e0(out, arg, a, b, c, d, e);
+void NuTexSetEnvironmentOverrides(void *out, void *arg, f32 a, f32 b, f32 c, f32 d, f32 e) {
+    NuTexSetEnvironmentOverridesPS(out, arg, a, b, c, d, e);
 }
 
 i32 NuTexCreateNative(NUNATIVETEX *tex) {

@@ -1649,7 +1649,7 @@ ATTRACTO_s *Attracto_FindNearest(WORLDINFO_s *world, nuvec_s *position, GameObje
 void Attracto_GetPos_Top(ATTRACTO_s *attracto, nuvec_s *position);
 WORLDINFO_s *WorldInfo_CurrentlyActive(void);
 
-static void FUN_00432780(GameObject_s *obj) {
+static void SetPlayerControlExtra_Game(GameObject_s *obj) {
     InitPartyCharacterScript(obj, 1);
 }
 
@@ -2968,14 +2968,14 @@ extern i32 LookAtBoth;
 extern i32 WeaponInOut_NoAIJediSfx;
 extern i32 g_unk009c80a4;
 
-void FUN_004a77e0(i32 index, WORLDINFO_s *src);
+void ClearLevelProgress(i32 index, WORLDINFO_s *src);
 void ResetScene(nugscn_s *scene, RS_PROG *progress);
 void GizmoBlowupVisibilityOverrides(WORLDINFO_s *world);
 void SetTexAnimSignals(void);
 void CutScenes_Reset(WORLDINFO_s *world);
 extern "C" void NuSound3Update();
 void FUN_00612060();
-void FUN_005f8b00();
+void Surfaces_Reset();
 void FUN_005d83d0(void);
 extern "C" void Bolts_Reset();
 void Unk_0040e990(void);
@@ -2999,7 +2999,7 @@ void FUN_0063fd00(WORLDINFO_s *owner);
 void Hint_SetHintFromId(i32 hint_id, i32 force, i32 allow_completed);
 void ResetRepeatSfx(void);
 void SurfaceMaskOn(u32 *surface_mask);
-void FUN_005f8af0(int *p);
+void SurfaceMaskOff(int *p);
 void RippleReset(RippleResetView *v);
 void Grabber_Reset(struct WORLDINFO_s *world);
 void HideAllFaderSpecials(WORLDINFO_s *obj);
@@ -3021,13 +3021,13 @@ i32 AIScriptSetBaseScriptStateByName(AISCRIPTPROCESS_s *processor, char *name);
 void FUN_005f4b20(WORLDINFO_s *world);
 void MakeBaddiesForgetAboutParty(i32 check_hostility);
 void ResetRadios(void);
-void FUN_006364f0(WORLDINFO_s *world);
+void SpecialMiniKits_Reset(WORLDINFO_s *world);
 void SuperCounters_FixUpGizmos(WORLDINFO_s *wp);
 void FUN_00409230(AITRIGGERSETSYS_s *p);
 void FUN_0040a6b0(WORLDINFO_s *a, AITRIGGERSET_s *objs);
 int NuSpecialExistsFn(nuhspecial_s *sp);
 void FUN_004f2bc0(WORLDINFO_s *world);
-void FUN_006390d0(Unk6390d0Sys *sys);
+void CharPlatforms_Reset(Unk6390d0Sys *sys);
 void SetDefaultAudioOptions005a06e0(i32 a, OPTIONSSAVE_s *options);
 void FUN_00617080(i32 a0, f32 a1, f32 a2, f32 a3, f32 a4, i32 a5, i32 a6);
 void *NewCutScene(CUTINFO_s *info, cutsys_s *system, char *name);
@@ -3047,7 +3047,7 @@ void CheckResetBits() {
     g_unk009c4a14 = 0.0f;
     g_unk00ac98f8 = 0;
     if ((ResetBits & 0x20) != 0 && WORLD->current_level->area_level_index != -1) {
-        FUN_004a77e0(WORLD->current_level->area_level_index, WORLD);
+        ClearLevelProgress(WORLD->current_level->area_level_index, WORLD);
     }
     Cheats_Reset();
     g_unk00aca07c = 0.0f;
@@ -3071,7 +3071,7 @@ void CheckResetBits() {
     }
     Rail_Reset(WORLD->rail_sys);
     FUN_00612060();
-    FUN_005f8b00();
+    Surfaces_Reset();
     FUN_005d83d0();
     Bolts_Reset();
     Unk_0040e990();
@@ -3115,9 +3115,9 @@ void CheckResetBits() {
     g_alertObjB = 0;
     g_alertTimerB = 0.0f;
     SurfaceMaskOn(&g_unk009613b4);
-    FUN_005f8af0((int *)&g_unk00ac91f0);
-    FUN_005f8af0((int *)&g_unk00ac91f4);
-    FUN_005f8af0((int *)&g_unk00ac91f8);
+    SurfaceMaskOff((int *)&g_unk00ac91f0);
+    SurfaceMaskOff((int *)&g_unk00ac91f4);
+    SurfaceMaskOff((int *)&g_unk00ac91f8);
     RippleReset((RippleResetView *)g_unk009c4b24);
     Grabber_Reset(WORLD);
     HideAllFaderSpecials(WORLD);
@@ -3199,7 +3199,7 @@ void CheckResetBits() {
         }
     }
     ResetRadios();
-    FUN_006364f0(WORLD);
+    SpecialMiniKits_Reset(WORLD);
     SuperCounters_FixUpGizmos(WORLD);
     FUN_00409230(WORLD->ai_trigger_set_sys);
     FUN_0040a6b0(WORLD, (AITRIGGERSET_s *)WORLD->ai_trigger_set_sys);
@@ -3225,7 +3225,7 @@ void CheckResetBits() {
     if (g_unk00935e34 != 0) {
         FUN_004f2bc0(WORLD);
     }
-    FUN_006390d0((Unk6390d0Sys *)WORLD->char_platform_sys);
+    CharPlatforms_Reset((Unk6390d0Sys *)WORLD->char_platform_sys);
     SetDefaultAudioOptions005a06e0((i32)WORLD, &Game_->options);
     TempOptions.sound_volume = Game_->options.sfx_volume;
     TempOptions.music_volume = Game_->options.music_volume;
@@ -3373,7 +3373,7 @@ i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage, i32 flag
 i32 SphereSphereOverlapScaleY(nuvec_s *position_a, float radius_a, float y_radius_a, nuvec_s *position_b, float radius_b, float y_radius_b);
 i32 NuAtan2D(f32 dx, f32 dy);
 void FUN_0048db00(GameObject_s *obj, nuvec_s *pos);
-void FUN_0048ba20(GameObject_s *object, nuvec_s *position, u16 rotation, i32);
+void CollectPowerUp(GameObject_s *object, nuvec_s *position, u16 rotation, i32);
 void FUN_0048dd90(i32 id, GIZMOPICKUP_s *o);
 void GizmoPickup_CollectCoin(WORLDINFO_s *world, nuvec_s *position, i32 type_index, i32 model_variant, GameObject_s *object, i32 ignored);
 
@@ -3517,7 +3517,7 @@ void PartCollide(PART_s *part, i32 threeDimensional) {
                 ((void (*)(GameObject_s *, nuvec_s *, i32))FUN_0048db00)(object, &part->position, 1);
                 KillPart(part, 2);
             } else if (part->type == 0xb2) {
-                ((void (*)(GameObject_s *, nuvec_s *, u16, i32))FUN_0048ba20)(object, &part->position, part->rotation_y, 1);
+                ((void (*)(GameObject_s *, nuvec_s *, u16, i32))CollectPowerUp)(object, &part->position, part->rotation_y, 1);
                 KillPart(part, 2);
             } else if (part->force_player_mask == 3) {
                 if ((api->p54->model_flags & 0x2000) == 0) {
@@ -3714,19 +3714,19 @@ void GizmoBlowupCreateStuff(GIZMOBLOWUP_s *blowup) {
     AddPickups(coins, ReleaseHearts(), 0, 0, &blowup->mid_position, &direction, 0.0f, -1, 1.5f, 2000000.0f, NULL, 1, 1);
 }
 
-void FUN_00437280() {
+void FindGameCutScenes() {
     g_unk009c4a64 = 0;
 }
 
-i32 Unk_00437290(void) {
+i32 InitBolt_AddMomentumType_LSW(void) {
     return 0;
 }
 
-i32 Unk_004372a0(void) {
+i32 Bolt_HitPlatFn_LSW(void) {
     return 0;
 }
 
-i32 Unk_004372b0(void) {
+i32 Bolt_HitCustomFn_LSW(void) {
     return 0;
 }
 struct DynPathInfo;
@@ -3855,7 +3855,7 @@ static i32 Unk_004322d0(struct Unk4322d0Obj *obj);
 static i32 FUN_00432310(i32, char **);
 static i32 FUN_00432330(struct GameObject_s *obj);
 static void GameObject_Release_00432420(GameObject_s *, i32);
-static void FUN_00432780(struct GameObject_s *obj);
+static void SetPlayerControlExtra_Game(struct GameObject_s *obj);
 void FUN_004e2810(PLAYERITEMTYPE_s *, PART_s *, GameObject_s *);
 void FUN_004e29d0(struct Unk_004e29d0_Obj *obj);
 void FUN_004e2b10(GameObject_s *, numtx_s *, PLAYERITEMTYPE_s *, f32);
@@ -4574,9 +4574,9 @@ void InitGameAfterConfig(void) {
     (*(void **)&g_unk00a95094) = (void *)Unk_00434040;
     g_unk00a9375c = 1;
     SurfaceMaskOn(&g_unk009613b4);
-    FUN_005f8af0((i32 *)&g_unk00ac91f0);
-    FUN_005f8af0((i32 *)&g_unk00ac91f4);
-    FUN_005f8af0((i32 *)&g_unk00ac91f8);
+    SurfaceMaskOff((i32 *)&g_unk00ac91f0);
+    SurfaceMaskOff((i32 *)&g_unk00ac91f4);
+    SurfaceMaskOff((i32 *)&g_unk00ac91f8);
     g_unk00acfc04 = 0.0076f;
     g_unk00acfc08 = 0.0305f;
     (*(void **)&g_unk00a94d90) = (void *)Unk_00432e50;
@@ -4905,7 +4905,7 @@ void InitGameAfterConfig(void) {
     (*(void **)&g_unk00ac657c) = (void *)FUN_00432310;
     (*(void **)&g_unk00acd090) = (void *)FUN_00432330;
     (*(void **)&Player_ClearContextFn) = (void *)GameObject_Release_00432420;
-    (*(void **)&SetPlayerControlFn) = (void *)FUN_00432780;
+    (*(void **)&SetPlayerControlFn) = (void *)SetPlayerControlExtra_Game;
     g_unk00961ec8 = 0;
     g_unk00961ecc = 1;
     g_unk00ac9004 = (void *)FUN_004e2810;

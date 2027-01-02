@@ -1601,33 +1601,33 @@ void Unk_00533c40();
 void NuSound3StopRumble(void) {
 }
 
-void Unk_00535b60(f32 unused) {
+void NuSoundUpdateRumble(f32 unused) {
 }
 
-void Unk_00535b70(void *unused0, void *unused1) {
+void NuSoundSetRumblePads(void *unused0, void *unused1) {
 }
 
-i32 Unk_00535b80(void) {
+i32 NuSoundFClose(void) {
     return 1;
 }
 
-i32 Unk_00535b90(void) {
+i32 NuSoundFRead(void) {
     return 1;
 }
 
-i32 Unk_00535ba0(void) {
+i32 NuSoundFSeek(void) {
     return 1;
 }
 
-i32 Unk_00535bb0(void) {
+i32 NuSoundFOpen(void) {
     return 0;
 }
 
-i32 Unk_00535bc0(void) {
+i32 NuSoundFOpenSize(void) {
     return 0;
 }
 
-bool FUN_00535bd0(void) {
+bool NuSoundLoadingSfx(void) {
     return g_unk009e5e28 != 0;
 }
 
@@ -1686,11 +1686,11 @@ extern "C" int NuSoundCreateReverbEffect(void *buffer, void *ptr) {
     return 0;
 }
 
-i32 Unk_00535d70(void) {
+i32 NuSoundReverbSetParameters(void) {
     return 0;
 }
 
-i32 Unk_00535d80(void) {
+i32 NuSoundReverbGetParameters(void) {
     return 0;
 }
 

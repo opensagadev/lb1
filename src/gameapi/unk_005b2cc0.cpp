@@ -1063,7 +1063,7 @@ struct nuvec_s;
 void Bolt_AddDeflectedBolt(bolt_s *bolt, nuvec_s *incoming, nuvec_s *normal, u8 *flags);
 void Bolt_PlayHitSfx(bolt_s *bolt);
 
-static void FUN_005b5210(SPINNER *spinner, bolt_s *bolt, u8 *hit_flags) {
+static void GizSpinner_HitByBolt(SPINNER *spinner, bolt_s *bolt, u8 *hit_flags) {
     GameObject_s *owner = bolt->owner;
     if (spinner == NULL || (spinner->flags84 & 8)) {
         return;
@@ -1088,12 +1088,12 @@ i32 GizSpinner_BoltHitPlat(WORLDINFO_s *world, void *unused, bolt_s *bolt, u8 *h
                 }
             }
             if ((u16)spinner->platform_id == (u16)bolt->hit_platform) {
-                FUN_005b5210(spinner, bolt, hit_flags);
+                GizSpinner_HitByBolt(spinner, bolt, hit_flags);
                 return 1;
             }
             for (i32 arm = 0; arm < spinner->type; arm++) {
                 if ((u16)spinner->arms[arm].platform_id == (u16)bolt->hit_platform) {
-                    FUN_005b5210(spinner, bolt, hit_flags);
+                    GizSpinner_HitByBolt(spinner, bolt, hit_flags);
                     return 1;
                 }
             }

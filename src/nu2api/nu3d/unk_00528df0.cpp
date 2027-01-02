@@ -117,10 +117,10 @@ void PCFMVReleaseVideoResources();
 void FUN_006e52d0(void);
 i32 ReturnZero_004091e0(void);
 void FUN_006eab20();
-extern "C" void Unk_005609f0(void);
+extern "C" void ReleaseDebrisRT(void);
 void NuTexUnk006e6d50();
 void NuGScnReleaseDynamicBuffers(void);
-void Unk_006e62f0(void);
+void NuTexReleaseObjects(void);
 
 void FUN_00528e90(i32 unused) {
     if (!FUN_0052fec0()) {
@@ -144,11 +144,11 @@ void FUN_00528e90(i32 unused) {
     ReturnZero_004091e0();
     NuRndrReleaseVertexBuffer();
     FUN_006eab20();
-    Unk_005609f0();
+    ReleaseDebrisRT();
     NuRndrReleaseTextures();
     NuTexUnk006e6d50();
     NuGScnReleaseDynamicBuffers();
-    Unk_006e62f0();
+    NuTexReleaseObjects();
 }
 
 extern "C" void PCDeviceSetMode(u32 width, u32 height, u32 refresh, i32 windowed, i32 reposition_window) {

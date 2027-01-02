@@ -443,7 +443,7 @@ void Hint_SaveAllGameState(void) {
     }
 }
 
-void Unk_005d5030() {
+void Hint_LoadAllGameState() {
     HintEnt005d4ec0 *e = (HintEnt005d4ec0 *)hintsys.hints;
     if (e != 0 && hintsys.save_bits != 0) {
         i32 i = 0;

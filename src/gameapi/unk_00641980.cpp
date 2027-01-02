@@ -52,7 +52,7 @@ void InitSnakes(WORLDINFO_s *world) {
 }
 
 // from saga-pc legoapi/snake.cpp CreateSnakeBody
-SnakeBody_s *FUN_00641a10(SnakeObject_s *object, i32 segment_count) {
+SnakeBody_s *CreateSnakeBody(SnakeObject_s *object, i32 segment_count) {
     for (i32 slot = 0; slot < 4; slot++) {
         SnakeBody_s *body = &snakebodies[slot];
         if ((body->flags & 1) == 0) {
@@ -142,7 +142,7 @@ void UpdateSnakeBody(SnakeObject_s *object) {
     }
 }
 
-void FUN_00641d70(SnakeObject_s *object) {
+void DrawSnakeBody(SnakeObject_s *object) {
     i32 segment_index;
     i32 special_index;
     NUVEC scale;

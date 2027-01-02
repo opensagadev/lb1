@@ -184,7 +184,7 @@ i32 Cheat_IsOn(CHEAT_s *cheat);
 extern CHEAT_s g_unk00935f10[71];
 void AlertSurroundingCreatures(GameObject_s *object, nuvec_s *pos, int flag);
 struct EXPLOSION *Detonate(nuvec_s *position, i32 flags, f32 radius);
-void Unk00501a40(PART_s *obj, i32 unused);
+void Cathedral_A_PartKill_ThermalDetonator(PART_s *obj, i32 unused);
 struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
 
@@ -210,7 +210,7 @@ void PartKill_ThermalDetonator(PART_s *obj_, i32 arg) {
             }
         }
         if (*(i32 *)&WORLD->current_level == g_unk009c9868) {
-            Unk00501a40(obj, arg);
+            Cathedral_A_PartKill_ThermalDetonator(obj, arg);
         }
     }
 }

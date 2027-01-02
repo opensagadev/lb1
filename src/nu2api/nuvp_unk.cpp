@@ -980,7 +980,7 @@ void FUN_0071a920(u32 *p, i32 b) {
 }
 
 struct RndrStripVtx_s;
-i32 FUN_0071d650(RndrStripVtx_s *, void *, void *, i32);
+i32 NuRndrStrip3d(RndrStripVtx_s *, void *, void *, i32);
 
 struct PrimVtx_s {
     f32 x, y, z, c, u, v;
@@ -1888,7 +1888,7 @@ struct RndrStripVtx_s {
     f32 u, v;
 };
 
-i32 FUN_0071d650(RndrStripVtx_s *vertices, void *material, void *matrix, i32 count) {
+i32 NuRndrStrip3d(RndrStripVtx_s *vertices, void *material, void *matrix, i32 count) {
     i32 i;
     if (count == 0) {
         return 1;
@@ -1921,7 +1921,7 @@ i32 FUN_0071d650(RndrStripVtx_s *vertices, void *material, void *matrix, i32 cou
 }
 
 i32 NuRndrTriStrip3dClip(void *vertices, i32 count, void *matrix, void *material) {
-    return FUN_0071d650((RndrStripVtx_s *)vertices, material, matrix, count);
+    return NuRndrStrip3d((RndrStripVtx_s *)vertices, material, matrix, count);
 }
 
 extern "C" i32 NuRndrTri3dClip(RndrVtx3d_s *vertices, i32 count, void *matrix, void *material) {

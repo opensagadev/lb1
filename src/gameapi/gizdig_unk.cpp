@@ -756,7 +756,7 @@ struct Unk0063c2b0B {
     u16 id;
 };
 
-i32 Unk0063c2b0(Unk0063c2b0A *a, Unk0063c2b0B *b) {
+i32 GizDig_StoodOndig(Unk0063c2b0A *a, Unk0063c2b0B *b) {
     if (a->flags & 0x200) {
         u16 id = b->id;
         if ((i16)id != -1) {
@@ -1398,7 +1398,7 @@ i32 FUN_0063d1c0(Unk0063d1c0Sys *system, Unk0063d1c0Object *object) {
         if (GizDig_ObjAnimComplete((DigUserView_s *)dig)) {
             continue;
         }
-        if (Unk0063c2b0((Unk0063c2b0A *)dig, (Unk0063c2b0B *)object)) {
+        if (GizDig_StoodOndig((Unk0063c2b0A *)dig, (Unk0063c2b0B *)object)) {
             continue;
         }
         distance = NuVecDistSqr(&dig->v28, &object->position, &delta);

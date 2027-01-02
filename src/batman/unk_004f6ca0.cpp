@@ -864,8 +864,8 @@ void NuHGobjEvalAnim2(NUHGOBJ_EVAL *object, struct ANI3_HEADER *animation, f32 t
 void **NuHGobjEvalDwaBlend(i32 count, i16 *indices, struct DwaAnim *animation, f32 frame);
 extern void EnableShadowMapRendering(i32 enable);
 extern void ResetShadowMapRendering(void);
-extern void FUN_0063e300(void *c, f32 f, void *a, RTL_DATA *buf);
-extern void SetUnk029f300c(u8 a, u8 b);
+extern void FindAndSetLights(void *c, f32 f, void *a, RTL_DATA *buf);
+extern void NuHGobjSetClippingRootTrackerOverrideSimple(u8 a, u8 b);
 i32 NuHGobjRndrMtxDwa(NUHGOBJ_EVAL *model, NUMTX *world, i32 render_count, i16 *render_indices, NUMTX *joints,
                       struct DWA_WEIGHT_BLOCK **weights_, i32 flags);
 
@@ -928,9 +928,9 @@ static void Unk_004f5150(i32 idx, ShObj *obj, f32 t) {
                         shadow = 0;
                     }
                     EnableShadowMapRendering(0);
-                    FUN_0063e300(&mtx[12], 1.0f, g_unk009cbefc, 0);
+                    FindAndSetLights(&mtx[12], 1.0f, g_unk009cbefc, 0);
                     if (model->joint_count > 1) {
-                        SetUnk029f300c(q->f41, 1);
+                        NuHGobjSetClippingRootTrackerOverrideSimple(q->f41, 1);
                     }
                     if ((obj->f88 & 0x80) != 0) {
                         NuMtxMul((numtx_s *)mtx, (numtx_s *)mtx, (numtx_s *)obj->mtx);
@@ -1286,7 +1286,7 @@ extern "C" void NuMtlUpdate(numtl_s *mtl);
 extern "C" void NuLgtSetArcMat(i32 mat, f32 a, f32 b, f32 c, f32 d);
 void FUN_006e6f90();
 void InitParts(i32 count, PartVariPtr *buffer, PartVariPtr end);
-extern "C" void FUN_00562bc0(void);
+extern "C" void ParticleReset(void);
 extern "C" int NuStrCpy(char *dst, const char *src);
 int NuFileExists(char *name);
 extern "C" i32 edppLoadPage(char *path, i8 flag, struct nugscn_s *scene);
@@ -1409,7 +1409,7 @@ static void LoadPerm1(void) {
     NuLgtSetArcMat((i32)g_unk009cc0cc, 0.0f, 0.50390625f, 0.25f, 0.5625f);
     FUN_006e6f90();
     ((void (*)(i32, variptr_u *, variptr_u *))InitParts)(0x40, &permbuffer_ptr, &permbuffer_end);
-    FUN_00562bc0();
+    ParticleReset();
     NuStrCpy(path, "stuff\\general.ptl");
     if (NuFileExists(path) != 0) {
         g_unk009655e4 = edppLoadPage(path, 0, NULL);
@@ -2203,7 +2203,7 @@ extern "C" void SfxSetFileTable(sfx_file_info_s *records);
 extern "C" void InitSfx(VARIPTR *cursor, VARIPTR end, const char *file);
 void FUN_005a5450(i32 a, i32 b);
 void *GameBufferAlloc(variptr_u *buf, variptr_u *buf_end, i32 size);
-void FUN_004a77c0(u32 *p);
+void LevelProgress_ReserveBufferSpace(u32 *p);
 void LevelObjects_InitForGame(LEVELOBJECT *tab, VARIPTR *buf, VARIPTR *buf_end, i32 max, i32 name_table_size);
 void LevelSplines_InitForGame(LEVELSPLINE *splines);
 void GameThingManager_Create(void);
@@ -2418,7 +2418,7 @@ static void Unk_004f7d80(i32 show_legal) {
     OldLevelHackData = GameBufferAlloc(THINGS_BUF, THINGS_END, 0x80);
     LevelHackData = GameBufferAlloc(THINGS_BUF, THINGS_END, 0x80);
     LevelHackDataSize = 0;
-    ((void (*)(variptr_u *, variptr_u))FUN_004a77c0)(THINGS_BUF, permbuffer_end);
+    ((void (*)(variptr_u *, variptr_u))LevelProgress_ReserveBufferSpace)(THINGS_BUF, permbuffer_end);
     FadeSys.Init();
     FadeSys.AddFade((FadeBase *)&g_unk0095e8f0);
     FadeSys.AddFade((FadeBase *)&g_unk0095e8f8);

@@ -1231,12 +1231,12 @@ void SetQFont2D() {
 
 extern f32 STCOORDSCALE;
 
-void SetUnk0099dfec(f32 a, f32 b) {
+void SmartTextSetWidescreen(f32 a, f32 b) {
     QFONTSCALEX = a;
     STCOORDSCALE = b;
 }
 
-void FUN_006c3940(f32 *x, f32 *y) {
+void SmartTextGetWidescreen(f32 *x, f32 *y) {
     if (x != 0) {
         *x = QFONTSCALEX;
     }
@@ -1245,7 +1245,7 @@ void FUN_006c3940(f32 *x, f32 *y) {
     }
 }
 
-void Unk_006c3970(void) {
+void Debug_Print(void) {
 }
 
 // from saga-pc gameapi/gamemenuall.cpp
@@ -3441,7 +3441,7 @@ void MenuDrawSaveConfirm(MENU *menu);
 void MenuUpdateSaveConfirm(MENU *menu);
 void MenuDrawSaving(MENU *menu);
 void MenuUpdateSaving(MENU *menu);
-void Unk_006c0410(void);
+void MenuEnterAutoSaveWarning(void);
 void MenuDrawWarningOk(MENU *menu);
 void FUN_006c0b40(MENU *menu);
 void MenuEnterAutoSaveCancel(MENU *menu);
@@ -3512,7 +3512,7 @@ MENUFNINFO MenuInfo[0x64] = {
     {1007, 0, MenuDrawFormatting, MenuUpdateFormatting, 0, -1, -1, 0, 0, 0},
     {1008, MenuEnterSaveConfirm, MenuDrawSaveConfirm, MenuUpdateSaveConfirm, 0, -1, -1, 0, 1, 1},
     {1009, 0, MenuDrawSaving, MenuUpdateSaving, 0, -1, -1, 0, 0, 0},
-    {1010, (MENUFN)Unk_006c0410, MenuDrawWarningOk, FUN_006c0b40, 0, -1, -1, 0, 1, 0},
+    {1010, (MENUFN)MenuEnterAutoSaveWarning, MenuDrawWarningOk, FUN_006c0b40, 0, -1, -1, 0, 1, 0},
     {1011, MenuEnterAutoSaveCancel, MenuDrawAutoSaveCancel, FUN_006c0b90, 0, -1, -1, 0, 1, 0},
     {1012, FUN_006c0450, MenuDrawLoad, FUN_006c0bf0, (MENUFN)Unk_006c05a0, -1, -1, 0, 1, 0},
     {1013, 0, MenuDrawLoadConfirm, MenuUpdateLoadConfirm, 0, -1, -1, 0, 1, 1},

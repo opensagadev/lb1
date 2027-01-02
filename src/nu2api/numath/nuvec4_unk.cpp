@@ -69,7 +69,7 @@ void NuMtxMulRVU0(NUMTX *m, NUMTX *m0, NUMTX *m1) {
 
 void NuVec4Scale(NUVEC4 *out, NUVEC4 *input, f32 scale);
 
-void Unk_00691d50(NUVEC4 *out, NUVEC4 *input, f32 scale) {
+void NuVec4ScaleXYZVU0(NUVEC4 *out, NUVEC4 *input, f32 scale) {
     NuVec4Scale(out, input, scale);
 }
 
@@ -107,7 +107,7 @@ extern "C" void NuMtxMulVU0(NUMTX *result, NUMTX *left, NUMTX *right) {
 
 extern "C" void NuMtxMul(numtx_s *m, numtx_s *m0, numtx_s *m1);
 
-void FUN_00691ec0(numtx_s *m, numtx_s *m0, ...) {
+void NuMtxMulnVU0(numtx_s *m, numtx_s *m0, ...) {
     va_list args;
     va_start(args, m0);
     NuMtxMul(m, m0, *va_arg(args, numtx_s **));
@@ -241,7 +241,7 @@ f32 randyfloat(void) {
     return rand() / 32767.0;
 }
 
-i32 Unk_006923c0(void) {
+i32 WaitSema(void) {
     return 1;
 }
 

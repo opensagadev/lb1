@@ -641,7 +641,7 @@ static void ForceGroupPop(GIZFORCE_s *force) {
     }
 }
 
-i32 FUN_00487280() {
+i32 GizForce_UpdateHint() {
     i32 index;
     i32 found = 0;
     if (WORLD->area == 0 || !(WORLD->area->flags & 0x40)) {
@@ -715,7 +715,7 @@ static void GizForces_Draw(void *world_ptr, void *system_ptr, f32 dt) {
     ResetShadowMapRendering();
 }
 
-i32 Unk_HasMatchingListId(GIZFORCE_s *obj, GameObject_s *src) {
+i32 GizForce_StoodOnForce(GIZFORCE_s *obj, GameObject_s *src) {
     if ((obj->flags & 0x100) != 0) {
         u16 id = (u16)src->s15b8;
         if ((i16)id != -1) {
@@ -1782,7 +1782,7 @@ i32 FUN_00489c60(GIZFORCESYS_s *system, GameObject_s *game_object) {
         } else if (GizForce_Complete(force)) {
             continue;
         }
-        if (Unk_HasMatchingListId(force, object)) {
+        if (GizForce_StoodOnForce(force, object)) {
             continue;
         }
         distance = NuVecDistSqr(&force->position, &object->collision_position, &delta);

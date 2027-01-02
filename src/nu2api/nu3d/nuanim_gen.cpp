@@ -157,12 +157,12 @@ void *FUN_00737690(void **data, VARIPTR *cursor) {
         return 0;
     }
     if ((*(u32 *)source & 0xffffff00) == 0x414e4900) {
-        u32 size = FUN_0070ae10((HdrView *)source);
+        u32 size = NuAnimGetAnimDataSizeANI3((HdrView *)source);
         void *destination = (void *)((cursor->addr + 15) & ~15u);
         cursor->addr = ((cursor->addr + 15) & ~15u) + size;
         *data = destination;
         NuMemCpy(destination, source, size);
-        FUN_0070ae50((RelocHdr *)destination, (i32)((u32)destination - (u32)source));
+        NuAnimRelocatePtrsANI3((RelocHdr *)destination, (i32)((u32)destination - (u32)source));
         return destination;
     }
     cursor->addr = (cursor->addr + 15) & ~15u;
@@ -3695,7 +3695,7 @@ NUMTX *NuMtxMulH(NUMTX *dst, const NUMTX *a, const NUMTX *b);
 void FUN_007152e0();
 int Unk_ReturnZero_006edfa0(void);
 i32 NuRndrSetSpecularLightPS(const NUVEC *direction, const NUVEC4 *intensity);
-void FUN_006eb310(void);
+void NuRndrStateUpdateCameraState(void);
 extern NUMTX g_unk009a5f90;
 extern numtx_s vpc_sci_mtx;
 extern numtx_s vpc_vport_mtx;

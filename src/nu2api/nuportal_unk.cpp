@@ -1243,7 +1243,7 @@ static i32 clipPartialPortal(NUPORTAL *portal, NuPortalVisRoom *room, i32 room_i
     return 1;
 }
 
-void FUN_006ef5b0(PortalScene *scene, NUGSCNROOM *room, NUPORTAL_FRUSTUM *frustum);
+void clipRoomAgainstFrustrum(PortalScene *scene, NUGSCNROOM *room, NUPORTAL_FRUSTUM *frustum);
 
 extern i16 NuPortalRoomsVisited[16];
 
@@ -1269,7 +1269,7 @@ static void roomRecursive(PortalScene *scene, NUPORTAL_FRUSTUM *frustum, i16 roo
         if (room_id == NuPortalCameraRoom) {
             PortalFlagRoomVisible((PFR_ROOM *)room, (PFR_SCN *)scene);
         } else {
-            FUN_006ef5b0(scene, (NUGSCNROOM *)room, frustum);
+            clipRoomAgainstFrustrum(scene, (NUGSCNROOM *)room, frustum);
         }
         room->flags |= 4;
         if (depth >= scene->portal_depth) {
@@ -1680,17 +1680,17 @@ extern "C" i32 NuPortalClipTest(NUGSCN *scene, NUVEC *position, f32 radius, i16 
 
 // the scaled index (add ecx, [esi+0x224]). Pointer/int/local shapes tried.
 
-void Unk_00719830(i32 value) {
+void NuPortalEnableDebugDraw(i32 value) {
     NuPortalDebugEnabled = value;
 }
 
-void Unk_00719840(i32 value) {
+void NuPortalSetOverride(i32 value) {
     (*(i32 *)&NuPortalOverrideCamera) = value;
 }
 
 extern u8 g_unk029f2e03;
 
-void Unk_00719850(u8 value) {
+void SetForceScenePlayBack(u8 value) {
     g_unk029f2e03 = value;
 }
 
@@ -2013,25 +2013,25 @@ void NuHGobjPOIMtx(NUHGOBJ_EVAL *object, u8 index, NUMTX *world_matrix, NUMTX *j
 
 extern i32 g_unk029f2ff4;
 
-void Unk_00719f20(i32 value) {
+void NuGScnToVideoMem(i32 value) {
     g_unk029f2ff4 = value;
 }
 
 extern i32 g_unk029f2ff8;
 
-void Unk_00719f30(i32 value) {
+void NuGScnFromVideoMem(i32 value) {
     g_unk029f2ff8 = value;
 }
 
 extern i32 g_unk029f2ffc;
 
-void Unk_00719f40(i32 value) {
+void NuHGobjToVideoMem(i32 value) {
     g_unk029f2ffc = value;
 }
 
 extern i32 g_unk029f3000;
 
-void Unk_00719f50(i32 value) {
+void NuHGobjFromVideoMem(i32 value) {
     g_unk029f3000 = value;
 }
 

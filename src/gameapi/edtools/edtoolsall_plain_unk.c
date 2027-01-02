@@ -155,10 +155,10 @@ void edbitsRegisterDataPath(char *path) {
     }
 }
 
-void Unk_00561740(void) {
+void edbitsDrawCross(void) {
 }
 
-void Unk_00561750(void) {
+void edbitsDrawCircleXY(void) {
 }
 
 // from saga-pc gameapi/gameliball.cpp
@@ -816,7 +816,7 @@ void FileLoadSingleEffectType(DEBRIS_INFO *destination, i32 version, i8 category
     }
 }
 
-void FUN_00562bc0(void) {
+void ParticleReset(void) {
     i32 i;
     for (i = 0; i < 512; ++i) {
         edpp_ptls[i].instance_id = -1;
