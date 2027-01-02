@@ -10,6 +10,7 @@
 #include "../gameapi/cheats_unk.h"
 #include "../gameapi/collection_unk.h"
 #include "../gameapi/edata_unk.h"
+#include "../nu2api/nu3d/pc/pcbackend_pc_unk.h"
 #include <new>
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gamecharacterdata_unk.h"
@@ -4112,10 +4113,6 @@ void FUN_004abda0(void) {
     BombGenerator_PlayerBomb[1] = 0;
     g_unk00ac98c8 = 1;
 }
-
-struct PC_DEVICE_BACKEND {
-    f32 GetActiveAspect();
-};
 
 struct Unk00ad1a50 {
     virtual void v00();

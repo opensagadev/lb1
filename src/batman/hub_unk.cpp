@@ -34,6 +34,7 @@
 #include "leveldata_unk.h"
 #include "pcsettings_unk.h"
 #include "worldinfo_unk.h"
+#include "../nu2api/nu3d/pc/pcbackend_pc_unk.h"
 #include <math.h>
 #include <stddef.h>
 #include <stdio.h>
@@ -2747,15 +2748,6 @@ i32 Hub_CheckPlayerFlag(WORLDINFO_s *o) {
 extern "C" i32 Hub_PanelBusy(void) {
     return HubArea != -1 || HubLastArea != -1 || HubMiniKitArea != -1 || HubEpisode != -1;
 }
-
-// TCS layout, from saga-pc nu2api/nuwin32/d3dCore.h; only the custom aspect is
-// kept.
-struct PC_DEVICE_BACKEND { // size 0x700
-    u8 pad00[0x630];       // 0x000
-    f32 custom_aspect;     // 0x630
-
-    f32 GetActiveAspect();
-};
 
 // 0: 4:3, 1: 16:9, 2: 16:10, 3: custom.
 inline f32 PC_DEVICE_BACKEND::GetActiveAspect() {

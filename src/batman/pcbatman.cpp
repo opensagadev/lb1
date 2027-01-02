@@ -5,6 +5,7 @@
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gamefog_unk.h"
 #include "../nu2api/nu3d/pc/pc_types.h"
+#include "../nu2api/nu3d/pc/pcbackend_pc_unk.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
@@ -81,12 +82,6 @@ struct Unk_00408770_s {
 u8 Unk_00408770_s::Get() {
     return value;
 }
-
-struct PC_DEVICE_BACKEND {
-    u8 unk_00[0x62c];
-    u32 aspect_mode; // 0x62c
-    u32 GetAspectMode();
-};
 
 u32 PC_DEVICE_BACKEND::GetAspectMode() {
     u32 mode = g_PCSettings.widescreen;

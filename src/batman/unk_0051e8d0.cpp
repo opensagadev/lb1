@@ -9,6 +9,7 @@
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "batman_types.h"
+#include "pc/nukeyboard_pc_unk.h"
 #include "pcinput_unk.h"
 #include "pcsettings_unk.h"
 #include <stddef.h>
@@ -6917,35 +6918,6 @@ extern "C" void ConfigureJoystickRanges(void *device) {
 
 struct MouseDevice;
 struct ShutCom;
-
-struct NuKeyboardOwner {
-    f32 rescan_interval;
-    i32 rescan_count;
-    f32 rescan_timer;
-    i32 device_count;
-    u8 device_present[0x10]; // 0x10
-    MouseDevice *mouse;
-    ShutCom *keyboard;
-    i32 poll_status;
-    i32 key_count;
-    ShutCom *factory;
-    i32 mouse_axes;
-    i32 mouse_buttons;
-    i32 mouse_cooperative;
-    u8 mouse_enabled;
-    NuKeyboardOwner();
-
-    void *GetFactory() {
-        return factory;
-    }
-
-    i32 GetMouseCaps(i32 *axes, i32 *buttons);
-    i32 SetMouseCooperative(i32 value);
-    struct PC_DI_MOUSE_STATE *PollMouse();
-    void Shutdown();
-    i32 HasDevice();
-    void FUN_0051eb00();
-};
 
 NuKeyboardOwner::NuKeyboardOwner() {
     rescan_interval = 0.0f;

@@ -175,6 +175,8 @@ i32 Unk_006e4410_s::Get() {
     return value;
 }
 
+// Local view: with pcbackend_pc_unk.h here, FUN_006f9030 and FUN_006fb1b0 of
+// this unit do not match.
 struct PC_DEVICE_BACKEND { // size 0x700
     u8 unk_00[0x638];
     i32 multisample_index; // 0x638

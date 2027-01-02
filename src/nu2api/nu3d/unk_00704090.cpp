@@ -813,6 +813,7 @@ void OcclusionManager::RenderZPass() const {
 
 #include "numtl.h"
 #include "pc/numtl_pc_unk.h"
+#include "pc/cd3dcore_pc_unk.h"
 
 struct NUMTL_PS;
 // in numtl_unk.cpp
@@ -2483,14 +2484,6 @@ extern "C" void PCDeviceSetVertexShaderConstantsF(u32 reg, const f32 *data, u32 
 
 #include "pc/numtl_pc_unk.h"
 
-class CD3DCore {
-  public:
-    void FUN_0052b350(char flag);
-    void FUN_0052b3d0(char flag);
-    i32 FUN_0052baa0();
-    i32 FUN_0052bac0();
-    void FUN_0052bae0(char a, char b, i32 mode);
-};
 struct CD3DCoreGrab;
 extern CD3DCoreGrab g_d3dCoreGrab;
 extern i32 PCDeviceHardwareVertexProcessingPC;

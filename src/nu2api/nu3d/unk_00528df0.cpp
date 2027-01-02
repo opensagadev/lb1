@@ -8,7 +8,10 @@
 #include "../numath/nuinline_unk.h"
 #include "../numath/nutrig_unk.h"
 #include "pc/d3dxmatrix_unk.h"
+#include "pc/cd3dcore_pc_unk.h"
+#include "pc/effectsurface_pc_unk.h"
 #include "pc/pc_types.h"
+#include "../../batman/pc/nukeyboard_pc_unk.h"
 #include "pc/pcdevice_pc_unk.h"
 #include "pc/pcframestats.h"
 #include <stdarg.h>
@@ -39,16 +42,6 @@ void Unk_006ecc40(void);
 void NuRndrReleaseVertexBuffer(void);
 void NuRndrReleaseTextures(void);
 
-class CD3DCore {
-  public:
-    void FUN_0052e2b0();
-    void FUN_0052ad80();
-    void FUN_0052d020();
-    void FUN_0052e140();
-    void SetNextDisplayMode(unsigned int width, unsigned int height, unsigned int depth);
-    void BuildDeviceFromResolution(i32 reposition);
-};
-
 struct Unk00528e40Obj {
     void FUN_00523e60(i32 a, i32 b);
 };
@@ -56,7 +49,6 @@ struct Unk00528e40Obj {
 extern CNuConsole g_nuConsole;
 struct CD3DCoreGrab;
 extern CD3DCoreGrab g_d3dCoreGrab;
-struct NuKeyboardOwner;
 extern NuKeyboardOwner nu_keyboard_owner;
 void FUN_006ef460(void);
 
@@ -117,10 +109,6 @@ struct Unk00528e90Vt {
 extern "C" void PCDeviceSetTexture(u32 stage, void *texture);
 class NuPostFilterGen;
 extern NuPostFilterGen *g_unk029f2e18;
-
-struct PC_EFFECT_SURFACE {
-    static void ReleaseResources();
-};
 
 i32 FUN_0052fec0();
 extern "C" void PCDeviceSetStreamSource(u32 stream, void *buffer, u32 offset, u32 stride);
@@ -456,11 +444,6 @@ extern "C" void PcSetGammaContrast(f32 gamma) {
     PCDeviceSetGammaRamp(ramp);
 }
 
-struct NuKeyboardOwner {
-    i32 SetMouseCooperative(i32 value);
-    void FUN_0051eb00();
-};
-
 struct GammaRampView {
     unsigned short red[256];
     unsigned short green[256];
@@ -561,7 +544,7 @@ extern "C" PC_TEXTURE_LEVEL_DESC *PCTextureGetLevelDesc(PC_TEXTURE_RESOURCE *tex
 }
 
 void FUN_00529b70(void) {
-    (*(NuKeyboardOwner *)&nu_keyboard_owner).FUN_0051eb00();
+    nu_keyboard_owner.FUN_0051eb00();
 }
 
 void Unk_00529b80(void) {
@@ -575,12 +558,8 @@ i32 FUN_00529b90(void) {
 }
 
 extern "C" i32 NudxInput_SetMouseExclusive(i32 value) {
-    return (*(NuKeyboardOwner *)&nu_keyboard_owner).SetMouseCooperative(value);
+    return nu_keyboard_owner.SetMouseCooperative(value);
 }
-
-struct CD3DCorePresent {
-    void FUN_0052e150(const struct tagRECT *a, const struct tagRECT *b, struct HWND__ *c, const struct _RGNDATA *d);
-};
 
 void NudxInput_Clearflags(void);
 

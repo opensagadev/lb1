@@ -608,6 +608,10 @@ pp	95a8972b40f4434c46c0c754232e03d6	src/gameapi/bolts_unk.cpp	if 0
 pp	932cf66e22e4a98209a00c68f1df8809	src/gameapi/gizmo_sys_unk.cpp	if 0
 pp	6748a62dba6e03f949cd9d1be80e048f	src/gameapi/unk_0058b6b0.cpp	ifndef MIN
 pp	1160deb40581c2b962ef5d1e0676ef36	src/gameapi/unk_00591290.cpp	if 0
+pp	2fad48107120d09804633351beeee496	src/nu2api/nu3d/pc/cd3dcore_pc_unk.h	else
+pp	ea5f438d93b2b270442d1ac9b78f042c	src/nu2api/nu3d/pc/cd3dcore_pc_unk.h	else
+pp	c1da725ff0563135fbec291a71f20e50	src/nu2api/nu3d/pc/cd3dcore_pc_unk.h	ifdef CD3DCORE_D3D_TYPES
+pp	f49df7e4a03fe506961f9552ca63566e	src/nu2api/nu3d/pc/cd3dcore_pc_unk.h	ifdef CD3DCORE_D3D_TYPES
 pp	b66532ef96aaef78b317cbf2083f5a58	src/nu2api/nu3d/unk_005941c0.cpp	ifndef MIN
 pp	733e980f77f0219ca1e8ea7a5d523918	src/nu2api/numath/nuinline_fn_unk.h	ifdef AI_INLINES
 pp	6b00d6d0ee5c5141349df4c7b87fb8a6	src/nu2api/numath/nuinline_fn_unk.h	ifdef NU3D_INLINES

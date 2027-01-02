@@ -2,6 +2,8 @@
 // lives in another TU: PreInitialize does not know ExitNow never returns.
 
 #include "../../nu2api/nu3d/pc/pc_types.h"
+#include "../../nu2api/nu3d/pc/pcbackend_pc_unk.h"
+#include "../../nu2api/nu3d/pc/effectsurface_pc_unk.h"
 #include "../../nu2api/nucore/common.h"
 #include "../../nu2api/nucore/nuapi_unk.h"
 #include "../../nu2api/nucore/numem.h"
@@ -65,124 +67,8 @@ static void NuVecScaleInline(f32 *dst, f32 *src, f32 s);
 static void NuMtxCopyInline(f32 *dst, f32 *src);
 static void NuVecMtxTransformInline(f32 *out, f32 *v, f32 *m);
 
-class CD3DCore {
-  public:
-    i32 FindNearestMode(unsigned int width, unsigned int height, unsigned int depth) const;
-    void SetNextDisplayMode(unsigned int width, unsigned int height, unsigned int depth);
-    i32 DetermineNominalAspectRatio(unsigned int width, unsigned int height) const;
-    void PreInitialize();
-    void FUN_0052c140();
-    void FUN_0052c210();
-    void FUN_0052abe0();
-    void FUN_0052ad80();
-    void FUN_0052af40();
-    i32 FUN_0052af90();
-    void SetDepthSurfaceFrom(struct D3DSurfaceHolder *holder);
-    i32 FUN_0052b000();
-    i32 FUN_0052b030();
-    void FUN_0052b050(char flag);
-    void FUN_0052b0c0(char flag);
-    void FUN_0052b1a0();
-    void FUN_0052b1e0();
-    void DrawGrid();
-    void FUN_0052b2d0(char flag);
-    void FUN_0052b350(char flag);
-    void FUN_0052b3d0(char flag);
-    void FUN_0052b450(f32 *mtx, f32 fov, f32 width, f32 depth, f32 farDepth, char flag);
-    void FUN_0052bae0(char a, char b, i32 mode);
-    void SetViewport(const D3DVIEWPORT9 *vp);
-    void ApplyAspectMode(i32 mode);
-    void CopySurfaceTarget(char *target, D3DTEXTUREFILTERTYPE filter);
-    i32 FUN_0052baa0();
-    void FUN_0052b130(char *target, D3DTEXTUREFILTERTYPE filter);
-    void FUN_0052ab70();
-    void FUN_0052a850(i32 mode);
-    void FUN_0052a870();
-    void FUN_0052a980();
-    void FUN_0052aa90();
-    void FUN_0052ab00();
-    i32 FUN_0052bac0();
-    void FUN_0052d010();
-    void FUN_0052d020();
-    void FUN_0052b790();
-    void FUN_0052b890();
-    void FUN_0052d110(struct RtView *rt, i32 index);
-    void FUN_0052bb70(i32 index, IDirect3DSurface9 *surface);
-    i32 HaveVideoChangesPending();
-    u32 FUN_0052bea0();
-    bool FUN_0052d3d0();
-    void FUN_0052dda0(char skip);
-    void FUN_0052df20(u32 color);
-    void FUN_0052e2b0();
-    void FUN_0052e140();
-    void BuildDeviceFromResolution(i32 reposition);
-
-    i32 f0;                   // 0x000
-    IDirect3D9 *d3d;          // 0x004
-    IDirect3DDevice9 *device; // 0x008
-    u8 padc[0x10 - 0xc];
-    u8 caps[0x130]; // 0x010, D3DCAPS9
-    u32 back_width; // 0x140
-    u8 pad144[0x178 - 0x144];
-    D3DVIEWPORT9 viewport; // 0x178
-    u8 pad190[0x1ac - 0x190];
-    u8 identifier[0x450]; // 0x1ac, D3DADAPTER_IDENTIFIER9
-    u8 pad5fc[0x608 - 0x5fc];
-    D3DDISPLAYMODE desktop_mode; // 0x608
-    i32 mode_count;              // 0x618
-    D3DDISPLAYMODE *modes;       // 0x61c
-    i32 current_mode;            // 0x620
-    i32 nominal_aspect;          // 0x624
-    f32 aspect;                  // 0x628
-    i32 nominal_aspect2;         // 0x62c
-    f32 aspect2;                 // 0x630
-    u8 pad634[0x65c - 0x634];
-    u8 flags65c; // 0x65c
-    u8 pad65d[0x664 - 0x65d];
-    u8 requested_windowed; // 0x664
-    u8 pad665[3];
-    i32 next_mode; // 0x668
-    u8 next_vsync; // 0x66c
-    u8 pad66d[3];
-    i32 next_multisample; // 0x670
-    u8 pad674[0x68c - 0x674];
-    IDirect3DVertexDeclaration9 *position_uv_declaration; // 0x68c
-    void *vb690;
-    void *vb694;
-    void *grid_vertex_buffer; // 0x698
-    void *grid_index_buffer;  // 0x69c
-    void *vb6a0;
-    void *ib6a4;
-    void *vb6a8;
-    void *ib6ac;
-    void *vb6b0;
-    void *ib6b4;
-    u8 pad6b8[0x6c4 - 0x6b8];
-    u32 grid_vertex_count;   // 0x6c4
-    u32 grid_triangle_count; // 0x6c8
-    u32 f6cc;
-    u32 f6d0;
-    u32 f6d4;
-    u32 f6d8;
-    u32 f6dc;
-    u32 f6e0;
-    IDirect3DVertexDeclaration9 *screen_uv_declaration; // 0x6e4
-    IDirect3DSurface9 *back_buffer;                     // 0x6e8
-    u32 f6ec;
-    u8 pad6f0[4];
-    u32 f6f4;
-    u8 pad6f8[4];
-    u32 f6fc;
-    u8 pad700[4];
-    u32 f704;
-    u8 pad708[0x720 - 0x708];
-    IDirect3DSurface9 *current_surface;   // 0x720
-    IDirect3DSurface9 *depth_surface_724; // 0x724
-    u8 pad728[4];
-    IDirect3DSurface9 *depth_surface_72c; // 0x72c
-    u8 pad730[0x10];
-    IDirect3DSurface9 *depth_surface_740; // 0x740
-};
+#define CD3DCORE_D3D_TYPES
+#include "../../nu2api/nu3d/pc/cd3dcore_pc_unk.h"
 
 extern CNuConsole g_nuConsole;
 
@@ -496,33 +382,6 @@ void PC_WINDOW_OPTIONS::SetForceShaderModel(i32 value) {
     forceshadermodel = value;
 }
 
-// TCS layout, from saga-pc nu2api/nuwin32/d3dCore.h
-struct PC_EFFECT_SURFACE {                                                                             // size 0x1c
-    struct GRAPHICS_RENDER_TEXTURE *texture;                                                           // 0x00
-    u8 owns_texture; /* 0x05..0x07 alignment padding; no char arrays, so locals carry no /GS cookie */ // 0x04
-    struct PC_TEXTURE_RESOURCE *surface;                                                               // 0x08
-    u16 level;                                                                                         // 0x0c
-    u16 unknown_0e;                                                                                    // 0x0e
-    u32 face;                                                                                          // 0x10
-    u16 width;                                                                                         // 0x14
-    u16 height;                                                                                        // 0x16
-    i16 registry_index; /* 0x1a..0x1b alignment padding */                                             // 0x18
-#ifdef __cplusplus
-    PC_EFFECT_SURFACE();
-    ~PC_EFFECT_SURFACE();
-    void Reset();
-    void Set(struct PC_EFFECT_TEXTURE *tex, u32 lvl, char owns);
-    static void ReleaseResources();
-    static void RestoreResources();
-    struct GRAPHICS_RENDER_TEXTURE *GetTexture();
-    u16 GetLevel();
-    u32 GetFace();
-    u16 GetWidth();
-    u16 GetHeight();
-    void CopyFrom(PC_EFFECT_SURFACE *source);
-#endif
-};
-
 struct Unk_0052a1a0_s {
     u8 unk_00[0x468];
     i32 value; // 0x468
@@ -601,23 +460,6 @@ struct Unk_0052a210_s {
 
 i32 Unk_0052a210_s::Get() {
     return value == 0;
-}
-
-// TCS layout, from saga-pc nu2api/nuwin32/d3dCore.h; only the field the
-// getter below reads is kept (full struct starts the CD3DCore globals).
-typedef struct PC_DEVICE_BACKEND { // size 0x700
-    u8 pad00[0x638];               // 0x000
-    i32 multisample_index;         // 0x638
-    u8 multisample_enabled;        // 0x63c
-    u8 pad3d[3];
-    i32 multisample_quality[5]; // 0x640
-
-    u32 GetMultisampleType();
-    bool SupportsMultisample(i32 type);
-} PC_DEVICE_BACKEND;
-
-inline bool PC_DEVICE_BACKEND::SupportsMultisample(i32 type) {
-    return multisample_enabled && multisample_quality[type] != -1;
 }
 
 struct Unk_0052a250_s {
@@ -1861,18 +1703,6 @@ void CD3DCore::SetNextDisplayMode(unsigned int width, unsigned int height, unsig
     next_mode = mode;
 }
 
-struct CD3DCoreStretch2 {
-    char pad0[8];
-    IDirect3DDevice9 *dev;
-    char pad1[0x638 - 0xc];
-    i32 f638;
-    char pad2[0x6e8 - 0x63c];
-    IDirect3DSurface9 *src;
-    char pad3[0x6fc - 0x6ec];
-    IDirect3DSurface9 *src2;
-    void FUN_0052d220(struct GRAPHICS_RENDER_TEXTURE *texture);
-};
-
 i32 PCGraphicsEffectTextureWidth(struct GRAPHICS_RENDER_TEXTURE *texture);
 i32 PCGraphicsEffectTextureHeight(struct GRAPHICS_RENDER_TEXTURE *texture);
 
@@ -2307,14 +2137,6 @@ void CD3DCoreStretch2::FUN_0052d220(struct GRAPHICS_RENDER_TEXTURE *texture) {
 i32 PCGraphicsEffectTextureWidth(struct GRAPHICS_RENDER_TEXTURE *texture);
 i32 PCGraphicsEffectTextureHeight(struct GRAPHICS_RENDER_TEXTURE *texture);
 
-struct CD3DCoreStretch {
-    char pad0[8];
-    IDirect3DDevice9 *dev;
-    char pad1[0x6e8 - 0xc];
-    IDirect3DSurface9 *src;
-    void FUN_0052d300(struct GRAPHICS_RENDER_TEXTURE *texture);
-};
-
 void CD3DCoreStretch::FUN_0052d300(struct GRAPHICS_RENDER_TEXTURE *texture) {
     PC_EFFECT_SURFACE surf;
     surf.Set((PC_EFFECT_TEXTURE *)texture, 0, 0);
@@ -2330,17 +2152,6 @@ void CD3DCoreStretch::FUN_0052d300(struct GRAPHICS_RENDER_TEXTURE *texture) {
 extern HWND g_hwnd;
 void FUN_005333e0();
 extern "C" i32 PCDeviceTestCooperativeLevel();
-
-struct CD3DCorePresent {
-    i32 f0;
-    char pad4[4];
-    IDirect3DDevice9 *dev;
-    char pad1[0x604 - 0xc];
-    i32 f604;
-    char pad2[0x730 - 0x608];
-    i32 f730, f734, f738, f73c, f740;
-    void FUN_0052e150(const RECT *a, const RECT *b, HWND c, const RGNDATA *d);
-};
 
 extern i32 g_unk0094c3a0;
 extern i32 PCDeviceLastResult;
