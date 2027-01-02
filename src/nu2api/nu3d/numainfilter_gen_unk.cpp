@@ -141,7 +141,7 @@ static void SetGlobalsAndCall(nuvec_s *a0, nuvec_s *a1, nuvec_s *a2, nuvec_s *a3
     NuRndrSetDirectionalLightsPS(a0, a1, a2, a3, a4, a5);
 }
 
-void NuRndrSetAmbientLightPS(NUVEC *colour);
+void NuRndrSetAmbientLightPS(const NUVEC *colour);
 
 static i32 Unk_006fd2b0(NUVEC *colour) {
     PCGlobalLightingState.ambient = *colour;
@@ -1188,8 +1188,8 @@ void NuMotionFilterGen_febd0::SetMotion(const NUMTX *previous, const NUMTX *curr
     this->falloff = falloff;
 }
 
-extern i32 PS2_REZ_W;
-extern i32 PS2_REZ_H;
+extern "C" i32 PS2_REZ_W;
+extern "C" i32 PS2_REZ_H;
 
 static __declspec(noinline) void Unk_006febf0(i32 *width, i32 *height) {
     *width = PS2_REZ_W;

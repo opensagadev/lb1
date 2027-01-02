@@ -3105,8 +3105,8 @@ extern Unk00723d50Entry g_unk029e5520[16];
 extern i32 g_unk029e2ad4;
 extern numtx_s vpc_vport_mtx;
 extern NUMTX g_unk009a5f90;
-extern i32 PS2_REZ_W;
-extern i32 PS2_REZ_H;
+extern "C" i32 PS2_REZ_W;
+extern "C" i32 PS2_REZ_H;
 extern i32 PS2_VREZ_W;
 extern i32 PS2_VREZ_H;
 #include "numath/nuinline_fn_unk.h"

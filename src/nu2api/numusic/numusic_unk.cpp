@@ -930,7 +930,7 @@ struct PC_SOUND_INIT_CONFIG {
     i32 option_24;
 };
 
-extern NUVEC nusound_special_positions[5];
+extern "C" NUVEC nusound_special_positions[5];
 
 int NuSoundInitV(int cursor, int end, int device_parameter, int token, ...) {
     PC_SOUND_INIT_CONFIG config;

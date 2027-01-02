@@ -14594,7 +14594,7 @@ static i32 Action_GetInRideObject(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPA
 }
 
 i16 DefinedLocators_FindIX(char *name);
-void NuStrCat(char *dst, const char *src);
+extern "C" void NuStrCat(char *dst, const char *src);
 
 static i32 Action_CoupleVehicles(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags, f32 time) {
     GameObject_s *trailer = NULL;
@@ -14754,8 +14754,8 @@ struct TechnoTgtView_s {
 void GameCam_Blend(GAMECAMERA_s *camera, f32 duration, f32 curve, i32 mode);
 void *Technos_FindTgt(TECHNO_s *techno);
 i32 Techno_FindOperator(void *target, struct GAMEPAD_s **pad_, GameObject_s **operator_object);
-i32 NuStrNCpy(char *dst, const char *src, i32 n);
-i32 NuStrCpy(char *dst, const char *src);
+extern "C" i32 NuStrNCpy(char *dst, const char *src, i32 n);
+extern "C" i32 NuStrCpy(char *dst, const char *src);
 
 static i32 GizAction_ChangeTechnoTgt(void *unused0, void *unused1, void *unused2, char **params, i32 count) {
     void *old_controlled;
@@ -15606,7 +15606,7 @@ void PlayJumpSfx(GameObject_s *object, i32 type);
 
 void Ledge_SetPlayerAttach(GameObject_s *o, nuvec_s *pos, u16 angle);
 RIDEOBJECT_s *FUN_00663e90(GameObject_s *obj, void *key);
-extern numtx_s numtx_identity;
+extern "C" numtx_s numtx_identity;
 extern i32 g_unk0095f684[2];
 extern i32 g_unk0095f68c[2];
 extern i16 g_unk009608f4;

@@ -132,9 +132,9 @@ bool NuFmvAllocSlots(i32 unused, NuFmvStreamPCBink **stream, FmvSlot18 **slot);
 
 void NuSoundMgrStopAllWait(i32 wait);
 char *NuStrIStr(char *text, char *substring);
-i32 NuStrCpy(char *dst, const char *src);
+extern "C" i32 NuStrCpy(char *dst, const char *src);
 char *NuStrRChr(char *s, char c);
-i32 NuStrICmp(const char *a, const char *b);
+extern "C" i32 NuStrICmp(const char *a, const char *b);
 i32 NuFileExists(char *name);
 i32 NuVideoGetAspect(void);
 i32 NuVideoSetSwapMode(i32 mode);

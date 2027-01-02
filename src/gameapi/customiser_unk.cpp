@@ -676,8 +676,8 @@ extern "C" int NuFParGetLine(NUFPAR *parser);
 extern "C" int NuFParGetWord(NUFPAR *parser);
 extern "C" i32 NuFParGetInt(NUFPAR *parser);
 extern "C" f32 NuFParGetFloat(NUFPAR *parser);
-int NuStrCpy(char *dst, const char *src);
-int NuStrLen(const char *s);
+extern "C" int NuStrCpy(char *dst, const char *src);
+extern "C" int NuStrLen(const char *s);
 int NuAToI(const char *s);
 
 void Customiser::Configure(char *filename, variptr_u *buffer, variptr_u *buffer_end, i32 first_character, i32 second_character, i32 menu_id,
@@ -2306,7 +2306,7 @@ i32 GameDrawCharacterModel(CHARACTERMODEL_s *model, void *animation, numtx_s *ma
 void NuMtxPreRotateZ(numtx_s *m, i32 a);
 void NuMtxSetRotateXYZUnk(numtx_s *m, struct CutAngVec3 *angles);
 extern "C" char *NuSpecialGetName(nuhspecial_s *sp);
-i32 NuStrICmp(const char *a, const char *b);
+extern "C" i32 NuStrICmp(const char *a, const char *b);
 i32 GetMenuID();
 void SetLevelLights(void *set, f32 scale);
 

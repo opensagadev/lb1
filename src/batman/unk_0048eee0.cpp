@@ -806,7 +806,7 @@ void GizPanel_Reset(GIZPANEL_s *panel);
 
 extern "C" void PlaySfxById(i32 sfx_id, nuvec_s *position);
 
-extern NUVEC nusound_special_positions[5];
+extern "C" NUVEC nusound_special_positions[5];
 
 // from saga-pc legogame/gizpanel.cpp
 extern "C" void GizPanel_PlaySfx(char *name, NUVEC *position, i32 player_bits) {

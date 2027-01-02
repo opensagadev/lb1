@@ -724,7 +724,7 @@ void NuMtxPreTranslateNeg(numtx_s *m, nuvec_s *t) {
     m->m32 -= t->x * m->m02 + t->y * m->m12 + t->z * m->m22;
 }
 
-void NuMtxScale(numtx_s *m, nuvec_s *s) {
+extern "C" void NuMtxScale(numtx_s *m, nuvec_s *s) {
     m->m00 *= s->x;
     m->m01 *= s->y;
     m->m02 *= s->z;
@@ -872,7 +872,7 @@ extern "C" void NuMtxRotateY(numtx_s *m, i32 a) {
 }
 
 // saga body; the m00 row written as -(m20 * sin) + cos * m00 (x87 order).
-void NuMtxPreRotateY(numtx_s *m, i32 a) {
+extern "C" void NuMtxPreRotateY(numtx_s *m, i32 a) {
     f32 cosx = NuCosApprox(a);
     f32 sinx = NuSinApprox(a);
     f32 m00 = m->m00;

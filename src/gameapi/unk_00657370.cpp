@@ -63,9 +63,9 @@ WORLDINFO_s *WorldInfo_CurrentlyActive(void);
 
 struct APIDEBRISSYS_s;
 i32 FindGameDebris(APIDEBRISSYS_s *debris_sys, char *name);
-int NuStrCpy(char *dst, const char *src);
-int NuStrLen(const char *s);
-int NuStrICmp(const char *a, const char *b);
+extern "C" int NuStrCpy(char *dst, const char *src);
+extern "C" int NuStrLen(const char *s);
+extern "C" int NuStrICmp(const char *a, const char *b);
 extern "C" int NuFParGetWord(NUFPAR *parser);
 extern "C" int NuFParGetLine(NUFPAR *parser);
 extern "C" f32 NuFParGetFloat(NUFPAR *parser);

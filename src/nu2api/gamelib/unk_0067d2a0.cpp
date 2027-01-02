@@ -34,9 +34,9 @@ extern "C" int qrand(void);
 extern "C" void NuTimeBarSlotBegin(i32 bar, i32 slot, i32 value);
 extern "C" i32 NuTimeBarSlotEnd(i32 bar, i32 slot);
 
-extern f32 g_debrisSetterF32;
-extern DEBRIS_INFO **debtab;
-extern DEBRISKEY *debkeydata;
+extern "C" f32 g_debrisSetterF32;
+extern "C" DEBRIS_INFO **debtab;
+extern "C" DEBRISKEY *debkeydata;
 extern "C" NUCAMERA global_camera;
 
 // from saga-pc nu2api/nurain.c

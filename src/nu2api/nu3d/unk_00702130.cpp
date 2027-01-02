@@ -589,7 +589,7 @@ struct Unk703ee0Obj {
 
 extern PcGlobalLightingState PCGlobalLightingState;
 i32 FUN_00703cf0(void *obj, nuvec_s *v, nuvec_s *out, nuvec_s *axes);
-void NuRndrSetAmbientLightPS(nuvec_s *colour);
+void NuRndrSetAmbientLightPS(const nuvec_s *colour);
 
 struct Unk703880View {
     char pad0[0x34];

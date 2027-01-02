@@ -52,7 +52,7 @@ typedef struct nupad_s nupad_s;
 
 extern "C" void PlaySfxById(i32 sfx_id, nuvec_s *position);
 
-extern nuvec_s nusound_special_positions[5];
+extern "C" nuvec_s nusound_special_positions[5];
 
 struct SfxNamePair005a0e20 {
     char *name;
@@ -84,7 +84,7 @@ extern LEVELDATA_s *TITLES_LDATA;
 
 extern "C" void SetSfxGlobalF32(f32 volume);
 
-extern nuvec_s APIObjectZeroMomentumPC;
+extern "C" nuvec_s APIObjectZeroMomentumPC;
 
 extern i32 last_chatter_sfx;
 extern f32 FRAMETIME;
@@ -150,8 +150,8 @@ i32 BeenAttacked = 0;
 i32 g_unk00a94dbc = 0;
 
 extern i32 VehicleArea;
-extern f32 g_unk0094daa8;
-extern f32 g_nuSoundFadeStart;
+extern "C" f32 g_unk0094daa8;
+extern "C" f32 g_nuSoundFadeStart;
 
 void GameCam_NewShake(GAMECAMERA_s *camera, float amount, float duration, float speed);
 void NewBuzzFrames(nupad_s *pad, i32 frames, i32);
@@ -1204,7 +1204,7 @@ static void FUN_005a0880(Unk5a0880Obj *o, i32 **a, i32 **b, i32 **c, i32 flag) {
     *c = &g_unk0095dd7c[4];
 }
 
-extern i32 NOMUSIC;
+extern "C" i32 NOMUSIC;
 
 struct Unk5a0940Flag {
     char pad0[7];

@@ -655,7 +655,7 @@ extern nuvec_s v000;
 
 struct CUTINFO_s;
 extern CUTINFO_s *g_unk00aca71c;
-extern char g_credits_flags[0x80];
+extern "C" char g_credits_flags[0x80];
 void PartImpact_ThermalDetonator(PART_s *part);
 void PartKill_ThermalDetonator(PART_s *obj_, i32 arg);
 

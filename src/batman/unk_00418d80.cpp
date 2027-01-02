@@ -510,7 +510,7 @@ extern u32 g_unk0095e754;
 extern nuvec_s v001;
 extern i32 BonusWinner;
 extern i32 complexsockposition_forcesock;
-extern numtx_s numtx_identity;
+extern "C" numtx_s numtx_identity;
 extern f32 g_unk009a5ecc;
 extern i32 g_unk009c4a00;
 extern i32 NewMode;

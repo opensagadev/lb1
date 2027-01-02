@@ -111,7 +111,7 @@ struct numtx_s;
 void NuMovieGrabClear(u32 flags, u32 color, f32 z);
 void FUN_00692d40(i32 a, i32 b, i32 c, i32 d);
 void FUN_00706c60(char *p, Unk006fe510Shaders *shaders);
-extern numtx_s numtx_identity;
+extern "C" numtx_s numtx_identity;
 extern Unk006fe510Shaders *g_unk029f2e50;
 extern Unk006fe510Shaders *g_unk029f2e70;
 extern Unk006fe510Shaders *g_unk029f2e74;
@@ -487,7 +487,7 @@ static __declspec(noinline) void Unk_00708fe0(i32 file, i32 *value) {
     NuFileWriteInt(file, *value);
 }
 
-int NuStrCpy(char *dst, const char *src);
+extern "C" int NuStrCpy(char *dst, const char *src);
 
 extern i32 g_unk009a1358;
 extern char g_unk009a1360[10];

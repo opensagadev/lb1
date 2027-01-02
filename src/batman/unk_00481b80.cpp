@@ -51,7 +51,7 @@ struct UnkBitWorld;
 i32 Unk_SetWorldFlagBit(UnkBitWorld *world, u32 index, i32 clear);
 i32 NuAToI(const char *s);
 struct WORLDINFO_s *WorldInfo_CurrentlyActive(void);
-extern char g_credits_flags[0x80];
+extern "C" char g_credits_flags[0x80];
 
 static void GizAction_ActivateEffect(void *flow, void *box, char **params, i32 count) {
     i32 visible = 1;

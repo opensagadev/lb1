@@ -1128,7 +1128,7 @@ struct Unk_VtObj2;
 void FUN_005314d0(i32 a, i32 b, i32 c, i32 d, Unk_VtObj2 *o);
 struct Unk_VtObj;
 i32 FUN_00531500(Unk_VtObj *o);
-void NuMemCpy(void *destination, const void *source, u32 count);
+extern "C" void NuMemCpy(void *destination, const void *source, u32 count);
 
 float NuVecMagSqr(nuvec_s *v);
 void NuMtxTranspose(numtx_s *, numtx_s *);
@@ -1552,7 +1552,7 @@ NUMTX *NuCameraGetClippingMtx(void);
 extern "C" i32 NuCameraClipTestExtents(NUVEC *, NUVEC *, NUMTX *, f32, i32);
 
 extern "C" void NuMtxMul(NUMTX *m, NUMTX *m0, NUMTX *m1);
-extern numtx_s numtx_identity;
+extern "C" numtx_s numtx_identity;
 
 struct NUVEC4BLOCK {
     f32 x[4];

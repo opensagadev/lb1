@@ -928,7 +928,7 @@ extern i32 MessageMtlInit;
 i32 NuLanguageGet(void);
 #define NULANGUAGE_JAPANESE 0
 
-i32 NuStrLen(const char *text);
+extern "C" i32 NuStrLen(const char *text);
 
 // from saga gameapi/gamemenuall.cpp
 i32 FindNextBreak(u8 *text, i32 index) {

@@ -42,8 +42,8 @@ struct Unk529c70Obj {
 
 class NuPostFilterGen;
 extern NuPostFilterGen *g_unk029f2e18;
-extern i32 PS2_REZ_W;
-extern i32 PS2_REZ_H;
+extern "C" i32 PS2_REZ_W;
+extern "C" i32 PS2_REZ_H;
 void FUN_006ff990();
 void FUN_006e53a0(int a);
 void Unk_006ea5e0(void);

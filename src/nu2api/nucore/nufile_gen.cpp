@@ -359,12 +359,12 @@ int NuPPLoadBuffer(int file, void *buf, int buf_size);
 int ExplodeBufferNoHeader(char *in_buf, char *out_buf, int compressed_size, int orig_size);
 int ExplodeBufferSize(char *buf);
 int ExplodeCompressedSize(char *buf);
-void NuStrCat(char *dst, const char *src);
-int NuStrCpy(char *dst, const char *src);
+extern "C" void NuStrCat(char *dst, const char *src);
+extern "C" int NuStrCpy(char *dst, const char *src);
 char *NuStrRChr(char *s, char c);
-int NuStrICmp(const char *a, const char *b);
+extern "C" int NuStrICmp(const char *a, const char *b);
 extern "C" int NuStrNICmp(const char *a, const char *b, int n);
-int NuStrLen(const char *s);
+extern "C" int NuStrLen(const char *s);
 char *NuStrStr(char *haystack, const char *needle);
 int NuStrCmp(const char *a, const char *b);
 

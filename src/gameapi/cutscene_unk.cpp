@@ -3107,8 +3107,8 @@ void FUN_0061e470() {
 }
 
 extern i32 g_unk0095e750;
-extern i32 g_unk00a27b4c;
-extern i32 NOMUSIC;
+extern "C" i32 g_unk00a27b4c;
+extern "C" i32 NOMUSIC;
 extern i32 (*g_unk009431a0)(void);
 extern LEVELDATA *PrevLevelData;
 extern LEVELDATA_s *BatcaveLevelA;

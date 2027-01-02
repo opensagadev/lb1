@@ -1237,8 +1237,8 @@ void CD3DCore::SetViewport(const D3DVIEWPORT9 *vp) {
     viewport = *vp;
 }
 
-extern i32 PS2_REZ_W;
-extern i32 PS2_REZ_H;
+extern "C" i32 PS2_REZ_W;
+extern "C" i32 PS2_REZ_H;
 void Unk_0071a1b0(f32 a, f32 b);
 void NuVpSetPosition(f32 x, f32 y);
 void NuVpSetSize2(f32 width, f32 height);

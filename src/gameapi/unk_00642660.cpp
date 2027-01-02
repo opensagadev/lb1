@@ -237,7 +237,7 @@ i32 Plug_Plug(PLUG_s *p, i32 a, i32 b);
 void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 extern "C" void AddVariableShotDebrisEffect(i32 effect, nuvec_s *pos, i32 a, i16 b, i16 c);
 extern i16 g_unk0095fa2c[];
-extern numtx_s numtx_identity;
+extern "C" numtx_s numtx_identity;
 PLUG_s *Plug_FindNearest(PLUGSYS_s *list, nuvec_s *pos, f32 *out_dist, i32 filter, u32 mask, PLUG_s *only);
 void Plug_MakeDrawMtx(struct PLUG_s *plug, NUMTX *matrix);
 extern i32 g_unk0095fe14;

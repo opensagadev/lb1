@@ -457,8 +457,8 @@ extern nuvpcurrent_s vpCurrent_29e3ae0;
 struct VpDevView;
 extern VpDevView vpDevice_29edbb0;
 extern i32 vport_inval;
-extern i32 PS2_REZ_W;
-extern i32 PS2_REZ_H;
+extern "C" i32 PS2_REZ_W;
+extern "C" i32 PS2_REZ_H;
 
 extern void *g_nutex_029dbbf0;
 struct PCEffectTexView;

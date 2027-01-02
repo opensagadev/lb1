@@ -22,7 +22,13 @@ typedef struct numtx_s {
     f32 m33;
 } NUMTX;
 
-extern NUMTX numtx_identity;
+#ifdef __cplusplus
+extern "C" {
+#endif
+    extern NUMTX numtx_identity;
+#ifdef __cplusplus
+}
+#endif
 
 // 0x692900: forwards its three stack args to the D3DXMatrixMultiply import
 // thunk (0x76a0a6) and returns its result: dst = a * b.

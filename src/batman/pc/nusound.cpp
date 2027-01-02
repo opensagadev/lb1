@@ -63,14 +63,14 @@ struct Unk535dd0If {
 
 char *g_unk0094daa0 = ".ogg";
 char *g_unk0094daa4 = ".wav";
-float g_unk0094daa8 = 15.0f;
+extern "C" float g_unk0094daa8 = 15.0f;
 // Unreferenced.
 f32 g_unk0094dab0 = 0.1f;
 f32 g_unk0094dab4 = 0.2f;
-f32 g_nuSoundFadeStart = 2.0f;
+extern "C" f32 g_nuSoundFadeStart = 2.0f;
 int g_unk0094dab8 = 1;
 int g_unk0094dabc = 2;
-i32 PCStereoChannel1B = 3;
+extern "C" i32 PCStereoChannel1B = 3;
 int g_unk0094dacc = -300;
 int g_unk0094dad0 = -300;
 static int g_unk0094dad8 = 133;
@@ -107,7 +107,7 @@ Unk535dd0If *g_nuSoundUnk009e5e1c = 0;
 void *g_unk009e5e20 = 0;
 int g_unk009e5e28 = 0;
 UnkNuSoundMgr g_nuSoundMgr;
-NUVEC nusound_special_positions[5] = {0};
+extern "C" NUVEC nusound_special_positions[5] = {0};
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -1315,7 +1315,7 @@ extern "C" void NuSoundPlay3dLoopSfx(const float *pos, int chan, int vol, int p4
     }
 }
 
-int NuSound3StopStereoStream(int which) {
+extern "C" int NuSound3StopStereoStream(int which) {
     if (which) {
         which = 1;
     }

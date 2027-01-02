@@ -1836,8 +1836,8 @@ static void AnimSfxPlay_00432df0(AnimSfxObj *obj, void *position) {
 
 struct AREADATA_s;
 extern AREADATA_s *g_unk009c98d8;
-extern f32 g_unk0094daa8;
-extern f32 g_nuSoundFadeStart;
+extern "C" f32 g_unk0094daa8;
+extern "C" f32 g_nuSoundFadeStart;
 
 static i32 Unk_00432e50(void) {
     if ((i32)(void *)WORLD->area == (i32)g_unk009c98d8) {
@@ -2924,7 +2924,7 @@ extern i32 g_unk00ac98f8;
 extern u32 ResetBits;
 extern f32 g_unk00aca07c;
 extern i32 texanimbits;
-extern i32 g_unk00a27b4c;
+extern "C" i32 g_unk00a27b4c;
 extern TIMER g_unk00a94fa4;
 struct TIMER_s;
 extern TIMER PauseTimer;
@@ -3360,7 +3360,6 @@ extern f32 ForceThrowGravity;
 extern CHARCONTEXTINFO *CInfo;
 
 struct FlagView;
-struct Unk5f04a0Obj;
 struct Unk659f80Obj;
 u32 ObjBlocking(GameObject_s *object);
 i32 FUN_005f04a0(PART_s *p, i32 v);
@@ -4330,8 +4329,7 @@ extern i32 (*g_unk00a94d90)(i32 a);
 extern i32 (*g_unk00a94d9c)(void);
 extern i32 (*g_unk00a94da0)(void);
 extern void *g_unk00a94da8;
-struct Unk5a1750Pl;
-extern i32 (*g_unk00a95094)(struct Unk5a1750Pl *);
+extern i32 (*g_unk00a95094)(struct GameObject_s *);
 extern i32 (*g_unk00a96bb4)(void *);
 extern i32 g_unk00a96d28;
 extern void *g_unk00a96d48;
@@ -4369,8 +4367,7 @@ extern i32 g_unk00abd2cc;
 extern i32 (*g_unk00abd2d8)(GameObject_s *);
 extern void *g_unk00abd2dc;
 extern void *g_unk00abd2e0;
-struct Unk5cfc10Obj;
-extern i32 (*g_unk00abd2e4)(struct Unk5cfc10Obj *);
+extern i32 (*g_unk00abd2e4)(struct GameObject_s *);
 extern i32 (*g_unk00abd2e8)(GameObject_s *, i32);
 extern i32 (*g_unk00abd2ec)(GameObject_s *);
 extern f32 g_unk00abd2f0;
@@ -4387,7 +4384,7 @@ extern f32 g_unk00ac6448;
 extern i32 (*ClimbCheckFn)(char *);
 extern f32 g_unk00ac64f8;
 extern i32 (*g_unk00ac657c)(char *, i32);
-extern i32 (*g_unk00ac8ff4)(struct Unk5f04a0Obj *, i32);
+extern i32 (*g_unk00ac8ff4)(struct PART_s *, i32);
 extern void *g_unk00ac8ff8;
 extern void (*g_unkac9ffc)(char *, numtx_s *, char *, f32);
 extern void *g_unk00ac9000;
@@ -4425,8 +4422,7 @@ extern i32 g_unk00acd098;
 extern void *g_unk00acd0a4;
 extern i32 g_unk00acd0ac;
 extern i32 g_unk00acd0b0;
-struct Unk63e980Obj;
-extern i32 (*g_unk00acfbc0)(struct Unk63e980Obj *);
+extern i32 (*g_unk00acfbc0)(struct GameObject_s *);
 extern i32 g_unk00acfbf8;
 extern void *g_unk00acfc00;
 extern f32 g_unk00acfc04;

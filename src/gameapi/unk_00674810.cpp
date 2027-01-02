@@ -51,7 +51,7 @@ void FUN_00674870(const char *name, char *bik, char *sub) {
     }
 }
 
-extern i32 g_unk00a27b4c;
+extern "C" i32 g_unk00a27b4c;
 
 extern i32 Paused;
 

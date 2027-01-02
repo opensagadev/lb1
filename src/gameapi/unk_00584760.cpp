@@ -140,7 +140,7 @@ i32 g_unk00a36418 = 0;
 i32 g_unk00a3641c = 0;
 
 extern PcGlobalLightingState PCGlobalLightingState;
-void NuRndrSetAmbientLightPS(NUVEC *colour);
+void NuRndrSetAmbientLightPS(const NUVEC *colour);
 
 void NuRndrSetDirectionalLightsPS(nuvec_s *a0, nuvec_s *a1, nuvec_s *a2, nuvec_s *a3, nuvec_s *a4, nuvec_s *a5);
 
@@ -756,7 +756,7 @@ void edpartSetParticlePage(i32 page) {
     edpart_load_particle_page = page;
 }
 
-extern void *unk_00a27d00;
+extern "C" void *unk_00a27d00;
 
 // from saga-pc gameapi/objectsall.cpp
 i32 edpartLookupObject(char *name) {
@@ -1451,8 +1451,8 @@ extern "C" void FUN_00692890(NUVEC *out, NUVEC *v, NUMTX *m);
 extern "C" void PlaySfxById(i32 sfx_id, NUVEC *position);
 extern "C" void SetSfxBitOnByIndex(i32 index);
 extern "C" f32 CameraEmitterDistance(NUVEC *pos);
-extern NUMTX numtx_identity;
-extern char g_credits_flags[0x80]; // debris_object_switches
+extern "C" NUMTX numtx_identity;
+extern "C" char g_credits_flags[0x80]; // debris_object_switches
 
 // from saga-pc gameapi/objectsall.cpp
 void UpdatePartEmits(f32 time) {

@@ -948,23 +948,23 @@ void CC_cape_layer_index(NUFPAR *parser) {
     }
 }
 
-i32 LayerFromName(struct GCDATA_s *character, char *name);
+i32 LayerFromName(GAMECHARACTERDATA_s *character, char *name);
 
 void CC_hair_layer(NUFPAR *parser) {
     if (NuFParGetWord(parser) != 0) {
-        CCS.runtime->hair_layer = (i8)LayerFromName((struct GCDATA_s *)CCS.runtime, parser->word_buf);
+        CCS.runtime->hair_layer = (i8)LayerFromName(CCS.runtime, parser->word_buf);
     }
 }
 
 void CC_cape_layer(NUFPAR *parser) {
     if (NuFParGetWord(parser) != 0) {
-        CCS.runtime->cape_layer = (i8)LayerFromName((struct GCDATA_s *)CCS.runtime, parser->word_buf);
+        CCS.runtime->cape_layer = (i8)LayerFromName(CCS.runtime, parser->word_buf);
     }
 }
 
 void CC_hat_layer(NUFPAR *parser) {
     if (NuFParGetWord(parser) != 0) {
-        CCS.runtime->hat_layer = (i8)LayerFromName((struct GCDATA_s *)CCS.runtime, parser->word_buf);
+        CCS.runtime->hat_layer = (i8)LayerFromName(CCS.runtime, parser->word_buf);
     }
 }
 
@@ -985,7 +985,7 @@ static i32 CC_ParseLayerNames(u32 *mask, NUFPAR *parser) {
     i32 count = 0;
     *mask = 0;
     while (NuFParGetWord(parser) != 0) {
-        i32 layer = LayerFromName((struct GCDATA_s *)CCS.runtime, parser->word_buf);
+        i32 layer = LayerFromName(CCS.runtime, parser->word_buf);
         if (layer != -1) {
             *mask |= 1u << layer;
             count++;

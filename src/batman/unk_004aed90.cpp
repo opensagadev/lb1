@@ -186,7 +186,7 @@ struct MENUFNINFO;
 extern MENUFNINFO MenuInfo[0x64];
 struct GameObject_s;
 extern GameObject_s *Player[8];
-extern i32 g_unk00a27b4c;
+extern "C" i32 g_unk00a27b4c;
 struct nucamera_s;
 extern nucamera_s *pNuCam;
 extern i32 g_unk009cba68;
