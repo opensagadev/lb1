@@ -411,6 +411,10 @@ extern AREADATA_s *AREA_9c994c;
 extern const char g_unk00851578[56] = {-62, -89, 0, 0,  83, 110, 105, 112, 101, 114, 65, 114, 101, 97, 0, 0, 0,    0, 0,
                                        0,   0,   0, 64, 63, 0,   0,   0,   0,   0,   0,  -24, 64,  0,  0, 0, 0,    0, 0,
                                        0,   0,   0, 0,  0,  -96, -86, -86, 26,  64,  0,  0,   0,   0,  0, 0, -106, 66};
+// Unreferenced: follows VuMtx_Identity in the PC .data.
+f32 g_unk0093fb50[4] = {1.0f, 1.0f, 0.0f, 1.0f};
+f32 g_unk0093fb60 = 0.075f;
+f32 g_unk0093fb64 = 4.0f;
 f32 g_unk0093ea14 = -0.85f;
 f32 g_unk0093ea18 = -0.85f;
 i32 g_unk0093ea1c = 6;

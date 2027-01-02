@@ -393,6 +393,7 @@ AIACTIONENTRY ai_builtin_actions[61] = {
     {0, 0},
 };
 i32 Unk_99d278 = 1;
+f32 g_unk0099d27c = 0.25f; // unreferenced
 f32 default_path_heighttol = 0.2f;
 u8 AiLoadActivationDifficulty = 1;
 i32 ai_usepackfile = 1;

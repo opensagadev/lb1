@@ -36,6 +36,7 @@ RemoteNumberText_unk g_unk00934750[3] = {{0, 0.04f, -0.0175f, 0.7f, 0.3f},
                                          {(i16 *)&id_NIGHTWING, 0.0375f, -0.035f, 0.65f, 0.3f}};
 static char *Attracto_OutputName = "Filled";
 i32 g_unk009bd5dc = 0;
+f32 g_unk00934830[4] = {1.0f, 1.0f, 0.0f, 1.0f}; // unreferenced
 
 static f32 NuFabs(f32 f);
 static f32 NuSinApprox(i32 angle);

@@ -19,6 +19,7 @@
 #include "rail_unk.h"
 #include "timer_unk.h"
 
+f32 g_unk009641f4 = 2.0f; // unreferenced
 f32 g_unk009641e4 = 25.0f;
 f32 g_unk009641e8 = 3.0f;
 f32 g_unk009641ec = 0.4f;

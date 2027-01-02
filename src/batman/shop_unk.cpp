@@ -34,6 +34,12 @@
 #include <string.h>
 typedef int (*Unk4ecaa0Fn)(int);
 
+// Unreferenced.
+f32 g_unk00942e20[4] = {1.0f, 1.0f, 0.0f, 1.0f};
+f32 g_unk00942cec = 0.8f;
+f32 g_unk00942d04 = 1.6875f;
+f32 g_unk00942d20 = 0.015f;
+f32 g_unk00942d7c = 0.25f;
 i32 g_unk00942cc4 = -1;
 i32 g_unk00942cc8 = -1;
 i32 g_unk00942ccc = -1;

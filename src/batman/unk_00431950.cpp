@@ -68,6 +68,7 @@ struct PointInfo00434630 {
     i32 got[7];
 };
 
+f32 g_unk009371d4 = 0.5f; // unreferenced
 i32 g_unk00935e34 = 1;
 i32 g_unk00935e38 = 1;
 f32 g_unk00935e3c = 0.01f;

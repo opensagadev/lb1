@@ -58,6 +58,10 @@ typedef struct PC_GLOBAL_LIGHTING_STATE { // size 0x78
     i32 specular_intensity_present;       // 0x74
 } PC_GLOBAL_LIGHTING_STATE;
 
+// Unreferenced.
+f32 g_unk009647d4 = -0.5f;
+f32 g_unk009647d8 = -0.5f;
+f32 g_unk009647dc = 0.5f;
 f32 g_unk009647e0 = 1.0f;
 f32 g_unk009647e4 = 1.0f;
 nuvec_s PanelLightingColours[3] = {{1.0f, 0.5f, 0.5f}, {0.5f, 1.0f, 0.5f}, {0.5f, 0.5f, 1.0f}};

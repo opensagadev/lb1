@@ -39,8 +39,11 @@ extern Searchlight g_unk009cdbb0;
 extern Searchlight g_unk009cdbd8;
 
 static const f32 kThrownGravity = -2.0f;
+extern const f32 g_unk0085e64c = 1.2f; // unreferenced
 static const f32 kThrownFadeTime = 4.5f;
 static const f32 kLandedHoverHeight = 0.1f;
+extern const f32 g_unk0085e658 = 0.1f; // unreferenced
+extern const f32 g_unk0085e65c = 0.6f; // unreferenced
 static const f32 kDetonatorFadeTime = 4.0f;
 static const f32 kChopperSpeed = 10.0f;
 

@@ -71,6 +71,7 @@ i32 qseed = 0x3039;
 i32 dco_id = -1;
 f32 dco_reflectcoord = 2000000.0f;
 static FLOORTARGET FloorTarget = {{}, 0.5f};
+f32 g_unk0095ed68 = 0.125f; // unreferenced
 i32 g_unk0095ee40 = 3;
 f32 g_unk0095ee44 = 0.5f;
 i32 i_temp_xrot = 0;

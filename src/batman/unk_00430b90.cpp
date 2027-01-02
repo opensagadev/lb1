@@ -31,6 +31,7 @@ extern i32 VehicleArea;
 extern i32 g_unk0095fea0;
 
 static const f32 kFreezeTime = 10.0f;
+extern const f32 g_unk008523f0 = 0.75f; // unreferenced
 static const f32 kShardLifeTime = 2.0f;
 
 i32 FreezePlayer(GameObject_s *obj, f32 amount, GameObject_s *attacker) {

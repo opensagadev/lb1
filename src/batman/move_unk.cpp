@@ -58,6 +58,15 @@
 struct GIZFORCE_s;
 struct Unk0050db90Out;
 
+// Unreferenced.
+f32 g_unk00940724 = 0.85f;
+f32 g_unk00940730 = -0.5f;
+f32 g_unk00940734 = 1.0f;
+f32 g_unk00940738 = -2.5f;
+f32 g_unk0094073c = 2.5f;
+f32 g_unk00940760 = 0.2f;
+f32 g_unk00940768 = 0.2f;
+f32 g_unk00941cb4 = 0.2f;
 static const f32 kJokerCopterWaterHeight = 40.0f;
 static const f32 kManBatHoverHeight = 1.4f;
 

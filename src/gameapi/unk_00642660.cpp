@@ -39,6 +39,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+f32 g_unk0096574c = 0.25f; // unreferenced
 f32 g_unk00965704 = 3.0f;
 f32 g_unk00965708 = 3.0f;
 f32 g_unk0096570c = 2.0f;

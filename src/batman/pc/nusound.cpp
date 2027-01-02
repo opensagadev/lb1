@@ -64,6 +64,9 @@ struct Unk535dd0If {
 char *g_unk0094daa0 = ".ogg";
 char *g_unk0094daa4 = ".wav";
 float g_unk0094daa8 = 15.0f;
+// Unreferenced.
+f32 g_unk0094dab0 = 0.1f;
+f32 g_unk0094dab4 = 0.2f;
 f32 g_nuSoundFadeStart = 2.0f;
 int g_unk0094dab8 = 1;
 int g_unk0094dabc = 2;

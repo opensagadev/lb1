@@ -22,6 +22,7 @@ typedef struct shove_system_s { // size 0x184
     i32 count;                  // 0x180
 } SHOVE_SYSTEM;
 
+f32 g_unk00964130 = 0.1f; // unreferenced
 f32 ShoveMaximumSpeed = 2.0f;
 f32 ShoveMaximumPenetration = 0.1f;
 f32 ShoveCollisionExpansion = 0.1f;

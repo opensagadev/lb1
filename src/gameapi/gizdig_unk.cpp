@@ -44,6 +44,7 @@ void GizDigSFX_digname(NUFPAR *parser);
 void GizDigSFX_processsfx(NUFPAR *parser);
 void GizDigSFX_returnsfx(NUFPAR *parser);
 
+f32 g_unk009646dc = 32.0f; // unreferenced
 f32 g_unk009646d4 = 2.0f;
 i32 dig_gizmotype_id = -1;
 i32 GizDigSFX_load_version = 99999;

@@ -62,6 +62,10 @@ struct AITRIGGERSETSYS_s;
 
 static i32 AtOnce_maxAttackers = 1;
 static i32 AtOnce_attackersPerRow = 32;
+// Unreferenced.
+f32 g_unk00939fac = -0.7f;
+f32 g_unk00939fb0 = 0.5f;
+f32 g_unk00939fb4 = 1.0f;
 f32 g_unk00939f80 = 0.75f;
 f32 g_unk00939f84 = 0.75f;
 

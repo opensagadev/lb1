@@ -729,6 +729,16 @@ void WorldMapBase::FUN_00679c60() {
 
 static const f32 kLineWidth = 0.005f;
 static const f32 kStartFadeTime = 2.0f;
+// Unreferenced, between this file's other constants.
+extern const f32 g_unk0086ef90 = 1.0f;
+extern const f32 g_unk0086ef94 = 0.05f;
+extern const f32 g_unk0086ef98 = 0.75f;
+extern const f32 g_unk0086efa0 = 0.5f;
+extern const f32 g_unk0086efa4 = 0.4f;
+extern const f32 g_unk0086efac = 1.0f;
+extern const f32 g_unk0086efb0 = 0.5f;
+extern const f32 g_unk0086efb4 = 10.0f;
+extern const f32 g_unk0086efbc = 0.2f;
 
 void WorldMapBase::InitializePerm(char *name, variptr_u *buffer, variptr_u *buffer_end) {
     fade_end = 1.0f;
