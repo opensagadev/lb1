@@ -345,7 +345,6 @@ fn	040d0ab46df703e92c1010ced0cd46c1	src/batman/pccontrol_unk.cpp	public: __thisc
 fn	b7b58349dd3d3bbfed9940c87966efd3	src/batman/shop_unk.cpp	public: __thiscall ShopRepeatDelay::ShopRepeatDelay(void)
 fn	d01733a27f5fd4532a21607c8f933f08	src/batman/status_unk.cpp	public: __thiscall Unk_0084ba40::~Unk_0084ba40(void)
 fn	820e1267fdcaee78f00128a724b946bc	src/batman/unk_0040d270.cpp	float __cdecl Unk_Fabs_0040d7a0(float)
-fn	5901f52ad09eceed534b0b15dd5c4ba0	src/batman/unk_0041d1c0.cpp	float & __cdecl At<float>(void *, int)
 fn	de35d0decefa325972fe06ea9fee13c5	src/batman/unk_0041d1c0.cpp	int & __cdecl At<int>(void *, int)
 fn	892ee217e20cc1f4ca83e74b112dd1db	src/batman/unk_0041d1c0.cpp	int __cdecl PulsePeriod_00424720(char *, float *)
 fn	863700fea5578956a47d23d981e44295	src/batman/unk_0041d1c0.cpp	int __cdecl RemoteNumberText_Find(char *)

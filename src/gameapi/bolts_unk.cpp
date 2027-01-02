@@ -924,91 +924,13 @@ struct NETMESSAGE {
         }
     }
 
-    void Write16(const u16 &value) {
-        if (data != 0) {
-            NuMemCpy(data->GetBytes() + write, &value, 2);
-            EdFileSwapEndianess16(data->GetBytes() + write);
-            write += 2;
-        }
-    }
-
-    void Write32(const i32 &value) {
-        if (data != 0) {
-            NuMemCpy(data->GetBytes() + write, &value, 4);
-            EdFileSwapEndianess32(data->GetBytes() + write);
-            write += 4;
-        }
-    }
-
-    void Read16(u16 &value) {
-        if (data != 0) {
-            NuMemCpy(&value, data->GetBytes() + read, 2);
-            EdFileSwapEndianess16(&value);
-            read += 2;
-        }
-    }
-
-    void Read32(i32 &value) {
-        if (data != 0) {
-            NuMemCpy(&value, data->GetBytes() + read, 4);
-            EdFileSwapEndianess32(&value);
-            read += 4;
-        }
-    }
-
-    void ReadS16(i16 &value) {
-        if (data != 0) {
-            NuMemCpy(&value, data->GetBytes() + read, 2);
-            EdFileSwapEndianess16(&value);
-            read += 2;
-        }
-    }
-
-    void Write(const void *src, i32 size, i32 count) {
-        if (data == 0) {
-            return;
-        }
-        i32 total = size * count;
-        NuMemCpy(data->GetBytes() + write, src, total);
-        if (size > 1) {
-            u8 *p = data->GetBytes() + write;
-            for (i32 i = 0; i < count; i++) {
-                switch (size) {
-                    case 2:
-                        EdFileSwapEndianess16(p);
-                        break;
-                    case 4:
-                        EdFileSwapEndianess32(p);
-                        break;
-                }
-                p += size;
-            }
-        }
-        write += total;
-    }
-
-    void Read(void *dst, i32 size, i32 count) {
-        if (data == 0) {
-            return;
-        }
-        i32 total = size * count;
-        NuMemCpy(dst, data->GetBytes() + read, total);
-        if (size > 1) {
-            u8 *p = (u8 *)dst;
-            for (i32 i = 0; i < count; i++) {
-                switch (size) {
-                    case 2:
-                        EdFileSwapEndianess16(p);
-                        break;
-                    case 4:
-                        EdFileSwapEndianess32(p);
-                        break;
-                }
-                p += size;
-            }
-        }
-        read += total;
-    }
+    void Write16(const u16 &value);
+    void Write32(const i32 &value);
+    void Read16(u16 &value);
+    void Read32(i32 &value);
+    void ReadS16(i16 &value);
+    void Write(const void *src, i32 size, i32 count);
+    void Read(void *dst, i32 size, i32 count);
 };
 
 struct PART_s;
@@ -1426,8 +1348,94 @@ Unk_005e99a0_s *Unk_005e99a0_s::Get() {
     return this;
 }
 
+void NETMESSAGE::Write16(const u16 &value) {
+    if (data != 0) {
+        NuMemCpy(data->GetBytes() + write, &value, 2);
+        EdFileSwapEndianess16(data->GetBytes() + write);
+        write += 2;
+    }
+}
+
+void NETMESSAGE::Write32(const i32 &value) {
+    if (data != 0) {
+        NuMemCpy(data->GetBytes() + write, &value, 4);
+        EdFileSwapEndianess32(data->GetBytes() + write);
+        write += 4;
+    }
+}
+
+void NETMESSAGE::Read16(u16 &value) {
+    if (data != 0) {
+        NuMemCpy(&value, data->GetBytes() + read, 2);
+        EdFileSwapEndianess16(&value);
+        read += 2;
+    }
+}
+
+void NETMESSAGE::Read32(i32 &value) {
+    if (data != 0) {
+        NuMemCpy(&value, data->GetBytes() + read, 4);
+        EdFileSwapEndianess32(&value);
+        read += 4;
+    }
+}
+
+void NETMESSAGE::ReadS16(i16 &value) {
+    if (data != 0) {
+        NuMemCpy(&value, data->GetBytes() + read, 2);
+        EdFileSwapEndianess16(&value);
+        read += 2;
+    }
+}
+
 Unk_005e9ac0_s *Unk_005e9ac0_s::Get() {
     return this;
+}
+
+void NETMESSAGE::Write(const void *src, i32 size, i32 count) {
+    if (data == 0) {
+        return;
+    }
+    i32 total = size * count;
+    NuMemCpy(data->GetBytes() + write, src, total);
+    if (size > 1) {
+        u8 *p = data->GetBytes() + write;
+        for (i32 i = 0; i < count; i++) {
+            switch (size) {
+                case 2:
+                    EdFileSwapEndianess16(p);
+                    break;
+                case 4:
+                    EdFileSwapEndianess32(p);
+                    break;
+            }
+            p += size;
+        }
+    }
+    write += total;
+}
+
+void NETMESSAGE::Read(void *dst, i32 size, i32 count) {
+    if (data == 0) {
+        return;
+    }
+    i32 total = size * count;
+    NuMemCpy(dst, data->GetBytes() + read, total);
+    if (size > 1) {
+        u8 *p = (u8 *)dst;
+        for (i32 i = 0; i < count; i++) {
+            switch (size) {
+                case 2:
+                    EdFileSwapEndianess16(p);
+                    break;
+                case 4:
+                    EdFileSwapEndianess32(p);
+                    break;
+            }
+            p += size;
+        }
+    }
+    read += total;
 }
 
 struct BoltBlowup_s {
