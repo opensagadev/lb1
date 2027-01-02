@@ -24,6 +24,12 @@ struct __declspec(align(16)) VuVec {
         NuVec4Set(&x, ((f32 *)&v)[0], ((f32 *)&v)[1], ((f32 *)&v)[2], 1.0f);
     }
 
+    VuVec &operator=(const nuvec_s &v) {
+        f32 *src = (f32 *)&v;
+        NuVec4Set(&x, src[0], src[1], src[2], 1.0f);
+        return *this;
+    }
+
     VuVec(const nuvec4_s &v) {
         NuVec4Set(&x, ((f32 *)&v)[0], ((f32 *)&v)[1], ((f32 *)&v)[2], ((f32 *)&v)[3]);
     }
@@ -52,12 +58,6 @@ struct __declspec(align(16)) VuVec {
 
     VuVec &operator=(const VuVec &v) {
         NuVec4Copy(&x, (f32 *)&v.x);
-        return *this;
-    }
-
-    VuVec &operator=(const nuvec_s &v) {
-        f32 *src = (f32 *)&v;
-        NuVec4Set(&x, src[0], src[1], src[2], 1.0f);
         return *this;
     }
 
@@ -134,12 +134,16 @@ struct __declspec(align(16)) VuVec {
     }
 };
 
+#ifdef VUVEC_LEFT_SCALE_LATER // move_unk.cpp defines it further down
+inline VuVec operator*(f32 s, const VuVec &v);
+#else
 inline VuVec operator*(f32 s, const VuVec &v) {
     f32 *src = (f32 *)&v;
     VuVec r;
     NuVecScaleInline(&r.x, src, s);
     return r;
 }
+#endif
 
 struct __declspec(align(16)) VuMtx {
     f32 m[16];
@@ -156,22 +160,6 @@ struct __declspec(align(16)) VuMtx {
 
     VuMtx(const f32 *s) {
         NuMtxCopyInline(m, (f32 *)s);
-    }
-
-    VuMtx &operator=(const VuMtx &s) {
-        NuMtxCopyInline(m, (f32 *)s.m);
-        return *this;
-    }
-
-    VuMtx &operator*=(const VuMtx &b) {
-        NuMtxMulAffineInline(m, m, (f32 *)b.m);
-        return *this;
-    }
-
-    VuMtx operator*(const VuMtx &b) const {
-        VuMtx r;
-        NuMtxMulAffineInline(r.m, (f32 *)m, (f32 *)b.m);
-        return r;
     }
 
     void SetTranslation(const VuVec &v) {
@@ -192,6 +180,22 @@ struct __declspec(align(16)) VuMtx {
 
     void SetRotXYZ(i32 *a) {
         NuMtxSetRotXYZ3x3Inline(m, a);
+    }
+
+    VuMtx &operator=(const VuMtx &s) {
+        NuMtxCopyInline(m, (f32 *)s.m);
+        return *this;
+    }
+
+    VuMtx &operator*=(const VuMtx &b) {
+        NuMtxMulAffineInline(m, m, (f32 *)b.m);
+        return *this;
+    }
+
+    VuMtx operator*(const VuMtx &b) const {
+        VuMtx r;
+        NuMtxMulAffineInline(r.m, (f32 *)m, (f32 *)b.m);
+        return r;
     }
 };
 

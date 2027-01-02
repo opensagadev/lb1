@@ -1,6 +1,7 @@
 // batman/, file unknown: inline virtuals of the level-object classes,
 // emitted between 0x4f6c80 and 0x4f7530 (before LoadPerm2).
 
+#define NUVECMAG_INLINES_LATER
 #include "../gameapi/apiobject_load.h"
 #include "../gameapi/area_unk.h"
 #include "../gameapi/bolttype_unk.h"
@@ -1725,9 +1726,8 @@ InteractiveDisplay::InteractiveDisplay() {
     reverse_direction = 0;
 }
 
-// Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
-static f32 NuVecMagSqrInline(f32 *v);
-static f32 NuVecMagInline(f32 *v);
+// Included here: the original has this TU's copies behind the ctor.
+#include "../nu2api/numath/nuinline_mag_unk.h"
 
 struct NuVec {
     f32 x, y, z;
@@ -2539,7 +2539,6 @@ extern f32 g_unk00a9501c;
 extern i32 CUTSTOPGAME;
 
 extern CutDrawSystem g_unk00935f04;
-
 static void Unk_004f9840(void);
 
 // The start-up screens: shows the legal/logo objects, each faded in, held and

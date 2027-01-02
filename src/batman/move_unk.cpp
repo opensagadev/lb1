@@ -2,6 +2,7 @@
 // the moves, the beast and the vehicle. One unit in the original: the functions
 // call each other's statics by their register conventions. File name unproven.
 
+#define VUVEC_LEFT_SCALE_LATER
 #include "../gameapi/addpart_unk.h"
 #include "../gameapi/ai/aisys_unk.h"
 #include "../gameapi/anim_unk.h"
@@ -819,6 +820,14 @@ struct ThisRet {
 
 void *ThisRet::Self() {
     return this;
+}
+
+// Here and not with the class: the original's copy follows ThisRet::Self.
+inline VuVec operator*(f32 s, const VuVec &v) {
+    f32 *src = (f32 *)&v;
+    VuVec r;
+    NuVecScaleInline(&r.x, src, s);
+    return r;
 }
 
 static f32 InverseLerpFactor(f32 a, f32 b, f32 c) {
@@ -6151,7 +6160,19 @@ static void DrawLightningBolts(GameObject_s *object, GameObject_s *target, i32 l
     }
 }
 
-static inline f32 MoveFabs(f32 value);
+union MoveFloatBits {
+    f32 f;
+    u32 u;
+};
+
+static inline f32 MoveFabs(f32 value) {
+    MoveFloatBits in;
+    MoveFloatBits out;
+    in.f = value;
+    out.u = in.u & 0x7fffffff;
+    return out.f;
+}
+
 i32 CurrentAnim(ANIMPACKET_s *packet);
 void NewBuzz(nupad_s *pad, f32 duration, i32 frames);
 extern i32 FreePlay;
@@ -6173,6 +6194,300 @@ i32 SuperWeirdo(GameObject_s *object);
 void PlayGruntSfx(GameObject_s *object);
 
 i32 SuperWeirdo(GameObject_s *object);
+
+// from saga-pc legogame/move.cpp ForcePushCode (object in eax); LB1 starts the
+// push here too (saga does that in FindForcePushTarget)
+static void ForcePushCode(GameObject_s *object, i32 pressed, i32 held) {
+    GameObject_s *initial_target;
+    GameObject_s *target;
+    f32 remaining;
+    if (object->character_context == 0x1b) {
+        AlertSurroundingCreatures(object, &object->collision_position, 0);
+        if (object->p112c->forced) {
+            held = 1;
+        }
+        object->force_glowing = 1;
+        initial_target = object->force_target;
+        if (initial_target != NULL) {
+            if (initial_target->character_context == 0xf || initial_target->character_context == 0x68) {
+                object->force_target = NULL;
+                EndForce(object, 0);
+            } else if (!initial_target->b1fc_0 || !initial_target->is_character || initial_target->b257 != 0) {
+                object->force_target = NULL;
+            } else if (!object->force_take_over && !object->force_highlight && initial_target->character_context != 0x1c) {
+                object->force_target = NULL;
+                EndForce(object, 0);
+            }
+        }
+        if (object->force_target != NULL) {
+            target = object->force_target;
+            SetObjAsHeadTarget(object, target, 3, 1.0f, 0.0f, 0.0f);
+            SetObjAsHeadTarget(target, object, 3, 1.0f, 0.0f, 0.0f);
+            if (object->force_highlight) {
+                object->glow_pending = target;
+                object->glow_pending_kind = 2;
+                if (object->glow_pending != NULL && object->force_lightning) {
+                    DrawLightningBolts(object, target, 0);
+                }
+            } else {
+                f32 duration;
+                i32 throw_target;
+                if (target != NULL) {
+                    NewRumble((nupad_s *)target->p112c->bound_pad, (f32)(qrand() * (f64)(1.0f / 65535.0f) * 0.4f), 0);
+                    if (object->force_lightning) {
+                        DrawLightningBolts(object, target, 1);
+                    }
+                }
+                object->glow_pending = target;
+                object->glow_pending_kind = 2;
+                if (target->character_context != 0x1c || (target->p54->model_flags & 0x20) != 0 ||
+                    target->p50->animations[target->context_animation] == 0 ||
+                    CurrentAnim((ANIMPACKET_s *)&target->anim_time) == target->context_animation) {
+                    object->context_timer = object->context_timer + FRAMETIME;
+                }
+                NewRumble((nupad_s *)object->p112c->bound_pad, (f32)(qrand() * (f64)(1.0f / 65535.0f) * 0.4f), 0);
+                if (object->force_take_over) {
+                    duration = ForcePushMindTrickDuration;
+                } else if (object->force_choke || object->force_lightning) {
+                    duration = ForcePushStrongDuration;
+                } else {
+                    duration = ForcePushDuration;
+                }
+                throw_target = 0;
+                object->context_phase = 0;
+                if (object->player_active && (object->flags1f8 & 0x40000) == 0 && ForcePush_Waft != 0 && !target->player_active &&
+                    object->context_timer >= (f64)0.2f && object->p112c->input_magnitude > 0.0f &&
+                    (!object->force_lightning || (target->p54->game_character->flags13c & 0x4000) == 0) &&
+                    (object->force_choke || object->force_lightning)) {
+                    i32 difference;
+                    object->context_phase = 1;
+                    object->external_force.x = NuSinApprox(object->facing_angle) * 0.5 + object->position.x;
+                    object->external_force.y = (object->collision_max.y - object->collision_min.y) * 0.0 + object->collision_min.y;
+                    object->external_force.z = NuCosApprox(object->facing_angle) * 0.5 + object->position.z;
+                    difference = RotDiff(GamePad_InputAngle(object, object->p112c),
+                                         NuAtan2D(target->position.x - object->position.x, target->position.z - object->position.z));
+                    if (abs(difference) < 0xaaa) {
+                        throw_target = 1;
+                    } else if (object->context_timer >= duration - (f64)0.3f) {
+                        object->context_timer = duration - (f64)0.3f;
+                    }
+                }
+                if (object->context_timer >= duration ||
+                    (!object->force_choke && !object->force_lightning && !object->force_take_over && object->context_timer >= (f64)0.2f &&
+                     initial_target->contact_count != 0 && MoveFabs(initial_target->contact_normal.y) < NuSinApprox(0x6aaa))) {
+                    if (throw_target != 0) {
+                        i32 angle;
+                        f32 speed;
+                        object->character_context = -1;
+                        object->force_target = NULL;
+                        object->p112c->forced = 0;
+                        object->force_action_target = NULL;
+                        target->force_target = NULL;
+                        EndForce(target, 0);
+                        if (throw_target == 1) {
+                            PlaySfx("JForcePush", &object->collision_position);
+                            KillRumble(object);
+                            PlayHurtSfx(target);
+                            GameCam_NewShake(NULL, 0.75f, 0.75f, 1.0f);
+                            target->character_context = 0x5f;
+                            if (target->p50->animations[0xb9] != 0) {
+                                target->context_animation = 0xb9;
+                                ResetAnimPacket((ANIMPACKET_s *)&target->anim_time, -1);
+                            } else if (target->p50->animations[0x5] != 0) {
+                                target->context_animation = 5;
+                            }
+                            target->current_hp = 1;
+                            target->context_timer = 0.0f;
+                            target->context_duration = 2.0f;
+                            angle = NuAtan2D(target->collision_position.x - object->collision_position.x,
+                                             target->collision_position.z - object->collision_position.z);
+                            speed = (qrand() * (f64)(1.0f / 65535.0f) * 0.4f + 0.8f) * CombatReactionHorizontalScale;
+                            target->external_force.x = NuSinApprox(angle) * speed;
+                            target->external_force.z = NuCosApprox(angle) * speed;
+                            target->grabbing = 0;
+                            target->velocity.y = (qrand() * (f64)(1.0f / 65535.0f) * 0.4f + 0.8f) * CombatReactionVerticalScale;
+                            if (object->b24c != 0 && object->b24c != 1) {
+                                target->hit_variant = -1;
+                            } else {
+                                target->hit_variant = object->b24c;
+                            }
+                            SetFlicker(target, 0.4f);
+                        }
+                    } else {
+                        if (!object->force_take_over && ((target->p54->model_flags & 0x10) == 0 || target->hitpoints <= 1)) {
+                            i32 immune;
+                            i32 damage;
+                            if (FreePlay != 0 && object->force_lightning && (target->p54->game_character->flags13c & 0x4000) != 0) {
+                                immune = 1;
+                                damage = 0;
+                            } else {
+                                immune = 0;
+                                damage = 1;
+                                if (target->b24c == -1) {
+                                    damage = target->current_hp;
+                                }
+                            }
+                            if (ObjHitObj(object, target, damage, 0, 0, 1) != 2) {
+                                i32 angle;
+                                if (object->force_choke && immune == 0) {
+                                    target->fall_animation_timer = 0.2f;
+                                }
+                                angle = NuAtan2D(target->collision_position.x - object->collision_position.x,
+                                                 target->collision_position.z - object->collision_position.z);
+                                target->velocity.x = NuSinApprox(angle) * 3.0;
+                                target->velocity.z = NuCosApprox(angle) * 3.0;
+                            }
+                            {
+                                GameObject_s *cleanup_target = object->force_target;
+                                if (cleanup_target != NULL) {
+                                    cleanup_target->force_target = NULL;
+                                    EndForce(cleanup_target, 0);
+                                }
+                            }
+                            object->force_target = NULL;
+                            object->p112c->forced = 0;
+                            object->force_action_target = NULL;
+                        } else {
+                            if (object->force_take_over) {
+                                if (DeactivatePlayer(target, 5.0f, NULL) != 0) {
+                                    target->action_movement_state = 1;
+                                    target->f988 = qrand() * (f64)(1.0f / 65535.0f) * 0.3f + 0.2f;
+                                }
+                            } else {
+                                DeactivatePlayer(target, Unk009602e4, NULL);
+                            }
+                            NewBuzz((nupad_s *)object->p112c->bound_pad, 0.1f, 0);
+                            GameCam_Blend(GameCam, 0.5f, 0.0f, 1);
+                        }
+                    }
+                    object->context_duration = 0.0f;
+                    GameCam_HitJudder();
+                }
+            }
+        }
+        if (object->context_duration >= (f64)0.2f && held != 0 && object->force_target != NULL) {
+            remaining = object->context_duration - FRAMETIME;
+            object->context_duration = remaining;
+            if (remaining <= (f64)0.2f) {
+                object->context_duration = 0.2f;
+            }
+        } else if ((object->flags1f8 & 0x40000) == 0) {
+            remaining = object->context_duration - FRAMETIME;
+            object->context_duration = remaining;
+            if (remaining <= 0.0f) {
+                target = object->force_target;
+                if (object->context_timer >= (f64)0.4f && target != NULL && target->b1fc_0 && target->b257 == 0 &&
+                    (object->p54->model_flags & 0x10) != 0) {
+                    DeactivatePlayer(target, Unk009602e4 * 0.5, NULL);
+                    NewRumble((nupad_s *)object->p112c->bound_pad, 0.5f, 0);
+                }
+                ReleaseForce(object, 0);
+                if (object->force_choke && target != NULL) {
+                    target->fall_animation_timer = 0.2f;
+                }
+            }
+        }
+    } else if (object->p112c->forced && object->ground_flags != 0 &&
+               (object->character_context == -1 || (CInfo[object->character_context].flags & 4) != 0 || object->character_context == 6 ||
+                object->character_context == 7)) {
+        i32 choke_style;
+        i32 second_style;
+        i32 selected_direct;
+        i32 candidate_direct;
+        i32 index;
+        GameObject_s *best;
+        GameObject_s *candidate;
+        f32 best_distance;
+        f32 distance;
+        nuvec_s delta;
+        choke_style = object->p54->game_character->flags13c & 2;
+        second_style = object->p54->game_character->flags13c & 4;
+        selected_direct = 0;
+        if (object->p112c->forced && object->force_action_target != NULL) {
+            best = object->force_action_target;
+        } else {
+            best_distance = 1.5625f;
+            candidate = Obj;
+            best = NULL;
+            selected_direct = 0;
+            for (index = 0; index < HIGHGAMEOBJECT; index++, ++candidate) {
+                if (!candidate->b1fc_0 || !candidate->is_character || candidate->b257 != 0 || candidate->character_context == 0x39 ||
+                    candidate->character_context == 0x3c || candidate->character_context == 0x3b || candidate->b254 == 0 ||
+                    candidate->character_context == 0x17 || candidate->character_context == 0xf || candidate->character_context == 0x68 ||
+                    candidate->character_context == 0x47 || candidate->character_context == 0x46) {
+                    continue;
+                }
+                if ((CInfo[candidate->character_context].flags & 0x8000) != 0) {
+                    candidate_direct = 0;
+                }
+                if (choke_style != 0) {
+                    if (second_style != 0) {
+                        if (candidate->p50->animations[0x54] == 0) {
+                            continue;
+                        }
+                    } else if (candidate->p50->animations[0x53] == 0) {
+                        continue;
+                    }
+                } else if ((candidate->p54->model_flags & 0x10) == 0 && candidate->p50->animations[0x41] != 0) {
+                    candidate_direct = 1;
+                } else if (candidate->p50->animations[0x2b] == 0) {
+                    if ((candidate->p54->model_flags & 0x10) == 0 || candidate->p50->animations[0x5] == 0) {
+                        continue;
+                    }
+                }
+                distance = NuVecDistSqr(&object->collision_position, &candidate->collision_position, &delta);
+                if (distance < best_distance) {
+                    best_distance = distance;
+                    best = candidate;
+                    selected_direct = candidate_direct;
+                }
+            }
+        }
+        if (best != NULL) {
+            object->force_glowing = 1;
+            object->glow_pending = best;
+            object->glow_pending_kind = 2;
+            SetObjAsHeadTarget(object, best, 3, 1.0f, 0.0f, 0.0f);
+            if (pressed != 0) {
+                object->context_timer = 0.0f;
+                object->force_target = best;
+                object->context_duration = 0.3f;
+                object->character_context = 0x1b;
+                GameCam_Blend(GameCam, 0.5f, 0.0f, 1);
+                if (selected_direct != 0) {
+                    object->force_take_over = 1;
+                    object->force_choke = 0;
+                    object->force_lightning = 0;
+                    PlaySfx("ForceMindTrick", &object->collision_position);
+                } else {
+                    object->force_take_over = 0;
+                    object->force_lightning = 0;
+                    if ((object->p54->game_character->flags13c & 2) != 0) {
+                        object->force_choke = 1;
+                        if ((object->p54->game_character->flags13c & 4) != 0) {
+                            object->force_lightning = 1;
+                            best->context_animation = 0x54;
+                        } else {
+                            object->force_lightning = 0;
+                            best->context_animation = best->p50->animations[0x53] != 0 ? 0x53 : 0x41;
+                        }
+                    } else if ((best->p54->model_flags & 0x10) != 0 && best->p50->animations[0x2b] == 0 &&
+                               best->p50->animations[0x5] != 0) {
+                        object->force_choke = 0;
+                        best->context_animation = 5;
+                    } else {
+                        object->force_choke = 0;
+                        best->context_animation = 0x2b;
+                    }
+                    best->force_target = object;
+                    best->character_context = 0x1c;
+                    FastWeaponIn(best, 1);
+                    PlaySfx("JForcePush", &object->collision_position);
+                }
+            }
+        }
+    }
+}
 
 // from saga-pc legogame/move.cpp FindForcePushTarget
 void FindForcePushTarget(GameObject_s *object, i32 activate, i32 target_filter) {
@@ -6773,7 +7088,13 @@ struct MoveObj {
     u32 flags1414; // 0x1414
 };
 
-static inline i32 ForceBack_Ignores(MoveObj *object);
+static inline i32 ForceBack_Ignores(MoveObj *object) {
+    if (object->flags1414 & 1) {
+        return 1;
+    }
+    return 0;
+}
+
 static void MoveAnim_Manage(GameObject_s *self, f32 x, i32 flag);
 extern f32 FRAMETIME;
 extern u16 id_WATER_CANNON;
@@ -6829,6 +7150,49 @@ struct APIDEBRISSYS_s;
 i32 AddGameDebrisMom(APIDEBRISSYS_s *system, i32 type, nuvec_s *position, i32 count, nuvec_s *momentum);
 
 struct nupad_s;
+
+// from saga-pc legogame/move.cpp ForcedBackCode
+void ForcedBackCode(GameObject_s *object) {
+    f32 radius;
+    f32 distance;
+    if (ForceBackPos != NULL && !ForceBack_Ignores((MoveObj *)object)) {
+        distance = NuVecDistSqr(&object->collision_position, ForceBackPos, NULL);
+    } else {
+        distance = 1000000.0f;
+    }
+    if (object->character_context == 0x22) {
+        object->f988 += FRAMETIME;
+        if (object->context_timer > 0.0f) {
+            object->context_timer -= FRAMETIME;
+            if (object->context_timer < 0.0f) {
+                object->context_timer = 0.0f;
+            }
+        }
+        if (ForceBackPos == NULL || distance > (radius = ForceBackRadius + 0.2f) * radius) {
+            if (object->context_timer <= 0.0f) {
+                object->character_context = -1;
+                object->flags1410 &= ~0x20000000;
+                object->ground_contact_grace_timer = 0.0f;
+                object->flags1310 |= 0x2000;
+            }
+        } else if (ForceBackType == 4 && (f64)object->context_timer < (f64)0.2f) {
+            object->context_timer = 0.2f;
+        }
+        NewRumble((nupad_s *)object->p112c->bound_pad, (f32)(qrand() * (f64)(1.0f / 65535.0f) * 0.6f), 0);
+    } else if (ForceBackPos != NULL && object != ForceBackObj && (ForceBackType != 2 || (object->p54->model_flags & 0x10) != 0) &&
+               (ForceBackType != 3 || ForceBackObj == NULL || ForceBackObj->force_target == object)) {
+        radius = (f32)((f64)ForceBackRadius - (f64)0.2f);
+        if (distance < radius * radius) {
+            Player_ClearContext(object, 1);
+            Player_ResetContexts(object);
+            object->context_timer = 0.5f;
+            object->f988 = 0.0f;
+            object->character_context = 0x22;
+            object->context_animation = 5;
+            PlaySfx("JForcePush", &object->collision_position);
+        }
+    }
+}
 
 // from saga-pc legogame/move.cpp DrawForceGlowSprite
 void DrawForceGlowSprite(nuvec_s *position, f32 radius, i32 model, f32 alpha, void *unused) {
@@ -7096,13 +7460,6 @@ static void ForcePushed_MoveCode(GameObject_s *object);
 void Player_ClearContext(GameObject_s *object, i32 mode);
 void Player_ResetContexts(GameObject_s *object);
 
-static inline i32 ForceBack_Ignores(MoveObj *object) {
-    if (object->flags1414 & 1) {
-        return 1;
-    }
-    return 0;
-}
-
 extern "C" f32 NuFsqrt(f32 f);
 
 struct CABLE_s;
@@ -7140,19 +7497,6 @@ u16 GamePad_InputAngle(GameObject_s *object, GAMEPAD_s *pad);
 i32 RotDiff(u16 current, u16 target);
 
 extern "C" int abs(int);
-
-union MoveFloatBits {
-    f32 f;
-    u32 u;
-};
-
-static inline f32 MoveFabs(f32 value) {
-    MoveFloatBits in;
-    MoveFloatBits out;
-    in.f = value;
-    out.u = in.u & 0x7fffffff;
-    return out.f;
-}
 
 struct NetCharView;
 
@@ -10439,302 +10783,8 @@ void APIObjectVelocities(GameObject_s *object);
 void GameObjectOrigin(GameObject_s *object);
 void AddSurfaceRipples(GameObject_s *o);
 
-// from saga-pc legogame/move.cpp ForcePushCode (object in eax); LB1 starts the
-// push here too (saga does that in FindForcePushTarget)
-static void ForcePushCode(GameObject_s *object, i32 pressed, i32 held) {
-    GameObject_s *initial_target;
-    GameObject_s *target;
-    f32 remaining;
-    if (object->character_context == 0x1b) {
-        AlertSurroundingCreatures(object, &object->collision_position, 0);
-        if (object->p112c->forced) {
-            held = 1;
-        }
-        object->force_glowing = 1;
-        initial_target = object->force_target;
-        if (initial_target != NULL) {
-            if (initial_target->character_context == 0xf || initial_target->character_context == 0x68) {
-                object->force_target = NULL;
-                EndForce(object, 0);
-            } else if (!initial_target->b1fc_0 || !initial_target->is_character || initial_target->b257 != 0) {
-                object->force_target = NULL;
-            } else if (!object->force_take_over && !object->force_highlight && initial_target->character_context != 0x1c) {
-                object->force_target = NULL;
-                EndForce(object, 0);
-            }
-        }
-        if (object->force_target != NULL) {
-            target = object->force_target;
-            SetObjAsHeadTarget(object, target, 3, 1.0f, 0.0f, 0.0f);
-            SetObjAsHeadTarget(target, object, 3, 1.0f, 0.0f, 0.0f);
-            if (object->force_highlight) {
-                object->glow_pending = target;
-                object->glow_pending_kind = 2;
-                if (object->glow_pending != NULL && object->force_lightning) {
-                    DrawLightningBolts(object, target, 0);
-                }
-            } else {
-                f32 duration;
-                i32 throw_target;
-                if (target != NULL) {
-                    NewRumble((nupad_s *)target->p112c->bound_pad, (f32)(qrand() * (f64)(1.0f / 65535.0f) * 0.4f), 0);
-                    if (object->force_lightning) {
-                        DrawLightningBolts(object, target, 1);
-                    }
-                }
-                object->glow_pending = target;
-                object->glow_pending_kind = 2;
-                if (target->character_context != 0x1c || (target->p54->model_flags & 0x20) != 0 ||
-                    target->p50->animations[target->context_animation] == 0 ||
-                    CurrentAnim((ANIMPACKET_s *)&target->anim_time) == target->context_animation) {
-                    object->context_timer = object->context_timer + FRAMETIME;
-                }
-                NewRumble((nupad_s *)object->p112c->bound_pad, (f32)(qrand() * (f64)(1.0f / 65535.0f) * 0.4f), 0);
-                if (object->force_take_over) {
-                    duration = ForcePushMindTrickDuration;
-                } else if (object->force_choke || object->force_lightning) {
-                    duration = ForcePushStrongDuration;
-                } else {
-                    duration = ForcePushDuration;
-                }
-                throw_target = 0;
-                object->context_phase = 0;
-                if (object->player_active && (object->flags1f8 & 0x40000) == 0 && ForcePush_Waft != 0 && !target->player_active &&
-                    object->context_timer >= (f64)0.2f && object->p112c->input_magnitude > 0.0f &&
-                    (!object->force_lightning || (target->p54->game_character->flags13c & 0x4000) == 0) &&
-                    (object->force_choke || object->force_lightning)) {
-                    i32 difference;
-                    object->context_phase = 1;
-                    object->external_force.x = NuSinApprox(object->facing_angle) * 0.5 + object->position.x;
-                    object->external_force.y = (object->collision_max.y - object->collision_min.y) * 0.0 + object->collision_min.y;
-                    object->external_force.z = NuCosApprox(object->facing_angle) * 0.5 + object->position.z;
-                    difference = RotDiff(GamePad_InputAngle(object, object->p112c),
-                                         NuAtan2D(target->position.x - object->position.x, target->position.z - object->position.z));
-                    if (abs(difference) < 0xaaa) {
-                        throw_target = 1;
-                    } else if (object->context_timer >= duration - (f64)0.3f) {
-                        object->context_timer = duration - (f64)0.3f;
-                    }
-                }
-                if (object->context_timer >= duration ||
-                    (!object->force_choke && !object->force_lightning && !object->force_take_over && object->context_timer >= (f64)0.2f &&
-                     initial_target->contact_count != 0 && MoveFabs(initial_target->contact_normal.y) < NuSinApprox(0x6aaa))) {
-                    if (throw_target != 0) {
-                        i32 angle;
-                        f32 speed;
-                        object->character_context = -1;
-                        object->force_target = NULL;
-                        object->p112c->forced = 0;
-                        object->force_action_target = NULL;
-                        target->force_target = NULL;
-                        EndForce(target, 0);
-                        if (throw_target == 1) {
-                            PlaySfx("JForcePush", &object->collision_position);
-                            KillRumble(object);
-                            PlayHurtSfx(target);
-                            GameCam_NewShake(NULL, 0.75f, 0.75f, 1.0f);
-                            target->character_context = 0x5f;
-                            if (target->p50->animations[0xb9] != 0) {
-                                target->context_animation = 0xb9;
-                                ResetAnimPacket((ANIMPACKET_s *)&target->anim_time, -1);
-                            } else if (target->p50->animations[0x5] != 0) {
-                                target->context_animation = 5;
-                            }
-                            target->current_hp = 1;
-                            target->context_timer = 0.0f;
-                            target->context_duration = 2.0f;
-                            angle = NuAtan2D(target->collision_position.x - object->collision_position.x,
-                                             target->collision_position.z - object->collision_position.z);
-                            speed = (qrand() * (f64)(1.0f / 65535.0f) * 0.4f + 0.8f) * CombatReactionHorizontalScale;
-                            target->external_force.x = NuSinApprox(angle) * speed;
-                            target->external_force.z = NuCosApprox(angle) * speed;
-                            target->grabbing = 0;
-                            target->velocity.y = (qrand() * (f64)(1.0f / 65535.0f) * 0.4f + 0.8f) * CombatReactionVerticalScale;
-                            if (object->b24c != 0 && object->b24c != 1) {
-                                target->hit_variant = -1;
-                            } else {
-                                target->hit_variant = object->b24c;
-                            }
-                            SetFlicker(target, 0.4f);
-                        }
-                    } else {
-                        if (!object->force_take_over && ((target->p54->model_flags & 0x10) == 0 || target->hitpoints <= 1)) {
-                            i32 immune;
-                            i32 damage;
-                            if (FreePlay != 0 && object->force_lightning && (target->p54->game_character->flags13c & 0x4000) != 0) {
-                                immune = 1;
-                                damage = 0;
-                            } else {
-                                immune = 0;
-                                damage = 1;
-                                if (target->b24c == -1) {
-                                    damage = target->current_hp;
-                                }
-                            }
-                            if (ObjHitObj(object, target, damage, 0, 0, 1) != 2) {
-                                i32 angle;
-                                if (object->force_choke && immune == 0) {
-                                    target->fall_animation_timer = 0.2f;
-                                }
-                                angle = NuAtan2D(target->collision_position.x - object->collision_position.x,
-                                                 target->collision_position.z - object->collision_position.z);
-                                target->velocity.x = NuSinApprox(angle) * 3.0;
-                                target->velocity.z = NuCosApprox(angle) * 3.0;
-                            }
-                            {
-                                GameObject_s *cleanup_target = object->force_target;
-                                if (cleanup_target != NULL) {
-                                    cleanup_target->force_target = NULL;
-                                    EndForce(cleanup_target, 0);
-                                }
-                            }
-                            object->force_target = NULL;
-                            object->p112c->forced = 0;
-                            object->force_action_target = NULL;
-                        } else {
-                            if (object->force_take_over) {
-                                if (DeactivatePlayer(target, 5.0f, NULL) != 0) {
-                                    target->action_movement_state = 1;
-                                    target->f988 = qrand() * (f64)(1.0f / 65535.0f) * 0.3f + 0.2f;
-                                }
-                            } else {
-                                DeactivatePlayer(target, Unk009602e4, NULL);
-                            }
-                            NewBuzz((nupad_s *)object->p112c->bound_pad, 0.1f, 0);
-                            GameCam_Blend(GameCam, 0.5f, 0.0f, 1);
-                        }
-                    }
-                    object->context_duration = 0.0f;
-                    GameCam_HitJudder();
-                }
-            }
-        }
-        if (object->context_duration >= (f64)0.2f && held != 0 && object->force_target != NULL) {
-            remaining = object->context_duration - FRAMETIME;
-            object->context_duration = remaining;
-            if (remaining <= (f64)0.2f) {
-                object->context_duration = 0.2f;
-            }
-        } else if ((object->flags1f8 & 0x40000) == 0) {
-            remaining = object->context_duration - FRAMETIME;
-            object->context_duration = remaining;
-            if (remaining <= 0.0f) {
-                target = object->force_target;
-                if (object->context_timer >= (f64)0.4f && target != NULL && target->b1fc_0 && target->b257 == 0 &&
-                    (object->p54->model_flags & 0x10) != 0) {
-                    DeactivatePlayer(target, Unk009602e4 * 0.5, NULL);
-                    NewRumble((nupad_s *)object->p112c->bound_pad, 0.5f, 0);
-                }
-                ReleaseForce(object, 0);
-                if (object->force_choke && target != NULL) {
-                    target->fall_animation_timer = 0.2f;
-                }
-            }
-        }
-    } else if (object->p112c->forced && object->ground_flags != 0 &&
-               (object->character_context == -1 || (CInfo[object->character_context].flags & 4) != 0 || object->character_context == 6 ||
-                object->character_context == 7)) {
-        i32 choke_style;
-        i32 second_style;
-        i32 selected_direct;
-        i32 candidate_direct;
-        i32 index;
-        GameObject_s *best;
-        GameObject_s *candidate;
-        f32 best_distance;
-        f32 distance;
-        nuvec_s delta;
-        choke_style = object->p54->game_character->flags13c & 2;
-        second_style = object->p54->game_character->flags13c & 4;
-        selected_direct = 0;
-        if (object->p112c->forced && object->force_action_target != NULL) {
-            best = object->force_action_target;
-        } else {
-            best_distance = 1.5625f;
-            candidate = Obj;
-            best = NULL;
-            selected_direct = 0;
-            for (index = 0; index < HIGHGAMEOBJECT; index++, ++candidate) {
-                if (!candidate->b1fc_0 || !candidate->is_character || candidate->b257 != 0 || candidate->character_context == 0x39 ||
-                    candidate->character_context == 0x3c || candidate->character_context == 0x3b || candidate->b254 == 0 ||
-                    candidate->character_context == 0x17 || candidate->character_context == 0xf || candidate->character_context == 0x68 ||
-                    candidate->character_context == 0x47 || candidate->character_context == 0x46) {
-                    continue;
-                }
-                if ((CInfo[candidate->character_context].flags & 0x8000) != 0) {
-                    candidate_direct = 0;
-                }
-                if (choke_style != 0) {
-                    if (second_style != 0) {
-                        if (candidate->p50->animations[0x54] == 0) {
-                            continue;
-                        }
-                    } else if (candidate->p50->animations[0x53] == 0) {
-                        continue;
-                    }
-                } else if ((candidate->p54->model_flags & 0x10) == 0 && candidate->p50->animations[0x41] != 0) {
-                    candidate_direct = 1;
-                } else if (candidate->p50->animations[0x2b] == 0) {
-                    if ((candidate->p54->model_flags & 0x10) == 0 || candidate->p50->animations[0x5] == 0) {
-                        continue;
-                    }
-                }
-                distance = NuVecDistSqr(&object->collision_position, &candidate->collision_position, &delta);
-                if (distance < best_distance) {
-                    best_distance = distance;
-                    best = candidate;
-                    selected_direct = candidate_direct;
-                }
-            }
-        }
-        if (best != NULL) {
-            object->force_glowing = 1;
-            object->glow_pending = best;
-            object->glow_pending_kind = 2;
-            SetObjAsHeadTarget(object, best, 3, 1.0f, 0.0f, 0.0f);
-            if (pressed != 0) {
-                object->context_timer = 0.0f;
-                object->force_target = best;
-                object->context_duration = 0.3f;
-                object->character_context = 0x1b;
-                GameCam_Blend(GameCam, 0.5f, 0.0f, 1);
-                if (selected_direct != 0) {
-                    object->force_take_over = 1;
-                    object->force_choke = 0;
-                    object->force_lightning = 0;
-                    PlaySfx("ForceMindTrick", &object->collision_position);
-                } else {
-                    object->force_take_over = 0;
-                    object->force_lightning = 0;
-                    if ((object->p54->game_character->flags13c & 2) != 0) {
-                        object->force_choke = 1;
-                        if ((object->p54->game_character->flags13c & 4) != 0) {
-                            object->force_lightning = 1;
-                            best->context_animation = 0x54;
-                        } else {
-                            object->force_lightning = 0;
-                            best->context_animation = best->p50->animations[0x53] != 0 ? 0x53 : 0x41;
-                        }
-                    } else if ((best->p54->model_flags & 0x10) != 0 && best->p50->animations[0x2b] == 0 &&
-                               best->p50->animations[0x5] != 0) {
-                        object->force_choke = 0;
-                        best->context_animation = 5;
-                    } else {
-                        object->force_choke = 0;
-                        best->context_animation = 0x2b;
-                    }
-                    best->force_target = object;
-                    best->character_context = 0x1c;
-                    FastWeaponIn(best, 1);
-                    PlaySfx("JForcePush", &object->collision_position);
-                }
-            }
-        }
-    }
-}
-
 // ForcePushCode (0x4c7390) and ForceGlowCode (0x4ca4a0) are register-convention
-// statics of other files.
+// statics.
 // from saga-pc legogame/move.cpp MovePlayer_NETWORK
 void MovePlayer_NETWORK(GameObject_s *o) {
     GameObject_s *object = o;
@@ -11681,49 +11731,6 @@ void FUN_006386c0(GameObject_s *object, i32 flag);
 i32 NuAtan2D(f32 x, f32 z);
 extern i32 g_unk00ac6454;
 extern i32 g_unk00964498;
-
-// from saga-pc legogame/move.cpp ForcedBackCode
-void ForcedBackCode(GameObject_s *object) {
-    f32 radius;
-    f32 distance;
-    if (ForceBackPos != NULL && !ForceBack_Ignores((MoveObj *)object)) {
-        distance = NuVecDistSqr(&object->collision_position, ForceBackPos, NULL);
-    } else {
-        distance = 1000000.0f;
-    }
-    if (object->character_context == 0x22) {
-        object->f988 += FRAMETIME;
-        if (object->context_timer > 0.0f) {
-            object->context_timer -= FRAMETIME;
-            if (object->context_timer < 0.0f) {
-                object->context_timer = 0.0f;
-            }
-        }
-        if (ForceBackPos == NULL || distance > (radius = ForceBackRadius + 0.2f) * radius) {
-            if (object->context_timer <= 0.0f) {
-                object->character_context = -1;
-                object->flags1410 &= ~0x20000000;
-                object->ground_contact_grace_timer = 0.0f;
-                object->flags1310 |= 0x2000;
-            }
-        } else if (ForceBackType == 4 && (f64)object->context_timer < (f64)0.2f) {
-            object->context_timer = 0.2f;
-        }
-        NewRumble((nupad_s *)object->p112c->bound_pad, (f32)(qrand() * (f64)(1.0f / 65535.0f) * 0.6f), 0);
-    } else if (ForceBackPos != NULL && object != ForceBackObj && (ForceBackType != 2 || (object->p54->model_flags & 0x10) != 0) &&
-               (ForceBackType != 3 || ForceBackObj == NULL || ForceBackObj->force_target == object)) {
-        radius = (f32)((f64)ForceBackRadius - (f64)0.2f);
-        if (distance < radius * radius) {
-            Player_ClearContext(object, 1);
-            Player_ResetContexts(object);
-            object->context_timer = 0.5f;
-            object->f988 = 0.0f;
-            object->character_context = 0x22;
-            object->context_animation = 5;
-            PlaySfx("JForcePush", &object->collision_position);
-        }
-    }
-}
 
 void Move_BEAST(GameObject_s *go) {
     GameObject_s *object = go;

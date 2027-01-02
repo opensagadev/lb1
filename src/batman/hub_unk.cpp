@@ -2830,13 +2830,7 @@ extern i16 g_unk009cca60;
 extern i16 g_unk009cca64;
 extern i16 g_unk009cca68;
 
-static void FUN_00499fe0(f32 *dst);
-
 void Hub_ExitText(i32 unused, i32 *a, i32 *b) {
-    if (0) {
-        // Called somewhere in this object and optimised out; where isn't known.
-        FUN_00499fe0(0);
-    }
     if (a != NULL) {
         *a = g_unk009cc710;
         if (WORLD->area != NULL) {
@@ -2901,6 +2895,11 @@ extern i32 EpisodeGoldBrickForSuperStory;
 static void HubDrawBonusStats(f32 alpha, i32 area, i32 episode, i32 mode) {
     char text[64];
     char score[64];
+    if (0) {
+        // FUN_00499fe0 is called somewhere in this object and the call is
+        // optimised out; where isn't known.
+        FUN_00499fe0(0);
+    }
     if (episode == -1) {
         if (area == -1) {
             return;

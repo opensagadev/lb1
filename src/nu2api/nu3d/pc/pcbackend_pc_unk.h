@@ -22,9 +22,13 @@ struct PC_DEVICE_BACKEND { // size 0x700
     IDirect3DVertexDeclaration9 *decl; // 0x6e4
     u8 pad6e8[0x700 - 0x6e8];
 
+#ifdef SUPPORTSMULTISAMPLE_IN_D3DCORE
+    bool SupportsMultisample(i32 type);
+#else
     bool SupportsMultisample(i32 type) {
         return multisample_enabled && multisample_quality[type] != -1;
     }
+#endif
 
     f32 GetActiveAspect();
     u32 GetAspectMode();

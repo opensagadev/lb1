@@ -593,6 +593,8 @@ fn	f2458912e02a8288b4057308365976ee	src/nu2api/numath/numath_includes.cpp	_logf
 pp	96ce1398b43ea800acc992a48ceefbed	src/batman/aiactions_unk.cpp	if 0
 pp	1de3c7c8f4fed3fc18e0e87ed389a907	src/batman/credits_unk.cpp	if 0
 pp	88d96840858df7f385db7970a9ce79cc	src/batman/gameobjects_unk.cpp	if 0
+pp	20be6c0e0b0b07eb0959ed0a80a598d1	src/batman/interactivedisplay_unk.h	else
+pp	4211dd2e6c172dfd1149aee907472f34	src/batman/interactivedisplay_unk.h	ifdef MAKECOLOUR32_IN_LEVELS
 pp	96bb1310e9b05af049edbe2ab960dd92	src/batman/shop_unk.cpp	if 0
 pp	a3d0e6fcca0b66c8e16a352ffb81262c	src/batman/unk_004e26d0.cpp	ifndef NULL
 pp	105e6897f6f37bc3e7c4cab022c450c2	src/gameapi/bolts_unk.cpp	if 0
@@ -604,7 +606,10 @@ pp	2fad48107120d09804633351beeee496	src/nu2api/nu3d/pc/cd3dcore_pc_unk.h	else
 pp	ea5f438d93b2b270442d1ac9b78f042c	src/nu2api/nu3d/pc/cd3dcore_pc_unk.h	else
 pp	c1da725ff0563135fbec291a71f20e50	src/nu2api/nu3d/pc/cd3dcore_pc_unk.h	ifdef CD3DCORE_D3D_TYPES
 pp	f49df7e4a03fe506961f9552ca63566e	src/nu2api/nu3d/pc/cd3dcore_pc_unk.h	ifdef CD3DCORE_D3D_TYPES
+pp	2595b058f28940db3fb9fcd2fc17f1dc	src/nu2api/nu3d/pc/pcbackend_pc_unk.h	else
+pp	d1c64008528ad19f20f07e5f982275ba	src/nu2api/nu3d/pc/pcbackend_pc_unk.h	ifdef SUPPORTSMULTISAMPLE_IN_D3DCORE
 pp	b66532ef96aaef78b317cbf2083f5a58	src/nu2api/nu3d/unk_005941c0.cpp	ifndef MIN
+pp	fc71b55739a2eb98e83fc6e68b638551	src/nu2api/numath/nuinline_fn_unk.h	else
 pp	b089009bc767109bac0b9e8d0d113639	src/nu2api/numath/nuinline_fn_unk.h	if !defined(NU3D_INLINES) && !defined(NUINLINE_PRIM_LATER)
 pp	733e980f77f0219ca1e8ea7a5d523918	src/nu2api/numath/nuinline_fn_unk.h	ifdef AI_INLINES
 pp	6b00d6d0ee5c5141349df4c7b87fb8a6	src/nu2api/numath/nuinline_fn_unk.h	ifdef NU3D_INLINES
@@ -612,10 +617,13 @@ pp	90a54cfb5f0cf950aa1b5bb37d2318da	src/nu2api/numath/nuinline_fn_unk.h	ifdef NU
 pp	9a8bb15ce27566e4b5a63a0432e8f395	src/nu2api/numath/nuinline_fn_unk.h	ifdef NU3D_INLINES
 pp	e911e2306c25a0f09f855c52d3ecedde	src/nu2api/numath/nuinline_fn_unk.h	ifdef NU3D_INLINES
 pp	fdac261b3ab718b1f9a85a5970ffdd84	src/nu2api/numath/nuinline_fn_unk.h	ifdef NU3D_INLINES
+pp	b24b56c2145576574efb87349bd99b62	src/nu2api/numath/nuinline_fn_unk.h	ifdef NUVECMAG_INLINES_LATER
 pp	2050765040dc22907f7d3a5514aa1948	src/nu2api/numath/nuinline_scalar_unk.h	ifdef NUMATH_INLINES
 pp	296b86677fd70651ea0f3daf378a95ea	src/nu2api/numath/nuinline_scalar_unk.h	ifndef NUASIN_LINKAGE
 pp	5820c4688859aadd7cbf7bd633227760	src/nu2api/numath/nutrig_unk.h	ifndef NUSINAPPROX_LINKAGE
 pp	95585de00f428569e80780d9704fb89d	src/nu2api/numath/nuvec_unk.cpp	#define NUMTX_GET_ROW_VEC(mtx, row) ((nuvec_s *)&((mtx)[0].m##row##0))
+pp	b88c99a7fa8e67bdfbbc4fdb2efd8eca	src/nu2api/numath/nuvecclass_unk.h	else
+pp	6c34fb371843799ef3ae16b2d2f3b981	src/nu2api/numath/nuvecclass_unk.h	ifdef VUVEC_LEFT_SCALE_LATER
 pp	97bf6f4da0a30aa18b0f9be70fed909c	src/nu2api/numusic/sfx_unk.c	ifndef MAX
 sec	98214ad4898f65687a04679fccf79455	src/batman/cnuconsole_unk.cpp	.CRT$XCU
 sec	de5fa76f0043082a31458abf58671db9	src/batman/job_occlusion.cpp	.CRT$XCU
