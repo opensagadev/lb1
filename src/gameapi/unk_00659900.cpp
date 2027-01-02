@@ -274,7 +274,7 @@ struct Unk62c8b0Rgb;
 extern Unk62c8b0Rgb g_unk0095f694[];
 extern u32 g_unk00aaf6d4;
 
-extern "C" i32 NewRayCastScaleYMask(nuvec_s *a, nuvec_s *b, f32 c, f32 d, i32 e, i32 f);
+extern "C" i32 NewRayCastScaleYMask(nuvec_s *a, nuvec_s *b, f32 c, f32 d, i32 e, u32 f);
 extern "C" i32 NewRayCastGetImpactTerrainType(void);
 extern "C" void NewRayCastGetImpactNormal(nuvec_s *normal);
 extern "C" i32 TerrainPlatId(void);

@@ -102,7 +102,7 @@ static i32 Attractos_Load(void *context, void *unused) {
     return 0;
 }
 
-extern "C" i16 NewPlatPickupInst(numtx_s *m, i32 type);
+extern "C" i32 NewPlatPickupInst(void *object, i32 type);
 
 void Attractos_InitTerrain(WORLDINFO_s *world) {
     for (i32 i = 0; i < world->attracto_count; i++) {
@@ -540,7 +540,7 @@ struct Unk0040c0d0Shard {
 };
 
 u64 Cheats_CheckFlags(u64 flags);
-extern "C" i32 NewRayCastScaleYMask(NUVEC *position, NUVEC *movement, f32 radius, f32 scale_y, i32 flags, i32 mask);
+extern "C" i32 NewRayCastScaleYMask(NUVEC *position, NUVEC *movement, f32 radius, f32 scale_y, i32 scan_flags, u32 terrain_mask);
 
 static Unk0040c0d0Shard *FUN_0040c0d0(WORLDINFO_s *world, GameObject_s *obj) {
     Unk0040c0d0Shard *shard;

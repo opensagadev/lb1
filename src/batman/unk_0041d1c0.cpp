@@ -1677,7 +1677,7 @@ GameObject_s *CharPlatform_FindObjFromPlatID(struct CharPlatformSys *sys, i32 pl
 void GameCam_Judder(GAMECAMERA_s *camera, f32 amount, i32 axis, nuvec_s *source);
 void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 void ApplyGravity(GameObject_s *obj, f32 *a, f32 b, f32 c, f32 *d);
-i32 CannotKill(struct Obj005dfb30 *obj);
+i32 CannotKill(GameObject_s *obj);
 i32 NoLayerKill(GameObject_s *obj);
 i32 ObjHitObj(GameObject_s *attacker, GameObject_s *victim, i32 a, i32 b, i32 c, i32 d);
 i32 StartBigJump(GameObject_s *object, nuvec_s *destination, i32 mode, f32 height, f32 duration_scale, i32 animation, i32 use_dest);
@@ -2303,7 +2303,7 @@ void TerrainPlayer(GameObject_s *obj) {
                         (GAMECHAR(object)->flags13c & 0x4000000) != 0 && MiniCutCam == 0) {
                         FUN_00420700(object);
                     }
-                    if (CannotKill((struct Obj005dfb30 *)object) == 0 && (object->flags140c & 0x400000) == 0 && object->b257 == 0 &&
+                    if (CannotKill(object) == 0 && (object->flags140c & 0x400000) == 0 && object->b257 == 0 &&
                         object->water_height != 2000000.0f &&
                         (object->ground_layer == 3 || object->ground_layer == 5 ||
                          ((object->p54->model_flags & 0x2000) == 0 && (GAMECHAR(object)->flags13c & 0x4000000) == 0)) &&
@@ -2406,10 +2406,9 @@ void TerrainPlayer(GameObject_s *obj) {
                             }
                         }
                     }
-                    if (CannotKill((struct Obj005dfb30 *)object) == 0 && object->b257 == 0 &&
-                        (VehicleArea == 0 || object->player_active != 0) && (object->flags1410 & 0x400000) != 0 &&
-                        (object->flags140c & 0x400000) == 0 && !(object->character_context == 0x2b && object->action_movement_state == 2) &&
-                        object->character_context != 0x5d) {
+                    if (CannotKill(object) == 0 && object->b257 == 0 && (VehicleArea == 0 || object->player_active != 0) &&
+                        (object->flags1410 & 0x400000) != 0 && (object->flags140c & 0x400000) == 0 &&
+                        !(object->character_context == 0x2b && object->action_movement_state == 2) && object->character_context != 0x5d) {
                         if (object->contact_count != 0 && object->ground_layer != 6) {
                             for (i = 0; i < count; i++) {
                                 i32 surface = impacts[i].material[0];
@@ -2422,7 +2421,7 @@ void TerrainPlayer(GameObject_s *obj) {
                                     if ((SurfaceTypes[surface].flags & 0x80) != 0) {
                                         NewRumble(((nupad_s *)object->p112c->bound_pad), 0.6f, 0);
                                         NewBuzz(((nupad_s *)object->p112c->bound_pad), 0.1f, 0);
-                                        if (object->f11cc != 1.0f && CannotKill((struct Obj005dfb30 *)object) == 0) {
+                                        if (object->f11cc != 1.0f && CannotKill(object) == 0) {
                                             ObjHitObj(NULL, obj, 1, 0, 0, 1);
                                         }
                                         break;
@@ -2433,7 +2432,7 @@ void TerrainPlayer(GameObject_s *obj) {
                                     if ((SurfaceTypes[surface].flags & 0x80) != 0) {
                                         NewRumble(((nupad_s *)object->p112c->bound_pad), 0.6f, 0);
                                         NewBuzz(((nupad_s *)object->p112c->bound_pad), 0.1f, 0);
-                                        if (object->f11cc != 1.0f && CannotKill((struct Obj005dfb30 *)object) == 0) {
+                                        if (object->f11cc != 1.0f && CannotKill(object) == 0) {
                                             ObjHitObj(NULL, obj, 1, 0, 0, 1);
                                         }
                                         break;

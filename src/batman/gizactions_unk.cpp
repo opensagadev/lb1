@@ -471,7 +471,7 @@ struct Unk004870b0Node {
     char special[4];
 };
 
-extern "C" void NuSpecialGetBounds(void *special, nuvec_s *min, nuvec_s *max);
+extern "C" void NuSpecialGetBounds(nuhspecial_s *special, nuvec_s *min, nuvec_s *max);
 
 i32 GameAnimSet_GetCentreAndRadius(GAMEANIMSET *set, nuvec_s *centre, f32 *radius, f32 *radius_xz, i32 frame_selection,
                                    i32 include_animated, i32 include_static);
@@ -597,7 +597,7 @@ static f32 GizForce_GetHeight(GIZFORCE_s *o) {
         f32 hi = -1e9f;
         for (Unk004870b0Node *n = (Unk004870b0Node *)o->anim_set->objects; n != 0; n = n->next) {
             nuvec_s mn, mx;
-            NuSpecialGetBounds(n->special, &mn, &mx);
+            NuSpecialGetBounds((nuhspecial_s *)n->special, &mn, &mx);
             if (mn.y < lo) {
                 lo = mn.y;
             }
@@ -1724,7 +1724,7 @@ extern CHEAT_s g_unk00935f10[71];
 
 i32 SuperWeirdo(GameObject_s *object);
 i32 Cheat_IsOn(CHEAT_s *cheat);
-extern "C" i32 NewRayCastScaleYMask(nuvec_s *position, nuvec_s *movement, f32 radius, f32 y_scale, i32 terrain_mask, i32 flags);
+extern "C" i32 NewRayCastScaleYMask(nuvec_s *position, nuvec_s *movement, f32 radius, f32 scale_y, i32 scan_flags, u32 terrain_mask);
 extern "C" i32 TerrainPlatId(void);
 
 // from saga legogame/gizforce.cpp: GizForce_FindBestForceTarget

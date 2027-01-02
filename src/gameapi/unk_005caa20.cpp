@@ -229,7 +229,7 @@ void FUN_005caf20(GIZBUILDIT_s *self, GameObject_s *o) {
 extern nuvec_s v000;
 extern WORLDINFO_s *WORLD;
 
-extern "C" void NuSpecialGetBounds(void *special, nuvec_s *min, nuvec_s *max);
+extern "C" void NuSpecialGetBounds(nuhspecial_s *special, nuvec_s *min, nuvec_s *max);
 void NuSpecialGetRadius(nuhspecial_s *special, nuvec_s *center, f32 *radius);
 void PushAway(nuvec_s *position, f32 radius, i32 minimum, i32 maximum, i32 object_, i32 excluded, i32 excluded_count, f32 speed_multiplier,
               i32 flags);
@@ -1262,7 +1262,7 @@ void GizmoBuildit_Activate(GIZMO *gizmo, i32 active) {
 nuvec_s *NuSpecialGetPos(nuhspecial_s *special);
 nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *special);
 NUMTX *NuSpecialGetMtx(nuhspecial_s *special);
-extern "C" void NuSpecialSetVisibility(void *special, i32 visible);
+extern "C" void NuSpecialSetVisibility(nuhspecial_s *special, i32 visible);
 i32 NuSpecialGetOnScreenFn(nuhspecial_s *special);
 void NuSpecialUpdate(nuhspecial_s *special);
 void EvalAnim2(nuhspecial_s *special, f32 frame);

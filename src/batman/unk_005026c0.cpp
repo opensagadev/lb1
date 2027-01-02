@@ -68,7 +68,7 @@ i32 NuSpecialExistsFn(nuhspecial_s *special);
 numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *special);
 void NuMtxSetIdentity(numtx_s *m);
 extern void NuMtxGetTranslation(numtx_s *m, nuvec_s *t);
-extern "C" void NuSpecialSetVisibility(void *special_ptr, int visible);
+extern "C" void NuSpecialSetVisibility(nuhspecial_s *special, i32 visible);
 GameObject_s *FindGameObject(i32 character_id, u32 required_flags, i32 alive_only, i32 vehicle_only, i32 non_level_only);
 
 extern GIZMOBLOWUP_s *g_unk009c923c[9];
@@ -668,7 +668,7 @@ void Factory_A_Update(WORLDINFO_s *world) {
     }
 }
 
-extern "C" void NuSpecialSetVisibility(void *special_ptr, int visible);
+extern "C" void NuSpecialSetVisibility(nuhspecial_s *special, i32 visible);
 void GizBuildit_SetVisibility(GIZBUILDIT_s *buildit, i32 visible);
 struct Unk5103a0Obj;
 struct Cam007054d0 *NuDynamicLightAlloc(void);
@@ -826,7 +826,7 @@ extern i32 gizspecial_gizmotype_id;
 i32 GizmoGetOutput(GIZMOSYS_s *sys, GIZMO_s *gizmo, i32 a3, i32 a4);
 void Unk_0050b6a0();
 void Unk0050b7f0(WORLDINFO_s *world);
-extern "C" void NuSpecialSetVisibility(void *special_ptr, int visible);
+extern "C" void NuSpecialSetVisibility(nuhspecial_s *special, i32 visible);
 
 struct SPLINEPOS_s;
 extern nuvec_s g_unk009445fc;

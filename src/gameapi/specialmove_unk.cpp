@@ -737,7 +737,7 @@ extern f32 g_unk00964620;
 extern i32 g_unk00ac645c;
 void ScoreMultiplier_IncrementMultiplier(GameObject_s *object, i32 amount, i32 max, f32 time);
 void ScoreMultiplier_DrawGameMessage(GameObject_s *a, GameObject_s *b);
-extern "C" i32 Player_HasInvincibility(void *object);
+i32 Player_HasInvincibility(GameObject_s *object);
 i32 ObjHitObj(GameObject_s *a, GameObject_s *target, i32 damage, i32 b, i32 c, i32 context);
 void AddMiscPickups(nuvec_s *pos, i32 d, i32 type, i32 b, i32 e);
 
@@ -888,7 +888,7 @@ static void FUN_0062fb30(GameObject_s *obj) {
         ScoreMultiplier_DrawGameMessage(p, obj);
     }
     i32 dmg;
-    if ((obj->force_target->b1fc & 0x80) && Player_HasInvincibility((char *)obj->force_target)) {
+    if ((obj->force_target->b1fc & 0x80) && Player_HasInvincibility(obj->force_target)) {
         dmg = 1;
     } else {
         dmg = -1;

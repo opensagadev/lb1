@@ -97,8 +97,8 @@ GIZMO *AddGizmo(GIZMOSYS_s *gizmo_sys, i32 type_id, char *name, void *object);
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 i32 AvailableToPlayer(u32 character_flags, u32 ability_flags, u32 flags1144, i32 weapon, i32 (*)(struct GAMECHARACTERDATA_s *),
                       i32 require_all);
-extern "C" i16 NewPlatPickupInst(numtx_s *mtx, i32 sfx);
-extern "C" void DeletePlatinst(i32 handle);
+extern "C" i32 NewPlatPickupInst(void *object, i32 type);
+extern "C" i32 DeletePlatinst(i32 index);
 extern "C" void NewTerrPlatformsOff(void);
 f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height, i32 terrain_mask);
 void FindAnglesZX(nuvec_s *normal, u16 *x_rotation, u16 *z_rotation);

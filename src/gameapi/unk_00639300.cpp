@@ -168,9 +168,7 @@ extern i32 (*g_unk00acd090)(char *);
 
 i32 CollectMatching(Unk5e75d0Obj *obj, Unk5e75d0Ent *ents, i32 n, u32 mask, i16 *out, i32 max);
 
-struct Obj005dfb30;
-
-i32 CannotKill(Obj005dfb30 *obj);
+i32 CannotKill(GameObject_s *obj);
 void AlertSurroundingCreatures(GameObject_s *object, nuvec_s *pos, int flag);
 void HitRumble(GameObject_s *object);
 
@@ -735,7 +733,7 @@ nuvec_s *FUN_0063a720(GameObject_s *attacker, GameObject_s *target, f32 unused, 
                     damage = 2;
                 }
                 if (!(CInfo[target->character_context].flags & 0x80)) {
-                    if (!ObjBlocking(target) && !CannotKill((Obj005dfb30 *)target)) {
+                    if (!ObjBlocking(target) && !CannotKill(target)) {
                         if ((u16)attacker->p54->game_character->sfx_punch_hit != 0xffff) {
                             GameAudio_PlaySfxById((i16)attacker->p54->game_character->sfx_punch_hit, &target->collision_position, 0, 0);
                             g_unk00ac6454 = 1;

@@ -7490,7 +7490,6 @@ address,symbol,size,ctype,unit
 0x005c2b20,?PlayerToggle_UpdateHint@@YAHPAUHINT_s@@@Z,108,,gameapi/unk_005c1260.cpp
 0x005c2b90,?Players_BothActive@@YAHXZ,45,,gameapi/unk_005c1260.cpp
 0x005c2bc0,?Player_HasInvincibility@@YAHPAUGameObject_s@@@Z,51,,gameapi/unk_005c1260.cpp
-0x005c2bc0,_Player_HasInvincibility,,,
 0x005c2c00,?Player_HasFastBuild@@YAHPAUGameObject_s@@@Z,67,,gameapi/unk_005c1260.cpp
 0x005c2c50,?Player_HasDeflectBolts@@YAHPAUGameObject_s@@@Z,102,,gameapi/unk_005c1260.cpp
 0x005c2cc0,?Player_HasDoubleBoltDamage@@YAHPAUGameObject_s@@@Z,48,,gameapi/unk_005c1260.cpp
@@ -7913,7 +7912,6 @@ address,symbol,size,ctype,unit
 0x005dfa40,?ObjHitObj_Flags@@YAHPAUGameObject_s@@@Z,104,,gameapi/unk_005dfa20.cpp
 0x005dfab0,?RegenerateHearts@@YAXPAUGameObject_s@@@Z,121,,gameapi/unk_005dfa20.cpp
 0x005dfb30,?CannotKill@@YAHPAUGameObject_s@@@Z,71,,gameapi/unk_005dfa20.cpp
-0x005dfb30,?CannotKill@@YAHPAUObj005dfb30@@@Z,,,
 0x005dfb80,?NoLayerKill@@YAHPAUGameObject_s@@@Z,37,,gameapi/unk_005dfa20.cpp
 0x005dfbb0,?FUN_005dfbb0@@YAPAUGameObject_s@@H@Z,58,,gameapi/unk_005dfa20.cpp
 0x005dfbb0,?FUN_005dfbb0@@YAPAUUnk5dfbb0@@H@Z,,,

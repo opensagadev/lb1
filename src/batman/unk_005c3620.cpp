@@ -1110,7 +1110,7 @@ void InteractiveDisplay::Render() {
     RenderWhiteNoise(1.0f);
 }
 
-extern "C" void NuSpecialGetBounds(nuhspecial_s *special, f32 *a, f32 *b);
+extern "C" void NuSpecialGetBounds(nuhspecial_s *special, nuvec_s *min, nuvec_s *max);
 extern numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
 void GetUnk716ab0(nuvec_s *out);
 
@@ -1126,7 +1126,7 @@ void InteractiveDisplay::UpdateInGameSurfaceData() {
     VuVec Q[4];
     i32 i;
     if (i228 != 0) {
-        NuSpecialGetBounds(&screen, &P[3].x, &P[1].x);
+        NuSpecialGetBounds(&screen, (nuvec_s *)&P[3].x, (nuvec_s *)&P[1].x);
         P[2] = P[1];
         P[2].y = P[3].y;
         P[0] = P[3];

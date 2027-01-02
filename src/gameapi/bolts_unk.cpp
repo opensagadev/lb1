@@ -1562,8 +1562,7 @@ i32 Player_HasDoubleBoltDamage_FromBolt(bolt_s *bolt);
 unsigned __int64 Cheats_CheckFlags(unsigned __int64 flags);
 void NewBuzz(nupad_s *pad, float duration, i32 unused);
 u32 ObjBlocking(GameObject_s *object);
-struct Obj005dfb30;
-i32 CannotKill(Obj005dfb30 *obj);
+i32 CannotKill(GameObject_s *obj);
 i32 NewBlockAction(GameObject_s *obj);
 i32 FreezePlayer(GameObject_s *obj, f32 amount, GameObject_s *attacker);
 i32 DeactivatePlayer(GameObject_s *obj, f32 time, GameObject_s *by);
@@ -1617,7 +1616,7 @@ void Bolt_HitGameObjectRC(NETMESSAGE &message) {
     } else if (((bolt->flags & 0x100) == 0 || deflect) &&
                (ObjBlocking(object) || deflect || (CInfo[object->character_context].flags & 0x800000) != 0 ||
                 ((CInfo[object->character_context].flags & 0x1000000) != 0 && (object->b9e6 & 1) != 0) ||
-                (object->flags1418 & 0x400) != 0 || CannotKill((Obj005dfb30 *)object))) {
+                (object->flags1418 & 0x400) != 0 || CannotKill(object))) {
         BoltSys->debris(bolt, points, hit, &object->velocity, 1);
         if (g_unk0095f480 != -1 && object->character_context == g_unk0095f480) {
             NewBlockAction(object);

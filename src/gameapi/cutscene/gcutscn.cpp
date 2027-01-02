@@ -2128,7 +2128,7 @@ void NuGCutRigidCalcMtx(CUT_LOAD_RIGID *rigid, f32 frame, NUMTX *matrix) {
     }
 }
 
-extern "C" void NuSpecialSetVisibility(void *special, i32 visible);
+extern "C" void NuSpecialSetVisibility(nuhspecial_s *special, i32 visible);
 void NuSpecialSetDrawMtx(nuhspecial_s *special_, numtx_s *mtx);
 
 static __forceinline void CutSceneRigidSysReset(CUT_LOAD_RIGID_INSTANCE_SYSTEM *states, CUT_LOAD_RIGID_SYSTEM *system) {
@@ -4925,7 +4925,7 @@ void FUN_006d0b70(INSTNUGCUTSCENE *owner, CUT_LOAD_LOCATOR_SYSTEM *system, CUT_L
                   f32 frame, NUMTX *parent, i32 paused);
 
 i32 StateAnimEvaluate(struct TfAnim *animation, u8 *idx, u8 *out, f32 t);
-extern "C" void NuSpecialSetVisibility(void *special, int visible);
+extern "C" void NuSpecialSetVisibility(nuhspecial_s *special, i32 visible);
 int NuSpecialGetVisibilityFn(nuhspecial_s *sp);
 void NuGCutRigidCalcMtx(struct cut_load_rigid_s *rigid, f32 frame, NUMTX *matrix);
 void NuSpecialSetDrawMtx(nuhspecial_s *special, numtx_s *matrix);

@@ -181,8 +181,7 @@ void Arcade_PlayerKilled(i32 player_index, i32 extra);
 void Arcade_AIKilled(i32 p);
 void ObjHitShield(GameObject_s *attacker, GameObject_s *target, i32 damage, bolt_s *bolt);
 i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage, i32 flags, i32 probe, i32 context);
-struct Obj005dfb30;
-i32 CannotKill(Obj005dfb30 *obj);
+i32 CannotKill(GameObject_s *obj);
 i32 Player_HasInvincibility(GameObject_s *object);
 i32 GizmoBlowUp_Hit(GameObject_s *obj, nuvec_s *points, i32 count, f32 radius, nuvec_s *minimum, nuvec_s *maximum, bolt_s *bolt_ptr,
                     i32 as_bolt, u8 *hit_flags);
@@ -312,7 +311,7 @@ void UpdateExplosion_Generic(EXPLOSION *explosion) {
                     vulnerable = 0;
                 }
             }
-            if (vulnerable && !CannotKill((Obj005dfb30 *)target)) {
+            if (vulnerable && !CannotKill(target)) {
                 if ((object->b1fc & 0x80) != 0 && Player_HasInvincibility(target)) {
                     damage = 0;
                 } else if ((explosion->flags & 0x800) != 0 && (target->flags140c & 0x80000000) == 0) {

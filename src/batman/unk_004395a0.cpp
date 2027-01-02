@@ -189,8 +189,8 @@ extern f32 g_f50;
 i32 DebrisPreCheckCollisions(void *position, f32 radius);
 i32 DebrisCollisionCheck3(nuvec_s *position, f32 radius, f32 y_scale);
 i32 DebrisTorusCollisionCheck3(nuvec_s *position, f32 radius, f32 y_scale);
-i32 CannotKill(struct Obj005dfb30 *obj);
-extern "C" i32 Player_HasInvincibility(void *object);
+i32 CannotKill(GameObject_s *obj);
+i32 Player_HasInvincibility(GameObject_s *object);
 i32 ObjHitObj(GameObject_s *a, GameObject_s *target, i32 damage, i32 b, i32 c, i32 context);
 
 struct Unk_004396b0_s {
@@ -209,8 +209,7 @@ void FUN_004396c0(void) {
     for (GameObject_s **pp = Player; (i32)pp < (i32)(Player + 8); pp++) {
         GameObject_s *p = *pp;
         if (p && (p->flags1fc & 0x1000) && p->b257 == 0 && p->flicker_time <= z && !(p->f1534 > z) && !(p->flags1410 & 0x4000000) &&
-            CannotKill((struct Obj005dfb30 *)p) == 0 && Player_HasInvincibility(p) == 0 &&
-            !(p->p54->game_character->flags13c & 0x4008000)) {
+            CannotKill(p) == 0 && Player_HasInvincibility(p) == 0 && !(p->p54->game_character->flags13c & 0x4008000)) {
             if (DebrisCollisionCheck3(&p->collision_position, p->collision_radius, p->collision_y_scale) != -1) {
                 ObjHitObj(0, p, 1, 0, 0, 1);
             }

@@ -165,7 +165,7 @@ found:
 
 i32 RotDiff(u16 current, u16 target);
 struct nuvec_s;
-extern "C" void NuSpecialGetBounds(void *special, nuvec_s *min, nuvec_s *max);
+extern "C" void NuSpecialGetBounds(nuhspecial_s *special, nuvec_s *min, nuvec_s *max);
 
 u32 FUN_00642bd0(GameObject_s *obj, void *special, u16 target, f32 *out, f32 *out2, i16 *rot, f32 *size) {
     nuvec_s mn;
@@ -174,7 +174,7 @@ u32 FUN_00642bd0(GameObject_s *obj, void *special, u16 target, f32 *out, f32 *ou
     if (out == 0 || out2 == 0 || rot == 0 || size == 0) {
         return 0;
     }
-    NuSpecialGetBounds(special, &mn, &mx);
+    NuSpecialGetBounds((nuhspecial_s *)special, &mn, &mx);
     i32 raw = RotDiff(obj->movement_facing_angle, target);
     i32 diff = abs(raw);
     if (diff < 0x2000) {
@@ -378,7 +378,7 @@ i32 FUN_006433c0(PART_s *obj) {
     nuvec_s mn;
     nuvec_s mx;
     char *special = (char *)obj->thrown_blowup->type + 0x30;
-    NuSpecialGetBounds(special, &mn, &mx);
+    NuSpecialGetBounds((nuhspecial_s *)special, &mn, &mx);
     NuMemCpy(m, obj, 0x40);
     f32 y = obj->glow_radius + mn.y;
     m[13] -= y;

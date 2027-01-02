@@ -314,7 +314,7 @@ nuvec_s *GizmoObstacle_GetPos(GIZMO *gizmo) {
 
 int NuSpecialExistsFn(nuhspecial_s *sp);
 i32 NuSpecialGetInstanceix(nuhspecial_s *sp);
-extern "C" i16 FindPlatInst(i32 ix);
+extern "C" i32 FindPlatInst(i32 instance);
 i16 NuPortalWhichRoom(struct nugscn_s *scene, NUVEC *position);
 i32 GameAnimSet_GetAveragePos(GAMEANIMSET_s *set, nuvec_s *out, i32 a, i32 b, i32 c);
 void GameAnimSet_EvaluateState(GAMEANIMSET_s *set);
@@ -337,7 +337,7 @@ static void GizObstacle_ResetUnk005b7370(GIZOBSTACLE *obstacle, WORLDINFO_s *wor
         i16 *data = (i16 *)obj->object_data;
         data[1] = -1;
         if (world->terrain != NULL && !(data[0] & 1) && NuSpecialExistsFn(&obj->special)) {
-            data[1] = FindPlatInst(NuSpecialGetInstanceix(&obj->special));
+            data[1] = (i16)FindPlatInst(NuSpecialGetInstanceix(&obj->special));
             if (data[1] != -1) {
                 obstacle->flags |= 0x8000;
                 if (data[0] & 4) {

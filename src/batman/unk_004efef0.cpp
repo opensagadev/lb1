@@ -122,7 +122,7 @@ static i32 Signals_Load(void *world_ptr, void *unused) {
     return 0;
 }
 
-extern "C" i16 NewPlatPickupInst(void *object, i32 type);
+extern "C" i32 NewPlatPickupInst(void *object, i32 type);
 
 void Signals_InitTerrain(WORLDINFO_s *w) {
     i32 i;
@@ -161,7 +161,7 @@ static i32 Signal_ActivateRev(GIZMO *gizmo, i32 active, i32 reverse) {
     return 1;
 }
 
-extern "C" i16 NewPlatPickupInst(void *m, i32 type);
+extern "C" i32 NewPlatPickupInst(void *object, i32 type);
 extern "C" i32 DeletePlatinst(i32 index);
 
 static void Signal_SetVisibility(SIGNAL *signal, i32 visible) {

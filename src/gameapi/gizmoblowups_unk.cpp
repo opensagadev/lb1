@@ -1491,7 +1491,7 @@ extern "C" i32 DeletePlatinst(i32 index);
 i32 NuSpecialGetInstanceix(nuhspecial_s *special);
 extern "C" i32 FindPlatInst(i32 instance);
 extern "C" i32 NewPlatPickupInst(void *object, i32 type);
-extern "C" i16 NewPlatInst(void *object, i32 instance);
+extern "C" i32 NewPlatInst(void *object, i32 instance);
 extern "C" void PlatInstRotate(i32 id, i32 rotate);
 
 PLAYERITEMTYPE_s *PlayerItemType_FindFromSpecial(nuhspecial_s *special);

@@ -104,7 +104,7 @@ struct nugscn_s;
 struct nuhspecial_s;
 i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *out, char *name, i32 flags);
 i32 NuSpecialExistsFn(nuhspecial_s *sp);
-extern "C" void NuSpecialSetVisibility(Special00481d70 *special, i32 visible);
+extern "C" void NuSpecialSetVisibility(nuhspecial_s *special, i32 visible);
 
 static void GizAction_SetVisibility(void *a, void *b, char **args, i32 count) {
     i32 visible = 1;
@@ -120,7 +120,7 @@ static void GizAction_SetVisibility(void *a, void *b, char **args, i32 count) {
         }
     }
     if (NuSpecialExistsFn((nuhspecial_s *)&special) != 0) {
-        NuSpecialSetVisibility(&special, visible);
+        NuSpecialSetVisibility((nuhspecial_s *)&special, visible);
     }
 }
 

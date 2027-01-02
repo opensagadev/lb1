@@ -630,7 +630,7 @@ void ResetTimer(TIMER_s *timer, f32 reset_time);
 i32 StartDoorPositions(void);
 void NewGameMode();
 
-extern "C" void NuSpecialSetVisibility(void *special, i32 visible);
+extern "C" void NuSpecialSetVisibility(nuhspecial_s *special, i32 visible);
 
 extern GIZMO_s *g_unk009c9180[12];
 struct GIZBUILDIT_s;
@@ -2193,31 +2193,31 @@ void Hub_Reset(WORLDINFO_s *wi) {
         NuSpecialSetVisibility(&LevHSpecial[15], 0);
     }
     if (NuSpecialFind(wi->current_gscn, &LevHSpecial[16], "ray1", 1)) {
-        NuSpecialSetVisibility((char *)&LevHSpecial[16].scene, 0);
+        NuSpecialSetVisibility((nuhspecial_s *)&LevHSpecial[16].scene, 0);
     }
     if (NuSpecialFind(wi->current_gscn, &LevHSpecial[17], "ray2", 1)) {
-        NuSpecialSetVisibility((char *)&LevHSpecial[17].scene, 0);
+        NuSpecialSetVisibility((nuhspecial_s *)&LevHSpecial[17].scene, 0);
     }
     if (NuSpecialFind(wi->current_gscn, &LevHSpecial[18], "ray3", 1)) {
-        NuSpecialSetVisibility((char *)&LevHSpecial[18].scene, 0);
+        NuSpecialSetVisibility((nuhspecial_s *)&LevHSpecial[18].scene, 0);
     }
     if (NuSpecialFind(wi->current_gscn, &LevHSpecial[19], "relicGlow_A_1", 1)) {
-        NuSpecialSetVisibility((char *)&LevHSpecial[19].scene, 0);
+        NuSpecialSetVisibility((nuhspecial_s *)&LevHSpecial[19].scene, 0);
     }
     if (NuSpecialFind(wi->current_gscn, &LevHSpecial[20], "relicGlow_A_2", 1)) {
-        NuSpecialSetVisibility((char *)&LevHSpecial[20].scene, 0);
+        NuSpecialSetVisibility((nuhspecial_s *)&LevHSpecial[20].scene, 0);
     }
     if (NuSpecialFind(wi->current_gscn, &LevHSpecial[21], "relicGlow_B_1", 1)) {
-        NuSpecialSetVisibility((char *)&LevHSpecial[21].scene, 0);
+        NuSpecialSetVisibility((nuhspecial_s *)&LevHSpecial[21].scene, 0);
     }
     if (NuSpecialFind(wi->current_gscn, &LevHSpecial[22], "relicGlow_B_2", 1)) {
-        NuSpecialSetVisibility((char *)&LevHSpecial[22].scene, 0);
+        NuSpecialSetVisibility((nuhspecial_s *)&LevHSpecial[22].scene, 0);
     }
     if (NuSpecialFind(wi->current_gscn, &LevHSpecial[23], "relicGlow_C_1", 1)) {
-        NuSpecialSetVisibility((char *)&LevHSpecial[23].scene, 0);
+        NuSpecialSetVisibility((nuhspecial_s *)&LevHSpecial[23].scene, 0);
     }
     if (NuSpecialFind(wi->current_gscn, &LevHSpecial[24], "relicGlow_C_2", 1)) {
-        NuSpecialSetVisibility((char *)&LevHSpecial[24].scene, 0);
+        NuSpecialSetVisibility((nuhspecial_s *)&LevHSpecial[24].scene, 0);
     }
     if (wi->current_level != BatcaveLevels[0] && wi->current_level != BatcaveLevels[4]) {
         memset(&LevHSpecial[26], 0, 2 * sizeof(nuhspecial_s));

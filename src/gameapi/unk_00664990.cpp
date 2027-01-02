@@ -107,7 +107,7 @@ void Unk_00664bf0(GameObject_s *o, i32 a, i32 *p) {
     Hint_SetComplete(g_unk0095feb4);
 }
 
-extern "C" void NuSpecialGetBounds(void *special, nuvec_s *min, nuvec_s *max);
+extern "C" void NuSpecialGetBounds(nuhspecial_s *special, nuvec_s *min, nuvec_s *max);
 void NuMtxPreRotateZ(numtx_s *m, i32 a);
 struct nuhspecial_s;
 struct numtx_s;

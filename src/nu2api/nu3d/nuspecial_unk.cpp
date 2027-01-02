@@ -435,8 +435,8 @@ extern "C" void NuSpecialReflection(i32 reflection) {
 }
 
 // from saga nu2api/nu3d/nuspecial.cpp
-extern "C" void NuSpecialSetVisibility(void *special_ptr, int visible) {
-    nuhspecial_s *special = (nuhspecial_s *)special_ptr;
+extern "C" void NuSpecialSetVisibility(nuhspecial_s *special_ptr, int visible) {
+    nuhspecial_s *special = special_ptr;
     if (special == NULL || special->scene == NULL) {
         return;
     }
