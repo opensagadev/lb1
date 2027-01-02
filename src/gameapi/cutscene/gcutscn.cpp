@@ -1,3 +1,33 @@
+// The functions between the includes are in the original's order among the
+// header statics.
+#define NUINLINE_PRIM_LATER
+
+// Stripped debug prints.
+static void Unk_006c8cf0(...) {
+}
+
+void Unk_006c8d00(...) {
+}
+
+static void Unk_006c8d10(...) {
+}
+
+static void Unk_006c8d20(...) {
+}
+
+#include "../../nu2api/numath/nuinline_scalar_unk.h"
+#include "../../nu2api/numath/nutrig_unk.h"
+#include "../../nu2api/numath/numtx.h"
+
+static void Nu3dIncludesMtxFlipZ(numtx_s *matrix) {
+    matrix->m02 = -matrix->m02;
+    matrix->m12 = -matrix->m12;
+    matrix->m20 = -matrix->m20;
+    matrix->m21 = -matrix->m21;
+    matrix->m23 = -matrix->m23;
+    matrix->m32 = -matrix->m32;
+}
+
 #include "../../nu2api/nu3d/nu3d_types.h"
 #include "../../nu2api/nu3d/nuspecial.h"
 #include "../../nu2api/nucore/common.h"
@@ -21,6 +51,27 @@
 #include <float.h>
 #include <stddef.h>
 #include <string.h>
+
+static void MtxCopy_006c8f00(f32 *dst, f32 *src) {
+    dst[0] = src[0];
+    dst[1] = src[1];
+    dst[2] = src[2];
+    dst[3] = src[3];
+    dst[4] = src[4];
+    dst[5] = src[5];
+    dst[6] = src[6];
+    dst[7] = src[7];
+    dst[8] = src[8];
+    dst[9] = src[9];
+    dst[10] = src[10];
+    dst[11] = src[11];
+    dst[12] = src[12];
+    dst[13] = src[13];
+    dst[14] = src[14];
+    dst[15] = src[15];
+}
+
+#include "../../nu2api/numath/nuinline_prim_unk.h"
 
 typedef union DWA_CURVE_CELL { // size 0x4
     f32 constant;
@@ -244,33 +295,11 @@ extern "C" extern "C" int num_extensions = 0;
 
 instnugcutscene_s *active_cutscene_instances = 0;
 
-// Stripped debug prints.
-static void Unk_006c8cf0(...) {
-}
-
-void Unk_006c8d00(...) {
-}
-
-static void Unk_006c8d10(...) {
-}
-
-static void Unk_006c8d20(...) {
-}
-
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 static f32 NuFabs(f32 f);
 static f32 NuFdiv(f32 a, f32 b);
 static f32 NuSinApprox(i32 angle);
 static f32 NuCosApprox(i32 angle);
-
-static void Nu3dIncludesMtxFlipZ(numtx_s *matrix) {
-    matrix->m02 = -matrix->m02;
-    matrix->m12 = -matrix->m12;
-    matrix->m20 = -matrix->m20;
-    matrix->m21 = -matrix->m21;
-    matrix->m23 = -matrix->m23;
-    matrix->m32 = -matrix->m32;
-}
 
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
@@ -337,31 +366,6 @@ struct Unk006c9c70Out {
     u32 w8;
     u32 wc;
 };
-
-static void MtxCopy_006c8f00(f32 *dst, f32 *src) {
-    dst[0] = src[0];
-    dst[1] = src[1];
-    dst[2] = src[2];
-    dst[3] = src[3];
-    dst[4] = src[4];
-    dst[5] = src[5];
-    dst[6] = src[6];
-    dst[7] = src[7];
-    dst[8] = src[8];
-    dst[9] = src[9];
-    dst[10] = src[10];
-    dst[11] = src[11];
-    dst[12] = src[12];
-    dst[13] = src[13];
-    dst[14] = src[14];
-    dst[15] = src[15];
-}
-
-static void NuPrim2DAddCLR(u32 c);
-
-static void NuPrimPushCoordSystemInline(i32 cs);
-
-static void NuPrimPopCoordSystemInline(void);
 
 static void Unk_006c9000(...) {
 }

@@ -1,3 +1,13 @@
+// <string.h> first and then these stubs: the original has its inline wcsstr and
+// them before the header statics.
+#include <string.h>
+
+void Unk_0051c660(void) {
+}
+
+void Unk_0051c670(void) {
+}
+
 #include "../nu2api/nu3d/nu3d_types.h"
 #include "../nu2api/nu3d/pc/pc_types.h"
 #include "../nu2api/nucore/nuapi_unk.h"
@@ -5583,14 +5593,6 @@ static i32 PcKeyboardHeldKey = 0;
 DiCaps PcKeyboardCapabilities = {0};
 char g_pcInputName[128] = {0};
 
-// The C++ overload <wchar.h> defines inline.
-
-void Unk_0051c660(void) {
-}
-
-void Unk_0051c670(void) {
-}
-
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 static f32 NuFabs(f32 f);
 static f32 NuSinApprox(i32 angle);
@@ -6067,6 +6069,125 @@ void pcfull::PC_INPUT_RUNTIME::FormatConfigText(char *destination, PC_INPUT_CONF
     NuStrCat(destination, text);
 }
 
+#define PC_BINDING_NONE 0
+#define PC_BINDING_JOYSTICK_BUTTON 1
+#define PC_BINDING_JOYSTICK_AXIS 2
+#define PC_BINDING_JOYSTICK_AXIS_REVERSED 3
+#define PC_BINDING_MOUSE_BUTTON 4
+#define PC_BINDING_MOUSE_AXIS 5
+#define PC_BINDING_MOUSE_AXIS_REVERSED 6
+#define PC_BINDING_KEY 7
+
+namespace pcfull {
+    // The axis half of ExportConfig: one binding written as the config's axis
+    // entry.
+    static __forceinline void ExportAxisBinding(PC_INPUT_CONFIG *config, i32 axis, i32 active, i32 kind, const PC_INPUT_BINDING *binding) {
+        if (kind == 12 || kind == 13) {
+            config->axes[axis][0] = (u8)kind;
+            u8 value = (u8)binding->value;
+            config->axes[axis][1] = value;
+            config->axes[axis][2] = value;
+            return;
+        }
+        if (kind == PC_BINDING_JOYSTICK_AXIS || kind == PC_BINDING_JOYSTICK_AXIS_REVERSED) {
+            config->axes[axis][1] = (u8)binding->value;
+            config->axes[axis][2] = (u8)binding->value;
+            if (active == 3) {
+                config->axes[axis][0] = kind == PC_BINDING_JOYSTICK_AXIS ? 2 : 3;
+            } else if ((active == 2 && kind == PC_BINDING_JOYSTICK_AXIS) || (active == 1 && kind == PC_BINDING_JOYSTICK_AXIS_REVERSED)) {
+                config->axes[axis][0] = 2;
+            } else {
+                config->axes[axis][0] = 3;
+            }
+            return;
+        }
+        if (kind == PC_BINDING_MOUSE_AXIS || kind == PC_BINDING_MOUSE_AXIS_REVERSED) {
+            config->axes[axis][1] = (u8)binding->value;
+            config->axes[axis][2] = (u8)binding->value;
+            if (active == 3) {
+                config->axes[axis][0] = kind == PC_BINDING_MOUSE_AXIS ? 5 : 6;
+            } else if ((active == 2 && kind == PC_BINDING_MOUSE_AXIS) || (active == 1 && kind == PC_BINDING_MOUSE_AXIS_REVERSED)) {
+                config->axes[axis][0] = 5;
+            } else {
+                config->axes[axis][0] = 6;
+            }
+            return;
+        }
+        if (kind == PC_BINDING_JOYSTICK_BUTTON) {
+            config->axes[axis][0] = 11;
+            if (active == 2 || active == 3) {
+                config->axes[axis][2] = (u8)binding->value;
+                return;
+            }
+            config->axes[axis][1] = (u8)binding->value;
+            return;
+        }
+        if (kind == PC_BINDING_KEY) {
+            config->axes[axis][0] = 10;
+            if (active == 2 || active == 3) {
+                config->axes[axis][2] = (u8)binding->value;
+                return;
+            }
+            config->axes[axis][1] = (u8)binding->value;
+        }
+    }
+} // namespace pcfull
+
+void pcfull::PC_INPUT_RUNTIME::ExportConfig(i32 port, PC_INPUT_CONFIG *config, i32 auxiliary, i32 bank, i32 key) {
+    PC_INPUT_BINDING *bindings = auxiliary ? auxiliary_bindings[bank] : devices[port].bindings;
+    for (i32 i = 0; i < 8; ++i) {
+        config->axes[i][0] = 0;
+        config->axes[i][1] = 255;
+        config->axes[i][2] = 255;
+    }
+    for (i32 i = 0; i < 16; ++i) {
+        config->buttons[i][0] = 0;
+        config->buttons[i][1] = 0;
+    }
+    for (i32 action = 0; action < shutdown_state; ++action) {
+        i32 active = commands[action].active;
+        i32 axis = commands[action].axis;
+        i32 button = commands[action].button;
+        i32 kind = bindings[action].kind;
+        if (!kind) {
+            continue;
+        }
+        if (axis >= 0) {
+            ExportAxisBinding(config, axis, active, kind, &bindings[action]);
+        }
+
+        if (button >= 0 && (kind == PC_BINDING_JOYSTICK_AXIS || kind == PC_BINDING_JOYSTICK_AXIS_REVERSED ||
+                            kind == PC_BINDING_JOYSTICK_BUTTON || kind == PC_BINDING_KEY || kind == 4 || kind == PC_BINDING_MOUSE_AXIS ||
+                            kind == PC_BINDING_MOUSE_AXIS_REVERSED || kind == 12 || kind == 13)) {
+            config->buttons[button][0] = (u8)kind;
+            config->buttons[button][1] = (u8)bindings[action].value;
+        }
+    }
+    for (i32 i = 0; i < 8; ++i) {
+        if (config->axes[i][1] == 255 || config->axes[i][2] == 255) {
+            config->axes[i][0] = 0;
+            config->axes[i][2] = 0;
+            config->axes[i][1] = 0;
+        }
+    }
+    memset(config->name, 0, sizeof(config->name));
+    NuMemCpy(config->name, devices[port].name, NuStrLen(devices[port].name));
+    config->product_id = devices[port].product.Data1;
+    config->guid_data2 = devices[port].product.Data2;
+    config->guid_data3 = devices[port].product.Data3;
+    for (i32 i = 0; i < 8; ++i) {
+        config->guid_data4[i] = devices[port].product.Data4[i];
+    }
+    config->button_count = devices[port].button_count;
+    config->pov_count = devices[port].pov_count;
+    config->axis_count = devices[port].axis_count;
+    u16 deadzone = devices[port].deadzone;
+    i16 saved_key = (i16)key;
+    config->deadzone = deadzone;
+    config->alternate_deadzone = devices[port].alternate_deadzone;
+    config->key = saved_key;
+}
+
 PC_INPUT_CONFIG *pcfull::PC_INPUT_RUNTIME::FindConfig(u8 mask, i32 port, i32 key) {
     if (port < 0) {
         return NULL;
@@ -6133,14 +6254,6 @@ void Unk_0051d7b0_s::Set(i32 v) {
 
 namespace pcfull {
 
-#define PC_BINDING_NONE 0
-#define PC_BINDING_JOYSTICK_BUTTON 1
-#define PC_BINDING_JOYSTICK_AXIS 2
-#define PC_BINDING_JOYSTICK_AXIS_REVERSED 3
-#define PC_BINDING_MOUSE_BUTTON 4
-#define PC_BINDING_MOUSE_AXIS 5
-#define PC_BINDING_MOUSE_AXIS_REVERSED 6
-#define PC_BINDING_KEY 7
 #define PC_INPUT_DEVICE_NONE 0
 #define PC_INPUT_DEVICE_KEYBOARD_MOUSE1 1
 #define PC_INPUT_DEVICE_KEYBOARD_MOUSE2 2
@@ -9678,61 +9791,6 @@ void BindCfgView::BindPreferredConfig(i32 mask, i32 port) {
     }
 }
 
-namespace pcfull {
-    // The axis half of ExportConfig: one binding written as the config's axis
-    // entry.
-    static __forceinline void ExportAxisBinding(PC_INPUT_CONFIG *config, i32 axis, i32 active, i32 kind, const PC_INPUT_BINDING *binding) {
-        if (kind == 12 || kind == 13) {
-            config->axes[axis][0] = (u8)kind;
-            u8 value = (u8)binding->value;
-            config->axes[axis][1] = value;
-            config->axes[axis][2] = value;
-            return;
-        }
-        if (kind == PC_BINDING_JOYSTICK_AXIS || kind == PC_BINDING_JOYSTICK_AXIS_REVERSED) {
-            config->axes[axis][1] = (u8)binding->value;
-            config->axes[axis][2] = (u8)binding->value;
-            if (active == 3) {
-                config->axes[axis][0] = kind == PC_BINDING_JOYSTICK_AXIS ? 2 : 3;
-            } else if ((active == 2 && kind == PC_BINDING_JOYSTICK_AXIS) || (active == 1 && kind == PC_BINDING_JOYSTICK_AXIS_REVERSED)) {
-                config->axes[axis][0] = 2;
-            } else {
-                config->axes[axis][0] = 3;
-            }
-            return;
-        }
-        if (kind == PC_BINDING_MOUSE_AXIS || kind == PC_BINDING_MOUSE_AXIS_REVERSED) {
-            config->axes[axis][1] = (u8)binding->value;
-            config->axes[axis][2] = (u8)binding->value;
-            if (active == 3) {
-                config->axes[axis][0] = kind == PC_BINDING_MOUSE_AXIS ? 5 : 6;
-            } else if ((active == 2 && kind == PC_BINDING_MOUSE_AXIS) || (active == 1 && kind == PC_BINDING_MOUSE_AXIS_REVERSED)) {
-                config->axes[axis][0] = 5;
-            } else {
-                config->axes[axis][0] = 6;
-            }
-            return;
-        }
-        if (kind == PC_BINDING_JOYSTICK_BUTTON) {
-            config->axes[axis][0] = 11;
-            if (active == 2 || active == 3) {
-                config->axes[axis][2] = (u8)binding->value;
-                return;
-            }
-            config->axes[axis][1] = (u8)binding->value;
-            return;
-        }
-        if (kind == PC_BINDING_KEY) {
-            config->axes[axis][0] = 10;
-            if (active == 2 || active == 3) {
-                config->axes[axis][2] = (u8)binding->value;
-                return;
-            }
-            config->axes[axis][1] = (u8)binding->value;
-        }
-    }
-} // namespace pcfull
-
 void pcfull::PC_INPUT_RUNTIME::InitKeyboardProfiles() {
     PC_INPUT_CONFIG *config;
     NuStrCpy(devices[10].name, "KeyboardMouse1");
@@ -9789,61 +9847,6 @@ void pcfull::PC_INPUT_RUNTIME::InitKeyboardProfiles() {
     if (config) {
         InstallConfig(config, 13, config->key, 0, 0);
     }
-}
-
-void pcfull::PC_INPUT_RUNTIME::ExportConfig(i32 port, PC_INPUT_CONFIG *config, i32 auxiliary, i32 bank, i32 key) {
-    PC_INPUT_BINDING *bindings = auxiliary ? auxiliary_bindings[bank] : devices[port].bindings;
-    for (i32 i = 0; i < 8; ++i) {
-        config->axes[i][0] = 0;
-        config->axes[i][1] = 255;
-        config->axes[i][2] = 255;
-    }
-    for (i32 i = 0; i < 16; ++i) {
-        config->buttons[i][0] = 0;
-        config->buttons[i][1] = 0;
-    }
-    for (i32 action = 0; action < shutdown_state; ++action) {
-        i32 active = commands[action].active;
-        i32 axis = commands[action].axis;
-        i32 button = commands[action].button;
-        i32 kind = bindings[action].kind;
-        if (!kind) {
-            continue;
-        }
-        if (axis >= 0) {
-            ExportAxisBinding(config, axis, active, kind, &bindings[action]);
-        }
-
-        if (button >= 0 && (kind == PC_BINDING_JOYSTICK_AXIS || kind == PC_BINDING_JOYSTICK_AXIS_REVERSED ||
-                            kind == PC_BINDING_JOYSTICK_BUTTON || kind == PC_BINDING_KEY || kind == 4 || kind == PC_BINDING_MOUSE_AXIS ||
-                            kind == PC_BINDING_MOUSE_AXIS_REVERSED || kind == 12 || kind == 13)) {
-            config->buttons[button][0] = (u8)kind;
-            config->buttons[button][1] = (u8)bindings[action].value;
-        }
-    }
-    for (i32 i = 0; i < 8; ++i) {
-        if (config->axes[i][1] == 255 || config->axes[i][2] == 255) {
-            config->axes[i][0] = 0;
-            config->axes[i][2] = 0;
-            config->axes[i][1] = 0;
-        }
-    }
-    memset(config->name, 0, sizeof(config->name));
-    NuMemCpy(config->name, devices[port].name, NuStrLen(devices[port].name));
-    config->product_id = devices[port].product.Data1;
-    config->guid_data2 = devices[port].product.Data2;
-    config->guid_data3 = devices[port].product.Data3;
-    for (i32 i = 0; i < 8; ++i) {
-        config->guid_data4[i] = devices[port].product.Data4[i];
-    }
-    config->button_count = devices[port].button_count;
-    config->pov_count = devices[port].pov_count;
-    config->axis_count = devices[port].axis_count;
-    u16 deadzone = devices[port].deadzone;
-    i16 saved_key = (i16)key;
-    config->deadzone = deadzone;
-    config->alternate_deadzone = devices[port].alternate_deadzone;
-    config->key = saved_key;
 }
 
 struct DiInstance {

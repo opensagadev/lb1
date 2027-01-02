@@ -605,13 +605,13 @@ pp	ea5f438d93b2b270442d1ac9b78f042c	src/nu2api/nu3d/pc/cd3dcore_pc_unk.h	else
 pp	c1da725ff0563135fbec291a71f20e50	src/nu2api/nu3d/pc/cd3dcore_pc_unk.h	ifdef CD3DCORE_D3D_TYPES
 pp	f49df7e4a03fe506961f9552ca63566e	src/nu2api/nu3d/pc/cd3dcore_pc_unk.h	ifdef CD3DCORE_D3D_TYPES
 pp	b66532ef96aaef78b317cbf2083f5a58	src/nu2api/nu3d/unk_005941c0.cpp	ifndef MIN
+pp	b089009bc767109bac0b9e8d0d113639	src/nu2api/numath/nuinline_fn_unk.h	if !defined(NU3D_INLINES) && !defined(NUINLINE_PRIM_LATER)
 pp	733e980f77f0219ca1e8ea7a5d523918	src/nu2api/numath/nuinline_fn_unk.h	ifdef AI_INLINES
 pp	6b00d6d0ee5c5141349df4c7b87fb8a6	src/nu2api/numath/nuinline_fn_unk.h	ifdef NU3D_INLINES
 pp	90a54cfb5f0cf950aa1b5bb37d2318da	src/nu2api/numath/nuinline_fn_unk.h	ifdef NU3D_INLINES
 pp	9a8bb15ce27566e4b5a63a0432e8f395	src/nu2api/numath/nuinline_fn_unk.h	ifdef NU3D_INLINES
 pp	e911e2306c25a0f09f855c52d3ecedde	src/nu2api/numath/nuinline_fn_unk.h	ifdef NU3D_INLINES
 pp	fdac261b3ab718b1f9a85a5970ffdd84	src/nu2api/numath/nuinline_fn_unk.h	ifdef NU3D_INLINES
-pp	c086e02ed30c756afc3bfc374d4fdc01	src/nu2api/numath/nuinline_fn_unk.h	ifndef NU3D_INLINES
 pp	2050765040dc22907f7d3a5514aa1948	src/nu2api/numath/nuinline_scalar_unk.h	ifdef NUMATH_INLINES
 pp	296b86677fd70651ea0f3daf378a95ea	src/nu2api/numath/nuinline_scalar_unk.h	ifndef NUASIN_LINKAGE
 pp	5820c4688859aadd7cbf7bd633227760	src/nu2api/numath/nutrig_unk.h	ifndef NUSINAPPROX_LINKAGE
