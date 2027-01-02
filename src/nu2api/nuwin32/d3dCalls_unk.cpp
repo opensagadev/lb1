@@ -963,8 +963,8 @@ extern "C" void PCDeviceCreateEffectFromFile(const char *path, const void *defin
     PCDeviceLastResult = D3DXCreateEffectFromFileA(g_d3dCoreGrab.device, path, defines, include, flags, pool, effect, errors);
 }
 
-extern "C" void d3dxCreateTextureFromFileInMemory(u32 a, u32 b, u32 c) {
-    PCDeviceLastResult = D3DXCreateTextureFromFileInMemory(g_d3dCoreGrab.device, (const void *)a, b, (void **)c);
+extern "C" void d3dxCreateTextureFromFileInMemory(int data, int size, void *out) {
+    PCDeviceLastResult = D3DXCreateTextureFromFileInMemory(g_d3dCoreGrab.device, (const void *)data, size, (void **)out);
 }
 
 extern "C" void PCDeviceUnk00531350(u32 a, u32 b, u32 c) {
