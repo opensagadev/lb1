@@ -1,7 +1,34 @@
 // gameapi/edtools: one original object, 0x795830..0x7a44c7 (saga
 // gameapi/edtools/edtoolsall.cpp).
 
+// Messages, empty in the release build. Above the includes, as in the exe.
+void Unk_00795810(...) {
+}
+
+void Unk_00795820(...) {
+}
+
+// The prim inlines come below VuVec's members, as in the exe.
+#define NUINLINE_PRIM_LATER
+
 // This file has its own VuVec and VuMtx, with a NUVEC member.
+#include "../../nu2api/numath/numtx.h"
+
+static void NuMtxCopyInline(f32 *dst, f32 *src);
+extern "C" struct numtx_s vumtx_identity;
+struct nuvec_s;
+
+// Above the header with NuMtxCopyInline: SetIdentity waits a round, as in the exe.
+struct VuMtx {
+    NUMTX matrix;
+
+    void SetIdentity() {
+        NuMtxCopyInline((f32 *)&matrix, ((f32 *)&vumtx_identity));
+    }
+
+    void SetTranslation(nuvec_s *position);
+};
+
 #define VuVec EdVuVec
 #define VuMtx EdVuMtx
 #include "../../nu2api/nu3d/nucamera.h"
@@ -272,13 +299,6 @@ void Unk796a20(void);
 
 f32 LineToPointDistance(VuVec &origin, VuVec &direction, VuVec &point, VuVec *closest);
 
-// Messages, empty in the release build.
-void Unk_00795810(...) {
-}
-
-void Unk_00795820(...) {
-}
-
 struct __declspec(align(16)) VuVec { // size 0x10
 
     union {
@@ -401,9 +421,7 @@ u8 *Unk_00795b80_s::Get(i32 i) {
 void Unk_00795b90(void) {
 }
 
-static void NuPrim2DAddCLR(u32 c);
-
-static void NuPrim2DAddXYZInline(f32 x, f32 y, f32 z);
+#include "../../nu2api/numath/nuinline_prim_unk.h"
 
 #define EDDRAW_PRIM_TRIANGLES 3
 
@@ -427,17 +445,9 @@ static inline void EdTranslationMatrix(f32 *m, nuvec_s *position) {
     m[15] = 1.0f;
 }
 
-struct VuMtx {
-    NUMTX matrix;
-
-    void SetIdentity() {
-        NuMtxCopyInline((f32 *)&matrix, ((f32 *)&vumtx_identity));
-    }
-
-    void SetTranslation(nuvec_s *position) {
-        EdTranslationMatrix((f32 *)&matrix, position);
-    }
-};
+inline void VuMtx::SetTranslation(nuvec_s *position) {
+    EdTranslationMatrix((f32 *)&matrix, position);
+}
 
 struct MemoryBuffer { // size 0x10
 
@@ -1416,6 +1426,37 @@ class SplineObject : public Placeable, // size 0x60
 
 struct SplineObjectList : public CSListHeader<SplineObject> {};
 
+class EdRefPlaceable : public EdRef {
+  public:
+    EdRefPlaceable(char *type_name, char *member_name, i32 offset, i32 member_size, i32 member_attributes,
+                   EdControl *member_control) throw()
+        : EdRef(type_name, member_name, offset, member_size, member_attributes, member_control, 0) {
+    }
+
+    void GetMemberData(void *object, i32 type, void *data, i32 size);
+    void SetMemberData(void *object, i32 type, void *data, i32 size, i16 *changed);
+};
+
+class EdRefSpline : public EdRef {
+  public:
+    EdRefSpline(char *type_name, char *member_name, i32 offset, i32 member_size, i32 member_attributes, EdControl *member_control) throw()
+        : EdRef(type_name, member_name, offset, member_size, member_attributes, member_control, 0) {
+    }
+
+    void GetMemberData(void *object, i32 type, void *data, i32 size);
+    void SetMemberData(void *object, i32 type, void *data, i32 size, i16 *changed);
+};
+
+class EdRefKnot : public EdRef {
+  public:
+    EdRefKnot(char *type_name, char *member_name, i32 offset, i32 member_size, i32 member_attributes, EdControl *member_control) throw()
+        : EdRef(type_name, member_name, offset, member_size, member_attributes, member_control, 0) {
+    }
+
+    void GetMemberData(void *object, i32 type, void *data, i32 size);
+    void SetMemberData(void *object, i32 type, void *data, i32 size, i16 *changed);
+};
+
 class SplineHelper : public PlaceableInterface { // size 0x20
   public:
     SplineHelper() : auto_generate_points(1) {
@@ -1778,37 +1819,6 @@ struct SplinePointArray {
     i16 unknown_02;
     u32 unknown_04;
     NUVEC *points; // 0x08
-};
-
-class EdRefPlaceable : public EdRef {
-  public:
-    EdRefPlaceable(char *type_name, char *member_name, i32 offset, i32 member_size, i32 member_attributes,
-                   EdControl *member_control) throw()
-        : EdRef(type_name, member_name, offset, member_size, member_attributes, member_control, 0) {
-    }
-
-    void GetMemberData(void *object, i32 type, void *data, i32 size);
-    void SetMemberData(void *object, i32 type, void *data, i32 size, i16 *changed);
-};
-
-class EdRefSpline : public EdRef {
-  public:
-    EdRefSpline(char *type_name, char *member_name, i32 offset, i32 member_size, i32 member_attributes, EdControl *member_control) throw()
-        : EdRef(type_name, member_name, offset, member_size, member_attributes, member_control, 0) {
-    }
-
-    void GetMemberData(void *object, i32 type, void *data, i32 size);
-    void SetMemberData(void *object, i32 type, void *data, i32 size, i16 *changed);
-};
-
-class EdRefKnot : public EdRef {
-  public:
-    EdRefKnot(char *type_name, char *member_name, i32 offset, i32 member_size, i32 member_attributes, EdControl *member_control) throw()
-        : EdRef(type_name, member_name, offset, member_size, member_attributes, member_control, 0) {
-    }
-
-    void GetMemberData(void *object, i32 type, void *data, i32 size);
-    void SetMemberData(void *object, i32 type, void *data, i32 size, i16 *changed);
 };
 
 struct SceneSplineEntry { // size 0xc, read as a SplinePointArray
