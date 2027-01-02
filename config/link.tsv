@@ -28,7 +28,7 @@ bytes	.rsrc	RT_VERSION	896	0
 bytes	.rsrc	RT_MANIFEST	490	0
 bytes	.rsrc	RT_GROUP_ICON	160	0
 bytes	.rsrc	directory	1872	0
-bytes	.bss	all	33916048	33383746
+bytes	.bss	all	33916048	33383750
 # sym	kind	status	count  (symbols our objects refer to)
 sym	data	library	141
 sym	data	missing	127
