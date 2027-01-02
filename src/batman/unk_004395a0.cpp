@@ -314,7 +314,7 @@ void FUN_00439bf0(GameObject_s *obj, nuvec_s *pos, i32 flag) {
 struct GameObject_s;
 struct EXPLOSION;
 i32 Cheat_IsOn(CHEAT_s *cheat);
-void FUN_005cfc10(struct Unk5cfc10Obj *obj, nuvec_s *start, nuvec_s *end);
+void FUN_005cfc10(GameObject_s *obj, nuvec_s *start, nuvec_s *end);
 EXPLOSION *AddExplosion(nuvec_s *position, float radius, float strength, GameObject_s *object, i32 effect, i32 flags, i32 b);
 
 void FUN_00439d10(GameObject_s *obj) {
@@ -323,7 +323,7 @@ void FUN_00439d10(GameObject_s *obj) {
     f32 strength;
     i32 flags;
     i32 b;
-    FUN_005cfc10((struct Unk5cfc10Obj *)obj, (nuvec_s *)pos, NULL);
+    FUN_005cfc10(obj, (nuvec_s *)pos, NULL);
     flags = 0x17;
     if (((char)obj->b1fc & 0x80) && Cheat_IsOn(&g_unk00935f10[CHEAT_SUPERJEDISLAM])) {
         radius = 1.0f;

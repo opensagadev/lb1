@@ -518,7 +518,7 @@ char *FindGameObjectByOwner(i32 a, char *skip, i32 c);
 void Grapples_Update(WORLDINFO_s *world);
 void Grapples_Draw(void *world, void *unused, f32 dt);
 
-GRAPPLE *DynamicGrapple_FindNearest(i32 unused, nuvec_s *pos) {
+GRAPPLE_s *DynamicGrapple_FindNearest(i32 unused, nuvec_s *pos) {
     f32 best = 1e9f;
     GRAPPLE *result = 0;
     GRAPPLE *g;
@@ -538,7 +538,7 @@ GRAPPLE *DynamicGrapple_FindNearest(i32 unused, nuvec_s *pos) {
     return result;
 }
 
-GRAPPLE *DynamicGrapple_FindByName(char *name) {
+GRAPPLE_s *DynamicGrapple_FindByName(char *name) {
     if (name == NULL) {
         return NULL;
     }
@@ -1242,7 +1242,7 @@ ADDGIZMOTYPE *Grapples_RegisterGizmo(i32 type_id) {
 
 i32 RotDiff(u16 current, u16 target);
 
-GRAPPLE *DynamicGrapple_Attach(void *object, u8 value) {
+GRAPPLE_s *DynamicGrapple_Attach(void *object, u8 value) {
     if (0) {
         // Something in this object calls these and the call is optimised out: the
         // original has a copy of each. Which function it is isn't known.
@@ -1265,7 +1265,7 @@ GRAPPLE *DynamicGrapple_Attach(void *object, u8 value) {
     return NULL;
 }
 
-GRAPPLE *DynamicGrapple_Detach(void *object) {
+GRAPPLE_s *DynamicGrapple_Detach(void *object) {
     for (i32 i = 0; i < 4; i++) {
         if (DynamicGrapple[i].attached_object == object) {
             DynamicGrapple[i].visible = 0;
@@ -1595,7 +1595,6 @@ static void FUN_005ac0f0(TechnoView_005ac0f0 *t, u16 angle, i32 flag) {
 
 struct ANIMPACKET_s;
 struct CHARACTERMODEL_s;
-struct HeadObj;
 
 extern u32 g_unk0095e728;
 extern u32 g_unk0095e730;
@@ -1620,7 +1619,7 @@ extern "C" float NuAnimEndFrame(void *animation_data);
 void GameCam_Blend(GAMECAMERA_s *camera, f32 duration, f32 curve, i32 mode);
 i32 ObjLandReady(GameObject_s *obj);
 void SetWeaponIn(GameObject_s *object);
-void SetHeadTarget(HeadObj *o, nuvec_s *target, i8 prio, f32 a4, f32 a5, f32 a6);
+void SetHeadTarget(GameObject_s *o, nuvec_s *target, i8 prio, f32 a4, f32 a5, f32 a6);
 
 #define GRAPPLE_CAMERA GameCam
 
@@ -2173,7 +2172,7 @@ void Grapple_MoveObject(GameObject_s *obj) {
                 obj->attach_offset.z = 0.0f;
                 obj->jump_variant_state = 0;
             } else {
-                SetHeadTarget((HeadObj *)obj, &found->hook_position, 5, 2.0f, 1.0f, 2.0f);
+                SetHeadTarget(obj, &found->hook_position, 5, 2.0f, 1.0f, 2.0f);
             }
         } else {
             obj->flags1310 &= ~0x800000;

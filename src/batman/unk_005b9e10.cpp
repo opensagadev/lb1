@@ -497,7 +497,7 @@ i32 Lever_FullyPulledDown(LEVER *lever) {
     return 0;
 }
 
-i32 Lever_BeingPulled(LEVER *lever) {
+i32 Lever_BeingPulled(LEVER_s *lever) {
     return lever->being_pulled;
 }
 

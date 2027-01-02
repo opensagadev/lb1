@@ -2545,10 +2545,10 @@ void UnkAIReset(GameObject_s *o) {
     o->previous_path_target = 0;
 }
 
-struct NuListHdrView;
-struct NuListLnkView;
-extern "C" void NuListAppend(NuListHdrView *list, NuListLnkView *node);
-extern "C" void NuListRemove(NuListHdrView *list, NuListLnkView *node);
+struct nulisthdr_s;
+struct nulistlnk_s;
+extern "C" void NuListAppend(nulisthdr_s *list, nulistlnk_s *node);
+extern "C" void NuListRemove(nulisthdr_s *list, nulistlnk_s *node);
 
 void AIPathCnxControlSysReset(struct ai_control_system_s *system) {
     i32 index;
@@ -2559,7 +2559,7 @@ void AIPathCnxControlSysReset(struct ai_control_system_s *system) {
     memset(&system->active, 0, sizeof(system->active));
     memset(system->controllers, 0, (u32)system->capacity * sizeof(AI_CONTROL_SLOT));
     for (index = 0; index < system->capacity; ++index) {
-        NuListAppend((NuListHdrView *)&system->available.head, (NuListLnkView *)&system->controllers[index]);
+        NuListAppend((nulisthdr_s *)&system->available.head, (nulistlnk_s *)&system->controllers[index]);
     }
 }
 struct cutsys_s;
@@ -2651,8 +2651,8 @@ AI_CONTROL_SLOT *FUN_00447fb0(AI_CONTROL_SYSTEM *system, AISYS_s *ai, AIPATH_s *
         if (target != NULL || NuSpecialExistsFn(&special) != 0 || target_type == 5 || target_type == 12) {
             controller = (AI_CONTROL_SLOT *)NuListGetHead(&system->available);
             if (controller != NULL) {
-                NuListRemove((NuListHdrView *)&system->available.head, (NuListLnkView *)controller);
-                NuListAppend((NuListHdrView *)&system->active.head, (NuListLnkView *)controller);
+                NuListRemove((nulisthdr_s *)&system->available.head, (nulistlnk_s *)controller);
+                NuListAppend((nulisthdr_s *)&system->active.head, (nulistlnk_s *)controller);
                 for (index = 0; index < ai->path_sys->path_count; ++index) {
                     if (ai->path_sys->paths[index] == path) {
                         controller->path_index = index;
@@ -2678,9 +2678,9 @@ AI_CONTROL_SLOT *FUN_00447fb0(AI_CONTROL_SYSTEM *system, AISYS_s *ai, AIPATH_s *
 
 void FUN_00448390(AI_CONTROL_SYSTEM *system, AI_CONTROL_SLOT *node) {
     if (system != NULL && node != NULL) {
-        NuListRemove((NuListHdrView *)&system->active, (NuListLnkView *)node);
+        NuListRemove((nulisthdr_s *)&system->active, (nulistlnk_s *)node);
         memset(node, 0, sizeof(*node));
-        NuListAppend((NuListHdrView *)&system->available, (NuListLnkView *)node);
+        NuListAppend((nulisthdr_s *)&system->available, (nulistlnk_s *)node);
     }
 }
 

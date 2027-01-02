@@ -373,7 +373,7 @@ static void Attractos_Draw(void *context, void *unused, f32 dt) {
     }
 }
 
-void Attracto_SetBuildItStepTime(GIZBUILDIT *buildit) {
+void Attracto_SetBuildItStepTime(GIZBUILDIT_s *buildit) {
     i32 total = buildit->anim_object_count;
     i32 built = buildit->built_object_count;
     i32 threshold = total * 0.5f > (f32)(total - 10) ? total * 0.5f : (f32)(total - 10);

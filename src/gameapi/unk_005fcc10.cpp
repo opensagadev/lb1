@@ -384,7 +384,7 @@ i32 RotDiff(u16 current, u16 target);
 i32 SuperWeirdo(GameObject_s *object);
 unsigned __int64 Cheats_CheckFlags(unsigned __int64 flags);
 void Hint_SetComplete(i32 id);
-void SetHeadTarget(struct HeadObj *o, nuvec_s *target, i8 prio, f32 a4, f32 a5, f32 a6);
+void SetHeadTarget(GameObject_s *o, nuvec_s *target, i8 prio, f32 a4, f32 a5, f32 a6);
 void FastWeaponOut(GameObject_s *object, i32 force_sound);
 void SetWeaponIn(GameObject_s *object);
 struct ANIMPACKET_s;
@@ -769,7 +769,7 @@ void FUN_005fd960(GameObject_s *object_, u32 special_pressed, u32 jump_pressed) 
             NuVecAdd(&object->zipup->rider_target_position, hook, &object->zipup->rider_target_position);
         }
     } else {
-        SetHeadTarget((struct HeadObj *)object_, &zipup->hook_origin, 5, 2.0f, 1.0f, 2.0f);
+        SetHeadTarget((GameObject_s *)object_, &zipup->hook_origin, 5, 2.0f, 1.0f, 2.0f);
     }
 }
 

@@ -3,6 +3,7 @@
 
 #include "../batman/nufpjmp_unk.h"
 #include "../nu2api/nucore/common.h"
+#include "../nu2api/nucore/nulist.h"
 #include "../nu2api/nucore/numem.h"
 #include "../nu2api/numath/nurand.h"
 #include <new>
@@ -34,11 +35,6 @@ struct TRAFFICANIM_s {
     i8 vehicle_count;         // 0x138
     u8 pad139[0x13c - 0x139];
     f32 spawn_timer; // 0x13c
-};
-
-struct NULISTHDR {
-    void *head;
-    void *tail;
 };
 
 struct TrafficLink {
@@ -274,19 +270,17 @@ void TrafficAnimSys_Configure(WORLDINFO_s *world, char *config) {
     parse_worldinfo = NULL;
 }
 
-extern "C" TrafficLink *NuListGetHead(NULISTHDR *list);
-extern "C" TrafficLink *NuListGetNext(NULISTHDR *list, TrafficLink *node);
-extern "C" void NuListRemove(NULISTHDR *list, TrafficLink *node);
-extern "C" void NuListAppend(NULISTHDR *list, TrafficLink *node);
+extern "C" void NuListRemove(NULISTHDR *list, NULISTLNK *node);
+extern "C" void NuListAppend(NULISTHDR *list, NULISTLNK *node);
 extern f32 FRAMETIME;
 
 static TrafficLink *TrafficAnimSys_Spawn(TRAFFICANIMSYS_s *system, TRAFFICANIM_s *animation, i32 vehicle_index, f32 frame) {
     TrafficLink *instance = NULL;
     if (system != NULL && animation != NULL && animation->vehicle_count != 0) {
-        instance = NuListGetHead(&system->free_instances);
+        instance = (TrafficLink *)NuListGetHead(&system->free_instances);
         if (instance != NULL) {
-            NuListRemove(&system->free_instances, instance);
-            NuListAppend(&system->active_instances, instance);
+            NuListRemove(&system->free_instances, (NULISTLNK *)instance);
+            NuListAppend(&system->active_instances, (NULISTLNK *)instance);
             instance->time = frame;
             if (vehicle_index < 0 || vehicle_index >= 0x10) {
                 vehicle_index = qrand() / (0xffff / animation->vehicle_count + 1);
@@ -300,9 +294,9 @@ static TrafficLink *TrafficAnimSys_Spawn(TRAFFICANIMSYS_s *system, TRAFFICANIM_s
 
 static TrafficLink *TrafficAnimSys_Free(TRAFFICANIMSYS_s *system, TrafficLink *instance) {
     if (system != NULL && instance != NULL) {
-        NuListRemove(&system->active_instances, instance);
+        NuListRemove(&system->active_instances, (NULISTLNK *)instance);
         instance->f0 = 0;
-        NuListAppend(&system->free_instances, instance);
+        NuListAppend(&system->free_instances, (NULISTLNK *)instance);
     }
     return instance;
 }
@@ -324,7 +318,7 @@ void FUN_00659450(char *sys) {
     memset(system->instances, 0, sizeof(system->instances));
 
     for (i = 0; i < 500; ++i) {
-        NuListAppend(free_list, &system->instances[i]);
+        NuListAppend(free_list, (NULISTLNK *)&system->instances[i]);
     }
 
     animation = system->animations;
@@ -349,9 +343,9 @@ void FUN_006595c0(TRAFFICANIMSYS_s *system) {
         return;
     }
 
-    instance = NuListGetHead(&system->active_instances);
+    instance = (TrafficLink *)NuListGetHead(&system->active_instances);
     while (instance != NULL) {
-        TrafficLink *next = NuListGetNext(&system->active_instances, instance);
+        TrafficLink *next = (TrafficLink *)NuListGetNext(&system->active_instances, (NULISTLNK *)instance);
         TRAFFICANIM_s *animation = instance->anim;
         instance->time += animation->tfactor * FRAMETIME * 60.0f;
         if (instance->time > animation->lifetime) {
@@ -435,7 +429,7 @@ void FUN_00659740(TRAFFICANIMSYS_s *sys) {
                 }
             }
 
-            instance = (TrafficDrawLink *)NuListGetNext(active, (TrafficLink *)instance);
+            instance = (TrafficDrawLink *)NuListGetNext(active, (NULISTLNK *)instance);
         }
     } else {
         NULISTHDR *active = &sys->active_instances;
@@ -447,7 +441,7 @@ void FUN_00659740(TRAFFICANIMSYS_s *sys) {
                 matrix.m[3][1] += instance->anim->y_offset;
                 NuSpecialDrawAt(sys->vehicles + instance->vehicle_index, (numtx_s *)&matrix);
             }
-            instance = (TrafficDrawLink *)NuListGetNext(active, (TrafficLink *)instance);
+            instance = (TrafficDrawLink *)NuListGetNext(active, (NULISTLNK *)instance);
         }
     }
 }

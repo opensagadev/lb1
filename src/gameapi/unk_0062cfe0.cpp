@@ -132,8 +132,7 @@ void FUN_0062d130(void) {
 
 extern i32 g_unk0095f4ec, g_unk0095f4f0, g_unk0095f4f4;
 
-struct Unk42e480;
-f32 FUN_0042e480(Unk42e480 *o);
+f32 FUN_0042e480(GameObject_s *o);
 void FUN_00732850(nuvec_s *p, f32 r, i32 a, u16 b, u16 c, u16 d);
 
 void FUN_0062d410(void) {
@@ -169,7 +168,7 @@ void FUN_0062d410(void) {
         }
         f32 alpha = (f32)level_alpha * object->shadow_opacity;
         radius *= object->scale;
-        radius *= FUN_0042e480((Unk42e480 *)object);
+        radius *= FUN_0042e480(object);
         if (object->character_context != -1 &&
             (object->character_context == g_unk0095f4ec || object->character_context == g_unk0095f4f0 ||
              object->character_context == g_unk0095f4f4) &&

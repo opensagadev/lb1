@@ -53,7 +53,7 @@ extern i16 g_unk009608d0;
 
 extern i32 g_unk00ac6454;
 extern f32 g_unk00964608;
-nuvec_s *FUN_0063a720(struct Unk63a720Obj *attacker, struct Unk63a720Obj *target, f32 unused, f32 gap);
+nuvec_s *FUN_0063a720(GameObject_s *attacker, GameObject_s *target, f32 unused, f32 gap);
 struct nupad_s;
 void NewBuzzFrames(nupad_s *pad, i32 frames, i32 c);
 i32 GameAudio_GetPlrSfxBits(void *object_ptr);
@@ -63,7 +63,7 @@ static void Unk005cf670(GameObject_s *obj) {
     if ((obj->p54->game_character->flags148 & 0x200) && !(obj->flags1418 & 0x400000)) {
         i32 sfx;
         g_unk00ac6454 = 1;
-        if ((i32)FUN_0063a720((struct Unk63a720Obj *)obj, (struct Unk63a720Obj *)obj->force_target, 1.0f, 1.0f)) {
+        if ((i32)FUN_0063a720(obj, obj->force_target, 1.0f, 1.0f)) {
             NewBuzzFrames((nupad_s *)obj->p112c->bound_pad, 2, 0);
             sfx = 0x70;
         } else {
@@ -73,7 +73,7 @@ static void Unk005cf670(GameObject_s *obj) {
         GameAudio_PlaySfx(sfx, &obj->collision_position, GameAudio_GetPlrSfxBits(obj), 0);
         g_unk00ac6454 = 0;
     } else {
-        FUN_0063a720((struct Unk63a720Obj *)obj, (struct Unk63a720Obj *)obj->force_target, g_unk00964608, g_unk00964608);
+        FUN_0063a720(obj, obj->force_target, g_unk00964608, g_unk00964608);
     }
 }
 
@@ -760,7 +760,6 @@ extern f32 g_unk009c998c;
 struct TECHNO_s;
 struct Unk5e78d0Obj;
 struct Unk5f9060View;
-struct Unk00607110Obj;
 struct APIDEBRISSYS_s;
 struct GAMEPAD_s;
 extern "C" int abs(int);
@@ -779,7 +778,7 @@ u8 Unk5a6500_TestBits(TECHNO_s *obj, u8 mask);
 void FUN_005a6730(TECHNO_s *t, GameObject_s *o);
 void Hint_SetComplete(i32 id);
 void FUN_005f9060(Unk5f9060View *o, i32 flag);
-i32 Unk_00607110(Unk00607110Obj *obj, i32 flag);
+i32 Unk_00607110(GameObject_s *obj, i32 flag);
 void FastWeaponOut(GameObject_s *object, i32 force_sound);
 void FastWeaponIn(GameObject_s *object, i32 force_sound);
 void FUN_0063a570(GameObject_s *o, u8 v);
@@ -1038,8 +1037,7 @@ void JumpCode(GameObject_s *object, i32 jump_pressed, i32 jump_held, u32 animati
                     no_judder = 1;
                 } else {
                     if ((object->p54->model_flags & 8) == 0) {
-                        FUN_0063a720((struct Unk63a720Obj *)object, (struct Unk63a720Obj *)object->force_target, g_unk00964608,
-                                     g_unk00964608);
+                        FUN_0063a720(object, object->force_target, g_unk00964608, g_unk00964608);
                     }
                     object->character_context = -1;
                     object->jump_reentry_timer = 0.2f;
@@ -1304,7 +1302,7 @@ void JumpCode(GameObject_s *object, i32 jump_pressed, i32 jump_held, u32 animati
                 (((object->flags1fc >> 7) & 1) != 0 && g_unk0095f4ac != -1 && object->character_context == g_unk0095f4ac &&
                  object->special_move == -1) ||
                 (((object->flags1fc >> 7) & 1) != 0 && g_unk0095f534 != -1 && object->character_context == g_unk0095f534 &&
-                 Unk_00607110((Unk00607110Obj *)object, 0)) ||
+                 Unk_00607110(object, 0)) ||
                 ((object->flags1fc & 0x80) != 0 && g_unk0095f4a8 != -1 && object->character_context == g_unk0095f4a8 &&
                  (g_unk009608c8 == -1 || object->p50->animations[g_unk009608c8] == 0))) &&
                ((animation_set & 4) == 0 ||

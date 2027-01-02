@@ -836,7 +836,7 @@ extern i32 VehicleArea;
 extern nuvec_s v001;
 extern i32 HIGHGAMEOBJECT;
 nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp);
-void SetHeadTarget(struct HeadObj *o, nuvec_s *target, i8 prio, f32 a4, f32 a5, f32 a6);
+void SetHeadTarget(GameObject_s *o, nuvec_s *target, i8 prio, f32 a4, f32 a5, f32 a6);
 void SetWeaponIn(GameObject_s *object);
 void PlayerItems_Consume(struct GameObject_s *object, u8 amount);
 GameObject_s *ObjOpponent(GameObject_s *object, f32 range, f32 extra_radius, i32 allow_untargeted, i32 mode, i32 player_filter);
@@ -3018,8 +3018,7 @@ void FUN_004be910(GameObject_s *obj) {
     }
 }
 
-struct Unk0042f410Obj;
-i32 FUN_0042f410(Unk0042f410Obj *o);
+i32 FUN_0042f410(GameObject_s *o);
 i32 CannotKill(GameObject_s *obj);
 
 struct HINT_s;
@@ -3104,8 +3103,8 @@ static i32 Unk_004bf280(GameObject_s *go, GameObject_s *owner) {
     GameObject_s *target = go;
     i8 context;
     u32 flags;
-    if (!FUN_0042f410((Unk0042f410Obj *)target) || (owner != NULL && go == owner) || target->b24c != -1 ||
-        (target->flags140c & 0x80000000) != 0 || CannotKill(target) != 0) {
+    if (!FUN_0042f410(target) || (owner != NULL && go == owner) || target->b24c != -1 || (target->flags140c & 0x80000000) != 0 ||
+        CannotKill(target) != 0) {
         return 0;
     }
     flags = target->p54->game_character->flags13c;
@@ -3119,10 +3118,9 @@ static i32 Unk_004bf280(GameObject_s *go, GameObject_s *owner) {
     return (flags & 0x8000) == 0;
 }
 
-struct Unk43d5b0;
 struct GAMEPAD_s;
 i32 DeactivatePlayer(GameObject_s *obj, f32 time, GameObject_s *by);
-void FUN_0043d5b0(Unk43d5b0 *p);
+void FUN_0043d5b0(GameObject_s *p);
 i32 Techno_FindOperator(void *target, GAMEPAD_s **pad, GameObject_s **operator_object);
 f32 AnimDuration(i32 character_id, i32 animation, f32 start_frame, f32 end_frame, i32 subtract_blend_out);
 i32 AddGameDebris(APIDEBRISSYS_s *system, i32 type, nuvec_s *position);
@@ -3155,7 +3153,7 @@ static void FUN_004bf320(GameObject_s *object) {
                 }
             }
         } else if (object->character_context == 0x17) {
-            FUN_0043d5b0((Unk43d5b0 *)object);
+            FUN_0043d5b0(object);
         }
     }
     if (object->character_context != 0x17) {
@@ -3174,7 +3172,7 @@ static void FUN_004bf320(GameObject_s *object) {
             f64 elapsed = object->context_duration;
             if (AnimDuration(object->character_id, 0x81, 0.0f, 0.0f, 1) <= elapsed) {
                 if (object->p50->animations[0x41] == 0) {
-                    FUN_0043d5b0((Unk43d5b0 *)object);
+                    FUN_0043d5b0(object);
                     return;
                 }
                 object->context_animation = 0x41;
@@ -3186,13 +3184,13 @@ static void FUN_004bf320(GameObject_s *object) {
         } else if (!(((u8 **)object->p50->animation_configs)[object->context_animation][4] & 2)) {
             f64 elapsed = object->context_duration;
             if (AnimDuration(object->character_id, object->context_animation, 0.0f, 0.0f, 1) <= elapsed && g_unk00ac9580 == 0) {
-                FUN_0043d5b0((Unk43d5b0 *)object);
+                FUN_0043d5b0(object);
                 return;
             }
         }
     }
     if (object->context_timer != 1000000000.0 && object->context_duration > object->context_timer) {
-        FUN_0043d5b0((Unk43d5b0 *)object);
+        FUN_0043d5b0(object);
     }
     if (!(object->f988 > 0.0f)) {
         return;
@@ -4334,9 +4332,9 @@ extern i32 g_unk00ac6380;
 i32 Unk_AnimState(struct Unk5e78d0Obj *c, f32 *out);
 i32 CollectMatching(Unk5e75d0Obj *obj, Unk5e75d0Ent *ents, i32 n, u32 mask, i16 *out, i32 max);
 i32 PickRandomExcluding_005e7630(i16 *list, i32 n, i32 exclude);
-i32 Unk_00607110(struct Unk00607110Obj *obj, i32 flag);
+i32 Unk_00607110(GameObject_s *obj, i32 flag);
 i32 FUN_0063aca0(GameObject_s *obj, i32 idx, Unk5e75d0Ent *ents, i32 n, i16 *out, i32 max);
-nuvec_s *FUN_0063a720(struct Unk63a720Obj *attacker, struct Unk63a720Obj *target, f32 unused, f32 gap);
+nuvec_s *FUN_0063a720(GameObject_s *attacker, GameObject_s *target, f32 unused, f32 gap);
 void FUN_0063a5f0(GameObject_s *obj);
 i32 NetCharMatches(GameObject_s *p, i32 v);
 i32 Unk_0040f840(struct GameObject_s *obj);
@@ -4462,7 +4460,7 @@ static void FUN_004c2340(GameObject_s *obj, i32 pressed, i32 held, i32 require_t
                 object->character_context = -1;
             }
             if (!object->hit_done) {
-                FUN_0063a720((struct Unk63a720Obj *)object, (struct Unk63a720Obj *)object->force_target, punch_gap, punch_charge_gap);
+                FUN_0063a720(object, object->force_target, punch_gap, punch_charge_gap);
             }
             if (g_unk009c24f8 != 0 && object->character_context == -1 && object->input_latched == 0 && held != 0 && object->player_active &&
                 object->ground_flags != 0 && (object->p54->game_character->flags13c & 0x20000000) != 0 && object->batarang != NULL &&
@@ -4573,7 +4571,7 @@ static void FUN_004c2340(GameObject_s *obj, i32 pressed, i32 held, i32 require_t
         } else if (!object->hit_done) {
             f32 hit_frame = AnimListFrame(object->p50, object->context_animation, 0);
             if (hit_frame > 0.0f && *frame >= hit_frame) {
-                FUN_0063a720((struct Unk63a720Obj *)object, (struct Unk63a720Obj *)object->force_target, punch_gap, punch_charge_gap);
+                FUN_0063a720(object, object->force_target, punch_gap, punch_charge_gap);
             }
         }
         return;
@@ -4587,8 +4585,7 @@ static void FUN_004c2340(GameObject_s *obj, i32 pressed, i32 held, i32 require_t
         return;
     }
     if (object->character_context != -1 && object->character_context != g_unk0095f5b0 && object->character_context != g_unk0095f4bc &&
-        !(object->player_active && g_unk0095f534 != -1 && object->character_context == g_unk0095f534 &&
-          Unk_00607110((struct Unk00607110Obj *)object, 0)) &&
+        !(object->player_active && g_unk0095f534 != -1 && object->character_context == g_unk0095f534 && Unk_00607110(object, 0)) &&
         !NetCharMatches(object, 0x26)) {
         return;
     }
@@ -4939,7 +4936,6 @@ struct Unk5d7ec0Node;
 struct PART_s;
 struct GIZMOBLOWUP_s;
 struct APIDEBRISSYS_s;
-struct Deflector00435ea0;
 extern i32 g_unk00961144;
 i32 Cheat_PowerUpActive(i32 index);
 f32 StreakTimeFloatFromChar(u8 time);
@@ -4953,7 +4949,7 @@ i32 GizmoBlowUp_Hit(GameObject_s *owner, nuvec_s *points, i32 count, f32 radius,
                     i32 as_bolt, u8 *hit_flags);
 PART_s *HitParts(GameObject_s *excluded_owner, nuvec_s *points, i32 point_count, f32 radius, nuvec_s *minimum, nuvec_s *maximum, u32 flags);
 void KillPart(PART_s *part, i32 reason);
-void DeflectPart(PART_s *part, Deflector00435ea0 *object, f32 speed, f32 gravity, i32 deflect, i32 debris);
+void DeflectPart(PART_s *part, GameObject_s *object, f32 speed, f32 gravity, i32 deflect, i32 debris);
 void AlertSurroundingCreatures(GameObject_s *obj, nuvec_s *pos, int flag);
 u8 *Unk_005f40a0(GameObject_s *obj, u64 need, u64 excl, i32 c, i32 b);
 
@@ -5212,7 +5208,7 @@ static void FUN_004c3ab0(GameObject_s *object, i32 blade, i32 effect) {
             if ((part->flags10c & 8) == 0) {
                 KillPart(part, 0);
             } else {
-                DeflectPart(part, (Deflector00435ea0 *)object, ForceThrowSpeed, ForceThrowGravity, 0, effect);
+                DeflectPart(part, object, ForceThrowSpeed, ForceThrowGravity, 0, effect);
             }
             AlertSurroundingCreatures(object, &points[0], 0);
         }
@@ -5910,16 +5906,16 @@ static void FUN_004c69f0(GameObject_s *object, GIZFORCE_s *force, u8 *animation)
             object->glow_radius = 1.0f;
         }
         nuvec_s *pos = NuSpecialGetDrawPos((nuhspecial_s *)(animation + 4));
-        SetHeadTarget((struct HeadObj *)object, pos, 2, 2.0f, 5.0f, 10.0f);
+        SetHeadTarget(object, pos, 2, 2.0f, 5.0f, 10.0f);
     } else {
         object->glow_pending = force;
         object->glow_pending_kind = 0;
         if (force != NULL) {
-            SetHeadTarget((struct HeadObj *)object, &force->v10, 2, 2.0f, 5.0f, 10.0f);
+            SetHeadTarget(object, &force->v10, 2, 2.0f, 5.0f, 10.0f);
         }
     }
     if (force != NULL) {
-        SetHeadTarget((struct HeadObj *)object, &force->v10, 2, 2.0f, 5.0f, 10.0f);
+        SetHeadTarget(object, &force->v10, 2, 2.0f, 5.0f, 10.0f);
     }
 }
 
@@ -6615,7 +6611,7 @@ static void ForceThrowCode(GameObject_s *object, i32 pressed) {
         if (part != NULL) {
             if ((part->flags148 & 1) != 0) {
                 object->force_heading = (u16)NuAtan2D(part->position.x - object->position.x, part->position.z - object->position.z);
-                SetHeadTarget((struct HeadObj *)object, &object->part->position, 3, 1.0f, 0.0f, 0.0f);
+                SetHeadTarget(object, &object->part->position, 3, 1.0f, 0.0f, 0.0f);
             } else {
                 object->character_context = -1;
             }
@@ -6629,7 +6625,7 @@ static void ForceThrowCode(GameObject_s *object, i32 pressed) {
                         if (part != NULL) {
                             object->glow_pending = part;
                             object->glow_pending_kind = 3;
-                            SetHeadTarget((struct HeadObj *)object, &part->position, 3, 1.0f, 0.0f, 0.0f);
+                            SetHeadTarget(object, &part->position, 3, 1.0f, 0.0f, 0.0f);
                             object->force_heading =
                                 (u16)NuAtan2D(part->position.x - object->position.x, part->position.z - object->position.z);
                             object->glow_object = object->glow_pending;
@@ -7123,7 +7119,6 @@ extern f32 Unk009602e4;
 i32 DeactivatePlayer(GameObject_s *obj, f32 time, GameObject_s *by);
 
 i32 AddGameDebris(APIDEBRISSYS_s *system, i32 type, nuvec_s *position);
-i32 FUN_0042f410(GameObject_s *o);
 i32 CannotKill(GameObject_s *obj);
 static void CommunicateCode(GameObject_s *object, i32 pressed, i32 mode);
 void ForceLightning_Origin(GameObject_s *obj, nuvec_s *primary, nuvec_s *secondary);
@@ -9341,7 +9336,7 @@ void GizBuildItPushAwayFromStart(GameObject_s *player, struct GIZBUILDIT_s *buil
 i32 FUN_00645190(GameObject_s *obj, i32 target);
 void FUN_00659be0(GameObject_s *obj);
 i32 FUN_005f23f0(GameObject_s *obj);
-i32 Unk005f1f70(struct Unk005f1f70Obj *obj);
+i32 Unk005f1f70(GameObject_s *obj);
 i32 SuperCarry_Carrying(GameObject_s *object);
 i32 WhipObjCheck(struct WhipObjView *o);
 u32 FUN_0062eea0(GameObject_s *obj);
@@ -9349,7 +9344,7 @@ u32 FUN_0062f280(GameObject_s *obj);
 i32 SpecialMove_HasNextPhase(GameObject_s *object);
 static f32 InverseLerpFactor(f32 a, f32 b, f32 c);
 i32 FUN_005e59f0(GameObject_s *object);
-i32 FUN_00659d10(struct Unk659d10Obj *obj, u16 input);
+i32 FUN_00659d10(GameObject_s *obj, u16 input);
 int FUN_0065a070(GameObject_s *obj);
 i32 FUN_005e2c40(GameObject_s *o);
 i32 FUN_00678140(GameObject_s *o);
@@ -9358,7 +9353,7 @@ i32 Unk5e1e60_Calc(GameObject_s *p);
 i32 FUN_00637400(GameObject_s *o);
 i32 Unk_ClimbVelocity_005e4760(GameObject_s *o);
 i32 FUN_005e4060(struct GameObject_s *o, u16 input);
-void Techno_SetUnk15c2(struct TechnoView_005ade30 *t);
+void Techno_SetUnk15c2(GameObject_s *t);
 i32 FUN_005adc50(GameObject_s *self);
 extern "C" void Hat_GetAbsTargetPos(Unk4d1100Attached *machine, nuvec_s *position, i32 a);
 i32 FUN_005a7ca0(GameObject_s *obj);
@@ -9711,7 +9706,7 @@ void FUN_004d1100(GameObject_s *object) {
         } else if (object->character_context == 0 && object->action_movement_state == 3) {
             FaceOpponent((GameObject_s *)object, NULL);
         } else if (object->character_context == 0x66 && FUN_005f23f0(object) != 0) {
-        } else if (object->character_context == 0x6d && Unk005f1f70((struct Unk005f1f70Obj *)object) != 0) {
+        } else if (object->character_context == 0x6d && Unk005f1f70(object) != 0) {
         } else if (object->context_target_position != NULL) {
             FaceOpponent((GameObject_s *)object, object->context_target_position);
             object->movement_facing_angle += 0x8000;
@@ -9871,7 +9866,7 @@ void FUN_004d1100(GameObject_s *object) {
         object->collision_position = object->v98;
         object->velocity = v000;
     } else if (object->character_context == 0x45) {
-        move_vertical = FUN_00659d10((struct Unk659d10Obj *)object, input_angle);
+        move_vertical = FUN_00659d10(object, input_angle);
     } else if (object->character_context == 0x78) {
         move_vertical = FUN_0065a070(object);
     } else if (object->character_context == 0x55) {
@@ -9914,7 +9909,7 @@ void FUN_004d1100(GameObject_s *object) {
             seek_rates.x = seek_rates.y = seek_rates.z = 10.0f;
         }
     } else if (object->character_context == 0x46 || object->character_context == 0x6b || object->character_context == 0x6c) {
-        Techno_SetUnk15c2((struct TechnoView_005ade30 *)object);
+        Techno_SetUnk15c2(object);
         move_vertical = FUN_005adc50(object);
     } else if (object->character_context == 0x4a) {
         if ((object->flags1f8 & 0x40000) == 0) {
@@ -10377,7 +10372,7 @@ extern char *AREA_9c98e8;
 extern char *AREA_9c9928;
 extern struct AREADATA_s *AREA_9c9900;
 extern char *AREA_9c9938;
-void DropInOutCode(struct Unk42de40 *o);
+void DropInOutCode(GameObject_s *o);
 void ApplyGravity(GameObject_s *o, f32 *a, f32 b, f32 c, f32 *d);
 i32 KillGameObject(GameObject_s *obj, i32 a, i32 b);
 void FUN_004bc680(GameObject_s *o);
@@ -10424,7 +10419,7 @@ u16 TurnRot(u16 current, u16 target, i32 rate, i32 *difference);
 
 void FUN_0062fd40(GameObject_s *o);
 void Tag_Check(GameObject_s *o);
-void TorpedoCode(struct Unk004fe0c0Obj *obj, i32 fire, f32 fire_cooldown);
+void TorpedoCode(GameObject_s *obj, i32 fire, f32 fire_cooldown);
 void Unk_0066d150(GameObject_s *o);
 void TractorBeamCode(GameObject_s *o);
 void APIObjectVelocities(GameObject_s *object);
@@ -10800,7 +10795,7 @@ void MovePlayer_NETWORK(GameObject_s *o) {
     ForcePushCode(o, 0, 0);
     object->glow_radius = 1.0f;
     ForceGlowCode(o, glow_model);
-    TorpedoCode((struct Unk004fe0c0Obj *)o, 0, 0.0f);
+    TorpedoCode(o, 0, 0.0f);
     WorldInfo_CurrentlyActive();
     object->previous_floor_height = object->f21c;
     object->flags1410 &= ~0x40000;
@@ -10932,7 +10927,6 @@ static void DodgeCode(GameObject_s *object, i32 action_pressed, i32 jump_pressed
 }
 
 struct NetCharView;
-struct HeadObj;
 struct MovePart;
 struct GAMECAMERA_s;
 struct nupad_s;
@@ -10980,7 +10974,7 @@ static void ForceDeflectCode(GameObject_s *object, i32 pressed, i32 held) {
             SeekVec(&object->force_throw_part->velocity, &object->force_throw_part->velocity, &velocity, g_unk00941e64);
             object->glow_pending = (void *)((char *)object->force_throw_part);
             object->glow_pending_kind = 3;
-            SetHeadTarget((HeadObj *)object, &object->force_throw_part->position, 3, 1.0f, 0.0f, 0.0f);
+            SetHeadTarget(object, &object->force_throw_part->position, 3, 1.0f, 0.0f, 0.0f);
             if (object->force_throw_part->move_callback == (void *)&BobaRocket_Move) {
                 object->force_throw_part->move_callback = NULL;
                 object->force_throw_part->deflect_callback = (void (*)(PART_s *))NULL;
@@ -11031,7 +11025,7 @@ static void ForceDeflectCode(GameObject_s *object, i32 pressed, i32 held) {
     object->flags130c |= 0x100000;
     object->glow_pending = (void *)((char *)part);
     object->glow_pending_kind = 3;
-    SetHeadTarget((HeadObj *)object, &part->position, 3, 1.0f, 0.0f, 0.0f);
+    SetHeadTarget(object, &part->position, 3, 1.0f, 0.0f, 0.0f);
     if (pressed == 0 && assist == NULL && !waiting) {
         return;
     }
@@ -11489,7 +11483,6 @@ struct VehJoint {
 };
 
 struct Unk415bc0Obj;
-struct Unk43d5b0;
 i32 Techno_FindOperator(void *object, GAMEPAD_s **pad, GameObject_s **out);
 void KeepWeaponOut(GameObject_s *o);
 
@@ -11502,10 +11495,10 @@ void FUN_0065cc30(GameObject_s *o);
 void FUN_005e5820(GameObject_s *obj_, WORLDINFO_s *world);
 
 void FUN_005d03e0(GameObject_s *obj);
-void FUN_006310f0(struct Unk6310f0Obj *obj);
+void FUN_006310f0(GameObject_s *obj);
 void FUN_004317e0(GameObject_s *o, f32 dt);
 void FUN_00675b30(GameObject_s *o, i32 a, i32 b, i32 c);
-void EngineNoiseCode(struct Unk59f6b0Obj *obj, i32 flag, i32 amount);
+void EngineNoiseCode(GameObject_s *obj, i32 flag, i32 amount);
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
 void AddVariableShotDebrisEffect(i32 effect, nuvec_s *position, i32 count, i16 z_rotation, i16 y_rotation);
 i32 GCData_GetSfxId(i32 index);
@@ -11515,7 +11508,7 @@ GRAPPLE_s *DynamicGrapple_Attach(void *object, u8 value);
 i32 FUN_005de050(WORLDINFO_s *w, GameObject_s *o);
 
 i32 DeactivatePlayer(GameObject_s *obj, f32 time, GameObject_s *by);
-void FUN_0043d5b0(Unk43d5b0 *p);
+void FUN_0043d5b0(GameObject_s *p);
 extern f32 Unk009602e4;
 
 f32 FUN_004ba060(GameObject_s *go, f32 x);
@@ -11543,7 +11536,7 @@ void Move_VEHICLE(GameObject_s *go) {
     GAMEPAD_s *pad = object->p112c;
     Techno_FindOperator(go, (GAMEPAD_s **)&pad, NULL);
     KeepWeaponOut(go);
-    DropInOutCode((struct Unk42de40 *)go);
+    DropInOutCode(go);
     if (object->flags130c & 0x20) {
         return;
     }
@@ -11598,10 +11591,10 @@ void Move_VEHICLE(GameObject_s *go) {
     FUN_004be680(go);
     FUN_0065cc30(go);
     FUN_005e5820(go, WORLD);
-    TorpedoCode((struct Unk004fe0c0Obj *)go, pad->buttons_held & g_unk0095e730, 0.5f);
+    TorpedoCode(go, pad->buttons_held & g_unk0095e730, 0.5f);
     SmartBombCode(go);
     FUN_005d03e0(go);
-    FUN_006310f0((struct Unk6310f0Obj *)go);
+    FUN_006310f0(go);
     FUN_004317e0(go, FRAMETIME);
     f32 time = (object->b1fc & 0x80) ? 1.0f : 2.0f;
     FUN_004c2340(go, pad->buttons_pressed & g_unk0095e72c, 0, 0, 1, time);
@@ -11617,7 +11610,7 @@ void Move_VEHICLE(GameObject_s *go) {
             volume = object->velocity_magnitude / object->p54->game_character->run_speed;
         }
     }
-    EngineNoiseCode((struct Unk59f6b0Obj *)go, deactivated, (i32)volume);
+    EngineNoiseCode(go, deactivated, (i32)volume);
     if (((((object->flags1fc >> 7) & 1) && object->current_hp == 1) || (((object->flags1fc >> 7) & 1) == 0 && object->current_hp < 2)) &&
         object->p54->game_character->hover_fall_mode == 5 && !(object->p54->model_flags & 0x4000000)) {
         i32 effect = WORLD->debris_sys->entries[55].effect;
@@ -11721,7 +11714,7 @@ void ForcedBackCode(GameObject_s *object) {
 
 void Move_BEAST(GameObject_s *go) {
     GameObject_s *object = go;
-    DropInOutCode((struct Unk42de40 *)go);
+    DropInOutCode(go);
     if (!(object->b130c & 0x20)) {
         if (((u8)object->character_context) == 0x73) {
             f32 time = object->context_timer - FRAMETIME;
@@ -11752,7 +11745,7 @@ void Move_BEAST(GameObject_s *go) {
         FUN_004c2340(go, object->p112c->buttons_pressed & g_unk0095e72c, 0, 0, 1, time);
         FUN_004ccf50(go);
         FUN_00675b30(go, 0, 0, 0);
-        EngineNoiseCode((struct Unk59f6b0Obj *)go, ((u8)object->character_context) == 0x17, (i32)object->p112c->input_magnitude);
+        EngineNoiseCode(go, ((u8)object->character_context) == 0x17, (i32)object->p112c->input_magnitude);
         FUN_00645ef0(WORLD, go);
         GAMEPAD_s *pad = object->p112c;
         JumpCode(go, pad->buttons_pressed & g_unk0095e728, pad->buttons_held & g_unk0095e728, 0x80, 0, 0, -1);
@@ -11790,7 +11783,7 @@ void Move_CANNON(GameObject_s *go) {
 void Move_DRAGBOMB(GameObject_s *object) {
     GameObject_s *o = object;
     WORLDINFO_s *wi = WorldInfo_CurrentlyActive();
-    DropInOutCode((struct Unk42de40 *)object);
+    DropInOutCode(object);
     if (o->flags130c & 0x20) {
         return;
     }
@@ -11869,18 +11862,18 @@ void FUN_00663f80(void *unused, GameObject_s *obj);
 void Signal_MoveCode(WORLDINFO_s *world, GameObject_s *object_);
 void FUN_004be910(GameObject_s *o);
 
-void FUN_00645630(struct Unk645630Obj *obj, i32 unused);
+void FUN_00645630(GameObject_s *obj, i32 unused);
 
 void FUN_00631930(GameObject_s *o);
-void FUN_005e44d0(struct Unk5e44d0Obj *o);
-void FUN_005e1470(void *world, struct Unk5e1470Obj *obj);
+void FUN_005e44d0(GameObject_s *o);
+void FUN_005e1470(WORLDINFO_s *world, GameObject_s *obj);
 void FUN_005e25c0(GameObject_s *o);
-void FUN_005e3830(struct Unk5e3830Obj *o);
+void FUN_005e3830(GameObject_s *o);
 void FUN_0064b600(GameObject_s *o, i32 jump);
 
 void FUN_004317e0(GameObject_s *object, f32 dt);
-i32 FUN_0065a0d0(struct Unk65a0d0Obj *obj, struct Unk65a0d0Input *input);
-void PushCode(struct PushObj *object, i32 allow_push);
+i32 FUN_0065a0d0(GameObject_s *obj, GAMEPAD_s *input);
+void PushCode(GameObject_s *object, i32 allow_push);
 void FUN_005d0140(GameObject_s *obj);
 void TakeOverCode(GameObject_s *o, i32 a);
 void FUN_0062fd40(GameObject_s *obj);
@@ -11888,28 +11881,26 @@ void FUN_006308e0(GameObject_s *obj, u32 mask, i32 a3, i32 a4, f32 dt);
 
 void FUN_005fd960(GameObject_s *o, u32 a, u32 b);
 void GizPanel_MoveCode(WORLDINFO_s *w, GameObject_s *o, i32 a);
-void Grapple_MoveObject(struct GrappleMoveObj *obj);
+void Grapple_MoveObject(GameObject_s *obj);
 i32 FUN_004fb2d0(GameObject_s *object);
 
 void FUN_00665350(GameObject_s *o);
 i32 FUN_005de050(WORLDINFO_s *w, GameObject_s *o);
 void WeaponOutCode(GameObject_s *o);
 void WeaponInCode(GameObject_s *o);
-void FUN_0063a0e0(struct Obj0063a0e0 *o);
+void FUN_0063a0e0(GameObject_s *o);
 void FUN_0063a660(GameObject_s *o);
 void FUN_0062b970(WORLDINFO_s *world, GameObject_s *o);
 void FUN_00607370(GameObject_s *o, i32 a);
 void FUN_005f56a0(GameObject_s *o, u32 a, u32 b, i32 c);
 void HatTimerUpdate(GameObject_s *o);
-struct TechnoHoldWorld;
-struct TechnoHoldPlayer;
-void FUN_005a83e0(TechnoHoldWorld *world, TechnoHoldPlayer *player);
+void FUN_005a83e0(WORLDINFO_s *world, GameObject_s *player);
 void BuildIt_MoveCode(GameObject_s *o);
 void FUN_0063c9e0(GameObject_s *o);
 void FUN_00676f90(GameObject_s *o, i32 a);
 void Lever_MoveCode(WORLDINFO_s *w, GameObject_s *o);
 i32 Cheat_IsOn(CHEAT_s *cheat);
-void FUN_005d6cf0(struct DETWORLD_s *world, struct Unk5d6cf0Obj *o);
+void FUN_005d6cf0(WORLDINFO_s *world, GameObject_s *o);
 void FUN_004f37e0(WORLDINFO_s *w, GameObject_s *o);
 
 void FUN_0066d160(GameObject_s *o, i32 a);
@@ -11933,7 +11924,7 @@ extern i32 Arcade;
 void GameCam_HitJudder(void);
 
 void Move_DEFAULT(GameObject_s *object) {
-    DropInOutCode((struct Unk42de40 *)object);
+    DropInOutCode(object);
     if ((object->flags130c & 0x20) == 0) {
         ApplyGravity(object, NULL, 0.0f, 0.0f, NULL);
     }
@@ -11954,7 +11945,7 @@ void Move_JEDI(GameObject_s *object) {
     u32 jump_animations;
     f32 force_volume;
     i32 effect;
-    DropInOutCode((struct Unk42de40 *)object);
+    DropInOutCode(object);
     if ((o->flags130c & 0x20) != 0) {
         return;
     }
@@ -11963,25 +11954,25 @@ void Move_JEDI(GameObject_s *object) {
     glow_model = SuperWeirdo(object) && (o->p54->b4 & 8) == 0 ? 0xc2
                  : o->blade != -1                             ? ((MoveVehBladeInfo *)&g_unk00940770[0][1])[o->blade].glow
                                                               : -1;
-    FUN_005a83e0((TechnoHoldWorld *)WORLD, (TechnoHoldPlayer *)object);
+    FUN_005a83e0(WORLD, object);
     Signal_MoveCode(WORLD, object);
     FUN_004be910(object);
     FUN_0065cc30(object);
     FUN_005f9b60(object);
     FUN_00631930(object);
-    FUN_005e44d0((struct Unk5e44d0Obj *)object);
-    FUN_005e1470(WORLD, (struct Unk5e1470Obj *)object);
+    FUN_005e44d0(object);
+    FUN_005e1470(WORLD, object);
     if (g_unk00ac64f0 != 0) {
         FUN_005e25c0(object);
     }
-    FUN_005e3830((struct Unk5e3830Obj *)object);
+    FUN_005e3830(object);
     FUN_0064b600(object, jump_pressed);
     ForcePushed_MoveCode(object);
     ForcedBackCode(object);
     FUN_005e5820(object, WORLD);
     FUN_004bf320(object);
     FUN_004317e0(object, FRAMETIME);
-    PushCode((struct PushObj *)object, 0);
+    PushCode(object, 0);
     FUN_005d0140(object);
     TakeOverCode(object, o->p112c->buttons_pressed & g_unk0095e734);
     FUN_005d03e0(object);
@@ -12008,12 +11999,12 @@ void Move_JEDI(GameObject_s *object) {
     }
     FUN_004fb2d0(object);
     if (o->p1144 != NULL && (o->p1144->b14 & 4) != 0) {
-        FUN_005d6cf0((struct DETWORLD_s *)WORLD, (struct Unk5d6cf0Obj *)object);
+        FUN_005d6cf0(WORLD, object);
     }
     ComboRotateCode(object, action_held);
     WeaponOutCode(object);
     WeaponInCode(object);
-    FUN_0063a0e0((struct Obj0063a0e0 *)object);
+    FUN_0063a0e0(object);
     FUN_0063a660(object);
     FUN_004c1c60(object, action_pressed, action_held, jump_pressed, 0);
     FUN_004c65f0(object, action_pressed, action_held);
@@ -12046,7 +12037,7 @@ extern i16 id_BAT;
 
 void Move_CRITTER(GameObject_s *go) {
     GameObject_s *object = go;
-    DropInOutCode((struct Unk42de40 *)go);
+    DropInOutCode(go);
     if ((object->b130c & 0x20) != 0) {
         return;
     }
@@ -12073,7 +12064,7 @@ void Move_CRITTER(GameObject_s *go) {
 }
 
 void Move_BARMAN(GameObject_s *object) {
-    DropInOutCode((struct Unk42de40 *)object);
+    DropInOutCode(object);
     ApplyGravity(object, NULL, 0.0f, 0.0f, NULL);
 }
 
@@ -12121,7 +12112,7 @@ struct Unk62c8b0Rgb;
 extern Unk62c8b0Rgb g_unk0095f694[];
 extern f32 animduration_blendouttime;
 void FUN_00423780(GameObject_s *obj, i32 flag);
-i32 GetUnk5f1090(struct Unk5f1090View *p);
+i32 GetUnk5f1090(GameObject_s *p);
 __int64 GetUnk5f10c0(GameObject_s *p_);
 struct PLAYERITEM_s *FUN_005f1230(GameObject_s *obj, u64 mask);
 void FUN_005f25b0(struct GAMEMESSAGE_s *message, nuvec_s *position, f32 scale);
@@ -12162,7 +12153,7 @@ static i32 ShootCode(GameObject_s *o, i32 pressed, i32 special_pressed, i32 weap
                     return 0;
                 }
                 weapon = (bolt_s *)item->type;
-                bolt_id = GetUnk5f1090((Unk5f1090View *)object);
+                bolt_id = GetUnk5f1090(object);
                 bolt = BoltType_FindByID(bolt_id, (BTWorld_s *)world);
             }
         } else if ((object->p54->model_flags & 0x80) == 0 && (object->p54->game_character->flags148 & 0x80000000) != 0x80000000) {
@@ -12290,7 +12281,7 @@ static i32 ShootCode(GameObject_s *o, i32 pressed, i32 special_pressed, i32 weap
                     return 0;
                 }
                 weapon = (bolt_s *)item->type;
-                bolt_id = GetUnk5f1090((Unk5f1090View *)object);
+                bolt_id = GetUnk5f1090(object);
                 bolt = BoltType_FindByID(bolt_id, (BTWorld_s *)world);
             } else {
                 if ((object->p54->game_character->flags148 & 0x80000000) != 0x80000000) {
@@ -12579,7 +12570,7 @@ void Move_CHARACTER(GameObject_s *object) {
     if ((u16)c->character_id == (*(u16 *)&id_MRFREEZE)) {
         KeepWeaponOut(object);
     }
-    DropInOutCode((struct Unk42de40 *)object);
+    DropInOutCode(object);
     FUN_006371d0(object);
     FUN_004ccc30(object);
     FUN_004cdfd0((Unk4cdfd0Obj *)object);
@@ -12642,16 +12633,16 @@ after_move:
     FUN_004be910(object);
     FUN_0065cc30(object);
     if (g_unk009c4a00 && (c->b1fc & 0x80) && c->character_context == 0x58 && SuperCarry_Carrying(object)) {
-        FUN_00645630((struct Unk645630Obj *)object, 1);
+        FUN_00645630(object, 1);
     }
     FUN_005f9b60(object);
     FUN_00631930(object);
-    FUN_005e44d0((struct Unk5e44d0Obj *)object);
-    FUN_005e1470(WORLD, (struct Unk5e1470Obj *)object);
+    FUN_005e44d0(object);
+    FUN_005e1470(WORLD, object);
     if (g_unk00ac64f0) {
         FUN_005e25c0(object);
     }
-    FUN_005e3830((struct Unk5e3830Obj *)object);
+    FUN_005e3830(object);
     FUN_0064b600(object, pb_28);
     ForcePushCode(object, pb_30, pa_30);
     ForcePushed_MoveCode(object);
@@ -12659,10 +12650,10 @@ after_move:
     FUN_005e5820(object, WORLD);
     FUN_004bf320(object);
     FUN_004317e0(object, FRAMETIME);
-    if (FUN_0065a0d0((struct Unk65a0d0Obj *)object, (struct Unk65a0d0Input *)pad)) {
+    if (FUN_0065a0d0(object, pad)) {
         pb_30 = 0;
     }
-    PushCode((struct PushObj *)object, 0);
+    PushCode(object, 0);
     FUN_005d0140(object);
     if (WORLD && (WORLD->current_level == BatcaveLevels[4] || WORLD->current_level == BatcaveLevels[5])) {
         if ((Player[0] && Player[0]->character_context == 0x3c) || (Player[1] && Player[1]->character_context == 0x3c)) {
@@ -12690,7 +12681,7 @@ after_move:
     }
     GizPanel_MoveCode(WORLD, object, pb_30);
     if (c->p54->model_flags & 0x100000) {
-        Grapple_MoveObject((struct GrappleMoveObj *)object);
+        Grapple_MoveObject(object);
     }
     FUN_004fb2d0(object);
     FUN_00645ef0(WORLD, object);
@@ -12698,7 +12689,7 @@ after_move:
     FUN_005de050(WORLD, object);
     WeaponOutCode(object);
     WeaponInCode(object);
-    FUN_0063a0e0((struct Obj0063a0e0 *)object);
+    FUN_0063a0e0(object);
     FUN_0063a660(object);
     FUN_0062b970(WORLD, object);
     k = c->p54->game_character;
@@ -12707,7 +12698,7 @@ after_move:
     }
     FUN_005f56a0(object, pb_2c, pb_30, 0);
     HatTimerUpdate(object);
-    FUN_005a83e0((TechnoHoldWorld *)WORLD, (TechnoHoldPlayer *)object);
+    FUN_005a83e0(WORLD, object);
     BuildIt_MoveCode(object);
     FUN_0063c9e0(object);
     FUN_00676f90(object, pb_30);
@@ -12716,7 +12707,7 @@ after_move:
         SUIT_s *e = c->p1144;
         if ((e && ((char)e->b14 & 4)) || (u16)c->character_id == (u16)id_PENGUIN ||
             (e && ((char)e->b14 & 0x20) && Cheat_IsOn(&g_unk00935f10[CHEAT_TECHNODECOY]))) {
-            FUN_005d6cf0((struct DETWORLD_s *)WORLD, (struct Unk5d6cf0Obj *)object);
+            FUN_005d6cf0(WORLD, object);
         }
         e = c->p1144;
         if (e && ((char)e->b14 & 8)) {

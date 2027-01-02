@@ -942,7 +942,7 @@ void FUN_0062fcb0(GameObject_s *obj) {
 extern f32 FRAMETIME;
 i32 PlayDoomedSfx(GameObject_s *object);
 void FUN_005a01e0(GameObject_s *obj);
-i32 FUN_005f4520(struct Unk5f4520Obj *a, u8 *b, i32 c);
+i32 FUN_005f4520(GameObject_s *a, GameObject_s *b, i32 c);
 i32 GizmoBlowUp_Hit(GameObject_s *obj, nuvec_s *points, i32 count, f32 radius, nuvec_s *minimum, nuvec_s *maximum, struct bolt_s *bolt_ptr,
                     i32 as_bolt, u8 *hit_flags);
 i32 StunGameObject(GameObject_s *target, GameObject_s *by, f32 time, i32 flags);
@@ -968,7 +968,7 @@ void FUN_0062fd40(GameObject_s *obj) {
             AnimListFrame(obj->p50, obj->context_animation, 0);
             if (obj->context_timer <= 0.0f) {
                 if (obj->b9e1 == 0) {
-                    FUN_005f4520((struct Unk5f4520Obj *)obj->force_target, (u8 *)(char *)obj, -1);
+                    FUN_005f4520(obj->force_target, obj, -1);
                     obj->b9e1 = 1;
                 }
                 if (obj->context_timer <= 0.0f) {

@@ -72,7 +72,7 @@ i32 GizmoBlowupGetTypeFromNameTableId(WORLDINFO_s *world, i32 id);
 
 extern GameObject_s *Player[8];
 
-GIZBUILDIT *FUN_005cab50(WORLDINFO_s *obj, const char *name) {
+GIZBUILDIT_s *FUN_005cab50(WORLDINFO_s *obj, const char *name) {
     GIZBUILDITSYS *t = obj->giz_buildit_sys;
     if (t != NULL) {
         GIZBUILDIT *p = t->buildits;
@@ -126,7 +126,7 @@ extern nuvec_s v001;
 
 // The nearest build-it in reach. mode 1: only ones nobody is building;
 // mode 2: any.
-GIZBUILDIT *FUN_005cac70(WORLDINFO_s *world, GameObject_s *player, i32 mode) {
+GIZBUILDIT_s *FUN_005cac70(WORLDINFO_s *world, GameObject_s *player, i32 mode) {
     if (world->giz_buildit_sys == NULL || player == NULL) {
         return NULL;
     }
@@ -197,7 +197,7 @@ i32 Unk_005caeb0(GIZBUILDIT *buildit) {
     return 0;
 }
 
-int IsByte71Two(GIZBUILDIT *p) {
+int IsByte71Two(GIZBUILDIT_s *p) {
     if (p && p->build_state == 2) {
         return 1;
     }
@@ -213,7 +213,7 @@ void Unk_005caef0(GIZBUILDIT *buildit) {
     }
 }
 
-void SetHeadTarget(struct HeadObj *o, nuvec_s *target, i8 prio, f32 a4, f32 a5, f32 a6);
+void SetHeadTarget(GameObject_s *o, nuvec_s *target, i8 prio, f32 a4, f32 a5, f32 a6);
 
 void FUN_005caf20(GIZBUILDIT_s *self, GameObject_s *o) {
     if (self->anim_object_count != 0) {
@@ -221,8 +221,7 @@ void FUN_005caf20(GIZBUILDIT_s *self, GameObject_s *o) {
         if (i >= (i32)self->anim_object_count) {
             i = self->anim_object_count - 1;
         }
-        SetHeadTarget((struct HeadObj *)o, (nuvec_s *)&((BuildItAnimData *)self->objects[i]->object_data)->start_mtx.m30, 0, 2.0f, 1.0f,
-                      2.0f);
+        SetHeadTarget(o, (nuvec_s *)&((BuildItAnimData *)self->objects[i]->object_data)->start_mtx.m30, 0, 2.0f, 1.0f, 2.0f);
     }
 }
 
@@ -400,7 +399,7 @@ void GizGetBuildItPlayerPos(GameObject_s *player, nuvec_s *position, nuvec_s *ta
     }
 }
 
-void GizBuildItPushAwayFromStart(GameObject_s *player, GIZBUILDIT *buildit) {
+void GizBuildItPushAwayFromStart(GameObject_s *player, GIZBUILDIT_s *buildit) {
     BuildItAnimData *data;
     GAMEANIMOBJ_s *object;
     nuvec_s maximum = v000;
@@ -625,7 +624,7 @@ void *GizBuildIts_ReserveBufferSpace(void *world_ptr) {
     return sys;
 }
 
-void GizBuildit_SetVisibility(GIZBUILDIT *buildit, i32 visible) {
+void GizBuildit_SetVisibility(GIZBUILDIT_s *buildit, i32 visible) {
     if (buildit != NULL) {
         GameAnimSet_SetVisibility(buildit->parts, visible);
         buildit->visible = visible != 0;
@@ -823,7 +822,7 @@ extern nuvec_s v000;
 extern f32 FRAMETIME;
 struct PART_s;
 
-void GizBuildIt_KillParts(GIZBUILDIT *buildit) {
+void GizBuildIt_KillParts(GIZBUILDIT_s *buildit) {
     nuvec_s velocity;
     GAMEANIMOBJ_s *object;
     if (buildit == NULL) {
@@ -1042,7 +1041,7 @@ i32 GameAnimSet_JumpToEnd(GAMEANIMSET_s *set);
 
 i32 AddGameDebris(APIDEBRISSYS_s *system, i32 type, nuvec_s *position);
 
-void GizBuildIt_SetToStart(GIZBUILDIT *obj, i32 a, i32 b) {
+void GizBuildIt_SetToStart(GIZBUILDIT_s *obj, i32 a, i32 b) {
     i32 restored_count;
     i32 i;
     f32 progress;
@@ -1089,7 +1088,7 @@ void GizBuildIt_SetToStart(GIZBUILDIT *obj, i32 a, i32 b) {
     obj->build_state = 0;
 }
 
-void FUN_005cd090(GIZBUILDIT *buildit) {
+void FUN_005cd090(GIZBUILDIT_s *buildit) {
     if (buildit == NULL) {
         return;
     }
@@ -1614,7 +1613,7 @@ extern i16 g_unk00960944; // build animation
 i32 NetCharMatches(GameObject_s *p, i32 v);
 i32 ObjLandReady(GameObject_s *obj);
 bool IsUnk0062bf20Clear(struct Unk0062bf20 *p, i32 item);
-GIZBUILDIT *FUN_005cac70(WORLDINFO_s *world, GameObject_s *player, i32 a);
+GIZBUILDIT_s *FUN_005cac70(WORLDINFO_s *world, GameObject_s *player, i32 a);
 void FUN_0062c850(GameObject_s *obj, int a, int b);
 struct GIZBUILDIT_s *FUN_0062c210(struct Unk0062c210Obj *o);
 

@@ -3361,7 +3361,7 @@ struct FlagView;
 struct Unk5f04a0Obj;
 struct Unk659f80Obj;
 u32 ObjBlocking(GameObject_s *object);
-i32 FUN_005f04a0(Unk5f04a0Obj *p, i32 v);
+i32 FUN_005f04a0(PART_s *p, i32 v);
 void FUN_0065ba90(PART_s *p);
 void FUN_00659f80(GameObject_s *object);
 i32 CannotKill(GameObject_s *obj);
@@ -3441,7 +3441,7 @@ void PartCollide(PART_s *part, i32 threeDimensional) {
             }
         }
         if ((part->b21a & 4) != 0) {
-            FUN_005f04a0((Unk5f04a0Obj *)part, (i32)object);
+            FUN_005f04a0(part, (i32)object);
             continue;
         }
         if ((part->b21a & 0x20) != 0) {
