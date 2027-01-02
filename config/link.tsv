@@ -5,16 +5,16 @@ bytes	.text	game	3098307	0
 bytes	.text	libraries	1061835	1601
 bytes	.text	thunks	6546	0
 bytes	.text	padding	351200	0
-bytes	.rdata	strings	416322	92684
-bytes	.rdata	functions	264409	9889
+bytes	.rdata	strings	416322	92686
+bytes	.rdata	functions	264409	10261
 bytes	.rdata	eh	3183	2932
 bytes	.rdata	debug	376	12
-bytes	.rdata	other	244060	25142
+bytes	.rdata	other	244060	26593
 bytes	.rdata	padding	1442	0
-bytes	.data	strings	8937	7269
-bytes	.data	functions	17043	15838
+bytes	.data	strings	8937	7279
+bytes	.data	functions	17043	15885
 bytes	.data	eh	34	0
-bytes	.data	other	539234	434463
+bytes	.data	other	539234	435142
 bytes	.idata	all	8318	0
 bytes	.idata	padding	3970	0
 bytes	.shr	all	260	4
@@ -35,5 +35,5 @@ sym	data	missing	127
 sym	data	ours	5882
 sym	data	spelled	28
 sym	function	library	107
-sym	function	ours	7514
-sym	function	spelled	240
+sym	function	ours	7546
+sym	function	spelled	195
