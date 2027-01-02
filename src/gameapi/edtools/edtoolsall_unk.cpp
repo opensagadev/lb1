@@ -23,9 +23,10 @@
 #include "../../nu2api/numath/nuvec4.h"
 #include "../basething_unk.h"
 #include <new>
+#include "../cslist_unk.h"
 #include "../gameapi_types.h"
+#include "../memorymanager_unk.h"
 #include "edclass_unk.h"
-#include "edref_unk.h"
 #include <d3d9.h>
 #include <stddef.h>
 #include <string.h>
@@ -1277,8 +1278,7 @@ class PlaceableInterface : public EdClassInterface {
     PlaceableInterface() : scene_id(-1) {
     }
 
-    virtual ~PlaceableInterface() {
-    }
+    virtual ~PlaceableInterface();
 
     i32 GetSceneId() {
         return scene_id;
@@ -1290,6 +1290,9 @@ class PlaceableInterface : public EdClassInterface {
 
     i32 scene_id; // 0x08
 };
+
+PlaceableInterface::~PlaceableInterface() {
+}
 
 #define EDSPLINE_FILE SOURCE_DIR "\\gameapi\\edlevel\\edspline.cpp"
 
