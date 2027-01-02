@@ -151,11 +151,11 @@ built from our `.hlsl` files, which `linkstat` does not see; the other is
 | `.rdata` | debug directory | 376 | 12 | 364 |
 | `.rdata` | other | 244,060 | 26,593 | 217,467 |
 | `.rdata` | padding | 1,442 | 0 | 1,442 |
-| `.data` | strings | 8,937 | 7,279 | 1,658 |
-| `.data` | function pointers | 17,043 | 15,885 | 1,158 |
+| `.data` | strings | 8,937 | 7,282 | 1,655 |
+| `.data` | function pointers | 17,043 | 15,887 | 1,156 |
 | `.data` | EH | 34 | 0 | 34 |
-| `.data` | other | 539,234 | 435,142 | 104,092 |
-| `.bss` | all | 33,916,048 | 33,383,750 | 532,298 |
+| `.data` | other | 539,234 | 437,041 | 102,193 |
+| `.bss` | all | 33,916,048 | 33,684,394 | 231,654 |
 
 Little of what remains in the first two rows is the game's (shares are
 estimates by bytes):
@@ -166,6 +166,12 @@ estimates by bytes):
 - vtables, function pointers: about 93% is `DxErr9.lib`'s UTF-16 text, which
   `linkstat` takes for pointers because its words fall into `.text`'s address
   range. No vtable of the game was found missing.
+
+What remains of `.data` is nearly all zeros: 3,423 B of it are not, and about
+2,500 B of those lie from `0x9a6000` up, in the C runtime's data. The game's
+part has at most 882 such bytes in 136 runs. In the 34 largest of them no
+aligned global without a definition in `src/` was found that code or data
+refers to, so nothing says what they were. `[confirmed]`
 
 ## 5. what stands between this and a matching link
 
