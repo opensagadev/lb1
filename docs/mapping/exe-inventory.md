@@ -186,17 +186,19 @@ In order.
      nothing calls. Another 231 thunks were inline copies and stand-ins with no
      address in `src/`. With the exe's linkage patched into copies of the
      objects: 1,263 thunks. `[confirmed]`
-   - 688 functions of the direct part come out of their object in another place
-     than in the exe `[confirmed]`:
-     - 563 are out of address order in our `.cpp`;
-     - 90 are copies of header helpers. The exe has them in one fixed order,
+   - On 25 December 2026, 688 functions of the direct part came out of their
+     object in another place than in the exe `[confirmed]`. By `decomp.py order`,
+     which counts per file over `batman/`, `gameapi/` and `nu2api/`, about 246 of
+     14,624 are left after #869. The 688 by cause:
+     - 563 were out of address order in our `.cpp`;
+     - 90 were copies of header helpers. The exe has them in one fixed order,
        `NuFabs NuFdiv NuFsign NuASin NuSinApprox NuCosApprox NuVec4Copy
        NuVec4Set NuVecAddInline NuVecSubInline NuVecScaleInline NuVecMagInline
-       NuMtxCopyInline`; our headers define them in another;
-     - 26 are moved by `cl`, which holds a function back to the end of the file
+       NuMtxCopyInline`, and our headers now define them in the same one;
+     - 26 were moved by `cl`, which holds a function back to the end of the file
        when it calls a template or a function defined further down
        (`tools/decomp-tools/notes/spots/inlining-and-tu.md`);
-     - 9 come out in source order; only the header copies around them are
+     - 9 came out in source order; only the header copies around them were
        elsewhere.
    - With the exe's order patched in instead (our linkage kept) and the functions
      the exe lacks taken out, 2,177 of 2,274 pairs (96%) are spaced exactly as in
