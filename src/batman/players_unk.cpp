@@ -145,7 +145,7 @@ void FindPlayerAndSetWeapon(i32 id, i32 weapon) {
     }
 }
 
-u32 FUN_004269a0(u32 bits, struct Unk4269a0Obj *obj);
+u32 FUN_004269a0(u32 bits, GameObject_s *obj);
 
 // from saga-pc legogame/game_obj.cpp
 void FUN_0043d6a0(GameObject_s *object) {
@@ -179,7 +179,7 @@ void FUN_0043d6a0(GameObject_s *object) {
                 object->b1590 = 1;
             }
             object->u1584 = (object->u1588 | object->u1584) & ~object->u158c;
-            object->u1584 = FUN_004269a0(object->u1584, (struct Unk4269a0Obj *)object);
+            object->u1584 = FUN_004269a0(object->u1584, object);
         }
     }
 }
@@ -390,7 +390,7 @@ void KillParts(GameObject_s *go, i32 animation, i32 excluded, i32 mode, f32 vert
     } else {
         obj->b1590 = 4;
         layers = obj->p54->game_character->layer_mask_dead;
-        layers = FUN_004269a0(layers, (struct Unk4269a0Obj *)obj);
+        layers = FUN_004269a0(layers, obj);
     }
     if (animation != -1) {
         layers = 1u << animation;
@@ -482,7 +482,7 @@ void KillParts(GameObject_s *go, i32 animation, i32 excluded, i32 mode, f32 vert
             layers = obj->u1584;
         } else {
             layers = obj->p54->game_character->layer_mask_dead;
-            layers = FUN_004269a0(layers, (struct Unk4269a0Obj *)obj);
+            layers = FUN_004269a0(layers, obj);
         }
         if (animation != -1) {
             layers = 1u << animation;
@@ -662,7 +662,6 @@ void ObjHitShield(GameObject_s *attacker, GameObject_s *target, i32 damage, bolt
 struct Unk_AIPacketObj;
 typedef Unk_AIPacketObj APIOBJECT_s;
 struct MvPair;
-struct Unk631640Obj;
 struct DETONATOR_s;
 struct EXPLOSION;
 i32 Move_CanGrabPair(GameObject_s *a, GameObject_s *b);
@@ -671,7 +670,7 @@ i32 KillGameObject(GameObject_s *obj, i32 a, i32 b);
 i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage, i32 b, i32 c, i32 d);
 EXPLOSION *Detonate(nuvec_s *position, i32 flags, f32 radius);
 DETONATOR_s *Detonator_FindCharacterDetonator(GameObject_s *character);
-i32 FUN_00631640(Unk631640Obj *a, Unk631640Obj *b);
+i32 FUN_00631640(GameObject_s *a, GameObject_s *b);
 extern i16 id_BOMBCAR;
 extern i16 id_TWO_FACE_TRUCK;
 extern i16 id_PENGUIN_BOMB;
@@ -1327,11 +1326,11 @@ static i32 Collide2Objects(APIOBJECT_s *first_api, APIOBJECT_s *second_api) {
             if ((a->p54->game_character->flags13c & 0x1000) &&
                 ((b->p54->game_character->flags14c & 0x10) ||
                  first->horizontal_velocity_magnitude > a->p54->game_character->run_speed * 0.5) &&
-                FUN_00631640((Unk631640Obj *)a, (Unk631640Obj *)b)) {
+                FUN_00631640(a, b)) {
             } else if ((b->p54->game_character->flags13c & 0x1000) &&
                        ((a->p54->game_character->flags14c & 0x10) ||
                         second->horizontal_velocity_magnitude > b->p54->game_character->run_speed * 0.5) &&
-                       FUN_00631640((Unk631640Obj *)b, (Unk631640Obj *)a)) {
+                       FUN_00631640(b, a)) {
             } else if (second_vertical_velocity < 0.0f && (a->p54->game_character->flags13c & 0x40) && a->platform_id == -1) {
                 first->velocity.y = first->velocity.y + (second_vertical_velocity * 0.5);
             } else if (first_vertical_velocity < 0.0f && (b->p54->game_character->flags13c & 0x40) && b->platform_id == -1) {

@@ -82,10 +82,9 @@ struct GameObject_s;
 
 struct AIPATHCNX_s;
 i32 Ledge_AttachPoint(GameObject_s *a, WORLDINFO_s *b, f32 *pos, f32 *dir, f32 *c, i32 *out, i32 *d, i32 *e, i32 f);
-i32 Ledge_AttachTo(struct Unk5e1210Obj *obj, u32 a, nuvec_s *pos, u16 angle);
+i32 Ledge_AttachTo(GameObject_s *obj, u32 a, nuvec_s *pos, u16 angle);
 void AISysGetCharacterPathPos(AISYS_s *system, GameObject_s *object, AIPACKET_s *packet, i32 checks, i32 ground);
 struct nuhspecial_s;
-struct TechnoView_005adae0;
 struct BugPitCyl;
 struct Unk5e22a0;
 typedef i32 (*Unk5e2200Cb)(AIPATHCNXHELPER_s *, Unk5e22a0 *, i32, u8, u8);
@@ -99,7 +98,7 @@ i32 StartBigJump(GameObject_s *, nuvec_s *, i32, f32, f32, i32, i32);
 void UnkAISet(GameObject_s *o, AIPATHNODE_s *target, AIPATHNODE_s *previous, u8 state);
 void UnkAIReset(GameObject_s *o);
 void GameObjectSetCanUse(GameObject_s *object, void *target, u8 action, u8 b, f32 time);
-i32 FUN_005adae0(TechnoView_005adae0 *t);
+i32 FUN_005adae0(GameObject_s *t);
 i32 NuSpecialExistsFn(nuhspecial_s *special);
 struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
@@ -143,7 +142,7 @@ static i32 FUN_00411890(GameObject_s *go) {
                 loc[2] = (*(u32 *)&o->collision_position.z);
                 hit = Ledge_AttachPoint(go, WORLD, (f32 *)loc, 0, 0, &out, 0, 0, 0);
                 if (hit != 0) {
-                    Ledge_AttachTo((struct Unk5e1210Obj *)o, hit, (nuvec_s *)loc, out);
+                    Ledge_AttachTo(o, hit, (nuvec_s *)loc, out);
                 }
                 AISysGetCharacterPathPos(WORLD->aisys, o, (AIPACKET_s *)&o->u290, 0xff, 1);
                 return 1;
@@ -179,7 +178,7 @@ static i32 FUN_00411890(GameObject_s *go) {
                 loc[2] = (*(u32 *)&o->collision_position.z);
                 hit = Ledge_AttachPoint(go, WORLD, (f32 *)loc, 0, 0, &out, 0, 0, 0);
                 if (hit != 0) {
-                    Ledge_AttachTo((struct Unk5e1210Obj *)o, hit, (nuvec_s *)loc, out);
+                    Ledge_AttachTo(o, hit, (nuvec_s *)loc, out);
                 }
                 AISysGetCharacterPathPos(WORLD->aisys, o, (AIPACKET_s *)&o->u290, 0xff, 1);
                 return 1;
@@ -682,7 +681,7 @@ static i32 FUN_00413330(void *system, AIPACKET_s *packet, GameObject_s *object) 
     i32 angle;
     i32 hit = Ledge_AttachPoint(owner, WORLD, &pos.x, 0, 0, &angle, 0, 0, 0);
     if (hit != 0) {
-        Ledge_AttachTo((struct Unk5e1210Obj *)owner, hit, &pos, angle);
+        Ledge_AttachTo(owner, hit, &pos, angle);
     }
     return 0;
 }
@@ -912,7 +911,7 @@ static i32 FUN_00413cf0(void *self, void *unused, void *p3) {
         } else {
             tg = go->path_target;
             if (tg->position.y > go->previous_path_target->position.y) {
-                if (FUN_005adae0((TechnoView_005adae0 *)go) != 0) {
+                if (FUN_005adae0(go) != 0) {
                     go->movement_destination = go->path_target->position;
                     go->movement_stopping_distance = 0.0f;
                     go->p112c->buttons_pressed |= g_unk0095e728;

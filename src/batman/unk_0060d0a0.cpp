@@ -1131,8 +1131,7 @@ void FUN_0060f020(WORLDINFO_s *world, char *cutscene) {
     }
 }
 
-struct Unk5dfbb0;
-Unk5dfbb0 *FUN_005dfbb0(i32 id);
+GameObject_s *FUN_005dfbb0(i32 id);
 extern i32 g_unk00ac9880[4];
 extern f32 LevTime[16];
 extern f32 FRAMETIME;

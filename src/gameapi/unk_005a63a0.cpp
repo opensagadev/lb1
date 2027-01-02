@@ -93,7 +93,7 @@ extern f32 g_unk00a96dbc[];
 extern u32 g_unk0095e72c;
 extern u32 g_unk0095e730;
 
-TECHNO *Technos_FindControllingTechno(GameObject_s *object) {
+TECHNO_s *Technos_FindControllingTechno(GameObject_s *object) {
     if (object != 0) {
         for (i32 index = 0; index < WORLD->techno_count; ++index) {
             TECHNO *techno = &WORLD->technos[index];

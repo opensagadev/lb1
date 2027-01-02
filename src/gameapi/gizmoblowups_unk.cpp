@@ -2692,8 +2692,7 @@ void *FUN_005ddcb0(GameObject_s *object_, nuvec_s *position, nuvec_s *direction,
     return nearest;
 }
 
-struct Unk675a80Obj;
-int FUN_00675a80(Unk675a80Obj *obj, void **out, int *flags, f32 *vals, int count);
+int FUN_00675a80(GameObject_s *obj, void **out, int *flags, f32 *vals, int count);
 void Hint_SetComplete(i32 id);
 void GameCam_NewShake(GAMECAMERA_s *camera, f32 amount, f32 duration, f32 extra);
 void GameCam_HitJudder(void);
@@ -2743,7 +2742,7 @@ i32 FUN_005de050(WORLDINFO_s *world, GameObject_s *obj) {
         ptrs[0] = &obj->collision_position;
         nspots = 1;
         if ((u8)obj->p54->game_character->awkward_locator[0] != 0xff) {
-            nspots = FUN_00675a80((Unk675a80Obj *)obj, &ptrs[1], 0, &radii[1], 4) + 1;
+            nspots = FUN_00675a80((GameObject_s *)obj, &ptrs[1], 0, &radii[1], 4) + 1;
         }
     }
     bl = world->gizmo_blowups;

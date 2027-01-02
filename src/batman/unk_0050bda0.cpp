@@ -850,7 +850,7 @@ struct Unk0050e0d0Obstacle {
 };
 typedef struct GAMEANIMSET_s GAMEANIMSET;
 void GetUnk4b5ed0Pos(GameObject_s *obj, nuvec_s *out);
-void FUN_004b5f50(WORLDINFO_s *world, struct Zap4e0Obj *obj_, nuvec_s *a, nuvec_s *b, f32 prob);
+void FUN_004b5f50(WORLDINFO_s *world, GameObject_s *obj_, nuvec_s *a, nuvec_s *b, f32 prob);
 f32 SeekLinearF(f32 current, f32 target, f32 step);
 f32 SeekValF(f32 current, f32 target, f32 rate);
 void EvalAnim(nuhspecial_s *special, f32 frame, numtx_s *matrix, i32 include_instance_translation);
@@ -919,7 +919,7 @@ void ChemicalWorks_C_Update(WORLDINFO_s *world) {
                 }
                 nuvec_s target;
                 GetUnk4b5ed0Pos(Player[found], &target);
-                FUN_004b5f50(world, (struct Zap4e0Obj *)hatter, &pos, &target, dist);
+                FUN_004b5f50(world, hatter, &pos, &target, dist);
             } else {
                 hatter->s1644 += FRAMETIME * 65536.0;
             }

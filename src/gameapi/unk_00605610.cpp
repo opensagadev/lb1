@@ -573,7 +573,7 @@ static void Whipper_PlayObstacle(GameObject_s *w) {
 extern i32 g_unk0095fdec;
 void Hint_SetComplete(i32 id);
 
-i32 FUN_005f4520(struct Unk5f4520Obj *a, u8 *b, i32 c);
+i32 FUN_005f4520(GameObject_s *a, GameObject_s *b, i32 c);
 i32 ObjHitObj_Flags(GameObject_s *obj);
 i32 ObjHitObj(GameObject_s *a, GameObject_s *b, i32 c, i32 flags, i32 e, i32 f);
 
@@ -581,7 +581,7 @@ static void FUN_006063c0(GameObject_s *a, GameObject_s *b) {
     if (a == 0 || b == 0) {
         return;
     }
-    FUN_005f4520((struct Unk5f4520Obj *)a, (u8 *)b, -1);
+    FUN_005f4520((GameObject_s *)a, (GameObject_s *)b, -1);
     ObjHitObj(a, b, 1, ObjHitObj_Flags(a) | 0x8000, 0, 1);
     b->flags140c |= 4;
 }

@@ -336,7 +336,7 @@ f32 SeekLinearF(f32 current, f32 target, f32 step);
 void FUN_005cf740(GameObject_s *obj, i32 type, i32 sfx);
 void Player_ClearContext(GameObject_s *object, i32 mode);
 void FastWeaponIn(GameObject_s *object, i32 force_sound);
-nuvec_s *FUN_0063a720(struct Unk63a720Obj *attacker, struct Unk63a720Obj *target, f32 unused, f32 gap);
+nuvec_s *FUN_0063a720(GameObject_s *attacker, GameObject_s *target, f32 unused, f32 gap);
 void FUN_00439bf0(GameObject_s *obj, nuvec_s *pos, i32 flag);
 void FUN_004c6fa0(GameObject_s *obj_, i32 arg);
 
@@ -459,7 +459,7 @@ void FUN_0065cc30(GameObject_s *o) {
                     }
                     if (done) {
                         o->context_variant_flags = flags | 0x40;
-                        FUN_0063a720((struct Unk63a720Obj *)o, (struct Unk63a720Obj *)o->force_target, 0.5f, 0.5f);
+                        FUN_0063a720(o, o->force_target, 0.5f, 0.5f);
                     }
                 }
             } else {

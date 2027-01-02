@@ -53,8 +53,8 @@ struct WORLDINFO_s;
 
 // Force-lightning bolt between two points: dynamic light, laser, debris at
 // each end.
-void FUN_004b5f50(WORLDINFO_s *world, struct Zap4e0Obj *obj_, nuvec_s *a, nuvec_s *b, f32 prob) {
-    GameObject_s *obj = (GameObject_s *)obj_;
+void FUN_004b5f50(WORLDINFO_s *world, GameObject_s *obj_, nuvec_s *a, nuvec_s *b, f32 prob) {
+    GameObject_s *obj = obj_;
     nuvec_s delta;
     nuvec_s colour;
     nuvec_s position;
@@ -162,7 +162,7 @@ void GetUnk4b5ed0Pos(GameObject_s *obj, nuvec_s *out);
 i32 FUN_004b6410(GameObject_s *a, GameObject_s *b, i32 c, i32 d);
 i32 ObjLandReady(GameObject_s *obj);
 void FUN_0062c850(GameObject_s *obj, i32 a, i32 b);
-void SetHeadTarget(struct HeadObj *o, nuvec_s *target, i8 prio, f32 a4, f32 a5, f32 a6);
+void SetHeadTarget(GameObject_s *o, nuvec_s *target, i8 prio, f32 a4, f32 a5, f32 a6);
 void Hint_SetComplete(i32 id);
 void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 struct WORLDINFO_s;
@@ -231,7 +231,7 @@ void FUN_004b6540(GameObject_s *obj_, i32 flag) {
                     *(i32 *)&own.z = *(i32 *)&obj->upper_position.z;
                 }
                 GetUnk4b5ed0Pos(target, &other);
-                FUN_004b5f50(world, (struct Zap4e0Obj *)obj, &own, &other, dist);
+                FUN_004b5f50(world, obj, &own, &other, dist);
             }
             return;
         }
@@ -264,7 +264,7 @@ void FUN_004b6540(GameObject_s *obj_, i32 flag) {
         return;
     }
     FUN_0062c850(obj, (i32)best_target, 2);
-    SetHeadTarget((struct HeadObj *)obj, &best_target->collision_position, 2, 2.0f, 5.0f, 10.0f);
+    SetHeadTarget(obj, &best_target->collision_position, 2, 2.0f, 5.0f, 10.0f);
     if (flag == 0) {
         return;
     }

@@ -1215,7 +1215,7 @@ i32 MovePlayer_Rails(GameObject_s *obj);
 void FUN_004bc680(GameObject_s *go);
 i32 FUN_004bcae0(GameObject_s *o);
 void FUN_004ba1a0(GameObject_s *obj);
-void FUN_004d1100(struct Unk4d1100Obj *object);
+void FUN_004d1100(GameObject_s *object);
 i32 Unk_004d5280(GameObject_s *obj);
 
 void MovePlayer(GameObject_s *obj) {
@@ -1461,7 +1461,7 @@ void MovePlayer(GameObject_s *obj) {
             if (object->p54->vehicle) {
                 FUN_004ba1a0(obj);
             } else {
-                FUN_004d1100((struct Unk4d1100Obj *)obj);
+                FUN_004d1100(obj);
             }
         }
         if (LIFTPLAYER != 0 && menu_id == -1 && !object->b257 && object->character_context != 0x2b &&
@@ -1689,7 +1689,7 @@ i32 PlayDoomedSfx(GameObject_s *object);
 void PlayDieSfx(GameObject_s *object);
 void LoseHitPoints(GameObject_s *obj, i32 count);
 void FUN_00439bf0(GameObject_s *obj, nuvec_s *pos, i32 flag);
-void GameObjectRotation(struct RotationObject *object, i32 mode);
+void GameObjectRotation(GameObject_s *object, i32 mode);
 void FUN_004b8eb0(GameObject_s *obj);
 void FUN_004d9290(GameObject_s *o_);
 void FUN_005d2c30(GameObject_s *obj);
@@ -2465,7 +2465,7 @@ void TerrainPlayer(GameObject_s *obj) {
                     }
                 }
                 if (object->b254 != 0 && object->character_context != 0x2c && object->character_context != 0x40) {
-                    GameObjectRotation((struct RotationObject *)object, 2);
+                    GameObjectRotation(object, 2);
                 }
 
                 held_buttons = object->p112c->buttons_held;
@@ -2527,12 +2527,12 @@ f32 GizBuildItMul(GameObject_s *obj);
 f32 GizDig_GetSpeed(GameObject_s *obj);
 f32 FUN_0062f200(GameObject_s *obj);
 i32 Cheat_IsOn(CHEAT_s *cheat);
-i32 FUN_005a7950(struct Unk5a7950Obj *obj, i32 anim, f32 *out);
+i32 FUN_005a7950(GameObject_s *obj, i32 anim, f32 *out);
 void UpdateAnimPacket(struct CHARACTERMODEL_s *model, ANIMPACKET_s *packet, f32 frame_step, f32 movement_speed, f32 blend_step,
                       f32 backwards_multiplier);
 void FUN_005f4dd0(GameObject_s *obj);
 void FUN_00639ff0(GameObject_s *obj);
-void AddFootSteps(struct HeadObj *object);
+void AddFootSteps(GameObject_s *object);
 extern "C" i32 FUN_0073c960(f32 v);
 extern "C" float NuAnimEndFrame(void *animation_data);
 
@@ -2821,7 +2821,7 @@ void FUN_00424090(GameObject_s *obj) {
                ((u16)obj->context_animation == 0xc6 || (u16)obj->context_animation == 0xc8)) {
         m = g_unk00960714;
     } else {
-        if (FUN_005a7950((struct Unk5a7950Obj *)obj, 0xe2, &m) == 0) {
+        if (FUN_005a7950(obj, 0xe2, &m) == 0) {
             m = 1.0f;
         }
     }
@@ -2859,7 +2859,7 @@ void FUN_00424090(GameObject_s *obj) {
     }
     FUN_005f4dd0(obj);
     FUN_00639ff0(obj);
-    AddFootSteps((struct HeadObj *)obj);
+    AddFootSteps(obj);
 }
 
 static __declspec(noinline) void FUN_00424630(GameObject_s *obj, i32 a, i32 *out, i32 b, i32 c, i32 d, i32 *out2) {
@@ -3496,7 +3496,7 @@ void ConfigureComplexShadow(GameObject_s *object);
 
 extern i32 g_unk0096223c;
 
-f32 FUN_0042e480(struct Unk42e480 *o);
+f32 FUN_0042e480(GameObject_s *o);
 
 struct Unk429060Out {
     u32 d[0x400];
@@ -4402,7 +4402,7 @@ extern i32 g_unk00965620;
 void Shards_HandleLostObj(WORLDINFO_s *world, GameObject_s *object);
 i32 AddGameDebris(APIDEBRISSYS_s *system, i32 type, nuvec_s *position);
 void DestroySnakeBody(GameObject_s *object);
-void InitPartyCharacterScript(struct Unk432480Obj *obj, i32 flag);
+void InitPartyCharacterScript(GameObject_s *obj, i32 flag);
 void FUN_005f5290(GameObject_s *object, i32 current);
 i32 FUN_005f9960(GameObject_s *obj, i32 flag);
 void FUN_0041e0c0(GameObject_s *object);
@@ -4456,7 +4456,7 @@ i32 NewPlayerCharacter(GameObject_s *object, i32 id, i32 old_id, i32 unused) {
     saved_frame_state = object->u1428;
     saved_frame = object->u490;
     InitPlayerAI(object);
-    InitPartyCharacterScript((struct Unk432480Obj *)object, 1);
+    InitPartyCharacterScript(object, 1);
     ((void (*)(GameObject_s *, i32, i32, i32, i32, i32))PlayerItems_RemoveItems)(object, 1, 0, 1, 0, 0);
     FUN_005f5290(object, 0);
     if (saved_sprite != -1) {
@@ -4872,7 +4872,7 @@ __declspec(noinline) i32 GameDrawCharacterModel(CHARACTERMODEL_s *model, void *a
                         radius = object->p54->collision_radius;
                     }
                     if (radius > 0.0f) {
-                        radius = FUN_0042e480((struct Unk42e480 *)object) * radius;
+                        radius = FUN_0042e480(object) * radius;
                         FUN_00732850((nuvec_s *)&secondary->m30, object->scale * radius,
                                      (i32)(alpha * object->shadow_opacity * object->surface_normal.y), object->shadow_pitch, 0,
                                      object->shadow_roll);
@@ -4902,7 +4902,7 @@ extern nuvec_s v001;
 extern i32 g_unk00ac9580;
 void FUN_005e1eb0(GameObject_s *p, nuvec_s *out_);
 void FUN_005ade90(GameObject_s *object, nuvec_s *out);
-void FUN_00606d30(struct CamPosView *p, nuvec_s *out_);
+void FUN_00606d30(GameObject_s *p, nuvec_s *out_);
 void NuMtxPreRotateZ(numtx_s *m, i32 a);
 void FUN_004be180(GameObject_s *object, numtx_s *m);
 void FUN_00692890(nuvec_s *out, nuvec_s *v, numtx_s *m);
@@ -4963,7 +4963,7 @@ i32 DrawGameObjectsProcess(void) {
                    ((u8)object->character_context) == 0x6c) {
             FUN_005ade90(object, &position);
         } else if (((u8)object->character_context) == 0x62) {
-            FUN_00606d30((struct CamPosView *)object, &position);
+            FUN_00606d30(object, &position);
         } else {
             position = object->position;
         }
@@ -4974,7 +4974,7 @@ i32 DrawGameObjectsProcess(void) {
         (*(Unk429ab0Bits *)&object->b1414).b11 = object->b254;
         object->b254 = 1;
         scale.x = object->scale;
-        drop_scale = FUN_0042e480((struct Unk42e480 *)object);
+        drop_scale = FUN_0042e480(object);
         scale.x = drop_scale * scale.x;
         scale.y = scale.z = scale.x;
         NuMtxSetScale(&matrix, &scale);
@@ -5321,7 +5321,7 @@ void GizDrawBuildItPiece(GameObject_s *object, i32 draw_reflection);
 i32 Unk_SelectIndex_0040e190(GameObject_s *obj);
 void SelectModeValues(i32 mode, i16 *a, i16 *b);
 void FUN_005aa350(GameObject_s *obj, GameObject_s *tgt);
-void FUN_00607180(struct WhipDrawObj *o);
+void FUN_00607180(GameObject_s *o);
 void FUN_006458a0(GameObject_s *obj);
 void Unk_004fecd0(GameObject_s *obj);
 void Transform_DrawTarget(i32 type, i32 flag, nuvec_s *pos, f32 a, f32 b);
@@ -5341,8 +5341,7 @@ struct GAMEMESSAGE_s *AddGameMessage(char *text, nuvec_s *position, float scale,
 void FUN_00430970(GameObject_s *obj);
 u32 GetUnk4b5eb0Flag(GAMECHARACTERDATA_s *p_);
 i32 AvailableToPlayer(u32 character_flags, u32 ability_flags, u32 flags1144, i32 weapon, i32 (*fn)(GAMECHARACTERDATA_s *), i32 require_all);
-struct Unk5b1ea0Obj;
-void DrawText_WOBBLE(Unk5b1ea0Obj *obj, char *text, i32 colour, u8 flag, f32 scale, f32 dz);
+void DrawText_WOBBLE(GameObject_s *obj, char *text, i32 colour, u8 flag, f32 scale, f32 dz);
 void DrawForceGlowSprite(nuvec_s *position, f32 radius, i32 model, f32 alpha, void *object);
 void EnableShadowMapRendering(i32 enable);
 void ResetShadowMapRendering(void);
@@ -5648,7 +5647,7 @@ drawn:
     if ((obj->flags130c & 0x2000000) != 0 || ((u8)obj->character_context) == 0x58) {
         FUN_006458a0(obj);
     } else if (((u8)obj->character_context) == 0x62) {
-        FUN_00607180((struct WhipDrawObj *)obj);
+        FUN_00607180(obj);
     }
     ((void (*)(void *, void *))FUN_0042ab30)(obj, obj->locator_matrices);
     if (((u8)obj->character_context) == 0x5d) {
@@ -5786,7 +5785,7 @@ drawn:
     if ((obj->flags1418 & 0x2000) != 0 && obj->b257 == 0 && ((u8)obj->character_context) != 0x2b && ((u8)obj->character_context) != 0x5f &&
         AvailableToPlayer(0, 0, 0, -1, ((i32(*)(GAMECHARACTERDATA_s *))GetUnk4b5eb0Flag), 0) != 0) {
         i32 colour = (i32)((g_unk00a95078 * 0.2f + 0.8f) * 128.0f) << 24;
-        DrawText_WOBBLE((Unk5b1ea0Obj *)obj, "?", colour | 0xdc00c8, 4, 2.0f, -0.085f);
+        DrawText_WOBBLE(obj, "?", colour | 0xdc00c8, 4, 2.0f, -0.085f);
     }
 }
 

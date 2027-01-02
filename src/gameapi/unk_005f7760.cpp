@@ -476,12 +476,11 @@ struct KpObj {
 extern i32 g_unk0095f574;
 extern i32 MakeLayerList;
 extern char ZeroRTL[];
-struct Unk4269a0Obj;
 struct CHARACTERMODEL_s;
 struct ANIMPACKET_s;
 struct numtx_s;
 void SetKillPartMom(nuvec_s *momentum);
-u32 FUN_004269a0(u32 bits, Unk4269a0Obj *obj);
+u32 FUN_004269a0(u32 bits, GameObject_s *obj);
 void EvalModelAnim(CHARACTERMODEL_s *model, ANIMPACKET_s *packet, numtx_s *world_matrix, numtx_s *joint_matrices, void ***dwa_output,
                    nuvec_s *locator_positions, numtx_s *locator_matrices, u32 layer_mask);
 void NuMtxMul(numtx_s *out, numtx_s *a, numtx_s *b);
@@ -500,7 +499,7 @@ void FUN_005f83b0(KpObj *obj, i32 animation, i32 excluded, i32 mode, f32 vertica
     KpGameChar *gc = obj->cd->gc;
     if (!(gc->flags144 & 0x40010000)) {
         u32 mask = gc->layer_mask_dead;
-        layers = FUN_004269a0(mask, (Unk4269a0Obj *)obj);
+        layers = FUN_004269a0(mask, (GameObject_s *)obj);
     } else {
         layers = obj->layers1584;
     }

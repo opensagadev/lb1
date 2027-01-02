@@ -10716,7 +10716,7 @@ static i32 Action_SetForceBack(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKE
 }
 
 numtx_s *NuCameraGetMtx(void);
-void SetHeadTarget(struct HeadObj *o, nuvec_s *target, i8 prio, f32 a4, f32 a5, f32 a6);
+void SetHeadTarget(GameObject_s *o, nuvec_s *target, i8 prio, f32 a4, f32 a5, f32 a6);
 
 static i32 Action_FaceCamera(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet, char **args, int argc, int flags, f32 time) {
     f32 min_time = 0.0f;
@@ -10746,7 +10746,7 @@ static i32 Action_FaceCamera(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_
     if (cam != 0) {
         packet->movement_look_target = (nuvec_s *)&cam->m30;
         if (process->action_data_1 != 0) {
-            SetHeadTarget((struct HeadObj *)obj, obj->look_target, 7, 1.0f, 0.0f, 0.0f);
+            SetHeadTarget(obj, obj->look_target, 7, 1.0f, 0.0f, 0.0f);
         }
     }
     if (process->action_timer > 0.0f) {
@@ -10930,7 +10930,7 @@ static i32 Batman_Action_FaceLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process, A
     AILOCATOR_s *locator = (AILOCATOR_s *)process->action_data_3;
     if (locator != 0) {
         packet->movement_look_target = &locator->position;
-        SetHeadTarget((struct HeadObj *)obj, obj->look_target, 7, 1.0f, 0.0f, 0.0f);
+        SetHeadTarget(obj, obj->look_target, 7, 1.0f, 0.0f, 0.0f);
     }
     if (process->action_timer > 0.0f) {
         process->action_timer -= time;
@@ -11616,7 +11616,7 @@ i32 Action_UseGrapple(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *pack
 
 extern u32 LEGO_AIPATHCNX_UNK1000000;
 i32 Ledge_AttachPoint(GameObject_s *a, WORLDINFO_s *b, f32 *pos, f32 *dir, f32 *c, i32 *out, i32 *d, i32 *e, i32 f);
-i32 Ledge_AttachTo(struct Unk5e1210Obj *obj, u32 a, nuvec_s *pos, u16 angle);
+i32 Ledge_AttachTo(GameObject_s *obj, u32 a, nuvec_s *pos, u16 angle);
 i32 StartBigJump(GameObject_s *object, nuvec_s *destination, i32 mode, f32 height, f32 duration_scale, i32 animation, i32 use_dest);
 void GameObjectSetCanUse(GameObject_s *obj, void *user, u8 a, u8 b, f32 time);
 f32 NuFdiv(f32 a, f32 b);
@@ -11663,7 +11663,7 @@ i32 Action_UseLedge(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet
                 pos = *(nuvec_s *)(ledge + 8);
                 i32 hit = Ledge_AttachPoint(obj, WORLD, &pos.x, 0, 0, &out, 0, 0, (i32)ledge);
                 if (hit != 0) {
-                    Ledge_AttachTo((struct Unk5e1210Obj *)obj, hit, &pos, out);
+                    Ledge_AttachTo(obj, hit, &pos, out);
                 }
                 GameObjectSetCanUse(obj, (void *)hit, 6, 0, 1.0f);
                 return 1;
@@ -11698,7 +11698,7 @@ i32 Action_UseLedge(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet
             pos = obj->collision_position;
             i32 hit = Ledge_AttachPoint(obj, WORLD, &pos.x, 0, 0, &out, 0, 0, (i32)use);
             if (hit != 0) {
-                Ledge_AttachTo((struct Unk5e1210Obj *)obj, hit, &pos, out);
+                Ledge_AttachTo(obj, hit, &pos, out);
             }
             GameObjectSetCanUse(obj, (void *)hit, 6, 0, 1.0f);
             process->action_data_1 = 0;

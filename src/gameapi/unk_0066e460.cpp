@@ -257,8 +257,7 @@ void Plug_MakeDrawMtx(PLUG_s *plug, NUMTX *matrix) {
     NuMtxTranslate(matrix, &plug->position);
 }
 
-struct Unk5f17e0View;
-u16 GetUnk5f17e0(Unk5f17e0View *p);
+u16 GetUnk5f17e0(GameObject_s *p);
 f32 SeekLinearF(f32 current, f32 target, f32 step);
 void *AddPulseGameMsg(void *position, f32 intensity);
 i32 NuCameraClipTestExtents(nuvec_s *min, nuvec_s *max, numtx_s *mtx, f32 r, i32 z);
@@ -309,7 +308,7 @@ void Plugs_Update(WORLDINFO_s *world, void *unused0, f32 unused1) {
                                 } else {
                                     target = 1.0f;
                                 }
-                            } else if ((plug->mask & GetUnk5f17e0((Unk5f17e0View *)p)) != 0) {
+                            } else if ((plug->mask & GetUnk5f17e0((GameObject_s *)p)) != 0) {
                                 if ((*pp)->glow_object != plug || ((*pp)->glow_kind != 0xe && (*pp)->glow_kind != 0xa)) {
                                     target = 1.0f;
                                 } else {

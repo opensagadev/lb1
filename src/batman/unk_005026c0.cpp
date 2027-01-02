@@ -247,7 +247,7 @@ i32 GizmoBlowupBlowup(GIZMOBLOWUP_s *blowup, i32 effects, i32 hit_type, i32 dama
 
 extern ZooDState g_unk009cda80;
 
-struct bolt_s *Bolt_Add(struct GameObject_s *owner, NUVEC *position, NUMTX *matrix, i32 type_id, u32 hit_flags);
+struct bolt_s *Bolt_Add(struct BoltObj_s *owner, NUVEC *position, NUMTX *matrix, i32 type_id, u32 hit_flags);
 extern bolt_s *g_unk009cd7b0;
 extern bolt_s *g_unk009cd7b4;
 extern f32 g_unk009cd814[];
@@ -300,7 +300,7 @@ void FindAnglesXY(nuvec_s *direction, u16 *x_rotation, u16 *y_rotation);
 float SeekLinearF(float current, float target, float step);
 void NuVecSub(nuvec_s *out, nuvec_s *a, nuvec_s *b);
 void NuVecScale(nuvec_s *out, nuvec_s *v, float s);
-void FUN_004b5f50(WORLDINFO_s *world, struct Zap4e0Obj *obj_, nuvec_s *a, nuvec_s *b, f32 prob);
+void FUN_004b5f50(WORLDINFO_s *world, GameObject_s *obj_, nuvec_s *a, nuvec_s *b, f32 prob);
 void NuSpecialGetRadius(nuhspecial_s *sp, nuvec_s *center, f32 *radius);
 f32 NuVecDist(nuvec_s *v0, nuvec_s *v1, nuvec_s *d);
 void GetUnk4b5ed0Pos(GameObject_s *obj, nuvec_s *out);
@@ -374,7 +374,7 @@ void FortBloxHero_C_Update(WORLDINFO_s *world) {
                     from = *(nuvec_s *)&g_unk009c8fd0[1]->locator_matrices[s].m30;
                 }
                 GetUnk4b5ed0Pos(g_unk009c8fd0[2], &to);
-                FUN_004b5f50(world, (struct Zap4e0Obj *)g_unk009c8fd0[1], &from, &to, dist);
+                FUN_004b5f50(world, g_unk009c8fd0[1], &from, &to, dist);
             } else {
                 g_unk009c8fd0[1]->s1644 += FRAMETIME * 65536.0;
             }
@@ -1208,7 +1208,7 @@ void FUN_005051d0(GameObject_s *self) {
                     NuVecAdd(&pos, &pos, &tmp);
                 }
             }
-            FUN_004b5f50(WORLD, (struct Zap4e0Obj *)op, &tgt, &pos, 0.0f);
+            FUN_004b5f50(WORLD, op, &tgt, &pos, 0.0f);
         }
     } else {
         for (GameObject_s **pp = Player; (i32)pp < (i32)(Player + 2); pp++) {
