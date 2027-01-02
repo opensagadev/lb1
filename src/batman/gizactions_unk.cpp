@@ -1926,8 +1926,6 @@ ADDGIZMOTYPE *GizForce_RegisterGizmo(i32 type_id) {
 
 extern NUFPCOMJMP GizForceSFX_ConfigKeywords[5];
 
-void GizAction_ChangeTechnoTgt(void *flow, void *box, char **params, i32 count);
-
 extern i32 force_gizmotype_id;
 extern i32 GizForceSFX_load_version;
 extern NUFPCOMJMP GizForceSFX_ConfigKeywords[5];

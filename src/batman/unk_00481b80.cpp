@@ -453,7 +453,7 @@ i32 Techno_FindOperator(void *target, GAMEPAD_s **pad, GameObject_s **operator_o
 void *Technos_FindTgt(TECHNO_s *techno);
 void GameCam_Blend(GAMECAMERA_s *camera, f32 duration, f32 curve, i32 mode);
 
-void GizAction_ChangeTechnoTgt(void *flow, void *box, char **params, i32 count) {
+static void GizAction_ChangeTechnoTgt(void *flow, void *box, char **params, i32 count) {
     char *techno_name = 0;
     char *target_name = 0;
     char old_name[16] = {0};
