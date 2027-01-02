@@ -1,56 +1,10 @@
-// nu2api/nu3d/unk_00696150.cpp: TU of unknown name, starting at its NuVec4Set
-// copy (0x00695be0). It is one object: 0x00696470 calls the statics 0x00695cc0,
-// 0x00695d20 and 0x00695dc0 with register arguments. 0x006961f0 is a second
-// set4 function with the same bytes.
+// nu2api/nu3d/unk_00696150.cpp: TU of unknown name, starting after the CRC16
+// file (0x00695c00). It is one object: 0x00696470 calls the statics 0x00695cc0,
+// 0x00695d20 and 0x00695dc0 with register arguments.
 
 #include "../nucore/nuapi_unk.h"
 #include "../nucore/numem.h"
 #include "../nucore/nustring.h"
-
-#include "crc16_unk.h"
-
-u32 CRC16TablePC[256] = {0};
-// Constructed at start-up to fill the table.
-CRC16 g_unk00ad3030;
-
-// name is a pairing hint (saga-pc-guess): verify
-// from saga-pc nu2api/ShaderManagerHLSL.cpp
-CRC16::CRC16() {
-    for (i32 i = 0; i < 256; ++i) {
-        i32 value = 0;
-        u32 input = i << 8;
-        for (i32 bit = 0; bit < 8; ++bit) {
-            if ((value ^ input) & 0x8000) {
-                value = (value << 1) ^ 0x1021;
-            } else {
-                value <<= 1;
-            }
-            input <<= 1;
-            value &= 0xffff;
-        }
-        CRC16TablePC[i] = value;
-    }
-}
-
-// from saga-pc nu2api/CRC16.cpp
-u32 CRC16::hash(const unsigned char *data, i32 length) {
-    i32 crc = 0xffff;
-    for (i32 i = 0; i < length; ++i) {
-        crc = ((crc << 8) ^ CRC16TablePC[((crc >> 8) ^ *data++) & 0xff]) & 0xffff;
-    }
-    return crc;
-}
-
-// from saga-pc nu2api/CRC16.cpp
-u32 CRC16::hashInverse(const unsigned char *data, i32 length) {
-    data += length;
-    i32 crc = 0xffff;
-    for (i32 i = 0; i < length; ++i) {
-        crc = ((crc << 8) ^ CRC16TablePC[((crc >> 8) ^ *--data) & 0xff]) & 0xffff;
-    }
-    return crc;
-}
-
 #include "../numath/nuinline_unk.h"
 #include "../numath/nutrig_unk.h"
 #include "../numath/nuvec4.h"
@@ -186,8 +140,6 @@ ShaderUniformRecord ShaderUniformRecords[118] = {
     {0, "specLightPosition2", 1, 1, 2, 86, 2, {0.0f}},
     {0, "specLightData", 6, 1, 2, 81, 2, {0.0f}},
 };
-
-static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 struct Unk_00695c00_s {
     u8 unk_00[0x14];
@@ -500,20 +452,8 @@ u32 Unk_00696130(void) {
 
 static f32 NuSinApprox(i32 angle);
 
-static void NuVec4Set6961f0(f32 *v, f32 x, f32 y, f32 z, f32 w) {
-    v[0] = x;
-    v[1] = y;
-    v[2] = z;
-    v[3] = w;
-}
-
 // Takes lo in eax and hi in edx.
 static i32 Unk_00696210(i32 value, i32 lo, i32 hi) {
-    if (0) {
-        // Something in this object calls these and the call is optimised out: the
-        // original has a copy of each. Which function it is isn't known.
-        NuVec4Set6961f0(0, 0, 0, 0, 0);
-    }
     return value < lo ? lo : value > hi ? hi : value;
 }
 

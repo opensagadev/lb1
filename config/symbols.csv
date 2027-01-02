@@ -11418,10 +11418,10 @@ address,symbol,size,ctype,unit
 0x00695730,?FUN_00695730@ShaderManagerHLSL@@QAEXIIHPAM@Z,434,,nu2api/nu3d/unk_00695180.cpp
 0x006958f0,?FUN_006958f0@ShaderManagerHLSL@@QAEXIIHPAM@Z,323,,nu2api/nu3d/unk_00695180.cpp
 0x00695a40,??_GShaderManagerHLSL@@UAEPAXI@Z,30,,nu2api/nu3d/unk_00695180.cpp
-0x00695a60,??0CRC16@@QAE@XZ,255,,nu2api/nu3d/unk_00696150.cpp
-0x00695b60,?hash@CRC16@@SAIPBEH@Z,61,,nu2api/nu3d/unk_00696150.cpp
-0x00695ba0,?hashInverse@CRC16@@SAIPBEH@Z,64,,nu2api/nu3d/unk_00696150.cpp
-0x00695be0,nu2api/nu3d/unk_00696150.cpp:?NuVec4Set@@YAXPAMMMMM@Z,28,,
+0x00695a60,??0CRC16@@QAE@XZ,255,,nu2api/nu3d/unk_00695a60.cpp
+0x00695b60,?hash@CRC16@@SAIPBEH@Z,61,,nu2api/nu3d/unk_00695a60.cpp
+0x00695ba0,?hashInverse@CRC16@@SAIPBEH@Z,64,,nu2api/nu3d/unk_00695a60.cpp
+0x00695be0,nu2api/nu3d/unk_00695a60.cpp:?NuVec4Set@@YAXPAMMMMM@Z,28,,
 0x00695c00,?Get@Unk_00695c00_s@@QAEHXZ,9,,nu2api/nu3d/unk_00696150.cpp
 0x00695c10,?FUN_00695c10@@YIHPAUUnk00695c10Obj@@E@Z,44,,nu2api/nu3d/unk_00696150.cpp
 0x00695c40,?GetRegisterIndex@PC_SHADER_PARAMETER_LOCAL@@QAEHXZ,4,,nu2api/nu3d/unk_00696150.cpp
@@ -11445,7 +11445,7 @@ address,symbol,size,ctype,unit
 0x00696110,?Unk_00696110@@YAIXZ,19,,nu2api/nu3d/unk_00696150.cpp
 0x00696130,?Unk_00696130@@YAIXZ,19,,nu2api/nu3d/unk_00696150.cpp
 0x00696150,nu2api/nu3d/unk_00696150.cpp:?NuSinApprox@@YAMH@Z,147,,
-0x006961f0,nu2api/nu3d/unk_00696150.cpp:?NuVec4Set6961f0@@YAXPAMMMMM@Z,28,,
+0x006961f0,nu2api/nu3d/unk_00696150.cpp:?NuVec4Set@@YAXPAMMMMM@Z,28,,
 0x00696210,nu2api/nu3d/unk_00696150.cpp:?Unk_00696210@@YAHHHH@Z,17,,
 0x00696230,?SetScalar@PC_SHADER_PARAMETER_LOCAL@@QAEXM@Z,48,,nu2api/nu3d/unk_00696150.cpp
 0x00696260,?SetVector@PC_SHADER_PARAMETER_LOCAL@@QAEXPBM@Z,48,,nu2api/nu3d/unk_00696150.cpp
@@ -17688,7 +17688,7 @@ address,symbol,size,ctype,unit
 0x0084c620,gameapi/unk_0065e640.cpp:??__Edat_00ad0fd0@@YAXXZ,11,,
 0x0084c630,gameapi/unk_0065e640.cpp:??__Eg_unk00ad0fd4@@YAXXZ,11,,
 0x0084c640,gameapi/unk_0065e640.cpp:??__Eg_unk00ad0fe0@@YAXXZ,11,,
-0x0084c650,nu2api/nu3d/unk_00696150.cpp:??__Eg_unk00ad3030@@YAXXZ,10,,
+0x0084c650,nu2api/nu3d/unk_00695a60.cpp:??__Eg_unk00ad3030@@YAXXZ,10,,
 0x0084c660,nu2api/nu3d/nu3d_pc_includes.cpp:??__EPostVertexShaderCache@@YAXXZ,12,,
 0x0084c670,nu2api/nu3d/nu3d_pc_includes.cpp:??__EPostPixelShaderCache@@YAXXZ,12,,
 0x0084c680,nu2api/nu3d/nu3d_pc_includes.cpp:??__Eg_unk029dcdd0@@YAXXZ,22,,
@@ -17815,7 +17815,7 @@ address,symbol,size,ctype,unit
 0x0085020c,gameapi/unk_0065e640.cpp:_dat_00ad0fd0$initializer$,4,,
 0x00850210,gameapi/unk_0065e640.cpp:_g_unk00ad0fd4$initializer$,4,,
 0x00850214,gameapi/unk_0065e640.cpp:_g_unk00ad0fe0$initializer$,4,,
-0x00850218,nu2api/nu3d/unk_00696150.cpp:_g_unk00ad3030$initializer$,4,,
+0x00850218,nu2api/nu3d/unk_00695a60.cpp:_g_unk00ad3030$initializer$,4,,
 0x0085021c,nu2api/nu3d/nu3d_pc_includes.cpp:_PostVertexShaderCache$initializer$,4,,
 0x00850220,nu2api/nu3d/nu3d_pc_includes.cpp:_PostPixelShaderCache$initializer$,4,,
 0x00850224,nu2api/nu3d/nu3d_pc_includes.cpp:_g_unk029dcdd0$initializer$,4,,
@@ -42126,6 +42126,13 @@ address,symbol,size,ctype,unit
 0x00999a60,??_R0?AVHLSLShaderBuilder@@@8,32,,nu2api/nu3d/unk_00695180.cpp
 0x00999a80,??_R0?AV?$ShaderManagerTemplate@VNuShaderObject@@@@@8,56,,nu2api/nu3d/unk_00695180.cpp
 0x00999ab8,??_R0?AVShaderManagerHLSL@@@8,32,,nu2api/nu3d/unk_00695180.cpp
+0x00999ae0,nu2api/nu3d/unk_00695a60.cpp:_VuVec_X,16,,
+0x00999af0,nu2api/nu3d/unk_00695a60.cpp:_VuVec_Y,16,,
+0x00999b00,nu2api/nu3d/unk_00695a60.cpp:_VuVec_Z,16,,
+0x00999b10,nu2api/nu3d/unk_00695a60.cpp:_VuVec_Up,16,,
+0x00999b20,nu2api/nu3d/unk_00695a60.cpp:_VuVec_Down,16,,
+0x00999b30,nu2api/nu3d/unk_00695a60.cpp:_VuVec_Zero,16,,
+0x00999b40,nu2api/nu3d/unk_00695a60.cpp:_VuMtx_Identity,64,,
 0x00999b80,nu2api/nu3d/unk_00696150.cpp:_VuVec_X,16,,
 0x00999b90,nu2api/nu3d/unk_00696150.cpp:_VuVec_Y,16,,
 0x00999ba0,nu2api/nu3d/unk_00696150.cpp:_VuVec_Z,16,,
@@ -45481,8 +45488,8 @@ address,symbol,size,ctype,unit
 0x00ad2c0c,nu2api/numath/nuvec4_unk.cpp:_tempvec4,16,,
 0x00ad2c1c,?PCShaderSlots@@3PAVShaderManagerHLSL@@A,4,,nu2api/nu3d/unk_00692f70.cpp
 0x00ad2c20,_NuShaderKeyHash,16,,nu2api/nu3d/unk_00693590.cpp
-0x00ad2c30,?CRC16TablePC@@3PAIA,1024,,nu2api/nu3d/unk_00696150.cpp
-0x00ad3030,?g_unk00ad3030@@3VCRC16@@A,1,,nu2api/nu3d/unk_00696150.cpp
+0x00ad2c30,?CRC16TablePC@@3PAIA,1024,,nu2api/nu3d/unk_00695a60.cpp
+0x00ad3030,?g_unk00ad3030@@3VCRC16@@A,1,,nu2api/nu3d/unk_00695a60.cpp
 0x00ad3040,nu2api/nu3d/unk_0069cab0.cpp:?table@?4??FUN_0069cad0@@YAXPAUShaderParamTableView@@PAUUnk0069cad0Material@@@Z@4PAUUnk0069cad0Water@@A,512,,
 0x00ad3240,?g_unk00ad3240@@3PAUUnk0069cad0Material@@A,4,,nu2api/nu3d/unk_0069cab0.cpp
 0x00ad3244,nu2api/nu3d/unk_0069cab0.cpp:?$S1@?4??FUN_0069cad0@@YAXPAUShaderParamTableView@@PAUUnk0069cad0Material@@@Z@4IA,4,,
