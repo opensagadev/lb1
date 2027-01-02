@@ -788,7 +788,7 @@ struct HOSEOBJ_s {
     f32 hose_width;                 // 0x11d4
 };
 
-void NuMtlUpdate(numtl_s *mtl);
+extern "C" void NuMtlUpdate(numtl_s *mtl);
 numtl_s *NuMtlCreate(i32 count);
 
 // same as the Mac's initHose

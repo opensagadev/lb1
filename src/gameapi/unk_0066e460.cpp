@@ -260,7 +260,7 @@ void Plug_MakeDrawMtx(PLUG_s *plug, NUMTX *matrix) {
 u16 GetUnk5f17e0(GameObject_s *p);
 f32 SeekLinearF(f32 current, f32 target, f32 step);
 void *AddPulseGameMsg(void *position, f32 intensity);
-i32 NuCameraClipTestExtents(nuvec_s *min, nuvec_s *max, numtx_s *mtx, f32 r, i32 z);
+extern "C" i32 NuCameraClipTestExtents(nuvec_s *min, nuvec_s *max, numtx_s *mtx, f32 r, i32 z);
 
 extern i32 LEGOCONTEXT_SUPERCARRY;
 extern GameObject_s *Player[8];

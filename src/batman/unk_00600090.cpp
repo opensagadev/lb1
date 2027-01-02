@@ -27,7 +27,7 @@ union variptr_u;
 extern i32 Paused;
 
 i32 NuRndrBeginScene(i32 flags);
-void NuRndrEndScene();
+extern "C" void NuRndrEndScene();
 void FUN_006ef3a0(i32 cs); // Mac: NuPrimSetCoordinateSystem at this spot
 
 extern i32 g_unk029dbd40; // coordinate-system stack depth

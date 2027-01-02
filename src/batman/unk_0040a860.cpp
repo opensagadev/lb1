@@ -131,7 +131,7 @@ static void Attracto_Activate(GIZMO *gizmo, i32 active) {
 }
 
 struct nuhspecial_s;
-i32 NuSpecialGetInstanceix(nuhspecial_s *special);
+extern "C" i32 NuSpecialGetInstanceix(nuhspecial_s *special);
 extern "C" i32 FindPlatInst(i32 instance);
 extern "C" i32 DeletePlatinst(i32 index);
 

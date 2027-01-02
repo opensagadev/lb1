@@ -159,7 +159,7 @@ void PC_WINDOW_OPTIONS::SetWindowY(i32 value) {
     window_y = value;
 }
 
-__declspec(dllimport) i32 __stdcall SystemParametersInfoA(u32 action, u32 param, void *data, u32 flags);
+extern "C" __declspec(dllimport) i32 __stdcall SystemParametersInfoA(u32 action, u32 param, void *data, u32 flags);
 
 struct Unk_00526350_s {
     u8 unk_00[0x484];
@@ -567,7 +567,7 @@ i32 NuTexCreateNative(nunativetex_s *tex);
 struct numtl_s;
 numtl_s *NuMtlCreate(i32 count);
 struct numtl_s;
-void NuMtlUpdate(numtl_s *mtl);
+extern "C" void NuMtlUpdate(numtl_s *mtl);
 
 extern "C" f32 PcInputMouseX(void);
 extern "C" f32 PcInputMouseY(void);

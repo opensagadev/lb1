@@ -25,12 +25,12 @@
 
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
-NUFPAR *NuFParCreate(char *file);
-i32 NuFParGetLine(NUFPAR *parser);
-i32 NuFParGetWord(NUFPAR *parser);
-i32 NuFParGetInt(NUFPAR *parser);
-f32 NuFParGetFloat(NUFPAR *parser);
-void NuFParDestroy(NUFPAR *parser);
+extern "C" NUFPAR *NuFParCreate(char *file);
+extern "C" i32 NuFParGetLine(NUFPAR *parser);
+extern "C" i32 NuFParGetWord(NUFPAR *parser);
+extern "C" i32 NuFParGetInt(NUFPAR *parser);
+extern "C" f32 NuFParGetFloat(NUFPAR *parser);
+extern "C" void NuFParDestroy(NUFPAR *parser);
 i32 CharIDFromName(char *name);
 i32 ActionFromName(const char *name);
 
@@ -97,10 +97,10 @@ void CharPivot_Init(char *file, VARIPTR *buf) {
 }
 
 i32 RotDiff(u16 current, u16 target);
-void NuVecSub(NUVEC *out, NUVEC *a, NUVEC *b);
-void NuVecAdd(NUVEC *out, NUVEC *a, NUVEC *b);
+extern "C" void NuVecSub(NUVEC *out, NUVEC *a, NUVEC *b);
+extern "C" void NuVecAdd(NUVEC *out, NUVEC *a, NUVEC *b);
 extern "C" void NuVecRotateY(NUVEC *v, NUVEC *v0, i32 a);
-void NuVecScale(NUVEC *out, NUVEC *v, f32 s);
+extern "C" void NuVecScale(NUVEC *out, NUVEC *v, f32 s);
 extern f32 FRAMETIME;
 
 static void Unk_006756a0(GameObject_s *obj, NUVEC *in, NUVEC *out) {

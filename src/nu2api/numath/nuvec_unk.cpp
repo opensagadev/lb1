@@ -117,7 +117,7 @@ static void NuVec4SseNormalise(NuVec4Sse *out, NuVec4Sse *src) {
     out->v = _mm_mul_ps(_mm_shuffle_ps(r, r, 0), a);
 }
 
-void NuVecMtxTransform(nuvec_s *out, nuvec_s *v, numtx_s *m) {
+extern "C" void NuVecMtxTransform(nuvec_s *out, nuvec_s *v, numtx_s *m) {
     f32 y = v->x * m->m01 + v->y * m->m11 + v->z * m->m21 + m->m31;
     f32 z = v->x * m->m02 + v->y * m->m12 + v->z * m->m22 + m->m32;
     out->x = v->x * m->m00 + v->y * m->m10 + v->z * m->m20 + m->m30;
@@ -150,7 +150,7 @@ void NuVecMtxTranslate(nuvec_s *out, nuvec_s *v, numtx_s *m) {
     out->z = v->z + m->m32;
 }
 
-void NuVecMtxRotate(nuvec_s *out, nuvec_s *v, numtx_s *m) {
+extern "C" void NuVecMtxRotate(nuvec_s *out, nuvec_s *v, numtx_s *m) {
     f32 y = v->x * m->m01 + v->y * m->m11 + v->z * m->m21;
     f32 z = v->x * m->m02 + v->y * m->m12 + v->z * m->m22;
     out->x = v->x * m->m00 + v->y * m->m10 + v->z * m->m20;
@@ -278,7 +278,7 @@ extern "C" void NuVecRotateY(nuvec_s *v, nuvec_s *v0, i32 a) {
     v->z = v0->z * c - x * s;
 }
 
-void NuVecRotateZ(NUVEC *out, NUVEC *v, i32 angle) {
+extern "C" void NuVecRotateZ(NUVEC *out, NUVEC *v, i32 angle) {
     f32 c = NuCosApprox(angle);
     NUVEC *src = v;
     f32 s = NuSinApprox(angle);
@@ -306,19 +306,19 @@ void NuVecNeg(nuvec_s *out, nuvec_s *v) {
     out->z = -v->z;
 }
 
-void NuVecAdd(nuvec_s *out, nuvec_s *a, nuvec_s *b) {
+extern "C" void NuVecAdd(nuvec_s *out, nuvec_s *a, nuvec_s *b) {
     out->x = a->x + b->x;
     out->y = a->y + b->y;
     out->z = a->z + b->z;
 }
 
-void NuVecSub(nuvec_s *out, nuvec_s *a, nuvec_s *b) {
+extern "C" void NuVecSub(nuvec_s *out, nuvec_s *a, nuvec_s *b) {
     out->x = a->x - b->x;
     out->y = a->y - b->y;
     out->z = a->z - b->z;
 }
 
-void NuVecScale(nuvec_s *out, nuvec_s *v, float s) {
+extern "C" void NuVecScale(nuvec_s *out, nuvec_s *v, float s) {
     out->x = s * v->x;
     out->y = s * v->y;
     out->z = s * v->z;
@@ -594,7 +594,7 @@ void NuMtxSetZero(numtx_s *m) {
     *m = numtx_zero;
 }
 
-void NuMtxSetIdentity(numtx_s *m) {
+extern "C" void NuMtxSetIdentity(numtx_s *m) {
     *m = numtx_identity;
 }
 
@@ -694,7 +694,7 @@ void FUN_006858a0(numtx_s *m, i32 angle, nuvec_s *axis) {
     m->m30 = m->m31 = m->m32 = m->m23 = 0.0f;
 }
 
-void NuMtxTranslate(numtx_s *m, nuvec_s *v) {
+extern "C" void NuMtxTranslate(numtx_s *m, nuvec_s *v) {
     m->m30 += v->x;
     m->m31 += v->y;
     m->m32 += v->z;
@@ -853,7 +853,7 @@ void NuMtxPreRotateY180X(numtx_s *m, i32 a) {
     m->m22 = -(m->m22 * cosx) - sinx * m12;
 }
 
-void NuMtxRotateY(numtx_s *m, i32 a) {
+extern "C" void NuMtxRotateY(numtx_s *m, i32 a) {
     f32 cosx = NuCosApprox(a);
     f32 sinx = NuSinApprox(a);
     f32 m00 = m->m00;
@@ -989,7 +989,7 @@ void NuMtxSetRotateXYZUnk2(numtx_s *m, NuAngVecUnk *a) {
 }
 
 // from saga-pc nu2api/numath_includes.cpp
-void NuMtxMul(numtx_s *m, numtx_s *m0, numtx_s *m1) {
+extern "C" void NuMtxMul(numtx_s *m, numtx_s *m0, numtx_s *m1) {
     numtx_s gm;
 
     if ((m == m0) || (m == m1)) {
@@ -2903,7 +2903,7 @@ unsigned int NuRandGetSeed(void) {
     return fseed;
 }
 
-float NuRandFloatSeeded(unsigned int *seed) {
+extern "C" float NuRandFloatSeeded(unsigned int *seed) {
     unsigned int bits;
     *seed = *seed * 0x19660d + 0x3c6ef35f;
     bits = (*seed & 0x7fffff) | 0x3f800000;

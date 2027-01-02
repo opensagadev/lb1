@@ -450,12 +450,12 @@ void PCSettingsManager::FUN_00524d60(const char *a, bool b, u8 c) {
     FUN_00524100();
 }
 
-NUFPAR *NuFParCreate(char *filename);
-i32 NuFParPushCom(NUFPAR *parser, void *commands);
-i32 NuFParGetLine(NUFPAR *parser);
-i32 NuFParGetWord(NUFPAR *parser);
-i32 NuFParInterpretWord(NUFPAR *parser);
-void NuFParDestroy(NUFPAR *parser);
+extern "C" NUFPAR *NuFParCreate(char *filename);
+extern "C" i32 NuFParPushCom(NUFPAR *parser, void *commands);
+extern "C" i32 NuFParGetLine(NUFPAR *parser);
+extern "C" i32 NuFParGetWord(NUFPAR *parser);
+extern "C" i32 NuFParInterpretWord(NUFPAR *parser);
+extern "C" void NuFParDestroy(NUFPAR *parser);
 extern "C" void NuFileGetAppDirectory(char *dest);
 
 static __declspec(noinline) void FUN_00524fa0(f32 *out, f32 x, f32 y, f32 z, f32 w);

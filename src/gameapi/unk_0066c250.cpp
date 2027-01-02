@@ -340,8 +340,8 @@ void Teleports_Draw(WORLDINFO_s *world) {
 extern WORLDINFO_s *WORLD;
 
 i32 NuSpecialExistsFn(nuhspecial_s *sp);
-int NuSpecialGetVisibilityFn(nuhspecial_s *sp);
-nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp);
+extern "C" int NuSpecialGetVisibilityFn(nuhspecial_s *sp);
+extern "C" nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp);
 
 TELEPORT *FUN_0066cbf0(GameObject_s *object, f32 range, TELEPORT *only) {
     TELEPORT *t = WORLD->teleports;
@@ -462,7 +462,7 @@ extern GameObject_s *Obj;
 extern "C++" u16 SeekRot(u16 cur, u16 tgt, f32 rate);
 extern f32 SeekLinearF(f32 cur, f32 tgt, f32 step);
 extern i32 NuSpecialExistsFn(nuhspecial_s *sp);
-numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
+extern "C" numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
 
 void FUN_0066cf90(WORLDINFO_s *world) {
     TELEPORT *t = world->teleports;

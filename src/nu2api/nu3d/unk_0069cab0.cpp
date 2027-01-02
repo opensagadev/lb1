@@ -27,7 +27,7 @@ char ShaderLexicalClasses[256] = {0};
 
 static f32 NuSinApprox(i32 angle);
 static f32 NuCosApprox(i32 angle);
-float NuRandFloatSeeded(unsigned int *seed);
+extern "C" float NuRandFloatSeeded(unsigned int *seed);
 
 extern "C" NUCAMERA global_camera;
 

@@ -1581,7 +1581,7 @@ void Player_ToggleCharacter(GameObject_s *object, i32 direction, i32 sound);
 struct GIZMOPICKUP_s;
 GIZMOPICKUP_s *GizmoPickups_Collide(WORLDINFO_s *world, GameObject_s *object, i32 unused);
 struct nugscn_s;
-i16 NuPortalWhichRoom(nugscn_s *scene, nuvec_s *position);
+extern "C" i16 NuPortalWhichRoom(nugscn_s *scene, nuvec_s *position);
 struct Unk4b7950Arg;
 struct Unk4d9290;
 struct LgoObj;

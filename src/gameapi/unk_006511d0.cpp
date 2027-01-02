@@ -65,11 +65,11 @@ extern LEVELDATA_s *STATUS_LDATA;
 void BackDrop_ResetColours(void);
 
 void *GameBufferAlloc(variptr_u *buf, variptr_u *buf_end, i32 size);
-NUFPAR *NuFParCreate(char *filename);
-i32 NuFParGetLine(NUFPAR *parser);
-i32 NuFParGetWord(NUFPAR *parser);
-f32 NuFParGetFloat(NUFPAR *parser);
-void NuFParDestroy(NUFPAR *parser);
+extern "C" NUFPAR *NuFParCreate(char *filename);
+extern "C" i32 NuFParGetLine(NUFPAR *parser);
+extern "C" i32 NuFParGetWord(NUFPAR *parser);
+extern "C" f32 NuFParGetFloat(NUFPAR *parser);
+extern "C" void NuFParDestroy(NUFPAR *parser);
 
 static void FUN_00651300(NUFPAR *parser, u8 *out, i32 value) {
     if (NuFParGetWord(parser) != 0) {

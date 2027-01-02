@@ -846,8 +846,8 @@ struct PuzzleSys {
 
 extern nuvec_s v001;
 void NuMtxSetRotationX(numtx_s *m, i32 a);
-void NuMtxRotateY(numtx_s *m, i32 a);
-void NuMtxTranslate(numtx_s *m, nuvec_s *v);
+extern "C" void NuMtxRotateY(numtx_s *m, i32 a);
+extern "C" void NuMtxTranslate(numtx_s *m, nuvec_s *v);
 void NuMtxPreTranslate(numtx_s *m, nuvec_s *t);
 void NuMtxPreScaleVU0(numtx_s *m, nuvec_s *s);
 void NuMtxPreScaleU(numtx_s *m, f32 s);

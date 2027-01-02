@@ -159,7 +159,7 @@ i32 List00430f60Add(List00430f60 *l, Src00430f60 *src) {
 #include "../nu2api/numath/nuvec.h"
 struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
-void NuVecMtxRotate(nuvec_s *out, nuvec_s *v, numtx_s *m);
+extern "C" void NuVecMtxRotate(nuvec_s *out, nuvec_s *v, numtx_s *m);
 void NuMtxPreRotateZ(numtx_s *m, i32 angle);
 void AddPartDebris(partdebrissys_s *sys, i32 index, nuvec_s *position);
 

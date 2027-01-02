@@ -34,10 +34,10 @@ static void SockParBATMAN_two_player_only(NUFPAR *parser, void *ctx) {
     }
 }
 
-i32 NuFParGetWord(NUFPAR *parser);
+extern "C" i32 NuFParGetWord(NUFPAR *parser);
 i32 NuFParPushComCTX(NUFPAR *parser, void *commands);
 i32 NuFParInterpretWordCTX(NUFPAR *parser, void *ctx);
-void NuFParPopCom(NUFPAR *parser);
+extern "C" void NuFParPopCom(NUFPAR *parser);
 
 void FUN_004159b0(NUFPAR *parser, void *ctx) {
     if (ctx != 0) {

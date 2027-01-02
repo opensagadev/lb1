@@ -408,10 +408,10 @@ void FUN_005d83d0(void) {
     g_unk00ac5f58 = 0;
     g_unk00ac5f5c = b;
 }
-struct numtl_s *NuMtlCreate3D(i32 count);
+extern "C" struct numtl_s *NuMtlCreate3D(i32 count);
 struct numtl_s;
-void NuMtlUpdate(numtl_s *mtl);
-int NuTexRead(char *path, struct Unk6e6030Tex **cursor, void *buf_end);
+extern "C" void NuMtlUpdate(numtl_s *mtl);
+extern "C" int NuTexRead(char *path, struct Unk6e6030Tex **cursor, void *buf_end);
 
 void FUN_005d8460(u32 *cursor, void *tex, char *path) {
     g_unk00ac5f50 = (Unk5d83d0B *)((*cursor + 3) & 0xfffffffc);

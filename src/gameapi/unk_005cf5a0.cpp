@@ -487,8 +487,8 @@ extern i32 g_unk0095f474;
 extern i16 g_unk009609bc;
 f32 *AnimPlaying(ANIMPACKET_s *packet, i32 animation, i32 target, i32 source);
 extern "C" void NuVecRotateY(nuvec_s *v, nuvec_s *v0, i32 a);
-void NuVecAdd(nuvec_s *out, nuvec_s *a, nuvec_s *b);
-void NuVecSub(nuvec_s *out, nuvec_s *a, nuvec_s *b);
+extern "C" void NuVecAdd(nuvec_s *out, nuvec_s *a, nuvec_s *b);
+extern "C" void NuVecSub(nuvec_s *out, nuvec_s *a, nuvec_s *b);
 
 u64 Cheats_CheckFlags(u64 flags);
 void FUN_005d79f0(NUVEC *points, f32 duration, u32 colour, struct Unk5d7ec0Node **handle, i32 mode, void *owner);

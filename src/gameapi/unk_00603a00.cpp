@@ -55,12 +55,12 @@ void *GameBufferAlloc(variptr_u *buf, variptr_u *buf_end, i32 size);
 extern "C" void NuListAppend(NULISTHDR *list, NULISTLNK *node);
 extern "C" void NuListRemove(NULISTHDR *list, NULISTLNK *node);
 void NuSpecialSetNoVisiTest(nuhspecial_s *special, i32 enabled);
-i32 NuSpecialGetVisibilityFn(nuhspecial_s *sp);
+extern "C" i32 NuSpecialGetVisibilityFn(nuhspecial_s *sp);
 extern "C" void NuSpecialSetVisibility(nuhspecial_s *sp, i32 visible);
-struct numtx_s *NuSpecialGetMtx(nuhspecial_s *sp);
+extern "C" struct numtx_s *NuSpecialGetMtx(nuhspecial_s *sp);
 void NuSpecialSetDrawMtx(nuhspecial_s *sp, struct numtx_s *mtx);
 f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height, i32 terrain_mask);
-numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
+extern "C" numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
 nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp);
 i32 NuSpecialDrawAt(nuhspecial_s *sp, numtx_s *mtx);
 i32 MatrixReflection(numtx_s *mtx, i32 axis, f32 plane, f32 y, numtx_s *out);
@@ -274,10 +274,10 @@ void GameAnimSet_GetFrameRangeUnk00603e70(GAMEANIMSET *set) {
 }
 
 i32 NuSpecialExistsFn(nuhspecial_s *sp);
-nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp);
+extern "C" nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp);
 i32 NuSpecialGetNoVisiTestFn(nuhspecial_s *sp);
 f32 NuSpecialGetAnimEndFrame(nuhspecial_s *sp);
-char *NuSpecialGetName(nuhspecial_s *sp);
+extern "C" char *NuSpecialGetName(nuhspecial_s *sp);
 void Unk_006039f0(char *name);
 
 GAMEANIMOBJ *GameAnimSet_AddObject(GAMEANIMSET *set, nuhspecial_s *sp, f32 start, f32 end, i32 append, i32 update_range) {

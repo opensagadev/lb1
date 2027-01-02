@@ -1310,7 +1310,7 @@ static void FUN_0048e510(PART_s *obj) {
 
 struct nugscn_s;
 struct nugscn_s;
-i16 NuPortalWhichRoom(nugscn_s *scene, nuvec_s *position);
+extern "C" i16 NuPortalWhichRoom(nugscn_s *scene, nuvec_s *position);
 
 // from saga-pc legogame/gizmopickup.cpp (PartStop_Coin)
 void FUN_0048e620(PART_s *part) {

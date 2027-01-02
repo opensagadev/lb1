@@ -197,7 +197,7 @@ void GizSpecial_SetVisibility(GIZMO *gizmo, i32 visibility) {
     }
 }
 
-nuvec_s *NuSpecialGetPos(nuhspecial_s *sp);
+extern "C" nuvec_s *NuSpecialGetPos(nuhspecial_s *sp);
 GIZMO *GizmoFindByName(GIZMOSYS_s *gizmo_sys, i32 type_id, char *name);
 
 nuvec_s *GizSpecial_GetPos(GIZMO *gizmo) {

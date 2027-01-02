@@ -1688,7 +1688,7 @@ void Unk_006e6010(void) {
 void Unk_006e6020(void) {
 }
 
-int NuTexRead(char *path, Unk6e6030Tex **cursor, void *buf_end) {
+extern "C" int NuTexRead(char *path, Unk6e6030Tex **cursor, void *buf_end) {
     char buf[0x400];
     if (*path == 0) {
         return 0;
@@ -1744,15 +1744,15 @@ i32 Unk_006e61e0(void) {
     return 0;
 }
 
-int NuTexUnk006e61f0(i32 unused0, i32 unused1) {
+extern "C" int NuTexUnk006e61f0(i32 unused0, i32 unused1) {
     return 0;
 }
 
-int NuTexUnk006e6200(i32 unused) {
+extern "C" int NuTexUnk006e6200(i32 unused) {
     return -1;
 }
 
-void NuTexUnk006e6210(i32 unused) {
+extern "C" void NuTexUnk006e6210(i32 unused) {
 }
 
 extern IDirect3DBaseTexture9 *g_LegoEnvTexture;
@@ -2150,7 +2150,7 @@ void NuTexUnk006e6b70() {
     g_nutex_029dbbdc = 0;
 }
 
-float NuRandFloatSeeded(unsigned int *seed);
+extern "C" float NuRandFloatSeeded(unsigned int *seed);
 
 // The fields of NUMTL the water table update reads.
 struct WaterMaterial {
@@ -2741,8 +2741,8 @@ static i32 NuQFntMapAdd(VUCHARIDX *map, i32 slot, u16 unicode, u16 index) {
     return slot + 1;
 }
 
-struct numtl_s *NuMtlCreateEx(i32 count, u32 plane);
-void NuMtlUpdate(struct numtl_s *mtl);
+extern "C" struct numtl_s *NuMtlCreateEx(i32 count, u32 plane);
+extern "C" void NuMtlUpdate(struct numtl_s *mtl);
 i32 NuTexGetWidth(i32 tex_id);
 i32 NuTexGetHeight(i32 tex_id);
 

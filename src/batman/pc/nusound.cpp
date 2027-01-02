@@ -183,7 +183,7 @@ void Unk_00533d60(void *mtx) {
     g_unk009e5e20 = mtx;
 }
 
-void *FUN_00533d70(void) {
+extern "C" void *FUN_00533d70(void) {
     return g_unk009e5e20 ? g_unk009e5e20 : ((char *)&global_camera);
 }
 
@@ -1043,8 +1043,8 @@ struct UnkNuSoundInitParam {
 };
 struct UnkNuSoundChannel;
 
-void FUN_00534c70(int a, int b, int c);
-void FUN_00534c70(int a, int b, int c);
+extern "C" void FUN_00534c70(int a, int b, int c);
+extern "C" void FUN_00534c70(int a, int b, int c);
 
 DWORD WINAPI FUN_00534de0(LPVOID p);
 DWORD WINAPI FUN_00534de0(LPVOID p);
@@ -1057,7 +1057,7 @@ static void PCSoundFailure(...) {
     *out = 0;
 }
 
-void FUN_00534c70(int a, int b, int c) {
+extern "C" void FUN_00534c70(int a, int b, int c) {
     char appdir[0x800];
     char path[0x800];
     int i;
@@ -1219,7 +1219,7 @@ static __declspec(noinline) void NuSoundUnk00535250(int *a, int *b) {
 }
 
 // Only the first two parameters are used; the rest match the callers.
-void NuSoundUnk00535280(int chan, int vol, int p3, int p4, float p5, int p6, float p7, float p8, int p9) {
+extern "C" void NuSoundUnk00535280(int chan, int vol, int p3, int p4, float p5, int p6, float p7, float p8, int p9) {
     if (!((Unk534540Obj *)&g_nuSoundMgr)->FUN_00534580(chan)) {
         return;
     }
@@ -1232,11 +1232,11 @@ void NuSoundUnk00535280(int chan, int vol, int p3, int p4, float p5, int p6, flo
     }
 }
 
-void NuSoundUnk00535300(int p1, int p2, int p3, int p4, float p5, int p6, float p7, float p8) {
+extern "C" void NuSoundUnk00535300(int p1, int p2, int p3, int p4, float p5, int p6, float p7, float p8) {
     NuSoundUnk00535280(p1, p2, p3, p4, p5, p6, p7, p8, 0);
 }
 
-void NuSoundUnk00535340(const float *pos, int chan, int vol, int p4, int p5, float p6, int p7, float p8, float p9, int p10) {
+extern "C" void NuSoundUnk00535340(const float *pos, int chan, int vol, int p4, int p5, float p6, int p7, float p8, float p9, int p10) {
     NUVEC local;
     if (((Unk534540Obj *)&g_nuSoundMgr)->FUN_00534580(chan) &&
         (pos < (const float *)&nusound_special_positions[1] || pos > (const float *)&nusound_special_positions[1] + 9 ||
@@ -1257,7 +1257,7 @@ void NuSoundUnk00535340(const float *pos, int chan, int vol, int p4, int p5, flo
     }
 }
 
-void NuSoundUnk00535450(int p1, int p2, int p3, int p4, int p5, float p6, int p7, float p8, float p9) {
+extern "C" void NuSoundUnk00535450(int p1, int p2, int p3, int p4, int p5, float p6, int p7, float p8, float p9) {
     NuSoundUnk00535340((const f32 *)p1, p2, p3, p4, p5, p6, p7, p8, p9, 0);
 }
 
@@ -1270,7 +1270,7 @@ static inline unsigned char Unk_00534de0Active(int i) {
     return 0;
 }
 
-void NuSoundPlay3dLoopSfx(const float *pos, int chan, int vol, int p4, int p5, float p6, int p7, float p8, float p9) {
+extern "C" void NuSoundPlay3dLoopSfx(const float *pos, int chan, int vol, int p4, int p5, float p6, int p7, float p8, float p9) {
     NUVEC local;
     int scaled_volume;
     int v;
@@ -1322,21 +1322,21 @@ int NuSound3StopStereoStream(int which) {
     return g_nuSoundObjs[which]->Stop();
 }
 
-int NuSound3ResumeStereoStream(int which) {
+extern "C" int NuSound3ResumeStereoStream(int which) {
     if (which) {
         which = 1;
     }
     return g_nuSoundObjs[which]->Unpause();
 }
 
-int NuSound3PauseStereoStream(int which) {
+extern "C" int NuSound3PauseStereoStream(int which) {
     if (which) {
         which = 1;
     }
     return g_nuSoundObjs[which]->Pause();
 }
 
-void NuSound3SetStreamVolume(int which, int vol) {
+extern "C" void NuSound3SetStreamVolume(int which, int vol) {
     if (which) {
         which = 1;
     }
@@ -1358,7 +1358,7 @@ int NuSoundGetStateUnk(int which) {
 }
 
 // Both calls are NuSoundGetStateUnk inlined.
-int NuSoundGetStereoStreamStatus(int flag) {
+extern "C" int NuSoundGetStereoStreamStatus(int flag) {
     if (flag == 0) {
         return NuSoundGetStateUnk(g_nuSoundUnk009e5de0);
     }
@@ -1465,7 +1465,7 @@ void NuSoundSetUnk009e5e18(int value) {
 
 static __declspec(noinline) void NuSoundUnk00535250(int *a, int *b);
 
-void NuSoundUnk00535340(const float *pos, int chan, int vol, int p4, int p5, float p6, int p7, float p8, float p9, int p10);
+extern "C" void NuSoundUnk00535340(const float *pos, int chan, int vol, int p4, int p5, float p6, int p7, float p8, float p9, int p10);
 
 extern "C" void *NuMemAllocFn(int size, const char *file, int line);
 void Unk_00533c20();
@@ -1479,7 +1479,7 @@ void Unk_00535930(void) {
 void Unk_00535940(void) {
 }
 
-void NuSoundUnk00535950(int value, int count) {
+extern "C" void NuSoundUnk00535950(int value, int count) {
     if (0) {
         // Something in this object calls these and the call is optimised out: the
         // original has a copy of each. Which function it is isn't known.
@@ -1514,10 +1514,10 @@ extern Unk5ctlEnt g_unk009e5e50[];
 void Unk_005359c0(void) {
 }
 
-void NuSound3SetSFXPitch(i32 pitch) {
+extern "C" void NuSound3SetSFXPitch(i32 pitch) {
 }
 
-void NuSound3FlushLoops(void) {
+extern "C" void NuSound3FlushLoops(void) {
 }
 
 void Unk_005359f0(void) {
@@ -1631,7 +1631,7 @@ bool FUN_00535bd0(void) {
     return g_unk009e5e28 != 0;
 }
 
-void NuSound3CancelCheckStereo(void) {
+extern "C" void NuSound3CancelCheckStereo(void) {
 }
 
 extern "C" void NuSoundStopStereo(int id) {
@@ -1682,7 +1682,7 @@ i32 Unk_00535d50(void) {
     return 0;
 }
 
-int NuSoundCreateReverbEffect(void *buffer, void *ptr) {
+extern "C" int NuSoundCreateReverbEffect(void *buffer, void *ptr) {
     return 0;
 }
 
@@ -1694,7 +1694,7 @@ i32 Unk_00535d80(void) {
     return 0;
 }
 
-int NuSoundParseReverbEffect(struct nufpar_s *parser, void *buffer, void *ptr) {
+extern "C" int NuSoundParseReverbEffect(struct nufpar_s *parser, void *buffer, void *ptr) {
     return 0;
 }
 
@@ -1904,7 +1904,7 @@ void FUN_00536060(int signal) {
     }
 }
 
-void NuSound3Update() {
+extern "C" void NuSound3Update() {
     if (g_nuSoundUnk009e5ddc) {
         if (g_nuSoundUnk009e5dd0 && g_nuSoundUnk009e5dd8) {
             memcpy((void *)g_nuSoundUnk009e5ddc, (void *)g_nuSoundUnk009e5dd0, g_nuSoundUnk009e5dd8 * 2);
@@ -1920,7 +1920,7 @@ void NuSound3Update() {
     }
 }
 
-void NuSoundMgrUnk00536120() {
+extern "C" void NuSoundMgrUnk00536120() {
     g_nuSoundObjs[0]->Stop();
     g_nuSoundObjs[1]->Stop();
     g_nuSoundMgr.Unk00535ea0();
@@ -1932,7 +1932,7 @@ void NuSoundMgrUnk00536140() {
     g_nuSoundMgr.Unk00535ea0();
 }
 
-void NuSound3StopSFX() {
+extern "C" void NuSound3StopSFX() {
     g_nuSoundMgr.Unk00535ea0();
 }
 

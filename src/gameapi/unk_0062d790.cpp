@@ -30,11 +30,11 @@ void Cheats_TurnOff(i32 cheat);
 
 #include "../nu2api/nufile/nufpar.h"
 #include <string.h>
-i32 NuFParGetWord(NUFPAR *parser);
-NUFPAR *NuFParCreate(char *filename);
-i32 NuFParGetLine(NUFPAR *parser);
-i32 NuFParGetInt(NUFPAR *parser);
-void NuFParDestroy(NUFPAR *parser);
+extern "C" i32 NuFParGetWord(NUFPAR *parser);
+extern "C" NUFPAR *NuFParCreate(char *filename);
+extern "C" i32 NuFParGetLine(NUFPAR *parser);
+extern "C" i32 NuFParGetInt(NUFPAR *parser);
+extern "C" void NuFParDestroy(NUFPAR *parser);
 i32 CharIDFromName(char *name);
 struct LEVELDATA_s;
 LEVELDATA_s *Level_FindByName(char *name, i32 *idx_out);

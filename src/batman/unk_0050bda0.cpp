@@ -289,7 +289,7 @@ struct Unk0050d330Mtx {
     f32 m[16];
 };
 
-numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
+extern "C" numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
 struct nuhspecial_s;
 struct GIZMOSYS_s;
 struct GIZMO_s;
@@ -361,7 +361,7 @@ extern GameObject_s *player;
 extern GameObject_s *player2;
 struct GIZBUILDIT_s;
 int IsByte71Two(struct GIZBUILDIT_s *p);
-nuvec_s *NuSpecialGetPos(nuhspecial_s *sp);
+extern "C" nuvec_s *NuSpecialGetPos(nuhspecial_s *sp);
 
 void FUN_0050cc30(WORLDINFO_s *world_) {
     i32 i;
@@ -806,7 +806,7 @@ struct Unk0050df70Obstacle {
     } *p34;
 };
 struct nuinstanim_s;
-nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp);
+extern "C" nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp);
 extern i32 obstacle_gizmotype_id;
 extern f32 LevTime[16];
 extern u32 g_unk009c91b0[2];
@@ -1714,7 +1714,7 @@ void Flight_Init(WORLDINFO *world) {
 extern i32 g_unk009c98b8;
 extern i32 g_unk00960c48;
 int NuSpecialExistsFn(nuhspecial_s *sp);
-struct nuvec_s *NuSpecialGetPos(struct nuhspecial_s *sp);
+extern "C" struct nuvec_s *NuSpecialGetPos(struct nuhspecial_s *sp);
 struct GIZTURRET_s *GizTurret_FindByName(struct GIZTURRETSYS_s *system, char *name);
 struct GIZMOBLOWUP_s;
 

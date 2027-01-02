@@ -107,7 +107,7 @@ void NuMtxGetXAxis(numtx_s *m, nuvec_s *axis);
 void NuMtxGetYAxis(numtx_s *m, nuvec_s *axis);
 void NuMtxGetZAxis(numtx_s *m, nuvec_s *axis);
 struct nuhspecial_s;
-NUMTX *NuSpecialGetDrawMtx(nuhspecial_s *special);
+extern "C" NUMTX *NuSpecialGetDrawMtx(nuhspecial_s *special);
 void NuSpecialSetDrawMtx(nuhspecial_s *special, NUMTX *mtx);
 
 extern nuvec_s v010;
@@ -648,7 +648,7 @@ extern "C" void *memset(void *, int, unsigned int);
 void EvalAnim(nuhspecial_s *special, f32 frame, numtx_s *matrix, i32 flags);
 struct nugscn_s;
 struct nuvec_s;
-i16 NuPortalWhichRoom(nugscn_s *scene, nuvec_s *pos);
+extern "C" i16 NuPortalWhichRoom(nugscn_s *scene, nuvec_s *pos);
 
 void GizBuildit_Reset(GIZBUILDIT *buildit, WORLDINFO_s *world) {
     buildit->active = 1;
@@ -1258,9 +1258,9 @@ void GizmoBuildit_Activate(GIZMO *gizmo, i32 active) {
     }
 }
 
-nuvec_s *NuSpecialGetPos(nuhspecial_s *special);
+extern "C" nuvec_s *NuSpecialGetPos(nuhspecial_s *special);
 nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *special);
-NUMTX *NuSpecialGetMtx(nuhspecial_s *special);
+extern "C" NUMTX *NuSpecialGetMtx(nuhspecial_s *special);
 extern "C" void NuSpecialSetVisibility(nuhspecial_s *special, i32 visible);
 i32 NuSpecialGetOnScreenFn(nuhspecial_s *special);
 void NuSpecialUpdate(nuhspecial_s *special);

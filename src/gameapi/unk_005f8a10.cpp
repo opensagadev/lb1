@@ -454,11 +454,11 @@ void CopyTables_005f9550(u8 **cursor) {
 
 struct nufpar_s;
 nufpar_s *NuFParCreateMem(char *name, char *buffer, i32 size);
-int NuFParGetLine(nufpar_s *parser);
-int NuFParGetWord(nufpar_s *parser);
+extern "C" int NuFParGetLine(nufpar_s *parser);
+extern "C" int NuFParGetWord(nufpar_s *parser);
 struct nufpar_s;
-f32 NuFParGetFloat(nufpar_s *parser);
-void NuFParDestroy(nufpar_s *parser);
+extern "C" f32 NuFParGetFloat(nufpar_s *parser);
+extern "C" void NuFParDestroy(nufpar_s *parser);
 u32 SurfaceBit_FindByName(char *name);
 struct APIDEBRISSYS_s;
 i32 FindGameDebris(APIDEBRISSYS_s *page, char *name);

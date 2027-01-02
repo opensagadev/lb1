@@ -363,7 +363,7 @@ void NuStrCat(char *dst, const char *src);
 int NuStrCpy(char *dst, const char *src);
 char *NuStrRChr(char *s, char c);
 int NuStrICmp(const char *a, const char *b);
-int NuStrNICmp(const char *a, const char *b, int n);
+extern "C" int NuStrNICmp(const char *a, const char *b, int n);
 int NuStrLen(const char *s);
 char *NuStrStr(char *haystack, const char *needle);
 int NuStrCmp(const char *a, const char *b);

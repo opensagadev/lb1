@@ -98,7 +98,7 @@ void FUN_004e2810(PLAYERITEMTYPE_s *desc, PART_s *target, GameObject_s *owner) {
 
 struct Unk5f2850Set;
 WORLDINFO_s *WorldInfo_CurrentlyActive(void);
-f32 NuFmin(f32 a, f32 b);
+extern "C" f32 NuFmin(f32 a, f32 b);
 i32 FUN_0073c960(f32 v);
 void Unk_005f2850(Unk5f2850Set *set, f32 *pos, f32 r, u32 color);
 u32 FUN_005f2a30(int idx);

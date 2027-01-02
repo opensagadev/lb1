@@ -31,7 +31,7 @@ static SHOVE_SYSTEM ShoveSystem = {0};
 static f32 NuFabs(f32 f);
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
-numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
+extern "C" numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
 
 void NuSpecialGetRadius(nuhspecial_s *sp, nuvec_s *center, float *radius);
 

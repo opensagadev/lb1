@@ -1567,7 +1567,7 @@ struct __declspec(align(16)) BoxCorner {
 extern const u16 cubeEdgeIndices[12][2];
 struct InitMtl;
 extern InitMtl *g_unk029e2c5c;
-void NuVecMtxTransform(nuvec_s *out, nuvec_s *v, numtx_s *m);
+extern "C" void NuVecMtxTransform(nuvec_s *out, nuvec_s *v, numtx_s *m);
 
 void FUN_0071c330(NUVEC *min, NUVEC *max, numtx_s *matrix, u32 colour) {
     BoxCorner corners[8];

@@ -221,7 +221,7 @@ extern const f32 g_unk0085d328;
 
 extern SUIT_s *Unk_FindItemByByte19(char key);
 extern "C" void NewTerrPlatformsOff(void);
-void NuVecRotateZ(nuvec_s *out, nuvec_s *in, i32 a);
+extern "C" void NuVecRotateZ(nuvec_s *out, nuvec_s *in, i32 a);
 void FindAnglesZX(nuvec_s *normal, u16 *x_rotation, u16 *z_rotation);
 f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height, i32 terrain_mask);
 void FUN_0063e230(void *c, RTL_DATA *b, void *a);
@@ -670,7 +670,7 @@ struct Unk4f1a00Blowup {
 };
 
 void FUN_0063de00(RTL_DATA *a, f32 b);
-int NuSpecialGetVisibilityFn(nuhspecial_s *sp);
+extern "C" int NuSpecialGetVisibilityFn(nuhspecial_s *sp);
 
 static void Signals_Draw(void *world, void *unused, f32 dt) {
     WORLDINFO_s *w = (WORLDINFO_s *)world;

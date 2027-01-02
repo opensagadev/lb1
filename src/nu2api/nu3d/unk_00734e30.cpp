@@ -44,15 +44,15 @@ extern "C" void NuScratchRelease(void);
 struct nuanimbuff_s;
 struct numtx_s;
 
-void NuMtxMulVU0(NUMTX *result, NUMTX *left, NUMTX *right);
+extern "C" void NuMtxMulVU0(NUMTX *result, NUMTX *left, NUMTX *right);
 extern NUMTX numtx_identity;
 struct PrimMtl;
 
 extern "C" f32 NuVecNorm(NUVEC *out, NUVEC *v);
 
-void NuVecMtxRotate(NUVEC *out, NUVEC *v, NUMTX *m);
-void NuVecScale(NUVEC *out, NUVEC *v, float s);
-void NuVecAdd(NUVEC *out, NUVEC *a, NUVEC *b);
+extern "C" void NuVecMtxRotate(NUVEC *out, NUVEC *v, NUMTX *m);
+extern "C" void NuVecScale(NUVEC *out, NUVEC *v, float s);
+extern "C" void NuVecAdd(NUVEC *out, NUVEC *a, NUVEC *b);
 extern "C" NUCAMERA global_camera;
 
 extern i32 g_unk009a6214;
@@ -129,7 +129,7 @@ extern "C" void NuMtlUpdatePS(numtl_s *material);
 extern NuShadowLightManagerUnk nuspecial_shadow_manager;
 
 extern "C" float NuVecNorm(nuvec_s *out, nuvec_s *v);
-void NuVecMtxTransform(nuvec_s *out, nuvec_s *v, numtx_s *m);
+extern "C" void NuVecMtxTransform(nuvec_s *out, nuvec_s *v, numtx_s *m);
 
 #include "../numath/numtx.h"
 #include "nucamera.h"
@@ -168,7 +168,7 @@ typedef void (*ANI3_ROOT_CALLBACK)(NUMTX *, void *, NUVEC *, NUVEC *, NUVEC *, f
 
 // TCS layout, from saga-pc nu2api/nu3d/nu3d_includes.h
 
-extern void NuRndrEndScene(void);
+extern "C" void NuRndrEndScene(void);
 void NuRndrEndScene(void);
 
 typedef struct state_anim_s STATE_ANIM;
@@ -182,7 +182,7 @@ class NuPostFilterGen;
 void NuVec4MtxTransform(nuvec4_s *out, const nuvec_s *v, const numtx_s *m);
 
 struct Src007396f0;
-void NuVecMtxRotate(nuvec_s *out, nuvec_s *v, numtx_s *m);
+extern "C" void NuVecMtxRotate(nuvec_s *out, nuvec_s *v, numtx_s *m);
 
 struct NuTexMat16;
 void NuMovieGrabClear(u32 flags, u32 color, f32 z);
@@ -298,15 +298,15 @@ struct Unk006f5040State;
 struct Unk728000Obj;
 
 void NuDisplayListLinkItems(Unk006f16a0Item *item, i32 count);
-i32 NuCameraClipTestExtents(NUVEC *min, NUVEC *max, NUMTX *world, f32 far_clip, i32 clip_screen);
+extern "C" i32 NuCameraClipTestExtents(NUVEC *min, NUVEC *max, NUMTX *world, f32 far_clip, i32 clip_screen);
 void FUN_006f4d30(PartList_s *list_in, void *global_in);
 void Unk_006f5040(Unk006f5040List *list, Unk006f5040State *src);
 void FUN_00703ee0(char *a);
 void WindShear(NUMTX *output, NUMTX *input, i32 wind_scale, i32 wind_speed);
 f32 DisplaySceneDistanceFadePC(f32 distance, f32 start, f32 end);
 Unk728000Obj *FUN_00728000(Unk728000Obj *a, void *b);
-void NuVecAdd(nuvec_s *out, nuvec_s *a, nuvec_s *b);
-void NuVecScale(nuvec_s *out, nuvec_s *v, float s);
+extern "C" void NuVecAdd(nuvec_s *out, nuvec_s *a, nuvec_s *b);
+extern "C" void NuVecScale(nuvec_s *out, nuvec_s *v, float s);
 float NuVecDistSqr(nuvec_s *a, nuvec_s *b, nuvec_s *d);
 
 extern int nuspecial_clip_state;
@@ -719,7 +719,7 @@ i32 NuSpecialDrawSmoothSkinDwa(nuhspecial_s *special, numtx_s *skin_matrices, nu
 
 void NuDisplaySceneRndr(struct nudisplay_list_s *);
 
-void NuMtxMul(numtx_s *m, numtx_s *m0, numtx_s *m1);
+extern "C" void NuMtxMul(numtx_s *m, numtx_s *m0, numtx_s *m1);
 void *NuRndrGobj(void *object, numtx_s *matrix);
 
 i32 NuSpecialDrawWith(nuhspecial_s *special, NUMTX *matrix) {

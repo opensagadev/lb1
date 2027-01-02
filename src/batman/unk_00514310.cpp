@@ -358,18 +358,18 @@ extern char *g_shopIconNames[7];
 extern char **TTab;
 extern i16 g_unk009cc704;
 
-void NuMtlUpdate(numtl_s *mtl);
+extern "C" void NuMtlUpdate(numtl_s *mtl);
 void NuGScnRemove(nugscn_s *scene);
-nuvec_s *NuSpecialGetPos(nuhspecial_s *sp);
+extern "C" nuvec_s *NuSpecialGetPos(nuhspecial_s *sp);
 void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 extern i32 g_unk009ce698;
 
-i32 NuFParGetWord(NUFPAR *parser);
-NUFPAR *NuFParCreate(char *filename);
-i32 NuFParPushCom(NUFPAR *parser, void *commands);
-i32 NuFParGetLine(NUFPAR *parser);
-i32 NuFParInterpretWord(NUFPAR *parser);
-void NuFParDestroy(NUFPAR *parser);
+extern "C" i32 NuFParGetWord(NUFPAR *parser);
+extern "C" NUFPAR *NuFParCreate(char *filename);
+extern "C" i32 NuFParPushCom(NUFPAR *parser, void *commands);
+extern "C" i32 NuFParGetLine(NUFPAR *parser);
+extern "C" i32 NuFParInterpretWord(NUFPAR *parser);
+extern "C" void NuFParDestroy(NUFPAR *parser);
 static void Unk_00514300(...); // empty in the release build
 
 extern ShopComputer *g_unk009ce618; // the shop computer being parsed

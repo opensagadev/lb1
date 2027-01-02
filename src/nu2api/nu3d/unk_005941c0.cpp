@@ -152,7 +152,7 @@ struct NuFileDevice_s {
 };
 struct NUFILEDEVICE *NuFileGetDeviceFromPath(char *path);
 extern NuFileDevice_s *g_unk0099e288; // default file device
-void NuMtlUpdate(numtl_s *mtl);
+extern "C" void NuMtlUpdate(numtl_s *mtl);
 struct nunativetex_s;
 i32 NuTexRegisterDimensions(nunativetex_s *tex); // texture -> tid
 i32 NuSoundGetUnk009e6b48(void);                 // the DirectSound object

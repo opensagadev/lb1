@@ -15,7 +15,7 @@ f32 NuVecMag(nuvec_s *v) {
     return NuFsqrt(sqr);
 }
 
-f32 NuVecDist(nuvec_s *v0, nuvec_s *v1, nuvec_s *d) {
+extern "C" f32 NuVecDist(nuvec_s *v0, nuvec_s *v1, nuvec_s *d) {
     nuvec_s dist;
     if (d) {
         NuVecSub(d, v0, v1);
@@ -335,9 +335,9 @@ f32 NuVecDot(NUVEC *a, NUVEC *b);
 
 // from saga-pc nu2api/numath_includes.cpp
 
-void NuVecScale(NUVEC *dst, NUVEC *src, f32 scale);
+extern "C" void NuVecScale(NUVEC *dst, NUVEC *src, f32 scale);
 
-void NuVecAdd(NUVEC *dst, const NUVEC *a, const NUVEC *b);
+extern "C" void NuVecAdd(NUVEC *dst, NUVEC *a, NUVEC *b);
 
 f32 NuVecDistSqr(NUVEC *v0, NUVEC *v1, NUVEC *delta);
 

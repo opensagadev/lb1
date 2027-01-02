@@ -92,7 +92,7 @@ void NuFParSetPos(NUFPAR *parser, NUFPARPOS *position) {
     }
 }
 
-i32 NuFParPushCom(NUFPAR *parser, void *commands) {
+extern "C" i32 NuFParPushCom(NUFPAR *parser, void *commands) {
     if (parser->command_pos >= 7) {
         return -1;
     }
@@ -132,7 +132,7 @@ i32 NuFParPushComCTX2(NUFPAR *parser, void *commands, void *commands2) {
     return parser->command_pos;
 }
 
-void NuFParPopCom(NUFPAR *parser) {
+extern "C" void NuFParPopCom(NUFPAR *parser) {
     if (parser->command_pos >= 0) {
         parser->command_pos--;
     }
@@ -240,7 +240,7 @@ int NuFParGetWordW(NUFPAR *parser) {
     return len;
 }
 
-int NuFParGetWord(NUFPAR *parser) {
+extern "C" int NuFParGetWord(NUFPAR *parser) {
     int len;
     int in_quoted_text;
     int found_quotes = 0;
@@ -304,7 +304,7 @@ int NuFParGetWord(NUFPAR *parser) {
     return len;
 }
 
-f32 NuFParGetFloat(NUFPAR *parser) {
+extern "C" f32 NuFParGetFloat(NUFPAR *parser) {
     char buf[64];
 
     NuFParGetWord(parser);
@@ -385,7 +385,7 @@ void NuFParGetOptionalInt(NUFPAR *parser, i32 *value) {
     }
 }
 
-i32 NuFParGetInt(NUFPAR *parser) {
+extern "C" i32 NuFParGetInt(NUFPAR *parser) {
     char buf[64];
 
     NuFParGetWord(parser);
@@ -445,7 +445,7 @@ float NuFParGetFloatRDP(NUFPAR *parser) {
     return 0.0f;
 }
 
-i32 NuFParInterpretWord(NUFPAR *parser) {
+extern "C" i32 NuFParInterpretWord(NUFPAR *parser) {
     char buffer[64];
     i32 index;
     NUFPCOMJMP *commands;
@@ -540,7 +540,7 @@ void NuFParSuspend(NUFPAR *parser) {
     parser->file_handle = 0;
 }
 
-void NuFParDestroy(nufpar_s *p_) {
+extern "C" void NuFParDestroy(nufpar_s *p_) {
     NuPadUnk006dd580 *p = (NuPadUnk006dd580 *)p_;
     p->a = 0;
     NuFileClose(p->b);
@@ -679,7 +679,7 @@ int NuFParGetLineW(NUFPAR *parser) {
     } while (1);
 }
 
-int NuFParGetLine(NUFPAR *parser) {
+extern "C" int NuFParGetLine(NUFPAR *parser) {
     char c;
     int len;
     int at_end_of_line;
@@ -808,7 +808,7 @@ NUFPAR *NuFParOpen(int file_handle) {
     return parser;
 }
 
-NUFPAR *NuFParCreate(char *filename) {
+extern "C" NUFPAR *NuFParCreate(char *filename) {
     int file_handle;
 
     if (NuFileExists(filename)) {

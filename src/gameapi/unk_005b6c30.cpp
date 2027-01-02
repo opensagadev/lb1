@@ -314,9 +314,9 @@ nuvec_s *GizmoObstacle_GetPos(GIZMO *gizmo) {
 }
 
 int NuSpecialExistsFn(nuhspecial_s *sp);
-i32 NuSpecialGetInstanceix(nuhspecial_s *sp);
+extern "C" i32 NuSpecialGetInstanceix(nuhspecial_s *sp);
 extern "C" i32 FindPlatInst(i32 instance);
-i16 NuPortalWhichRoom(struct nugscn_s *scene, NUVEC *position);
+extern "C" i16 NuPortalWhichRoom(struct nugscn_s *scene, NUVEC *position);
 i32 GameAnimSet_GetAveragePos(GAMEANIMSET_s *set, nuvec_s *out, i32 a, i32 b, i32 c);
 void GameAnimSet_EvaluateState(GAMEANIMSET_s *set);
 i32 GameAnimSet_GetCentreAndRadius(GAMEANIMSET_s *set, nuvec_s *pos, f32 *radius, f32 *a, i32 b, i32 c, i32 d);

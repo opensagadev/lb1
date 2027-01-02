@@ -16,9 +16,9 @@
 #include "shadowmtl_unk.h"
 #include "timer_unk.h"
 
-numtl_s *NuMtlCreate3D(i32 count);
-int NuTexRead(char *path, struct Unk6e6030Tex **cursor, void *buf_end);
-void NuMtlUpdate(numtl_s *mtl);
+extern "C" numtl_s *NuMtlCreate3D(i32 count);
+extern "C" int NuTexRead(char *path, struct Unk6e6030Tex **cursor, void *buf_end);
+extern "C" void NuMtlUpdate(numtl_s *mtl);
 struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
 i32 g_unk00963e54 = 1;

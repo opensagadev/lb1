@@ -278,7 +278,7 @@ i32 NuSpecialTestAnim(nuhspecial_s *special) {
     return 0;
 }
 
-nuvec_s *NuSpecialGetPos(nuhspecial_s *sp) {
+extern "C" nuvec_s *NuSpecialGetPos(nuhspecial_s *sp) {
     if (sp->display_special) {
         return (nuvec_s *)&sp->display_special->instance_mtx.m30;
     }
@@ -308,7 +308,7 @@ nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp) {
     return 0;
 }
 
-numtx_s *NuSpecialGetMtx(nuhspecial_s *sp) {
+extern "C" numtx_s *NuSpecialGetMtx(nuhspecial_s *sp) {
     if (sp->display_special != 0) {
         return (numtx_s *)sp->display_special;
     }
@@ -338,7 +338,7 @@ void NuSpecialSetAppData(nuhspecial_s *sp, void *data) {
     }
 }
 
-char *NuSpecialGetName(nuhspecial_s *sp) {
+extern "C" char *NuSpecialGetName(nuhspecial_s *sp) {
     if (sp == 0) {
         return 0;
     }
@@ -499,7 +499,7 @@ int NuSpecialGetCollision(nuhspecial_s *sp) {
     return 0;
 }
 
-int NuSpecialGetVisibilityFn(nuhspecial_s *sp) {
+extern "C" int NuSpecialGetVisibilityFn(nuhspecial_s *sp) {
     if (sp->scene) {
         if (sp->special) {
             return sp->special->instance->flags & 1;
@@ -611,7 +611,7 @@ void NuSpecialGetNext(nuhspecial_s *special) {
 }
 
 // from saga-pc nu2api/nu3d_includes.cpp
-i32 NuSpecialGetInstanceix(nuhspecial_s *handle) {
+extern "C" i32 NuSpecialGetInstanceix(nuhspecial_s *handle) {
     i32 i;
     if (handle->special != NULL) {
         for (i = 0; i < handle->scene->num_instances; ++i) {
@@ -730,7 +730,7 @@ float NuSpecialGetOriginRadius(nuhspecial_s *sp) {
     return NuVecMag(&sp->display_special->center) + sp->display_special->radius;
 }
 
-numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp) {
+extern "C" numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp) {
     nuinstanim_s *anim;
     if (sp->special) {
         anim = sp->special->instance->animation;
@@ -765,7 +765,7 @@ void NuSpecialSetInstanceMtx(nuhspecial_s *special, numtx_s *matrix) {
     }
 }
 
-i32 NuCameraClipTestExtents(nuvec_s *min, nuvec_s *max, numtx_s *world, f32 far_clip, i32 clip_screen);
+extern "C" i32 NuCameraClipTestExtents(nuvec_s *min, nuvec_s *max, numtx_s *world, f32 far_clip, i32 clip_screen);
 
 // from saga-pc nu2api/nu3d_includes.cpp
 i32 NuSpecialClipTestExtents(nuhspecial_s *special, numtx_s *matrix) {
@@ -776,7 +776,7 @@ i32 NuSpecialClipTestExtents(nuhspecial_s *special, numtx_s *matrix) {
     return NuCameraClipTestExtents(&special->display_special->min, &special->display_special->max, matrix, 0.0f, 0);
 }
 
-nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp) {
+extern "C" nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp) {
     nuinstanim_s *anim;
     if (sp->special) {
         return sp->special->instance->animation;
@@ -1155,7 +1155,7 @@ nugspline_s *NuSplineFind(nugscn_s *scene, char *name) {
     return 0;
 }
 
-int NuStrNICmp(const char *a, const char *b, int n);
+extern "C" int NuStrNICmp(const char *a, const char *b, int n);
 
 // from saga-pc nu2api/nu3d_includes.cpp
 i32 NuSplineFindAllSub(nugscn_s *scene, char *name, nugspline_s **results, i32 capacity) {

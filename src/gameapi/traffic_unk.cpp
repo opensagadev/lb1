@@ -75,9 +75,9 @@ static TRAFFICANIM_s *parse_trafficanim = 0;
 static TRAFFICANIM_s reference_trafficanim = {0};
 WORLDINFO_s *parse_worldinfo = 0;
 
-i32 NuFParGetWord(NUFPAR *parser);
-f32 NuFParGetFloat(NUFPAR *parser);
-char *NuSpecialGetName(nuhspecial_s *sp);
+extern "C" i32 NuFParGetWord(NUFPAR *parser);
+extern "C" f32 NuFParGetFloat(NUFPAR *parser);
+extern "C" char *NuSpecialGetName(nuhspecial_s *sp);
 i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *dest, char *name, i32 flags);
 
 void TrafficAnim_yoffset(NUFPAR *parser) {
@@ -100,10 +100,10 @@ struct TRAFFICSCENE_s {
 
 struct nuinstanim_s;
 struct nuhspecial_s;
-nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp);
-i32 NuFParPushCom(NUFPAR *parser, void *commands);
-i32 NuFParInterpretWord(NUFPAR *parser);
-void NuFParPopCom(NUFPAR *parser);
+extern "C" nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp);
+extern "C" i32 NuFParPushCom(NUFPAR *parser, void *commands);
+extern "C" i32 NuFParInterpretWord(NUFPAR *parser);
+extern "C" void NuFParPopCom(NUFPAR *parser);
 
 // The parse globals are file statics (Mac: local bss); as externs the count
 // byte was compared in memory and reloaded.
@@ -177,13 +177,13 @@ struct TMtx {
 };
 
 NUFPAR *NuFParCreateMem(char *name, char *buffer, i32 size);
-void NuFParDestroy(NUFPAR *parser);
-i32 NuFParGetLine(NUFPAR *parser);
+extern "C" void NuFParDestroy(NUFPAR *parser);
+extern "C" i32 NuFParGetLine(NUFPAR *parser);
 void *GameBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 void EvalAnim(nuhspecial_s *special, f32 frame, numtx_s *m, i32 flag);
 struct nugscn_s;
 struct nuvec_s;
-i16 NuPortalWhichRoom(nugscn_s *scene, nuvec_s *pos);
+extern "C" i16 NuPortalWhichRoom(nugscn_s *scene, nuvec_s *pos);
 extern "C" float NuAnimEndFrameOld(void *animation_data);
 
 void TrafficAnimSys_Configure(WORLDINFO_s *world, char *config) {

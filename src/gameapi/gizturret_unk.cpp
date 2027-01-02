@@ -377,14 +377,14 @@ struct TurretResetView {
 };
 
 i32 NuSpecialExistsFn(nuhspecial_s *sp);
-i32 NuSpecialGetInstanceix(nuhspecial_s *sp);
+extern "C" i32 NuSpecialGetInstanceix(nuhspecial_s *sp);
 extern "C" i32 FindPlatInst(i32 instance);
 struct nugscn_s;
 struct nuvec_s;
-i16 NuPortalWhichRoom(nugscn_s *scene, nuvec_s *pos);
+extern "C" i16 NuPortalWhichRoom(nugscn_s *scene, nuvec_s *pos);
 i32 GameAnimSet_GetAveragePos(GAMEANIMSET_s *set, nuvec_s *position, i32 a, i32 b, i32 c);
 void GameAnimSet_EvaluateState(GAMEANIMSET_s *set);
-numtx_s *NuSpecialGetMtx(nuhspecial_s *sp);
+extern "C" numtx_s *NuSpecialGetMtx(nuhspecial_s *sp);
 
 static void GizTurret_ResetState(TurretResetView *t, WORLDINFO_s *world) {
     TurretResetObj *object;
@@ -550,7 +550,7 @@ BoltTypeKw_s *BoltType_FindByID(i32 id, BTWorld_s *world);
 struct bolt_s;
 struct nuvec_s;
 bolt_s *Bolt_Add(struct BoltObj_s *owner, nuvec_s *position, numtx_s *matrix, i32 type_id, u32 hit_flags);
-numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
+extern "C" numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
 i32 NuSpecialGetOnScreenFn(nuhspecial_s *special);
 void NuSpecialUpdate(nuhspecial_s *special);
 f32 NuRandFloat(void);

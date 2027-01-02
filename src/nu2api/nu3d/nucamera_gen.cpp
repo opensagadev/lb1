@@ -117,7 +117,7 @@ typedef struct nuvisiboxtree_s { // size 0x1c
     NUVISIBOXTREENODE *nodes;    // 0x18
 } NUVISIBOXTREE;
 
-i32 NuCameraClipTestExtents(NUVEC *, NUVEC *, NUMTX *, f32, i32);
+extern "C" i32 NuCameraClipTestExtents(NUVEC *, NUVEC *, NUMTX *, f32, i32);
 
 f32 NuAtan2DAF(f32 dx, f32 dy);
 
@@ -271,7 +271,7 @@ void Unk_0072ef90(Unk0072e920Obj *obj, Unk0072ee10Anim *a1, f32 t1, Unk0072ee10A
 
 extern i32 g_unk029de988;
 
-void NuRndrEndScene(void) {
+extern "C" void NuRndrEndScene(void) {
     i32 scene_id = NuDisplayListAddRenderScene();
     currentScene.scene_id = scene_id;
     if (currentScene.dyn_light_count != 0 && scene_id != -1) {
@@ -1135,7 +1135,7 @@ void NuMtxCalcDebrisFaceOn(NUMTX *m) {
     m->m33 = 1.0f;
 }
 
-NUMTX *NuCameraGetMtx(void) {
+extern "C" NUMTX *NuCameraGetMtx(void) {
     return &global_camera.mtx;
 }
 

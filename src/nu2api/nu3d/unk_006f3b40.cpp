@@ -17,7 +17,7 @@
             (code) |= 4;                                                                                                                   \
     }
 
-i32 NuCameraClipTestExtents(NUVEC *min, NUVEC *max, NUMTX *world, f32 far_clip, i32 clip_screen) {
+extern "C" i32 NuCameraClipTestExtents(NUVEC *min, NUVEC *max, NUMTX *world, f32 far_clip, i32 clip_screen) {
     NUVEC corners[8];
     NUVEC transformed[8];
     u8 codes[8];
@@ -250,7 +250,7 @@ NUHGOBJ_EVAL *fun_00604b50(VARIPTR *buffer, char *name) {
 
 #define NUHGOBJ_POI_NO_JOINT 0xff
 
-void NuMtxMulVU0(NUMTX *result, NUMTX *left, NUMTX *right);
+extern "C" void NuMtxMulVU0(NUMTX *result, NUMTX *left, NUMTX *right);
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nu3d_pc_includes.cpp
@@ -419,9 +419,9 @@ struct MovieGrabThreads;
 extern MovieGrabThreads g_movieGrabThreads;
 
 extern Unk006f3fb0Out *g_nuInstSurfGeomUnk029f2ecc;
-void NuVecScale(NUVEC *out, NUVEC *v, f32 s);
-void NuVecAdd(NUVEC *out, NUVEC *a, NUVEC *b);
-void NuVecMtxTransform(NUVEC *out, NUVEC *v, NUMTX *m);
+extern "C" void NuVecScale(NUVEC *out, NUVEC *v, f32 s);
+extern "C" void NuVecAdd(NUVEC *out, NUVEC *a, NUVEC *b);
+extern "C" void NuVecMtxTransform(NUVEC *out, NUVEC *v, NUMTX *m);
 
 i32 NuMovieGrabRunThreads(i32 start, i32 end, i32 minsz, u32(__stdcall *)(void *));
 
@@ -529,7 +529,7 @@ extern u32 g_unk029dbc1c;
 
 struct GRAPHICS_RENDER_TEXTURE;
 
-void NuVecMtxTransform(NUVEC *out, NUVEC *v, NUMTX *m);
+extern "C" void NuVecMtxTransform(NUVEC *out, NUVEC *v, NUMTX *m);
 
 extern DebrisVertex *NuDebrisVertexData;
 extern i32 NuDebrisFrameVertexCount;

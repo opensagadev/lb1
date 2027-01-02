@@ -65,8 +65,8 @@ extern void *g_unk009cd988;
 extern i16 id_TWO_FACE_TRUCK;
 extern u16 id_POLICECHOPPERBOSS;
 i32 NuSpecialExistsFn(nuhspecial_s *special);
-numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *special);
-void NuMtxSetIdentity(numtx_s *m);
+extern "C" numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *special);
+extern "C" void NuMtxSetIdentity(numtx_s *m);
 extern void NuMtxGetTranslation(numtx_s *m, nuvec_s *t);
 extern "C" void NuSpecialSetVisibility(nuhspecial_s *special, i32 visible);
 GameObject_s *FindGameObject(i32 character_id, u32 required_flags, i32 alive_only, i32 vehicle_only, i32 non_level_only);
@@ -289,7 +289,7 @@ void Unk_00502e70(void) {
 }
 
 GameObject_s *GetNamedGameObject(AISYS_s *sys, char *name);
-i32 NuSpecialGetInstanceix(nuhspecial_s *handle);
+extern "C" i32 NuSpecialGetInstanceix(nuhspecial_s *handle);
 extern "C" i32 FindPlatInst(i32 instance);
 extern GameObject_s *g_unk009c8fd0[8];
 extern GIZMOBLOWUP_s *g_unk009c923c[9];
@@ -298,11 +298,11 @@ struct bolt_s;
 bolt_s *Bolt_Find(i32 type, nuvec_s *pos, void *owner);
 void FindAnglesXY(nuvec_s *direction, u16 *x_rotation, u16 *y_rotation);
 float SeekLinearF(float current, float target, float step);
-void NuVecSub(nuvec_s *out, nuvec_s *a, nuvec_s *b);
-void NuVecScale(nuvec_s *out, nuvec_s *v, float s);
+extern "C" void NuVecSub(nuvec_s *out, nuvec_s *a, nuvec_s *b);
+extern "C" void NuVecScale(nuvec_s *out, nuvec_s *v, float s);
 void FUN_004b5f50(WORLDINFO_s *world, GameObject_s *obj_, nuvec_s *a, nuvec_s *b, f32 prob);
 void NuSpecialGetRadius(nuhspecial_s *sp, nuvec_s *center, f32 *radius);
-f32 NuVecDist(nuvec_s *v0, nuvec_s *v1, nuvec_s *d);
+extern "C" f32 NuVecDist(nuvec_s *v0, nuvec_s *v1, nuvec_s *d);
 void GetUnk4b5ed0Pos(GameObject_s *obj, nuvec_s *out);
 void FUN_006921b0(numtx_s *m, i32 *a);
 extern f32 FRAMETIME;
@@ -510,7 +510,7 @@ void StreetsChase_D_Reset(WORLDINFO_s *world) {
 extern f32 FRAMETIME;
 extern WORLDINFO_s *WORLD;
 void NuMtxSetRotationX(numtx_s *m, i32 a);
-void NuMtxRotateY(numtx_s *m, i32 a);
+extern "C" void NuMtxRotateY(numtx_s *m, i32 a);
 extern "C" void AddVariableShotDebrisEffectTimed5(i32 effect_index, NUVEC *position, NUVEC *momentum, NUVEC *position_delta, i32 count,
                                                   f32 duration, NUMTX *emitter_orientation, NUMTX *particle_orientation,
                                                   u16 render_priority, i8 timed_flags);
@@ -570,7 +570,7 @@ struct PlayerView_0060cf80;
 extern GIZMOBLOWUP_s *g_unk009c923c[9];
 extern u16 id_WALKERSUIT;
 extern u32 g_unk0095e72c;
-f32 NuVecDist(nuvec_s *v0, nuvec_s *v1, nuvec_s *d);
+extern "C" f32 NuVecDist(nuvec_s *v0, nuvec_s *v1, nuvec_s *d);
 f32 NuVecDot(nuvec_s *a, nuvec_s *b);
 static f32 NuSinApprox(i32 angle);
 
@@ -783,7 +783,7 @@ i32 FUN_0050be00(f32 sin);
 
 extern "C" void Text3D(char *text, f32 x, f32 y, f32 z, f32 x_scale, f32 y_scale, f32 z_scale, u32 alignment, u8 red, u8 green, u8 blue);
 extern nuhspecial_s LevHSpecial[88];
-i32 NuSpecialGetVisibilityFn(nuhspecial_s *sp);
+extern "C" i32 NuSpecialGetVisibilityFn(nuhspecial_s *sp);
 extern i16 id_BULLDOZER;
 extern Unk0050b6a0Obj *g_unk009cdc78;
 Unk0050b6a0Obj *g_unk009cdaec = 0;
@@ -1115,9 +1115,9 @@ i32 Techno_FindOperator(void *target, struct GAMEPAD_s **pad_, GameObject_s **op
 
 void SeekVec(nuvec_s *result, nuvec_s *current, nuvec_s *target, f32 rate);
 f32 NuVecXZDistSqr(nuvec_s *a, nuvec_s *b, nuvec_s *d);
-void NuVecMtxRotate(nuvec_s *out, nuvec_s *v, numtx_s *m);
+extern "C" void NuVecMtxRotate(nuvec_s *out, nuvec_s *v, numtx_s *m);
 extern "C" void NuVecRotateY(nuvec_s *out, nuvec_s *v, i32 a);
-void NuVecAdd(nuvec_s *out, nuvec_s *a, nuvec_s *b);
+extern "C" void NuVecAdd(nuvec_s *out, nuvec_s *a, nuvec_s *b);
 extern void NuMtxInvLookAtY(numtx_s *m, nuvec_s *pnt);
 
 void FortBloxVillain_A_Reset(WORLDINFO_s *world) {
@@ -1307,8 +1307,8 @@ i32 DeactivatePlayer(GameObject_s *obj, f32 time, GameObject_s *by);
 void FUN_004cc1e0(GameObject_s *obj, i32 flags, f32 f);
 i32 FUN_004fb660(GameObject_s *object, i32 alt);
 struct nuinstanim_s;
-nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp);
-void NuMtxTranslate(numtx_s *m, nuvec_s *v);
+extern "C" nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp);
+extern "C" void NuMtxTranslate(numtx_s *m, nuvec_s *v);
 void SeekVec(nuvec_s *result, nuvec_s *current, nuvec_s *target, f32 speed);
 i32 FUN_0073c960(f64 v);
 

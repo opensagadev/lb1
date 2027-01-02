@@ -100,8 +100,8 @@ f32 NuSinApproxRad_006657a0(f32 angle) {
 #define POW3(x) ((x) * POW2(x))
 #define POW4(x) (POW2(x) * POW2(x))
 #define POW5(x) (POW2(x) * POW3(x))
-extern f32 NuFmin(f32 a, f32 b);
-extern f32 NuFmax(f32 a, f32 b);
+extern "C" f32 NuFmin(f32 a, f32 b);
+extern "C" f32 NuFmax(f32 a, f32 b);
 
 f32 NuASinRad_00665870(f32 sin) {
     f32 abs;
@@ -173,7 +173,7 @@ static f32 NuVecDistSqrUnk(f32 *v0, f32 *v1, f32 *d) {
     }
 }
 
-f32 NuFParGetFloat(NUFPAR *parser);
+extern "C" f32 NuFParGetFloat(NUFPAR *parser);
 
 extern "C" f64 FUN_007424e0(f64 x);
 
@@ -317,11 +317,11 @@ void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 i32 NuSpecialExistsFn(nuhspecial_s *special);
 
 NUFPAR *NuFParCreateMem(char *name, char *buffer, i32 bufferSize);
-i32 NuFParPushCom(NUFPAR *parser, void *commands);
-i32 NuFParGetLine(NUFPAR *parser);
-i32 NuFParGetWord(NUFPAR *parser);
-i32 NuFParInterpretWord(NUFPAR *parser);
-void NuFParDestroy(NUFPAR *parser);
+extern "C" i32 NuFParPushCom(NUFPAR *parser, void *commands);
+extern "C" i32 NuFParGetLine(NUFPAR *parser);
+extern "C" i32 NuFParGetWord(NUFPAR *parser);
+extern "C" i32 NuFParInterpretWord(NUFPAR *parser);
+extern "C" void NuFParDestroy(NUFPAR *parser);
 
 void GizFlock_ConfigureExtras(WORLDINFO_s *world, const char *config, u32 load_swarm) {
     sGizFlockSys *sys;

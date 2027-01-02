@@ -318,7 +318,7 @@ int NuStrICmp(const char *a, const char *b) {
     return 0;
 }
 
-int NuStrNICmp(const char *a, const char *b, int n) {
+extern "C" int NuStrNICmp(const char *a, const char *b, int n) {
     if (!a) {
         return -1;
     }

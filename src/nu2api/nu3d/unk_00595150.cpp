@@ -66,7 +66,7 @@ void NuSpecialConstTint(i32 a, nuvec_s *b);
 void FUN_006f5af0(u32 primitive_type, u32 vertex_format, struct PrimMtl *material);
 void NuPrim2DAddXYZ(f32 x, f32 y, f32 z);
 void NuPrimFlushCount(void);
-void NuRndrEndScene(void);
+extern "C" void NuRndrEndScene(void);
 
 i32 NuFmvStream::DrawWipe(void *material, f32 x_scale, f32 y_scale, f32 alpha) {
     if (!g_unk00a93724) {

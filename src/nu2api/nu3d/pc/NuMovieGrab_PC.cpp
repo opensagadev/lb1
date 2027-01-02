@@ -1329,9 +1329,9 @@ void Unk_006eddf0(void);
 void FUN_00733f00(void);
 void NuRndrSwapStreamBuffers(void);
 void Unk_ResetRndrState(void);
-i32 NuTimeBarSlotEnd(i32 bar, i32 slot);
+extern "C" i32 NuTimeBarSlotEnd(i32 bar, i32 slot);
 void Unk_00720760(void);
-void NuTimeBarSlotBegin(i32 bar, i32 slot, i32 value);
+extern "C" void NuTimeBarSlotBegin(i32 bar, i32 slot, i32 value);
 void NuPostEffectReset(void);
 extern i32 g_unk029de988;
 

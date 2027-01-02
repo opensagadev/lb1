@@ -97,7 +97,7 @@ void Unk_00674d90(void) {
 }
 
 struct WORLDINFO_s;
-void NuGScnGetSpecial(nuhspecial_s *out_, struct nugscn_s *scene_, i32 idx);
+extern "C" void NuGScnGetSpecial(nuhspecial_s *out_, struct nugscn_s *scene_, i32 idx);
 extern WORLDINFO_s *WORLD;
 
 i32 SpecialSfxLoad(char *path, WORLDINFO_s *world_) {
@@ -192,8 +192,8 @@ struct SpecialSfxInstAnim {
 };
 
 int NuSpecialExistsFn(nuhspecial_s *sp);
-int NuSpecialGetVisibilityFn(nuhspecial_s *sp);
-nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp);
+extern "C" int NuSpecialGetVisibilityFn(nuhspecial_s *sp);
+extern "C" nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp);
 nuvec_s *NuSpecialGetDrawPos(nuhspecial_s *sp);
 i32 GetAnimDirection(NUINSTANIM *animation);
 extern "C" float NuAnimEndFrameOld(void *animation_data);

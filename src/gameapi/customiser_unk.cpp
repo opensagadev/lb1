@@ -668,12 +668,12 @@ struct Cls006735e0 {
 
 i32 CharIDFromName(char *name);
 i32 CharVariant_Find(char *name);
-void NuFParDestroy(NUFPAR *parser);
-NUFPAR *NuFParCreate(char *filename);
-int NuFParGetLine(NUFPAR *parser);
-int NuFParGetWord(NUFPAR *parser);
-i32 NuFParGetInt(NUFPAR *parser);
-f32 NuFParGetFloat(NUFPAR *parser);
+extern "C" void NuFParDestroy(NUFPAR *parser);
+extern "C" NUFPAR *NuFParCreate(char *filename);
+extern "C" int NuFParGetLine(NUFPAR *parser);
+extern "C" int NuFParGetWord(NUFPAR *parser);
+extern "C" i32 NuFParGetInt(NUFPAR *parser);
+extern "C" f32 NuFParGetFloat(NUFPAR *parser);
 int NuStrCpy(char *dst, const char *src);
 int NuStrLen(const char *s);
 int NuAToI(const char *s);
@@ -966,8 +966,8 @@ struct CustomiserCfg611040 {
 };
 struct nugscn_s;
 void NuGScnRemove(nugscn_s *p);
-void NuTexDestroy(i32 tex_id);
-void NuMtlUpdate(numtl_s *mtl);
+extern "C" void NuTexDestroy(i32 tex_id);
+extern "C" void NuMtlUpdate(numtl_s *mtl);
 
 struct Res00610dc0 {
     i32 pad0;
@@ -1129,7 +1129,7 @@ struct Cust00611170 {
 
 void Unk_0060f8a0(char *path);
 extern "C" nugscn_s *NuGScnRead(variptr_u *buf, variptr_u buf_end, char *path);
-int NuTexRead(char *path, struct Unk6e6030Tex **cursor, void *buf_end);
+extern "C" int NuTexRead(char *path, struct Unk6e6030Tex **cursor, void *buf_end);
 int NuSpecialFind(nugscn_s *scene, nuhspecial_s *out, char *name, i32 unused);
 numtl_s *NuMtlCreate(i32 count);
 
@@ -1971,7 +1971,7 @@ struct CustCounts00612bf0 {
 };
 
 void FUN_00611610();
-void NuMtlDestroy(struct MtlFlags *material);
+extern "C" void NuMtlDestroy(struct MtlFlags *material);
 
 void FUN_00612bf0(WORLDINFO_s *owner) {
     if (CustomiserMenu::g_obj00ac9d30.chars != NULL && (g_unk00ac9cf4 & 2)) {
@@ -2303,7 +2303,7 @@ i32 GameDrawCharacterModel(CHARACTERMODEL_s *model, void *animation, numtx_s *ma
                            numtx_s *auxiliary, GameObject_s *object, u32 flags, void *character_data);
 void NuMtxPreRotateZ(numtx_s *m, i32 a);
 void NuMtxSetRotateXYZUnk(numtx_s *m, struct CutAngVec3 *angles);
-char *NuSpecialGetName(nuhspecial_s *sp);
+extern "C" char *NuSpecialGetName(nuhspecial_s *sp);
 i32 NuStrICmp(const char *a, const char *b);
 i32 GetMenuID();
 void SetLevelLights(void *set, f32 scale);

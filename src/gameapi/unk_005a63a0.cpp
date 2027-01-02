@@ -412,7 +412,7 @@ i32 Technos_Load(void *world, void *unused);
 i32 StartBigJump(GameObject_s *obj, nuvec_s *dest, i32 mode, f32 height_scale, f32 b, i32 c, i32 d);
 void FUN_005a6730(TECHNO_s *t, GameObject_s *o);
 
-i32 NuSpecialGetVisibilityFn(nuhspecial_s *sp);
+extern "C" i32 NuSpecialGetVisibilityFn(nuhspecial_s *sp);
 
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
 struct nupad_s;
@@ -931,7 +931,7 @@ struct Unk5a7d60Obj {
 };
 
 WORLDINFO_s *WorldInfo_CurrentlyActive(void);
-nuvec_s *NuSpecialGetPos(nuhspecial_s *sp);
+extern "C" nuvec_s *NuSpecialGetPos(nuhspecial_s *sp);
 void *GizmoGetPos(GIZMOSYS_s *gizmo_sys, GIZMO *gizmo);
 
 void *Technos_FindTgt(struct TECHNO_s *techno);

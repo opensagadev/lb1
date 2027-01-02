@@ -34,7 +34,7 @@ void FUN_006638e0(void) {
 struct nuhspecial_s;
 i32 ActionFromName(const char *name);
 int NuStrCmp(const char *a, const char *b);
-char *NuSpecialGetName(nuhspecial_s *sp);
+extern "C" char *NuSpecialGetName(nuhspecial_s *sp);
 int NuSpecialExistsFn(nuhspecial_s *sp);
 
 void Unk_00663900(GIZOBSTACLE_s *obstacle, GIZOBSTACLE_s *controlled, const char *name, const char *ride_action, const char *get_on_action,
@@ -171,7 +171,7 @@ RIDEOBJECT_s *RideObject_FindAvailable(GameObject_s *obj, i32 for_player) {
 }
 
 extern i32 MiniCutCam;
-numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
+extern "C" numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
 
 extern i32 g_unk0095f594;
 
@@ -221,7 +221,7 @@ extern f32 FRAMETIME;
 struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
 
-nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp);
+extern "C" nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp);
 void EvalAnim(nuhspecial_s *special, f32 frame, numtx_s *m, i32 flag);
 void SeekVec(nuvec_s *result, nuvec_s *current, nuvec_s *target, f32 rate);
 f32 SeekValF(f32 current, f32 target, f32 rate);
@@ -237,7 +237,7 @@ i32 GizmoGetOutput(GIZMOSYS_s *sys, GIZMO_s *gizmo, i32 a, i32 b);
 AIAREA_s *AISysFindArea(AISYS_s *sys, char *name);
 void Hint_SetComplete(i32 id);
 extern "C" void PlaySfxById(i32 sfx_id, nuvec_s *position);
-f32 NuFmax(f32 a, f32 b);
+extern "C" f32 NuFmax(f32 a, f32 b);
 struct GameObject_s;
 void ConstantRumble(GameObject_s *obj, f32 a, f32 b);
 void GameCam_NewShake(GAMECAMERA_s *camera, f32 a, f32 b, f32 c);

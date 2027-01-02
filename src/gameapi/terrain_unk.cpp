@@ -322,15 +322,15 @@ i32 NuSpecialExistsFn(nuhspecial_s *sp);
 
 i32 NuSpecialCompare(nuhspecial_s *first, nuhspecial_s *second);
 
-i32 NuSpecialGetVisibilityFn(nuhspecial_s *sp);
+extern "C" i32 NuSpecialGetVisibilityFn(nuhspecial_s *sp);
 
 NUFPAR *NuFParCreateMem(char *name, char *buffer, i32 bufferSize);
-i32 NuFParGetLine(NUFPAR *parser);
-i32 NuFParGetWord(NUFPAR *parser);
-void NuFParDestroy(NUFPAR *parser);
-i32 NuFParGetInt(NUFPAR *parser);
+extern "C" i32 NuFParGetLine(NUFPAR *parser);
+extern "C" i32 NuFParGetWord(NUFPAR *parser);
+extern "C" void NuFParDestroy(NUFPAR *parser);
+extern "C" i32 NuFParGetInt(NUFPAR *parser);
 
-nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *special);
+extern "C" nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *special);
 extern "C" f32 NuAnimEndFrameOld(void *animation);
 void NuPortalSetActive(nugscn_s *scene, i32 portal_id, i32 active);
 
@@ -552,7 +552,7 @@ void ShadowLightSetFlag(WORLDINFO_s *obj);
 void GizmoPickups_SetAreaGlobals(WORLDINFO_s *world);
 extern "C" void SfxBitsCopyGlobalToGlobal(void);
 void SetLevelSfxBits(WORLDINFO_s *a);
-void NuSound3Update();
+extern "C" void NuSound3Update();
 extern "C" void FUN_005818b0(i32 page);
 void edpartStartPage(char page);
 extern "C" void noterraininit(void);

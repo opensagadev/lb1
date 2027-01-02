@@ -518,7 +518,7 @@ struct Unk6f0f20Arg;
 extern void NudxFw_D3DBeginCriticalSection(void);
 extern void NudxFw_D3DEndCriticalSection(void);
 
-void NuMtlUpdate(numtl_s *mtl);
+extern "C" void NuMtlUpdate(numtl_s *mtl);
 void NuPortalMaxDepth(nugscn_s *scene, i32 depth);
 
 void FUN_006f0d70(Unk006f0d70Scene *scene) {
@@ -893,7 +893,7 @@ void NuDisplayListExecute(struct nudisplaylistitem_s *item, void (**)(void *));
 
 void FUN_006eb890(void);
 void FUN_007329f0(int a, int b);
-i32 NuThreadCreateCriticalSection(void);
+extern "C" i32 NuThreadCreateCriticalSection(void);
 struct UnkAnimSceneList;
 extern UnkAnimSceneList PCDisplaySceneList;
 struct NUDISPLAYSORTNODE;
@@ -1549,9 +1549,9 @@ NUMTX *FUN_006f2070(NUMTX *m) {
 
 NUMTX *NuCameraGetClippingMtx(void);
 
-i32 NuCameraClipTestExtents(NUVEC *, NUVEC *, NUMTX *, f32, i32);
+extern "C" i32 NuCameraClipTestExtents(NUVEC *, NUVEC *, NUMTX *, f32, i32);
 
-void NuMtxMul(NUMTX *m, NUMTX *m0, NUMTX *m1);
+extern "C" void NuMtxMul(NUMTX *m, NUMTX *m0, NUMTX *m1);
 extern numtx_s numtx_identity;
 
 struct NUVEC4BLOCK {

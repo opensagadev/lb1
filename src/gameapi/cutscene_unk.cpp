@@ -243,10 +243,10 @@ int (*g_cutAccept_acb808)(CUT_PLAYER_CLIP_CONFIG *) = 0;
 static f32 NuFabs(f32 f);
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
-i32 NuFParGetInt(NUFPAR *parser);
-f32 NuFParGetFloat(NUFPAR *parser);
+extern "C" i32 NuFParGetInt(NUFPAR *parser);
+extern "C" f32 NuFParGetFloat(NUFPAR *parser);
 
-i32 NuFParGetWord(NUFPAR *parser);
+extern "C" i32 NuFParGetWord(NUFPAR *parser);
 f32 NuAToF(char *string);
 
 struct Unk_00618720_s {
@@ -289,9 +289,9 @@ void CS_DrawSubtitle(void) {
 struct LEVELDATA_s;
 extern LEVELDATA_s *LDataList;
 LEVELDATA_s *Level_FindByName(char *name, i32 *idx_out);
-NUFPAR *NuFParCreate(char *filename);
-i32 NuFParGetLine(NUFPAR *parser);
-void NuFParDestroy(NUFPAR *parser);
+extern "C" NUFPAR *NuFParCreate(char *filename);
+extern "C" i32 NuFParGetLine(NUFPAR *parser);
+extern "C" void NuFParDestroy(NUFPAR *parser);
 void Unk_006186d0(char *, char *, char *);
 
 void CutScenes_ConfigureList(char *filename, VARIPTR *buffer, VARIPTR end) {
@@ -923,10 +923,10 @@ struct CutLoadSys {
 
 void *CutSceneFindModel(char *name, i32 flag, i32 *out);
 NUFPAR *NuFParCreateMem(char *name, char *buffer, i32 size);
-i32 NuFParPushCom(NUFPAR *parser, void *commands);
-void NuFParDestroy(NUFPAR *parser);
-i32 NuFParGetLine(NUFPAR *parser);
-i32 NuFParInterpretWord(NUFPAR *parser);
+extern "C" i32 NuFParPushCom(NUFPAR *parser, void *commands);
+extern "C" void NuFParDestroy(NUFPAR *parser);
+extern "C" i32 NuFParGetLine(NUFPAR *parser);
+extern "C" i32 NuFParInterpretWord(NUFPAR *parser);
 
 static void CutScene_Configure(CUTINFO_s *cut, char *name, VARIPTR *buf, VARIPTR *buf_end) {
     struct StateSlot {
@@ -1425,7 +1425,7 @@ struct CutEvalObject {
 
 void NuGCutCharAnimProcess(CUT_LOAD_CHARACTER *character, f32 frame, NUMTX *matrix, i32 *visible, u32 *animation_index, f32 *animation_rate,
                            f32 *blend_time, f32 *start_frame, i32 *layer_mask);
-void NuMtxMul(NUMTX *m, NUMTX *m0, NUMTX *m1);
+extern "C" void NuMtxMul(NUMTX *m, NUMTX *m0, NUMTX *m1);
 
 void CutScene_EvalCharacter(instnugcutscene_s *owner, void *load, cut_load_character_instance_s *instance, CUT_LOAD_CHARACTER *character,
                             f32 frame) {
@@ -1764,7 +1764,7 @@ struct GameObject_s;
 struct nuvec_s;
 f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height, i32 mask);
 extern "C" i32 ShadowInfo(void);
-char *NuSpecialGetName(nuhspecial_s *sp);
+extern "C" char *NuSpecialGetName(nuhspecial_s *sp);
 i32 LevelObject_FindIndexFromName_RefOnly(char *name);
 i32 LevelObject_GetReflection(i32 index);
 extern "C" void NuRndrStartReflectionRender(i32 value);
@@ -2460,9 +2460,9 @@ struct CfgPlayer_unk {
     i16 *texts[7];
 };
 
-NUFPAR *NuFParCreate(char *filename);
-i32 NuFParGetLine(NUFPAR *parser);
-void NuFParDestroy(NUFPAR *parser);
+extern "C" NUFPAR *NuFParCreate(char *filename);
+extern "C" i32 NuFParGetLine(NUFPAR *parser);
+extern "C" void NuFParDestroy(NUFPAR *parser);
 i32 FUN_00674830(const char *name);
 AREADATA *Area_FindByName(char *name, i32 *indexDest);
 
@@ -2616,7 +2616,7 @@ typedef struct CUT_PLAYER_INST_ANIM {
     u32 flags;
 } CUT_PLAYER_INST_ANIM;
 
-nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp);
+extern "C" nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp);
 
 f32 NuSpecialGetAnimEndFrame(nuhspecial_s *special);
 
@@ -3136,7 +3136,7 @@ LEVELDATA *Area_FindNextPlayLevel(i32 levelIdx);
 void Unk_00719d40Set(i32 v);
 void NeedScreenGrab(i32 needed);
 extern "C" void PauseGameCut(void);
-void NuSound3Update();
+extern "C" void NuSound3Update();
 DOOR_s *Door_FindByName(WORLDINFO_s *world, char *name);
 void FUN_006158c0(WORLDINFO_s *world, DOOR_s *door, GameObject_s *object, i32 mode);
 void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);

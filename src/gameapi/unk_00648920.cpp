@@ -44,12 +44,12 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 extern "C++" {
     struct nufpar_s;
-    nufpar_s *NuFParCreate(char *filename);
+    extern "C" nufpar_s *NuFParCreate(char *filename);
     struct nufpar_s;
-    i32 NuFParGetLine(nufpar_s *parser);
-    i32 NuFParGetWord(nufpar_s *parser);
-    i32 NuFParGetInt(nufpar_s *parser);
-    void NuFParDestroy(nufpar_s *parser);
+    extern "C" i32 NuFParGetLine(nufpar_s *parser);
+    extern "C" i32 NuFParGetWord(nufpar_s *parser);
+    extern "C" i32 NuFParGetInt(nufpar_s *parser);
+    extern "C" void NuFParDestroy(nufpar_s *parser);
     struct AREADATA_s;
     AREADATA_s *Area_FindByName(char *name, i32 *indexDest);
 }

@@ -27,8 +27,8 @@ void SuperCounterConfig_Reset(SUPERCOUNTER *counter) {
     counter->field_51a = 0xff;
 }
 
-i32 NuFParGetWord(NUFPAR *parser);
-i32 NuFParGetInt(NUFPAR *parser);
+extern "C" i32 NuFParGetWord(NUFPAR *parser);
+extern "C" i32 NuFParGetInt(NUFPAR *parser);
 struct LEVELDATA_s;
 LEVELDATA_s *Level_FindByName(char *name, i32 *idx_out);
 struct AREADATA_s;

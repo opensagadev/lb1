@@ -321,7 +321,7 @@ struct nugscn_s;
 extern nugscn_s *things_scene;
 extern i32 g_unk0095fe90;
 extern f32 FRAMETIME;
-nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *special);
+extern "C" nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *special);
 f32 NuGScnInstanceAnimEndFrame(nugscn_s *scene, nuinstanim_s *anim);
 void Hint_SetComplete(i32 id);
 void FindAnglesXY(nuvec_s *direction, u16 *x_rotation, u16 *y_rotation);

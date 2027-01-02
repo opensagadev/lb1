@@ -190,7 +190,7 @@ static i32 FUN_00411890(GameObject_s *go) {
 
 struct AIPATH_s;
 struct AIPATHNODE_s;
-i32 NuSpecialGetInstanceix(nuhspecial_s *handle);
+extern "C" i32 NuSpecialGetInstanceix(nuhspecial_s *handle);
 void AIPathNodeUpdatePos(AISYS_s *context, AIPATH_s *path, AIPATHNODE_s *node);
 extern "C" struct TERRAIN_SET *CurTerr;
 

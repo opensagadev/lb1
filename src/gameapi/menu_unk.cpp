@@ -154,7 +154,7 @@ extern i32 MenuDrawDropShadows;
 extern NUMTL *MenuFadeMtl;
 
 NUMTL *NuMtlCreate(i32 count);
-void NuMtlUpdate(NUMTL *mtl);
+extern "C" void NuMtlUpdate(NUMTL *mtl);
 void Unk_0051fcd0(i32 unk);
 
 struct MenuFlagsView {

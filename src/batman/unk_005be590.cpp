@@ -746,7 +746,7 @@ void GameObjectRotation(GameObject_s *object, i32 mode) {
 struct nugscn_s;
 struct nugscn_s;
 struct nuvec_s;
-i16 NuPortalWhichRoom(nugscn_s *scene, nuvec_s *pos);
+extern "C" i16 NuPortalWhichRoom(nugscn_s *scene, nuvec_s *pos);
 
 void PortalGameObject(GameObject_s *object, i32 enabled, i32 update_room, i16 room, nugscn_s *scene) {
     if (enabled != 0) {

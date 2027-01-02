@@ -101,7 +101,7 @@ extern "C" int sprintf(char *buf, const char *fmt, ...);
 
 extern "C" void NuListRemove(NULISTHDR *list, NULISTLNK *node);
 extern "C" void NuListAppend(NULISTHDR *list, NULISTLNK *node);
-i32 NuStrNICmp(const char *a, const char *b, i32 n);
+extern "C" i32 NuStrNICmp(const char *a, const char *b, i32 n);
 static char gizaimessage_prefix[5] = "msg_";
 
 // from saga legoapi/gizmo/base/gizmessage.cpp

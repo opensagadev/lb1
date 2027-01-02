@@ -106,7 +106,7 @@ struct nudev_s {
 };
 
 char *NuStrStr(char *haystack, const char *needle);
-int NuStrNICmp(const char *a, const char *b, int n);
+extern "C" int NuStrNICmp(const char *a, const char *b, int n);
 void NuFileUpCase(struct NUFILEDEVICE *device, char *filepath);
 void NuFileReldirFix(struct NUFILEDEVICE *device, char *path);
 

@@ -16,8 +16,8 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 typedef struct nufpar_s NUFPAR;
 
-i32 NuFParGetInt(NUFPAR *parser);
-f32 NuFParGetFloat(NUFPAR *parser);
+extern "C" i32 NuFParGetInt(NUFPAR *parser);
+extern "C" f32 NuFParGetFloat(NUFPAR *parser);
 
 #include "../nu2api/nu3d/nuhspecial.h"
 #include "../nu2api/numath/nuvec.h"
@@ -109,8 +109,8 @@ BACKDROP_s *g_unk00ad0bfc = 0;
 static BDPIECE_s *g_unk00ad0c00 = 0;
 WORLDINFO_s *g_unk00ad0c04 = 0;
 
-i32 NuFParGetWord(NUFPAR *parser);
-char *NuSpecialGetName(nuhspecial_s *sp);
+extern "C" i32 NuFParGetWord(NUFPAR *parser);
+extern "C" char *NuSpecialGetName(nuhspecial_s *sp);
 
 struct nugscn_s;
 i32 NuSpecialFind(nugscn_s *scene, nuhspecial_s *dest, char *name, i32 flags);
@@ -225,11 +225,11 @@ i32 BackdropIsCurrentPlatform(NUFPAR *parser) {
 }
 
 NUFPAR *NuFParCreateMem(char *name, char *buffer, i32 bufferSize);
-i32 NuFParPushCom(NUFPAR *parser, void *commands);
-i32 NuFParGetLine(NUFPAR *parser);
-i32 NuFParInterpretWord(NUFPAR *parser);
-void NuFParPopCom(NUFPAR *parser);
-void NuFParDestroy(NUFPAR *parser);
+extern "C" i32 NuFParPushCom(NUFPAR *parser, void *commands);
+extern "C" i32 NuFParGetLine(NUFPAR *parser);
+extern "C" i32 NuFParInterpretWord(NUFPAR *parser);
+extern "C" void NuFParPopCom(NUFPAR *parser);
+extern "C" void NuFParDestroy(NUFPAR *parser);
 void *GameBufferAlloc(variptr_u *buf, variptr_u *buf_end, i32 size);
 
 void BackdropSys_Configure(WORLDINFO_s *world, char *config) {
@@ -311,8 +311,8 @@ void Backdrop_initLists(BDSYS_s *sys) {
     }
 }
 
-NULISTLNK *NuListGetHead(NULISTHDR *list);
-NULISTLNK *NuListGetNext(NULISTHDR *list, NULISTLNK *node);
+extern "C" NULISTLNK *NuListGetHead(NULISTHDR *list);
+extern "C" NULISTLNK *NuListGetNext(NULISTHDR *list, NULISTLNK *node);
 extern "C" void NuListRemove(NULISTHDR *list, NULISTLNK *node);
 int NuSpecialDrawAt(nuhspecial_s *sp, numtx_s *mtx);
 extern "C" void NuSpecialGetBounds(nuhspecial_s *special, nuvec_s *min, nuvec_s *max);

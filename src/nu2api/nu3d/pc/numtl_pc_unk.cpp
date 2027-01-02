@@ -786,7 +786,7 @@ struct StartupMtl {
 };
 
 __declspec(noinline) NUMTL *NuMtlCreate(i32 count);
-__declspec(noinline) void NuMtlUpdate(NUMTL *mtl);
+extern "C" __declspec(noinline) void NuMtlUpdate(NUMTL *mtl);
 StartupMtl *PCStartupMaterial1;
 StartupMtl *PCStartupMaterial2;
 

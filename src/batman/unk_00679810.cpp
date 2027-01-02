@@ -31,14 +31,14 @@ static f32 NuVecMagInline(f32 *v);
 static void NuVecMinInline(f32 *out, f32 *a, f32 *b);
 static void NuVecMaxInline(f32 *out, f32 *a, f32 *b);
 
-i32 NuFParGetWord(NUFPAR *parser);
-f32 NuFParGetFloat(NUFPAR *parser);
-i32 NuFParGetInt(NUFPAR *parser);
-NUFPAR *NuFParCreate(char *filename);
-i32 NuFParPushCom(NUFPAR *parser, void *commands);
-i32 NuFParGetLine(NUFPAR *parser);
-i32 NuFParInterpretWord(NUFPAR *parser);
-void NuFParDestroy(NUFPAR *parser);
+extern "C" i32 NuFParGetWord(NUFPAR *parser);
+extern "C" f32 NuFParGetFloat(NUFPAR *parser);
+extern "C" i32 NuFParGetInt(NUFPAR *parser);
+extern "C" NUFPAR *NuFParCreate(char *filename);
+extern "C" i32 NuFParPushCom(NUFPAR *parser, void *commands);
+extern "C" i32 NuFParGetLine(NUFPAR *parser);
+extern "C" i32 NuFParInterpretWord(NUFPAR *parser);
+extern "C" void NuFParDestroy(NUFPAR *parser);
 void Unk_00678b60(char *name); // empty in the release build
 
 // Raw view of AREADATA_s.
@@ -428,7 +428,7 @@ void WorldMapBase::FadeOut(f32 duration) {
 }
 
 struct nuhspecial_s;
-nuvec_s *NuSpecialGetPos(nuhspecial_s *sp);
+extern "C" nuvec_s *NuSpecialGetPos(nuhspecial_s *sp);
 
 static const f32 kNodeStartScale = 0.8f;
 

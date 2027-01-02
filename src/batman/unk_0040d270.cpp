@@ -1162,7 +1162,7 @@ void FUN_0040fc20(GameObject_s *o_) {
 
 i32 Cheat_IsOn(CHEAT_s *cheat);
 f32 SeekValF(f32 current, f32 target, f32 rate);
-void NuVecRotateZ(nuvec_s *out, nuvec_s *v, i32 a);
+extern "C" void NuVecRotateZ(nuvec_s *out, nuvec_s *v, i32 a);
 extern "C" void NewRayCastGetImpactNormal(NUVEC *normal);
 i32 FUN_0040eb80(BATARANG_s *batarang, nuvec_s *normal);
 void Unk_0040eee0(BATARANG_s *o);

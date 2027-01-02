@@ -232,7 +232,7 @@ static void Nu3dIncludesMtlSetDefaults(Unk_00727ac0_Mtl *mtl) {
     mtl->attribs2 |= 0x10;
 }
 
-void NuMtlUpdate(NUMTL *mtl) {
+extern "C" void NuMtlUpdate(NUMTL *mtl) {
     NuMtlUpdatePS(mtl);
     mtl->version++;
 }
@@ -422,17 +422,17 @@ NUMTL *NuMtlCreate(i32 count) {
 }
 
 // from saga-pc nu2api/nu3d_includes.cpp
-NUMTL *NuMtlCreateEx(i32 count, u32 plane) {
+extern "C" NUMTL *NuMtlCreateEx(i32 count, u32 plane) {
     return (NUMTL *)FUN_00727b10(0, count, plane);
 }
 
 // from saga-pc nu2api/nu3d_includes.cpp
-NUMTL *NuMtlCreate3D(i32 count) {
+extern "C" NUMTL *NuMtlCreate3D(i32 count) {
     return (NUMTL *)FUN_00727b10(1, count, numtl_renderplane);
 }
 
 // from saga-pc nu2api/nu3d_includes.cpp
-NUMTL *NuMtlCreateEx3D(i32 count, u32 plane) {
+extern "C" NUMTL *NuMtlCreateEx3D(i32 count, u32 plane) {
     return (NUMTL *)FUN_00727b10(1, count, plane);
 }
 
@@ -602,7 +602,7 @@ Unk728000Obj *FUN_00728000(Unk728000Obj *a, void *b) {
     }
 }
 
-void NuMtlDestroy(MtlFlags *material) {
+extern "C" void NuMtlDestroy(MtlFlags *material) {
     if (0) {
         // Called somewhere in this object and optimised out; where isn't known.
         Nu3dIncludesMtlSetDefaults(0);
@@ -786,7 +786,7 @@ i32 NuTexRegisterDimensions(NUNATIVETEX *tex) {
     return 0;
 }
 
-void NuTexDestroy(i32 tex_id) {
+extern "C" void NuTexDestroy(i32 tex_id) {
     i32 index = tex_id - 1;
     if (NuTexGetRefCount(tex_id) <= 0) {
         NuTexDestroyPS(g_unk029f0884[index]);

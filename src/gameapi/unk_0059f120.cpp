@@ -1408,10 +1408,10 @@ struct GameAudioView005a0e20 {
     i16 sfx[201];
 };
 
-nufpar_s *NuFParCreate(char *filename);
-i32 NuFParGetLine(nufpar_s *p);
-i32 NuFParGetWord(nufpar_s *p);
-void NuFParDestroy(nufpar_s *p);
+extern "C" nufpar_s *NuFParCreate(char *filename);
+extern "C" i32 NuFParGetLine(nufpar_s *p);
+extern "C" i32 NuFParGetWord(nufpar_s *p);
+extern "C" void NuFParDestroy(nufpar_s *p);
 void MenuRegisterSoundFX(i32 a, i32 b, i32 c, i32 d);
 
 void LoadGameAudioSfx(char *filename, i32 a, i32 b) {

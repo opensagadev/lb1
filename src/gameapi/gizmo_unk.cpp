@@ -584,9 +584,9 @@ extern "C" void EdFileWriteChar(char value);
 extern "C" i32 EdFileClose(void);
 i32 NuFileExists(char *name);
 i32 NuFileCopy(char *dst, char *src);
-i32 NuGScnNumSpecials(nugscn_s *scene_);
-void NuGScnGetSpecial(nuhspecial_s *out_, nugscn_s *scene_, i32 idx);
-char *NuSpecialGetName(nuhspecial_s *sp);
+extern "C" i32 NuGScnNumSpecials(nugscn_s *scene_);
+extern "C" void NuGScnGetSpecial(nuhspecial_s *out_, nugscn_s *scene_, i32 idx);
+extern "C" char *NuSpecialGetName(nuhspecial_s *sp);
 extern "C" GIZACTIONDEFN_s *gizactiondefs;
 extern i32 gizspecial_gizmotype_id;
 

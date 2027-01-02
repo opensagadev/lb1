@@ -367,8 +367,8 @@ BOLTTYPE_s GlobalBoltType_Default = {"null", 4.0f, 2.0f, 0.0f, 0.125f, 1.0f, 0.1
                                      255,    0,    0,    NULL, NULL,   NULL, NULL, NULL, NULL, NULL, 0, -1, -1, {}};
 
 #endif
-f32 NuFParGetFloat(NUFPAR *parser);
-i32 NuFParGetInt(NUFPAR *parser);
+extern "C" f32 NuFParGetFloat(NUFPAR *parser);
+extern "C" i32 NuFParGetInt(NUFPAR *parser);
 
 struct BoltTypeKw_s;
 
@@ -585,7 +585,7 @@ static void Unk005e86d0(BoltTypeKw_s *type, BTWorld_s *world) {
     }
 }
 
-i32 NuFParGetWord(NUFPAR *parser);
+extern "C" i32 NuFParGetWord(NUFPAR *parser);
 
 void BT_name(NUFPAR *parser) {
     if (NuFParGetWord(parser) != 0 && NuStrLen(parser->word_buf) <= 15) {
@@ -689,10 +689,10 @@ extern nugscn_s *area_scene;
 extern nugscn_s *vehicle_scene;
 
 NUFPAR *NuFParCreateMem(char *name, char *buffer, i32 size);
-i32 NuFParPushCom(NUFPAR *parser, void *commands);
-i32 NuFParGetLine(NUFPAR *parser);
-i32 NuFParInterpretWord(NUFPAR *parser);
-void NuFParDestroy(NUFPAR *parser);
+extern "C" i32 NuFParPushCom(NUFPAR *parser, void *commands);
+extern "C" i32 NuFParGetLine(NUFPAR *parser);
+extern "C" i32 NuFParInterpretWord(NUFPAR *parser);
+extern "C" void NuFParDestroy(NUFPAR *parser);
 static void Unk005e86d0(BoltTypeKw_s *type, BTWorld_s *world);
 
 void BT_sceneconfig(NUFPAR *parser) {

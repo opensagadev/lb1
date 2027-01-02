@@ -104,7 +104,7 @@ void SpecialMove_AdjustLayerBits(GameObject_s *object, u32 &bits) {
     }
 }
 
-i32 NuFParGetWord(NUFPAR *parser);
+extern "C" i32 NuFParGetWord(NUFPAR *parser);
 i32 CharIDFromName(char *name);
 i32 CharVariant_Find(char *name);
 i32 ActionFromName(const char *name);
@@ -194,11 +194,11 @@ static void SpecialMove_ConfigParticipant(NUFPAR *parser, u32 *bits, i16 *action
     }
 }
 
-NUFPAR *NuFParCreate(char *filename);
-void NuFParDestroy(NUFPAR *parser);
-i32 NuFParGetLine(NUFPAR *parser);
-f32 NuFParGetFloat(NUFPAR *parser);
-i32 NuFParGetInt(NUFPAR *parser);
+extern "C" NUFPAR *NuFParCreate(char *filename);
+extern "C" void NuFParDestroy(NUFPAR *parser);
+extern "C" i32 NuFParGetLine(NUFPAR *parser);
+extern "C" f32 NuFParGetFloat(NUFPAR *parser);
+extern "C" i32 NuFParGetInt(NUFPAR *parser);
 void Unk_0062dd90(void);
 
 void SpecialMoves_Configure(char *filename, variptr_u *buffer, variptr_u *buffer_end, SPECIALMOVEFIXUP_s *fixup) {
@@ -1097,7 +1097,7 @@ void FUN_00630290(GameObject_s *obj, f32 *out) {
     }
 }
 
-f32 NuFmin(f32 a, f32 b);
+extern "C" f32 NuFmin(f32 a, f32 b);
 void PlayHurtSfx(GameObject_s *object);
 extern f32 FRAMETIME;
 

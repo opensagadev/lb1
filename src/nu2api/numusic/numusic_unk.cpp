@@ -18,12 +18,12 @@
 #include <string.h>
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
-i32 NuFParGetWord(NUFPAR *parser);
+extern "C" i32 NuFParGetWord(NUFPAR *parser);
 f32 NuFParGetFloatRDP(NUFPAR *parser);
 typedef void (*NUFPCOMFN)(NUFPAR *parser);
 NUFPCOMFN NuFParSetInterpreterErrorHandler(NUFPCOMFN handler);
 i32 NuFParPushComCTX(NUFPAR *parser, void *commands);
-void NuFParPopCom(NUFPAR *parser);
+extern "C" void NuFParPopCom(NUFPAR *parser);
 i32 NuFParInterpretWordCTX(NUFPAR *parser, void *ctx);
 
 // NuMusic::Voice::status: the NuMusicVoiceStatusText names.
@@ -50,8 +50,8 @@ extern "C" void PCMusicTrackNotFound(...) {
 
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
-int NuSound3PauseStereoStream(int which);
-int NuSound3ResumeStereoStream(int which);
+extern "C" int NuSound3PauseStereoStream(int which);
+extern "C" int NuSound3ResumeStereoStream(int which);
 
 static NuMusic *the_music_player = 0;
 
@@ -628,9 +628,9 @@ void NuMusic::BuildSoundTable(VARIPTR *cursor, VARIPTR end) {
     cursor->void_ptr = &fileinfo[count];
 }
 
-NUFPAR *NuFParCreate(char *filename);
-i32 NuFParGetLine(NUFPAR *parser);
-void NuFParDestroy(NUFPAR *parser);
+extern "C" NUFPAR *NuFParCreate(char *filename);
+extern "C" i32 NuFParGetLine(NUFPAR *parser);
+extern "C" void NuFParDestroy(NUFPAR *parser);
 
 // The top-level command table (NUFPCOMJMP).
 typedef struct nufpcomjmp_s {
@@ -1234,7 +1234,7 @@ i32 NuMusic::Voice::Play() {
 
 extern const f64 g_unk00851130; // 0.0
 extern f32 g_unk0094db90;
-void NuSound3SetStreamVolume(int which, int vol);
+extern "C" void NuSound3SetStreamVolume(int which, int vol);
 
 // Voice::SetStatusFn, expanded in place where it was inlined.
 #define VOICE_STOPPED(voice)                                                                                                               \

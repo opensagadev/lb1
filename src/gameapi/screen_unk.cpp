@@ -223,7 +223,7 @@ char *NuVpGetCurrentViewport(void);
 void NuRndrClear(i32 clear_flags, i32 background_colour, f32 alpha);
 void NuRndrRectUV2di(i32 x, i32 y, i32 width, i32 height, f32 u0, f32 v0, f32 u1, f32 v1, u32 colour, void *material);
 void NuRndrGradRectUV2di(i32 x, i32 y, i32 w, i32 h, f32 u0, f32 v0, f32 u1, f32 v1, u32 *colours, numtl_s *material);
-void NuRndrEndScene();
+extern "C" void NuRndrEndScene();
 
 i32 NuSpecialDrawAtAlpha(nuhspecial_s *, NUMTX *, f32);
 
@@ -270,7 +270,7 @@ void FadeLoop_DrawObj(float alpha) {
 
 void NuGScnUpdate(void *scene, f32 delta);
 numtl_s *NuMtlCreate(i32 count);
-void NuMtlUpdate(numtl_s *);
+extern "C" void NuMtlUpdate(numtl_s *);
 
 extern "C" void CreateFadeMaterials(void) {
     g_unk00a96ce8 = (FADEMTL_s *)NuMtlCreate(1);
@@ -420,7 +420,7 @@ void BackDrop_Update(f32 dt) {
 }
 
 void NuGScnRemove(nugscn_s *);
-numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
+extern "C" numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
 
 void BackDrop_Draw(f32 alpha, i32 flag) {
     if (backdrop_scene != 0) {
@@ -484,7 +484,7 @@ void HideAllSpecials(WORLDINFO_s *obj) {
 }
 
 void FUN_00409140(void);
-numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
+extern "C" numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
 i32 NuSpecialDrawAt(nuhspecial_s *sp, numtx_s *mtx);
 
 void FUN_005a46e0(WORLDINFO_s *obj) {
@@ -849,7 +849,7 @@ void FUN_005a5260(void) {
 
 void FUN_00728460(i32 a, i32 b);
 extern "C" i32 NuMtlSetCurrentRenderPlane(i32 render_plane);
-extern numtl_s *NuMtlCreate3D(i32 count);
+extern "C" numtl_s *NuMtlCreate3D(i32 count);
 
 extern "C" i32 FUN_0073c960(f32 v);
 struct WORLDINFO_s;

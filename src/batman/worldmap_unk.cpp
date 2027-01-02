@@ -48,7 +48,7 @@ struct nugscn_s;
 // Raw view of numtl_s: only the field WorldMap resets.
 
 struct numtl_s;
-void NuMtlUpdate(numtl_s *mtl);
+extern "C" void NuMtlUpdate(numtl_s *mtl);
 void NuGScnRemove(nugscn_s *scene);
 
 // Mac WorldMapLocation, see src/batman/unk_00679810.cpp.

@@ -293,6 +293,7 @@ eh	f480185f46122cce95c309a7fbc65df3	src/nu2api/nu3d/unk_0069e0e0.cpp	__unwindtab
 eh	33dc34289213f8c2358b6a44a1ac4e04	src/nu2api/nu3d/unk_0069e0e0.cpp	__unwindtable$?ProcessDirective@ShaderCompilerParser@@QAEXPAUShaderCompilerBufferAllocator@@PAH@Z
 eh	4c3f46e38a217f95202f74711ffa2d75	src/nu2api/nu3d/unk_0069e0e0.cpp	__unwindtable$?_Xlen@?$vector@PAUShaderParserInclude@@V?$allocator@PAUShaderParserInclude@@@std@@@std@@KAXXZ
 eh	3389a23fd3d5c5b82b6848ff7f313745	src/nu2api/nuwin32/d3dCalls_unk.cpp	__sehtable$_CpuDetectFeatures
+fn	ea45192d6d7876c570e5ea4b69a481b6	src/batman/aiactions_unk.cpp	float __cdecl NuFmin(float, float)
 fn	693e83f381382e9badfb6451fbbfa91d	src/batman/aiactions_unk.cpp	struct GameObject_s * __cdecl GetNamedGameObjectInl(struct AISYS_s *, char *)
 fn	979f2126eeeaf60feb1fe2dc12cc2bc2	src/batman/cable_unk.cpp	_ceilf
 fn	f1b611fae6377e900fbcf1ec6430bbe5	src/batman/cable_unk.cpp	float __cdecl ceil(float)
@@ -505,7 +506,7 @@ fn	82c13aef220fe0665f7ca55ad13f92e2	src/nu2api/nu3d/nu3dall_unk.cpp	float __cdec
 fn	f6c8b5258ee4934a2d08204e74533ab7	src/nu2api/nu3d/nu3dall_unk.cpp	float __cdecl NuPlaneRadius718b50(struct Unk718b50Plane const *, float const *)
 fn	e1da2d67adebe0ce72b2f099722e0928	src/nu2api/nu3d/nu3dall_unk.cpp	float __cdecl SscDot(struct nuvec_s const &, struct nuvec_s const &)
 fn	c049bca1417e55e3d114c1ba6be1921a	src/nu2api/nu3d/nu3dall_unk.cpp	float __cdecl SscLenSq(struct nuvec_s const &)
-fn	562bc6afda01fd5bc98bcd35f399c093	src/nu2api/nu3d/nu3dall_unk.cpp	float __cdecl Unk00713f20Phase(unsigned int)
+fn	f1b4ed6068c5df83cbf4ba481ac971c1	src/nu2api/nu3d/nu3dall_unk.cpp	float __cdecl Unk00713f20Phase(unsigned int)
 fn	f63b2c86c9cfd219246fd18dfac0fbc4	src/nu2api/nu3d/nu3dall_unk.cpp	float __cdecl Unk726b30Fdiv(float, float)
 fn	6f6b02206dcfaf4b9ef93ef43fddd8f4	src/nu2api/nu3d/nu3dall_unk.cpp	float __cdecl pow(float, float)
 fn	bfc4b442f334d0066af1fa022cfc14e6	src/nu2api/nu3d/nu3dall_unk.cpp	int __cdecl ClipCorners738fd0(struct nuvec_s *, int, struct numtx_s *)
@@ -605,7 +606,7 @@ pp	96bb1310e9b05af049edbe2ab960dd92	src/batman/shop_unk.cpp	if 0
 pp	a3d0e6fcca0b66c8e16a352ffb81262c	src/batman/unk_004e26d0.cpp	ifndef NULL
 pp	105e6897f6f37bc3e7c4cab022c450c2	src/gameapi/bolts_unk.cpp	if 0
 pp	95a8972b40f4434c46c0c754232e03d6	src/gameapi/bolts_unk.cpp	if 0
-pp	4138e4770ea431972c3b084cbe1b540f	src/gameapi/gizmo_sys_unk.cpp	if 0
+pp	932cf66e22e4a98209a00c68f1df8809	src/gameapi/gizmo_sys_unk.cpp	if 0
 pp	6748a62dba6e03f949cd9d1be80e048f	src/gameapi/unk_0058b6b0.cpp	ifndef MIN
 pp	1160deb40581c2b962ef5d1e0676ef36	src/gameapi/unk_00591290.cpp	if 0
 pp	2fad48107120d09804633351beeee496	src/nu2api/nu3d/pc/cd3dcore_pc_unk.h	else

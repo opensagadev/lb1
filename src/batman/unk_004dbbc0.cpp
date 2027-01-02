@@ -1425,7 +1425,7 @@ extern f32 g_unk009c9dec;
 struct FADEMTL_s;
 extern FADEMTL_s *g_unk00a96cec;
 i32 NuRndrBeginScene(i32 flags);
-void NuRndrEndScene(void);
+extern "C" void NuRndrEndScene(void);
 void SetQFont2D(void);
 void FUN_0063e110(f32 a);
 void NuRndrClear(i32 clear_flags, i32 background_colour, f32 alpha);

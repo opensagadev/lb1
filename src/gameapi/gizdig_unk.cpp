@@ -96,13 +96,13 @@ struct GIZDIGSYS_s {
 };
 
 NUFPAR *NuFParCreateMem(char *name, char *buffer, i32 bufferSize);
-i32 NuFParPushCom(nufpar_s *parser, void *commands);
-i32 NuFParGetLine(NUFPAR *parser);
-i32 NuFParGetWord(NUFPAR *parser);
-i32 NuFParInterpretWord(NUFPAR *parser);
-void NuFParPopCom(NUFPAR *parser);
-void NuFParDestroy(NUFPAR *parser);
-char *NuSpecialGetName(nuhspecial_s *sp);
+extern "C" i32 NuFParPushCom(nufpar_s *parser, void *commands);
+extern "C" i32 NuFParGetLine(NUFPAR *parser);
+extern "C" i32 NuFParGetWord(NUFPAR *parser);
+extern "C" i32 NuFParInterpretWord(NUFPAR *parser);
+extern "C" void NuFParPopCom(NUFPAR *parser);
+extern "C" void NuFParDestroy(NUFPAR *parser);
+extern "C" char *NuSpecialGetName(nuhspecial_s *sp);
 
 static GIZDIG_s *GizDigFindByNameUnk0063af40(WORLDINFO_s *world, char *name) {
     GIZDIGSYS_s *system = world->giz_dig_sys;

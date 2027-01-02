@@ -93,7 +93,7 @@ i32 SecurityDoor_FindTypeIX(char *name) {
 extern "C" i32 NewPlatPickupInst(void *object, i32 type);
 
 i32 NuSpecialExistsFn(nuhspecial_s *sp);
-numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
+extern "C" numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
 
 char *SecurityDoor_GetTypeName(u32 ix) {
     SECURITYDOORTYPE *t = SecurityDoorTypes;
@@ -374,7 +374,7 @@ static void FUN_00629f70(SECURITYDOOR_s *o) {
 
 struct nuhspecial_s;
 struct nuinstanim_s;
-nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp);
+extern "C" nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp);
 f32 NuSpecialGetAnimEndFrame(nuhspecial_s *special);
 
 #define LOADSFX0062A250(sfx, name)                                                                                                         \

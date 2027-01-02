@@ -91,9 +91,9 @@ struct DETONATOR_s *Detonator_FindOldest(GameObject_s *owner, f32 range);
 void GameCam_Blend(struct GAMECAMERA_s *camera, f32 duration, f32 curve, i32 mode);
 struct GameObject_s *Grabber_FindControllerObj(void);
 void FUN_005a24e0(NUVEC *center, NUVEC *player_a, NUVEC *player_b, NUVEC *reference);
-void NuVecSub(nuvec_s *out, nuvec_s *a, nuvec_s *b);
-void NuVecScale(nuvec_s *out, nuvec_s *v, float s);
-void NuVecAdd(nuvec_s *out, nuvec_s *a, nuvec_s *b);
+extern "C" void NuVecSub(nuvec_s *out, nuvec_s *a, nuvec_s *b);
+extern "C" void NuVecScale(nuvec_s *out, nuvec_s *v, float s);
+extern "C" void NuVecAdd(nuvec_s *out, nuvec_s *a, nuvec_s *b);
 
 struct Unk_00418ed0_s {
     u8 unk_00[0x4];
@@ -363,8 +363,8 @@ i32 Obj_CheckSurfaceHeight(GameObject_s *obj);
 i32 FUN_0073c960(f32 v);
 void NuVecRotateX(nuvec_s *v, nuvec_s *v0, i32 a);
 extern "C" void NuVecRotateY(nuvec_s *v, nuvec_s *v0, i32 a);
-void NuVecSub(nuvec_s *out, nuvec_s *a, nuvec_s *b);
-i32 NuSpecialGetInstanceix(struct nuhspecial_s *handle);
+extern "C" void NuVecSub(nuvec_s *out, nuvec_s *a, nuvec_s *b);
+extern "C" i32 NuSpecialGetInstanceix(struct nuhspecial_s *handle);
 extern "C" i32 FindPlatInst(i32 instance);
 struct Unk609630Obj *FUN_00608f90(WORLDINFO_s *world, GameObject_s *object, f32 range);
 
@@ -575,7 +575,7 @@ void Hint_CancelCurrent(void);
 void FUN_00611cf0(NUVEC *position, NUVEC *target);
 void Minicam_Update(void);
 
-f32 NuVecDist(NUVEC *v0, NUVEC *v1, NUVEC *d);
+extern "C" f32 NuVecDist(NUVEC *v0, NUVEC *v1, NUVEC *d);
 void NuCameraSet(i32 a);
 f32 NuCameraFocalLenToFOV(f32 focal_length);
 

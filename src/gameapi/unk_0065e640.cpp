@@ -70,7 +70,7 @@ void edSpline_RegisterSplineTypes(IndexEntryView *entries) {
 }
 
 int NuSpecialExistsFn(struct nuhspecial_s *sp);
-numtx_s *NuSpecialGetDrawMtx(struct nuhspecial_s *sp);
+extern "C" numtx_s *NuSpecialGetDrawMtx(struct nuhspecial_s *sp);
 
 static void edSpline_UpdateFromOffset(EDSPLINE_s *o) {
     if (o) {
@@ -214,7 +214,7 @@ i32 edSpline_SplineFindType(WORLDINFO_s *world, i32 type, nugspline_s **out, i32
     return count;
 }
 
-struct nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp);
+extern "C" struct nuinstanim_s *NuSpecialGetInstAnim(nuhspecial_s *sp);
 
 struct nugspline_s *NuSplineFind(nugscn_s *scene, char *name);
 
@@ -270,7 +270,7 @@ void FUN_0065ed80(WORLDINFO_s *world) {
     }
 }
 
-int NuStrNICmp(const char *a, const char *b, int n);
+extern "C" int NuStrNICmp(const char *a, const char *b, int n);
 
 i32 FUN_0065edf0(WORLDINFO_s *world, char *prefix, nugspline_s **out, i32 max) {
     nugscn_s *scene = world->current_gscn;

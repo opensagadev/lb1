@@ -80,7 +80,7 @@ extern "C" i32 EdFileClose(void);
 // is queued for dynamic display-list creation and the platform pass runs with
 // is_3d=1 (no has_no_transform bit). Byte6 clear keeps NuMtlUpdatePS on the
 // RetrieveShaderVariant path instead of the vtx_desc bit2 poke path.
-NUMTL *NuMtlCreate3D(i32 count);
+extern "C" NUMTL *NuMtlCreate3D(i32 count);
 
 // from saga legoapi/gizmo/base/gizmo_sys.cpp
 void LoadGizmoSys(GIZMOSYS_s *gizmo_sys, void *world, char *config_file) {

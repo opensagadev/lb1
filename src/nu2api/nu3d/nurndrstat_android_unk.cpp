@@ -680,7 +680,7 @@ void NuRndrDwaInit(void) {
 }
 
 struct numtx_s;
-void NuMtxSetIdentity(numtx_s *m);
+extern "C" void NuMtxSetIdentity(numtx_s *m);
 void NuRndrInitGeneric(void);
 extern numtx_s g_rndr_mtx_29dcac8;
 extern i32 g_rndr_29dcc70;
@@ -2012,7 +2012,7 @@ extern "C" nucamera_s global_camera;
 extern NUMTX numtx_identity;
 void NuVecInvMtxRotate(NUVEC *out, NUVEC *v, NUMTX *m);
 void NuVecLerp(NUVEC *out, NUVEC *left, NUVEC *right, f32 t);
-void NuVecMtxRotate(NUVEC *out, NUVEC *v, NUMTX *m);
+extern "C" void NuVecMtxRotate(NUVEC *out, NUVEC *v, NUMTX *m);
 extern "C" f32 NuVecNorm(NUVEC *out, NUVEC *v);
 f32 NuVecDot(NUVEC *a, NUVEC *b);
 #include "../numath/nuvec_api.h"
@@ -2843,7 +2843,7 @@ struct PC_PARTICLE_LAUNCH {
     f32 key_rate;
 };
 
-void NuVecMtxTransform(NUVEC *out, NUVEC *v, NUMTX *m);
+extern "C" void NuVecMtxTransform(NUVEC *out, NUVEC *v, NUMTX *m);
 
 // from saga-pc nu2api/nu3d_pc_includes.cpp (NuRndrParticleDraw)
 void NuRndrParticleDraw(i32 unused0, PC_PARTICLE_SHAPE *shape, PC_PARTICLE_LAUNCH *launches, f32 time, NUMTX *matrix, i32 unused1,

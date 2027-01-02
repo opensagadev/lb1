@@ -212,7 +212,7 @@ struct Unk608c10View {
 };
 
 extern "C" i32 FindPlatInst(i32 instance);
-i32 NuSpecialGetInstanceix(nuhspecial_s *handle);
+extern "C" i32 NuSpecialGetInstanceix(nuhspecial_s *handle);
 void SetAnimFrame(nuhspecial_s *sp, f32 f);
 extern "C" void NuSpecialGetBounds(nuhspecial_s *special, nuvec_s *min, nuvec_s *max);
 int NuSpecialExistsFn(nuhspecial_s *sp);
@@ -239,7 +239,7 @@ void PushBlock_ActivateUnk00608c10(WORLDINFO_s *world, PUSHBLOCK *block, i32 ind
     }
 }
 
-struct nuinstanim_s *NuSpecialGetInstAnim(struct nuhspecial_s *sp);
+extern "C" struct nuinstanim_s *NuSpecialGetInstAnim(struct nuhspecial_s *sp);
 void EvalAnim(nuhspecial_s *special, f32 frame, numtx_s *matrix, i32 flags);
 void NuSpecialUpdate(nuhspecial_s *special);
 
@@ -308,7 +308,7 @@ struct Unk609630Obj {
 
 extern i32 g_unk0095f4b0;
 int NuSpecialGetOnScreenFn(nuhspecial_s *sp);
-int NuSpecialGetVisibilityFn(nuhspecial_s *sp);
+extern "C" int NuSpecialGetVisibilityFn(nuhspecial_s *sp);
 
 static __inline f32 PushblocksFabs(f32 value) {
     f32 result;
@@ -495,7 +495,7 @@ i32 FUN_00609630(GameObject_s *src) {
     return 0;
 }
 
-i32 NuSpecialGetVisibilityFn(nuhspecial_s *sp);
+extern "C" i32 NuSpecialGetVisibilityFn(nuhspecial_s *sp);
 
 PUSHBLOCK *FUN_00609690(WORLDINFO_s *world_ptr, void *block_ptr, i32 excluded, PUSHBLOCK **support) {
     WORLDINFO_s *world = world_ptr;
@@ -743,7 +743,7 @@ i32 FUN_00609ef0(WORLDINFO_s *world_ptr, void *block_ptr, nuvec_s *points, f32 *
 }
 
 void NuSpecialGetRadius(nuhspecial_s *sp, nuvec_s *center, f32 *radius);
-i32 NuSpecialGetVisibilityFn(nuhspecial_s *sp);
+extern "C" i32 NuSpecialGetVisibilityFn(nuhspecial_s *sp);
 
 i32 FUN_0060a160(WORLDINFO_s *world_ptr, void *block_ptr, nuvec_s *position, i32 excluded) {
     WORLDINFO_s *world = world_ptr;
@@ -1546,7 +1546,7 @@ extern "C" i32 EdFileReadInt(void);
 extern "C" char EdFileReadChar(void);
 extern "C" f32 EdFileReadFloat(void);
 extern "C" void EdFileRead(void *buf, i32 len);
-char *NuSpecialGetName(nuhspecial_s *sp);
+extern "C" char *NuSpecialGetName(nuhspecial_s *sp);
 i32 Gizmo_FindNuSpecial(nugscn_s *scene, nuhspecial_s *special, char *name, i32 flags, GIZMOSYS_s *gizmo_sys, char *prefix, char *suffix);
 
 static i32 PushBlocks_Load(void *world_ptr, void *) {
@@ -1840,7 +1840,7 @@ extern "C" i32 ShadowInfo(void);
 extern "C" i32 EShadowInfo(void);
 extern "C" void NewTerrPlatformsOff(void);
 f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height, i32 terrain_mask);
-numtx_s *NuSpecialGetMtx(nuhspecial_s *sp);
+extern "C" numtx_s *NuSpecialGetMtx(nuhspecial_s *sp);
 
 void FUN_0060c740(WORLDINFO_s *opaque, void *progress) {
     WORLDINFO_s *world = opaque;

@@ -54,8 +54,8 @@ GIZFLOCK *FUN_0066b8f0(WORLDINFO_s *owner, u16 value);
 i32 Unk00666180(WORLDINFO_s *world, nuhspecial_s *special, char *name);
 
 extern "C" f32 NuFsqrt(f32 f);
-f32 NuFmin(f32 a, f32 b);
-f32 NuFmax(f32 a, f32 b);
+extern "C" f32 NuFmin(f32 a, f32 b);
+extern "C" f32 NuFmax(f32 a, f32 b);
 
 static const f32 kSonarStartDuration = 0.3f;
 static const f32 kSonarHoldDuration = 0.2f;

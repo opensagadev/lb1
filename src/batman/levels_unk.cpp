@@ -69,8 +69,8 @@ extern void *g_unk009cd988;
 extern i16 id_TWO_FACE_TRUCK;
 extern u16 id_POLICECHOPPERBOSS;
 i32 NuSpecialExistsFn(nuhspecial_s *special);
-numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *special);
-void NuMtxSetIdentity(numtx_s *m);
+extern "C" numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *special);
+extern "C" void NuMtxSetIdentity(numtx_s *m);
 extern void NuMtxGetTranslation(numtx_s *m, nuvec_s *t);
 extern "C" void NuSpecialSetVisibility(nuhspecial_s *special, i32 visible);
 GameObject_s *FindGameObject(i32 character_id, u32 required_flags, i32 alive_only, i32 vehicle_only, i32 non_level_only);
@@ -260,7 +260,7 @@ void Unk_00512ee0_s::Set(f32 v) {
 
 extern "C" struct numtx_s vumtx_identity;
 
-void NuMtlUpdate(numtl_s *mtl);
+extern "C" void NuMtlUpdate(numtl_s *mtl);
 
 class InteractiveDisplay;
 
@@ -441,7 +441,7 @@ void SecurityCamera::InitializeLevel(WORLDINFO_s *world) {
     }
 }
 
-nuvec_s *NuSpecialGetPos(nuhspecial_s *sp);
+extern "C" nuvec_s *NuSpecialGetPos(nuhspecial_s *sp);
 void GameAudio_PlaySfx(i32 sfx, nuvec_s *position, i32 flags, i32 volume);
 
 extern i32 g_unk009ce574;

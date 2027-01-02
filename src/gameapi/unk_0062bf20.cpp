@@ -105,9 +105,9 @@ bool IsUnk0062bf20Clear(Unk0062bf20 *p, i32 item) {
 struct TIMER_s;
 void ResetTimer(TIMER_s *timer, float time);
 
-numtl_s *NuMtlCreate3D(i32 count);
-int NuTexRead(char *path, struct Unk6e6030Tex **cursor, void *buf_end);
-void NuMtlUpdate(numtl_s *mtl);
+extern "C" numtl_s *NuMtlCreate3D(i32 count);
+extern "C" int NuTexRead(char *path, struct Unk6e6030Tex **cursor, void *buf_end);
+extern "C" void NuMtlUpdate(numtl_s *mtl);
 
 struct Unk0062c310Entry;
 

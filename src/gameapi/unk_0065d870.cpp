@@ -37,7 +37,7 @@ typedef struct GAME_ANTI_NODE_DATA {
     u8 mode;
 } GAME_ANTI_NODE_DATA;
 
-numtx_s *NuSpecialGetMtx(nuhspecial_s *sp);
+extern "C" numtx_s *NuSpecialGetMtx(nuhspecial_s *sp);
 
 extern "C" void NuSpecialGetBounds(nuhspecial_s *special, nuvec_s *min, nuvec_s *max);
 

@@ -133,9 +133,9 @@ static void NuMtxSetRotationZInline(f32 *m, i32 a) {
 
 static void NuMtxRotateXInline(f32 *m, i32 a);
 
-i32 NuFParGetWord(NUFPAR *parser);
-i32 NuFParGetInt(NUFPAR *parser);
-f32 NuFParGetFloat(NUFPAR *parser);
+extern "C" i32 NuFParGetWord(NUFPAR *parser);
+extern "C" i32 NuFParGetInt(NUFPAR *parser);
+extern "C" f32 NuFParGetFloat(NUFPAR *parser);
 
 void Grab_radius(NUFPAR *parser) {
     Grab_grabber->radius = NuFParGetFloat(parser);
@@ -280,13 +280,13 @@ void Grab_drop_when_disabled(NUFPAR *parser) {
 extern i32 VehicleArea;
 
 NUFPAR *NuFParCreateMem(char *name, char *buffer, i32 bufferSize);
-i32 NuFParPushCom(NUFPAR *parser, void *commands);
-int NuFParGetLine(NUFPAR *parser);
-i32 NuFParInterpretWord(NUFPAR *parser);
-void NuFParDestroy(NUFPAR *parser);
+extern "C" i32 NuFParPushCom(NUFPAR *parser, void *commands);
+extern "C" int NuFParGetLine(NUFPAR *parser);
+extern "C" i32 NuFParInterpretWord(NUFPAR *parser);
+extern "C" void NuFParDestroy(NUFPAR *parser);
 CHARACTERMODEL_s *APICharacterLoaded(i32 character_id);
 extern "C" void NuSpecialSetVisibility(nuhspecial_s *special, i32 visible);
-numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
+extern "C" numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
 i32 GameAudio_GetSfxId(i32 sfx);
 
 void Grabber_Configure(WORLDINFO_s *world, char *config) {
@@ -528,7 +528,7 @@ void PartKill_Grabber(PART_s *part, i32 unused) {
 
 void PushAway(nuvec_s *pos, f32 a, i32 b, i32 c, i32 d, i32 e, i32 f, f32 g, i32 h);
 PLUG_s *Plug_FindNearest(PLUGSYS_s *list, nuvec_s *pos, f32 *out_dist, i32 filter, u32 mask, PLUG_s *only);
-extern "C++" void NuVecAdd(nuvec_s *out, nuvec_s *a, nuvec_s *b);
+extern "C" void NuVecAdd(nuvec_s *out, nuvec_s *a, nuvec_s *b);
 
 void PartMove_Grabber(PART_s *obj, f32 dt) {
     GIZMOBLOWUP_s *info = obj->carried_blowup;
@@ -632,7 +632,7 @@ extern WORLDINFO_s *WORLD;
 extern struct LEVELPROGRESS_s *LevelProgressData;
 struct ANIMPACKET_s;
 void ResetAnimPacket(ANIMPACKET_s *packet, i32 animation);
-i32 NuSpecialGetInstanceix(nuhspecial_s *handle);
+extern "C" i32 NuSpecialGetInstanceix(nuhspecial_s *handle);
 extern "C" i32 FindPlatInst(i32 instance);
 
 extern "C" void PlaySfxById(i32 sfx_id, nuvec_s *position);
@@ -651,11 +651,11 @@ i32 FUN_0059b970(CHARACTERMODEL_s *model, void *character_data, ANIMPACKET_s *an
                  i32 paused, f32 frametime, void *output, void *callback, void *debris);
 i32 MatrixReflectionVU0_AXISY(numtx_s *matrix, f32 plane, f32 override_plane, numtx_s *result);
 i32 MatrixReflection(numtx_s *matrix, i32 axis, f32 plane, f32 override_plane, numtx_s *result);
-int NuSpecialGetVisibilityFn(nuhspecial_s *sp);
+extern "C" int NuSpecialGetVisibilityFn(nuhspecial_s *sp);
 int NuSpecialExistsFn(nuhspecial_s *sp);
-numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
+extern "C" numtx_s *NuSpecialGetDrawMtx(nuhspecial_s *sp);
 int NuSpecialDrawAt(nuhspecial_s *sp, numtx_s *mtx);
-void NuMtxTranslate(numtx_s *m, nuvec_s *v);
+extern "C" void NuMtxTranslate(numtx_s *m, nuvec_s *v);
 void FUN_00732850(nuvec_s *p, f32 r, i32 a, u16 b, u16 c, u16 d);
 extern WORLDINFO_s *WORLD;
 extern i32 MakeLayerList;

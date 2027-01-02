@@ -49,8 +49,8 @@ extern i32 blowup_gizmotype_id;
 
 GIZMO *GizmoFindByName(GIZMOSYS *gizmo_sys, i32 type_id, char *name);
 i32 NuSpecialFind(NUGSCN *scene, NUHSPECIAL *out, char *name, i32 flags);
-char *NuSpecialGetName(NUHSPECIAL *sp);
-numtx_s *NuSpecialGetMtx(NUHSPECIAL *sp);
+extern "C" char *NuSpecialGetName(NUHSPECIAL *sp);
+extern "C" numtx_s *NuSpecialGetMtx(NUHSPECIAL *sp);
 numtx_s *NuSpecialGetInstanceMtx(NUHSPECIAL *sp);
 void NuSpecialUpdate(NUHSPECIAL *sp);
 struct GIZMOBLOWUP_s;
@@ -58,7 +58,7 @@ void GizmoBlowupUpdateMatrix(GIZMOBLOWUP_s *blowup);
 
 extern f32 FRAMETIME;
 
-numtx_s *NuSpecialGetDrawMtx(NUHSPECIAL *sp);
+extern "C" numtx_s *NuSpecialGetDrawMtx(NUHSPECIAL *sp);
 i32 NuSpecialExistsFn(NUHSPECIAL *sp);
 
 // TCS layout, from saga-pc legoapi/audio/radio.h
