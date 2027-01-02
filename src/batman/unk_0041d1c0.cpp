@@ -532,10 +532,10 @@ void FUN_0041db30(GameObject_s *obj, void *unused) {
     obj->p112c->right_held = 0;
     obj->p112c->right_pressed = 0;
     obj->p112c->right_previous = 0;
-    At<f32>(obj->p112c, 0x40) = 0.0f;
-    At<f32>(obj->p112c, 0x44) = 0.0f;
-    At<f32>(obj->p112c, 0x48) = 0.0f;
-    At<f32>(obj->p112c, 0x4c) = 0.0f;
+    obj->p112c->rumble.intensity = 0.0f;
+    obj->p112c->rumble.amount = 0.0f;
+    obj->p112c->rumble.decay_duration = 0.0f;
+    obj->p112c->rumble.duration = 0.0f;
     obj->p112c->runtime_flags &= (u16)~2;
     obj->p112c->runtime_flags &= (u16)~4;
     obj->p112c->runtime_flags &= (u16)~0x10;
